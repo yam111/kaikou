@@ -1,4 +1,4 @@
-# 用手機尺寸把一課從頭上到尾，每個畫面截一張，拼成總覽圖。用法：python test/walk.py ja 101 [wrong|quiet|skip]
+# 用手機尺寸把一課從頭上到尾，每個畫面截一張，拼成總覽圖。用法：python test/walk.py ja 101 [wrong|quiet|hands]
 import json, math, os, sys
 from PIL import Image
 from shot import App, OUT
@@ -42,7 +42,7 @@ def walk(a, name, shots=True, miss=(), limit=140):
           const c = v('.foot .cta')[0];
           if (c) { c.click(); return '按 ' + c.innerText; }
           const l = v('.lamp')[0];
-          if (l && l.dataset.s === 'idle') { l.click(); return '講 ' + ok; }
+          if (l && l.dataset.s === 'idle' && !(window.__hands && !l.dataset.hold)) { l.click(); return '講 ' + ok; }
           return '等';
         })()""")
         if '沒有正確答案' in st:
@@ -68,8 +68,8 @@ if __name__ == '__main__' and sys.argv[1] == 'all':                       # 每�
 elif __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     lang, no, mode = sys.argv[1], int(sys.argv[2]), (sys.argv + [''])[3]
-    st = {'v': 1, 'lang': lang, 'set': {'quiet': mode == 'quiet'}, 'seen': {'hi': 1}}
-    a = App(lang, ear=EAR, state=st)
+    st = {'v': 1, 'lang': lang, 'set': {'quiet': mode == 'quiet', 'hands': mode == 'hands'}, 'seen': {'hi': 1}}      # hands：麥克風自己打開
+    a = App(lang, ear=EAR + ('window.__hands=1;' if mode == 'hands' else ''), state=st)
     a.p.evaluate('kk.go("lesson",{no:%d})' % no)
     g, n = walk(a, '%s%d%s' % (lang, no, mode), miss=(4, 5, 9, 10, 11, 14) if mode == 'wrong' else ())
     print(len(g), '個畫面', a.err[:5], sheet(g, 'all_%s%d%s' % (lang, no, mode)))

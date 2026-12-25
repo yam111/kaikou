@@ -228,7 +228,8 @@ export async function hear(root, ready) {
   b.dataset.s = 'idle';
   hint();
   addTalk(r.ms);
-  if (r.err) { b.dataset.hold = 1; if (ERR[r.err]) toast(ERR[r.err]); }  // 有狀況就改成等他自己按，不要一直重試
+  if (r.err || r.silent) b.dataset.hold = 1;                             // 有狀況、沒人講話就改成等他自己按，不要一直開著麥克風
+  if (ERR[r.err]) toast(ERR[r.err]);
   return r;
 }
 export function hush() { waiting?.(false); waiting = null; L?.cancel(); L = null; stop(); hideTip(); }

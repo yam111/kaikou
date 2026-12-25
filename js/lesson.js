@@ -36,7 +36,7 @@ async function demo(d, s, then, rate = 1) {
   const b = $('.lamp', d), on = () => d.isConnected && (!b || (b.isConnected && b.dataset.s === 'idle'));
   await wait(260);
   if (on()) await speak(s, { v: 0, rate, box: $('.hl', d) });
-  if (!d.isConnected) return;
+  if (!d.isConnected || (b && !b.isConnected)) return;                     // 示範還沒放完他就講了：畫面已經往下，不要再動
   if (b) { b.classList.remove('rest'); if (b.dataset.s === 'idle') $('.lamphint', d).textContent = $('.lamphint', d).dataset.t; }
   if ($('.tag', d).classList.contains('pre')) setTag(d, then, 'now');
 }

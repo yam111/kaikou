@@ -34,8 +34,20 @@ export function zeroSteps(l) {
   }
   return out;
 }
-// 這一課他會講的句子（照順序，跟 z:課:第幾句 對得起來）
-export const zeroSents = l => l.steps.filter(s => ['join', 'swap', 'recall'].includes(s.k));
+// 這一課他會講的句子（順序跟 z:課:第幾句 對得起來）：一句一句練過的，後面加上對話裡用到新東西的
+export function zeroSents(l) {
+  if (l.sents) return l.sents;
+  const own = taught(l.no), ks = x => chips(lang(), x, own, C().dict).map(c => c.k), S = l.steps.filter(s => ['join', 'swap', 'recall'].includes(s.k)), have = new Set(S.map(s => plain(lang(), s.t))), old = new Set(S.flatMap(ks));
+  const nu = new Set(l.steps.flatMap(s => s.k === 'block' ? [ks(s)[0]] : s.k === 'grid' ? s.items.map(x => ks(x)[0]) : []));
+  for (const x of l.steps.flatMap(s => s.k === 'talk' ? s.lines : [])) {
+    if (x.who !== 'me' || have.has(plain(lang(), x.t))) continue;
+    const k = ks(x);
+    if (!k.some(y => nu.has(y)) || (k.length === 1 && old.has(k[0]))) continue;      // 以前就會的、別句裡面已經有的不算
+    have.add(plain(lang(), x.t));
+    S.push({ ...x, who: undefined });
+  }
+  return l.sents = S;
+}
 
 // ---- 一個場合：三個句型、聽懂對方、真的講一次 ----
 export const whoOf = l => l.npc.split(/[，,、]/)[0];

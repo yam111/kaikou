@@ -1,7 +1,7 @@
 {
   "name": "開口",
   "short_name": "開口",
-  "description": "日文、英文開口練習：把事情講成，招牌就亮",
+  "description": "日文、英文從零開始：聽一次、跟著念、自己講出來",
   "lang": "zh-Hant",
   "start_url": "./",
   "scope": "./",

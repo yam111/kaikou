@@ -268,6 +268,8 @@ def lint(lang, ds=None):
                     W(s['ln'], '認字的這個詞沒教過：%s' % s['word'])
         if not any(s['k'] == 'talk' for s in d['steps']):
             E(0, '少了對話 D')
+        if not any(s['k'] in ('join', 'swap', 'recall') for s in d['steps']):
+            E(0, '一句自己講的都沒有（J、X、R 至少一個）')
         if seen_new > 6:
             W(0, '新的塊有 %d 個，一課太多' % seen_new)
         for who, x in sents(d):

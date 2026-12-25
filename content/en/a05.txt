@@ -12,7 +12,11 @@ F 價錢怎麼念 | 店員常常不說 dollars，直接念數字。 | four fifty
 W that's=是…; your total is=總共是; total=總共; just tap here=在這裡感應就好; four fifty=4.5 美元; fifteen dollars=15 美元; fifty dollars=50 美元; twelve ninety-nine=12.99 美元; sure=可以; you're all set=都好了
 H That's fifteen dollars. | 15 美元。 | 50 美元。 | 5 美元。
 H Your total is twelve ninety-nine. | 總共 12.99 美元。 | 總共 20.99 美元。 | 總共 12.19 美元。
-B Can I pay with a card | 可以刷卡嗎 | pay 是「付錢」，with a card 是「用卡」。
+B Can I pay | 可以付錢嗎 | pay 是「付錢」。
+B with a card | 用卡 | 怎麼付，加在後面就好。
+J Can I pay with a card? | 可以刷卡嗎？
+B with my phone | 用手機 | my 是「我的」。
+X Can I pay with my phone? | 可以用手機付嗎？
 D 你在便利商店買了午餐，要結帳。
 > Your total is twelve ninety-nine. | 總共 12.99 美元。
 < Can I pay with a card? | 問能不能刷卡 | 可以刷卡嗎？
