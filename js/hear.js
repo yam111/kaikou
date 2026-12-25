@@ -216,41 +216,51 @@ export function units(w) {
 export const tidy = s => s.replace(/�/g, '').replace(/([^\x00-\x7f])\s+(?=[^\x00-\x7f])/g, '$1').replace(/[》《〉〈］［・⁇]/g, '').replace(/\s+/g, ' ').trim();
 
 // ---- 給答案 ----
+// 同一段聲音換幾種音量、底噪各聽一次。有些人的聲音模型會整句當作沒聽到，換一種就聽得到（真人錄音試出來的）。
+// [講話調到多大聲, 沙沙聲多大]。沙沙聲不能沒有：完全安靜的地方模型會自己編字
+const WAYS = [[.075, .00046], [.03, .003], [.003, .0003]], PAD = 3200;
 // x：16000 的聲音；wants：可能要講的句子 [slots, …]。
-// live：他還在講，先快快聽一下；memo：前面講完的那幾段不用每次重聽，記在這裡。
+// live：他還在講，先快快聽一下，用第 way 種聽法；memo：前面講完的那幾段不用每次重聽，記在這裡。
 // 回傳 { alts: 聽到的字（最像的在前面）, fit: [跟每一句差多少，越小越像], as: [照那一句聽到的字] }
-const PAD = 3200;
-export async function understand(ear, x, wants = [], { B = 8, live = false, memo = [] } = {}) {
-  const db = level(x), rs = voiced(db), n = rs.length;
-  if (!n) return { alts: [], fit: wants.map(() => Infinity), as: [], sec: 0 };
-  // 前後的安靜剪掉、音量拉到一樣大，再墊一點點沙沙聲：完全沒聲音的地方模型會自己編字
+export async function understand(ear, x, wants = [], { B = 8, live = false, way = 0, memo = [] } = {}) {
+  const db = level(x), rs = voiced(db), n = rs.length, fit = wants.map(() => Infinity), as = wants.map(() => ''), heard = [];
+  if (!n) return { alts: [], fit, as, sec: 0 };
   let e = 0, k = 0;
   for (const [a, b] of rs) for (let f = a; f < b; f++) { e += 10 ** (db[f] / 10); k++; }
-  const gain = Math.min(40, Math.max(.2, .075 / Math.sqrt(e / k + 1e-12)));
-  const piece = (a, b) => { const s = Math.max(0, a * HOP - PAD), y = x.slice(s, Math.min(x.length, b * HOP + PAD)); for (let i = 0; i < y.length; i++) y[i] = Math.max(-1, Math.min(1, y[i] * gain)) + (Math.random() - .5) * .0016; return y; };
-  const part = async ([a, b], i) => { let m = memo.find(m => Math.abs(m.a - a) < 5 && Math.abs(m.b - b) < 5); if (!m) { m = { a, b, g: await ear.encode(piece(a, b)) }; if (i < n - 1) memo.push(m); } return m.g; };
+  const rms = Math.sqrt(e / k + 1e-12);
   ear.ja = ear.tok.length > 1000 && !wants.some(w => w.some(s => s.some(t => /[A-Z]/.test(t))));      // 只有日文的字表這麼大；要講 Wi-Fi 的句子例外
-  const alts = [], put = (ids, d) => { const t = ear.text(ids); if (t && d < 3.5 && !alts.some(y => y.t === t)) alts.push({ t, d }); };
-  // 整段一起聽；中間有停頓，再一段一段分開聽一次
-  const whole = live && n > 1 ? null : [await ear.encode(piece(rs[0][0], rs[n - 1][1]))], parts = n > 1 ? [] : null;
-  let v1 = 0, v2 = 0;
-  if (whole) { const f = await ear.free(whole[0], B); v1 = f[0].v; f.forEach(h => put(h.ids, v1 - h.v)); }
-  if (parts) { const l = []; for (let i = 0; i < n; i++) { const g = await part(rs[i], i), f = await ear.free(g, B); parts.push(g); v2 += f[0].v; l.push(f[0].ids); } put(l.flat(), .1); }
-  const fit = [], as = [];
-  for (const w of wants) {
-    const G = ear.graph(w);
-    let d = Infinity, ids = [];
-    for (const [gs, v] of [[whole, v1], [parts, v2]]) if (gs && d > .5) { const a = await ear.along(gs, G); if (v - a.v < d) { d = v - a.v; ids = a.ids; } }
-    fit.push(Math.max(0, d));
-    as.push(ear.text(ids));
+  const best = () => Math.min(...fit, 99);
+  const once = async (loud, sand, lead) => {
+    const gain = Math.min(loud / rms, 40), hiss = sand * Math.sqrt(12);
+    const piece = (a, b) => { const s = Math.max(0, a * HOP - PAD), y = x.slice(s, Math.min(x.length, b * HOP + PAD)); for (let i = 0; i < y.length; i++) y[i] = Math.max(-1, Math.min(1, y[i] * gain)) + (Math.random() - .5) * hiss; return y; };
+    const part = async ([a, b], i) => { let m = memo.find(m => m.loud === loud && Math.abs(m.a - a) < 5 && Math.abs(m.b - b) < 5); if (!m) { m = { loud, a, b, g: await ear.encode(piece(a, b)) }; if (i < n - 1) memo.push(m); } return m.g; };
+    const alts = [], put = (ids, d) => { const t = ear.text(ids); if (t && d < 3.5) alts.push({ t, d }); }, was = best();
+    const match = (d, i, t) => { if (d < fit[i]) { fit[i] = Math.max(0, d); as[i] = t; } };
+    if (lead) {                                                            // 很短的詞：前面墊一句「はい」再聽
+      const y = piece(rs[0][0], rs[n - 1][1]), z = new Float32Array(lead.length + y.length);
+      z.set(lead); z.set(y, lead.length);
+      const g = await ear.encode(z), f = await ear.free(g, B);
+      for (let i = 0; i < wants.length; i++) { const a = await ear.along([g], ear.graph([['はい', ''], ...wants[i]])), t = ear.text(a.ids); match(f[0].v - a.v, i, wants[i][0]?.includes('はい') ? t : t.replace(/^はい(?=.)/, '')); }
+      put(f[0].ids, 1);
+    } else {                                                               // 整段一起聽；中間有停頓，再一段一段分開聽一次
+      const whole = live && n > 1 ? null : [await ear.encode(piece(rs[0][0], rs[n - 1][1]))], parts = n > 1 ? [] : null;
+      let v1 = 0, v2 = 0, one = 0;
+      if (whole) { const f = await ear.free(whole[0], B); v1 = f[0].v; one = f[0].ids.length; f.forEach(h => put(h.ids, v1 - h.v)); }
+      if (parts) { const l = []; for (let i = 0; i < n; i++) { const g = await part(rs[i], i), f = await ear.free(g, B); parts.push(g); v2 += f[0].v; l.push(...f[0].ids); } put(l, l.length > one ? -.1 : .1); }
+      for (let i = 0; i < wants.length; i++) {
+        const G = ear.graph(wants[i]);
+        let d = Infinity;
+        for (const [gs, v] of [[whole, v1], [parts, v2]]) if (gs && d > .5) { const a = await ear.along(gs, G); if (v - a.v < d) { d = v - a.v; match(d, i, ear.text(a.ids)); } }
+      }
+    }
+    alts.sort((a, b) => a.d - b.d);
+    heard.push({ l: alts.map(a => a.t), s: best() < was && best() <= 6 ? best() - 100 : -(alts[0]?.t.length || 0) + (lead ? .5 : 0) });
+  };
+  if (live) await once(...WAYS[way]);
+  else for (let i = 0; i < WAYS.length && !(best() <= 3); i++) {
+    await once(...WAYS[i]);
+    if (!i && ear.lead && ear.ja && k < 260 && fit.length && !(fit[0] <= 1)) await once(...WAYS[0], ear.lead);
   }
-  if (!live && ear.lead && ear.ja && k < 260 && fit.length && !(fit[0] <= 1)) {      // 很短、又不太像第一句：墊著「はい」再聽一次
-    const y = piece(rs[0][0], rs[n - 1][1]), z = new Float32Array(ear.lead.length + y.length);
-    z.set(ear.lead); z.set(y, ear.lead.length);
-    const g = await ear.encode(z), f = await ear.free(g, B);
-    for (let i = 0; i < wants.length; i++) { const a = await ear.along([g], ear.graph([['はい', ''], ...wants[i]])), d = f[0].v - a.v; if (d < fit[i]) { fit[i] = Math.max(0, d); as[i] = ear.text(a.ids); if (!wants[i][0]?.includes('はい')) as[i] = as[i].replace(/^はい(?=.)/, ''); } }
-    put(f[0].ids, 1);
-  }
-  alts.sort((a, b) => a.d - b.d);
-  return { alts: alts.map(a => a.t), fit, as, sec: k * HOP / RATE };
+  heard.sort((a, b) => a.s - b.s);                                         // 對得上的那次放前面；都對不上就放聽到最多字的
+  return { alts: [...new Set(heard.flatMap(h => h.l))], fit, as, sec: k * HOP / RATE };
 }

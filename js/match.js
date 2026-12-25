@@ -233,15 +233,16 @@ function need(lang, cs) {
   if (lang === 'en') return use.map(c => [c.k.split(' ').filter(w => !NAMES.has(w)).join(' ')]).filter(g => g[0]);
   return use.flatMap(c => NAMES.has(c.k) ? c.keys.slice(1).map(k => [k]) : [[plain('ja', c.k), kanaOf(c.k)]]);
 }
-// ear：耳朵直接拿聲音跟這一句比（hear.js）。fit：差多少，3 以內講對了、6 以內聽得懂；as：照這一句聽到的字
+// ear：耳朵直接拿聲音跟這一句比（hear.js）。fit：差多少，3 以內講對了、NEAR 以內聽得懂；as：照這一句聽到的字
+export const NEAR = { ja: 6, en: 8 };                                     // 日文很多句子只差一兩個音（ます／ました），要嚴一點
 export function verdict(lang, x, cs, alts, ear) {
   const v = byText(lang, x, cs, ear ? alts.slice(0, 2) : alts, !ear);
   if (ear && v.level === 1 && !(ear.fit <= 8)) v.level = 0;                 // 字有點像，可是聲音差很多：是別句
-  if (v.level === 2 || !ear || !(ear.fit <= 6)) return v;
+  if (v.level === 2 || !ear || !(ear.fit <= NEAR[lang])) return v;
   const named_ = cs.some(c => c.k.split(' ').some(w => NAMES.has(w)));      // 名字那一格講什麼都算，要另外確認他沒有講成課裡別的字
   const w = named_ ? byText(lang, x, cs, [ear.as]) : judge(lang, x.t, null, ear.as);
   if (named_ && !w.level) return v;
-  const h = alts[0] || '', off = other(lang, x.t, h) || (lang === 'en' && stray(x.t, h)), level = ear.fit <= (off ? 1 : 3) ? 2 : ear.fit <= (off ? 3 : 6) ? 1 : 0;      // 聽起來也很像課裡的另一句（want／went）：嚴一點
+  const h = alts[0] || '', off = other(lang, x.t, h) || (lang === 'en' && stray(x.t, h)), level = ear.fit <= (off ? 1 : 3) ? 2 : ear.fit <= (off ? 3 : NEAR[lang]) ? 1 : 0;      // 聽起來也很像課裡的另一句（want／went）：嚴一點
   return level > v.level ? { ...w, level, heard: level === 2 ? ear.as : h || ear.as } : v;
 }
 // 只看字。guess：聽成沒看過的怪字就照聲音猜是不是口音（手機內建的辨識才需要，自己的耳朵已經直接比過聲音了）
@@ -320,7 +321,8 @@ export function romaOf(text, K) {
 // ---- 給耳朵（hear.js）的：這一句可以怎麼寫 ----
 // 一格一個詞，每格列出同一個音的各種寫法（分かりました／わかりました），聽成哪一種都算。'*'：名字，講什麼都行。
 const ALIKE = [['分か', 'わか'], ['初め', 'はじめ'], ['下さい', 'ください'], ['美味し', 'おいし'], ['良', 'よ'], ['出来', 'でき'], ['頂', 'いただ'], ['有難う', 'ありがと'], ['有り難う', 'ありがとう'], ['宜しく', 'よろしく'], ['御', 'ご'], ['何処', 'どこ'], ['致し', 'いたし'], ['欲し', 'ほし'], ['居', 'い'], ['事', 'こと'], ['時', 'とき'], ['物', 'もの'], ['所', 'ところ'], ['方', 'ほう'], ['一人', 'ひとり'], ['二人', 'ふたり'], ['一つ', 'ひとつ'], ['二つ', 'ふたつ'], ['三つ', 'みっつ'], ['四つ', 'よっつ'], ['五つ', 'いつつ'], ['ひと口', 'ひとくち'], ['大丈夫', 'だいじょうぶ'], ['綺麗', 'きれい'], ['沢山', 'たくさん'], ['本当', 'ほんと'], ['辛', 'から'], ['一寸', 'ちょっと'], ['済みません', 'すみません'], ['すいません', 'すみません'], ['ラーメン', 'らーめん'], ['ございます', '御座います'], ['オッケー', 'オーケー'], ['チェックイン', 'チェック・イン'], ['玉子', '卵'], ['珈琲', 'コーヒー'], ['煙草', 'タバコ'], ['タバコ', 'たばこ'], ['トイレ', 'といれ']];
-const SPELL = { ワイファイ: ['WI−FI', 'WI‐FI', 'WIFI'], ok: ['OKAY'], okay: ['OK'], 'wi-fi': ['WIFI', 'WI FI', 'WIFI', 'WHY FI'], 't-shirt': ['T SHIRT', 'TEE SHIRT', 'TSHIRT'], atm: ['A T M'], 'mr': ['MISTER'], 'mrs': ['MISSUS'], 'u.s': ['U S'], check: ['CHEQUE'], takeout: ['TAKE OUT'], takeaway: ['TAKE AWAY'], checkout: ['CHECK OUT'], restroom: ['REST ROOM'], 'half-price': ['HALF PRICE'] };
+const SPELL = { ワイファイ: ['WI−FI', 'WI‐FI', 'WIFI'], ok: ['OKAY'], okay: ['OK'], 'wi-fi': ['WIFI', 'WI FI', 'WIFI', 'WHY FI'], 't-shirt': ['T SHIRT', 'TEE SHIRT', 'TSHIRT'], atm: ['A T M'], 'mr': ['MISTER'], 'mrs': ['MISSUS'], 'u.s': ['U S'], check: ['CHEQUE'], takeout: ['TAKE OUT'], takeaway: ['TAKE AWAY'], checkout: ['CHECK OUT'], iced: ['ICE'], decaf: ['DECALF', 'DECAFF', 'DECAPH'], 'non-smoking': ['NONSMOKING', 'NON-MOKING'], knee: ['NEE', 'NE'], hurts: ['HERTZ'], checked: ['CHECK'], restroom: ['REST ROOM'], 'half-price': ['HALF PRICE'] };
+export const hasName = (lang, t) => slots(lang, t).some(s => s[0] === '*');
 export function slots(lang, t) {
   const out = [];
   for (const raw of t.replace(/[<>]/g, '').split(/\s+/)) {

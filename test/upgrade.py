@@ -10,7 +10,7 @@ REV = (sys.argv + ['origin/master'])[1]
 
 
 def tree(name, rev=None):
-    """把一個版本（不含聲音）放到暫存資料夾；聲音都從專案裡拿"""
+    """把一個版本放到暫存資料夾；聲音和語音辨識的模型都從專案裡拿"""
     d = TMP + name
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
@@ -32,7 +32,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.json': 'application/json'}
 
     def translate_path(self, path):
-        self.directory = ROOT if '/audio/' in path else now['d']
+        self.directory = ROOT if '/audio/' in path or '/ear/' in path else now['d']
         return super().translate_path(path)
 
     def end_headers(self):
@@ -85,11 +85,15 @@ with sync_playwright() as pw:
     pg.goto(url)                                                          # 他再打開一次
     pg.wait_for_selector('.pg')
     first = pg.evaluate("document.body.dataset.v")
-    try:
-        pg.wait_for_function("window.kk && kk.C && kk.C()?.zero && document.querySelector('.hi,.hero')", timeout=30000)
-        got = True
-    except Exception:
-        got = False
+    want, got = re.search(r'kk-[0-9a-f]{10}', open(new + '/sw.js', encoding='utf-8').read()).group(), False
+    for _ in range(200):                                                  # 開著不動，等它自己換：舊的離線檔清掉、畫面重新整理過
+        try:
+            if pg.evaluate("v=>caches.keys().then(k=>k.includes(v)&&k.filter(x=>x.startsWith('kk-')&&x!=='kk-audio').length===1&&performance.now()>1500&&!!window.kk?.C?.()?.zero&&!!document.querySelector('.hi,.hero')&&import('./js/ear.js').then(E=>!!E.EAR))", want):
+                got = True
+                break
+        except Exception:
+            pass                                                          # 正在重新整理
+        pg.wait_for_timeout(200)
     ok('再打開一次，先看到 %s，會自己換成新畫面（%s）' % (first, pg.evaluate("document.body.dataset.v")), got)
     if got:
         pg.wait_for_timeout(600)
@@ -100,6 +104,11 @@ with sync_playwright() as pw:
         pg.goto('about:blank'); pg.goto(url); pg.wait_for_selector('.hero')
         pg.evaluate("window.__same=1;kk.go('lesson',{no:101})")
         pg.wait_for_selector('.ls')
+        for _ in range(150):                                              # 等語音辨識的模型下載好
+            if pg.evaluate("import('./js/ear.js').then(E=>E.EAR.s)") in ('ok', 'none'):
+                break
+            pg.wait_for_timeout(200)
+        n = pg.evaluate("caches.open('ear-1').then(c=>c.keys()).then(k=>k.length)")
         now['d'] = newer
         pg.evaluate("navigator.serviceWorker.getRegistration().then(r=>r.update())")
         pg.wait_for_timeout(6000)
@@ -108,6 +117,8 @@ with sync_playwright() as pw:
         pg.evaluate("kk.back()")
         pg.wait_for_function("!window.__same && document.querySelector('.hero') && getComputedStyle(document.body).getPropertyValue('--newer')", timeout=15000)
         ok('回到首頁就換好了', True)
+        m = pg.evaluate("caches.open('ear-1').then(c=>c.keys()).then(k=>k.length)")
+        ok('語音辨識的模型留著，不用重抓（%d 塊）' % m, m == n == 6)
         n = pg.evaluate("performance.now()")
         pg.wait_for_timeout(2500)
         ok('不會一直重新整理', pg.evaluate("performance.now()") > n + 2000)

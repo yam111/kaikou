@@ -6,7 +6,7 @@ import { view, go } from './nav.js';
 import { chips, chipsHtml, para } from './text.js';
 import { plan, run, three } from './sim.js';
 import { whoOf } from './steps.js';
-import { romaOf } from './match.js';
+import { romaOf, plain, hasName, NEAR } from './match.js';
 
 view('sim', (root, { no }) => {
   const l = C().by[no], lang = st().lang, lv = level(no), who = whoOf(l), own = taught(999, l.word), dict = C().common;
@@ -79,7 +79,7 @@ view('sim', (root, { no }) => {
           continue;
         }
         if (q.v.gone) return { type: 'quit' };
-        const fit = q.v.fit || [], i = fit.indexOf(Math.min(...fit)), near = fit[i] <= 6 ? q.v.as[i] : '', alts = !near ? q.v.alts : fit[i] <= 3 ? [near, ...q.v.alts.slice(0, 1)] : [...q.v.alts, near];      // 聲音就是某一句回答：用那一句
+        const fit = q.v.fit || [], i = fit.indexOf(Math.min(...fit)), near = fit[i] <= NEAR[lang] ? hasName(lang, may[i].t) ? q.v.as[i] : plain(lang, may[i].t) : '', alts = !near ? q.v.alts : fit[i] <= 3 ? [near, ...q.v.alts.slice(0, 1)] : [...q.v.alts, near];      // 聲音就是某一句回答：用那一句
         if (!alts?.length) { $('.heard', d).innerHTML = micErr(q.v); continue; }
         words++;
         return { type: 'say', alts };

@@ -2,7 +2,7 @@
 // 從零開始的課、每個場合的句子、複習，全部都是同一種走法，只是步驟不同（步驟從 steps.js 或課文來）。
 import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, kkOf, noMic, micErr } from './ui.js';
 import { st, save } from './store.js';
-import { verdict, missing, romaOf, plain } from './match.js';
+import { verdict, missing, romaOf, plain, NEAR } from './match.js';
 import { preload, play } from './voice.js';
 import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para } from './text.js';
 
@@ -52,7 +52,7 @@ async function say(d, x, cs, ready) {
     if ('a' in q) { if (q.a === null) return null; hush(); return { a: q.a }; }
     if (q.v.gone) { if (!d.isConnected) return null; const a = await tap; if (a === null) return null; hush(); return { a }; }
     if (!q.v.err && !st().seen.mic) { st().seen.mic = 1; save(); }
-    if (q.v.alts?.length || q.v.fit?.[0] <= 6) { const r = verdict(L(), x, cs, q.v.alts, q.v.fit && { fit: q.v.fit[0], as: q.v.as[0] }); return { ...r, lv: r.level }; }
+    if (q.v.alts?.length || q.v.fit?.[0] <= NEAR[L()]) { const r = verdict(L(), x, cs, q.v.alts, q.v.fit && { fit: q.v.fit[0], as: q.v.as[0] }); return { ...r, lv: r.level }; }
     const h = $('.heard', d);
     if (h) h.innerHTML = micErr(q.v);                                      // 麥克風不能用：讓他先不出聲也能上課
   }

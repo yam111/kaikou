@@ -64,7 +64,7 @@ async function load(lang) {
 // ---- 聽一次 ----
 // 時間都用「收到幾格聲音」算（一格 0.01 秒），畫面卡住也不會算錯
 class Job {
-  constructor(m) { Object.assign(this, { sil: 130, wait: 900, max: 2500, ...m, in: stream(m.rate), db: [], from: 0, live: null, busy: false, done: false, some: false, tried: 0, memo: [] }); }
+  constructor(m) { Object.assign(this, { sil: 130, wait: 900, max: 2500, ...m, in: stream(m.rate), db: [], from: 0, live: null, busy: false, done: false, some: false, tried: 0, way: 0, memo: [] }); }
   pcm(d) {
     if (this.done) return;
     this.in.push(d);
@@ -102,7 +102,8 @@ class Job {
   }
   // 先聽到目前為止的，寫給他看。calm：他停下來了，這次聽的可以直接當答案
   async peek(now, end, talk, calm) {
-    const t = performance.now(), r = await understand(ear, this.x.slice(), this.wants, { B: calm ? 8 : 5, live: !calm, memo: this.memo }), fit = Math.min(...r.fit, 99), text = (fit <= 3 && r.as[r.fit.indexOf(fit)]) || r.alts[0] || '';
+    if (this.live && !this.live.text && talk > 40) this.way = (this.way + 1) % 3;      // 講了好一會兒卻一個字都沒聽到：換一種聽法
+    const t = performance.now(), r = await understand(ear, this.x.slice(), this.wants, { B: calm ? 8 : 5, live: !calm, way: this.way, memo: this.memo }), fit = Math.min(...r.fit, 99), text = (fit <= 3 && r.as[r.fit.indexOf(fit)]) || r.alts[0] || '';
     if (this.done) return;
     this.live = { r, fit, text, end, calm, at: now, last: text && text !== this.live?.text ? now : this.live?.last ?? now, part: !!text && fit > 3 && len(text) < this.full * .75, more: fit <= 3 && this.more(r.fit.indexOf(fit)), ms: performance.now() - t };
     if (text && (talk > 45 && !this.slight(text, fit) || fit <= 3)) say({ id: this.id, text });      // 才剛開口時聽到的常常是亂猜的，先不寫出來
@@ -119,7 +120,7 @@ class Job {
     if (r && this.slight(text, best)) {
       this.some = true;
       if (heard) this.was = r;                                              // 後面要是都沒再講，就拿這個當答案
-      if (!off && !none && this.db.length < this.wait && this.tried++ < 6) { this.from = Math.min(this.db.length, Math.max(this.from + rs[rs.length - 1][1] + 10, this.db.length - 60)); this.live = null; this.memo = []; return false; }
+      if (!off && !none && rs.reduce((s, r) => s + r[1] - r[0], 0) < 100 && this.db.length < this.wait && this.tried++ < 6) { this.from = Math.min(this.db.length, Math.max(this.from + rs[rs.length - 1][1] + 10, this.db.length - 60)); this.live = null; this.memo = []; return false; }
     }
     this.done = true;
     const top = Math.max(-99, ...this.db);

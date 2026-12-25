@@ -38,6 +38,7 @@ h1{font-size:22px;color:#fff;margin:0 0 6px}h2{font-size:17px;color:#fff;margin:
 <h1>例句作者</h1>
 <p class="i">課程裡的例句選自 <a href="https://tatoeba.org">Tatoeba</a>，由下面這些母語者寫成或認領，照 <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a> 授權使用。數字是句子編號，後面有＊的表示課程裡換過字。中文意思和情境是另外寫的。</p>
 <p class="i">英文音標取自 CMU Pronouncing Dictionary（BSD 授權）。招牌字型來自 Google Fonts（SIL OFL 1.1）。</p>
+<p class="i">語音辨識在手機裡執行：日文是 <a href="https://huggingface.co/reazon-research">ReazonSpeech</a> 的模型，英文是 <a href="https://github.com/k2-fsa/icefall">k2-fsa icefall</a> 用 GigaSpeech 訓練的模型，都是 <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> 授權，這裡只重新打包、沒有改內容。執行的程式是 <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a>（Copyright (c) Microsoft Corporation，<a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a> 授權）。</p>
 %s
 </body></html>
 ''' % '\n'.join(out)

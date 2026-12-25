@@ -1,6 +1,7 @@
 # 用真的聲音檔當麥克風，看手機裡的語音辨識整條路通不通。
 # python test/hear.py ja|en [幾句]　　一句一句聽
 # python test/hear.py cases　　沒講話、有雜音、講到一半停下來、講錯這些狀況
+# python test/hear.py ja|en scene 1-3　　一個場合從頭到尾，每一句都用聲音講
 # python test/hear.py ja|en lesson 101-103 [shot]　　真的從畫面上課，每一句都用聲音回答；shot＝截圖拼成總覽圖
 import base64, json, os, random, re, subprocess, sys
 from shot import App
@@ -101,16 +102,48 @@ def cases():
     a.close()
 
 
+def saying(lang, d):
+    """該講哪一句（window.__ok）就放那一句的錄音"""
+    m = {}
+
+    def dig(x):
+        if isinstance(x, dict):
+            if isinstance(x.get('t'), str) and isinstance(x.get('a'), list) and x['a'] and isinstance(x['a'][0], str):
+                m.setdefault(re.sub(r'\[[^\]]*\]|[<>]|\s' if lang == 'ja' else r'[<>]', '', x['t']), x['a'][0])
+            x = list(x.values())
+        if isinstance(x, list):
+            for y in x:
+                dig(y)
+    dig([d['zero'], d['levels']])
+    return 'window.__map=%s;window.__say=()=>window.__map[window.__ok]&&"audio/%s/"+window.__map[window.__ok]+".mp3";' % (json.dumps(m), lang)
+
+
+def scenes(lang, part):
+    """一個場合從頭到尾，每一句都用聲音講"""
+    from flow import scene
+    from walk import FAST
+    d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
+    a = App(lang, ear=FAST + MIC + saying(lang, d), state={'v': 1, 'lang': lang, 'seen': {'hi': 1, 'how': 1}})
+    a.lang, a.data = lang, d
+    a.p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
+    a.p.evaluate("()=>{const s=localStorage.setItem.bind(localStorage);window.__all=[];localStorage.setItem=(k,v)=>{if(k==='KKEAR')window.__all.push(JSON.parse(v)[0]);s(k,v)}}")
+    lo, _, hi = part.partition('-')
+    for no in range(int(lo), int(hi or lo) + 1):
+        a.p.evaluate("window.__mics=0;window.__all=[]")
+        r = scene(a, no, shots=False)[1]
+        L = a.p.evaluate("window.__all.map(x=>[x.want,x.alts,x.fit,x.err||''])")
+        print(lang, no, r or '✗ 沒走到結果頁', '開麥克風', a.p.evaluate('window.__mics'), '次', a.err[:3], flush=True)
+        for x in L:
+            if x[3] or not x[2] or min(x[2]) > 3:
+                print('   ？', x)
+        a.err.clear()
+    a.close()
+
+
 def lesson(lang, part, shot):
     from walk import FAST, sheet, walk
     d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
-    m = {}
-    for l in d['zero']:
-        for s in l['steps']:
-            for x in s.get('lines') or s.get('items') or [s]:
-                if x.get('t') and x.get('a'):
-                    m.setdefault(re.sub(r'\[[^\]]*\]|[<>]|\s' if lang == 'ja' else r'[<>]', '', x['t']), x['a'][0])
-    a = App(lang, ear=FAST + MIC + 'window.__map=%s;window.__say=()=>window.__map[window.__ok]&&"audio/%s/"+window.__map[window.__ok]+".mp3";' % (json.dumps(m), lang), state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1}})
+    a = App(lang, ear=FAST + MIC + saying(lang, d), state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1}})
     a.p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
     lo, _, hi = part.partition('-')
     for no in range(int(lo), int(hi or lo) + 1):
@@ -130,6 +163,9 @@ def lesson(lang, part, shot):
 if __name__ == '__main__' and sys.argv[1] == 'cases':
     sys.stdout.reconfigure(encoding='utf-8')
     cases()
+elif __name__ == '__main__' and sys.argv[2:3] == ['scene']:
+    sys.stdout.reconfigure(encoding='utf-8')
+    scenes(sys.argv[1], sys.argv[3])
 elif __name__ == '__main__' and sys.argv[2:3] == ['lesson']:
     sys.stdout.reconfigure(encoding='utf-8')
     lesson(sys.argv[1], sys.argv[3], 'shot' in sys.argv)

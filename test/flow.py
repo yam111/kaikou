@@ -71,30 +71,35 @@ def app(lang, mode='', fast=False):
     return a
 
 
-if sys.argv[1] == 'all':
-    for arg in sys.argv[2:] or ['ja', 'en']:
-        lang, _, part = arg.partition(':')
-        lo, _, hi = (part or '0-99').partition('-')
-        a = app(lang, fast=True)
-        for l in a.data['levels']:
-            if int(lo) <= l['no'] <= int(hi):
-                r = scene(a, l['no'], shots=False)[1]
-                print(lang, l['no'], l['title'], '｜', r or '✗ 沒走到結果頁', a.err[:3] or '', flush=True)
-                a.err.clear()
+def main():
+    if sys.argv[1] == 'all':
+        for arg in sys.argv[2:] or ['ja', 'en']:
+            lang, _, part = arg.partition(':')
+            lo, _, hi = (part or '0-99').partition('-')
+            a = app(lang, fast=True)
+            for l in a.data['levels']:
+                if int(lo) <= l['no'] <= int(hi):
+                    r = scene(a, l['no'], shots=False)[1]
+                    print(lang, l['no'], l['title'], '｜', r or '✗ 沒走到結果頁', a.err[:3] or '', flush=True)
+                    a.err.clear()
+            a.close()
+    else:
+        lang, no, mode = sys.argv[1], int(sys.argv[2]), (sys.argv + [''])[3]
+        a = app(lang, mode)
+        p = a.p
+        got, r = scene(a, no, 'fl_', mode=mode)
+        S = lambda n, full=False: (p.wait_for_timeout(500), a.shot('fl_' + n, full), got.append('fl_' + n))
+        print('結果：', r, '｜', p.locator('.res p').first.inner_text())
+        S('結果')
+        p.evaluate("no=>kk.go('level',{no})", no); S('場合')
+        p.evaluate("()=>{const m=kk.my().item;for(const k in m)m[k].due=1;kk.go('review')}"); S('複習')
+        a.tap('[data-go]'); S('複習_題目')
+        p.evaluate("()=>kk.go('pocket')"); p.locator('.find').fill('收據' if lang == 'ja' else '袋子'); S('查句子')
+        for v in ('rescue', 'mine', 'nums') + (('things', 'kana') if lang == 'ja' else ()):
+            p.evaluate("v=>kk.go(v)", v); S(v)
+        print(len(got), '個畫面', a.err[:5] or '沒有錯誤', sheet(got, 'flow_%s%d%s' % (lang, no, mode), 9, 240))
         a.close()
-else:
-    lang, no, mode = sys.argv[1], int(sys.argv[2]), (sys.argv + [''])[3]
-    a = app(lang, mode)
-    p = a.p
-    got, r = scene(a, no, 'fl_', mode=mode)
-    S = lambda n, full=False: (p.wait_for_timeout(500), a.shot('fl_' + n, full), got.append('fl_' + n))
-    print('結果：', r, '｜', p.locator('.res p').first.inner_text())
-    S('結果')
-    p.evaluate("no=>kk.go('level',{no})", no); S('場合')
-    p.evaluate("()=>{const m=kk.my().item;for(const k in m)m[k].due=1;kk.go('review')}"); S('複習')
-    a.tap('[data-go]'); S('複習_題目')
-    p.evaluate("()=>kk.go('pocket')"); p.locator('.find').fill('收據' if lang == 'ja' else '袋子'); S('查句子')
-    for v in ('rescue', 'mine', 'nums') + (('things', 'kana') if lang == 'ja' else ()):
-        p.evaluate("v=>kk.go(v)", v); S(v)
-    print(len(got), '個畫面', a.err[:5] or '沒有錯誤', sheet(got, 'flow_%s%d%s' % (lang, no, mode), 9, 240))
-    a.close()
+
+
+if __name__ == '__main__':
+    main()

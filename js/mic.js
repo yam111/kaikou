@@ -18,7 +18,8 @@ export function mic(onPcm, onEnd) {
   kind('play-and-record');
   const up = wake();
   const start = async again => {
-    const s = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const fine = !again;                                                   // 第二次改用另一種收音方式（不消回音），iPhone 走的是不同條路
+    const s = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: fine, noiseSuppression: fine, autoGainControl: fine } });
     const t = s.getAudioTracks()[0];
     off = () => { off = () => {}; t.onended = null; s.getTracks().forEach(x => x.stop()); ctx?.suspend().catch(() => {}); };
     if (shut) return off();

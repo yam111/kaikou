@@ -20,10 +20,19 @@
 
 ## 程式
 - `js/lesson.js`：上課的每一種步驟。`js/steps.js`：把場合的句子也排成一樣的步驟。`js/path.js`：首頁、怎麼上課、上完課。
-- `js/match.js`：判斷他講的對不對、漏了哪一塊（App 和課文檢查共用）。`js/sim.js`、`js/stage.js`：場合的對話怎麼走。`js/ear.js`：手機內建語音辨識。
+- `js/match.js`：判斷他講的對不對、漏了哪一塊（App 和課文檢查共用）。`js/sim.js`、`js/stage.js`：場合的對話怎麼走。`js/voice.js`：放聲音。
+- 聽他講話（全部在手機裡算，聲音不會傳出去）：
+  - `js/mic.js`、`js/mic-tap.js`：開麥克風收音。`js/ear.js`：畫面叫它聽、它回答聽到什麼。`js/ear-work.js`：在背景下載模型、邊聽邊看他講完了沒。`js/hear.js`：聲音 → 文字，還有「這段聲音跟該講的那句差多少」。
+  - 差 3 以內＝講對了，日文 6 以內、英文 8 以內＝聽得懂（`match.js` 的 `verdict`）。這幾個數字是拿一萬多段合成的聲音（正常、很小聲、很慢、很吵、台灣口音）和兩千四百段公開的真人錄音（日文 Common Voice、中國腔英文 speechocean762）試出來的，改了要重試。
+  - 真人的聲音偶爾會被模型整句當成沒人講話（合成的聲音試不出這件事），所以對不上的時候會換音量和底噪再聽，最多聽三次（`hear.js` 的 `WAYS`）。
+  - 為什麼不用 iPhone 內建的網頁語音辨識：iOS 26 只要用 `<audio>` 放過聲音，它就聽不到，也不報錯（WebKit 321436）；iOS 27.0～27.2.1 每次打開只有第一次聽得到（326069）。改用 `getUserMedia` 自己收音就沒事。內建的只留給電腦、Android 在模型還沒下載好的時候頂著用。
+  - `python tools/ear.py`：把模型打包成 `ear/`（日文約 60 MB、英文約 62 MB，第一次打開時下載，存在手機的 `ear-1` 那一格，換版不會重抓）。onnxruntime-web 停在 1.18：1.19 以後一開始就要佔 4 GB 位址，iPhone 會拒絕。
+  - 設定裡的「麥克風檢查」可以把最近幾次的狀況複製出來看。
 - 測試（都用看不到的背景瀏覽器、手機尺寸；網址加 `?nosw` 不裝離線檔）：
   - `test/walk.py ja 101 [wrong|quiet|hands]`：把一課走完，每個畫面截圖拼成總覽圖；`test/walk.py all` 每一課都走。
   - `test/flow.py ja 11 [wrong|quiet]`、`test/flow.py all`：場合從頭走到尾。
+  - `python test/hear.py ja 12`：用真的聲音檔當麥克風，看語音辨識整條路通不通；`ja lesson 101-120`、`ja scene 1-30`：整課、整個場合每一句都用聲音回答；`cases`：沒講話、有雜音、講到一半停下來這些狀況。
+  - `python test/get.py`：模型下載很慢、沒網路、下載到一半換語言。
   - `node test/sim_all.mjs 60`：每個場合各模擬 60 場，照任務講要過、亂講不能過。
   - `node test/asr_zero.mjs ja <聽寫結果>`：用真的語音聽寫結果測判斷準不準。
   - `test/upgrade.py`（舊進度不會掉、會自己換新版）、`test/offline.py`（沒網路也能上課）、`test/pages.py`（每一頁都打得開）。
@@ -34,4 +43,5 @@
 - 例句：Tatoeba（CC BY 2.0 FR），作者名單在 `credits.html`。
 - 招牌字型：Google Fonts（SIL OFL 1.1），只保留用到的字；原檔放 `tools/fonts/`（不進 git）。
 - 英文音標：CMU Pronouncing Dictionary（BSD）。
+- 語音辨識：日文 ReazonSpeech、英文 k2-fsa icefall（GigaSpeech），都是 Apache 2.0；ONNX Runtime Web（MIT）。
 - 句子的聲音是合成語音（edge-tts），目前只供自用，要對外賣之前得換掉。
