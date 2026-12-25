@@ -2,27 +2,13 @@
 // 從零開始的課、每個場合的句子、複習，全部都是同一種走法，只是步驟不同（步驟從 steps.js 或課文來）。
 import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, kkOf, ERR } from './ui.js';
 import { st, save } from './store.js';
-import { judge, hit, plain, kanaOf } from './match.js';
+import { verdict, plain } from './match.js';
 import { preload, play } from './voice.js';
 import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml } from './text.js';
 
 const L = () => st().lang;
 const src = h => `audio/${L()}/${h}.mp3`;
 
-// ---- 判斷有沒有講到：每一塊實在的字都要出現（すみません、please 這種客氣話漏掉沒關係）----
-const SOFT = new Set(['すみません', 'はい', 'いいえ', 'あの', 'じゃあ', 'please', 'excuse me', 'sorry', 'thanks', 'thank you', 'yes', 'no', 'and', 'so', 'oh', 'hi', 'hello']);
-const NAMES = new Set(['リン', 'alex', 'lin']);                                 // 課文裡的姓名：講自己的也算對
-function core(x, cs) {
-  const hard = cs.filter(c => !SOFT.has(c.k)), use = hard.length ? hard : cs;
-  if (L() === 'en') return use.map(c => [c.k.split(' ').filter(w => !NAMES.has(w)).join(' ')]).filter(g => g[0]);
-  return use.flatMap(c => NAMES.has(c.k) ? c.keys.slice(1).map(k => [k]) : [[plain('ja', c.k), kanaOf(c.k)]]);
-}
-function verdict(x, cs, alts) {
-  const need = core(x, cs), r = judge(L(), x.t, need, alts);
-  if (r.level === 2 || !cs.some(c => c.k.split(' ').some(w => NAMES.has(w)))) return r;
-  const h = alts.find(a => hit(L(), need, a));
-  return h ? { ...r, level: 2, heard: h } : r;
-}
 const tell = v => { window.__ok = v; };                                    // 自動測試用：現在的正確答案
 
 // ---- 畫面：上面進度，中間一件事，下面一顆最該按的按鈕 ----
@@ -63,7 +49,7 @@ async function say(d, x, cs) {
     const q = await Promise.race([hear(d).then(v => ({ v })), tap.then(a => ({ a }))]);
     if ('a' in q) { if (q.a === null) return null; hush(); return { a: q.a }; }
     if (q.v.gone) { if (!d.isConnected) return null; const a = await tap; if (a === null) return null; hush(); return { a }; }
-    if (q.v.alts?.length) { const r = verdict(x, cs, q.v.alts); return { lv: r.level, heard: r.heard }; }
+    if (q.v.alts?.length) { const r = verdict(L(), x, cs, q.v.alts); return { lv: r.level, heard: r.heard }; }
     const h = $('.heard', d);
     if (q.v.err && ERR[q.v.err]) {                                         // 麥克風不能用：讓他先不出聲也能上課
       if (h) h.innerHTML = `${esc(ERR[q.v.err])}<br><button class="lk in" data-a="nomic">先不用麥克風，繼續上課</button>`;

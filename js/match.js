@@ -222,3 +222,19 @@ export function pick(lang, turn, heard) {
   for (const h of list) for (const a of turn.ans) if (hit(lang, a.p, h)) return { a, heard: h };
   return null;
 }
+
+// ---- 上課：有沒有講到 ----
+// 每一塊實在的字都要出現（すみません、please 這種客氣話漏掉沒關係）。cs：這一句拆成的格子（text.js 的 chips）
+const SOFT = new Set(['すみません', 'はい', 'いいえ', 'あの', 'じゃあ', 'please', 'excuse me', 'sorry', 'thanks', 'thank you', 'yes', 'no', 'and', 'so', 'oh', 'hi', 'hello']);
+const NAMES = new Set(['リン', 'alex', 'lin']);                                 // 課文裡的姓名：講自己的也算對
+function need(lang, cs) {
+  const hard = cs.filter(c => !SOFT.has(c.k)), use = hard.length ? hard : cs;
+  if (lang === 'en') return use.map(c => [c.k.split(' ').filter(w => !NAMES.has(w)).join(' ')]).filter(g => g[0]);
+  return use.flatMap(c => NAMES.has(c.k) ? c.keys.slice(1).map(k => [k]) : [[plain('ja', c.k), kanaOf(c.k)]]);
+}
+export function verdict(lang, x, cs, alts) {
+  const g = need(lang, cs), r = judge(lang, x.t, g, alts);
+  if (r.level === 2 || !cs.some(c => c.k.split(' ').some(w => NAMES.has(w)))) return r;
+  const h = alts.find(a => hit(lang, g, a));
+  return h ? { ...r, level: 2, heard: h } : r;
+}
