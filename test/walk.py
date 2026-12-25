@@ -1,0 +1,59 @@
+# 用手機尺寸把一課從頭上到尾，每個畫面截一張，拼成總覽圖。用法：python test/walk.py ja 101 [wrong|quiet|skip]
+import json, math, os, sys
+from PIL import Image
+from shot import App, OUT
+
+EAR = "window.__miss=0;window.__ear=()=>new Promise(r=>setTimeout(()=>r(window.__miss-->0?['えっと']:[window.__ok||'']),60));"
+
+
+def sheet(names, out, cols=6, w=300):
+    ims = [Image.open(OUT + n + '.png').convert('RGB') for n in names]
+    h = int(w * ims[0].height / ims[0].width)
+    W = Image.new('RGB', (cols * (w + 10) + 10, math.ceil(len(ims) / cols) * (h + 10) + 10), '#666')
+    for i, im in enumerate(ims):
+        W.paste(im.resize((w, h), Image.LANCZOS), (10 + i % cols * (w + 10), 10 + i // cols * (h + 10)))
+    W.save(OUT + out + '.png')
+    return OUT + out + '.png'
+
+
+def walk(a, name, shots=True, miss=(), limit=140):
+    """一路按最該按的那顆，直到出現結果頁。回傳 (截圖名單, 走了幾個畫面)"""
+    got, last, p = [], '', a.p
+    for i in range(limit):
+        p.wait_for_timeout(330)
+        html = p.evaluate("(()=>{const e=document.querySelector('.ls')||document.querySelector('.pg');return e?e.innerText.replace(/\\s+/g,' '):''})()")
+        if shots and html != last:
+            n = '%s_%02d' % (name, len(got))
+            a.shot(n)
+            got.append(n)
+        last = html
+        if p.locator('.res').count():
+            return got, i
+        if i in miss:
+            p.evaluate('window.__miss=1')
+        st = p.evaluate("""(() => {
+          const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent && !e.disabled);
+          const ok = window.__ok, o = v('.opts [data-a]').find(e => e.innerText.trim() === ok) || v('.pick [data-a]').find(e => e.dataset.a === ok || e.innerText.trim() === ok);
+          if (o) { o.click(); return '選 ' + ok; }
+          if (v('.opts [data-a],.pick [data-a]').length) return '選項裡沒有正確答案：' + ok;
+          const c = v('.foot .cta')[0];
+          if (c) { c.click(); return '按 ' + c.innerText; }
+          const l = v('.lamp')[0];
+          if (l && l.dataset.s === 'idle') { l.click(); return '講 ' + ok; }
+          return '等';
+        })()""")
+        if '沒有正確答案' in st:
+            print('  ✗', st)
+    print('  ✗ 走了 %d 步還沒完：%s' % (limit, last[:200]))
+    return got, limit
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    lang, no, mode = sys.argv[1], int(sys.argv[2]), (sys.argv + [''])[3]
+    st = {'v': 1, 'lang': lang, 'set': {'quiet': mode == 'quiet'}, 'seen': {'hi': 1}}
+    a = App(lang, ear=EAR, state=st)
+    a.p.evaluate('kk.go("lesson",{no:%d})' % no)
+    g, n = walk(a, '%s%d%s' % (lang, no, mode), miss=(4, 5, 9, 10, 11, 14) if mode == 'wrong' else ())
+    print(len(g), '個畫面', a.err[:5], sheet(g, 'all_%s%d%s' % (lang, no, mode)))
+    a.close()

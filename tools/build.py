@@ -2,6 +2,8 @@
 import glob, hashlib, json, os, re, subprocess, sys
 import course as C
 import extra
+import pics
+import zero
 
 # 聲音：代號 → (edge-tts 聲音, 音高, 語速)
 VOICE = {
@@ -24,7 +26,7 @@ def main():
     os.makedirs(os.path.join(C.ROOT, 'data'), exist_ok=True)
     fix = json.load(open(FIX, encoding='utf-8')) if os.path.exists(FIX) else {}
     groups = json.load(open(os.path.join(C.ROOT, 'content', 'groups.json'), encoding='utf-8'))
-    voices, stat = {}, []
+    voices, stat, names = {}, [], set()
     subprocess.run(['python', os.path.join(C.ROOT, 'tools', 'signs.py')], check=True)      # 招牌字型（要系統的 python，那邊有 fonttools）
     signs = json.load(open(os.path.join(C.ROOT, 'tools', 'signs.json'), encoding='utf-8'))
     for lang in ('ja', 'en'):
@@ -83,12 +85,15 @@ def main():
             for k in ('lang', 'persona'):
                 d.pop(k, None)
             ds.append(d)
+        zs = zero.pack(lang, au, names)                                   # 從零開始的課
         lex = C.lexicon(ds) if lang == 'ja' else {}
+        if lang == 'ja':
+            zero.lexicon(lex)
         more = os.path.join(C.ROOT, 'tools', 'kana_lex.json')          # 手機可能寫出來的其他漢字；同一個字有兩種念法就用 | 併在一起
         if lang == 'ja' and os.path.exists(more):
             for k, v in json.load(open(more, encoding='utf-8')).items():
                 lex[k] = '|'.join(dict.fromkeys((lex[k].split('|') if k in lex else []) + v.split('|')))
-        out = {'lang': lang, 'groups': groups, 'common': C.common(lang), 'lex': lex, 'levels': ds}
+        out = {'lang': lang, 'groups': groups, 'common': C.common(lang), 'lex': lex, 'zero': zs, 'levels': ds}
         # 隨身：聽數字（每題換一個人念）、五十音
         who = {'ja': ('f', 'm', 'of', 'om'), 'en': ('us-f', 'uk-m', 'us-m', 'au-f', 'uk-f', 'in-f', 'us-m2', 'au-m')}[lang]
         out['num'] = extra.ja() if lang == 'ja' else extra.en()
@@ -106,7 +111,8 @@ def main():
             out['kk'] = json.load(open(kk, encoding='utf-8'))
         json.dump(out, open(os.path.join(C.ROOT, 'data', lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         n = sum(len(k['s']) for d in ds for k in d['say'])
-        print('%s：%d 關、骨架句 %d、檔案 %.0f KB' % (lang, len(ds), n, os.path.getsize(os.path.join(C.ROOT, 'data', lang + '.json')) / 1024))
+        print('%s：從零開始 %d 課、場合 %d 個、句型句 %d、檔案 %.0f KB' % (lang, len(zs), len(ds), n, os.path.getsize(os.path.join(C.ROOT, 'data', lang + '.json')) / 1024))
+    pics.main(names)
     json.dump(voices, open(os.path.join(C.ROOT, 'tools', 'voice_list.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('需要的聲音 %d 個' % len(voices))
 

@@ -2,8 +2,8 @@
 import { hush, closeSheet, hideTip } from './ui.js';
 const V = {};
 export const view = (n, f) => { V[n] = f; };
-export const TABS = ['street', 'review', 'pocket'];
-let stack = [{ n: 'street', p: {} }], leave = null, onShow = null;
+export const TABS = ['home', 'review', 'pocket'];
+let stack = [{ n: 'home', p: {} }], leave = null, onShow = null;
 export const cur = () => stack[stack.length - 1];
 export const whenShown = f => { onShow = f; };
 
@@ -35,7 +35,7 @@ export function go(n, p = {}, o = {}) {
   draw();
 }
 let skip = false;
-export function back() { if (stack.length > 1) history.back(); else go('street'); }
+export function back() { if (stack.length > 1) history.back(); else go('home'); }
 addEventListener('popstate', () => {
   if (skip) { skip = false; return; }
   if (closeSheet()) { history.pushState({ i: stack.length }, ''); return; }

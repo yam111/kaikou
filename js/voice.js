@@ -28,6 +28,8 @@ async function get(url) {
       let mx = .01;
       for (let i = 0; i < d.length; i += n) { let s = 0; for (let j = i; j < Math.min(i + n, d.length); j += 4) s += d[j] * d[j]; const v = Math.sqrt(s / (n / 4)); e.push(v); if (v > mx) mx = v; }
       o.env = e.map(v => Math.min(1, v / mx));
+      const on = o.env.map((v, i) => v > .07 ? i : -1).filter(i => i >= 0);
+      if (on.length) o.on = [on[0] / 30, (on[on.length - 1] + 1) / 30];     // 真的有聲音的那一段（秒）
     } catch (e) { /* 沒有起伏就不閃 */ }
     return o;
   })();
@@ -42,7 +44,7 @@ export function stop() { token++; el.pause(); }
 export const playing = () => !el.paused;
 
 // 播完才回來；中途被別的聲音或 stop() 打斷回傳 false。
-export async function play(url, { rate = 1, onLevel } = {}) {
+export async function play(url, { rate = 1, onLevel, onProg } = {}) {
   const my = ++token;
   el.pause();
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* 舊機型沒有 */ }
@@ -53,11 +55,11 @@ export async function play(url, { rate = 1, onLevel } = {}) {
   el.defaultPlaybackRate = rate;
   return new Promise(res => {
     let raf = 0, guard = 0;
-    const done = ok => { cancelAnimationFrame(raf); clearTimeout(guard); el.onended = el.onerror = el.onpause = null; onLevel?.(0); res(ok); };
+    const done = ok => { cancelAnimationFrame(raf); clearTimeout(guard); el.onended = el.onerror = el.onpause = null; onLevel?.(0); onProg?.(-1); res(ok); };
     el.onended = () => done(my === token);
     el.onerror = () => done(false);
     el.onpause = () => { if (my !== token) done(false); };
-    const tick = () => { if (my !== token) return done(false); if (o.env) onLevel?.(o.env[Math.floor(el.currentTime * 30)] || 0); raf = requestAnimationFrame(tick); };
-    el.play().then(() => { if (onLevel) tick(); guard = setTimeout(() => done(my === token), ((el.duration || 8) / rate + 2.5) * 1000); }, () => done(false));
+    const tick = () => { if (my !== token) return done(false); if (o.env) onLevel?.(o.env[Math.floor(el.currentTime * 30)] || 0); if (o.on && onProg) onProg((el.currentTime - o.on[0]) / (o.on[1] - o.on[0])); raf = requestAnimationFrame(tick); };
+    el.play().then(() => { if (onLevel || onProg) tick(); guard = setTimeout(() => done(my === token), ((el.duration || 8) / rate + 2.5) * 1000); }, () => done(false));
   });
 }

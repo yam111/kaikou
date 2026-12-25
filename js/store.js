@@ -1,7 +1,7 @@
 // 進度和設定，都存在這支手機裡。
 const KEY = 'KK1';
 const blank = () => ({ lv: {}, item: {}, mine: [] });
-const DEF = { v: 1, lang: 'ja', set: { kana: true, roma: true, rate: 1, quiet: false, auto: true }, ja: blank(), en: blank(), talk: {}, seen: {} };
+const DEF = { v: 1, lang: 'ja', set: { kana: true, roma: true, rate: 1, quiet: false, hands: false, zi: true, sub: true }, ja: blank(), en: blank(), talk: {}, seen: {} };
 let S = load();
 
 function load() {

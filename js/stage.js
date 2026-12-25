@@ -1,187 +1,138 @@
-// 上場：畫面和結果。對話怎麼走在 sim.js。
-import { $, $$, C, ico, lamp, hear, speak, btns, lineOf, quiet, hush, esc, urls, sheet, board, nextNo } from './ui.js';
+// 場合的最後一段：跟對方真的講一次。對話怎麼走在 sim.js，這裡是畫面。
+import { $, $$, C, ico, lamp, hear, speak, btns, quiet, hush, esc, urls, board, nextNo, choose, wait, taught, lineOf } from './ui.js';
 import { st, level, save, plant, grade } from './store.js';
 import { preload, play } from './voice.js';
 import { view, go } from './nav.js';
+import { chips, chipsHtml } from './text.js';
 import { plan, run, three } from './sim.js';
-import { askSay, choose } from './practice.js';
-
-const wait = ms => new Promise(r => setTimeout(r, ms));
-// 求救句：第 1、2 關的骨架第一句
-const RESCUE = () => { const by = C().by, out = []; for (const [no, k] of [[1, 0], [1, 1], [1, 2]]) { const s = by[no]?.say[k]?.s[0]; if (s) out.push({ s, use: by[no].say[k].use }); } return out; };
+import { whoOf } from './steps.js';
 
 view('sim', (root, { no }) => {
-  const l = C().by[no], lang = st().lang, lv = level(no);
+  const l = C().by[no], lang = st().lang, lv = level(no), who = whoOf(l), own = taught(), dict = { ...C().common, ...l.word };
+  const cs = x => chips(lang, x, own, dict);
   const steps = plan(l.sim, lv.sup);
   lv.sup = steps.map(s => s.t).find(t => t.flag.includes('!'))?.id;
   preload(urls(l));
-  root.classList.add('full', 'sim');
-  const todo = steps.filter(s => !s.t.flag.includes('!')).map(s => ({ id: s.t.id, zh: s.want?.zh || (s.t.info.length ? s.t.q : '') })).filter(x => x.zh);
-  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><h1>${esc(l.title)}</h1><span class="ic"></span></div>
-    ${board(l, 'live')}<p class="who">${esc(l.npc)}</p>
-    <div class="sub1"></div>
-    <ul class="todo"${todo.length ? '' : ' hidden'}>${todo.map(x => `<li data-t="${x.id}"><span>${esc(x.zh)}</span></li>`).join('')}</ul>
-    <p class="say1"></p><div class="help" hidden></div><div class="sp"></div>
-    <div class="foot"><p class="heard"></p><div class="ctl" style="width:100%"></div></div>`;
-  const bd = $('.board', root), sub = $('.sub1', root), hd = $('.heard', root), hp = $('.help', root), ctl = $('.ctl', root), say1 = $('.say1', root);
-  let last = null, words = 0;
-  const alive = () => root.isConnected;
-  const glow = v => bd.style.setProperty('--lv', v.toFixed(2));
-  // 對方講的字先不給看，要看自己點
-  const showSub = x => { last = x; sub.innerHTML = `<button class="lk" data-see>看對方說的字</button>`; };
-  root.addEventListener('click', e => {
-    if (e.target.closest('[data-see]') && last) sub.innerHTML = lineOf(last, { zh: false });
-  });
+  root.classList.add('full', 'ls');
+  const hidden = !st().set.sub;                                            // 挑戰：看不到對方說的字
+  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><div class="bar"><i></i></div><button class="eye" aria-pressed="${hidden}">${hidden ? '顯示字' : '藏起字'}</button></div>
+    <div class="box"><div class="scr in talkbox"><div class="tag">跟${esc(who)}真的講一次</div><div class="chat"><p class="scene">${esc(l.sim.open)}</p></div><div class="foot"></div></div></div>`;
+  const d = $('.talkbox', root), chat = $('.chat', d), foot = $('.foot', d), bar = $('.bar i', root), eye = $('.eye', root);
+  root.classList.toggle('hide', hidden);
+  eye.onclick = () => { st().set.sub = !st().set.sub; save(); const h = !st().set.sub; root.classList.toggle('hide', h); eye.setAttribute('aria-pressed', h); eye.textContent = h ? '顯示字' : '藏起字'; if (!h) peeked = true; };
+  let last = null, words = 0, turnN = 0, peeked = !hidden, cur = null;
+  const alive = () => root.isConnected, down = () => chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
+  const setFoot = h => { foot.innerHTML = h; down(); };
+  const add = (w, x) => {
+    const b = document.createElement('div');
+    b.className = `bub ${w} hl in`;
+    b.innerHTML = `${w === 'npc' ? `<button class="cover" data-un>${ico('play')}<span>聽聽看他說什麼<small>點這裡看字</small></span></button>` : ''}<div class="txt">${chipsHtml(cs(x), { one: true })}<p class="mean sm">${esc(x.zh)}</p></div>`;
+    chat.append(b);
+    down();
+    return b;
+  };
+  chat.addEventListener('click', e => { const b = e.target.closest('[data-un]'); if (b) { b.parentElement.classList.add('un'); peeked = true; } });
   const ui = {
-    turn(step) {
-      window.__turn = { id: step.t.id, want: step.want?.k };
-      hp.hidden = true;
-      say1.textContent = step.t.cue || '';
-      hd.textContent = '';
-      if (step.want && !$(`[data-t="${step.t.id}"]`, root)) {              // 突發的：這時候才知道
-        $('.todo', root).hidden = false;
-        $('.todo', root).insertAdjacentHTML('beforeend', `<li data-t="${step.t.id}" class="in"><span>${esc(step.want.zh)}</span></li>`);
-      }
-      if (!step.line) { sub.innerHTML = ''; last = null; }
-    },
+    turn(step) { window.__turn = { id: step.t.id, want: step.want?.k }; cur = { step, hint: 0, me: null }; bar.style.width = `${100 * turnN++ / (steps.length + 1)}%`; if (!step.line) last = null; },
     async npc(x, o) {
       if (!alive()) return false;
-      ctl.innerHTML = '';
-      hd.textContent = o.end ? '' : hd.textContent;
-      showSub(x);
-      await speak(x, { rate: o.rate || 1, onLevel: glow });
-      glow(0);
-      await wait(o.end ? 500 : 160);
+      setFoot(`<p class="wait">${esc(who)}在說話…</p>`);
+      const b = last?.[0] === x ? last[1] : add('npc', x);
+      if (x.o) b.classList.add('cov');                                     // 等一下要考他聽懂沒，字先蓋起來
+      last = [x, b];
+      await speak(x, { v: 0, rate: o.rate || 1, box: b });
+      await wait(o.end ? 500 : 200);
       return alive();
     },
-    async generic() { const g = l.generic; return ui.npc(g[Math.floor(Math.random() * g.length)], {}); },
-    async listen(step) {
+    async generic() { const g = l.generic, x = g[Math.floor(Math.random() * g.length)], keep = last; if (await ui.npc(x, {}) === false) return false; if (keep) last = keep; return true; },
+    // 換他講
+    async listen(step, { tries } = {}) {
       if (!alive()) return { type: 'quit' };
+      const task = step.want?.zh || step.t.cue || '回他一句', heard = cur.heard ? `他聽成「${esc(cur.heard)}」，再講一次` : '';
+      const turn = `<div class="turn"><small>換你講</small><p>${esc(task)}</p></div>`;
       if (quiet()) {                                                       // 不方便出聲：用點的
-        const opts = [...step.t.ans].sort(() => Math.random() - .5), res = step.line ? RESCUE().slice(0, 2) : [];
-        ctl.innerHTML = `<div class="opts">${opts.map(a => `<button data-o data-a="k:${esc(a.k)}">${lineOf(a, { zh: false })}</button>`).join('')}${res.map((r, i) => `<button data-o data-a="r:${i}" style="background:none;border:1px solid var(--edge)">${lineOf(r.s, { zh: false })}</button>`).join('')}<button class="lk" style="background:none;min-height:40px" data-a="stuck">看不懂</button></div>`;
-        const a = await choose(root);
+        const opts = [...step.t.ans].sort(() => Math.random() - .5);
+        setFoot(`${turn}<div class="opts">${opts.map(a => `<button data-o data-a="k:${esc(a.k)}">${lineOf(a, { zh: false })}</button>`).join('')}</div>`);
+        const a = await choose(d);
         if (a === null) return { type: 'quit' };
-        if (a === 'stuck') return { type: 'stuck' };
         words++;
-        if (a[0] === 'r') return { type: 'say', alts: [lang === 'ja' ? (a[2] === '1' ? 'ゆっくり' : 'もう一度') : (a[2] === '1' ? 'slowly' : 'again')] };
         const x = step.t.ans.find(y => y.k === a.slice(2));
         await speak(x);
         return alive() ? { type: 'key', k: x.k } : { type: 'quit' };
       }
-      ctl.innerHTML = `<div class="lrow">${step.line ? '<button class="lk" data-a="lost">聽不懂</button>' : '<span></span>'}${lamp()}<button class="lk" data-a="stuck">不會講</button></div>`;
-      hd.dataset.k = '';
+      const help = cur.hint ? `<div class="hintbox hl">${chipsHtml(cs(cur.ans), { mask: cur.hint >= 2 ? null : 'all' })}</div>` : '';
+      setFoot(`${turn}${help}<p class="heard">${heard}</p><div class="lrow"><span>${last ? '<button class="lk" data-a="re">再聽他說</button>' : ''}</span>${lamp('按一下，開口講')}<span>${cur.hint < 2 ? `<button class="lk" data-a="stuck">${cur.hint ? '看答案' : '提示'}</button>` : ''}</span></div>`);
+      if (cur.fresh) { cur.fresh = false; speak(cur.ans, { v: 0, box: $('.hintbox', d) }); }
       for (;;) {
-        const tap = choose(root);
-        const q = await Promise.race([hear(root).then(v => ({ v })), tap.then(a => ({ a }))]);
+        const tap = choose(d), q = await Promise.race([hear(d).then(v => ({ v })), tap.then(a => ({ a }))]);
         if (!alive()) return { type: 'quit' };
         if ('a' in q) {
           hush();
           if (q.a === null) return { type: 'quit' };
           if (q.a === 'stuck') return { type: 'stuck' };
-          if (q.a === 'lost') {                                            // 教他開口求救，不直接幫他重放
-            await new Promise(res => sheet(`<h2>跟對方這樣講</h2><p style="color:var(--dim);font-size:14.500px">講出來，對方就會再說一次、放慢，或換簡單的講法。</p>${RESCUE().map(r => `<div class="it">${lineOf(r.s)}${btns(r.s)}</div>`).join('')}<div class="stack" style="margin-top:16px"><button class="cta" data-close>我來講</button></div>`, res));
-            if (!alive()) return { type: 'quit' };
-            continue;
-          }
+          if (q.a === 're' && last) { await speak(last[0], { v: 0, box: last[1] }); if (!alive()) return { type: 'quit' }; }
           continue;
         }
         if (q.v.gone) return { type: 'quit' };
-        if (!q.v.alts?.length) { if (q.v.err) continue; hd.textContent = '沒聽到聲音'; return { type: 'silent' }; }
+        if (!q.v.alts?.length) { $('.heard', d).textContent = '沒聽到聲音，靠近一點再講一次'; continue; }
         words++;
         return { type: 'say', alts: q.v.alts };
       }
     },
-    heard(t, k) { hd.innerHTML = t ? `<b lang="${lang}">${esc(t)}</b>${k === 'no' ? '　對方沒聽懂' : ''}` : ''; ctl.innerHTML = ''; },
-    async help(step, n, ans) {
-      hp.hidden = false;
-      const x = last && step.line ? last : null;
-      hp.innerHTML = n === 1 && x ? `<small>對方說</small>${lineOf(x)}` : `<small>可以這樣講</small>${lineOf(ans)}<div style="margin-top:8px">${btns(ans)}</div>`;
-      if (n === 1 && !x) { hp.innerHTML = `<small>可以這樣講</small>${lineOf(ans)}<div style="margin-top:8px">${btns(ans)}</div>`; }
-      if (n >= 2 || !x) await speak(ans);
-      else await wait(700);
-    },
-    nudge() { hd.textContent = '換你先開口'; },
-    result(step, rec) {
-      hp.hidden = true;
-      const li = $(`[data-t="${step.t.id}"]`, root);
-      if (li) { li.classList.toggle('ok', rec.ok); li.classList.toggle('no', !rec.ok); }
-      say1.textContent = '';
-    },
+    heard(t, k) { cur.heard = k === 'no' ? t : ''; },
+    async help(step, n, ans) { cur.hint = n; cur.ans = ans; cur.fresh = n >= 2; },
+    nudge() {},
+    result(step, rec) { if (!cur.me) cur.me = add('me', rec.a); },
     async quiz(q, opts, info) {
       window.__info = info.o;
       for (;;) {
-        ctl.innerHTML = `<p class="say1" style="margin:0 0 12px">${esc(q)}</p><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}<button class="lk" style="background:none;min-height:44px" data-a="re">請他再說一次</button></div>`;
-        const a = await choose(root);
+        setFoot(`<div class="turn"><small>聽懂了嗎？</small><p>${esc(q)}</p></div><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div><button class="lk" data-a="re">再聽一次</button>`);
+        const a = await choose(d);
         if (a === null) return null;
-        if (a === 're') {
-          if (!quiet()) {                                                  // 要自己開口請對方再說一次
-            const r = RESCUE()[0]?.s;
-            ctl.innerHTML = `${r ? `<div class="help" style="margin:0 0 14px">${lineOf(r)}</div>` : ''}<div class="lrow"><span></span>${lamp()}<span></span></div>`;
-            const v = await hear(root);
-            if (!alive() || v.gone) return null;
-            if (v.alts?.length) { words++; hd.innerHTML = `<b>${esc(v.alts[0])}</b>`; }
-          }
-          if (await ui.npc(info, {}) === false) return null;
-          continue;
-        }
+        if (a === 're') { await speak(info, { v: 0, box: last?.[1] }); if (!alive()) return null; continue; }
         const ok = opts[a] === info.o;
-        $$('.opts button', ctl).forEach((b, i) => { if (opts[i] === info.o) b.classList.add('yes'); else if (+a === i) b.classList.add('nope'); });
-        if (!ok) sub.innerHTML = lineOf(info);
-        await wait(ok ? 650 : 2200);
-        ctl.innerHTML = '';
+        last?.[1].classList.remove('cov');
+        $$('.opts button', foot).forEach((b, i) => { if (opts[i] === info.o) b.classList.add('yes'); else if (+a === i) b.classList.add('nope'); });
+        await wait(ok ? 800 : 2000);
         return alive() ? opts[a] : null;
       }
     },
   };
   (async () => {
-    sub.innerHTML = `<p class="say1">${esc(l.sim.open)}</p>`;
-    ctl.innerHTML = `<div class="stack"><button class="cta" data-a="start">開始</button></div>`;
-    if (await choose(root) === null) return;
-    sub.innerHTML = '';
+    setFoot('<div class="stack"><button class="cta" data-a="start">開始</button></div>');
+    if (await choose(d) === null) return;
     const out = await run(l, lang, ui, steps);
     if (!out || !alive()) return;
     lv.tries = (lv.tries || 0) + 1;
-    const newly = out.pass && !lv.pass;
-    if (out.pass) lv.pass = Date.now();
-    lv.last = { ok: out.log.filter(r => r.ok).length, n: out.log.length };
-    if (out.pass) l.say.forEach((_, i) => plant(`s:${no}:${i}`));
+    lv.end ||= Date.now();
+    (lv.p ||= {}).sim = Date.now();
+    const clean = out.pass && !peeked, newly = clean && !lv.pass;           // 沒看字、沒看答案就辦成：招牌亮
+    if (clean) lv.pass = Date.now();
+    l.say.forEach((_, i) => plant(`s:${no}:${i}`));
     out.log.forEach(r => { if (r.npc) { plant(`t:${no}:${r.id}`); if (!r.ok || r.help >= 2) grade(`t:${no}:${r.id}`, 0); } });
     save();
-    go('result', { no, out, words, newly }, { replace: true });
+    bar.style.width = '100%';
+    setFoot('<div class="stack"><button class="cta" data-a="end">講完了，看結果</button></div>');
+    if (await choose(d) === null) return;
+    go('result', { no, out, words, newly, clean }, { replace: true });
   })();
-  return () => { glow(0); };
 });
 
-view('result', (root, { no, out, words, newly, fixed }) => {
-  const l = C().by[no], bad = out.log.filter(r => !r.ok), t3 = three(out.log);
-  const msg = out.pass ? `事情都辦成了，<span class="nb">你開口講了 ${words} 次</span>${out.repairs ? `，<span class="nb">還用求救句問了 ${out.repairs} 次</span>` : ''}。`
-    : bad.length ? `有 ${bad.length} 件沒辦成。` : '事情辦成了，不過中間看了答案。不看答案再辦成一次，招牌就亮。';
-  // 第一顆是最該做的：有講不順的先練熟；辦成了就去下一塊
-  const nx = nextNo(no), acts = [];
-  if (t3.length && !fixed) acts.push(['fix', `把${t3.length === 1 ? '這句' : `這 ${t3.length} 句`}講熟`]);
-  if (out.pass && nx) acts.push(['next', `下一塊：${C().by[nx].title}`]);
-  acts.push(['more', '再上場一次']);
-  acts.push(out.pass ? ['home', '回街上'] : ['learn', '看這關的句子']);
-  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('x')}</button><h1></h1><span class="ic"></span></div>
-    <div class="res">${board(l, out.pass ? `lit${newly ? ' turn' : ''}` : 'half')}<h1>${out.pass ? (newly ? '招牌亮了' : '又辦成一次') : bad.length ? '差一點' : '快亮了'}</h1><p>${msg}</p></div>
-    ${bad.length ? `<div class="card">${bad.map(r => `<div class="talkline"><small>${esc(r.want || r.cue || '')}</small><p>${r.quiz && r.info && r.quiz !== r.info.o ? `對方說的是「${esc(r.info.o)}」，你選了「${esc(r.quiz)}」。` : `對方聽成「${esc(r.a?.zh?.replace(/。$/, '') || '')}」。`}</p></div>`).join('')}</div>` : ''}
-    ${t3.length ? `<h2 class="sec">${t3.length === 1 ? '這句' : `這 ${t3.length} 句`}再講一次</h2>${t3.map(r => `<div class="it">${lineOf(r.right)}${btns(r.right)}</div>`).join('')}` : ''}
-    <div class="stack" style="margin-top:24px">${acts.map(([k, t], i) => `<button class="${i ? i > 1 ? 'lk' : 'sub' : 'cta'}" style="text-align:center" data-a="${k}">${esc(t)}</button>`).join('')}</div>
-    <details style="margin-top:14px"><summary>剛剛的對話</summary>${out.log.map(r => `${r.npc ? `<div class="talkline">${lineOf(r.npc)}${btns(r.npc)}</div>` : ''}<div class="talkline me"><small>${r.heard ? `你說的，手機聽成「${esc(r.heard)}」` : '你'}</small>${lineOf(r.a)}</div>${r.reply ? `<div class="talkline">${lineOf(r.reply)}</div>` : ''}${r.info ? `<div class="talkline">${lineOf(r.info)}${btns(r.info)}</div>` : ''}`).join('')}</details>`;
+view('result', (root, { no, out, words, newly, clean }) => {
+  const l = C().by[no], bad = out.log.filter(r => !r.ok), t3 = three(out.log), nx = nextNo(no), who = whoOf(l), own = taught(), dict = { ...C().common, ...l.word };
+  const row = x => `<div class="it hl">${chipsHtml(chips(st().lang, x, own, dict))}<div class="itb"><p>${esc(x.zh)}</p>${btns(x)}</div></div>`;
+  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('x')}</button><span></span><span class="ic"></span></div>
+    <div class="res">${board(l, clean ? `lit${newly ? ' turn' : ''}` : 'half')}<h1>${clean ? '招牌亮了' : bad.length ? '講完了，有地方弄錯' : '事情辦成了'}</h1>
+    <p>${clean ? '不看字、不看答案，整件事自己講完。' : bad.length ? `有 ${bad.length} 件跟他要的不一樣，看一下下面。` : words ? `你開口講了 ${words} 次。` : ''}</p></div>
+    ${bad.length ? `<div class="card">${bad.map(r => `<p class="badl"><small>${esc(r.want || r.cue || '')}</small>${r.quiz && r.info && r.quiz !== r.info.o ? `${esc(who)}說的是「${esc(r.info.o)}」，你選了「${esc(r.quiz)}」。` : `${esc(who)}聽成「${esc(r.a?.zh?.replace(/。$/, '') || '')}」。`}</p>`).join('')}</div>` : ''}
+    ${t3.length ? `<h2 class="sec">剛剛比較卡的</h2><div class="mine">${t3.map(r => row(r.right)).join('')}</div>` : ''}
+    <div class="stack" style="margin-top:24px">${clean || bad.length ? '' : `<button class="cta" data-a="hard">挑戰：把字藏起來再講一次</button>`}${bad.length ? '<button class="cta" data-a="more">再講一次</button>' : ''}${nx ? `<button class="${clean ? 'cta' : 'sub'}" data-a="next">下一個場合：${esc(C().by[nx].title)}</button>` : ''}<button class="lk" data-a="home">今天先到這裡</button></div>
+    <details style="margin-top:14px"><summary>剛剛講了什麼</summary><div class="chat flat">${out.log.map(r => [r.npc && ['npc', r.npc], ['me', r.a], r.reply && ['npc', r.reply], r.info && ['npc', r.info]].filter(Boolean).map(([w, x]) => `<div class="bub ${w} hl">${chipsHtml(chips(st().lang, x, own, dict))}<p class="mean sm">${esc(x.zh)}</p>${btns(x)}</div>`).join('')).join('')}</div></details>`;
   if (newly) play('sfx/on.mp3').catch(() => {});
   (async () => {
     const a = await choose(root);
     if (a === 'more') go('sim', { no }, { replace: true });
-    else if (a === 'learn') go('learn', { no }, { replace: true });
-    else if (a === 'home') go('street');
+    else if (a === 'hard') { st().set.sub = false; save(); go('sim', { no }, { replace: true }); } else if (a === 'home') go('home');
     else if (a === 'next') go('level', { no: nx }, { replace: true });
-    else if (a === 'fix') go('fix', { no, out, words, items: t3.map(r => ({ x: { ...r.right, cue: r.want || r.cue || r.right.zh }, p: r.right.p })) }, { replace: true });
-  })();
-});
-view('fix', (root, { no, out, words, items }) => {
-  (async () => {
-    for (let i = 0; i < items.length; i++) if (await askSay(root, items[i].x, items[i].p, { l: C().by[no], bar: 100 * i / items.length }) === null) return;
-    go('result', { no, out, words, fixed: true }, { replace: true });
   })();
 });

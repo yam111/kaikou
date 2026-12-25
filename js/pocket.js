@@ -1,11 +1,10 @@
-// 隨身：查一句、求救句、聽數字、五十音、我的句子。
-import { $, $$, C, ico, btns, lineOf, speak, esc, url, hush, toast } from './ui.js';
+// 查句子：查一句、聽不懂時講的、聽數字、五十音、身邊的東西、收藏。
+import { $, C, ico, btns, lineOf, speak, esc, url, hush, head, sid, choose } from './ui.js';
 import { st, my } from './store.js';
 import { play, preload } from './voice.js';
 import { bare, rubyHtml } from './text.js';
 import { kanaOf, plain } from './match.js';
-import { view, go, back } from './nav.js';
-import { head, sid, choose } from './practice.js';
+import { view, go } from './nav.js';
 
 const showBtn = `<button data-show aria-label="放大給對方看">${ico('big')}</button>`;
 const SHOW = new Map(); let n = 0;
@@ -27,6 +26,7 @@ function index() {
   if (IDX[L]) return IDX[L];
   const seen = new Set(), out = [];
   const add = (x, id, l, more = '') => { const k = bare(L, x.t); if (seen.has(k)) return; seen.add(k); out.push({ x, id, s: `${x.zh} ${x.cue || ''} ${l.title} ${more} ${k} ${L === 'ja' ? kanaOf(x.t) + ' ' + (x.r || '') : ''}`.toLowerCase() }); };
+  C().zero.forEach(l => l.steps.filter(x => ['join', 'swap', 'recall'].includes(x.k)).forEach(x => add(x, '', l)));
   C().levels.forEach(l => l.say.forEach((k, i) => k.s.forEach((s, j) => add(s, sid(l, i, j), l, k.use))));
   C().levels.forEach(l => l.sim.turns.forEach(t => t.ans.forEach(a => add(a, '', l))));
   return IDX[L] = out;
@@ -56,7 +56,7 @@ document.addEventListener('click', e => {
 });
 view('things', root => {
   let cat = 'home';
-  const draw = () => { root.innerHTML = head('身邊的東西') + `<div class="chips" style="margin:6px 0 10px">${CAT.map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('')}</div>${C().things.filter(x => x.cat === cat).map(thing).join('')}`; };
+  const draw = () => { root.innerHTML = head('身邊的東西怎麼說') + `<div class="chips" style="margin:6px 0 10px">${CAT.map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('')}</div>${C().things.filter(x => x.cat === cat).map(thing).join('')}`; };
   draw();
   root.onclick = e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; draw(); $('#view').scrollTop = 0; } };
 });
@@ -64,9 +64,9 @@ view('things', root => {
 view('pocket', root => {
   root.classList.add('pk');
   const ja = st().lang === 'ja', mine = my().mine.length;
-  root.innerHTML = `<div class="hd"><h1 class="logo" style="font-size:22px">隨身</h1></div>
+  root.innerHTML = `<div class="hd"><h1 class="logo sm">查句子</h1></div>
     <input class="find" type="search" placeholder="想講什麼？例：洗手間、刷卡" enterkeyhint="search" autocomplete="off" style="margin-top:12px">
-    <div class="tiles"><button data-to="rescue"><b>求救句</b><small>聽不懂、講不出來時用</small></button><button data-to="nums"><b>聽數字</b><small>價錢、時間、幾號</small></button>${ja ? '<button data-to="kana"><b>五十音</b><small>點一個就念給你聽</small></button><button data-to="things"><b>身邊的東西</b><small>看得到的東西，日文怎麼說</small></button>' : ''}<button data-to="mine"><b>我的句子</b><small>${mine ? `收了 ${mine} 句` : '在句子旁邊點星星就會收進來'}</small></button></div>
+    <div class="tiles"><button data-to="rescue"><b>聽不懂時講這幾句</b><small>請對方再說一次、慢一點</small></button><button data-to="nums"><b>練習聽數字</b><small>價錢、時間、幾號</small></button>${ja ? '<button data-to="kana"><b>五十音表</b><small>點一個就念給你聽</small></button><button data-to="things"><b>身邊的東西怎麼說</b><small>看得到、摸得到的 581 樣</small></button>' : ''}<button data-to="mine"><b>收藏的句子</b><small>${mine ? `收了 ${mine} 句` : '在句子旁邊點星星就會收進來'}</small></button></div>
     <div class="out"></div>`;
   const f = $('.find', root), out = $('.out', root);
   f.oninput = () => {
@@ -80,12 +80,12 @@ view('pocket', root => {
 view('rescue', root => {
   root.classList.add('pk');
   const by = C().by;
-  root.innerHTML = head('求救句') + [1, 2, 3].filter(no => by[no]).map(no => by[no].say.map((k, i) => `<h2 class="sec">${esc(k.use)}</h2>${k.s.slice(0, 4).map((s, j) => item(s, sid(by[no], i, j))).join('')}`).join('')).join('');
+  root.innerHTML = head('聽不懂時講這幾句') + [1, 2, 3].filter(no => by[no]).map(no => by[no].say.map((k, i) => `<h2 class="sec">${esc(k.use)}</h2>${k.s.slice(0, 4).map((s, j) => item(s, sid(by[no], i, j))).join('')}`).join('')).join('');
 });
 view('mine', root => {
   root.classList.add('pk');
   const ls = my().mine.map(id => { const [no, k, i] = id.split(':'); return [id, C().by[no]?.say[k]?.s[i]]; }).filter(x => x[1]);
-  root.innerHTML = head('我的句子') + (ls.length ? ls.map(([id, s]) => item(s, id)).join('') : `<p class="empty">還沒有收藏的句子。<br>練習時點句子旁邊的星星，就會收在這裡。</p>`);
+  root.innerHTML = head('收藏的句子') + (ls.length ? ls.map(([id, s]) => item(s, id)).join('') : `<p class="empty">還沒有收藏的句子。<br>上課時點句子旁邊的星星，就會收在這裡。</p>`);
 });
 
 // ---------- 聽數字 ----------
@@ -95,7 +95,7 @@ const showNum = (x, v) => x.f === 'd' ? v.replace('/', ' / ') : x.f || !v ? v : 
 view('nums', root => {
   const all = C().num || [], kinds = [...new Set(all.map(x => x.k))];
   const menu = async () => {
-    root.innerHTML = head('聽數字') + `<div class="stack" style="margin-top:20px">${kinds.map(k => `<button class="sub" style="min-height:64px" data-a="${esc(k)}">${esc(k)}</button>`).join('')}<button class="sub" style="min-height:64px" data-a="*">全部混著來</button></div>`;
+    root.innerHTML = head('練習聽數字') + `<div class="stack" style="margin-top:20px">${kinds.map(k => `<button class="sub" style="min-height:64px" data-a="${esc(k)}">${esc(k)}</button>`).join('')}<button class="sub" style="min-height:64px" data-a="*">全部混著來</button></div>`;
     const a = await choose(root);
     if (a) round(a);
   };
@@ -140,7 +140,7 @@ view('nums', root => {
       preload(q.slice(i, i + 3).map(y => url(y.a[0])));
     }
     root.classList.remove('full');
-    root.innerHTML = head('聽數字') + `<div class="res" style="padding-top:60px"><h1>${ok === total ? `${total} 個全聽對` : `${total} 個聽對 ${ok} 個`}</h1><p>${ok === total ? '第一次就全對。' : '沒聽對的，等一下還會再混進來。'}</p></div><div class="stack" style="margin-top:30px"><button class="cta" data-a="1">再來一輪</button><button class="lk" style="text-align:center" data-a="0">換一種</button></div>`;
+    root.innerHTML = head('練習聽數字') + `<div class="res" style="padding-top:60px"><h1>${ok === total ? `${total} 個全聽對` : `${total} 個聽對 ${ok} 個`}</h1><p>${ok === total ? '第一次就全對。' : '沒聽對的，等一下還會再混進來。'}</p></div><div class="stack" style="margin-top:30px"><button class="cta" data-a="1">再來一輪</button><button class="lk" style="text-align:center" data-a="0">換一種</button></div>`;
     const a = await choose(root);
     if (a === '1') round(kind); else if (a === '0') menu();
   };

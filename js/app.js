@@ -1,48 +1,64 @@
-// 開口：招牌街（首頁）、一關的首頁、設定、分頁。
-import { $, $$, C, course, ico, sheet, closeSheet, toast, esc, setBody, urls, canHear, board, state, nextNo } from './ui.js';
-import { st, my, save, level, today, backup, restore } from './store.js';
-import { preload } from './voice.js';
+// 開口：第一次打開、首頁、設定、分頁。
+import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo } from './ui.js';
+import { st, my, save, today, backup, restore } from './store.js';
 import { view, go, back, whenShown, redraw, TABS } from './nav.js';
-import { dueItems, head } from './practice.js';
+import { dueItems } from './path.js';
 import './stage.js';
 import './pocket.js';
 
-// ---------- 招牌街 ----------
-view('street', root => {
-  const d = C(), nos = d.levels.map(l => l.no), lit = nos.filter(n => state(n) === 'on').length, ms = st().talk[today()] || 0, nx = nextNo(), nl = d.by[nx], rv = dueItems().length;
-  const min = ms / 60000, talk = ms < 60000 ? [Math.round(ms / 1000), '秒'] : [min < 10 ? Math.round(min * 10) / 10 : Math.round(min), '分鐘'], fresh = !Object.keys(my().lv).length;
+// ---------- 第一次打開：只問一件事 ----------
+const FIRST = { ja: '不好意思，拉麵，麻煩你', en: '不好意思，可以給我一杯咖啡嗎' };
+view('hello', root => {
+  root.classList.add('full', 'hello');
+  root.innerHTML = `<div class="hi"><div class="kou"></div><h1>開口</h1><p>一句都不會也沒關係。<br>從第一句開始，學到能跟外國人講話。</p></div>
+    <div class="pick2"><p class="q">先學哪一個？</p>
+      ${[['ja', '日文'], ['en', '英文']].map(([k, t]) => `<button data-l="${k}"><span><b>${t}</b><small>第一課就會講「${FIRST[k]}」</small></span>${ico('next')}</button>`).join('')}
+      <p class="fine">兩個都能學，之後隨時可以換。</p></div>`;
+  root.onclick = async e => {
+    const b = e.target.closest('[data-l]');
+    if (!b) return;
+    st().lang = b.dataset.l;
+    st().seen.hi = 1;
+    save();
+    await course();
+    go('home');
+    const z = nextZero();
+    if (z && z.no === C().zero[0].no) go('lesson', { no: z.no });
+  };
+});
+
+// ---------- 首頁：現在該上的那一課，再來是全部的課 ----------
+const GPIC = { 聽不懂怎麼辦: 'lifebuoy', 認識人: 'hand-waving', 吃喝: 'bowl-food', 買東西: 'shopping-bag', 移動: 'train', 住宿和機場: 'bed', 身體: 'first-aid', 約人: 'phone', 聊天: 'chats-circle' };
+view('home', root => {
+  const d = C(), z = nextZero(), zs = d.zero, ends = zs.filter(l => my().lv[l.no]?.end).length, nx = z ? null : d.by[nextNo()], rv = Math.min(dueItems().length, 12), can = Object.keys(my().item).filter(i => i[0] === 'z').length;
+  const mid = z && my().lv[z.no]?.at > 1;
+  const hero = z ? `<section class="hero"><div class="pic">${pic(z.pic)}</div><small>${ends ? '接著上' : '從這裡開始'}　第 ${z.no - 100} 課</small><h2>${esc(z.title)}</h2><p>學會講「${esc(z.can)}」</p><button class="cta" data-z="${z.no}">${mid ? '接著上次上' : '開始上課'}</button></section>`
+    : nx ? `<section class="hero"><div class="pic">${pic('storefront')}</div><small>下一個場合</small><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p><button class="cta" data-no="${nx.no}">開始</button></section>` : '';
   root.innerHTML = `<header class="hd"><h1 class="logo">開<i class="kou" role="img" aria-label="口"></i></h1>
       <div class="seg"><button data-lang="ja" aria-pressed="${st().lang === 'ja'}">日文</button><button data-lang="en" aria-pressed="${st().lang === 'en'}">英文</button></div>
       <button class="ic" data-set-open aria-label="設定">${ico('gear')}</button></header>
-    <div class="now"><span><b>${lit}</b>/ ${nos.length} 塊招牌亮了</span><span>今天開口 <b>${talk[0]}</b>${talk[1]}</span></div>
-    ${rv ? `<button class="next" data-tab="review"><span><b>複習 ${rv} 個句型</b>換沒考過的句子</span>${ico('next')}</button>` : ''}
-    ${nl ? `<button class="next" data-no="${nx}"><span><b>${esc(nl.title)}</b>${fresh ? '從這裡開始，也可以挑你想去的' : state(nx) === 'half' ? '還差一次辦成' : '下一塊'}</span>${ico('next')}</button>` : ''}
-    ${d.groups.map(g => { const ls = g.nos.map(n => d.by[n]).filter(Boolean); if (!ls.length) return ''; return `<section class="blk"><h2>${esc(g.name)}<i>${ls.filter(l => state(l.no) === 'on').length}/${ls.length}</i></h2><div class="wall">${ls.map(l => `<button class="sg ${state(l.no)}${l.sg?.v ? ' v' : ''}${l.no === nx ? ' nx' : ''}" data-no="${l.no}" style="--sc:${l.sg?.c || '#1b1812'}"><span class="bd"><b class="${l.sg?.f || ''}" lang="${st().lang}"${l.sg?.s ? ` style="font-size:${l.sg.s}px"` : ''}>${esc(l.sign)}</b></span><span class="cap"><i>${l.no}</i>${esc(l.title)}</span></button>`).join('')}</div></section>`; }).join('')}`;
+    ${hero}
+    ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>先複習 ${rv} 句</b><small>之前上過的，快忘了</small></span>${ico('next')}</button>` : ''}
+    <h2 class="sec">從零開始<i>${ends ? `上完 ${ends} 課` : ''}${can ? `，會講 ${can} 句` : `${zs.length} 課`}</i></h2>
+    <div class="path">${zs.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no - 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>
+    <h2 class="sec">真的會遇到的場合<i>${d.levels.length} 個</i></h2>
+    <p class="secp">上完「從零開始」再來最順。急著用也可以直接挑。</p>
+    <div class="grp">${d.groups.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}">${pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
   root.onclick = async e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.no) go('level', { no: +b.dataset.no });
+    if (b.dataset.z) go('lesson', { no: +b.dataset.z });
+    else if (b.dataset.no) go('level', { no: +b.dataset.no });
+    else if (b.dataset.g) go('group', { i: +b.dataset.g });
     else if (b.dataset.tab) go(b.dataset.tab);
     else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); redraw(); $('#view').scrollTop = 0; } else if (b.hasAttribute('data-set-open')) settings();
   };
 });
-
-// ---------- 一關的首頁 ----------
-view('level', (root, { no }) => {
-  const l = C().by[no], v = my().lv[no] || {}, s = state(no), n = l.say.reduce((a, k) => a + k.s.length, 0), done = v.done?.length || 0;
-  const row = (go_, t, sub, em, ok) => `<button data-to="${go_}" class="${ok ? 'ok' : ''}"><span><b>${t}</b><small>${sub}</small></span><em>${em}</em></button>`;
-  const first = !v.seen && !v.tries;
-  root.innerHTML = head('') + `<div class="top">${board(l, s === 'on' ? 'lit' : s)}<h1 class="ttl">${esc(l.title)}</h1><p class="scn">${esc(l.scene)}</p></div>
-    <p class="goal">${esc(l.goal)}</p>
-    <div class="stack"><button class="cta" data-to="${first || done ? 'sim' : 'drill'}">${first ? '直接上場試試' : done ? '上場' : '換著講'}</button>${first ? '<button class="sub" data-to="learn">先看這關的句子</button>' : ''}</div>
-    <div class="steps">
-      ${row('learn', '拿骨架', l.say.map(k => esc(k.title)).join('、'), v.seen ? '看過' : `${l.say.length} 個`, v.seen)}
-      ${row('drill', '換著講', '看情境馬上開口，講完才對答案', done ? `${done}/${n}` : `${n} 句`, done >= n)}
-      ${row('hear', '聽懂對方', '對方用真的速度講，聽懂他要什麼', v.hear ? '聽過' : `${l.hear.length} 句`, v.hear)}
-      ${row('sim', '上場', '順序和任務每次都不一樣', v.pass ? '辦成了' : v.last ? `${v.last.ok}/${v.last.n}` : '', v.pass)}
-    </div>`;
-  root.onclick = e => { const b = e.target.closest('[data-to]'); if (b) go(b.dataset.to, { no }); };
-  if ('caches' in window) setTimeout(() => { if (root.isConnected) preload(urls(l).slice(0, 40)); }, 400);
+view('group', (root, { i }) => {
+  const g = C().groups[i];
+  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>${esc(g.name)}</h1><span class="ic"></span></div>
+    <div class="path scn2">${g.nos.map(n => C().by[n]).filter(Boolean).map(l => `<button data-no="${l.no}" class="${state(l.no) === 'on' ? 'ok' : state(l.no) === 'half' ? 'now' : ''}"><i>${state(l.no) === 'on' ? ico('ok') : ''}</i><span><b>${esc(l.title)}</b><small>${esc(l.goal)}</small></span>${lit(l.no) ? '<em class="kou on"></em>' : ''}</button>`).join('')}</div>`;
+  root.onclick = e => { const b = e.target.closest('[data-no]'); if (b) go('level', { no: +b.dataset.no }); };
 });
 
 // ---------- 設定 ----------
@@ -50,13 +66,14 @@ function settings() {
   const s = st().set, ja = st().lang === 'ja';
   const row = (k, t, sub) => `<button class="set" role="switch" aria-checked="${!!s[k]}" data-k="${k}"><span>${t}<small>${sub}</small></span><i class="tg"></i></button>`;
   sheet(`<h2>設定</h2>
-    ${ja ? row('kana', '漢字上面標假名', '關掉可以逼自己認漢字的念法') + row('roma', '羅馬拼音', '會看假名之後就關掉') : ''}
-    ${row('auto', '自動往下走', '對方講完就開始聽你講；講得清楚就自動下一句')}
-    ${row('quiet', '不方便出聲', canHear() ? '在外面不能講話時，改用點的' : '這個瀏覽器不能聽你講話，只能用點的')}
-    <div class="set"><span>說話速度<small>對方和示範句都會變</small></span><span class="seg">${[[.85, '慢'], [1, '正常'], [1.15, '快']].map(([v, t]) => `<button data-rate="${v}" aria-pressed="${s.rate === v}">${t}</button>`).join('')}</span></div>
+    ${row('quiet', '現在不方便出聲', canHear() ? '不用麥克風，在心裡念，自己對答案' : '這個瀏覽器不能聽你講話，只能用這個方式')}
+    ${row('hands', '麥克風自動打開', '不用每次都按，示範念完就換你講')}
+    ${ja ? row('zi', '上課順便認字', '每課認幾個剛剛講過的字') + row('roma', '顯示羅馬拼音', '日文下面的英文字母。會看假名之後可以關掉') + row('kana', '漢字上面標假名', '關掉可以逼自己認漢字的念法') : ''}
+    ${row('sub', '對話時顯示文字', '在各個場合跟對方講話時，把他說的話寫出來')}
+    <div class="set"><span>說話速度<small>示範和對方都會變</small></span><span class="seg">${[[.85, '慢'], [1, '正常'], [1.15, '快']].map(([v, t]) => `<button data-rate="${v}" aria-pressed="${s.rate === v}">${t}</button>`).join('')}</span></div>
     <div class="two" style="margin-top:18px"><button class="sub" data-bk>備份進度</button><button class="sub" data-rs>還原進度</button></div>
     <input type="file" accept=".json,application/json" hidden>
-    <p class="src">你講的話由手機內建的聽寫轉成文字，錄音不會存下來。進度只存在這支手機。<br>例句選自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR），<a href="credits.html" target="_blank">作者名單</a>。招牌字型是 Google Fonts 的開放授權字型。</p>
+    <p class="src">你講的話由手機內建的聽寫轉成文字，錄音不會存下來。進度只存在這支手機。<br>例句選自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR），<a href="credits.html" target="_blank">作者名單</a>。招牌字型是 Google Fonts 的開放授權字型，圖示是 Phosphor Icons。</p>
     <div class="stack" style="margin-top:14px"><button class="lk" style="text-align:center" data-close>關閉</button></div>`, () => { setBody(); redraw(); });
   const sh = $('#sheet'), f = $('input[type=file]', sh);
   sh.onclick = async e => {
@@ -70,13 +87,13 @@ function settings() {
   f.onchange = async () => { try { restore(await f.files[0].text()); await course(); closeSheet(); toast('進度還原好了'); } catch (x) { toast('這個檔案不是開口的備份'); } };
 }
 $('#shade').onclick = closeSheet;
-document.addEventListener('click', e => { if (e.target.closest('#sheet [data-close]')) closeSheet(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-back]')) back(); });
 
 // ---------- 分頁 ----------
 whenShown(n => {
   const nav = $('#nav'), on = TABS.includes(n), rv = on ? dueItems().length : 0;
   nav.hidden = !on;
-  if (on) nav.innerHTML = [['street', '街上', 'street'], ['review', '複習', 'again'], ['pocket', '隨身', 'pocket']].map(([k, t, i]) => `<button data-n="${k}"${k === n ? ' aria-current="page"' : ''}>${ico(i)}${t}${k === 'review' && rv ? `<em>${rv}</em>` : ''}</button>`).join('');
+  if (on) nav.innerHTML = [['home', '上課', 'home'], ['review', '複習', 'again'], ['pocket', '查句子', 'pocket']].map(([k, t, i]) => `<button data-n="${k}"${k === n ? ' aria-current="page"' : ''}>${ico(i)}${t}${k === 'review' && rv ? `<em>${rv}</em>` : ''}</button>`).join('');
 });
 $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.dataset.n); };
 
@@ -84,8 +101,7 @@ $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.d
 (async () => {
   setBody();
   try { await course(); } catch (e) { $('#view').innerHTML = `<div class="pg"><p class="empty">課程沒有下載下來。<br>連上網路再打開一次。</p></div>`; return; }
-  go('street');
+  go(st().seen.hi ? 'home' : 'hello', {}, { replace: true });
   if ('serviceWorker' in navigator && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(() => {});
-  if (window.__ready) window.__ready();
 })();
 window.kk = { go, back, st, my, C };                                       // 自動測試用
