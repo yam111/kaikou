@@ -94,7 +94,7 @@ export function reviewStep(id) {
     const it = my().item[id] || {}, used = it.u || [], known = knownSet(), S = sk.s.map((s, i) => ({ s, i })), seen = S.slice().sort((a, b) => size(a.s) - size(b.s)).slice(0, 5);
     seen.forEach(x => chips(lang(), x.s, own, dict).forEach(c => known.add(c.k)));
     const left = S.filter(x => !used.includes(x.i)), x = shuffle(left.length ? left : S)[0], nu = chips(lang(), x.s, own, dict).filter(c => !known.has(c.k)).map(c => c.k);
-    return { ...x.s, k: 'recall', rid: id, own, dict, use: x.i, left: left.length, ...(nu.length ? { hint: 1, show: nu, tag: '換一塊，自己講講看' } : {}) };
+    return { ...x.s, k: 'recall', rid: id, own, dict, use: x.i, left: left.length, ...(nu.length ? { hint: 1, show: nu, tag: '換一個詞，自己講講看' } : {}) };
   }
   const t = l.sim.turns.find(x => x.id === key);
   if (!t || !t.npc.length) return null;

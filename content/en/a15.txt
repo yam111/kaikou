@@ -2,6 +2,7 @@
 @title 講昨天做了什麼
 @pic calendar-check
 @can 我昨天去了海邊，吃了披薩。
+@win 成功！你把昨天的事講給艾瑪聽了
 @who 艾瑪
 @voice us-f
 

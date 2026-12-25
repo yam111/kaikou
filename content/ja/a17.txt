@@ -2,6 +2,7 @@
 @title 請對方幫忙
 @pic hand-heart
 @can 不好意思，請寫在這裡。
+@win 成功！地圖拿到了
 @who 路人
 @voice m
 

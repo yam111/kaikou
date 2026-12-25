@@ -1,5 +1,5 @@
 // 上課的頁面：從零開始的一課、一個場合、複習。
-import { $, C, ico, pic, board, btns, esc, choose, head, state, lit, nextZero, taught } from './ui.js';
+import { $, C, ico, pic, board, btns, esc, choose, head, state, lit, nextZero, taught, setBody } from './ui.js';
 import { st, my, level, save, plant, grade, due } from './store.js';
 import { view, go, back } from './nav.js';
 import { chips, chipsHtml } from './text.js';
@@ -26,7 +26,7 @@ view('lesson', (root, { no }) => {
     const steps = zeroSteps(l);
     if (a === 'test') return test();
     if (!st().seen.how) {                                                  // 第一次：先講清楚怎麼上課
-      root.innerHTML = X + page('怎麼上課', `<ul class="how"><li>${pic('ear')}<span><b>先聽</b>一次只教一小塊</span></li><li>${pic('microphone')}<span><b>按麥克風，跟著念</b>手機會聽你念得對不對</span></li><li>${pic('puzzle-piece')}<span><b>拼起來，就是一句話</b>換掉一塊，又是新的一句</span></li></ul><p class="note">第一次按麥克風，手機會問能不能用，請按「允許」。可能會問兩次。</p>`,
+      root.innerHTML = X + page('怎麼上課', `<ul class="how"><li>${pic('ear')}<span><b>先聽</b>一次只教一個詞，聲音開大一點</span></li><li>${pic('microphone')}<span><b>按麥克風，跟著念</b>手機會聽你念得對不對</span></li><li>${pic('puzzle-piece')}<span><b>拼起來，就是一句話</b>換掉一個詞，又是新的一句</span></li></ul>`,
         `<div class="stack"><button class="cta" data-a="ok">知道了</button><button class="lk" data-a="quiet">現在不方便出聲</button></div>`);
       const b = await choose(root);
       if (b === null) return;
@@ -37,7 +37,7 @@ view('lesson', (root, { no }) => {
     const from = a === 'top' || lv.end ? 0 : lv.at || 0;
     // 開頭先複習之前的：到期的挑三句
     const warm = from ? [] : dueItems().filter(id => id[0] === 'z').slice(0, 3).map(reviewStep).filter(Boolean).map(s => ({ ...s, tag: '先複習一下' }));
-    const c = { own, dict: C().dict, who: l.who, slow: true, first: no === 101 && !lv.end, from,
+    const c = { own, dict: C().dict, who: l.who, pic: l.pic, slow: true, first: no === 101 && !lv.end, from,
       at: i => { if (!lv.end && i > warm.length) { lv.at = i - warm.length; save(); } },
       done: (s, r) => { if (s.rid && !s.redo && s.k === 'recall' && my().item[s.rid]) grade(s.rid, r === 'ok' ? 2 : 0); } };
     if (await runSteps(root, [...warm, ...steps], c) === null) return;
@@ -49,7 +49,8 @@ view('lesson', (root, { no }) => {
     delete lv.at;
     zeroSents(l).forEach((_, i) => plant(`z:${no}:${i}`));
     save();
-    const nx = nextZero(), S = [...new Map(zeroSents(l).map(s => [s.t, s])).values()];
+    setBody();
+    const nx = nextZero(), S0 = [...new Map(zeroSents(l).map(s => [s.t, s])).values()], top = S0.reduce((a, b) => b.t.length > a.t.length ? b : a), S = [top, ...S0.filter(s => s !== top)];      // 最完整的那句放最上面
     root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${skip ? '這課過關' : `第 ${n} 課上完了`}</h1><p>你現在會講這 ${S.length} 句${NAME()}</p></div><div class="mine">${S.map(sayBtn).join('')}</div>
       <div class="foot stick"><div class="stack"><button class="cta" data-a="next">${nx ? `下一課：${esc(nx.title)}` : '去看真的會遇到的場合'}</button><button class="lk" data-a="home">今天先到這裡</button></div></div></div>`;
     choose(root).then(a => { if (a === 'next' && nx) go('lesson', { no: nx.no }, { replace: true }); else if (a) go('home'); });
@@ -89,7 +90,7 @@ view('part', (root, { no, p, more }) => {
     root.classList.add('full', 'ls');
     const c = { own: taught(999, l.word), dict: C().common, who: whoOf(l) };
     if (!more) {
-      root.innerHTML = X + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一塊，就會講好幾句。`}</p>`, `<div class="stack"><button class="cta" data-a="go">開始</button></div>`);
+      root.innerHTML = X + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>`, `<div class="stack"><button class="cta" data-a="go">開始</button></div>`);
       if (await choose(root) === null) return;
     }
     const steps = k < 0 ? hearSteps(l) : frameSteps(l, k, more);

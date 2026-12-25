@@ -6,6 +6,7 @@ import { view, go } from './nav.js';
 import { chips, chipsHtml } from './text.js';
 import { plan, run, three } from './sim.js';
 import { whoOf } from './steps.js';
+import { romaOf } from './match.js';
 
 view('sim', (root, { no }) => {
   const l = C().by[no], lang = st().lang, lv = level(no), who = whoOf(l), own = taught(999, l.word), dict = C().common;
@@ -48,8 +49,8 @@ view('sim', (root, { no }) => {
     // 換他講
     async listen(step, { tries } = {}) {
       if (!alive()) return { type: 'quit' };
-      const task = step.want?.zh || step.t.cue || '回一句', heard = cur.heard ? `對方聽成「${esc(cur.heard)}」，再講一次` : '';
-      const turn = `<div class="turn"><small>換你講</small><p>${esc(task)}</p></div>`;
+      const task = step.want?.zh || step.t.cue || '回一句', got = !cur.heard ? '' : lang === 'ja' ? romaOf(cur.heard, C().kana) : cur.heard, heard = got ? `手機聽到的是 <b>${esc(got)}</b>` : '';
+      const turn = `<div class="turn${cur.heard ? ' bad' : ''}"><small>${cur.heard ? `${esc(who)}沒聽懂，再講一次` : '換你講'}</small><p>${esc(task)}</p></div>`;
       if (quiet()) {                                                       // 不方便出聲：用點的
         const opts = [...step.t.ans].sort(() => Math.random() - .5);
         setFoot(`${turn}<div class="opts">${opts.map(a => `<button data-o data-a="k:${esc(a.k)}">${lineOf(a, { zh: false })}</button>`).join('')}</div>`);
@@ -61,10 +62,12 @@ view('sim', (root, { no }) => {
         return alive() ? { type: 'key', k: x.k } : { type: 'quit' };
       }
       const help = cur.hint ? `<div class="hintbox hl">${chipsHtml(cs(cur.ans), { mask: cur.hint >= 2 ? null : 'all' })}</div>` : '';
-      setFoot(`${turn}${help}<p class="heard">${heard}</p><div class="lrow"><span>${last ? '<button class="lk" data-a="re">再聽一次</button>' : ''}</span>${lamp('按一下，開口講')}<span>${cur.hint < 2 ? `<button class="lk" data-a="stuck">${cur.hint ? '看答案' : '提示'}</button>` : ''}</span></div>`);
-      if (cur.fresh) { cur.fresh = false; speak(cur.ans, { v: 0, box: $('.hintbox', d) }); }
+      setFoot(`${turn}${help}<p class="heard">${heard}</p><div class="lrow"><span>${last ? '<button class="lk" data-a="re">再聽對方說</button>' : ''}</span>${lamp('按一下，開口講')}<span>${cur.hint < 2 ? `<button class="lk" data-a="stuck">${cur.hint ? '看答案' : '提示'}</button>` : ''}</span></div>`);
+      let ready = cur.fresh ? speak(cur.ans, { v: 0, box: $('.hintbox', d) }) : null;
+      cur.fresh = false;
       for (;;) {
-        const tap = choose(d), q = await Promise.race([hear(d).then(v => ({ v })), tap.then(a => ({ a }))]);
+        const tap = choose(d), q = await Promise.race([hear(d, ready).then(v => ({ v })), tap.then(a => ({ a }))]);
+        ready = null;
         if (!alive()) return { type: 'quit' };
         if ('a' in q) {
           hush();
@@ -86,7 +89,7 @@ view('sim', (root, { no }) => {
     async quiz(q, opts, info) {
       window.__info = info.o;
       for (;;) {
-        setFoot(`<div class="turn"><small>聽懂了嗎？</small><p>${esc(q)}</p></div><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div><button class="lk" data-a="re">再聽一次</button>`);
+        setFoot(`<div class="turn"><small>聽懂了嗎？</small><p>${esc(q)}</p></div><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div><button class="lk" data-a="re">再聽對方說</button>`);
         const a = await choose(d);
         if (a === null) return null;
         if (a === 're') { await speak(info, { v: 0, box: last?.[1] }); if (!alive()) return null; continue; }

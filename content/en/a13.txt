@@ -2,6 +2,7 @@
 @title 聊喜歡什麼
 @pic heart
 @can 我喜歡音樂。你喜歡什麼音樂？
+@win 成功！你們找到共同的興趣了
 @who 艾瑪
 @voice us-f
 

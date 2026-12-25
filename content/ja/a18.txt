@@ -2,6 +2,7 @@
 @title 好吃、好玩、好熱
 @pic smiley
 @can 很好吃！很好玩！
+@win 成功！老闆知道你吃得很開心了
 @who 老闆
 @voice m
 

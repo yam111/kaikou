@@ -2,6 +2,7 @@
 @title 進餐廳
 @pic fork-knife
 @can 我有訂位，我姓林，兩位。
+@win 成功！有位子坐了
 @who 帶位人員
 @voice us-f
 

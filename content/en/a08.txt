@@ -2,6 +2,7 @@
 @title 介紹自己
 @pic hand-waving
 @can 嗨，我是艾力克斯，我從台灣來。
+@win 成功！你用英文介紹完自己了
 @who 艾瑪
 @voice us-f
 

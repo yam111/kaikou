@@ -2,6 +2,7 @@
 @title 幾點開始
 @pic clock
 @can 幾點開始？七點見。
+@win 成功！幾點開始、幾點結束都問到了
 @who 櫃台
 @voice f
 

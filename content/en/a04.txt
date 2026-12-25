@@ -2,6 +2,7 @@
 @title 這個多少錢
 @pic tag
 @can 不好意思，這個多少錢？
+@win 成功！杯子買到了
 @who 店員
 @voice us-f
 

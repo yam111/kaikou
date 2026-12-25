@@ -2,6 +2,7 @@
 @title 問可不可以
 @pic camera
 @can 我可以坐這裡嗎？可以拍照嗎？
+@win 成功！座位、拍照、洗手間都問到了
 @who 店員
 @voice us-m
 

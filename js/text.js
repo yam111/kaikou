@@ -49,23 +49,23 @@ const kanaLen = w => [...w.replace(RUBY, '$2')].filter(c => /[ぁ-んァ-ヶー]
 const sylls = w => Math.max(1, (w.toLowerCase().replace(/e\b/, '').match(/[aeiouy]+/g) || []).length);
 const gap = w => /[、。，．,.？！?!]$/.test(w) ? 1.6 : 0;
 export function chips(lang, x, own = {}, dict = {}) {
-  const ws = x.t.replace(/[<>]/g, '').split(/\s+/).filter(Boolean), out = [];
+  const ws = x.t.replace(/[<>]/g, '').split(/\s+/).filter(Boolean), out = [];      // n：這一格是句子裡的幾個詞
   if (lang === 'ja') {
     const bare_ = k => k.replace(/[-’']/g, ''), look = k => own[k] ?? own[bare_(k)] ?? dict[k] ?? dict[bare_(k)] ?? '';      // 字典裡的 Wi-Fi 沒有那一槓
     const rs = (x.r || '').split(' '), ks = ws.map(clean);
     for (let i = 0; i < ws.length;) {
       const last = out[out.length - 1];
-      if (!ks[i]) { if (last) last.h += esc(ws[i]); i++; continue; }
+      if (!ks[i]) { if (last) { last.h += esc(ws[i]); last.n++; } i++; continue; }
       let n = Math.min(5, ws.length - i);           // 教過的一整塊（もう 一度、予約 して います）先比長的
       for (; n > 1; n--) if (own[ks.slice(i, i + n).join('')] !== undefined && !ws.slice(i, i + n - 1).some(gap) && ks.slice(i, i + n).every(Boolean)) break;
       const part = ws.slice(i, i + n), k = ks.slice(i, i + n).join(''), r = part.map(() => rs.shift() || '').join(' '), h = part.map(rubyHtml).join(''), w = part.reduce((a, y) => a + kanaLen(y), 0), g = gap(part[n - 1]);
       i += n;
       if (n === 1 && last && !last.g && (STICK.has(k) || TAIL.has(k))) {
-        last.h += h; last.r += ' ' + r; last.w += w; last.g = g; last.keys.push(k);
+        last.h += h; last.r += ' ' + r; last.w += w; last.g = g; last.n++; last.keys.push(k);
         if (ADD[k] && last.zh && (last.keys.length === 2 || TAIL.has(k))) last.zh = ADD[k](last.zh, last.keys.slice(0, -1).join(''));
         continue;
       }
-      out.push({ keys: [k], h, r, zh: look(k), w: w || 1, g });
+      out.push({ keys: [k], h, r, zh: look(k), w: w || 1, g, n });
     }
     return out.map(c => { const j = c.keys.join(''); return { ...c, k: c.keys[0], j, zh: own[j] ?? c.zh }; });
   }
@@ -78,13 +78,22 @@ export function chips(lang, x, own = {}, dict = {}) {
     i += n;
     if (n === 1 && ART.has(k) && i < ws.length) { art = part[0]; continue; }
     const t = (art ? art + ' ' : '') + part.join(' ');
-    out.push({ keys: art ? [enKey(art), k] : [k], k, j: (art ? enKey(art) + ' ' : '') + k, h: esc(t), r: '', zh: own[k] ?? dict[k] ?? '', w: part.reduce((a, w) => a + sylls(w), art ? .6 : 0), g: gap(part[part.length - 1]) });
+    out.push({ n: art ? n + 1 : n, keys: art ? [enKey(art), k] : [k], k, j: (art ? enKey(art) + ' ' : '') + k, h: esc(t), r: '', zh: own[k] ?? dict[k] ?? '', w: part.reduce((a, w) => a + sylls(w), art ? .6 : 0), g: gap(part[part.length - 1]) });
     art = null;
   }
   return out;
 }
+// 羅馬拼音照音節分開：onegaishimasu → o ne ga i shi ma su，詞和詞中間隔大一點
+const V = 'aiueoāīūēō', SYL = new RegExp(`[^${V}']*[${V}]|[^${V}']+'?`, 'g');
+export const syl = w => (w.match(SYL) || [w]).reduce((o, s) => {
+  if (/^n('|[^yaiueoāīūēō']|$)/.test(s) && (s.length > 1 || o.length)) { o.push('n'); s = s.slice(s[1] === "'" ? 2 : 1); }      // ん
+  if (/^([^n])\1|^tch/.test(s) && o.length) { o[o.length - 1] += s[0]; s = s.slice(1); }                                      // っ：mat te
+  if (s) o.push(s);
+  return o;
+}, []);
+export const roma = r => r.replace(/[,.?!]/g, '').split(' ').filter(Boolean).map(w => `<span>${esc(syl(w).join(' '))}</span>`).join(' ');
 // mask：'all' 全部蓋起來（只留中文，看得出順序）、函式 → 回傳 true 的那塊才蓋。one：只有一塊時不另外寫那塊的中文（整句的中文已經寫了）
-export const chipHtml = (c, off, zh = true) => `<span class="cp${off ? ' off' : ''}" data-w="${c.w}" data-g="${c.g}" data-k="${esc(c.j)}" data-b="${esc(c.k)}">${off ? '<b class="fo">？</b>' : `<b class="fo">${c.h}</b>${c.r ? `<i class="ro">${esc(c.r.replace(/[,.?!]/g, ''))}</i>` : ''}`}${zh && c.zh ? `<em>${esc(c.zh)}</em>` : ''}</span>`;
+export const chipHtml = (c, off, zh = true) => `<span class="cp${off ? ' off' : ''}" data-w="${c.w}" data-g="${c.g}" data-k="${esc(c.j)}" data-b="${esc(c.k)}">${off ? '<b class="fo">？</b>' : `<b class="fo">${c.h}</b>${c.r ? `<i class="ro">${roma(c.r)}</i>` : ''}`}${zh && c.zh ? `<em>${esc(c.zh)}</em>` : ''}</span>`;
 export function chipsHtml(cs, { mask = null, big = false, one = false } = {}) {
   return `<div class="cps${big ? ' big' : ''}">${cs.map((c, i) => chipHtml(c, mask === 'all' || (typeof mask === 'function' && mask(c, i)), !(one && cs.length === 1))).join('')}</div>`;
 }

@@ -3,7 +3,7 @@ import { st, my, star, addTalk } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear } from './ear.js';
 import { esc, line, gloss, words, chips } from './text.js';
-import { setLexicon } from './match.js';
+import { setLexicon, setWords } from './match.js';
 import { PIC } from './pics.js';
 
 export const $ = (q, r = document) => r.querySelector(q);
@@ -93,7 +93,8 @@ export async function course(lang = st().lang) {
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
     for (const l of d.zero) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
     DATA[lang] = d;
-  }
+    setWords(lang, d.zero.flatMap(l => Object.keys(l.word)), Object.keys(d.dict));
+  } else setWords(lang, DATA[lang].zero.flatMap(l => Object.keys(l.word)), Object.keys(DATA[lang].dict));
   return DATA[lang];
 }
 export const C = () => DATA[st().lang];
@@ -110,7 +111,8 @@ function follow(box) {
   let t = 0;
   for (const e of els) { const w = +e.dataset.w; at.push([t, t + w]); t += w + (+e.dataset.g || 0); }
   const end = at.length ? at[at.length - 1][1] : 1;
-  return p => els.forEach((e, i) => e.classList.toggle('on', p >= 0 && p <= 1.02 && p * end >= at[i][0] - .1 && p * end < at[i][1] + .1));
+  const long = box.scrollHeight > box.clientHeight + 4 && box.classList.contains('hintbox');      // 答案太長要捲的，念到哪捲到哪
+  return p => els.forEach((e, i) => { const on = p >= 0 && p <= 1.02 && p * end >= at[i][0] - .1 && p * end < at[i][1] + .1; if (on && long && !e.classList.contains('on')) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); e.classList.toggle('on', on); });
 }
 // o.v：用第幾個人的聲音（沒寫就隨機）；o.box：字要跟著亮的那一塊
 export const speak = (x, o = {}) => play(o.url || (o.v === undefined ? pickA(x) : url(x.a[o.v] || x.a[0])), { rate: (o.rate || 1) * st().set.rate, onLevel: o.onLevel, onProg: o.box ? follow(o.box) : null });
@@ -125,7 +127,7 @@ export function btns(x, id, more = '') {
   return `<span class="pb"><button data-play="${r}" aria-label="放聲音">${ico('play')}</button><button class="slow" data-slow="${r}" aria-label="放慢">慢</button>${id ? `<button class="st" data-star="${id}" aria-pressed="${on}" aria-label="收藏">${ico('star')}</button>` : ''}${more}</span>`;
 }
 // 上課用的大按鈕：有寫字，看得懂是做什麼的
-export function hearBtns(x) { const r = reg(x); return `<div class="hb"><button data-play="${r}">${ico('play')}再聽一次</button><button data-slow="${r}">${ico('slow')}慢慢念</button></div>`; }
+export function hearBtns(x) { const r = reg(x); return `<div class="hb"><button data-play="${r}">${ico('play')}再聽一次</button><button data-slow="${r}">${ico('slow')}放慢聽</button></div>`; }
 export const lineOf = (x, o) => line(st().lang, x, o);
 export const hideTip = () => { $('#tip').classList.remove('on'); $$('.w.at').forEach(x => x.classList.remove('at')); };
 
@@ -180,7 +182,8 @@ export const nextZero = () => C().zero.find(l => !my().lv[l.no]?.end);
 export const board = (l, cls = '') => `<div class="board ${cls}" style="--sc:${l.sg?.c || '#1b1812'};--w:${l.sg?.w || 4}"><b class="${l.sg?.f || ''}" lang="${st().lang}">${esc(l.sign)}</b></div>`;
 
 // ---- 收音的燈 ----
-export const lamp = (t = '按一下，再開口講') => `<div class="mc"><button class="lamp" data-s="idle" aria-label="${esc(t)}">${ico('mic')}</button><span class="lamphint" data-t="${esc(t)}">${esc(t)}</span></div>`;
+// rest：示範還在放，先暗著
+export const lamp = (t = '按一下，再開口講', rest = false) => `<div class="mc"><button class="lamp${rest ? ' rest' : ''}" data-s="idle" aria-label="${esc(t)}">${ico('mic')}</button><span class="lamphint" data-t="${esc(t)}">${rest ? '先聽完' : esc(t)}</span></div>`;
 export const ERR = {
   'not-allowed': '麥克風還沒允許。到手機「設定 › App › Safari › 麥克風」打開',
   'service-not-allowed': '聽寫沒有打開。到手機「設定 › 一般 › 鍵盤」打開「啟用聽寫」',
@@ -191,22 +194,24 @@ export const ERR = {
   busy: '麥克風正在被別的 App 用',
 };
 let L = null, waiting = null;
-// 開始聽。回傳 { alts, ms }；沒聲音是 { silent:true }；中途離開是 { gone:true }
-export async function hear(root) {
+// 開始聽。回傳 { alts, ms }；沒聲音是 { silent:true }；中途離開是 { gone:true }。ready：示範放完沒（設成自動打開的，放完才開始聽）
+export async function hear(root, ready) {
   const b = $('.lamp', root), h = $('.heard', root), t = $('.lamphint', root);
-  const hint = x => { if (t) t.textContent = x || t.dataset.t; };
+  const hint = x => { if (t) t.textContent = x || (b.classList.contains('rest') ? '先聽完' : t.dataset.t); };
   if (!b) return { gone: true };
-  if (!st().set.hands || b.dataset.hold) {                               // 要他自己按才開始（設定裡可以改成自動）
+  const auto = st().set.hands && !b.dataset.hold;
+  if (!auto || ready) {                                                  // 要他自己按才開始（設定裡可以改成自動）
     delete b.dataset.hold;
     b.dataset.s = 'idle';
     hint();
-    const go = await new Promise(r => { waiting = r; b._tap = () => r(true); });
+    const go = await new Promise(r => { waiting = r; b._tap = () => r(true); if (auto) ready.then(() => r(b.isConnected)); });
     waiting = null;
     if (!go) return { gone: true };
   }
   b._tap = null;
-  stop();
+  b.classList.remove('rest');
   b.dataset.s = 'busy';
+  stop();
   hint('等一下…');
   let me = null;
   L = null;
@@ -229,9 +234,11 @@ export async function hear(root) {
 export function hush() { waiting?.(false); waiting = null; L?.cancel(); L = null; stop(); hideTip(); }
 document.addEventListener('click', e => { const b = e.target.closest('.lamp'); if (b) b._tap?.(); });
 export { canHear, words, esc };
+// 漢字上面的假名：一開始東西太多會看花，上完第 10 課才自動出現（設定裡可以自己開關）
+export const kanaOn = () => st().set.kana === 'auto' ? !!st().ja.lv[110]?.end : !!st().set.kana;
 export const quiet = () => st().set.quiet || !canHear();
 export function setBody() {
   const s = st().set;
-  document.body.classList.toggle('nokana', !s.kana);
+  document.body.classList.toggle('nokana', !kanaOn());
   document.body.classList.toggle('noroma', !s.roma);
 }

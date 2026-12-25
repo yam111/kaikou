@@ -2,6 +2,7 @@
 @title 聽懂價錢
 @pic currency-jpy
 @can 全部多少錢？
+@win 成功！錢付好了，找的錢也聽懂了
 @who 店員
 @voice m
 

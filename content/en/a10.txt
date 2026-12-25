@@ -2,6 +2,7 @@
 @title 點兩個、內用外帶
 @pic hamburger
 @can 可以給我兩杯咖啡和一個漢堡嗎？
+@win 成功！餐點好了
 @who 店員
 @voice us-m
 

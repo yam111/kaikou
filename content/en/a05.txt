@@ -2,6 +2,7 @@
 @title 聽懂價錢、刷卡
 @pic currency-dollar
 @can 可以刷卡嗎？
+@win 成功！刷卡付好了
 @who 收銀員
 @voice us-m
 

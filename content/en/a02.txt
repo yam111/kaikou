@@ -1,7 +1,8 @@
 @no 2
-@title 好、不用了、謝謝
+@title 跟店員說要、不要
 @pic shopping-bag
 @can 不用了，謝謝。
+@win 成功！帳結好了
 @who 店員
 @voice us-m
 

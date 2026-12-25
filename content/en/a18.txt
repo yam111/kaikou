@@ -2,6 +2,7 @@
 @title 好吃、好玩、好漂亮
 @pic smiley
 @can 真的很好吃！超好玩！
+@win 成功！吃飽、帳單也要到了
 @who 服務生
 @voice us-f
 

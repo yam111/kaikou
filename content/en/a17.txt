@@ -2,6 +2,7 @@
 @title 請對方幫忙
 @pic hand-heart
 @can 可以幫我寫下來嗎？
+@win 成功！路線寫下來了
 @who 路人
 @voice us-m
 

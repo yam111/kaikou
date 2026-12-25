@@ -2,6 +2,7 @@
 @title 講昨天做了什麼
 @pic calendar-check
 @can 我昨天去了京都，吃了壽司。
+@win 成功！你把昨天的事講給佐藤聽了
 @who 佐藤
 @voice f
 

@@ -61,7 +61,7 @@ const CONTR = {
   'gonna': 'going to', 'wanna': 'want to', 'gotta': 'got to', 'ok': 'okay', 'o.k.': 'okay', 'wi-fi': 'wifi', 'takeout': 'take out', 'takeaway': 'take away', 'check-in': 'check in', 'check-out': 'check out',
   'checkout': 'check out', 'checkin': 'check in', 'tshirt': 't shirt', 't-shirt': 't shirt', 'keycard': 'key card', 'paperback': 'paper bag', 'nonsmoking': 'non smoking', 'colour': 'color', 'favourite': 'favorite', 'centre': 'center', 'grey': 'gray', 'thank': 'thank',
 };
-const SAME = { two: 'to', too: 'to', four: 'for', won: 'one', ate: 'eight', hear: 'here', their: 'there', by: 'by', bye: 'by', buy: 'by', no: 'no', know: 'no', right: 'right', write: 'right', whole: 'hole', wait: 'wait', weight: 'wait', way: 'wait', aisle: 'aisle', isle: 'aisle', meat: 'meet', sea: 'see', son: 'sun', weak: 'week', hi: 'hi', high: 'hi', whether: 'weather', mail: 'mail', male: 'mail', fair: 'fair', fare: 'fair', plane: 'plane', plain: 'plane' };
+const SAME = { n: 'and', end: 'and', u: 'you', two: 'to', too: 'to', four: 'for', won: 'one', ate: 'eight', hear: 'here', their: 'there', by: 'by', bye: 'by', buy: 'by', no: 'no', know: 'no', right: 'right', write: 'right', whole: 'hole', wait: 'wait', weight: 'wait', way: 'wait', aisle: 'aisle', isle: 'aisle', meat: 'meet', sea: 'see', son: 'sun', weak: 'week', hi: 'hi', high: 'hi', whether: 'weather', mail: 'mail', male: 'mail', fair: 'fair', fare: 'fair', plane: 'plane', plain: 'plane' };
 const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const TENS = ' ten twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
 function enNum(n) {
@@ -73,7 +73,7 @@ function enNum(n) {
   return String(n);
 }
 
-export function normEn(s) {
+export function normEn(s, raw) {
   s = s.toLowerCase().replace(/[’‘`]/g, "'").replace(/(\d),(\d{3})/g, '$1$2').replace(/\$(\d+)(?:\.(\d\d))?/g, (_, a, b) => a + ' dollars' + (b && +b ? ' ' + b : ''));
   s = s.replace(/(\d+):00/g, '$1').replace(/(\d+):(\d\d)/g, '$1 $2').replace(/\b(a|p)\.m\.?/g, '$1m').replace(/(\d)(am|pm)\b/g, '$1 $2');
   s = s.replace(/(\d+)(st|nd|rd|th)\b/g, (m, d) => ({ 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth' }[d] || enNum(d) + 'th'));
@@ -84,7 +84,7 @@ export function normEn(s) {
     if (!w) continue;
     if (CONTR[w]) w = CONTR[w];
     else w = w.replace(/'s$/, 's').replace(/'/g, '');
-    for (const x of w.split(/[\s\-–—,.!?/]+/)) if (x) out.push(SAME[x] || x);
+    for (const x of w.split(/[\s\-–—,.!?/]+/)) if (x) out.push(raw ? x : SAME[x] || x);
   }
   return out;
 }
@@ -179,8 +179,9 @@ function close(a, b) {      // a 是該講的，b 是手機聽到的
 function one(lang, t, core, heard) {
   const cs = chunks(lang, t);
   let best = null;
+  const ks = lang === 'ja' ? kanas(normJa(heard)) : [], kana = ks.filter(k => !/[^ぁ-んー]/.test(k));
   const tries = lang === 'ja'
-    ? [[c => [...normJa(plain('ja', c.raw))], [...normJa(heard)]], ...kanas(normJa(heard)).map(k => [c => [...normJa(kanaOf(c.raw))], [...k]])]
+    ? [...(kana.length ? [] : [[c => [...normJa(plain('ja', c.raw))], [...normJa(heard)]]]), ...(kana.length ? kana : ks).map(k => [c => [...normJa(kanaOf(c.raw))], [...k]])]
     : [[c => normEn(c.raw), normEn(heard)]];
   for (const [f, b] of tries) {
     const parts = cs.map(f), a = parts.flat();
@@ -233,8 +234,72 @@ function need(lang, cs) {
   return use.flatMap(c => NAMES.has(c.k) ? c.keys.slice(1).map(k => [k]) : [[plain('ja', c.k), kanaOf(c.k)]]);
 }
 export function verdict(lang, x, cs, alts) {
-  const g = need(lang, cs), r = judge(lang, x.t, g, alts);
-  if (r.level === 2 || !cs.some(c => c.k.split(' ').some(w => NAMES.has(w)))) return r;
-  const h = alts.find(a => hit(lang, g, a));
-  return h ? { ...r, level: 2, heard: h } : r;
+  const g = need(lang, cs), r = judge(lang, x.t, g, alts), up = (level, heard) => ({ ...r, level, heard });
+  if (r.level === 2) return r;
+  let h = null;
+  if (cs.some(c => c.k.split(' ').some(w => NAMES.has(w)))) {
+    const l = alts.filter(a => named(lang, x.t, a));
+    if (!l.length) return { ...r, level: 0 };
+    if ((h = l.find(a => hit(lang, g, a)))) return up(2, h);
+  }
+  if ((h = alts.find(a => inside(lang, x.t, a)))) return up(2, h);
+  if (r.level && (missing(cs, r).some((m, i) => m && !SOFT.has(cs[i].k)) || other(lang, x.t, r.heard))) r.level = 0;      // 少講一個詞（漏了「一個」）、講成課裡的另一句：不算
+  return !r.level && lang === 'en' && (h = alts.find(a => sounds(x.t, g, a))) ? up(1, h) : r;
+}
+// 課裡教過的詞（TAUGHT）和這個語言所有查得到的字（WORDS）：聽成這些就是真的講成別的，不是口音
+let WORDS = new Set(), TAUGHT = new Set();
+export function setWords(lang, taught, all = []) {
+  const f = lang === 'en' ? k => normEn(k) : k => [normJa(kanaOf(k))];
+  TAUGHT = new Set(taught.flatMap(f));
+  WORDS = new Set([...TAUGHT, ...all.flatMap(f)]);
+}
+const other = (lang, t, heard) => lang === 'ja' && kanas(normJa(heard)).some(k => TAUGHT.has(k) && !normJa(kanaOf(t)).includes(k) && !/ました$/.test(k));      // ございます／ございました 差一點點沒關係
+// 報名字：該講的之外還要多出一段沒教過的字，那就是他的名字
+function named(lang, t, heard) {
+  if (lang === 'en') { const tw = normEn(t), more = normEn(heard).filter(w => !tw.includes(w) && !SOFT.has(w)); return more.length > 0 && more.some(w => !TAUGHT.has(w)); }
+  if (/か$/.test(normJa(heard)) && !/か$/.test(normJa(kanaOf(t)))) return false;
+  let ks = kanas(normJa(heard));
+  for (const w of t.split(/\s+/)) { const k = normJa(kanaOf(w)); if (k && !NAMES.has(plain('ja', w))) ks = ks.map(x => x.replace(k, '')); }
+  return ks.some(Boolean) && !ks.some(k => TAUGHT.has(k) || TAUGHT.has(k + 'です'));
+}
+// 整句都講了，前後又多講一點（すみません、ラーメン お願いします）：算對
+function inside(lang, t, heard) {
+  if (lang === 'en') return ` ${normEn(heard).join(' ')} `.includes(` ${normEn(t).join(' ')} `);
+  const p = normJa(kanaOf(t));                                             // 很短的詞（と、はい）常常剛好夾在別句裡，前後不能多太多
+  return kanas(normJa(heard)).some(b => b.includes(p) && (p.length > 4 || b.length <= p.length + 3));
+}
+// 手機漏聽哪幾格（照每格裡最長的那個詞算）
+export function missing(cs, r) {
+  let i = 0;
+  return cs.map(c => { const l = r.chunks.slice(i, i += c.n).map((x, j) => [kanaOf(x.raw).length, r.miss[i - c.n + j]]).sort((a, b) => b[0] - a[0]); return !!l[0]?.[1]; });
+}
+
+// ---- 英文口音 ----
+// 手機會把口音聽成別的字：burger → booger、I want → I won。照聲音比，夠像就算聽得懂。
+// 聽成課裡有的別的字（went、night）、數字不同、多一個 not，都是真的會弄錯意思的，不放過。
+const TINY = new Set('a an the to it in on at of and me'.split(' ')), NUMW = new Set([...ONES, ...TENS, 'hundred', 'thousand', 'first', 'second', 'third'].filter(Boolean));
+const snd = ws => ws.map(w => w.replace(/^kn/, 'n').replace(/^wr/, 'r').replace(/igh/g, 'i').replace(/ph/g, 'f').replace(/tch|ch|sh/g, 'j').replace(/th/g, 't').replace(/ng\b/, 'n').replace(/c(?=[eiy])/g, 's').replace(/[ckqg]+/g, 'k').replace(/x/g, 'ks').replace(/z/g, 's').replace(/d/g, 't').replace(/b/g, 'p').replace(/v/g, 'f').replace(/(?<=..)e$/, '').replace(/(?<=.)[aeiouy]+/g, 'a').replace(/^[aeiou]+/, 'a').replace(/(.)\1+/g, '$1')).join('').replace(/(.)\1+/g, '$1');
+function sounds(t, groups, heard) {
+  const hw = normEn(heard), tw = normEn(t), num = x => normEn(x, true).filter(w => NUMW.has(w)), hn = num(heard), tn = num(t), nots = l => l.filter(w => w === 'not' || w === 'no').length;
+  if (!hw.length || nots(hw) !== nots(tw) || hn.some(w => !tn.includes(w)) || tn.some(w => !hw.includes(SAME[w] || w)) || hw.some(w => WORDS.has(w) && !TINY.has(w) && !tw.includes(w))) return false;
+  const H = snd(hw);
+  return groups.every(g => g.some(p => {
+    const q = snd(normEn(p)), n = q.length;
+    if (!n) return true;
+    for (let i = 0; i < H.length; i++) for (let m = Math.max(1, n - 2); m <= n + 2 && i + m <= H.length; m++) if (2 * lcs(q, H.slice(i, i + m)).len / (n + m) >= (n < 4 ? 1 : .8)) return true;
+    return false;
+  }));
+}
+// 手機聽到的日文寫成羅馬拼音給他看（有轉不出來的漢字就不寫）。K：假名 → 念法
+export function romaOf(text, K) {
+  const k = kanas(normJa(text)).find(s => s && !/[^ぁ-んー]/.test(s));
+  if (!k) return '';
+  const out = [];
+  for (let i = 0; i < k.length; i++) {
+    if (k[i] === 'っ') { const n = K[k.slice(i + 1, i + 3)]?.r || K[k[i + 1]]?.r; if (out.length && n) out[out.length - 1] += n[0] === 'c' ? 't' : n[0]; continue; }
+    if (k[i] === 'ー') { if (out.length) out[out.length - 1] = out[out.length - 1].replace(/[aiueo]$/, v => 'āīūēō'['aiueo'.indexOf(v)]); continue; }
+    const two = K[k.slice(i, i + 2)];
+    if (two) { out.push(two.r); i++; } else if (K[k[i]]) out.push(K[k[i]].r); else return '';
+  }
+  return out.join(' ');
 }

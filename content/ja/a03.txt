@@ -2,6 +2,7 @@
 @title 聽不懂的時候
 @pic ear
 @can 不好意思，請再說一次。
+@win 成功！聽懂早餐幾點、在哪裡了
 @who 櫃台
 @voice f
 

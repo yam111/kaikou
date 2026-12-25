@@ -2,6 +2,7 @@
 @title 有沒有這個
 @pic book-open-text
 @can 有中文菜單嗎？
+@win 成功！拿到看得懂的菜單了
 @who 店員
 @voice f
 

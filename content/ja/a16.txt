@@ -2,6 +2,7 @@
 @title 講不吃什麼
 @pic prohibit
 @can 我不喝酒，也不太敢吃辣。
+@win 成功！不會端來你不能吃的了
 @who 佐藤
 @voice f
 

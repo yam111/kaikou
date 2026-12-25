@@ -224,7 +224,7 @@ def lint(lang, ds=None):
         err, warn = [], []
         E = lambda ln, m: err.append('第 %s 行：%s' % (ln, m) if ln else m)
         W = lambda ln, m: warn.append('第 %s 行：%s' % (ln, m) if ln else m)
-        for k in ('no', 'title', 'pic', 'can', 'who', 'voice'):
+        for k in ('no', 'title', 'pic', 'can', 'win', 'who', 'voice'):
             if not d.get(k):
                 E(0, '少了 @%s' % k)
         for k, v in d['word'].items():
@@ -374,6 +374,7 @@ def pack(lang, au, pics):
                 s['cs'] = [[c, HIRA.get(c) or KATA.get(c) or '', *(base(c) if base(c)[1] else ())] for c in s.pop('new')]
                 strip(s)
             elif k == 'talk':
+                s['win'] = d['win']
                 for x in s['lines']:
                     if x['who'] == 'act':
                         x.pop('t')

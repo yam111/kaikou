@@ -2,6 +2,7 @@
 @title 廁所在哪裡
 @pic map-pin-line
 @can 不好意思，洗手間在哪裡？
+@win 成功！找到洗手間了
 @who 路人
 @voice us-m
 

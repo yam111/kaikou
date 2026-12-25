@@ -2,6 +2,7 @@
 @title 問對方的事
 @pic chats-circle
 @can 你做什麼工作？你呢？
+@win 成功！你跟艾瑪聊起來了
 @who 艾瑪
 @voice us-f
 

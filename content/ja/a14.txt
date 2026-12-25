@@ -2,6 +2,7 @@
 @title 想去哪裡、想吃什麼
 @pic compass
 @can 我想去京都。我想吃壽司。
+@win 成功！明天有伴一起去了
 @who 佐藤
 @voice f
 

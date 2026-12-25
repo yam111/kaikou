@@ -2,6 +2,7 @@
 @title 有沒有這個
 @pic wifi-high
 @can 你們有 Wi-Fi 嗎？這附近有提款機嗎？
+@win 成功！Wi-Fi 和提款機都問到了
 @who 店員
 @voice us-f
 

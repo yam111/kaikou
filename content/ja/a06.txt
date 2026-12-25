@@ -2,6 +2,7 @@
 @title 廁所在哪裡
 @pic map-pin-line
 @can 不好意思，廁所在哪裡？
+@win 成功！找到廁所了
 @who 站務員
 @voice m
 

@@ -2,6 +2,7 @@
 @title 講不吃什麼、不要什麼
 @pic prohibit
 @can 我不吃肉。不要洋蔥，麻煩你。
+@win 成功！不會端來你不能吃的了
 @who 服務生
 @voice us-m
 

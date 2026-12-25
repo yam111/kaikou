@@ -2,6 +2,7 @@
 @title 跟剛認識的人聊天
 @pic chats-circle
 @can 從打招呼聊到說再見，一整段自己講完。
+@win 成功！你用英文聊完一整段了
 @who 隔壁客人
 @voice us-f
 
