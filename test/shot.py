@@ -20,9 +20,11 @@ def serve():
 
 class App:
     def __init__(self, lang='ja', ear=None, quiet=False, state=None):
+        # KK_URL＝改測線上版；KK_WEBKIT=1＝用 Safari 的核心（iPhone 用的那種）
         self.s, self.url = serve()
+        self.url = os.environ.get('KK_URL') or self.url
         self.pw = sync_playwright().start()
-        self.b = self.pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required', '--mute-audio'])
+        self.b = self.pw.webkit.launch() if os.environ.get('KK_WEBKIT') else self.pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required', '--mute-audio'])
         self.c = self.b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1')
         self.p = self.c.new_page()
         self.err = []
