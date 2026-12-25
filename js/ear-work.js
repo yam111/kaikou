@@ -72,7 +72,8 @@ class Job {
     this.turn();
   }
   get full() { return this.long ||= Math.max(1, ...this.wants.map(w => w.reduce((s, l) => s + len(l[0] || ''), 0))); }
-  more(i) { const n = this.names ||= this.wants.map(w => w.map(l => l[0] || '').join('').replace(/ /g, '')); return n.some(x => x.length > n[i].length && x.startsWith(n[i])); }
+  // 講到的這句，後面還能接更長的說法嗎：0 沒有；1 有；2 他該講的正是比較長的那句（「兩個人。等一下還有一個會來。」只講了前面）
+  more(i) { const n = this.names ||= this.wants.map(w => w.map(l => l[0] || '').join('').replace(/ /g, '')), on = n.map(x => x.length > n[i].length && x.startsWith(n[i])); return on[0] ? 2 : +on.some(Boolean); }
   slight(text, fit) { return fit > 6 && (!text || UM.test(text) || len(text) * 4 <= this.full); }      // 只有「呃」一聲、或比該講的短很多：當作還沒開口
   get x() { return this.in.out.subarray(this.from * 160, this.in.n); }
   // 該不該先聽一下、是不是講完了
@@ -87,9 +88,10 @@ class Job {
         if (!rs.length) { if (now > this.wait) await this.end(); break; }
         const end = rs[rs.length - 1][1], still = now - end, v = this.live, fresh = v && v.end >= end - 6, talk = rs.reduce((s, r) => s + r[1] - r[0], 0);
         if (now > this.max) { await this.end(); break; }
-        // 整句都講到了：停半秒就好（這句後面還能接更長的說法，就多等一點）。只講了前半句：多等一下，讓他想
-        const need = fresh && v.fit <= 3 ? (v.more ? 100 : 45) : fresh && v.part ? this.sil + 80 : this.sil;
-        if (still >= need || (v?.text && now - v.last > this.sil + 120 && v.at > v.last)) {
+        // 整句都講到了：停半秒就好（這句後面還能接更長的說法，就多等一點）。該講的只講了前半：多等一下，讓他想
+        const need = fresh && v.fit <= 3 && v.more < 2 ? (v.more ? 100 : 45) : fresh && (v.part || v.more) ? this.sil + 80 : this.sil;
+        // 背景一直很吵、分不出他停了沒：聽到的字兩秒半都沒變，就當他講完了（停很久才接著講的，從他重新開口那裡算起）
+        if (still >= need || (v?.text && now - Math.max(v.last, rs[rs.length - 1][0]) > this.sil + 120 && v.at > v.last)) {
           if (await this.end(fresh ? v : null)) break;
           continue;                                                        // 剛剛那個只是雜音，繼續等
         }
@@ -105,7 +107,7 @@ class Job {
     if (this.live && !this.live.text && talk > 40) this.way = (this.way + 1) % 3;      // 講了好一會兒卻一個字都沒聽到：換一種聽法
     const t = performance.now(), r = await understand(ear, this.x.slice(), this.wants, { B: calm ? 8 : 5, live: !calm, way: this.way, memo: this.memo }), fit = Math.min(...r.fit, 99), text = (fit <= 3 && r.as[r.fit.indexOf(fit)]) || r.alts[0] || '';
     if (this.done) return;
-    this.live = { r, fit, text, end, calm, at: now, last: text && text !== this.live?.text ? now : this.live?.last ?? now, part: !!text && fit > 3 && len(text) < this.full * .75, more: fit <= 3 && this.more(r.fit.indexOf(fit)), ms: performance.now() - t };
+    this.live = { r, fit, text, end, calm, at: now, last: text && text !== this.live?.text ? now : this.live?.last ?? now, part: !!text && fit > 3 && len(text) < this.full * .9, more: fit <= 3 ? this.more(r.fit.indexOf(fit)) : 0, ms: performance.now() - t };
     if (text && (talk > 45 && !this.slight(text, fit) || fit <= 3)) say({ id: this.id, text });      // 才剛開口時聽到的常常是亂猜的，先不寫出來
   }
   // 講完了：好好聽一次。回傳 false＝只是雜音，還沒開口

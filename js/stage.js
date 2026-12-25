@@ -79,7 +79,7 @@ view('sim', (root, { no }) => {
           continue;
         }
         if (q.v.gone) return { type: 'quit' };
-        const fit = q.v.fit || [], i = fit.indexOf(Math.min(...fit)), near = fit[i] <= NEAR[lang] ? hasName(lang, may[i].t) ? q.v.as[i] : plain(lang, may[i].t) : '', alts = !near ? q.v.alts : fit[i] <= 3 ? [near, ...q.v.alts.slice(0, 1)] : [...q.v.alts, near];      // 聲音就是某一句回答：用那一句
+        const fit = q.v.fit || [], i = fit.indexOf(Math.min(...fit)), near = fit[i] <= NEAR[lang] ? hasName(lang, may[i].t) ? q.v.as[i] : plain(lang, may[i].t) : '', alts = !near ? q.v.alts : fit[i] <= 3 ? [near] : [...q.v.alts, near];      // 聲音就是某一句回答：用那一句
         if (!alts?.length) { $('.heard', d).innerHTML = micErr(q.v); continue; }
         words++;
         return { type: 'say', alts };

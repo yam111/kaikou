@@ -78,6 +78,7 @@ def cases():
         ('電風扇很吵，有講', np.concatenate([fan[:16000], fan[:len(w('すみませんラーメンお願いします'))] + w('すみませんラーメンお願いします'), fan[:32000]]), T, '對'),
         ('講到一半停 1.2 秒想', np.concatenate([w('すみません'), z(1.2), w('ラーメンお願いします')]), T, '對'),
         ('每個詞都停 1 秒', np.concatenate([w('すみません'), z(1), w('ラーメン'), z(1), w('お願いします')]), T, '對'),
+        ('該講兩句，講完第一句停 1.5 秒（第一句自己也是一種回答）', np.concatenate([w('すみません'), z(1.5), w('ラーメンお願いします')]), [T, 'すみません。'], '對'),
         ('只講一聲はい，後面都沒講', w('はい'), T, '不對'),
         ('該講いいえ，講成はい', w('はい'), 'いいえ', '不對'),
         ('先講錯一個再重講', np.concatenate([w('これ'), z(.5), w('ラーメンお願いします')]), 'ラーメン、 お願[ねが]いします。', '對'),
@@ -92,9 +93,9 @@ def cases():
     a.p.evaluate("async () => { window.E = await import('./js/ear.js'); window.M = await import('./js/match.js'); window.X = await import('./js/text.js'); E.warm('ja'); await new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }); }")
     bad = 0
     for name, x, t, want in C:
-        r = a.p.evaluate("""async ([b, t]) => { const u = Uint8Array.from(atob(b), c => c.charCodeAt(0)); window.__say = () => ({ pcm: Float32Array.from(new Int16Array(u.buffer), v => v / 32768) }); window.__gain = 1;
-          const t0 = performance.now(), r = await E.listen({ lang: 'ja', wants: [t] }).result, own = Object.assign({}, ...kk.C().zero.map(l => l.word)), v = r.alts.length ? M.verdict('ja', { t }, X.chips('ja', { t }, own, kk.C().common), r.alts, { fit: r.fit[0], as: r.as[0] }).level : -1;
-          return { v, alts: r.alts.slice(0, 2), fit: r.fit?.[0], silent: r.silent, some: r.some, err: r.err, 秒: +((performance.now() - t0) / 1000).toFixed(1), 過了講完: Math.round(performance.now() - window.__endAt) }; }""", [base64.b64encode((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()).decode(), t])
+        r = a.p.evaluate("""async ([b, ts]) => { const t = ts[0], u = Uint8Array.from(atob(b), c => c.charCodeAt(0)); window.__say = () => ({ pcm: Float32Array.from(new Int16Array(u.buffer), v => v / 32768) }); window.__gain = 1;
+          const t0 = performance.now(), r = await E.listen({ lang: 'ja', wants: ts }).result, own = Object.assign({}, ...kk.C().zero.map(l => l.word)), v = r.alts.length ? M.verdict('ja', { t }, X.chips('ja', { t }, own, kk.C().common), r.alts, { fit: r.fit[0], as: r.as[0] }).level : -1;
+          return { v, alts: r.alts.slice(0, 2), fit: r.fit?.[0], silent: r.silent, some: r.some, err: r.err, 秒: +((performance.now() - t0) / 1000).toFixed(1), 過了講完: Math.round(performance.now() - window.__endAt) }; }""", [base64.b64encode((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()).decode(), t if isinstance(t, list) else [t]])
         got = '沒聲音' if r['v'] < 0 else '對' if r['v'] else '不對'
         bad += got != want
         print('✓' if got == want else '✗', name, '→', got, json.dumps(r, ensure_ascii=False))
