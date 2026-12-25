@@ -1,7 +1,7 @@
 // 共用的小零件：圖示、提示、面板、放聲音、收音的燈。
 import { st, my, star, addTalk } from './store.js';
 import { play, stop } from './voice.js';
-import { listen, canHear } from './ear.js';
+import { listen, canHear, EAR, onEar } from './ear.js';
 import { esc, line, gloss, words, chips } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { PIC } from './pics.js';
@@ -185,17 +185,36 @@ export const board = (l, cls = '') => `<div class="board ${cls}" style="--sc:${l
 // rest：示範還在放，先暗著
 export const lamp = (t = '按一下，再開口講', rest = false) => `<div class="mc"><button class="lamp${rest ? ' rest' : ''}" data-s="idle" aria-label="${esc(t)}">${ico('mic')}</button><span class="lamphint" data-t="${esc(t)}">${rest ? '先聽完' : esc(t)}</span></div>`;
 export const ERR = {
-  'not-allowed': '麥克風還沒允許。到手機「設定 › App › Safari › 麥克風」打開',
-  'service-not-allowed': '聽寫沒有打開。到手機「設定 › 一般 › 鍵盤」打開「啟用聽寫」',
-  'audio-capture': '收不到麥克風的聲音，再按一次',
-  'language-not-supported': '這支手機聽不懂這個語言',
+  'not-allowed': '麥克風沒有允許。把「開口」整個關掉再打開，會再問一次，按「允許」。還是不行，到手機「設定 › App › Safari › 麥克風」改成「詢問」',
+  'audio-capture': '這台找不到麥克風',
+  dead: '麥克風打開了，可是收不到聲音。把「開口」整個關掉再打開試試',
+  busy: '麥克風正在被別的 App 用，關掉它再試一次',
+  nonet: '語音辨識還沒下載好。連上網路，會自動接著下載',
+  noear: '語音辨識打不開。把「開口」整個關掉再打開試試',
+  broken: '剛剛沒聽成功，再按一次',
+  'service-not-allowed': '瀏覽器不讓網頁用語音辨識',
+  'language-not-supported': '這個瀏覽器聽不懂這個語言',
   network: '現在連不上語音辨識，等一下再試',
   none: '這個瀏覽器不能聽你講話，改用 iPhone 的 Safari 或電腦的 Chrome',
-  busy: '麥克風正在被別的 App 用',
 };
+// 語音辨識下載到哪了：第一次要先下載，之後沒網路也能用
+const mb = n => Math.round(n / 1e6);
+export const earText = e => e.s === 'get' && e.left ? `語音辨識下載中　${Math.floor(e.p * 100)}%` : e.s === 'get' || e.s === 'load' ? '語音辨識準備中…' : '';
+export function earBar() {
+  const e = EAR, b = e.s === 'get' && e.left ? `<b>${earText(e)}</b><small>聽你講話要用的，共 ${mb(e.size)} MB，只要下載這一次</small><i><i style="width:${(e.p * 100).toFixed(1)}%"></i></i>` : e.s === 'bad' ? `<b>${e.net ? '語音辨識還沒下載好' : '語音辨識打不開'}</b><small>${e.net ? '連上網路，會自動接著下載' : '把「開口」整個關掉再打開試試'}</small>` : '';
+  return b && !st().set.quiet ? b : '';
+}
+onEar(() => { const b = $('.earbar'); if (b) { const h = earBar(); b.hidden = !h; b.innerHTML = h; } });
+// 「先不用麥克風」只管這一次：語音辨識下載好了、或下次打開「開口」，就會再用麥克風
+let mute = false;
+onEar(e => { if (e.s === 'ok') mute = false; });
+export const noMic = (on = true) => { mute = on; };
+const NOMIC = '<button class="lk in" data-a="nomic">先不用麥克風，繼續上課</button>';
+export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.some ? '有聽到聲音，可是聽不出來是什麼，靠近一點再講一次' : '沒聽到聲音，靠近一點再講一次';
 let L = null, waiting = null;
-// 開始聽。回傳 { alts, ms }；沒聲音是 { silent:true }；中途離開是 { gone:true }。ready：示範放完沒（設成自動打開的，放完才開始聽）
-export async function hear(root, ready) {
+// 開始聽。xs：可能要講的句子，最該講的放第一個。ready：示範放完沒（設成自動打開的，放完才開始聽）
+// 回傳 { alts, fit, as, ms }；沒聲音是 { silent:true }；中途離開是 { gone:true }
+export async function hear(root, ready, xs = []) {
   const b = $('.lamp', root), h = $('.heard', root), t = $('.lamphint', root);
   const hint = x => { if (t) t.textContent = x || (b.classList.contains('rest') ? '先聽完' : t.dataset.t); };
   if (!b) return { gone: true };
@@ -216,9 +235,15 @@ export async function hear(root, ready) {
   let me = null;
   L = null;
   me = L = listen({
-    lang: st().lang,
-    onLive: on => { if (b.isConnected && L === me) { b.dataset.s = on ? 'live' : 'idle'; hint(on ? '在聽了，講完會自己停' : ''); } },
+    lang: st().lang, wants: xs.map(x => x.t),
+    onLive: (on, think) => { if (b.isConnected && L === me) { b.dataset.s = on ? 'live' : think ? 'busy' : 'idle'; hint(on ? '在聽了，講完會自己停' : think ? '聽聽看…' : ''); } },
     onText: x => { if (h) h.textContent = x; },
+    onVol: v => b.style.setProperty('--v', v.toFixed(2)),
+    onWait: e => {                                                       // 還在下載：告訴他到哪裡了，不想等可以先不用麥克風
+      if (!b.isConnected) return;
+      hint(e ? earText(e) || '語音辨識準備中…' : '等一下…');
+      if (h && e?.left && !$('[data-a=nomic]', h)) h.innerHTML = `下載好了會自己開始聽${root.id === 'sheet' ? '' : `<br>${NOMIC}`}`; else if (h && !e) h.textContent = '';
+    },
   });
   b._tap = () => me.finish();
   const r = await me.result;
@@ -226,6 +251,7 @@ export async function hear(root, ready) {
   b._tap = null;
   if (!b.isConnected || r.err === 'cancel' || r.err === 'replaced') return { gone: true };
   b.dataset.s = 'idle';
+  b.style.removeProperty('--v');
   hint();
   addTalk(r.ms);
   if (r.err || r.silent) b.dataset.hold = 1;                             // 有狀況、沒人講話就改成等他自己按，不要一直開著麥克風
@@ -237,7 +263,7 @@ document.addEventListener('click', e => { const b = e.target.closest('.lamp'); i
 export { canHear, words, esc };
 // 漢字上面的假名：一開始東西太多會看花，上完第 10 課才自動出現（設定裡可以自己開關）
 export const kanaOn = () => st().set.kana === 'auto' ? !!st().ja.lv[110]?.end : !!st().set.kana;
-export const quiet = () => st().set.quiet || !canHear();
+export const quiet = () => st().set.quiet || mute || !canHear();
 export function setBody() {
   const s = st().set;
   document.body.classList.toggle('nokana', !kanaOn());

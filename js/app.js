@@ -1,5 +1,7 @@
 // 開口：第一次打開、首頁、設定、分頁。
-import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn } from './ui.js';
+import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, noMic } from './ui.js';
+import { warm, EAR, log } from './ear.js';
+import { romaOf } from './match.js';
 import { st, my, save, flush, today, backup, restore } from './store.js';
 import { view, go, back, cur, whenShown, redraw, TABS } from './nav.js';
 import { dueItems } from './path.js';
@@ -21,6 +23,7 @@ view('hello', root => {
     st().seen.hi = 1;
     save();
     await course();
+    warm(st().lang);
     go('home');
     const z = nextZero();
     if (z && z.no === C().zero[0].no) go('lesson', { no: z.no });
@@ -37,6 +40,7 @@ view('home', root => {
   root.innerHTML = `<header class="hd"><h1 class="logo">開<i class="kou" role="img" aria-label="口"></i></h1>
       <div class="seg"><button data-lang="ja" aria-pressed="${st().lang === 'ja'}">日文</button><button data-lang="en" aria-pressed="${st().lang === 'en'}">英文</button></div>
       <button class="ic" data-set-open aria-label="設定">${ico('gear')}</button></header>
+    <div class="earbar"${earBar() ? '' : ' hidden'}>${earBar()}</div>
     ${hero}
     ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>先複習 ${rv} 句</b><small>之前上過的，快忘了</small></span>${ico('next')}</button>` : ''}
     <h2 class="sec">從零開始<i>${ends ? `上完 ${ends} 課` : ''}${can ? `，會講 ${can} 句` : `${zs.length} 課`}</i></h2>
@@ -51,7 +55,7 @@ view('home', root => {
     else if (b.dataset.no) go('level', { no: +b.dataset.no });
     else if (b.dataset.g) go('group', { i: +b.dataset.g });
     else if (b.dataset.tab) go(b.dataset.tab);
-    else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); redraw(); $('#view').scrollTop = 0; } else if (b.hasAttribute('data-set-open')) settings();
+    else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); if (!st().set.quiet) warm(st().lang); redraw(); $('#view').scrollTop = 0; } else if (b.hasAttribute('data-set-open')) settings();
   };
 });
 view('group', (root, { i }) => {
@@ -71,20 +75,48 @@ function settings() {
     ${ja ? row('zi', '上課順便認字', '每課認幾個剛剛講過的字') + row('roma', '顯示羅馬拼音', '日文下面的英文字母。會看假名之後可以關掉') + row('kana', '漢字上面標假名', s.kana === 'auto' ? '上完第 10 課會自己打開' : '關掉可以逼自己認漢字的念法') : ''}
     ${row('sub', '對話時顯示文字', '在各個場合練習時，把對方說的話寫出來')}
     <div class="set"><span>說話速度<small>示範和對方都會變</small></span><span class="seg">${[[.85, '慢'], [1, '正常'], [1.15, '快']].map(([v, t]) => `<button data-rate="${v}" aria-pressed="${s.rate === v}">${t}</button>`).join('')}</span></div>
+    ${canHear() ? `<button class="set" data-mic><span>麥克風檢查<small>講了沒反應的時候，來這裡看看是哪裡的問題</small></span>${ico('next')}</button>` : ''}
     <div class="two" style="margin-top:18px"><button class="sub" data-bk>備份進度</button><button class="sub" data-rs>還原進度</button></div>
     <input type="file" accept=".json,application/json" hidden>
-    <p class="src">你講的話由手機內建的聽寫轉成文字，錄音不會存下來。進度只存在這支手機。<br>例句選自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR），<a href="credits.html" target="_blank">作者名單</a>。招牌字型是 Google Fonts 的開放授權字型，圖示是 Phosphor Icons。</p>
+    <p class="src">你講的話在這支手機裡直接辨識，不會傳出去，錄音也不會存下來。進度只存在這支手機。<br>例句選自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR），<a href="credits.html" target="_blank">作者名單</a>。語音辨識用 ReazonSpeech、GigaSpeech 訓練的開放模型。招牌字型是 Google Fonts 的開放授權字型，圖示是 Phosphor Icons。</p>
     <div class="stack" style="margin-top:14px"><button class="lk" style="text-align:center" data-close>關閉</button></div>`, () => { setBody(); redraw(); });
   const sh = $('#sheet'), f = $('input[type=file]', sh);
   sh.onclick = async e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.k) { s[b.dataset.k] = b.dataset.k === 'kana' ? !kanaOn() : !s[b.dataset.k]; b.setAttribute('aria-checked', s[b.dataset.k]); save(); setBody(); } else if (b.dataset.rate) { s.rate = +b.dataset.rate; $$('[data-rate]', sh).forEach(x => x.setAttribute('aria-pressed', x === b)); save(); } else if (b.hasAttribute('data-bk')) {
+    if (b.hasAttribute('data-mic')) { closeSheet(); micCheck(); return; }
+    if (b.dataset.k) { s[b.dataset.k] = b.dataset.k === 'kana' ? !kanaOn() : !s[b.dataset.k]; b.setAttribute('aria-checked', s[b.dataset.k]); save(); setBody(); if (b.dataset.k === 'quiet') { noMic(false); if (!s.quiet) warm(st().lang); } } else if (b.dataset.rate) { s.rate = +b.dataset.rate; $$('[data-rate]', sh).forEach(x => x.setAttribute('aria-pressed', x === b)); save(); } else if (b.hasAttribute('data-bk')) {
       const file = new File([backup()], `開口進度_${today()}.json`, { type: 'application/json' });
       if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (x) { /* 他取消了 */ } } else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
     } else if (b.hasAttribute('data-rs')) f.click();
   };
   f.onchange = async () => { try { restore(await f.files[0].text()); await course(); closeSheet(); toast('進度還原好了'); } catch (x) { toast('這個檔案不是開口的備份'); } };
+}
+// 麥克風檢查：講一句看看，白話告訴他哪裡好、哪裡不好。詳細的可以複製給幫忙修的人看
+function micCheck() {
+  const ja = st().lang === 'ja';
+  sheet(`<h2>麥克風檢查</h2><p class="mc1">按一下，念這一句：<br><b lang="${st().lang}">${ja ? 'すみません' : 'Excuse me'}</b>${ja ? '（sumimasen，不好意思）' : '（不好意思）'}</p>
+    ${lamp('按一下，開始念')}<p class="heard"></p><div class="chk"></div>
+    <div class="two"><button class="sub" data-copy>複製檢查結果</button><button class="cta" data-close>好了</button></div>`, hush);
+  const sh = $('#sheet'), out = $('.chk', sh);
+  let on = true;
+  sh.onclick = async e => {
+    if (!e.target.closest('[data-copy]')) return;
+    const t = JSON.stringify({ 手機: navigator.userAgent, 主畫面打開: matchMedia('(display-mode:standalone)').matches || !!navigator.standalone, 語音辨識: EAR, 最近: log() });
+    try { await navigator.clipboard.writeText(t); toast('複製好了'); } catch (x) { toast('複製不了，截圖也可以'); }
+  };
+  (async () => {
+    while (on && out.isConnected) {
+      const r = await hear(sh, null, [{ t: ja ? 'すみません' : 'Excuse me' }]);
+      if (!out.isConnected || r.gone) return;
+      const g = log()[0] || {}, li = (ok, t) => `<p class="${ok ? 'y' : 'n'}">${ico(ok ? 'ok' : 'x')}<span>${t}</span></p>`, txt = r.alts?.[0] || '';
+      out.innerHTML = r.err ? li(0, esc(ERR[r.err] || '剛剛沒聽成功，再按一次')) : [
+        li(1, '麥克風打得開'),
+        g.peak > .004 ? li(1, `有收到聲音${g.peak < .02 ? '，有點小聲，靠近一點會更準' : ''}`) : li(0, '收到的聲音幾乎是空的。看看有沒有戴著藍牙耳機、或手指擋住下面的麥克風'),
+        txt ? li(1, `聽到的是「<b lang="${st().lang}">${esc(txt)}</b>」${ja && romaOf(txt, C().kana) ? `（${esc(romaOf(txt, C().kana))}）` : ''}`) : li(0, r.some ? '有聲音，可是聽不出來在講什麼' : '沒有聽到人講話'),
+        r.fit?.[0] <= 3 ? li(1, '跟要念的這句一樣，可以上課了') : txt ? li(0, '跟要念的這句不太一樣，再念一次看看') : ''].join('');
+    }
+  })();
 }
 $('#shade').onclick = closeSheet;
 document.addEventListener('click', e => { if (e.target.closest('[data-back]')) back(); });
@@ -109,6 +141,7 @@ $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.d
   setBody();
   try { await course(); } catch (e) { $('#view').innerHTML = `<div class="pg"><p class="empty">課程沒有下載下來。<br>連上網路再打開一次。</p></div>`; return; }
   go(st().seen.hi ? 'home' : 'hello', {}, { replace: true });
+  if (st().seen.hi && !st().set.quiet) setTimeout(() => warm(st().lang), 500);      // 語音辨識先準備好，等一下按了就能講
   if ('serviceWorker' in navigator && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
 })();
 window.kk = { go, back, st, my, C };                                       // 自動測試用

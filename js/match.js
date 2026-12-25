@@ -233,7 +233,19 @@ function need(lang, cs) {
   if (lang === 'en') return use.map(c => [c.k.split(' ').filter(w => !NAMES.has(w)).join(' ')]).filter(g => g[0]);
   return use.flatMap(c => NAMES.has(c.k) ? c.keys.slice(1).map(k => [k]) : [[plain('ja', c.k), kanaOf(c.k)]]);
 }
-export function verdict(lang, x, cs, alts) {
+// ear：耳朵直接拿聲音跟這一句比（hear.js）。fit：差多少，3 以內講對了、6 以內聽得懂；as：照這一句聽到的字
+export function verdict(lang, x, cs, alts, ear) {
+  const v = byText(lang, x, cs, ear ? alts.slice(0, 2) : alts, !ear);
+  if (ear && v.level === 1 && !(ear.fit <= 8)) v.level = 0;                 // 字有點像，可是聲音差很多：是別句
+  if (v.level === 2 || !ear || !(ear.fit <= 6)) return v;
+  const named_ = cs.some(c => c.k.split(' ').some(w => NAMES.has(w)));      // 名字那一格講什麼都算，要另外確認他沒有講成課裡別的字
+  const w = named_ ? byText(lang, x, cs, [ear.as]) : judge(lang, x.t, null, ear.as);
+  if (named_ && !w.level) return v;
+  const h = alts[0] || '', off = other(lang, x.t, h) || (lang === 'en' && stray(x.t, h)), level = ear.fit <= (off ? 1 : 3) ? 2 : ear.fit <= (off ? 3 : 6) ? 1 : 0;      // 聽起來也很像課裡的另一句（want／went）：嚴一點
+  return level > v.level ? { ...w, level, heard: level === 2 ? ear.as : h || ear.as } : v;
+}
+// 只看字。guess：聽成沒看過的怪字就照聲音猜是不是口音（手機內建的辨識才需要，自己的耳朵已經直接比過聲音了）
+function byText(lang, x, cs, alts, guess) {
   const g = need(lang, cs), r = judge(lang, x.t, g, alts), up = (level, heard) => ({ ...r, level, heard });
   if (r.level === 2) return r;
   let h = null;
@@ -244,7 +256,7 @@ export function verdict(lang, x, cs, alts) {
   }
   if ((h = alts.find(a => inside(lang, x.t, a)))) return up(2, h);
   if (r.level && (missing(cs, r).some((m, i) => m && !SOFT.has(cs[i].k)) || other(lang, x.t, r.heard))) r.level = 0;      // 少講一個詞（漏了「一個」）、講成課裡的另一句：不算
-  return !r.level && lang === 'en' && (h = alts.find(a => sounds(x.t, g, a))) ? up(1, h) : r;
+  return guess && !r.level && lang === 'en' && (h = alts.find(a => sounds(x.t, g, a))) ? up(1, h) : r;
 }
 // 課裡教過的詞（TAUGHT）和這個語言所有查得到的字（WORDS）：聽成這些就是真的講成別的，不是口音
 let WORDS = new Set(), TAUGHT = new Set();
@@ -254,6 +266,7 @@ export function setWords(lang, taught, all = []) {
   WORDS = new Set([...TAUGHT, ...all.flatMap(f)]);
 }
 const other = (lang, t, heard) => lang === 'ja' && kanas(normJa(heard)).some(k => TAUGHT.has(k) && !normJa(kanaOf(t)).includes(k) && !/ました$/.test(k));      // ございます／ございました 差一點點沒關係
+const stray = (t, heard) => { const tw = normEn(t); return normEn(heard).some(w => TAUGHT.has(w) && !TINY.has(w) && !tw.includes(w)); };      // 英文：聽到的字裡有課裡教過、這句沒有的
 // 報名字：該講的之外還要多出一段沒教過的字，那就是他的名字
 function named(lang, t, heard) {
   if (lang === 'en') { const tw = normEn(t), more = normEn(heard).filter(w => !tw.includes(w) && !SOFT.has(w)); return more.length > 0 && more.some(w => !TAUGHT.has(w)); }
@@ -302,4 +315,34 @@ export function romaOf(text, K) {
     if (two) { out.push(two.r); i++; } else if (K[k[i]]) out.push(K[k[i]].r); else return '';
   }
   return out.join(' ');
+}
+
+// ---- 給耳朵（hear.js）的：這一句可以怎麼寫 ----
+// 一格一個詞，每格列出同一個音的各種寫法（分かりました／わかりました），聽成哪一種都算。'*'：名字，講什麼都行。
+const ALIKE = [['分か', 'わか'], ['初め', 'はじめ'], ['下さい', 'ください'], ['美味し', 'おいし'], ['良', 'よ'], ['出来', 'でき'], ['頂', 'いただ'], ['有難う', 'ありがと'], ['有り難う', 'ありがとう'], ['宜しく', 'よろしく'], ['御', 'ご'], ['何処', 'どこ'], ['致し', 'いたし'], ['欲し', 'ほし'], ['居', 'い'], ['事', 'こと'], ['時', 'とき'], ['物', 'もの'], ['所', 'ところ'], ['方', 'ほう'], ['一人', 'ひとり'], ['二人', 'ふたり'], ['一つ', 'ひとつ'], ['二つ', 'ふたつ'], ['三つ', 'みっつ'], ['四つ', 'よっつ'], ['五つ', 'いつつ'], ['ひと口', 'ひとくち'], ['大丈夫', 'だいじょうぶ'], ['綺麗', 'きれい'], ['沢山', 'たくさん'], ['本当', 'ほんと'], ['辛', 'から'], ['一寸', 'ちょっと'], ['済みません', 'すみません'], ['すいません', 'すみません'], ['ラーメン', 'らーめん'], ['ございます', '御座います'], ['オッケー', 'オーケー'], ['チェックイン', 'チェック・イン'], ['玉子', '卵'], ['珈琲', 'コーヒー'], ['煙草', 'タバコ'], ['タバコ', 'たばこ'], ['トイレ', 'といれ']];
+const SPELL = { ワイファイ: ['WI−FI', 'WI‐FI', 'WIFI'], ok: ['OKAY'], okay: ['OK'], 'wi-fi': ['WIFI', 'WI FI', 'WIFI', 'WHY FI'], 't-shirt': ['T SHIRT', 'TEE SHIRT', 'TSHIRT'], atm: ['A T M'], 'mr': ['MISTER'], 'mrs': ['MISSUS'], 'u.s': ['U S'], check: ['CHEQUE'], takeout: ['TAKE OUT'], takeaway: ['TAKE AWAY'], checkout: ['CHECK OUT'], restroom: ['REST ROOM'], 'half-price': ['HALF PRICE'] };
+export function slots(lang, t) {
+  const out = [];
+  for (const raw of t.replace(/[<>]/g, '').split(/\s+/)) {
+    if (lang === 'ja') {
+      const w = raw.replace(/[、。，．,.!?！？…・「」『』（）()〜～:：;；"“”]/g, '');
+      if (!w) continue;
+      const a = w.replace(RUBY, '$1'), b = w.replace(RUBY, '$2'), all = new Set([a, b]);
+      if (NAMES.has(a)) { out.push(['*']); continue; }
+      for (const x of [...all]) for (const [p, q] of ALIKE) { if (x.includes(p)) all.add(x.replace(p, q)); if (x.includes(q)) all.add(x.replace(q, p)); }
+      for (const x of SPELL[b] || []) all.add(x);
+      out.push([...all].slice(0, 10));
+    } else {
+      const w = raw.replace(/[’‘`]/g, "'").replace(/^[^A-Za-z0-9$]+|[^A-Za-z0-9]+$/g, '');
+      if (!w) continue;
+      const k = w.toLowerCase();
+      if (NAMES.has(k)) { out.push(['*']); continue; }
+      const all = new Set(/\d/.test(w) ? [normEn(w, true).join(' ')] : [w]);
+      if (CONTR[k]) all.add(CONTR[k]);
+      if (/-/.test(w)) all.add(w.replace(/-/g, ' '));
+      for (const x of SPELL[k] || []) all.add(x);
+      out.push([...all].map(x => x.toUpperCase()));
+    }
+  }
+  return out;
 }

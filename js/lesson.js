@@ -1,6 +1,6 @@
 // 上課：一個畫面只做一件事，照順序一步一步走。沒教過的不會考。
 // 從零開始的課、每個場合的句子、複習，全部都是同一種走法，只是步驟不同（步驟從 steps.js 或課文來）。
-import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, kkOf, ERR } from './ui.js';
+import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, kkOf, noMic, micErr } from './ui.js';
 import { st, save } from './store.js';
 import { verdict, missing, romaOf, plain } from './match.js';
 import { preload, play } from './voice.js';
@@ -28,7 +28,7 @@ const micFoot = (label, { help = [], said = '念好了', rest = false, msg = '' 
   const left = `<span>${help.filter(Boolean).map(([a, t]) => `<button class="lk" data-a="${a}">${t}</button>`).join('')}</span>`, right = '<span><button class="lk dim" data-a="skip">跳過</button></span>';
   return quiet()
     ? `<div class="stack"><button class="cta" data-a="said">${said}</button></div><div class="lrow q">${left}<span></span>${right}</div>`
-    : `<p class="heard">${msg || (st().seen.mic ? '' : '手機會問能不能用麥克風，<br>按「允許」。可能會問兩次。')}</p><div class="lrow">${left}${lamp(label, rest)}${right}</div>`;
+    : `<p class="heard">${msg || (st().seen.mic ? '' : '手機會問能不能用麥克風，<br>按「允許」。')}</p><div class="lrow">${left}${lamp(label, rest)}${right}</div>`;
 };
 
 // 先放一次示範，放完才換他：上面那行字會跟著變，麥克風亮起來
@@ -47,21 +47,16 @@ async function say(d, x, cs, ready) {
   for (;;) {
     const tap = choose(d);
     if (quiet()) { const a = await tap; return a === null ? null : a === 'said' ? { lv: 2, said: true } : { a }; }
-    const q = await Promise.race([hear(d, ready).then(v => ({ v })), tap.then(a => ({ a }))]);
+    const q = await Promise.race([hear(d, ready, [x]).then(v => ({ v })), tap.then(a => ({ a }))]);
     ready = null;
     if ('a' in q) { if (q.a === null) return null; hush(); return { a: q.a }; }
     if (q.v.gone) { if (!d.isConnected) return null; const a = await tap; if (a === null) return null; hush(); return { a }; }
     if (!q.v.err && !st().seen.mic) { st().seen.mic = 1; save(); }
-    if (q.v.alts?.length) { const r = verdict(L(), x, cs, q.v.alts); return { ...r, lv: r.level }; }
+    if (q.v.alts?.length || q.v.fit?.[0] <= 6) { const r = verdict(L(), x, cs, q.v.alts, q.v.fit && { fit: q.v.fit[0], as: q.v.as[0] }); return { ...r, lv: r.level }; }
     const h = $('.heard', d);
-    if (q.v.err && ERR[q.v.err]) {                                         // 麥克風不能用：讓他先不出聲也能上課
-      if (h) h.innerHTML = `${esc(ERR[q.v.err])}<br><button class="lk in" data-a="nomic">先不用麥克風，繼續上課</button>`;
-    } else if (h) h.textContent = '沒聽到聲音，靠近一點再講一次';
+    if (h) h.innerHTML = micErr(q.v);                                      // 麥克風不能用：讓他先不出聲也能上課
   }
 }
-// 按了「先不用麥克風」：改成不出聲，同一步重來
-function noMic() { st().set.quiet = true; save(); }
-
 // 沒聽清楚：哪一格沒聽到就框起來，並且說是哪個詞。只有一格就寫手機聽到什麼（日文寫成羅馬拼音）
 const near = r => { const t = r.sim >= .34 ? L() === 'ja' ? romaOf(r.heard, C().kana) : r.heard : ''; return t ? `手機聽到的是 <b>${esc(t)}</b>` : ''; };
 function lost(d, cs, r) {

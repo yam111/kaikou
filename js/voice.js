@@ -1,3 +1,4 @@
+import { kind } from './mic.js';
 // 播聲音。整個 App 只用一個播放器：iPhone 要手指點過一次才准播，點過之後同一個播放器就能自動播。
 const el = new Audio();
 el.preload = 'auto';
@@ -47,7 +48,7 @@ export const playing = () => !el.paused;
 export async function play(url, { rate = 1, onLevel, onProg } = {}) {
   const my = ++token;
   el.pause();
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* 舊機型沒有 */ }
+  kind('playback');
   const o = await get(url);
   if (my !== token) return false;
   el.src = o.src;

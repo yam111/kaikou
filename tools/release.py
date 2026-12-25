@@ -2,7 +2,7 @@
 import glob, hashlib, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-files = ['index.html', 'manifest.webmanifest', 'credits.html'] + sorted(f.replace('\\', '/') for p in ('css/*.css', 'js/*.js', 'data/*.json', 'icons/*.png', 'sfx/*.mp3') for f in glob.glob(p))
+files = ['index.html', 'manifest.webmanifest', 'credits.html', 'ear/ort.js', 'ear/ja.json', 'ear/en.json'] + sorted(f.replace('\\', '/') for p in ('css/*.css', 'js/*.js', 'data/*.json', 'icons/*.png', 'sfx/*.mp3') for f in glob.glob(p))
 files = [f for f in files if os.path.exists(f)]
 h = hashlib.sha1()
 for f in files:
@@ -27,6 +27,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (/\\/ear\\/.+\\.bin$/.test(u.pathname)) return;                        // 語音辨識的模型很大，ear-work.js 自己存（在 ear-1 那一格）
   if (u.pathname.includes('/audio/')) {
     e.respondWith(caches.open(AUDIO).then(async c => {
       const hit = await c.match(e.request);

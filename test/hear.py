@@ -1,0 +1,155 @@
+# 用真的聲音檔當麥克風，看手機裡的語音辨識整條路通不通。
+# python test/hear.py ja|en [幾句]　　一句一句聽
+# python test/hear.py cases　　沒講話、有雜音、講到一半停下來、講錯這些狀況
+# python test/hear.py ja|en lesson 101-103 [shot]　　真的從畫面上課，每一句都用聲音回答；shot＝截圖拼成總覽圖
+import base64, json, os, random, re, subprocess, sys
+from shot import App
+
+# 假麥克風：getUserMedia 給一條聲音線，過 0.5 秒開始放 window.__say 那個聲音檔（後面都是很小的沙沙聲）
+MIC = """
+window.__mics = 0;
+if (!navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { value: {} });
+navigator.mediaDevices.getUserMedia = async () => {
+  window.__mics++;
+  const c = window.__mc ||= new AudioContext(), out = c.createMediaStreamDestination();
+  await c.resume();
+  const n = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() - .5) * .002;
+  const s = c.createBufferSource(); s.buffer = n; s.loop = true; s.connect(out); s.start();
+  const u = typeof window.__say === 'function' ? await window.__say() : window.__say;
+  if (u) { let b; if (u.pcm) { b = c.createBuffer(1, u.pcm.length, 16000); b.copyToChannel(u.pcm, 0); } else b = await c.decodeAudioData(await (await fetch(u)).arrayBuffer()); const g = c.createGain(), a = c.createBufferSource(); g.gain.value = window.__gain || .5; a.buffer = b; a.playbackRate.value = window.__slow || 1; a.connect(g); g.connect(out); a.start(c.currentTime + .5); window.__endAt = performance.now() + 500 + b.duration * 1000 / (window.__slow || 1); }
+  return out.stream;
+};
+"""
+
+# Windows 的 Safari 核心沒有 Web Audio：做一個假的，照真的速度把 window.__pcm（48000）一塊一塊餵進去。順便測到 mic.js 的備用路線
+RAW = """
+window.__mics = 0;
+if (!navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { value: {} });
+navigator.mediaDevices.getUserMedia = async () => { window.__mics++; const t = { stop() {}, onended: null }; return { getAudioTracks: () => [t], getTracks: () => [t] }; };
+window.AudioContext = class {
+  constructor() { this.state = 'suspended'; this.sampleRate = 48000; this.destination = {}; }
+  async resume() { this.state = 'running'; } async suspend() { this.state = 'suspended'; } async close() { this.state = 'closed'; }
+  createMediaStreamSource() { return { connect(n) { n._go(); }, disconnect() {} }; }
+  createGain() { return { gain: { value: 1 }, connect() {}, disconnect() {} }; }
+  createScriptProcessor(n) {
+    let t = 0, at = 0, t0 = performance.now();
+    const node = { onaudioprocess: null, connect() {}, disconnect() { clearInterval(t); }, _go() {
+      const pcm = window.__pcm || new Float32Array(0), lead = 24000;
+      window.__endAt = t0 + 500 + pcm.length / 48;
+      t = setInterval(() => { while (at / 48 < performance.now() - t0) { const x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = (pcm[at + i - lead] || 0) * .5 + (Math.random() - .5) * .002; at += n; node.onaudioprocess?.({ inputBuffer: { getChannelData: () => x } }); } }, 20);
+    } };
+    return node;
+  }
+};
+"""
+
+
+def pcm(lang, h):
+    b = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/%s/%s.mp3' % (lang, h), '-f', 's16le', '-ac', '1', '-ar', '48000', '-'], capture_output=True).stdout
+    return base64.b64encode(b).decode()
+
+
+def cases():
+    """各種狀況：沒講話、只有雜音、講到一半停下來想、講錯、按燈提早結束、按跳過"""
+    import numpy as np
+    rng = np.random.default_rng(3)
+    d = json.load(open('data/ja.json', encoding='utf-8'))
+    A = {re.sub(r'\[[^\]]*\]|[<>。、？]|\s', '', x['t']): x['a'] for l in d['zero'] for s in l['steps'] for x in (s.get('lines') or s.get('items') or [s]) if x.get('t') and x.get('a')}
+
+    def w(t, v=0):
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/ja/%s.mp3' % A[t][v], '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout, np.float32)
+        on = np.where(np.abs(x) > .01)[0]
+        return x[on[0]:on[-1]]
+    z = lambda s: np.zeros(int(16000 * s), np.float32)
+    click = lambda: (np.concatenate([rng.normal(size=300) * np.exp(-np.arange(300) / 60), np.zeros(int(16000 * rng.uniform(.2, .6)))]) * .5).astype(np.float32)
+    fan = (np.convolve(rng.normal(size=16000 * 11), np.ones(40) / 40, 'same') * .25).astype(np.float32)
+    cough = (rng.normal(size=5000) * np.exp(-np.arange(5000) / 1200) * .5).astype(np.float32)
+    n = np.arange(11000)
+    hum = (sum(np.sin(2 * np.pi * 125 * k * n / 16000) * g for k, g in ((1, .5), (2, .6), (3, .9), (4, 1), (5, .6), (9, .25), (10, .2), (20, .1))) * np.hanning(len(n)) * .08).astype(np.float32)      # 像「呃」的聲音
+    T = 'すみません、 ラーメン、 お願[ねが]いします。'
+    C = [
+        ('完全沒講話', z(1), T, '沒聲音'),
+        ('一直打鍵盤，沒講話', np.concatenate([click() for _ in range(20)]), T, '沒聲音'),
+        ('電風扇很吵，沒講話', fan, T, '沒聲音'),
+        ('咳嗽一聲，過兩秒才講', np.concatenate([cough, z(2), w('すみませんラーメンお願いします')]), T, '對'),
+        ('先「呃」一聲，想兩秒才講', np.concatenate([hum, z(2), w('すみませんラーメンお願いします')]), T, '對'),
+        ('電風扇很吵，有講', np.concatenate([fan[:16000], fan[:len(w('すみませんラーメンお願いします'))] + w('すみませんラーメンお願いします'), fan[:32000]]), T, '對'),
+        ('講到一半停 1.2 秒想', np.concatenate([w('すみません'), z(1.2), w('ラーメンお願いします')]), T, '對'),
+        ('每個詞都停 1 秒', np.concatenate([w('すみません'), z(1), w('ラーメン'), z(1), w('お願いします')]), T, '對'),
+        ('只講一聲はい，後面都沒講', w('はい'), T, '不對'),
+        ('該講いいえ，講成はい', w('はい'), 'いいえ', '不對'),
+        ('先講錯一個再重講', np.concatenate([w('これ'), z(.5), w('ラーメンお願いします')]), 'ラーメン、 お願[ねが]いします。', '對'),
+        ('講成別的東西', w('ビールお願いします'), 'ラーメン、 お願[ねが]いします。', '不對'),
+        ('漏了最後半句', w('ラーメン'), 'ラーメン、 お願[ねが]いします。', '不對'),
+        ('講成中文意思的別句', w('わかりました'), 'わかりません', '不對'),
+        ('很小聲', w('トイレはどこですか') * .03, 'トイレ は どこ です か？', '對'),
+        ('大聲到破音', np.clip(w('トイレはどこですか') * 6, -1, 1), 'トイレ は どこ です か？', '對'),
+    ]
+    a = App('ja', ear=MIC, state={'v': 1, 'lang': 'ja', 'seen': {'hi': 1}})
+    a.p.set_default_timeout(120000)
+    a.p.evaluate("async () => { window.E = await import('./js/ear.js'); window.M = await import('./js/match.js'); window.X = await import('./js/text.js'); E.warm('ja'); await new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }); }")
+    bad = 0
+    for name, x, t, want in C:
+        r = a.p.evaluate("""async ([b, t]) => { const u = Uint8Array.from(atob(b), c => c.charCodeAt(0)); window.__say = () => ({ pcm: Float32Array.from(new Int16Array(u.buffer), v => v / 32768) }); window.__gain = 1;
+          const t0 = performance.now(), r = await E.listen({ lang: 'ja', wants: [t] }).result, own = Object.assign({}, ...kk.C().zero.map(l => l.word)), v = r.alts.length ? M.verdict('ja', { t }, X.chips('ja', { t }, own, kk.C().common), r.alts, { fit: r.fit[0], as: r.as[0] }).level : -1;
+          return { v, alts: r.alts.slice(0, 2), fit: r.fit?.[0], silent: r.silent, some: r.some, err: r.err, 秒: +((performance.now() - t0) / 1000).toFixed(1), 過了講完: Math.round(performance.now() - window.__endAt) }; }""", [base64.b64encode((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()).decode(), t])
+        got = '沒聲音' if r['v'] < 0 else '對' if r['v'] else '不對'
+        bad += got != want
+        print('✓' if got == want else '✗', name, '→', got, json.dumps(r, ensure_ascii=False))
+    print('全部照預期' if not bad else '有 %d 個不對' % bad, a.err[:3])
+    a.close()
+
+
+def lesson(lang, part, shot):
+    from walk import FAST, sheet, walk
+    d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
+    m = {}
+    for l in d['zero']:
+        for s in l['steps']:
+            for x in s.get('lines') or s.get('items') or [s]:
+                if x.get('t') and x.get('a'):
+                    m.setdefault(re.sub(r'\[[^\]]*\]|[<>]|\s' if lang == 'ja' else r'[<>]', '', x['t']), x['a'][0])
+    a = App(lang, ear=FAST + MIC + 'window.__map=%s;window.__say=()=>window.__map[window.__ok]&&"audio/%s/"+window.__map[window.__ok]+".mp3";' % (json.dumps(m), lang), state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1}})
+    a.p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
+    lo, _, hi = part.partition('-')
+    for no in range(int(lo), int(hi or lo) + 1):
+        a.p.evaluate("localStorage.removeItem('KKEAR');window.__mics=0;kk.go('lesson',{no:%d})" % no)
+        g, n = walk(a, 'hear_%s%d' % (lang, no), shots=shot, limit=1500)
+        L = a.p.evaluate("(JSON.parse(localStorage.KKEAR||'[]')).map(x=>[x.want,x.alts,x.fit,x.err||''])")
+        print(lang, no, '開麥克風', a.p.evaluate('window.__mics'), '次、會講', a.p.locator('.mine .it').count(), '句、走了', n, '拍', a.err[:3], flush=True)
+        for x in L:
+            if x[3] or not x[2] or x[2][0] > 3:
+                print('   ？', x)
+        if shot:
+            print(sheet(g, 'hear_%s%d' % (lang, no)))
+        a.err.clear()
+    a.close()
+
+
+if __name__ == '__main__' and sys.argv[1] == 'cases':
+    sys.stdout.reconfigure(encoding='utf-8')
+    cases()
+elif __name__ == '__main__' and sys.argv[2:3] == ['lesson']:
+    sys.stdout.reconfigure(encoding='utf-8')
+    lesson(sys.argv[1], sys.argv[3], 'shot' in sys.argv)
+elif __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    lang, n = sys.argv[1], int((sys.argv + ['12'])[2])
+    wk = bool(os.environ.get('KK_WEBKIT'))
+    a = App(lang, ear=RAW if wk else MIC, state={'v': 1, 'lang': lang, 'seen': {'hi': 1}})
+    a.p.set_default_timeout(120000)
+    print(a.p.evaluate("""async l => { const E = await import('./js/ear.js'), t = performance.now(); E.warm(l); await new Promise(r => { const f = () => { if (['ok', 'bad'].includes(E.EAR.s)) r(); }; E.onEar(f); f(); }); window.E = E; return { ...E.EAR, 花了: Math.round(performance.now() - t) }; }""", lang))
+    d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
+    L = list({s['t']: s for l in d['zero'] for s in l['steps'] if s['k'] in ('block', 'join', 'swap')}.values())
+    random.seed(4)
+    ok = 0
+    for s in (L[:4] + random.sample(L[4:], n - 4)) if n < len(L) else L:
+        if wk:
+            a.p.evaluate("b => { const u = Uint8Array.from(atob(b), c => c.charCodeAt(0)); window.__pcm = Float32Array.from(new Int16Array(u.buffer), v => v / 32768); }", pcm(lang, s['a'][0]))
+        r = a.p.evaluate("""async ([l, s]) => { window.__say = 'audio/' + l + '/' + s.a[0] + '.mp3'; let live = 0, txt = []; const t = performance.now(), h = E.listen({ lang: l, wants: [s.t], onLive: on => { if (on) live = performance.now() - t; }, onText: x => txt.push(x) }), r = await h.result; return { fit: r.fit, as: r.as, alts: r.alts?.slice(0, 3), err: r.err, why: r.why, silent: r.silent, 開麥: Math.round(live), 講完到有結果: Math.round(performance.now() - window.__endAt), 邊聽邊寫: txt.length, info: r.info }; }""", [lang, s])
+        good = bool(r.get('fit')) and (r['fit'][0] if r['fit'][0] is not None else 99) <= 3
+        ok += good
+        print('✓' if good else '✗', s['t'], json.dumps(r, ensure_ascii=False))
+    print('對了', ok, a.err[:4])
+    a.close()

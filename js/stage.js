@@ -1,5 +1,5 @@
 // 場合的最後一段：跟對方真的講一次。對話怎麼走在 sim.js，這裡是畫面。
-import { $, $$, C, ico, lamp, hear, speak, btns, quiet, hush, esc, urls, board, nextNo, choose, wait, taught, lineOf } from './ui.js';
+import { $, $$, C, ico, lamp, hear, speak, btns, quiet, hush, esc, urls, board, nextNo, choose, wait, taught, lineOf, noMic, micErr } from './ui.js';
 import { st, level, save, plant, grade } from './store.js';
 import { preload, play } from './voice.js';
 import { view, go } from './nav.js';
@@ -65,21 +65,24 @@ view('sim', (root, { no }) => {
       setFoot(`${turn}${help}<p class="heard">${heard}</p><div class="lrow"><span>${last ? '<button class="lk" data-a="re">再聽對方說</button>' : ''}</span>${lamp('按一下，開口講')}<span>${cur.hint < 2 ? `<button class="lk" data-a="stuck">${cur.hint ? '看答案' : '提示'}</button>` : ''}</span></div>`);
       let ready = cur.fresh ? speak(cur.ans, { v: 0, box: $('.hintbox', d) }) : null;
       cur.fresh = false;
+      const may = [...step.t.ans].sort((a, b) => (b.k === step.want?.k) - (a.k === step.want?.k));      // 他可能會講的，該講的那句放第一個
       for (;;) {
-        const tap = choose(d), q = await Promise.race([hear(d, ready).then(v => ({ v })), tap.then(a => ({ a }))]);
+        const tap = choose(d), q = await Promise.race([hear(d, ready, may).then(v => ({ v })), tap.then(a => ({ a }))]);
         ready = null;
         if (!alive()) return { type: 'quit' };
         if ('a' in q) {
           hush();
           if (q.a === null) return { type: 'quit' };
           if (q.a === 'stuck') return { type: 'stuck' };
+          if (q.a === 'nomic') { noMic(); return ui.listen(step); }
           if (q.a === 're' && last) { await speak(last[0], { v: 0, box: last[1] }); if (!alive()) return { type: 'quit' }; }
           continue;
         }
         if (q.v.gone) return { type: 'quit' };
-        if (!q.v.alts?.length) { $('.heard', d).textContent = '沒聽到聲音，靠近一點再講一次'; continue; }
+        const fit = q.v.fit || [], i = fit.indexOf(Math.min(...fit)), near = fit[i] <= 6 ? q.v.as[i] : '', alts = !near ? q.v.alts : fit[i] <= 3 ? [near, ...q.v.alts.slice(0, 1)] : [...q.v.alts, near];      // 聲音就是某一句回答：用那一句
+        if (!alts?.length) { $('.heard', d).innerHTML = micErr(q.v); continue; }
         words++;
-        return { type: 'say', alts: q.v.alts };
+        return { type: 'say', alts };
       }
     },
     heard(t, k) { cur.heard = k === 'no' ? t : ''; },

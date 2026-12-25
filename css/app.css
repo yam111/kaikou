@@ -110,6 +110,7 @@ rt{font-size:.46em;font-weight:500;color:var(--dim);font-family:var(--fo);user-s
 .lamp{position:relative;width:88px;height:88px;border-radius:25px;border:12px solid #caa765;display:grid;place-items:center;color:var(--lamp);transition:border-color .2s,box-shadow .2s,color .2s}
 .lamp svg{width:26px;height:26px}
 .lamp[data-s=live]{border-color:var(--lamp);color:var(--lamp);box-shadow:var(--glow),inset 0 0 18px #ffcf7a55;animation:breathe 1.5s ease-in-out infinite}
+.lamp[data-s=live]::after{content:'';position:absolute;inset:-12px;border-radius:25px;box-shadow:0 0 0 calc(var(--v,0)*22px) #ffcf7a38;transition:box-shadow .09s linear;pointer-events:none}
 .lamp[data-s=busy]{border-color:#7d6a42;color:#7d6a42}
 .lamp[data-s=off]{opacity:.45}
 @keyframes breathe{50%{box-shadow:0 0 10px #ffe3a6cc,0 0 54px #ffcf7a80,inset 0 0 26px #ffcf7a77}}
@@ -361,3 +362,12 @@ h1.big{font-size:31px;line-height:1.35;text-wrap:balance}
 /* 中文只在標點後面換行，不把一個詞拆兩半 */
 .scr .ask,.scr .mean,.scr .say,.scr .note,.tag,h1.big,.can,.scene,.turn p,.hi p{word-break:keep-all;overflow-wrap:anywhere}
 .mine .cps{justify-content:flex-start}
+/* 語音辨識下載中、麥克風檢查 */
+.earbar{margin-top:14px;padding:12px 16px 14px;border-radius:16px;background:var(--wall);border:1px solid var(--line)}
+.earbar[hidden]{display:none}
+.earbar b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.earbar small{display:block;color:var(--dim);font-size:14px;line-height:1.5}
+.earbar>i{display:block;height:4px;border-radius:2px;background:var(--edge);margin-top:10px;overflow:hidden}.earbar i i{display:block;height:100%;background:var(--lamp);transition:width .3s}
+.mc1{text-align:center;font-size:17px;line-height:1.7;margin:6px 0 20px}.mc1 b{font:700 27px/1.6 var(--fo);color:var(--lamp)}
+#sheet .mc{margin:0 auto 6px}
+.chk{min-height:132px;margin:10px 0 16px;display:grid;gap:9px;align-content:start}
+.chk p{display:flex;gap:10px;font-size:16px;line-height:1.55}.chk svg{width:21px;height:21px;flex:none;margin-top:2px;color:var(--dim)}.chk .y svg{color:var(--lamp)}.chk b{font:600 17px/1.5 var(--fo)}
