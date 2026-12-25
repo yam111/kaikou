@@ -31,7 +31,7 @@ def sim(a, L, name='', shots=True, mode=''):
           return l && l.dataset.s === 'idle' ? ['講', window.__turn] : ['等'];
         })()""")
         if s[0] == '考聽力':
-            p.locator('.foot .opts [data-a]', has_text=s[3]).first.click()
+            p.evaluate("o=>[...document.querySelectorAll('.foot .opts [data-a]')].find(b=>b.innerText.trim()===o).click()", s[3])
         elif s[0] in ('講', '點回答'):
             t = next(x for x in L['sim']['turns'] if x['id'] == s[1]['id'])
             x = next((x for x in t['ans'] if x['k'] == s[1].get('want')), t['ans'][-1])
@@ -94,7 +94,7 @@ else:
     p.evaluate("()=>{const m=kk.my().item;for(const k in m)m[k].due=1;kk.go('review')}"); S('複習')
     a.tap('[data-go]'); S('複習_題目')
     p.evaluate("()=>kk.go('pocket')"); p.locator('.find').fill('收據' if lang == 'ja' else '袋子'); S('查句子')
-    for v in ('rescue', 'mine', 'nums', 'things') + (('kana',) if lang == 'ja' else ()):
+    for v in ('rescue', 'mine', 'nums') + (('things', 'kana') if lang == 'ja' else ()):
         p.evaluate("v=>kk.go(v)", v); S(v)
     print(len(got), '個畫面', a.err[:5] or '沒有錯誤', sheet(got, 'flow_%s%d%s' % (lang, no, mode), 9, 240))
     a.close()

@@ -2,7 +2,7 @@
 import { $, C, ico, pic, board, btns, esc, choose, head, state, lit, nextZero, taught, setBody } from './ui.js';
 import { st, my, level, save, plant, grade, due } from './store.js';
 import { view, go, back } from './nav.js';
-import { chips, chipsHtml } from './text.js';
+import { chips, chipsHtml, zh } from './text.js';
 import { runSteps } from './lesson.js';
 import { zeroSteps, zeroSents, frameSteps, hearSteps, reviewStep, partsOf, whoOf } from './steps.js';
 
@@ -19,7 +19,7 @@ view('lesson', (root, { no }) => {
   (async () => {
     root.classList.add('full', 'ls');
     const mid = lv.at > 1 && !lv.end;
-    root.innerHTML = X + page(`第 ${n} 課`, `<div class="pic big">${pic(l.pic)}</div><h1 class="big">${esc(l.title)}</h1><p class="can"><small>上完這課，你會用${NAME()}講</small>「${esc(l.can)}」</p>`,
+    root.innerHTML = X + page(`第 ${n} 課`, `<div class="pic big">${pic(l.pic)}</div><h1 class="big">${esc(l.title)}</h1><p class="can"><small>上完這課，你會用${NAME()}講</small>${zh(`「${l.can}」`)}</p>`,
       `<div class="stack"><button class="cta" data-a="go">${mid ? '接著上次上' : lv.end ? '再上一次' : '開始'}</button>${mid ? '<button class="lk" data-a="top">從頭上</button>' : lv.end ? '' : '<button class="lk" data-a="test">這課我會了，考考我就好</button>'}</div>`);
     const a = await choose(root);
     if (a === null) return;
@@ -72,7 +72,7 @@ view('lesson', (root, { no }) => {
 view('level', (root, { no }) => {
   const l = C().by[no], v = my().lv[no] || {}, ps = partsOf(l), done = v.p || {}, nx = ps.find(p => !done[p.id]);
   const green = !C().zero.slice(0, 5).every(z => my().lv[z.no]?.end);
-  root.innerHTML = head('') + `<div class="top">${board(l, lit(no) ? 'lit' : state(no) ? 'half' : '')}<h1 class="ttl">${esc(l.title)}</h1><p class="scn">${esc(l.scene)}</p></div>
+  root.innerHTML = head('') + `<div class="top">${board(l, lit(no) ? 'lit' : state(no) ? 'half' : '')}<h1 class="ttl">${esc(l.title)}</h1><p class="scn">${zh(l.scene)}</p></div>
     ${green ? '<p class="warn">這裡的句子比較長。第一次學的話，先上「從零開始」會順很多。</p>' : ''}
     <button class="cta" data-p="${(nx || ps[ps.length - 1]).id}">${nx ? `${Object.keys(done).length ? '接著上' : '開始'}：${esc(nx.title)}` : '再講一次'}</button>
     <div class="path">${ps.map((p, i) => `<button data-p="${p.id}" class="${done[p.id] ? 'ok' : p === nx ? 'now' : ''}"><i>${done[p.id] ? ico('ok') : i + 1}</i><span><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span></button>`).join('')}</div>

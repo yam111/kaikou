@@ -3,7 +3,7 @@ import { $, $$, C, ico, lamp, hear, speak, btns, quiet, hush, esc, urls, board, 
 import { st, level, save, plant, grade } from './store.js';
 import { preload, play } from './voice.js';
 import { view, go } from './nav.js';
-import { chips, chipsHtml } from './text.js';
+import { chips, chipsHtml, para } from './text.js';
 import { plan, run, three } from './sim.js';
 import { whoOf } from './steps.js';
 import { romaOf } from './match.js';
@@ -17,7 +17,7 @@ view('sim', (root, { no }) => {
   root.classList.add('full', 'ls');
   const hidden = !st().set.sub;                                            // 挑戰：看不到對方說的字
   root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><div class="bar"><i></i></div><button class="eye" aria-pressed="${hidden}">${hidden ? '顯示字' : '藏起字'}</button></div>
-    <div class="box"><div class="scr in talkbox"><div class="tag">跟${esc(who)}真的講一次</div><div class="chat"><p class="scene">${esc(l.sim.open)}</p></div><div class="foot"></div></div></div>`;
+    <div class="box"><div class="scr in talkbox"><div class="tag">跟${esc(who)}真的講一次</div><div class="chat">${para('scene', l.sim.open)}</div><div class="foot"></div></div></div>`;
   const d = $('.talkbox', root), chat = $('.chat', d), foot = $('.foot', d), bar = $('.bar i', root), eye = $('.eye', root);
   root.classList.toggle('hide', hidden);
   eye.onclick = () => { st().set.sub = !st().set.sub; save(); const h = !st().set.sub; root.classList.toggle('hide', h); eye.setAttribute('aria-pressed', h); eye.textContent = h ? '顯示字' : '藏起字'; if (!h) peeked = true; };
@@ -27,7 +27,7 @@ view('sim', (root, { no }) => {
   const add = (w, x) => {
     const b = document.createElement('div');
     b.className = `bub ${w} hl in`;
-    b.innerHTML = `${w === 'npc' ? `<button class="cover" data-un>${ico('play')}<span>聽聽看對方說什麼<small>點這裡看字</small></span></button>` : ''}<div class="txt">${chipsHtml(cs(x), { one: true })}<p class="mean sm">${esc(x.zh)}</p></div>`;
+    b.innerHTML = `${w === 'npc' ? `<button class="cover" data-un>${ico('play')}<span>聽聽看對方說什麼<small>點這裡看字</small></span></button>` : ''}<div class="txt">${chipsHtml(cs(x), { one: true })}${para('mean sm', x.zh)}</div>`;
     chat.append(b);
     down();
     return b;
@@ -50,7 +50,7 @@ view('sim', (root, { no }) => {
     async listen(step, { tries } = {}) {
       if (!alive()) return { type: 'quit' };
       const task = step.want?.zh || step.t.cue || '回一句', got = !cur.heard ? '' : lang === 'ja' ? romaOf(cur.heard, C().kana) : cur.heard, heard = got ? `手機聽到的是 <b>${esc(got)}</b>` : '';
-      const turn = `<div class="turn${cur.heard ? ' bad' : ''}"><small>${cur.heard ? `${esc(who)}沒聽懂，再講一次` : '換你講'}</small><p>${esc(task)}</p></div>`;
+      const turn = `<div class="turn${cur.heard ? ' bad' : ''}"><small>${cur.heard ? `${esc(who)}沒聽懂，再講一次` : '換你講'}</small>${para('', task)}</div>`;
       if (quiet()) {                                                       // 不方便出聲：用點的
         const opts = [...step.t.ans].sort(() => Math.random() - .5);
         setFoot(`${turn}<div class="opts">${opts.map(a => `<button data-o data-a="k:${esc(a.k)}">${lineOf(a, { zh: false })}</button>`).join('')}</div>`);
@@ -89,7 +89,7 @@ view('sim', (root, { no }) => {
     async quiz(q, opts, info) {
       window.__info = info.o;
       for (;;) {
-        setFoot(`<div class="turn"><small>聽懂了嗎？</small><p>${esc(q)}</p></div><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div><button class="lk" data-a="re">再聽對方說</button>`);
+        setFoot(`<div class="turn"><small>聽懂了嗎？</small>${para('', q)}</div><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div><button class="lk" data-a="re">再聽對方說</button>`);
         const a = await choose(d);
         if (a === null) return null;
         if (a === 're') { await speak(info, { v: 0, box: last?.[1] }); if (!alive()) return null; continue; }
@@ -130,7 +130,7 @@ view('result', (root, { no, out, words, newly, clean }) => {
     ${bad.length ? `<div class="card">${bad.map(r => `<p class="badl"><small>${esc(r.want || r.cue || '')}</small>${r.quiz && r.info && r.quiz !== r.info.o ? `${esc(who)}說的是「${esc(r.info.o)}」，你選了「${esc(r.quiz)}」。` : `${esc(who)}聽成「${esc(r.a?.zh?.replace(/。$/, '') || '')}」。`}</p>`).join('')}</div>` : ''}
     ${t3.length ? `<h2 class="sec">剛剛比較卡的</h2><div class="mine">${t3.map(r => row(r.right)).join('')}</div>` : ''}
     <div class="stack" style="margin-top:24px">${clean || bad.length ? '' : `<button class="cta" data-a="hard">挑戰：把字藏起來再講一次</button>`}${bad.length ? '<button class="cta" data-a="more">再講一次</button>' : ''}${nx ? `<button class="${clean ? 'cta' : 'sub'}" data-a="next">下一個場合：${esc(C().by[nx].title)}</button>` : ''}<button class="lk" data-a="home">今天先到這裡</button></div>
-    <details style="margin-top:14px"><summary>剛剛講了什麼</summary><div class="chat flat">${out.log.map(r => [r.npc && ['npc', r.npc], ['me', r.a], r.reply && ['npc', r.reply], r.info && ['npc', r.info]].filter(Boolean).map(([w, x]) => `<div class="bub ${w} hl">${chipsHtml(chips(st().lang, x, own, dict))}<p class="mean sm">${esc(x.zh)}</p>${btns(x)}</div>`).join('')).join('')}</div></details>`;
+    <details style="margin-top:14px"><summary>剛剛講了什麼</summary><div class="chat flat">${out.log.map(r => [r.npc && ['npc', r.npc], ['me', r.a], r.reply && ['npc', r.reply], r.info && ['npc', r.info]].filter(Boolean).map(([w, x]) => `<div class="bub ${w} hl">${chipsHtml(chips(st().lang, x, own, dict))}${para('mean sm', x.zh)}${btns(x)}</div>`).join('')).join('')}</div></details>`;
   if (newly) play('sfx/on.mp3').catch(() => {});
   (async () => {
     const a = await choose(root);

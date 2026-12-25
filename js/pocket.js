@@ -56,7 +56,7 @@ document.addEventListener('click', e => {
 });
 view('things', root => {
   let cat = 'home';
-  const draw = () => { root.innerHTML = head('身邊的東西怎麼說') + `<div class="chips" style="margin:6px 0 10px">${CAT.map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('')}</div>${C().things.filter(x => x.cat === cat).map(thing).join('')}`; };
+  const draw = () => { root.innerHTML = head('身邊的東西怎麼說') + `<div class="chips" style="margin:6px 0 10px">${CAT.map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('')}</div>${(C().things || []).filter(x => x.cat === cat).map(thing).join('')}`; };
   draw();
   root.onclick = e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; draw(); $('#view').scrollTop = 0; } };
 });
