@@ -1,0 +1,146 @@
+@no 4
+@title 名字、從台灣來
+@sign BBQ Party
+@goal 跟剛認識的人打招呼、介紹自己，也問到對方是哪裡人
+@npc 朋友的鄰居 Josh，三十歲左右的男生，愛聊天，聽到什麼都會接一句
+@voice us-m2
+@scene 朋友家後院的烤肉派對，大部分的人你都不認識
+@persona 你是 Josh，三十歲左右的男生，住在 Emma 隔壁，愛吃、愛開玩笑，看到生面孔會主動過去聊。聽到對方說什麼都會先接一句自己的事，再問下一題，偶爾把台灣聽成泰國。一次只問一件事，對方沒聽懂就換短句再講一次。
+
+[骨架]
+= My name's 〇〇. / I'm 〇〇. / Call me 〇〇. | 介紹自己：名字、怎麼稱呼、是誰的朋友 | my name/i'm/call me/my last name
+S My name's <Leo>. | 我叫 Leo。 | 對方先說了自己的名字，換你。你叫 Leo。 | ~T2649208
+S Hi, I'm <Amy>. | 嗨，我是 Amy。 | 你主動走過去打招呼。你叫 Amy。 | ~T5576200
+S Just call me <Ken>. | 叫我 Ken 就好。 | 對方唸不出你的中文名字，你要他叫你 Ken。 | T1635388
+S My last name's <Chen>. | 我姓陳。 | 櫃台查訂位，問你姓什麼。你姓陳。 | ~T4499753
+S My name's <on the list>. | 名單上有我的名字。 | 活動要先報名，門口的人拿著單子在查，你有報。 | T6272379
+S I'm <a friend of Tom's>. | 我是 Tom 的朋友。 | 有人問你怎麼會來這個派對，主人是 Tom。 | ~T7918383
+S I'm <new here>. | 我是新來的。 | 第一天上課，同學說沒看過你。 | T1654228
+= I'm from 〇〇. | 說自己是哪裡人 | from
+S I'm from <Taiwan>. | 我是台灣人。 | 對方問你是哪一國人。 | ~T4450236
+S I'm from <Taipei>. | 我是台北人。 | 對方去過台灣，問你是哪個城市。你是台北人。 | ~T2549516
+S I'm from <a small town in Taiwan>. | 我來自台灣的一個小鎮。 | 你家鄉很小，講了名字對方也不會知道。 | ~T5379869
+S I'm from <southern Taiwan>. | 我是台灣南部人。 | 對方問你是台灣的哪裡，你家在南部。 | -
+S I'm from <out of town>. | 我是外地來的。 | 司機以為你住這個城市，其實你只是來幾天。 | T2547775
+S I'm not from <around here>. | 我不是這附近的人。 | 有人跟你問路，可是你也不熟。 | T2545346
+S I'm from <the same town as her>. | 我跟她是同一個地方的人。 | 有人指著你的台灣朋友，問你們怎麼這麼熟。 | T5050398
+= What's your 〇〇? / Where are you from? | 反問對方 | what's your/what is your/where
+S What's your <name>? | 你叫什麼名字？ | 聊了一陣子，還不知道怎麼稱呼他。 | ~T70623
+S What's your <name again>? | 你說你叫什麼名字？ | 他講過名字，你忘了，再問一次。 | T1886671
+S What's your <last name>? | 你姓什麼？ | 你幫他訂位，店家要登記他的姓。 | T2072325
+S What's your <favorite food>? | 你最喜歡吃什麼？ | 你想帶他去吃好吃的，先問他的喜好。 | T70679
+S What's your <dog's name>? | 你的狗叫什麼名字？ | 公園裡有人牽著一隻可愛的狗，你想知道怎麼叫牠。 | T2546272
+S <Where are you> from? | 你是哪裡人？ | 你說完自己是台灣人，反過來問他。 | T370703
+S Where in <Canada> are you from? | 你是加拿大哪裡人？ | 他說他是加拿大人，你想知道是哪個城市。 | ~T3395981
+
+[聽]
+L I don't think we've met. | 我們應該沒見過。 | we've met | T8674949
+L So how do you know Emma? | 你跟 Emma 是怎麼認識的？ | how do you know | ~T1885914
+L What was your name again? | 你剛剛說你叫什麼名字？ | name again | T1953232
+L How do you spell that? | 那個怎麼拼？ | spell | T436119
+L What part of Taiwan are you from? | 你是台灣哪裡人？ | what part | -
+L I've always wanted to go there. | 我一直很想去那裡。 | always wanted | T12755719
+L What brings you here? | 你怎麼會來這裡？ | what brings you | T1886801
+
+[上場]
+O 朋友 Emma 在家裡後院辦烤肉派對，你誰都不認識。一個男生拿著飲料走過來。
+# hi
+N Hey, I don't think we've met. I'm Josh, I live next door. | 嘿，我們應該沒見過吧。我是 Josh，住隔壁。 | -
+N Hey, how's it going? I'm Josh, Emma's neighbor. | 嘿，你好啊！我是 Josh，Emma 的鄰居。 | -
+E Hi! I'm Josh. What's your name? | 嗨！我是 Josh。你叫什麼名字？
+W leo 跟他報上名字，你叫 Leo
+W ken 你的中文名字很難唸，跟他說你叫 Ken 就好
+A ken | Hi, I'm Ken. | 嗨，我是 Ken。 | ken/kent/kenny/call me can/call me cam/call me kin
+A leo | Hi, I'm Leo. Nice to meet you. | 嗨，我是 Leo，很高興認識你。 | leo/i'm/my name/call me/nice to meet/meet you
+R ken | Hey, Ken. Nice to meet you! | 嗨，Ken，很高興認識你！
+R leo | Nice to meet you, too! | 我也很高興認識你！
+# from
+N So, where are you from? | 你是哪裡人？ | -
+N So where are you from originally? | 你原本是哪裡人？ | -
+E What country are you from? | 你是哪一國人？
+W taiwan 跟他說你是台灣人
+W taipei 跟他說你是台北人
+W small 你的家鄉很小，跟他說你來自台灣的一個小鎮
+A small | I'm from a small town in Taiwan. | 我來自台灣的一個小鎮。 | small/town/village
+A taipei | I'm from Taipei. | 我是台北人。 | taipei
+A taiwan | I'm from Taiwan. | 我是台灣人。 | taiwan/taiwanese/south/from
+R small | Oh, nice. I bet it's quiet there. | 喔，真好，那裡一定很安靜。
+R taipei | Oh, nice! I've always wanted to go there. | 喔，真好！我一直很想去那裡。
+G taiwan > thai
+# thai ?
+N Thailand? Oh, man, I love Thai food! | 泰國？喔，天啊，我超愛泰國菜！ | -
+E You're from Thailand, right? | 你是泰國人，對吧？
+W fix 他把台灣聽成泰國了，跟他說不是泰國，是台灣
+A fix | No, not Thailand. Taiwan. | 不是泰國，是台灣。 | taiwan/not thailand/^no
+R fix | Oh, Taiwan! My bad. | 喔，台灣！我聽錯了。
+# you
+C 換你反問他是哪裡人。
+A you | Where are you from? | 那你是哪裡人？ | where/from/you
+I I'm from Texas, but I moved here for work. | 我是德州人，為了工作才搬來這裡。 | 德州
+I Right here, actually. I grew up on this street. | 其實我就是這裡人，在這條街長大的。 | 就是這裡
+I I'm from Canada, but I've been here for ten years. | 我是加拿大人，不過來這裡十年了。 | 加拿大
+Q 他是哪裡人？
+# know *
+N So how do you know Emma? | 你跟 Emma 是怎麼認識的？ | ~T1885914
+E Are you Emma's friend? | 你是 Emma 的朋友嗎？
+W friend 跟他說你是主人 Emma 的朋友
+W work 跟他說你跟主人 Emma 是同事
+W school 跟他說你跟主人 Emma 以前是同學
+A work | We work together. | 我們是同事。 | work/job/company/office/coworker/colleague
+A school | We went to school together. | 我們以前是同學。 | school/class/classmate/college
+A friend | I'm a friend of Emma's. | 我是 Emma 的朋友。 | friend/^yes/^yeah/met/online
+R work | Oh, cool. So you two see each other every day. | 喔，酷，那你們每天都會見面囉。
+R school | Oh, nice. So you two go way back. | 喔，真好，那你們認識很久了。
+R friend | Nice. She throws the best parties. | 真好，她辦的派對最棒了。
+# food *
+C 桌上都是吃的。問他最喜歡吃什麼。
+A food | What's your favorite food? | 你最喜歡吃什麼？ | favorite/like to eat/food/like
+I Easy. Tacos. I could eat them every day. | 這還用問，墨西哥夾餅，我可以每天吃。 | 墨西哥夾餅
+I Honestly? My mom's fried chicken. | 老實說？我媽做的炸雞。 | 他媽媽的炸雞
+I Sushi. I'd eat it for breakfast. | 壽司，叫我早餐吃都行。 | 壽司
+Q 他最喜歡吃什麼？
+# game
+N Hey, we're having a game night on Friday. You should come! | 嘿，我們星期五晚上要辦遊戲之夜，你也來啊！ | -
+E Friday night. We'll play games. You want to come? | 星期五晚上，我們要玩遊戲。你想來嗎？
+W yes 他約你星期五去玩遊戲，答應他，順便問他電話幾號
+W no 他約你星期五去玩遊戲，可是你那天有事
+A no | Sorry, I'm busy on Friday. | 不好意思，我星期五有事。 | busy/can't/don't/^no thank/^no i/^no sorry/have plans/have to work/next time/maybe
+A yes | Sure! Can I get your number? | 好啊！可以跟你要電話嗎？ | number/phone/no problem/sure/yes/yeah/love to/okay/of course/sounds
+R no | No worries. Next time! | 沒關係，下次！
+R yes | Here, I'll type it in for you. | 來，我幫你輸入。
+# meat !
+N The burgers are almost ready. Do you eat meat? | 漢堡快好了。你吃肉嗎？ | -
+E You eat meat? | 你吃肉嗎？
+W yes 他在烤漢堡，跟他說你什麼都吃
+W no 他在烤漢堡，跟他說你吃素
+A no | No, I'm vegetarian. | 不吃，我吃素。 | vegetarian/vegan/^no/don't
+A yes | Yeah, I eat everything. | 吃，我什麼都吃。 | ^yes/^yeah/everything/sure/of course
+R yes | Awesome. I'll get you one. | 太好了，我幫你拿一個。
+R no | No problem. We've got veggie ones, too. | 沒問題，我們也有素的。
+# drink !
+N Can I grab you a drink? | 要不要我幫你拿杯飲料？ | -
+E Do you want something to drink? | 你要喝點什麼嗎？
+W yes 他要幫你拿喝的，麻煩他拿一杯水
+W no 他要幫你拿喝的，可是你手上已經有了
+A no | No, I'm good, thanks. | 不用，謝謝。 | ^no/i'm good/i'm okay/i'm fine/that's okay/it's okay/have one
+A yes | Sure. Just water, please. | 好啊，水就好，謝謝。 | water/yes/yeah/sure/please/coke/beer/juice
+R yes | Here you go. | 來，給你。
+R no | Cool. Just let me know. | 好，需要再跟我說。
+# english !
+N Your English is really good, by the way. | 對了，你英文講得很好耶。 | -
+E You speak good English! | 你英文很好！
+W thanks 他誇你英文好，謝謝他，說你還在學
+A thanks | Thanks. I'm still learning. | 謝謝，我還在學。 | thank/thanks/learning
+R thanks | Well, I understand you just fine. | 你講的我完全聽得懂啊。
+Z Alright, let's go eat! | 好，我們去吃東西吧！
+Z Come on, I'll introduce you to everybody. | 來，我介紹大家給你認識。
+
+[地雷]
+! I'm from Taiwan. | 常見的錯是「I'm come from Taiwan」。I'm 跟 come 不能擠在一起，說「I'm from」就好。
+! Taiwan, not Thailand. | 很多人會把 Taiwan 聽成 Thailand（泰國）。對方開始聊泰國的時候別客氣，直接這樣更正。
+
+[字]
+name again=名字是什麼（再問一次）; last name's=姓是; last name=姓; name's=名字是; name=名字; call me=叫我; call=叫; list=名單; a friend of=…的朋友; friend=朋友; new=新來的; taiwan=台灣; taipei=台北; small town=小鎮; town=城鎮; small=小; south=南部; out of town=外地; around here=這附近; around=附近; big family=大家庭; family=家人; big=大; phone number=電話號碼; phone=電話; number=號碼; favorite=最喜歡的; food=食物、吃的; dog's=狗的; canada=加拿大; leo=Leo（名字）; amy=Amy（名字）; ken=Ken（名字）; chen=陳（姓）; tom's=Tom 的; emma's=Emma 的; emma=Emma（名字）; josh=Josh（名字）;
+we've met=我們見過; met=見過; spell=拼出字母; what part of=…的哪裡; part=部分; i've always wanted to=我一直很想; always=一直; wanted=想要; what brings you here=你怎麼會來這裡; brings=帶來; live=住; next door=隔壁; next time=下次; next=下一個、旁邊; door=門; how's it going=你好嗎; going=進行; neighbor=鄰居; nice to meet you=很高興認識你; nice=真好; meet=認識; got it=了解; originally=原本; country=國家; i bet=一定是; bet=打賭; quiet=安靜; thailand=泰國; thai=泰國的; man=天啊、老兄; love=超喜歡; my bad=我的錯; bad=不好;
+texas=德州; moved=搬家（過去）; work together=一起工作; work=工作; actually=其實; grew up=長大（過去）; grew=長大（過去）; street=街; years=年; went to school together=以前是同學; went=去（過去）; school=學校; together=一起; crazy=瘋狂的; boss=老闆; cool=酷、好; two=兩個; see each other=見面; go way back=認識很久; same=同樣的; southern=南部的; throws the best parties=辦的派對最棒; throws=辦（派對）、丟; best=最好的; parties=派對; easy=很簡單; tacos=墨西哥夾餅; every day=每天; every=每一個; day=天; honestly=老實說; mom's=媽媽的; fried chicken=炸雞; fried=炸的; chicken=雞肉; sushi=壽司; breakfast=早餐;
+having=舉辦; game night=遊戲之夜; games=遊戲; game=遊戲; friday=星期五; night=晚上; play=玩; busy=有事、忙; no worries=沒關係; worries=擔心; time=次; type it in=輸入進去; type=打字; burgers=漢堡; burger=漢堡; almost=快要; ready=準備好; eat=吃; meat=肉; vegetarian=吃素的; awesome=太棒了; no problem=沒問題; problem=問題; we've got=我們有; got=有; veggie=素的; grab=拿; drink=飲料、喝; i'm good=不用了; water=水; coming right up=馬上來; coming=來; let me know=跟我說; let=讓; by the way=對了、順便說; way=路; english=英文; speak=說; still=還在; learning=學; understand=聽懂; just fine=完全沒問題; fine=很好; alright=好; come on=來吧; introduce=介紹; everybody=大家;

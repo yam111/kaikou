@@ -1,0 +1,70 @@
+# 在背景瀏覽器（看不到視窗）用手機尺寸打開 App，照步驟點、截圖。用法：python test/shot.py [ja|en]
+import http.server, os, socketserver, sys, threading, functools
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = 'C:/tmp/kaikou/shots/'
+
+
+class H(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.json': 'application/json'}
+
+    def log_message(self, *a): pass
+
+
+def serve():
+    s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT))
+    s.daemon_threads = True
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s, 'http://127.0.0.1:%d/?nosw' % s.server_address[1]
+
+
+class App:
+    def __init__(self, lang='ja', ear=None, quiet=False, state=None):
+        self.s, self.url = serve()
+        self.pw = sync_playwright().start()
+        self.b = self.pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required', '--mute-audio'])
+        self.c = self.b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1')
+        self.p = self.c.new_page()
+        self.err = []
+        self.p.on('pageerror', lambda e: self.err.append('頁面錯誤：' + str(e)))
+        self.p.on('console', lambda m: self.err.append('主控台：' + m.text) if m.type == 'error' else None)
+        self.p.on('response', lambda r: self.err.append('抓不到 %s %s' % (r.status, r.url)) if r.status >= 400 else None)
+        import json
+        st = state or {'v': 1, 'lang': lang, 'set': {'quiet': quiet}}
+        self.p.add_init_script("if(!localStorage.KK1)localStorage.KK1=%s;%s" % (json.dumps(json.dumps(st)), ear or 'window.__ear=()=>new Promise(()=>{});'))
+        self.p.goto(self.url)
+        try:
+            self.p.wait_for_selector('.pg', timeout=8000)
+        except Exception:
+            print('打不開：', self.err)
+            raise
+        self.p.wait_for_timeout(500)
+
+    def shot(self, n, full=False):
+        if full:
+            h = self.p.evaluate("document.querySelector('#view').scrollHeight")
+            self.p.set_viewport_size({'width': 390, 'height': min(max(844, h), 6000)})
+            self.p.wait_for_timeout(250)
+        self.p.screenshot(path=OUT + n + '.png')
+        if full:
+            self.p.set_viewport_size({'width': 390, 'height': 844})
+
+    def tap(self, sel, wait=450):
+        self.p.locator(sel).first.click(timeout=5000)
+        self.p.wait_for_timeout(wait)
+
+    def close(self):
+        self.b.close(); self.pw.stop(); self.s.shutdown()
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    lang = sys.argv[1] if len(sys.argv) > 1 else 'ja'
+    a = App(lang)
+    a.shot(lang + '_1街')
+    a.tap('.sg[data-no="11"]')
+    a.shot(lang + '_2關')
+    a.tap('[data-to=learn]')
+    a.shot(lang + '_3骨架', full=True)
+    print('\n'.join(a.err) or '沒有錯誤')
+    a.close()

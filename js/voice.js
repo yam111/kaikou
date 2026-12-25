@@ -1,0 +1,63 @@
+// 播聲音。整個 App 只用一個播放器：iPhone 要手指點過一次才准播，點過之後同一個播放器就能自動播。
+const el = new Audio();
+el.preload = 'auto';
+el.preservesPitch = true;
+el.webkitPreservesPitch = true;
+const SILENT = 'data:audio/mpeg;base64,//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+let unlocked = false, token = 0;
+export function unlock() {
+  if (unlocked) return;
+  unlocked = true;
+  el.src = SILENT;
+  el.play().catch(() => { unlocked = false; });
+}
+addEventListener('pointerup', unlock, { capture: true });
+
+const cache = new Map();                                                // 網址 → { blob 網址, 音量起伏 }
+let ac;
+async function get(url) {
+  if (cache.has(url)) return cache.get(url);
+  const p = (async () => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('沒有聲音檔 ' + url);
+    const buf = await r.arrayBuffer();
+    const o = { src: URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' })), env: null };
+    try {                                                                // 算出音量起伏，招牌跟著聲音亮
+      ac ||= new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 24000);
+      const a = await ac.decodeAudioData(buf.slice(0)), d = a.getChannelData(0), n = Math.floor(a.sampleRate / 30), e = [];
+      let mx = .01;
+      for (let i = 0; i < d.length; i += n) { let s = 0; for (let j = i; j < Math.min(i + n, d.length); j += 4) s += d[j] * d[j]; const v = Math.sqrt(s / (n / 4)); e.push(v); if (v > mx) mx = v; }
+      o.env = e.map(v => Math.min(1, v / mx));
+    } catch (e) { /* 沒有起伏就不閃 */ }
+    return o;
+  })();
+  cache.set(url, p);
+  p.catch(() => cache.delete(url));
+  if (cache.size > 160) { const k = cache.keys().next().value; const old = cache.get(k); cache.delete(k); old.then(o => URL.revokeObjectURL(o.src)).catch(() => {}); }
+  return p;
+}
+export const preload = urls => urls.forEach(u => get(u).catch(() => {}));
+
+export function stop() { token++; el.pause(); }
+export const playing = () => !el.paused;
+
+// 播完才回來；中途被別的聲音或 stop() 打斷回傳 false。
+export async function play(url, { rate = 1, onLevel } = {}) {
+  const my = ++token;
+  el.pause();
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* 舊機型沒有 */ }
+  const o = await get(url);
+  if (my !== token) return false;
+  el.src = o.src;
+  el.playbackRate = rate;
+  el.defaultPlaybackRate = rate;
+  return new Promise(res => {
+    let raf = 0, guard = 0;
+    const done = ok => { cancelAnimationFrame(raf); clearTimeout(guard); el.onended = el.onerror = el.onpause = null; onLevel?.(0); res(ok); };
+    el.onended = () => done(my === token);
+    el.onerror = () => done(false);
+    el.onpause = () => { if (my !== token) done(false); };
+    const tick = () => { if (my !== token) return done(false); if (o.env) onLevel?.(o.env[Math.floor(el.currentTime * 30)] || 0); raf = requestAnimationFrame(tick); };
+    el.play().then(() => { if (onLevel) tick(); guard = setTimeout(() => done(my === token), ((el.duration || 8) / rate + 2.5) * 1000); }, () => done(false));
+  });
+}

@@ -1,0 +1,133 @@
+@no 6
+@title 聊天氣
+@sign Bus Stop
+@goal 跟旁邊的人聊天氣打開話題，問出會不會下雨、平常是不是也這樣
+@npc 等公車的老先生，六十幾歲，愛開玩笑
+@voice us-m
+@scene 七月的公車站，又悶又熱，天上開始有烏雲
+@persona 你是在公車站等車的老先生，六十幾歲，在這個城市住了一輩子。愛開玩笑，愛抱怨天氣和公車，但是人很親切。聽完對方說的話會先接一句，再反問他一題。一次只問一件事，對方沒聽懂就換短句再講一次。
+
+[骨架]
+= It's so 〇〇 today. | 聊現在的天氣或感覺，當開場白 | it's
+S It's so <hot> today. | 今天好熱。 | 走出冷氣房，沒幾步就滿頭大汗。 | ~T242881
+S It's so <cold> today. | 今天好冷。 | 一早出門，講話都冒白煙。 | ~T242809
+S It's so <windy> today. | 今天風好大。 | 雨傘被吹翻，帽子差點飛走。 | ~T2713755
+S It's so <humid> today. | 今天好悶、好潮濕。 | 沒出太陽，衣服還是黏在身上。 | ~T8045324
+S It's so <nice out> today! | 今天天氣好好！ | 出太陽又涼涼的，很適合去公園走走。 | T8989816
+S It's so <crowded> today. | 今天人好多。 | 平常很空的咖啡店，今天找不到位子。 | ~T1140086
+S It's so <cold in here>. | 這裡面好冷。 | 電影院冷氣太強，你一直發抖。 | T5829436
+= Is it going to 〇〇? | 問等一下、明天的天氣 | is it going to/is it gonna/will it
+S Is it going to <rain>? | 會下雨嗎？ | 天上都是烏雲，你沒帶傘。 | T26879
+S Is it going to <snow>? | 會下雪嗎？ | 冬天很冷，你沒看過雪，很期待。 | T4918925
+S Is it going to <rain tomorrow>? | 明天會下雨嗎？ | 你明天要去爬山，怕淋濕。 | T1213449
+S Is it going to <rain all day>? | 會下一整天嗎？ | 早上就開始下雨，你今天想出門玩。 | T14001456
+S Is it going to <clear up>? | 會放晴嗎？ | 剛下過大雨，你想等太陽出來再拍照。 | ~T26879
+S Is it going to <get colder>? | 會變更冷嗎？ | 太陽快下山了，你只穿一件薄外套。 | ~T26879
+S Is it going to <be hot tomorrow>? | 明天會很熱嗎？ | 你明天要走一整天，在想要不要帶帽子。 | ~T9444454
+= Is it always this 〇〇? | 問平常是不是也這樣，很好接話 | always
+S Is it always this <hot>? | 這裡一直都這麼熱嗎？ | 你第一次在這裡過夏天，熱到受不了，問當地人。 | ~T3636300
+S Is it always this <cold>? | 這裡一直都這麼冷嗎？ | 五月了還要穿外套，你問當地人。 | T3636300
+S Is it always this <windy>? | 這裡風一直都這麼大嗎？ | 你在海邊頭髮被吹亂，想知道是不是天天這樣。 | ~T3636300
+S Is it always this <crowded>? | 這裡一直都這麼擠嗎？ | 地鐵擠到門快關不起來，你問天天搭的朋友。 | ~T9337283
+S Is it always this <busy>? | 這裡一直都這麼忙嗎？ | 餐廳客滿，店員跑來跑去，你問他平常的狀況。 | ~T3636300
+S Is it always this <quiet>? | 這裡一直都這麼安靜嗎？ | 星期六晚上街上沒有半個人，你問當地朋友。 | ~T3636300
+S Is it always this <loud>? | 這裡一直都這麼吵嗎？ | 朋友家隔壁音樂放很大聲，你問他是不是天天這樣。 | ~T3636300
+
+[聽]
+L It's supposed to rain tonight. | 聽說今天晚上會下雨。 | supposed to rain | T2276326
+L It's gonna cool down tonight. | 今天晚上會變涼。 | cool down | ~T6530339
+L You'll get used to it. | 你會習慣的。 | used to it | T710695
+L Tell me about it. | 就是說啊。 | tell me about it | T50394
+L Not usually. | 平常不會。 | not usually | -
+L Nice weather, isn't it? | 天氣真好，對吧？ | nice weather | T6440229
+L It's gonna be ninety tomorrow. | 明天會到華氏九十度（大約攝氏三十二度）。 | ninety | -
+L Stay cool! | 別熱壞了！ | stay cool | ~T2111514
+
+[上場]
+O 七月的公車站，又悶又熱。公車還沒來，旁邊一位老先生一邊搧風一邊跟你說話。
+# hot
+N So, is it hot enough for you? | 怎麼樣，夠熱了吧？ | ~T5469961
+N Man, it's a hot one today, huh? | 天啊，今天真熱，對吧？ | -
+E It's very hot today, right? | 今天很熱，對吧？
+W hot 他跟你抱怨天氣，附和他，說今天好熱
+W humid 他跟你抱怨天氣，跟他說今天好悶、好潮濕
+A humid | It's so humid today. | 今天好悶、好潮濕。 | humid/human/sticky/muggy/wet
+A hot | Yeah, it's so hot today. | 對啊，今天好熱。 | hot/^yes/^yeah/i know/right
+R hot | Tell me about it. | 就是說啊。
+R humid | I know. My shirt's all wet. | 就是啊，我衣服都濕了。
+# always
+C 你第一次在這裡過夏天。問他這裡是不是一直都這麼熱。
+A always | Is it always this hot? | 這裡一直都這麼熱嗎？ | always/usually/every day/every year/normal
+I Nope, this is the hottest week of the year. | 沒有，這禮拜是今年最熱的。 | 平常不會，這禮拜最熱
+I Every single summer. You'll get used to it. | 每年夏天都這樣，你會習慣的。 | 每年夏天都這樣
+I Not usually. It just got hot yesterday. | 平常不會，昨天才開始變熱。 | 平常不會，昨天才變熱
+Q 這裡平常也這麼熱嗎？
+# rain
+C 天上開始有烏雲。問他會不會下雨。
+A rain | Is it going to rain? | 會下雨嗎？ | rain/storm
+I Yeah, probably around five. | 會，大概五點左右。 | 五點左右會下
+I Nah, those clouds always go away. | 不會啦，那種雲每次都會散掉。 | 不會下
+I Not today, but it's supposed to rain tomorrow. | 今天不會，不過聽說明天會下。 | 明天才會下
+Q 會不會下雨？
+# home *
+N So what's the weather like where you're from? | 你家鄉那邊天氣怎麼樣？ | -
+N So how's the weather back home? | 你家鄉天氣怎麼樣？ | -
+E Is your country hot, too? | 你的國家也很熱嗎？
+W hotter 他問你家鄉的天氣，跟他說台灣更熱
+W rain 他問你家鄉的天氣，跟他說台灣很常下雨
+A rain | It rains a lot in Taiwan. | 台灣很常下雨。 | rain/raining/rainy/typhoon
+A hotter | It's even hotter in Taiwan. | 台灣更熱。 | hotter/harder/hot/^yes/^yeah/humid
+R hotter | Hotter than this? No way! | 比這裡還熱？不會吧！
+R rain | Lucky you. We could use some rain. | 真好，我們這裡正需要下點雨。
+# like *
+N Me, I like winter better. How about you, summer or winter? | 我是比較喜歡冬天。你呢，夏天還是冬天？ | -
+E Which do you like, summer or winter? | 你喜歡夏天還是冬天？
+W summer 跟他說你喜歡夏天
+W winter 跟他說你也喜歡冬天
+A winter | I like winter, too. | 我也喜歡冬天。 | winter/snow/^me too
+A summer | I like summer. | 我喜歡夏天。 | summer/beach
+R winter | Smart. You can always put on more clothes. | 聰明，冷的話再多穿就好。
+R summer | Well, you came to the right place! | 那你來對地方了！
+# late
+C 公車等了二十分鐘還沒來。問他公車是不是一直都這麼晚。
+A late | Is the bus always this late? | 公車一直都這麼晚來嗎？ | always/late/usually
+R late | On a good day, it's only ten minutes late. | 運氣好的話，只會晚十分鐘。
+# umbrella !
+N You got an umbrella, just in case? | 你有帶傘嗎？以防萬一。 | -
+E Do you have an umbrella? | 你有帶傘嗎？
+W no 他問你有沒有帶傘，你沒帶
+W yes 他問你有沒有帶傘，你包包裡有一把
+A no | No, I don't. | 沒有。 | ^no/don't/forgot
+A yes | Yeah, I have one. | 有，我有一把。 | yes/yeah/i have/i do/in my bag
+R no | Well, you can share mine. | 那你可以跟我一起撐。
+R yes | Smart. | 聰明。
+# sit !
+N You wanna sit down? There's plenty of room. | 要不要坐？還有很多位子。 | -
+E Do you want to sit? | 你想坐嗎？
+W yes 他讓出一點位子，跟他道謝，坐下來
+W no 他讓出一點位子，跟他說不用，你站著就好
+A no | No, I'm okay, thanks. | 不用，謝謝。 | ^no/i'm okay/i'm good/i'm fine/that's okay/it's okay/stand
+A yes | Oh, thank you. | 喔，謝謝。 | thank/thanks/yes/yeah/sure/please/okay
+R yes | There you go. | 來，請坐。
+R no | Alright, no problem. | 好，沒關係。
+# bus !
+N You waiting for the twelve? | 你在等十二號公車嗎？ | -
+E Are you waiting for bus twelve? | 你在等十二號公車嗎？
+W yes 他問你等幾號公車，你也在等十二號
+W no 他問你等幾號公車，你等的是五號
+A no | No, I'm waiting for the number five. | 不是，我在等五號公車。 | five/^no
+A yes | Yeah, I am. | 對啊。 | yes/yeah/i am/me too/twelve
+R yes | Me, too. | 我也是。
+R no | Oh, that one comes first. | 喔，那班會先來。
+Z Oh, here's the bus. Stay cool! | 喔，公車來了。別熱壞了！
+Z Finally, a bus! Nice talking to you! | 公車總算來了！跟你聊天很開心！
+
+[地雷]
+! It's so hot today. | 中文說「今天很熱」，照順序翻成「Today is very hot」對方聽得懂，可是一般人會用 It's 開頭，today 放最後。
+! It's ninety degrees today. | 美國講的是華氏。九十度大約是攝氏三十二度，夏天常見的熱；七十度大約是攝氏二十一度，很舒服。
+
+[字]
+hotter=更熱; hottest=最熱的; hot=熱; colder=更冷; cold=冷; windy=風很大; humid=悶、潮濕; nice out=外面天氣好; nice=好; crowded=人很多、很擠; rains=下雨; rain=下雨; snow=下雪; tomorrow=明天; all day=整天; day=天; clear up=放晴; clear=變晴朗; today=今天; always=一直、總是; busy=忙; quiet=安靜; loud=吵; it's supposed to=聽說會、應該會; supposed=應該; tonight=今晚; cool down=變涼; cool=涼; get used to it=習慣; used=習慣了（get used to 是「習慣」）; tell me about it=就是說啊; usually=通常; weather=天氣; ninety degrees=九十度; ninety=九十; degrees=度; stay cool=別熱壞了; stay=保持;
+enough=夠; man=天啊; a hot one=很熱的一天; huh=對吧; shirt's=衣服是; wet=濕的; week=禮拜; year=年; every single=每一個都; every=每一個; single=單一個; summer=夏天; just got hot=才剛變熱; got=變得、有; yesterday=昨天; probably=大概; around=大約; nah=不會啦; clouds=雲; go away=散掉、走開; away=離開; back home=你家鄉; home=家; country=國家; a lot=很常、很多; lot=很多; taiwan=台灣; even=甚至、更; no way=不會吧; way=路; lucky you=你真好命; lucky=幸運; could use=正需要; use=用; winter=冬天; better=比較、更好; smart=聰明; put on=穿上; put=放; more=更多; clothes=衣服; came=來（過去）; right place=對的地方; place=地方;
+bus=公車; late=晚、遲到; on a good day=運氣好的時候; only=只; minutes=分鐘; umbrella=雨傘; just in case=以防萬一; case=情況; share=一起用; sit down=坐下; sit=坐; plenty of room=很多位子; plenty=很多; room=空位; there you go=來、請（招呼人）; alright=好; no problem=沒關係; problem=問題; waiting for=在等; waiting=等; twelve=十二; number=號碼; comes first=先來; comes=來; first=先、第一; talking=聊天;
+finally=總算、終於

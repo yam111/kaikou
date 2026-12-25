@@ -1,0 +1,131 @@
+@no 19
+@title 這班車有沒有到
+@sign Subway
+@goal 上對車、坐到位子，聽懂在哪裡換車、在哪裡下車
+@npc 正要搭車的當地人，三十幾歲女生，每天搭這條線上班
+@voice ca-f
+@scene 大城市的地鐵站，你看不懂路線圖，旁邊有個正要搭車的當地人
+@persona 你是每天搭地鐵上班的當地人，三十幾歲女生，熱心、講話直接。別人問路線會馬上告訴他搭哪邊、幾站、在哪裡換車，用很口語的短句。對方沒聽懂就比手勢、換簡單的講法。自己也常抱怨誤點和廣播聽不清楚。
+
+[骨架]
+= Does this 〇〇? | 上車前確認這班有沒有到 | does this/does it
+S Does this <bus go downtown>? | 這班公車有到市中心嗎？ | 公車來了，你要去最熱鬧的市區。 | ~T60674
+S Does this <train go to the airport>? | 這班車有到機場嗎？ | 你拖著行李在月台，怕搭錯車。 | ~T51477
+S Does this <bus stop at the museum>? | 這班公車有停博物館嗎？ | 你要去看展覽，上車前先問司機。 | ~T9729069
+S Does this <train stop at every station>? | 這班車每站都停嗎？ | 你要去的是小站，怕搭到快車。 | T9806735
+S Does this <bus go to the beach>? | 這班公車有到海灘嗎？ | 你穿著拖鞋要去玩水，公車來了。 | T60676
+S Does this <train have a bathroom>? | 這班車上有廁所嗎？ | 你要坐四小時的火車，先問一聲。 | ~T2265807
+S Does this <bus run on Sundays>? | 這班公車星期天有開嗎？ | 你打算星期天再來搭這條路線。 | -
+= Where do I 〇〇? | 問在哪裡下車、換車、買票 | where do i/where can i/where should i
+S Where do I <get off for the museum>? | 去博物館要在哪一站下車？ | 你上了公車要去看展覽，不知道坐到哪站。 | -
+S Where do I <change trains for the airport>? | 去機場要在哪裡換車？ | 你要去搭飛機，沒有直達車，得中途轉。 | -
+S Where do I <buy a ticket>? | 票在哪裡買？ | 你找不到售票機，也沒看到櫃台。 | T8379980
+S Where do I <catch the bus>? | 公車在哪裡搭？ | 你出了機場想搭公車，找不到站牌。 | ~T38190
+S Where do I <wait for the shuttle>? | 我要在哪裡等接駁車？ | 飯店接駁車十分鐘後到，你不知道站哪。 | -
+S Where do I <pay>? | 在哪裡付錢？ | 你上了公車，沒看到投錢的地方。 | T9714198
+S Where can I <get a map>? | 哪裡可以拿到地圖？ | 你想拿一張地鐵路線圖，找不到哪裡有。 | T687588
+= Is this 〇〇? | 確認車、月台、位子對不對 | is this/is it
+S Is this <the right platform for downtown>? | 去市中心是這個月台嗎？ | 你要去市中心，怕站錯邊，問旁邊的人。 | -
+S Is this <the train to Boston>? | 這是往波士頓的火車嗎？ | 火車進站了，你的票是到波士頓。 | ~T7126441
+S Is this <seat taken>? | 這個位子有人坐嗎？ | 車上只剩一個空位，旁邊坐著人。 | T58210
+S Is this <the last stop>? | 這是終點站嗎？ | 車停了，大家都在下車。 | ~T10771120
+S Is this <an express>? | 這班是快車嗎？ | 你趕時間，想搭停比較少站的那種。 | T55761
+S Is this <the bus to the airport>? | 這是去機場的公車嗎？ | 你拖著行李，一台公車停在面前。 | T10298443
+S Is this <the line for tickets>? | 這是排隊買票的嗎？ | 前面一長排人，你不確定他們在排什麼。 | -
+
+[聽]
+L Watch out! The doors are closing. | 小心！車門要關了。 | closing | -
+L This is the last stop. | 這是終點站。 | last stop | T12079568
+L This train's running about ten minutes late. | 這班車大概晚十分鐘。 | ten minutes late | -
+L This one's an express. It doesn't stop there. | 這班是快車，那一站不停。 | express | -
+L You gotta go to the other side. | 你得去對面月台。 | other side | -
+L Get off at the next stop. | 下一站下車。 | next stop | T264298
+L You need to transfer to the Blue Line. | 你要轉藍線。 | Blue Line | -
+L No, go ahead. | 沒人坐，請坐。 | go ahead | -
+
+[上場]
+O 你今天要先去市區的博物館，晚上再去機場。走進地鐵站，旁邊剛好有個正要搭車的當地人。
+# platform
+C 你要去市中心，不確定是不是這個月台，問她。
+A ask | Is this the right platform for downtown? | 去市中心是這個月台嗎？ | platform/side/track/place/downtown
+I Yep, this is it. I'm going there, too. | 對，就是這裡。我也要去那邊。 | 站對了，就是這裡
+I No, you want the other side. Come on, I'm going there, too. | 不是，要去對面。走吧，我也要過去。 | 站錯了，要去對面
+I No, you want track two. Follow me, it's down the stairs. | 不是，要去二號月台。跟我來，樓梯下去就是。 | 站錯了，下樓梯到二號月台
+I Yeah, but not this train. We want the next one. | 對，但不是這班，我們要搭下一班。 | 月台對，但要搭下一班
+Q 你現在該怎麼做？
+# stop
+C 車來了。你要去博物館，問她這班有沒有停那一站。
+A ask | Does this train stop at the museum? | 這班車有停博物館嗎？ | museum/stop there/go there
+I Yeah, every train on this line stops there. | 有，這條線每一班都停。 | 有停，每一班都停
+I This one does, but the express doesn't. | 這班有停，但快車不停。 | 這班有停，快車不停
+I It does, but don't take the express back. | 有停，不過回來別搭快車。 | 有停，回程別搭快車
+I Not this one. Take the next train. | 這班沒停，搭下一班。 | 這班沒停，搭下一班
+Q 這班有停博物館嗎？
+# seat
+C 後來上了車，她旁邊有個空位，你想坐，問她。
+A ask | Is this seat taken? | 這個位子有人坐嗎？ | taken/seat/sit/anyone/anybody
+I Go ahead. Nobody's sitting there. | 請坐，沒有人坐。 | 可以坐，沒人坐
+I Oh, sorry, let me move my bag. | 喔，不好意思，我把包包拿開。 | 可以坐，她把包包拿開
+I Sorry, my friend's getting on at the next stop. | 不好意思，我朋友下一站上車。 | 不行，她朋友下一站上車
+I You don't wanna sit there. Somebody spilled coffee on it. | 你不會想坐那裡的，有人把咖啡打翻在上面。 | 別坐，椅子上有打翻的咖啡
+Q 你可以坐嗎？
+# change *
+C 你晚上要去機場，怕中間要換車，問她在哪裡換。
+A ask | Where do I change trains for the airport? | 去機場要在哪裡換車？ | change/transfer/switch/airport
+I Get off at City Hall and take the Blue Line. | 在市政廳站下車，搭藍線。 | 市政廳站，換藍線
+I Change at Central Station. Just follow the signs. | 在中央車站換車，跟著指標走。 | 中央車站，跟著指標走
+I Take this line to the last stop, then switch to the Green Line. | 搭這條線到終點站，再換綠線。 | 終點站，換綠線
+I You don't have to. This line goes straight there. | 不用換，這條線直達。 | 不用換車，直達
+Q 要在哪裡換車？
+# off * >change
+C 你怕坐過頭，問她去博物館該在哪裡下車。
+A ask | Where do I get off for the museum? | 去博物館要在哪一站下車？ | get off/off/which stop/what stop/my stop/which station/what station
+I It's the next one. Get ready. | 下一站就是，準備下車。 | 下一站
+I Two more stops. It's not far. | 還有兩站，不遠了。 | 再兩站
+I It's one stop after mine, so stay on. | 我下車之後再一站，你先別下車。 | 她下車之後再一站
+I Five more stops. You've got a while. | 還有五站，還要一下子。 | 再五站
+Q 你要在哪裡下車？
+# time !
+N Hey, do you have the time? My phone died. | 欸，現在幾點？我手機沒電了。 | ~T64447
+E What time is it? | 現在幾點？
+W time 你看了手機，現在三點半
+A time | It's three thirty. | 三點半。 | three thirty/half past three/three/thirty
+R time | Oh, good. Thanks. | 喔，太好了，謝謝。
+# announce !
+N Did you catch that announcement? What'd they say? | 你有聽到剛剛的廣播嗎？他們說什麼？ | -
+E Did you hear the announcement? | 你有聽到廣播嗎？
+W no 廣播太小聲，你沒聽到
+A no | No, I didn't hear it. | 沒有，我沒聽到。 | ^no/didn't hear/couldn't hear/not sure/don't know
+A yes | Yeah, I think the train is late. | 有，好像是說車子誤點。 | ^yes/^yeah/late/delayed/delay
+R no | Me neither. Those speakers are awful. | 我也沒有，那個喇叭超爛。
+R yes | Ugh, not again. | 唉，又來了。
+# trip !
+N So, are you here on vacation? | 你是來玩的嗎？ | -
+E Are you a tourist? | 你是觀光客嗎？
+W yes 你是來玩的
+W work 你是來工作的
+A work | No, I'm here for work. | 不是，我來工作。 | work/business/^no/job
+A yes | Yeah, I'm on vacation. | 對，我來度假。 | ^yes/^yeah/^yep/vacation/trip/travel/traveling/visiting/tourist/holiday
+R work | Well, I hope you get some free time. | 希望你有點時間出去逛逛。
+R yes | Nice! I hope you have fun. | 真好！祝你玩得開心。
+Z Well, have a great trip! | 那祝你旅途愉快！
+Z Nice talking to you. Enjoy the city! | 很高興跟你聊，好好玩！
+
+[地雷]
+! Is this seat taken? | 這句問的是「有人坐嗎」。對方回 No 是「沒人」，你可以坐；回 Yes 才是有人。別聽到 No 就以為不能坐，轉頭走開。
+! Where do I get off? | 公車、火車、飛機：下車是 get off，上車是 get on。計程車、一般車子：下車是 get out，上車是 get in。
+
+[字]
+bus=公車; downtown=市中心; go downtown=到市中心; train=火車、電車; airport=機場; stop=停、站; museum=博物館; every=每一個; station=車站; every station=每一站; beach=海灘; bathroom=廁所; run=行駛; sundays=星期天; run on sundays=星期天有開
+get off=下車; change=換; trains=火車、電車; change trains=換車; buy=買; ticket=車票; catch=搭（車）; catch the bus=搭公車; wait=等; pay=付錢; go from here=從這裡往哪走
+platform=月台; right platform=對的月台; boston=波士頓; seat=座位; taken=有人坐; last=最後的; last stop=終點站; express=快車; line=路線、排隊的隊伍; tickets=車票; line for tickets=買票的隊伍; stand=站; clear=離開; stand clear of=離…遠一點; closing=正在關; doors=門; closing doors=正在關的車門; train's=這班車（train is 縮短）; running=行駛; minutes=分鐘; late=晚、誤點; ten minutes late=晚十分鐘
+one's=這班（one is 縮短）; other=另一個; side=邊; other side=對面、另一邊; next=下一個; next stop=下一站; next one=下一班、下一站; transfer=轉車; blue=藍色; blue line=藍線; ahead=往前; go ahead=請便、請坐
+this is it=就是這裡; going=去; come on=走吧; track=月台、軌道; track two=二號月台; follow=跟著; follow me=跟我來; stairs=樓梯; down the stairs=從樓梯下去; stops=停、站; on this line=這條線上; local=每站都停的車; city=城市; hall=大廳; city hall=市政廳; walk=走路; today=今天; station's=車站（station is 縮短）; closed=關閉; later=之後; one stop later=晚一站
+nobody's=沒有人（nobody is 縮短）; sitting=坐著; let=讓; let me=讓我; move=移開; bag=包包; friend's=朋友（friend is 縮短）; getting=（getting on＝上車）; getting on=上車; sit=坐; somebody=有人; spilled=打翻; coffee=咖啡
+signs=指標; stay=留; stay on=留在車上; more=再、還有; five more stops=再五站; two more stops=再兩站; switch=換; green=綠色; green line=綠線; don't have to=不用; goes=去; straight=直直地; goes straight there=直達那裡; ready=準備好; get ready=準備好; let you know=跟你說; after mine=在我那一站之後; yet=還; not yet=還沒
+time=時間; have the time=知道現在幾點; what time=幾點; phone=手機; died=沒電了; thirty=三十; three thirty=三點半; announcement=廣播; catch that announcement=聽到剛才的廣播; what'd=什麼（what did 縮短）; hear=聽到; neither=也沒有; me neither=我也沒有; speakers=喇叭; awful=很糟糕; ugh=唉; not again=又來了
+vacation=度假; on vacation=來度假; tourist=觀光客; work=工作; for work=來工作; hope=希望; free=有空的; free time=空閒時間; nice=真好; fun=好玩; have fun=玩得開心; this is me=我到站了; trip=旅行; have a great trip=祝你旅途愉快; enjoy=享受; enjoy the city=在這城市好好玩
+for=往…的、持續（多久）; this one's=這班是; this train's=這班車; what'd they say=他們說什麼; you want=你要（去、搭）; we want=我們要（搭）; you don't wanna=你最好別; take the blue line=搭藍線; get some free time=有點空閒時間; this is my stop=我到站了; one stop=一站; map=地圖; get a map=拿地圖; watch=注意; watch out=小心; are closing=正在關; talking=聊天; nice talking to you=很高興跟你聊; shuttle=接駁車; wait for=等
+central=中央
+far=遠
+got a while=還要一段時間; got=有（I've got 是「我有」）; while=一段時間

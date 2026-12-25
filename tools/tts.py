@@ -1,0 +1,96 @@
+# 做聲音：照 tools/voice_list.json 把缺的補齊到 audio/<語言>/<代號>.mp3；沒用到的列出來（加 --clean 才刪）。
+# 一條連線念很多句（每句都重新連線會被擋、也慢），同時只開幾條。
+import asyncio, json, os, random, sys, time
+import aiohttp
+from edge_tts import communicate as E
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V = json.load(open(os.path.join(ROOT, 'tools', 'voice_list.json'), encoding='utf-8'))
+LINES = 4
+path = lambda h: os.path.join(ROOT, 'audio', V[h]['lang'], h + '.mp3')
+CONF = ('X-Timestamp:%s\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n'
+        '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n')
+
+
+async def say(ws, x):
+    cfg = E.TTSConfig(x['v'], '%+d%%' % x['rate'], '+0%', '%+dHz' % x['pitch'], 'SentenceBoundary')
+    await ws.send_str(E.ssml_headers_plus_data(E.connect_id(), E.date_to_string(), E.mkssml(cfg, E.escape(E.remove_incompatible_characters(x['text'])))))
+    buf = b''
+    while True:
+        m = await asyncio.wait_for(ws.receive(), 25)
+        if m.type == aiohttp.WSMsgType.TEXT:
+            if 'Path:turn.end' in m.data:
+                break
+        elif m.type == aiohttp.WSMsgType.BINARY:
+            n = int.from_bytes(m.data[:2], 'big')
+            if b'Path:audio' in m.data[:n + 2]:
+                buf += m.data[n + 2:]
+        else:
+            raise RuntimeError('斷線 %s' % m.type)
+    if len(buf) < 2000:
+        raise RuntimeError('太短 %d' % len(buf))
+    return buf
+
+
+async def worker(q, stat, ses):
+    """q 裡是 (存到哪, 聲音設定, 第幾次)"""
+    wait = 1
+    while not q.empty():
+        try:
+            async with ses.ws_connect('%s&ConnectionId=%s&Sec-MS-GEC=%s&Sec-MS-GEC-Version=%s' % (E.WSS_URL, E.connect_id(), E.DRM.generate_sec_ms_gec(), E.SEC_MS_GEC_VERSION), compress=15, headers=E.WSS_HEADERS) as ws:
+                await ws.send_str(CONF % E.date_to_string())
+                while not q.empty():
+                    p, x, k = q.get_nowait()
+                    try:
+                        buf = await say(ws, x)
+                    except Exception:
+                        if k < 8:
+                            q.put_nowait((p, x, k + 1))
+                        else:
+                            stat['bad'].append(p)
+                        raise
+                    open(p + '.tmp', 'wb').write(buf)
+                    os.replace(p + '.tmp', p)
+                    stat['ok'] += 1
+                    wait = 1
+        except Exception as e:                                       # 被擋或斷線：退一步再連
+            stat['retry'] += 1
+            stat['why'] = repr(e)[:120]
+            await asyncio.sleep(wait + random.random() * 2)
+            wait = min(wait * 1.7, 25)
+
+
+async def make(todo):
+    """todo：[(存到哪, {v, rate, pitch, text})]"""
+    stat, q, t = {'ok': 0, 'retry': 0, 'bad': [], 'why': ''}, asyncio.Queue(), time.time()
+    for p, x in todo:
+        q.put_nowait((p, x, 0))
+
+    async def show():
+        while True:
+            await asyncio.sleep(30)
+            print('%4d/%d 重連 %d 失敗 %d %.0f 秒 %s' % (stat['ok'], len(todo), stat['retry'], len(stat['bad']), time.time() - t, stat['why']), flush=True)
+    s = asyncio.create_task(show())
+    async with aiohttp.ClientSession() as ses:
+        await asyncio.gather(*[worker(q, stat, ses) for _ in range(LINES)])
+    s.cancel()
+    print('做好 %d，重連 %d，失敗 %d：%s，%.0f 秒' % (stat['ok'], stat['retry'], len(stat['bad']), stat['bad'][:10], time.time() - t), flush=True)
+
+
+def main():
+    for l in ('ja', 'en'):
+        os.makedirs(os.path.join(ROOT, 'audio', l), exist_ok=True)
+    todo = [(path(h), V[h]) for h in V if not os.path.exists(path(h))]
+    print('共 %d 個，要補 %d 個' % (len(V), len(todo)), flush=True)
+    asyncio.run(make(todo))
+    extra = [os.path.join(ROOT, 'audio', l, f) for l in ('ja', 'en') for f in os.listdir(os.path.join(ROOT, 'audio', l)) if f[:-4] not in V]
+    print('沒用到的 %d 個' % len(extra))
+    if '--clean' in sys.argv:
+        for f in extra:
+            os.remove(f)
+        print('已刪')
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    main()

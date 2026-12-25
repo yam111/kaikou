@@ -1,0 +1,110 @@
+@no 11
+@title 商店結帳
+@sign Checkout
+@goal 順利結完帳：要的有拿到，不要的有推掉
+@npc 收銀員，三十幾歲女生，一邊刷條碼一邊隨口聊兩句
+@voice us-f
+@scene 美國的連鎖藥妝雜貨店，你拿著一瓶水和一包洋芋片去結帳
+@persona 你是美國連鎖店的收銀員，三十幾歲，動作快、友善，會隨口說 How's it going? 或天氣。一次只問一件事，客人沒聽懂就用更短的講法再問一次。偶爾多問會員電話或要不要捐零錢。
+
+[骨架]
+= I don't need 〇〇 | 不要某樣東西，客氣地推掉 | don't need/no thanks/no thank you
+S I don't need <a bag>, thanks. | 我不用袋子，謝謝。 | 店員拿起袋子，你自己有帶。 | T8323304
+S I don't need <a receipt>. | 我不用收據。 | 店員問你收據要不要，你不要。 | ~T10911427
+S I don't need <a straw>, thanks. | 我不用吸管，謝謝。 | 買了冰飲，店員要給吸管。 | ~T8323304
+S I don't need <any napkins>. | 我不用餐巾紙。 | 店員抓了一把餐巾紙要給你。 | ~T13827156
+S I don't need <a lid>, thanks. | 我不用杯蓋，謝謝。 | 你買了一杯熱飲，店員正要幫你蓋上蓋子。 | ~T8323304
+S I don't need <a box>, thanks. | 我不用盒子，謝謝。 | 你買了一個馬克杯，店員要找紙盒來裝。 | ~T8323304
+= Can I get 〇〇? | 開口要一樣東西 | can i get/can i have/could i get/could i have/may i have
+S Can I get <a bag>? | 可以給我一個袋子嗎？ | 東西太多拿不動。 | T6948437
+S Can I get <a receipt>? | 可以給我收據嗎？ | 店員沒給你收據，你要報帳。 | T2764433
+S Can I get <a fork>? | 可以給我一支叉子嗎？ | 買了沙拉，沒有附叉子。 | ~T13189314
+S Can I get <a napkin>? | 可以給我一張餐巾紙嗎？ | 飲料灑出來了，你要擦手。 | T9181391
+S Can I get <two of those>? | 這個我要兩個。 | 櫃台後面的打火機，你指給店員看。 | -
+S Can I get <a paper bag>? | 可以給我紙袋嗎？ | 店員拿塑膠袋，你想要紙的。 | ~T263358
+= Can I pay 〇〇? | 問能不能這樣付錢 | pay/use/take
+S Can I pay <by card>? | 可以刷卡嗎？ | 你身上沒有現金。 | T8758473
+S Can I pay <in cash>? | 可以付現嗎？ | 你想把換來的現鈔用掉。 | T10977112
+S Can I pay <with my phone>? | 可以用手機付嗎？ | 你沒帶錢包，只有手機。 | ~T8758476
+S Can I pay <with this>? | 可以用這個付嗎？ | 你拿出一張禮物卡給店員看。 | ~T8758476
+S Do you take <Taiwanese dollars>? | 你們收台幣嗎？ | 在機場商店，你身上只剩台灣的錢。 | ~T11763599
+S Do you take <this card>? | 這張卡可以用嗎？ | 你拿出台灣的信用卡，怕這家店不收。 | ~T61255
+
+[聽]
+L Did you find everything okay? | 要買的都有找到嗎？ | find everything | -
+L Do you need a bag? | 要袋子嗎？ | bag | T3155587
+L Do you have a rewards card with us? | 有我們的會員卡嗎？ | rewards card | -
+L That'll be eleven fifty. | 總共十一塊五。 | eleven fifty | -
+L Do you want your receipt? | 收據要嗎？ | receipt | -
+L Go ahead and tap your card. | 卡片直接感應就好。 | tap | -
+
+[上場]
+O 你把一瓶水和一包洋芋片放到收銀台上，店員抬頭看你。
+# hello
+N Hi there! Did you find everything okay? | 嗨！要買的都有找到嗎？ | -
+N Hey, how's it going? Find everything all right? | 嘿，你好嗎？東西都有找到嗎？ | -
+E Did you get everything? | 要的東西都拿了嗎？
+A no | No, I couldn't find the batteries. | 沒有，我找不到電池。 | ^no/not/couldn't/can't find/looking for
+A yes | Yeah, I did, thanks. | 有，謝謝。 | yes/yeah/yep/good/fine/thanks/thank you/i did/okay
+R no | Oh, they're right over there, on the left. | 喔，就在那邊，左手邊。
+R yes | Awesome. | 太好了。
+# bag *
+N Do you need a bag today? | 今天要袋子嗎？ | -
+N Would you like a bag? They're ten cents. | 要袋子嗎？一個十分錢。 | -
+E Want a bag? | 要袋子嗎？
+W no 不要袋子，你自己有帶
+W yes 要一個袋子
+A no | No thanks, I don't need a bag. | 不用了，我不用袋子。 | ^no/don't need/i'm good/i'm okay/i'm fine/have one/have a bag/have my own
+A yes | Yes, please. | 好，麻煩你。 | yes/yeah/yep/sure/please/can i get/can i have
+R no | Okay, no problem. | 好，沒問題。
+R yes | Sure thing. | 沒問題。
+# member *
+N Do you have a rewards card with us? | 有我們的會員卡嗎？ | -
+N Can I get your phone number for rewards? | 要報會員電話累點嗎？ | -
+E Are you a member here? | 你是我們的會員嗎？
+W no 你沒有會員
+A no | No, I don't have one. | 沒有，我沒有會員卡。 | ^no/don't/not/i'm good/visiting/tourist
+A yes | Yes, here you go. | 有，給你。 | yes/yeah/here you go/here it is
+R no | That's okay. | 沒關係。
+R yes | Perfect, thanks. | 好的，謝謝。
+# pay
+N Okay, that'll be eleven fifty. Cash or card? | 好，總共十一塊五。付現還是刷卡？ | -
+N Your total is eleven fifty. How would you like to pay? | 總共十一塊五。你要怎麼付？ | -
+E Eleven dollars and fifty cents. Cash? Card? | 十一元五十分。付現？刷卡？
+W card 刷卡付錢
+W cash 付現金
+A card | Card, please. | 刷卡，謝謝。 | card/credit/debit/visa/mastercard
+A cash | I'll pay in cash. | 我付現金。 | cash
+R card | Go ahead and tap or insert your card. | 請感應或插卡。
+R cash | Out of twenty? Here's your change. | 收你二十？這是找你的錢。
+# receipt ! >pay
+N Do you want your receipt, or should I throw it away? | 收據你要拿嗎？還是我幫你丟掉？ | -
+E Do you want the receipt? | 收據要嗎？
+W yes 收據要拿，回去要報帳
+W no 收據不用
+A no | No thanks, you can throw it away. | 不用，你可以丟掉。 | ^no/don't need/throw/i'm good
+A yes | I'll take it, thanks. | 給我吧，謝謝。 | yes/yeah/please/need/want/keep/i'll take
+R no | You got it. | 好的。
+R yes | Here you go. | 給你。
+# charity ! >pay
+N Oh, would you like to help a kids' charity today? The jar's right here. | 喔，今天要不要幫助兒童慈善機構？捐款罐在這裡。 | -
+E Do you want to give fifty cents to help kids? | 要捐五十分錢幫助小孩嗎？
+W no 這次不捐
+W yes 可以，捐一點
+A no | Not today, thanks. | 今天先不用，謝謝。 | ^no/not today/i'm good/next time
+A yes | Sure, why not. | 好啊。 | sure/yes/yeah/okay/why not
+R no | No worries. | 沒關係。
+R yes | Aw, thank you so much. | 哇，太謝謝你了。
+Z You're all set. Have a good one! | 都好了。祝你有美好的一天！
+Z Thanks, have a great night! | 謝謝，晚安！
+
+[地雷]
+! I'm good, thanks. | 店員問你要不要什麼，回「I'm good」是「不用了」，不是在說你很好。想要的話說 Yes, please.
+! No, thank you. | 只說 No 會有點衝。後面加一個 thanks，聽起來就客氣了。
+
+[字]
+lid=杯蓋; box=盒子; those=那些; two of those=兩個那種; do you take=你們收…嗎; this card=這張卡; want=要; need=需要; bag=袋子; a bag=一個袋子; paper bag=紙袋; receipt=收據; straw=吸管; napkins=餐巾紙; napkin=餐巾紙; later=晚一點; change=零錢; fork=叉子; pay=付錢; by card=刷卡; card=卡; cash=現金; in cash=付現金; with my phone=用手機; phone=手機; taiwanese dollars=台幣
+find=找到; everything okay=都順利; rewards card=會員集點卡; rewards=會員點數; eleven fifty=十一塊五; eleven=十一; fifty=五十; dollars=美元; cents=分錢; tap=感應; go ahead and=直接…就好; how's it going=你好嗎; hi there=嗨; all right=順利、可以; batteries=電池; looking for=在找; left=左邊; right over there=就在那邊; awesome=太棒了
+today=今天; don't need=不需要; no problem=沒問題; sure thing=沒問題; member=會員; your phone number=你的電話號碼; here you go=給你、拿去; that's okay=沒關係; perfect=很好; total=總共; insert=插入; twenty=二十; out of=從…裡面; throw=丟; throw it away=丟掉; away=掉; you got it=好的
+round up=湊成整數; charity=慈善; give=給; help=幫助; kids=小孩; not today=今天不要; why not=有何不可; no worries=沒關係; aw=噢; so much=非常; you're all set=都好了; have a good one=祝你有美好的一天; have a great night=晚安; i'm good=我不用了; i did=我有
+jar's=罐子是; jar=罐子

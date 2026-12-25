@@ -1,0 +1,10 @@
+// 到處都會出現的小字，每一關不用再寫
+a=一個; an=一個; the=那個、這個（雙方都知道的）; and=和; or=還是、或; but=但是; so=所以、很; if=如果; of=的; to=到、去; in=在…裡、用（語言）; on=在…上、在（某天）; at=在（地點、時間點）; for=給、為了、待（多久）; from=從; with=跟、加; without=不加; by=在…之前、用; about=關於、大約; near=在…附近; up=往上、好了; out=出去、外面; off=下、關; down=下; over=在那邊、過來; back=回來; as=當作; than=比; until=到…為止; after=之後; before=之前
+i=我; me=我; my=我的; mine=我的; you=你; your=你的; yours=你的; he=他; him=他; his=他的; she=她; her=她、她的; it=它、這件事; its=它的; we=我們; us=我們; our=我們的; they=他們、它們; them=他們、它們; their=他們的; this=這個; that=那個; these=這些; those=那些; here=這裡; there=那裡; one=一個; ones=那幾個; some=一些; any=任何; something=某樣東西; anything=任何東西; everything=全部; nothing=沒有東西; someone=有人; anyone=有誰
+is=是; are=是; am=是; was=是（過去）; were=是（過去）; be=是; been=是（過去到現在）; i'm=我是、我在; you're=你是; it's=這是、它是; that's=那是; there's=有; here's=這是、給你; he's=他是; she's=她是; we're=我們是; they're=他們是; what's=什麼是; where's=在哪裡; how's=怎麼樣; who's=誰是; let's=我們…吧; isn't=不是; aren't=不是; wasn't=不是（過去）; that'll=那樣是; it'll=它會
+do=（問句用）、做; does=（問句用）; did=（過去的問句用）; don't=不; doesn't=不; didn't=沒有; have=有、要（點餐）; has=有; had=有過、吃了; can=可以、能; can't=不能; could=可以（比較客氣）; couldn't=不能（過去）; will=會、要; i'll=我要、我來; we'll=我們要; you'll=你會; would=會（比較客氣）; i'd=我想; we'd=我們想; you'd=你想; won't=不會; should=應該; may=可以（客氣）; might=可能; must=一定; i've=我已經; we've=我們已經; you've=你已經
+what=什麼; where=哪裡; when=什麼時候; who=誰; which=哪一個; why=為什麼; how=怎麼、多麼; how much=多少錢; how many=幾個; how long=多久; how about=…怎麼樣
+yes=是、好; yeah=對、好; yep=對; no=不; nope=不; not=不; okay=好; ok=好; sure=好啊、當然; please=麻煩、請; thanks=謝謝; thank you=謝謝; sorry=不好意思、抱歉; excuse me=不好意思（叫人、借過）; hi=嗨; hello=你好; hey=嘿; oh=喔; well=嗯、這個嘛; um=嗯…; uh=呃…; great=太好了; good=好; right=對、右邊; just=只、就; all=全部; too=也、太; also=也; very=很; really=真的、很; now=現在; again=再一次; then=那麼、然後
+want=想要; need=需要; like=喜歡; get=拿、買; go=去; know=知道; think=覺得; see=看到; say=說; tell=告訴; take=拿、搭、花（時間）; make=做; come=來; would like=想要; i'd like=我想要; going to=要、打算; gonna=要（going to 的口語）; wanna=想（want to 的口語）; gotta=得（got to 的口語）
+two=二; three=三; four=四; five=五; six=六; seven=七; eight=八; nine=九; ten=十
+one more time=再一次; one more=再一個; hmm=嗯？（沒聽清楚）

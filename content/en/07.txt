@@ -1,0 +1,196 @@
+@no 7
+@title 給人看照片
+@sign Hostel
+@goal 拿手機照片出來聊：說出照片裡是誰、在哪拍的，再跟對方合照一張
+@npc 剛認識的美國旅客，三十歲上下女生，跟你住同一間青年旅館
+@voice us-f
+@scene 美國的青年旅館，晚上大家在交誼廳聊天，你坐在沙發上滑手機相簿
+@persona 你是從德州來玩的旅客，三十歲，很愛笑、反應很大，看到可愛或漂亮的照片會叫出來。你沒去過台灣，會好奇照片裡是誰、在哪、什麼時候拍的，也喜歡分享自己家的狗和奶奶。句子短、很口語，一次只問一件事。
+
+[骨架]
+= This is 〇〇. | 介紹照片裡的人、動物、地方 | this is/that's/it's/here's
+S This is <my sister>. | 這是我妹妹。 | 對方問照片裡的女生是誰，她跟你同爸媽、比你小。 | T556985
+S This is <my cat>. | 這是我養的貓。 | 對方看到你手機桌布的胖橘貓，問是誰家的。 | T712344
+S This is <my room>. | 這是我的房間。 | 照片裡有你的床、電腦和吉他，你每天睡在那裡。 | T1273375
+S This is <my hometown>. | 這是我的家鄉。 | 滑到一條老街的照片，你從小在那裡長大。 | T9177669
+S This is <a night market in Taiwan>. | 這是台灣的夜市。 | 照片裡整條街都是小吃攤，對方問這是什麼。 | ~T8884915
+S This is <me ten years ago>. | 這是十年前的我。 | 對方認不出照片裡的學生，那是你自己，過了十年。 | T10741533
+S This is <where I work>. | 這是我上班的地方。 | 照片裡的辦公室擺滿螢幕，你每天都去那裡。 | T2647049
+S This is <my favorite food>. | 這是我最愛吃的東西。 | 滑到一碗滷肉飯，要你一輩子只吃一樣就選它。 | T11041825
+= I took this 〇〇. | 說照片是什麼時候、在哪裡、用什麼拍的 | i took
+S I took this photo <last week>. | 這張照片是我上禮拜拍的。 | 對方以為這張是舊照片，其實是上個禮拜的事。 | T11154943
+S I took this picture <in October>. | 這張照片是我十月拍的。 | 照片裡滿山紅葉，對方問是幾月去的，是十月。 | T6438372
+S I took this <last year>. | 這是我去年拍的。 | 對方以為櫻花照是今年的，其實是去年春天。 | ~T11154943
+S I took this <yesterday>. | 這是我昨天拍的。 | 剛到紐約第二天，你秀出前一天拍的自由女神。 | ~T11154943
+S I took this <in Japan>. | 這是我在日本拍的。 | 照片裡是下雪的京都，對方問在哪個國家拍的。 | ~T8387278
+S I took this <at the beach>. | 這是我在海邊拍的。 | 照片裡是夕陽和海浪，對方問你在哪裡拍到的。 | ~T8387278
+S I took this <with my phone>. | 這是我用手機拍的。 | 對方以為你用很貴的相機，其實你只拿手機。 | -
+= Can I 〇〇? / Can you 〇〇? | 問能不能拍、請人幫忙拍、跟人要照片 | can i/can you/could i/could you/may i/would you
+S Can I take a picture <here>? | 這裡可以拍照嗎？ | 美術館裡沒看到禁止拍照的牌子，你問工作人員。 | T1046879
+S Can I take a picture <with you>? | 可以跟你合照嗎？ | 街頭藝人表演完，你想跟他一起入鏡。 | T10142319
+S Can I take <your picture>? | 我可以拍你嗎？ | 路邊有位老先生穿得超有型，你想拍他一個人。 | T3494631
+S Can you take a picture <of us>? | 可以幫我們拍一張嗎？ | 你和朋友站在瀑布前面，請路過的人按快門。 | T7302870
+S Could you take <one more picture>? | 可以再拍一張嗎？ | 路人幫你們拍完，結果你剛好閉眼睛。 | T8625322
+S Can you <send me that photo>? | 可以把那張照片傳給我嗎？ | 朋友用他的手機拍了你們的合照，你也想要。 | T11838225
+S Can I <see your photos>? | 可以看你的照片嗎？ | 對方說他在夏威夷拍了好幾百張，你很好奇。 | ~T3327499
+S Can I <post this>? | 我可以把這張貼上網嗎？ | 你想把跟朋友的合照放到網路上，先問過他。 | ~T3327409
+
+[聽]
+L Who's that next to you? | 你旁邊那個是誰？ | next to you | -
+L Where was this photo taken? | 這張照片是在哪裡拍的？ | Where | T3820389
+L When did you take this picture? | 這張照片是什麼時候拍的？ | When | T3821507
+L No way! Is that you? | 不會吧！那是你喔？ | Is that you | -
+L Aw, she's so cute! | 噢，她好可愛！ | so cute | -
+L Want me to take one of you guys? | 要我幫你們拍一張嗎？ | take one of you | -
+L Okay, say cheese! | 好，笑一個！ | say cheese | -
+L Let me take one more, just in case. | 我再拍一張，保險一點。 | one more | -
+
+[上場]
+O 你在美國的青年旅館，跟剛認識的旅客坐在沙發上，打開手機相簿給她看。
+# who *
+N Aw, who's this? | 噢，這是誰呀？ | -
+N Wait, go back! Who's that? | 等一下，往回滑！那是誰？ | -
+E Who is this? | 這是誰？
+W sister 有一張照片拍的是你妹妹
+W cat 有一張照片拍的是你養的貓
+W me 有一張照片拍的是十年前的你
+A sister | This is my sister. | 這是我妹妹。 | sister
+A cat | This is my cat. | 這是我養的貓。 | cat/kitty
+A me | This is me ten years ago. | 這是十年前的我。 | me/years ago/i was
+A other | This is my best friend. | 這是我最好的朋友。 | this is/that's/my/friend
+R sister | No way! You two look so much alike! | 不會吧！你們兩個長得好像！
+R cat | Oh my gosh, so cute! | 天啊，好可愛！
+R me | No way, that's you? You look so different! | 不會吧，那是你？跟現在差好多！
+R other | Oh, nice! | 喔，不錯耶！
+G sister > age
+G cat > name
+# place *
+N Whoa, what's this place? | 哇，這是什麼地方？ | -
+N Ooh, this looks cool! Where is this? | 喔，看起來好酷！這是哪裡？ | -
+E Where is this? | 這是哪裡？
+W market 有一張拍的是台灣的夜市
+W hometown 有一張拍的是你的家鄉
+W work 有一張拍的是你上班的地方
+A market | This is a night market in Taiwan. | 這是台灣的夜市。 | market
+A hometown | This is my hometown. | 這是我的家鄉。 | hometown/home town/grew up
+A work | This is where I work. | 這是我上班的地方。 | work/office
+A taiwan | It's a street in Taiwan. | 這是台灣的一條街。 | taiwan/taipei
+R market | Is that all food? Okay, now I'm hungry! | 那些全都是吃的嗎？好，我現在餓了！
+R hometown | It's so pretty! I'd love to go there! | 好漂亮！我好想去！
+R work | Look at all those screens! So cool! | 好多螢幕喔！好酷！
+R taiwan | Taiwan? I've always wanted to go! | 台灣？我一直好想去！
+# when *
+N This is such a great picture! When did you take it? | 這張拍得好棒！什麼時候拍的？ | -
+N Ooh, I love this one! When was this? | 喔，我好喜歡這張！這是什麼時候？ | -
+E When did you take this picture? | 這張照片是什麼時候拍的？
+W year 有一張是你去年拍的
+W week 有一張是你上禮拜拍的
+W yesterday 有一張是你昨天拍的
+A year | I took this last year. | 這是我去年拍的。 | last year/a year ago
+A week | I took this last week. | 這是我上禮拜拍的。 | last week/a week ago
+A yesterday | I took this yesterday. | 這是我昨天拍的。 | yesterday
+A other | I took this in October. | 這是我十月拍的。 | i took/ago/last/this morning/today
+R year | Wow, it looks like a postcard! | 哇，看起來好像明信片！
+R week | Oh, so you were just there! Lucky! | 喔，你才剛去過！真好！
+R yesterday | Yesterday? Wow, you're so good at this! | 昨天？哇，你好會拍！
+R other | Wow, it's so pretty! | 哇，好漂亮！
+G year > camera
+G week > camera
+G yesterday > camera
+G other > camera
+# camera ?
+N Seriously, what kind of camera do you have? | 說真的，你用哪種相機？ | -
+N What kind of camera do you have? | 你用的是哪種相機？ | T3824114
+E What camera did you use? | 你用哪一台相機拍的？
+W phone 照片都是你用手機拍的
+A phone | I took this with my phone. | 這是我用手機拍的。 | phone/iphone/cell
+R phone | With your phone? Are you serious? | 用手機？真的假的？
+R phone | No way! My photos never look like this! | 不會吧！我拍的從來沒這麼好看！
+# age ?
+N Is she older or younger than you? | 她比你大還是比你小？ | -
+E Is she your big sister or your little sister? | 她是你姊姊還是你妹妹？
+W younger 你妹妹比你小
+A older | She's older than me. | 她比我大。 | older/big
+A younger | She's younger than me. | 她比我小。 | younger/little
+R older | Really? She looks so young! | 真的？她看起來好年輕！
+R younger | I knew it! She has a baby face! | 我就知道！她有娃娃臉！
+# name ?
+N Aw, what's her name? | 噢，牠叫什麼名字？ | -
+E What's your cat's name? | 你的貓叫什麼名字？
+W lucky 你的貓叫 Lucky
+A lucky | Her name's Lucky. | 牠叫 Lucky。 | lucky/name/her/she/his/he/it's
+R lucky | Aw, I love that name! | 噢，我好喜歡這個名字！
+# hers
+C 換你了，問她能不能也讓你看她的照片。
+A ask | Can I see your photos, too? | 我也可以看你的照片嗎？ | see/show me/your photo/your picture/look at
+R ask | Of course! Let me find a good one. | 當然可以！我找一張好看的。
+I This is my dog, Cooper. He's huge! | 這是我的狗 Cooper，牠超大隻！ | 她的狗
+I This is my grandma. She just turned ninety! | 這是我奶奶，她剛滿九十歲！ | 她奶奶
+I This is my new car. I just got it last month! | 這是我的新車，上個月才買的！ | 她的新車
+I This is my mom's kitchen. It's always a mess! | 這是我媽的廚房，永遠亂七八糟！ | 她媽媽的廚房
+Q 她給你看的照片，拍的是什麼？
+# together
+C 你們聊得很開心，你想留個紀念。
+W with 問她能不能跟你合照一張
+A with | Can I take a picture with you? | 可以跟你合照嗎？ | with you/with me/with us/together/of us/selfie
+A you | Can I take your picture? | 我可以拍你嗎？ | picture/photo
+R with | Of course! Come closer! Okay, say cheese! | 當然好！靠過來！好，笑一個！
+R you | Just me? No, you have to be in it, too! | 只拍我喔？不行，你也要一起入鏡！
+# send
+N Oh, this one's so good! Look! | 喔，這張拍得好好！你看！ | -
+N Look, we look so happy! I love it! | 你看，我們笑得好開心！我好喜歡！ | -
+E Look! This one's great! | 你看！這張好棒！
+W send 合照在她的手機裡，請她傳給你
+A send | Can you send me that photo? | 可以把那張照片傳給我嗎？ | send/share/text me/airdrop
+A like | Yeah, I love it! | 對啊，我好喜歡！ | love/like/yes/yeah/good/great/nice/cute
+R send | Sure! I'm sending it right now! | 好啊！我現在就傳！
+R like | Right? I'm gonna print it out! | 對吧？我要把它印出來！
+# call ! >together <send
+N Oh! Someone's calling you! | 喔！有人打電話給你！ | -
+N Oh, your phone's ringing! | 喔，你的手機在響！ | -
+E Your phone's ringing! | 你的手機在響！
+W later 這通不用接，你晚點再打回去
+W take 這通一定要接，跟她說聲抱歉
+A take | Sorry, I have to take this. | 不好意思，這通我得接。 | take this/take it/answer/^yes/^yeah/sorry i
+A later | It's okay. I'll call back later. | 沒關係，我晚點再打回去。 | it's okay/that's okay/it's fine/later/call back/no problem/don't worry/^no
+R take | No problem! Take your time. … Oh, you're back! | 沒問題，慢慢來！（等你講完電話）喔，你回來啦！
+R later | You sure? Okay! | 你確定？好！
+# charger !
+N Oh no, my phone's about to die! Do you have a charger? | 慘了，我手機快沒電了！你有充電器嗎？ | -
+E Can I borrow your charger? | 可以跟你借充電器嗎？
+W yes 你有帶充電器，借她用
+W no 你沒有充電器
+A yes | Yeah, here you go. | 有，給你。 | here you go/here you are/here it is/^yes/^yeah/^sure/no problem/of course/^okay/you can use
+A no | No, sorry, I don't. | 沒有，不好意思。 | ^no/don't/sorry i/not
+R no | That's okay! I'll charge it later. | 沒關係！我晚點再充。
+R yes | You're a lifesaver! Thank you! | 你救了我一命！謝謝！
+# insta !
+N Hey, are you on Instagram? Let me follow you! | 嘿，你有用 Instagram 嗎？我來追蹤你！ | -
+E Do you have Instagram? | 你有 Instagram 嗎？
+W yes 你有 Instagram，把你的帳號拿給她看
+W no 你沒有在用 Instagram
+A no | Sorry, I don't have Instagram. | 抱歉，我沒有 Instagram。 | ^no/don't/not/sorry i
+A yes | Yeah, this is me. | 有啊，這個就是我。 | yes/yeah/sure/this is/here/account/okay/i do
+R no | No worries! | 沒關係！
+R yes | Cool! I just followed you! | 讚！我剛追蹤你了！
+Z Thanks for showing me your pictures! | 謝謝你給我看你的照片！
+Z This was so fun! Have a great trip! | 今天好好玩！祝你旅途愉快！
+
+[地雷]
+! Can you take a picture of us? | 請別人幫我們拍照時，中文的「幫」不用特別翻出來，直接說 take a picture of us 最自然。
+! Can I take a picture with you? | with you 是跟對方一起合照；換成 of you 就是問「我可以拍你嗎？」，通常表示你負責拍，不會一起入鏡。
+
+[字]
+street=街道; sister=姊姊、妹妹; cat=貓; room=房間; hometown=家鄉; night market=夜市; night=晚上; market=市場; taiwan=台灣; years ago=…年前; ten years ago=十年前; work=工作、上班; favorite=最喜歡的; favorite food=最愛吃的東西; food=食物、吃的
+took=拍了、拿了（take 的過去式）; photo=照片; photos=照片; picture=照片; pictures=照片; last week=上禮拜; last year=去年; last month=上個月; yesterday=昨天; october=十月; japan=日本; beach=海邊; phone=手機、電話; with my phone=用手機
+take a picture=拍照; take your picture=拍你; take this picture=拍這張照片; one more=再一個; send=傳、寄; send me=傳給我; post=貼到網路上; next to=在…旁邊; this photo taken=這張照片拍的; no way=不會吧; aw=噢; cute=可愛; want me to=要我…嗎; take one of you guys=幫你們拍一張; you guys=你們; say cheese=笑一個（拍照時說的）; let me=讓我、我來; just in case=以防萬一
+wait=等、等一下; go back=回去、往回; look=看、看起來; looks=看起來; look so much alike=長得好像; look like=看起來像; looks like=看起來像; look at=看; you two=你們兩個; oh my gosh=天啊; different=不一樣; best friend=最好的朋友; nice=不錯、很好; whoa=哇; wow=哇; ooh=喔; place=地方; cool=很酷、很讚; hungry=餓; pretty=漂亮; love=愛、很喜歡; i'd love to=我很想; screens=螢幕; always=總是、一直; always wanted to=一直很想
+such a great picture=拍得這麼好; postcard=明信片; were just there=才剛去過; lucky=幸運、真好; good at this=很會、很厲害; seriously=說真的; what kind of=哪一種; camera=相機; use=用; are you serious=真的假的; never=從來沒有; older=年紀比較大; younger=年紀比較小; big sister=姊姊; little sister=妹妹; young=年輕; i knew it=我就知道; baby face=娃娃臉
+name=名字; name's=名字是; cat's name=貓的名字; of course=當然; find=找、找到; dog=狗; cooper=Cooper（狗的名字）; huge=超大; grandma=奶奶、外婆; just turned ninety=剛滿九十歲; new=新的; car=車; just got it last month=上個月才買的; mom's=媽媽的; kitchen=廚房; mess=亂七八糟
+come closer=靠過來; have to=得、必須; be in it=一起入鏡; this one's=這一個是; happy=開心; sending=正在傳; right now=現在、馬上; print it out=印出來
+someone's calling=有人打電話來; phone's ringing=電話在響; ringing=在響; answer=回答、接（電話）; have to take this=得接這通電話; it's okay=沒關係; call back=回電; later=晚一點; go ahead=去吧、請便; no rush=不急; you sure=你確定嗎
+my phone's about to die=我的手機快沒電了; charger=充電器; borrow=借; here you go=給你; that's okay=沒關係; ask=問; front desk=櫃台; lifesaver=救命恩人
+instagram=Instagram（貼照片的 App）; follow=追蹤、跟著; followed=追蹤了; no worries=沒關係; give=給; number=號碼; my number=我的電話號碼; showing me=給我看; so fun=很好玩; have a great trip=旅途愉快
+done=講完了、做完了; last=撐、持續; few=幾個; more=再、更多; minutes=分鐘
+problem=問題; time=時間
+charge=充電

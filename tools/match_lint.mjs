@@ -1,0 +1,27 @@
+// 課程檢查：用 App 的比對程式跑每一句示範句。從 stdin 收一關的 JSON，輸出錯誤清單。
+import { judge, pick, hit, plain, kanaOf, repair, setLexicon } from '../js/match.js';
+let raw = '';
+for await (const c of process.stdin) raw += c;
+const d = JSON.parse(raw), L = d.lang, err = [];
+const strip = p => p.replace(/^\^/, '');
+setLexicon({});
+for (const sk of d.say) {
+  for (const s of sk.s) {
+    const text = plain(L, s.t);
+    if (!hit(L, sk.corep, text)) err.push(`第 ${s.ln} 行：核心詞「${sk.core}」對不到這句：${text}`);
+    if (judge(L, s.t, sk.corep, text).level !== 2) err.push(`第 ${s.ln} 行：照著念也比不過：${text}`);
+    if (!s.t.includes('<')) err.push(`第 ${s.ln} 行：沒有用 <> 標出可以換的那一塊：${text}`);
+    for (const o of sk.s) if (o.ln > s.ln && judge(L, s.t, sk.corep, plain(L, o.t)).level > 0 && judge(L, o.t, sk.corep, text).level > 0) err.push(`第 ${s.ln}、${o.ln} 行：「${text}」和「${plain(L, o.t)}」互相分不出來，換字的 <> 要標在真正不同的地方`);
+  }
+}
+for (const t of d.sim.turns) {
+  for (const a of t.ans) {
+    const text = plain(L, a.t), r = pick(L, t, text);
+    if (!r) err.push(`第 ${a.ln} 行：回合 ${t.id} 的判斷「${a.pat}」對不到自己的示範句：${text}`);
+    else if (r.a !== a) err.push(`第 ${a.ln} 行：回合 ${t.id} 講「${text}」會先被「${r.a.k}」攔走，把判斷寫得更清楚或把 ${a.k} 排到前面`);
+    if (L === 'ja' && r && r.a === a) { const q = pick(L, t, kanaOf(a.t)); if (!q || q.a !== a) err.push(`第 ${a.ln} 行：手機只給假名時「${kanaOf(a.t)}」${q ? `會被「${q.a.k}」攔走` : '對不到'}，判斷裡的漢字補上讀音，例：三十分[さんじゅっぷん]`); }
+    if (!t.flag.includes('r') && repair(L, text)) err.push(`第 ${a.ln} 行：「${text}」會被當成聽不懂的求救句；這一回合就是要練求救句的話，在 # 那行加 r`);
+    if (L === 'ja') for (const g of a.p) for (const p of g) if (['はい', 'いえ', 'うん', 'ええ', 'いや', 'の', 'に', 'は'].includes(p)) err.push(`第 ${a.ln} 行：「${p}」太短會誤判，寫成 ^${p}（句首才算）`);
+  }
+}
+process.stdout.write(JSON.stringify([...new Set(err)]));

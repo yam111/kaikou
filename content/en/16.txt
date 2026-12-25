@@ -1,0 +1,152 @@
+@no 16
+@title 試穿、換大一號
+@sign Fitting Room
+@goal 買到合身的衣服：開口試穿，不合身就換尺寸、換顏色
+@npc 服飾店店員，二十幾歲女生，正在整理衣架
+@voice us-f2
+@scene 美國購物中心裡的服飾店，你手上拿著一件外套
+@persona 你是美國服飾店的店員，二十幾歲，活潑、愛聊天，會稱讚客人身上的東西。一次只問一件事，客人沒聽懂就換短一點的講法。會主動幫忙找尺寸和顏色，也會順口提今天的折扣，客人說不用就不再勉強。
+
+[骨架]
+= Can I try 〇〇 on? | 開口說你想試穿 | try + on
+S Can I try <this> on? | 我可以試穿這件嗎？ | 你拿著一件襯衫，想穿穿看合不合身。 | T54952
+S Can I try <these> on? | 我可以試穿這條嗎？ | 你拿著一條牛仔褲。英文的褲子算複數。 | ~T54952
+S Can I try <these shoes> on? | 我可以試穿這雙鞋嗎？ | 鞋店裡，你看中架上的一雙球鞋。 | T10703508
+S Can I try <the black one> on? | 我可以試穿黑色那件嗎？ | 同一款有灰的和黑的，你想試黑的。 | ~T54952
+S Can I try <a smaller one> on? | 我可以試穿小一點的嗎？ | 身上這件太鬆，你想換小的穿穿看。 | ~T54952
+S Can I try <both of these> on? | 這兩件我都可以試穿嗎？ | 兩件外套你都喜歡，想兩件都試。 | ~T54952
+S Can I try <this hat> on? | 我可以試戴這頂帽子嗎？ | 你看中一頂毛帽，想戴戴看。 | ~T10842064
+= Do you have this in 〇〇? | 問有沒有別的尺寸、別的顏色 | do you have
+S Do you have this in <a larger size>? | 這件有大一點的嗎？ | 穿起來肩膀卡卡的，你想換大一號。 | T3395548
+S Do you have this in <a medium>? | 這件有中號嗎？ | 架上只剩小號和大號，你穿中號。 | ~T3395548
+S Do you have this in <black>? | 這件有黑色的嗎？ | 款式你喜歡，但這件是紅的，你想要黑的。 | ~T2685851
+S Do you have this in <another color>? | 這件有別的顏色嗎？ | 款式你喜歡，顏色不喜歡，想看其他的。 | T3395549
+S Do you have this in <my size>? | 這件有我的尺寸嗎？ | 店員剛幫你量完身材，你拿起一件新款。 | T56096
+S Do you have this in <a size eight>? | 這雙有八號嗎？ | 你拿著一隻展示的球鞋，你穿美國的八號。 | ~T10189291
+S Do you have this in <stock>? | 這個有現貨嗎？ | 你拿手機裡的商品照片給店員看，想今天就買走。 | ~T714953
+= It's too 〇〇. | 說哪裡不合、為什麼不要 | too
+S It's too <big>. | 太大了。 | 外套穿起來像借來的，整個人鬆垮垮。 | T435409
+S It's too <tight>. | 太緊了。 | 扣子勉強扣上，你連呼吸都不順。 | T2249337
+S It's too <long>. | 太長了。 | 這件大衣長到腳踝，像披著棉被。 | T2249327
+S It's too <short>. | 太短了。 | 手一舉高，肚子就露出來。 | T2249335
+S It's too <expensive>. | 太貴了。 | 翻到標價，是你預算的兩倍。 | T276955
+S It's too <bright>. | 顏色太亮了。 | 店員推薦螢光黃的，你不敢穿出門。 | T2249315
+S It's too tight <in the shoulders>. | 肩膀太緊了。 | 其他地方都剛好，只有肩膀卡住。 | -
+
+[聽]
+L Can I start a fitting room for you? | 要先幫你開一間試衣間嗎？ | fitting room | -
+L How many items do you have? | 你要試幾件？ | How many | -
+L How'd everything work out? | 試得怎麼樣？ | work out | -
+L This one runs a little small. | 這款版型偏小。 | runs a little small | -
+L You wanna try a size up? | 要不要試大一號？ | a size up | -
+L We're all out of mediums. | 中號都賣完了。 | all out | -
+L Let me check in the back. | 我去後面倉庫看看。 | check | -
+
+[上場]
+O 你在服飾店看中一件外套，拿在手上翻尺寸，店員笑著走過來。
+# hello
+N Hi there! Can I help you find anything? | 嗨！需要幫你找什麼嗎？ | -
+N Hey! Are you looking for anything special today? | 嗨！今天在找什麼特別的嗎？ | -
+E Do you need any help? | 需要幫忙嗎？
+W look 你想先自己看，跟她說只是看看
+A look | I'm just looking, thanks. | 我只是看看，謝謝。 | just looking/looking around/look around/just browsing/^no/i'm good/i'm okay/i'm fine
+A help | Yes, please. | 好，麻煩你。 | ^yes/^yeah/^sure/please/help/looking for/jacket/coat
+R look | Okay! I'm right here if you need me. | 好！需要的話我就在這裡。
+R help | Sure! What can I do for you? | 好！要幫你什麼？
+# try
+C 你想穿穿看手上這件外套，開口問她。
+A try | Can I try this on? | 我可以試穿這件嗎？ | try/fitting room/dressing room/changing room/put this on
+I Sure! The fitting rooms are in the back, on the left. | 可以！試衣間在後面，左手邊。 | 後面的左手邊
+I Of course! The fitting rooms are upstairs, next to the elevator. | 當然！試衣間在樓上，電梯旁邊。 | 樓上，電梯旁邊
+I Yeah, the fitting rooms are right behind the registers. | 可以，試衣間就在收銀台後面。 | 收銀台後面
+I Sure! The fitting rooms are past the shoes, on your right. | 可以！試衣間過了鞋子區，在右手邊。 | 過了鞋子區，右手邊
+Q 試衣間在哪裡？
+# fit
+N So, how does it fit? | 怎麼樣，合身嗎？ | -
+N How's everything working out in there? | 裡面試得怎麼樣？ | -
+E Is the size okay? | 尺寸可以嗎？
+W tight 肩膀的地方太緊了
+W short 袖子太短了
+A short | It's too short. | 太短了。 | short
+A tight | It's too tight. | 太緊了。 | tight/small/bigger/larger/size up
+A big | It's too big. | 太大了。 | big/large/loose/long/smaller
+A no | It doesn't really fit. | 不太合身。 | ^no/doesn't fit/doesn't really/not fit/not really
+A good | It fits great, thanks. | 很合身，謝謝。 | fits/fit/good/great/perfect/fine/okay
+R short | Yeah, the sleeves are pretty short on that one. | 對啊，那款的袖子滿短的。
+R tight | Yeah, that one runs a little small. | 對啊，那款版型偏小。
+R big | Yeah, that one usually runs big. | 對啊，那款通常偏大。
+R no | Okay, let's find you another size. | 好，那我們換個尺寸。
+R good | Oh, good! It looks great on you. | 太好了！你穿起來很好看。
+# size
+C 你想再試一件大一號的，問她有沒有。
+A ask | Do you have this in a larger size? | 這件有大一點的嗎？ | size/larger/bigger/large/medium
+I Let me check in the back. Okay, here you go. | 我去後面倉庫看看。好了，給你。 | 有，她從倉庫拿來了
+I Yeah, there's one right here. Here you go. | 有，這裡就有一件，給你。 | 有，她直接拿給你
+I There's one on the mannequin. I'll grab it for you. | 假人身上那件就是，我拿給你。 | 有，從假人身上拿
+I Yeah, the bigger ones are on that rack by the window. | 有，大一點的在窗邊那個架子上。 | 有，在窗邊的架子上
+Q 大一號的要怎麼拿到？
+# color
+C 你也想看看有沒有黑色的，問她。
+A ask | Do you have this in black? | 這件有黑色的嗎？ | black/color
+I We have it in navy and gray, but not black. | 有深藍和灰色，沒有黑色。 | 沒有，只有深藍和灰色
+I Black sold out yesterday. We're getting more on Friday. | 黑色昨天賣完了，星期五會再進貨。 | 賣完了，星期五會進貨
+I Yeah, it comes in black. Here you go. | 有黑色的，給你。 | 有，她拿給你了
+I Not here, but our downtown store has it. | 這裡沒有，但市中心那家分店有。 | 這家沒有，市中心的分店有
+Q 有沒有黑色的？
+# decide
+N So, what do you think? Are you gonna take it? | 怎麼樣，這件要帶嗎？ | -
+N So, do you wanna take this one? | 那這件要帶嗎？ | -
+E Do you want to buy it? | 你要買嗎？
+W take 大一號的很合身，決定買
+W no 大一號的合身，但價錢超出預算，不買了
+A no | It's a little too expensive for me. | 對我來說有點太貴了。 | expensive/too much/^no/not today/think about it/next time/don't want/budget/pass
+A take | Yeah, I'll take it. | 好，我要這件。 | ^yes/^yeah/^sure/take it/take this/i'll take/buy/get it/i'll get
+R no | No worries. | 沒關係。
+R take | Great choice! You can pay right over there. | 很有眼光！在那邊結帳就可以了。
+# shoes !
+N I love your shoes! Where'd you get them? | 我好喜歡你的鞋！在哪裡買的？ | -
+E Your shoes are nice. Where did you buy them? | 你的鞋很好看。在哪裡買的？
+W taiwan 你的鞋是在台灣買的
+A taiwan | Thanks! I got them in Taiwan. | 謝謝！在台灣買的。 | taiwan/taipei
+A online | Thanks! I got them online. | 謝謝！網路上買的。 | online/internet
+A thanks | Thank you so much! | 謝謝你！ | thank/thanks
+R taiwan | No way! That's so cool. | 真的假的！好酷。
+R online | Oh, nice! | 喔，不錯耶！
+R thanks | They're really cool. | 真的很好看。
+# deal ! <decide
+N Jackets are buy one, get one half off today. Wanna take a look? | 外套今天買一件、第二件半價。要看看嗎？ | -
+E If you buy two, the second one is half price. | 買兩件的話，第二件半價。
+W no 你不需要，客氣地拒絕
+W yes 你有興趣，想看看
+A no | No thanks, not today. | 不用了，謝謝，今天先不要。 | ^no/not today/just one/only one/one is/only need one/don't need/i'm good/i'm okay/i'm fine
+A yes | Sure, I'll take a look. | 好啊，我看看。 | ^yes/^yeah/^sure/okay/look/another/why not
+R no | Okay, no problem. | 好，沒問題。
+R yes | Great! They're right over there. | 太好了！就在那邊。
+# email ! <decide
+N Can I get your email? You'll save ten percent today. | 可以留電子信箱嗎？今天可以打九折。 | -
+E Your email address? You get a discount. | 你的電子信箱？可以打折。
+W no 你不想留信箱
+W yes 好，你想自己輸入
+A no | No thanks, I'm good. | 不用了，謝謝。 | ^no/sorry/i'm good/i'm okay/i'm fine/not today/don't want
+A yes | Sure, can I type it in? | 好，我可以自己輸入嗎？ | ^yes/^yeah/^sure/okay/type
+R no | No problem at all. | 完全沒關係。
+R yes | Of course. Here you go. | 當然，給你。
+Z Okay, let me know if you need anything else! | 好，還需要什麼再跟我說！
+Z All right, I'll be around if you need me! | 好，需要的話我就在附近！
+
+[地雷]
+! They're too small. | 褲子、鞋子、眼鏡在英文裡算複數。鞋子太小要說 They're too small.，不能說 It's；拿著褲子要試穿也是說 these，不是 this。
+! It's too big. | 大到不能穿要用 too。說成 It's very big. 只是「它很大」，店員不一定知道你想換小的。
+
+[字]
+try=試穿; try this on=試穿這件; try these on=試穿這些（褲子、鞋子）; shoes=鞋子; black=黑色; smaller=小一點的; both=兩個都; both of these=這兩件; hat=帽子; larger=大一點的; larger size=大一號; size=尺寸、尺碼; medium=中號; another=另一個、別的; color=顏色; my size=我的尺寸; size eight=八號; stock=庫存; in stock=有現貨
+big=大; tight=緊; long=長; short=短; expensive=貴; bright=鮮豔、亮; shoulders=肩膀; in the shoulders=肩膀的地方; start=先準備; fitting=試穿; room=房間; rooms=房間; fitting room=試衣間; fitting rooms=試衣間; items=件（衣服）; how'd=怎麼樣（how did 縮短）; work=進行; work out=結果如何; working out=試得如何
+runs=（版型）偏; runs a little small=版型偏小; runs small=版型偏小; little=一點; a little=有一點; small=小; a size up=大一號; all out=全部賣完; mediums=中號; let=讓; let me=讓我; check=查看; in the back=在後面; hi there=嗨; help=幫忙; find=找; looking=看; looking for=在找; just looking=只是看看; special=特別的; today=今天; if you need me=需要我的話
+left=左邊; on the left=在左手邊; on your right=在你右手邊; course=（of course＝當然）; of course=當然; upstairs=樓上; next=下一個; next to=在…旁邊; elevator=電梯; behind=在…後面; right behind=就在…後面; registers=收銀台; past=過了; fit=合身; fits=合身; in there=在裡面; sleeves=袖子; pretty=滿、相當; usually=通常; looks=看起來; looks great on you=你穿起來很好看
+second=第二個; second one=第二件; just a second=等一下; last=最後的; last one=最後一件; only=只有; online=網路上; order=訂; bigger=大一點的; rack=架子; window=窗戶; by the window=在窗邊; navy=深藍色; gray=灰色; sold=賣; sold out=賣完了; yesterday=昨天; getting=進（貨）; more=更多; getting more=會再進貨; friday=星期五; comes=有出; comes in black=有黑色的; grab=拿; grab you one=拿一件給你; downtown=市中心; store=店
+what do you think=你覺得怎麼樣; buy=買; take it=要這件; take this one=要這件; worries=擔心; no worries=沒關係; mind=想法; change=改變; if you change your mind=如果你改變主意; let me know=跟我說; not today=今天先不要; right over there=就在那邊; ring=（ring up＝結帳）; ring you up=幫你結帳; over here=在這邊; love=很喜歡; where'd=在哪裡（where did 縮短）; nice=好看、不錯; way=方法; no way=真的假的; cool=酷、好看; got=買到、拿到; taiwan=台灣; much=多; so much=非常
+jackets=外套; half=一半; half off=半價; get one half off=第二件半價; price=價錢; half price=半價; problem=問題; no problem=沒問題; time=時間; look=看; take a look=看一下; email=電子信箱; save=省; percent=百分之…; ten percent=一成; address=地址; email address=電子信箱; discount=折扣; type=打字; type it in=自己輸入; here you go=給你; at all=完全; i'm good=我不用了; coming=來; coming in=光臨; day=一天; have a great day=祝你有美好的一天; stopping=停下來; stopping by=順路來逛; have a good one=祝你愉快
+on=（try…on＝穿上試試）、在…上; on friday=在星期五; on that one=那一款的; in=（某個尺寸、顏色）的; in taiwan=在台灣; all out of=…全部賣完了; right here=就在這裡; they're=它們是; them=它們; so=那麼、很; this one=這一款; that one=那一款; black one=黑色那件; smaller one=小一點的那件; bigger ones=大一點的那些; buy one=買一件; fits great=很合身; thanks for=謝謝你…; doesn't really=不太; runs big=版型偏大; usually runs big=通常偏大
+mannequin=假人模特兒;else=其他;around=在附近
+choice=選擇
+pay=付錢、結帳

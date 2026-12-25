@@ -1,0 +1,161 @@
+@no 27
+@title 打電話、接電話
+@sign Phone Call
+@goal 打電話找人：說你是誰、要找誰，聽不清楚或不方便講的時候也能應付
+@npc 朋友 Emma 的先生，三十幾歲男生，幫忘記帶手機的她接了電話
+@voice us-m2
+@scene 你打給美國朋友 Emma，接電話的是她先生，她把手機忘在家裡了
+@persona 你是 Emma 的先生，三十幾歲，隨和、愛聊天。Emma 出門忘了帶手機，你幫她接電話，常聽她提起這位台灣朋友。你正偷偷準備她的生日派對，想找人幫忙，又怕被她發現。會問對方在哪、方不方便講話，句子短、口語，一次只問一件事。
+
+[骨架]
+= Can I 〇〇? | 打電話、接電話的時候開口問 | can i/could i/may i
+S Can I <call you back>? | 我等一下回電給你，好嗎？ | 你正在結帳，朋友打來，你想晚點換你打給他。 | T2483090
+S Can I talk to <Tom>? | 可以請湯姆聽電話嗎？ | 打到朋友湯姆家，是他太太接的，你要找他。 | T3024478
+S Can I <leave a message>? | 我可以留言嗎？ | 你要找的人不在，想請接電話的人幫你傳話。 | T279055
+S Can I <take a message>? | 要幫你留話嗎？ | 同事不在，你幫他接電話，問對方要不要你記下來。 | T54359
+S Can I talk to <the manager>? | 我可以跟經理講話嗎？ | 打去餐廳，店員說他沒辦法決定，你要找主管。 | T3181458
+S Can I <call you tomorrow>? | 我可以明天打給你嗎？ | 已經半夜了還沒聊完，你想隔天再打給他。 | T3819213
+S May I ask <who's calling>? | 請問您是哪位？ | 你幫同事接電話，不知道對方是誰，客氣地問。 | T8335902
+S Can I <get your number>? | 可以給我你的電話嗎？ | 跟新朋友聊得很開心，你想之後能打給他。 | T2498749
+= I'm 〇〇 right now. | 說你現在在哪裡、在忙什麼 | i'm
+S I'm <on the train> right now. | 我現在在火車上。 | 你坐火車去台南，朋友打來問你怎麼那麼吵。 | ~T3737029
+S I'm <at work> right now. | 我現在在上班。 | 朋友中午打來聊天，你還在公司，老闆就在旁邊。 | ~T2898220
+S I'm <driving> right now. | 我現在在開車。 | 你手握著方向盤，朋友打來，你按擴音跟他說。 | ~T1831462
+S I'm <in a meeting> right now. | 我現在在開會。 | 會議室裡大家都在看你，你壓低聲音接電話。 | ~T11632143
+S I'm <eating dinner> right now. | 我現在在吃晚餐。 | 晚上七點，嘴裡還有飯，推銷的人打來了。 | T11015476
+S I'm <at the airport> right now. | 我現在在機場。 | 朋友打來約你出去，你正在排隊等登機。 | T2543040
+S I'm <a little busy> right now. | 我現在有點忙。 | 朋友打來閒聊，你手上的事做到一半。 | T2046800
+S I'm <not home> right now. | 我現在不在家。 | 送貨的人打來說到你家門口了，你還在外面。 | T1891051
+= I can't 〇〇. | 電話裡說你沒辦法做什麼 | can't
+S I can't <hear you>. | 我聽不到你的聲音。 | 電話接通了，可是那頭完全沒有聲音。 | T320093
+S I can't <hear you very well>. | 我聽不太清楚。 | 收訊很差，對方的聲音斷斷續續，你只聽到一半。 | T70993
+S I can't <talk right now>. | 我現在不方便講電話。 | 電影快開始了，朋友打來，你小聲說一句。 | T1954970
+S I can't <find my phone>. | 我找不到手機。 | 沙發、包包都翻過了，你想請家人打給你看看。 | T6395548
+S I can't <find the restaurant>. | 我找不到餐廳。 | 跟朋友約吃飯，繞了三圈都沒看到店，打去問他。 | T2779966
+S I can't <call you tonight>. | 我今天晚上沒辦法打給你。 | 說好晚上要打給朋友，可是你臨時要加班。 | ~T1951411
+S I can't <see you>. | 我看不到你。 | 跟朋友視訊，聽得到聲音，畫面卻是黑的。 | T1784974
+
+[聽]
+L Who's calling, please? | 請問您是哪位？ | Who's calling | T6272223
+L She's not here right now. | 她現在不在。 | not here | T2566001
+L Do you want to leave a message? | 你要留言嗎？ | leave a message | T2014243
+L Can you hold on a second? | 可以等我一下嗎？ | hold on | T3328138
+L You're breaking up. | 你的聲音斷斷續續的。 | breaking up | T12374503
+L She'll be back in an hour. | 她一個小時後回來。 | in an hour | T8782995
+L I think you have the wrong number. | 你好像打錯電話了。 | wrong number | T282837
+L Let me call you right back. | 我馬上回電給你。 | call you right back | -
+
+[上場]
+O 你打給美國朋友 Emma，電話接通了，可是接起來的是一個男生的聲音。
+# ask
+N Hello, Emma's phone! | 喂，這是 Emma 的手機！ | -
+N Hello? This is Emma's phone. | 喂？這是 Emma 的手機。 | -
+E Hi! Are you calling for Emma? | 嗨！你是要找 Emma 嗎？
+W emma 跟他說你要找 Emma
+A emma | Hi, can I talk to Emma? | 嗨，可以請 Emma 聽電話嗎？ | emma/talk to/speak to/speak with/talk with/is she there/^yes/^yeah
+R emma | Sorry, she's not here. She left her phone at home! | 不好意思，她不在。她把手機忘在家裡了！
+# who
+N Can I ask who's calling? | 請問是哪位？ | -
+N Sorry, who's this? | 不好意思，你是哪位？ | -
+E What's your name? | 你叫什麼名字？
+W name 跟他說你是 Emma 的朋友，叫 Kevin
+A name | This is Kevin, Emma's friend. | 我是 Kevin，Emma 的朋友。 | this is/it's/i'm/my name/name is/friend/kevin
+R name | Oh, you're her friend from Taiwan! She talks about you a lot! | 喔，你就是她台灣的朋友！她常常聊到你！
+# back *
+C 問他 Emma 什麼時候會回來。
+A ask | When will she be back? | 她什麼時候會回來？ | when/what time/be back/come back/coming back
+R ask | Hmm, let me think. | 嗯，我想想。
+I She'll be back around six. | 她大概六點回來。 | 六點左右
+I She'll be back in an hour. | 她一個小時後回來。 | 一個小時後
+I She's coming back tomorrow morning. | 她明天早上才回來。 | 明天早上
+I She just went to the store. Give her ten minutes. | 她剛去店裡買東西，等她十分鐘。 | 十分鐘後
+Q Emma 什麼時候會回來？
+G ask > message
+# message ?
+N Do you wanna leave a message? | 你要留言嗎？ | -
+N Want me to tell her anything? | 要我幫你跟她說什麼嗎？ | -
+E Should I tell her you called? | 要我跟她說你打來過嗎？
+W yes 請他跟 Emma 說你打來過
+W no 不用留言，你晚點再打給她
+A yes | Yeah, can you tell her I called? | 好，可以跟她說我打來過嗎？ | tell her/i called/^yes/^yeah/^sure/^please/can i leave
+A no | No, that's okay. I'll call her later. | 不用，沒關係。我晚點再打給她。 | ^no/call her/call back/later/that's okay/it's okay
+R yes | Sure thing! I'll tell her. | 沒問題！我會跟她說。
+R no | Okay, no problem. | 好，沒問題。
+# where *
+N What's that noise? Where are you? | 那是什麼聲音？你在哪裡？ | -
+N It's so loud! Where are you right now? | 好吵喔！你現在在哪裡？ | -
+E Where are you now? | 你現在在哪裡？
+W train 你現在在火車上
+W airport 你現在在機場
+W work 你現在在上班
+A train | I'm on the train right now. | 我現在在火車上。 | train/subway/metro
+A airport | I'm at the airport right now. | 我現在在機場。 | airport/plane/flight
+A work | I'm at work right now. | 我現在在上班。 | work/office/working
+R train | Ah, that explains the noise! | 喔，難怪那麼吵！
+R airport | Ooh, the airport! Sounds busy! | 喔，在機場啊！聽起來好忙！
+R work | Oh, sorry! I'll be quick, then. | 喔，抱歉！那我長話短說。
+# noise * r
+N So... on Saturday we... and then... you know? | （收訊很差）那個…星期六我們…然後…你知道吧？ | -
+N Hello? Are you... I think... the phone... hello? | （收訊很差）喂？你有…我覺得…電話…喂？ | -
+E Hello? Can you hear me? | 喂？你聽得到嗎？
+W hear 收訊很差，跟他說你聽不清楚
+A hear | Sorry, I can't hear you very well. | 不好意思，我聽不太清楚。 | can't hear/didn't hear/again/breaking up/speak up/louder/pardon/slow/^sorry/^what/^hello/signal/connection
+R hear | Oh, sorry! Let me go outside. Okay, that's better. | 喔，抱歉！我去外面講。好，這樣好多了。
+# favor
+N Hey, do you have a minute? I'm planning a surprise party for Emma. | 嘿，你有空講一下嗎？我在幫 Emma 準備驚喜派對。 | -
+N So, got a minute? I need help with Emma's surprise party. | 對了，有空講一下嗎？Emma 的驚喜派對想請你幫忙。 | -
+E Can you talk now? It's about a surprise party. | 你現在能講電話嗎？是驚喜派對的事。
+W busy 你現在不方便講電話，問他你能不能等一下回電
+W ok 你現在有空，跟他說可以講
+A busy | I can't talk right now. Can I call you back? | 我現在不方便講電話。我等一下回電給你，好嗎？ | can't/call you back/call back/call you later/busy/have to/not
+A ok | Sure, I have a minute. | 好啊，我有空。 | sure/yes/yeah/okay/of course/go ahead/i have/i'm free/no problem
+A busy | No, sorry. | 現在不行，不好意思。 | ^no/sorry i
+R busy | No problem! Just don't tell Emma, okay? | 沒關係！不要跟 Emma 說喔，好嗎？
+R ok | Awesome, thank you! | 太棒了，謝謝你！
+G ok > come
+# come ?
+N It's next Friday at seven, at our place. Can you come? | 下禮拜五七點，在我們家。你可以來嗎？ | -
+E The party is on Friday. Can you come? | 派對在星期五。你可以來嗎？
+W yes Emma 的生日派對，你可以去
+W no Emma 的生日派對，你那天去不了
+A no | Sorry, I can't make it. | 不好意思，我去不了。 | can't/sorry i/busy/have to work/have plans/not
+A yes | Sure, I'll be there! | 好啊，我會去！ | sure/yes/yeah/no problem/i can/i'll be/of course/love to/okay/great
+A no | Sorry, maybe next time. Thanks for inviting me! | 不好意思，下次吧。謝謝你邀我！ | ^no/next time/thanks for
+R yes | Yes! She's gonna be so happy! | 太好了！她一定會很開心！
+R no | Aw, too bad. But don't tell Emma! | 噢，好可惜。可是不要跟 Emma 說喔！
+# there ! <favor
+N Hello? Are you still there? | 喂？你還在嗎？ | -
+E Can you hear me? | 你聽得到我嗎？
+W yes 電話突然沒聲音，跟他說你還在
+A yes | Yeah, I'm still here. | 在，我還在。 | yes/yeah/i'm here/still here/hello/can hear
+R yes | Oh, good! I thought I lost you. | 喔，還好！我以為電話斷了。
+# wait ! <favor
+N Sorry, someone's at the door. Can you hold on a second? | 不好意思，有人在門口。可以等我一下嗎？ | -
+E Can you wait a minute? | 你可以等一下嗎？
+W yes 有人按他家門鈴，跟他說沒問題，你等他
+A yes | Sure, no problem. | 好，沒問題。 | sure/yes/yeah/okay/no problem/of course/take your time/go ahead/no worries
+R yes | Thanks! Okay, I'm back. It was just a package. | 謝謝！好，我回來了。只是包裹。
+# speaker ! <favor
+N I'm gonna put you on speaker. Is that okay? | 我要開擴音，可以嗎？ | -
+E Can I put you on speaker? | 我可以開擴音嗎？
+W yes 他想開擴音，你不介意
+A yes | Sure, that's fine. | 好啊，可以。 | sure/yes/yeah/okay/fine/no problem/go ahead/of course
+R yes | Okay, cool. I'm making dinner. | 好，太好了。我正在做晚餐。
+Z Okay, talk to you later! Bye! | 好，下次再聊！掰掰！
+Z All right, have a good one! Bye! | 好，祝你有美好的一天！掰掰！
+
+[地雷]
+! This is Kevin. | 在電話裡說自己是誰，習慣說 This is 加名字。說 I am Kevin 對方也懂，只是不像在講電話。
+! Is this Emma? | 打電話時想確認接的人是不是本人，可以用 Is this 加名字。Are you Emma? 通常是當面認人時問的。
+
+[字]
+call you back=回電給你; call you right back=馬上回電給你; call=打電話; called=打過電話; call back=回電; talk to=跟…講話; talk=講話、聊; tom=湯姆（人名）; leave a message=留言; take a message=幫忙留話; manager=經理; tomorrow=明天; tomorrow morning=明天早上; ask=問; who's calling=是誰打來的; number=號碼
+train=火車; right now=現在、馬上; at work=在上班; driving=在開車; in a meeting=在開會; eating dinner=在吃晚餐; airport=機場; a little=有一點; busy=忙; not home=不在家
+hear=聽到; very well=很清楚、很好; find=找、找到; phone=手機、電話; restaurant=餐廳; tonight=今天晚上
+hold on=等一下; a second=一下下; breaking up=聲音斷斷續續; she'll=她會; be back=回來; in an hour=一個小時後; wrong number=打錯電話; let me=讓我、我來
+emma=Emma（人名）; emma's=Emma 的; left her phone at home=把手機忘在家裡; name=名字; kevin=Kevin（人名）; friend=朋友; taiwan=台灣; talks about you=聊到你; a lot=很多、常常; hmm=嗯; let me think=我想想; around six=六點左右; coming back=回來; just went to the store=剛去店裡買東西; give her ten minutes=等她十分鐘
+want me to=要我…嗎; that's okay=沒關係; later=晚一點; sure thing=沒問題; no problem=沒問題; noise=聲音、噪音; loud=吵、大聲; ah=喔; that explains the noise=難怪那麼吵; ooh=喔; nice=不錯、真好; have a safe flight=一路平安; i'll be quick=我長話短說
+saturday=星期六; you know=你知道; go outside=去外面; that's better=這樣好多了; have a minute=有空（講幾句話）; got a minute=有空嗎; planning=在計畫、在準備; surprise party=驚喜派對; party=派對; help=幫忙; birthday=生日; of course=當然; awesome=太棒了; next friday=下禮拜五; friday=星期五; our place=我們家
+can't make it=去不了; i'll be there=我會去; maybe=也許; come=來; thanks for inviting me=謝謝你邀我; calling for=打電話找; next time=下次; happy=開心; aw=噢; too bad=好可惜; still=還、仍然; i thought i lost you=我以為電話斷了; someone's at the door=有人在門口; wait a minute=等一下; i'm back=我回來了; package=包裹
+put you on speaker=開擴音; use=用; speaker=擴音、喇叭; that's fine=可以啊; cool=很酷、太好了; making dinner=在做晚餐; talk to you later=下次再聊; bye=再見; all right=好; have a good one=祝你有美好的一天
+sounds=聽起來

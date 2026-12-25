@@ -1,0 +1,310 @@
+# 四個 AI 各自檢查每一句（haiku、sonnet、opus、gpt）。結果照句子存，改過的句子才會重問。
+#   python tools/check.py run  [ja|en] [關…]     問還沒問過的
+#   python tools/check.py show [ja|en] [關…]     列出有人說 bad 的，和學習者的句子有三個以上說 note 的
+#   python tools/check.py run|show more          關卡以外的：身邊的東西、聽數字、對方沒聽懂時的反應
+#   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
+import concurrent.futures as cf, glob, hashlib, json, os, re, subprocess, sys, threading, time
+import course as C
+
+W = 'C:/tmp/kaikou/check/'
+ASK = 'C:/tmp/lang_method/test/ask.py'
+MODELS = ['haiku', 'sonnet', 'opus', 'gpt']
+DB = os.path.join(C.ROOT, 'tools', 'checked.json')          # 句子 → {模型: [判定, 理由, 建議]}，進 git，之後查得到誰說了什麼
+lock = threading.Lock()
+
+HEAD = {
+    'ja': '''你是嚴格的日文母語老師，在日本生活過，知道現場的人真的怎麼講。
+下面是一關會話教材。學習者是零基礎的台灣人，會照著括號裡寫「學習者」的句子直接講給日本人聽；寫「對方」的是日本人會對他講的話。方括號裡是讀音。
+逐句檢查：
+1. 文法、用字有沒有錯，讀音有沒有標錯。
+2. 現在的日本人在這個場合真的會不會這樣講。太書面、過時、粗魯、翻譯腔、店員不會這樣說，都算有問題。
+3. 等號後面的中文，意思對不對。
+看的時候注意：
+- 開頭寫「提醒」的，等號後面是給學習者看的說明，不是翻譯。檢查外語句子能不能用、說明講的事情對不對。
+- 開頭寫「學習者沒聽懂…換短一點、簡單一點再問一次」的，是店員故意對外國人講的簡單短句。自然、不失禮就是 ok，不用跟原句一樣客氣、一樣完整。
+- 中文是給台灣人看的口語意思，不用逐字對，意思一樣就是 ok；會讓人誤會才算 bad。
+''',
+    'en': '''你是嚴格的英文母語老師，在美國和英國生活過，知道現場的人真的怎麼講。
+下面是一關會話教材。學習者是零基礎的台灣人，會照著括號裡寫「學習者」的句子直接講給外國人聽；寫「對方」的是外國人會對他講的話。
+逐句檢查：
+1. 文法、用字有沒有錯。
+2. 現在的人在這個場合真的會不會這樣講。太書面、過時、粗魯、翻譯腔、店員不會這樣說，都算有問題。
+3. 等號後面的中文，意思對不對。
+看的時候注意：
+- 開頭寫「提醒」的，等號後面是給學習者看的說明，不是翻譯。檢查外語句子能不能用、說明講的事情對不對。
+- 開頭寫「學習者沒聽懂…換短一點、簡單一點再問一次」的，是店員故意對外國人講的簡單短句。自然、不失禮就是 ok，不用跟原句一樣客氣、一樣完整。
+- 中文是給台灣人看的口語意思，不用逐字對，意思一樣就是 ok；會讓人誤會才算 bad。
+''',
+}
+MORE = {
+    'things': '''你是嚴格的日文母語老師，在日本生活過。
+下面是「身邊的東西」：學習者是零基礎的台灣人，看到一樣東西，想知道現在的日本人日常怎麼叫它、會配什麼動詞。方括號裡是讀音，等號後面是給台灣人看的中文。
+逐條檢查：
+1. 讀音有沒有標錯。
+2. 現在日本人日常是不是真的這樣叫這個東西；動詞搭配自不自然、會不會讓人聽不懂。
+3. 中文意思對不對（台灣用語，意思一樣就好，會讓人誤會才算 bad）。
+''',
+    'nums-ja': '''你是嚴格的日文母語老師，在日本生活過。
+下面是「聽數字」練習：店員、站務員會講的話，學習者聽完要打出聽到的數字。方括號裡是讀音。
+逐句檢查：數字、時間、日期的讀音對不對（音便、よじ、くじ、はっぴゃく、ついたち 這類），現場的人會不會這樣講，等號後面的中文對不對。
+''',
+    'nums-en': '''你是嚴格的英文母語老師，在美國和英國生活過。
+下面是「聽數字」練習：店員、櫃台、車站會講的話（已經寫成念出來的樣子），學習者聽完要打出聽到的數字。
+逐句檢查：這個數字真的會這樣念嗎、這個場合會不會這樣講、等號後面的中文和數字對不對。
+''',
+}
+TAIL = '''
+標記：
+ok＝正確也自然。
+note＝沒有錯，但有更常見的講法，或只有某些地方、某些人才這樣講。
+bad＝文法或用字錯、讀音錯、中文意思錯、或在這個場合這樣講會讓對方聽不懂、覺得奇怪、覺得沒禮貌。
+每一條都要有結果，不能漏。只輸出 JSON 陣列，不要別的字：
+{"id":編號,"v":"ok/note/bad","why":"note 或 bad 才寫，一句繁體中文","fix":"bad 才寫，該怎麼講"}
+'''
+
+
+def show_t(lang, t):
+    return re.sub(r'[<>]', '', t) if lang == 'en' else re.sub(r'[<>\s]', '', t)
+
+
+def told(d):
+    """每一句是誰、在什麼情況講的：(說明, 句子, 情境)"""
+    L = d['lang']
+    for sk in d['say']:
+        for s in sk['s']:
+            yield '學習者講', s, s['cue']
+    for h in d['hear']:
+        yield '對方講', h, ''
+    for t in d['sim']['turns']:
+        q = show_t(L, re.sub(r'\[[^\]]+\]', '', t['npc'][0]['t'])) if t['npc'] else ''
+        by = {a['k']: show_t(L, re.sub(r'\[[^\]]+\]', '', a['t'])) for a in t['ans']}
+        for x in t['npc']:
+            yield '對方講', x, ''
+        if t['easy']:
+            yield '對方講：學習者沒聽懂「%s」，換短一點、簡單一點再問一次' % q, t['easy'], ''
+        for a in t['ans']:
+            yield ('學習者回答「%s」' % q if q else '學習者先開口'), a, '' if q else t['cue']
+        for k, rs in t['react'].items():
+            for r in rs:
+                yield '對方聽到學習者說「%s」之後講' % by.get(k, ''), r, ''
+        for x in t['info']:
+            yield '對方聽到學習者說「%s」之後講' % (list(by.values()) or [''])[-1], x, ''
+    for z in d['sim']['end']:
+        yield '對方講，對話結束', z, ''
+    for x in d['trap']:
+        yield '提醒：等號後面是給學習者看的說明', x, ''
+
+
+def lines(d):
+    """這一關要檢查的每一句（一模一樣的只問一次）"""
+    seen = set()
+    for who, x, cue in told(d):
+        s = '（%s）%s ＝ %s%s' % (who, show_t(d['lang'], x['t']), x.get('zh') or x.get('why', ''), '　情境：' + cue if cue else '')
+        k = hashlib.sha1((d['lang'] + s).encode()).hexdigest()[:12]
+        if k not in seen:
+            seen.add(k)
+            yield k, who, s
+
+
+class Lock:
+    """好幾個程式會同時寫，輪流來"""
+    def __enter__(self):
+        lock.acquire()
+        while True:
+            try:
+                self.fd = os.open(W + 'db.lock', os.O_CREAT | os.O_EXCL)
+                return
+            except (FileExistsError, PermissionError):
+                try:
+                    if time.time() - os.path.getmtime(W + 'db.lock') > 60:
+                        os.remove(W + 'db.lock')
+                except OSError:
+                    pass
+                time.sleep(.1)
+
+    def __exit__(self, *a):
+        os.close(self.fd)
+        os.remove(W + 'db.lock')
+        lock.release()
+
+
+def load():
+    for _ in range(20):
+        try:
+            return json.load(open(DB, encoding='utf-8')) if os.path.exists(DB) else {}
+        except (PermissionError, json.JSONDecodeError):
+            time.sleep(.2)
+    raise SystemExit('檢查紀錄讀不到')
+
+
+def save(db):
+    tmp = DB + '.%d.tmp' % os.getpid()
+    json.dump(db, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+    for _ in range(50):
+        try:
+            return os.replace(tmp, DB)
+        except PermissionError:
+            time.sleep(.1)
+
+
+def files(args):
+    langs = [a for a in args if a in ('ja', 'en')] or ['ja', 'en']
+    nos = ['%02d' % int(a) for a in args if a.isdigit()]
+    for l in langs:
+        for f in sorted(glob.glob(os.path.join(C.ROOT, 'content', l, '[0-9][0-9].txt'))):
+            if not nos or os.path.basename(f)[:2] in nos:
+                yield l, f
+
+
+def key(s):
+    return hashlib.sha1(s.encode()).hexdigest()[:12]
+
+
+def more():
+    """關卡以外、他看得到聽得到的外語：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
+    import extra
+    zi = lambda t: re.sub(r'[<>\s]', '', t)
+    for cat in ('home', 'kitchen', 'things', 'outside', 'food'):
+        ls = []
+        for x in json.load(open(os.path.join(C.ROOT, 'content', 'ja', 'things.json'), encoding='utf-8')):
+            if x['cat'] == cat:
+                for t, zh in [(x['t'], x['zh'])] + [tuple(v) for v in x['v']]:
+                    s = '%s ＝ %s' % (zi(t), zh)
+                    ls.append((key('things' + s), '東西', s))
+        yield 'things-' + cat, 'ja', MORE['things'], ls
+    for lang in ('ja', 'en'):
+        ls = []
+        for x in (extra.ja() if lang == 'ja' else extra.en()):
+            s = '%s ＝ %s' % (zi(x['t']) if lang == 'ja' else x['say'], x['zh'])
+            ls.append((key('nums' + lang + s), '數字', s))
+        yield 'nums-' + lang, lang, MORE['nums-' + lang], ls
+        ls = []
+        for l in open(os.path.join(C.ROOT, 'content', lang, '_generic.txt'), encoding='utf-8-sig'):
+            if l.strip() and not l.startswith('//'):
+                t, zh = [x.strip() for x in l.split('|')]
+                s = '（對方講：沒聽清楚學習者剛剛講什麼）%s ＝ %s' % (show_t(lang, t), zh)
+                ls.append((key('generic' + lang + s), '對方講', s))
+        yield 'generic-' + lang, lang, HEAD[lang] + '\n場景：店裡或路上，學習者講了一句話，對方沒聽清楚\n', ls
+
+
+def ask(job):
+    lang, no, model, d, items = job
+    name = '%s%s_%s_%s' % (lang, no, model, hashlib.sha1(''.join(k for k, _, _ in items).encode()).hexdigest()[:6])
+    pf, of = W + name + '.txt', W + name + '.out'
+    body = '\n'.join('%d. %s' % (i + 1, s) for i, (_, _, s) in enumerate(items))
+    head = d if isinstance(d, str) else '%s\n場景：%s\n對方：%s' % (HEAD[lang], d['scene'], d['npc'])
+    open(pf, 'w', encoding='utf-8').write('%s\n\n%s\n%s' % (head, body, TAIL))
+    for go in range(3):
+        t = time.time()
+        try:
+            subprocess.run([sys.executable, ASK, model, pf, of], capture_output=True, timeout=1600, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            out = open(of, encoding='utf-8').read()
+            m = re.search(r'\[.*\]', out, re.S)
+            rs = {int(r['id']): r for r in json.loads(m.group())}
+        except Exception as e:
+            print('  %s 第 %d 次沒成功：%s' % (name, go + 1, str(e)[:90]), flush=True)
+            time.sleep(20 * (go + 1))
+            continue
+        got = {k: rs[i + 1] for i, (k, _, _) in enumerate(items) if i + 1 in rs}
+        with Lock():
+            db = load()
+            for k, r in got.items():
+                db.setdefault(k, {})[model] = [r.get('v', '?'), r.get('why', ''), r.get('fix', '')]
+            save(db)
+        bad = sum(r.get('v') == 'bad' for r in got.values())
+        print('%s%s %-6s %d/%d 句　bad %d　note %d　%.0f 秒' % (lang, no, model, len(got), len(items), bad, sum(r.get('v') == 'note' for r in got.values()), time.time() - t), flush=True)
+        return len(got) < len(items)
+    return True
+
+
+def run(args):
+    db, jobs = load(), []
+    if 'more' in args:
+        for name, lang, head, ls in more():
+            for m in MODELS:
+                todo = [x for x in ls if m not in db.get(x[0], {})]
+                for i in range(0, len(todo), 110):
+                    jobs.append((lang, name, m, head, todo[i:i + 110]))
+    for lang, f in [] if 'more' in args else files(args):
+        d, err, _ = C.lint(f)
+        if err:
+            print('✗ %s 還有錯，先不問' % os.path.basename(f))
+            continue
+        ls = list(lines(d))
+        for m in MODELS:
+            todo = [x for x in ls if m not in db.get(x[0], {})]
+            for i in range(0, len(todo), 110):
+                jobs.append((lang, os.path.basename(f)[:2], m, d, todo[i:i + 110]))
+    print('要問 %d 次' % len(jobs), flush=True)
+    ex = {m: cf.ThreadPoolExecutor(3 if m == 'gpt' else 4) for m in MODELS}
+    list(cf.as_completed([ex[j[2]].submit(ask, j) for j in jobs]))
+    print('問完了')
+
+
+def gate():
+    """每一句的狀況：(還沒四個問完的, 有人說 bad 的)，各是 [(哪裡, 句子)]"""
+    db, wait, bad = load(), [], []
+    def see(where, ls):
+        for k, _, s in ls:
+            r = db.get(k, {})
+            if len(r) < 4:
+                wait.append((where, s))
+            if any(v[0] == 'bad' for v in r.values()):
+                bad.append((where, s))
+    for lang, f in files([]):
+        see(lang + os.path.basename(f)[:2], lines(C.parse(f)))
+    for name, _, _, ls in more():
+        see(name, ls)
+    return wait, bad
+
+
+def show_gate(args):
+    wait, bad = gate()
+    for t, ls in (('還沒四個問完', wait), ('有人說錯', bad)):
+        by = {}
+        for w, s in ls:
+            by.setdefault(w, []).append(s)
+        print('%s：%d 句　%s' % (t, len(ls), '、'.join('%s×%d' % (w, len(v)) for w, v in by.items())))
+    sys.exit(1 if wait or bad else 0)
+
+
+def show(args):
+    db, tot, bad, wait = load(), 0, 0, 0
+    if 'more' in args:
+        for name, lang, _, ls in more():
+            print('== ' + name)
+            for k, who, s in ls:
+                r = db.get(k, {})
+                tot += 1
+                wait += len(r) < 4
+                b = [m for m in r if r[m][0] == 'bad']
+                n = [m for m in r if r[m][0] == 'note']
+                if b or len(n) >= 3:
+                    bad += bool(b)
+                    print('  %s\n%s' % (s, '\n'.join('      %s %s：%s%s' % (r[m][0], m, r[m][1], '　→ ' + r[m][2] if r[m][2] else '') for m in b + n)))
+    for lang, f in [] if 'more' in args else files(args):
+        try:
+            d = C.parse(f)
+        except C.Bad as e:
+            print('✗', f, e)
+            continue
+        out = []
+        for k, kind, s in lines(d):
+            r = db.get(k, {})
+            tot += 1
+            wait += len(r) < 4
+            b = [m for m in r if r[m][0] == 'bad']
+            n = [m for m in r if r[m][0] == 'note']
+            if b or (kind.startswith('學習者') and len(n) >= 3) or ('all' in args and len(n) >= 2):
+                bad += bool(b)
+                out.append('  %s\n%s' % (s, '\n'.join('      %s %s：%s%s' % (r[m][0], m, r[m][1], '　→ ' + r[m][2] if r[m][2] else '') for m in b + n)))
+        if out:
+            print('== %s/%s %s（%d 條）\n%s' % (lang, os.path.basename(f), d.get('title'), len(out), '\n'.join(out)))
+    print('共 %d 句，有人說錯 %d 句，還沒問完 %d 句' % (tot, bad, wait))
+
+
+if __name__ == '__main__':
+    if sys.prefix == sys.base_prefix:
+        sys.exit(subprocess.run([C.VENV, os.path.abspath(__file__)] + sys.argv[1:]).returncode)
+    sys.stdout.reconfigure(encoding='utf-8')
+    {'run': run, 'show': show, 'gate': show_gate}[sys.argv[1]](sys.argv[2:])

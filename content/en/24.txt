@@ -1,0 +1,152 @@
+@no 24
+@title 入境問話
+@sign Immigration
+@goal 順利入境：說清楚來做什麼、待多久、住哪裡、帶了什麼
+@npc 入境官員，四十幾歲男生，表情嚴肅，話很短，但不是在兇你
+@voice us-m2
+@scene 飛了十三個小時，你拿著護照，輪到你走到入境櫃台
+@persona 你是美國機場的入境官員，四十幾歲，整天問一樣的問題，語氣平、話短、不閒聊，但不兇。依序確認來的目的、待多久、住哪裡、是不是第一次來、有沒有帶食物或要申報的東西。旅客答太長就打斷，聽不懂就換更短的問法。偶爾追問做什麼工作、是不是一個人來、有沒有回程機票。
+
+[骨架]
+= I'm staying 〇〇 | 說你待多久、住哪裡 | staying/i'll stay/i'm here
+S I'm staying <for five days>. | 我待五天。 | 官員問你要待多久，你星期一到、星期五走。 | ~T11895308
+S I'm staying <until Sunday>. | 我待到星期天。 | 官員問你哪一天走，你的回程是這個週末最後一天。 | ~T11184606
+S I'm staying <at this hotel>. | 我住這間飯店。 | 官員問你住哪裡，你把訂房單拿給他看。 | T457769
+S I'm staying <with a friend>. | 我住朋友家。 | 官員問你住哪裡，你沒訂飯店，朋友會來接你。 | T6873142
+S I'm staying <with my brother>. | 我住我哥那裡。 | 你哥在美國工作，這幾天你睡他家。 | T11349030
+S I'm staying <in New York>. | 我會待在紐約。 | 官員問你會待在哪個城市，就是有自由女神的那個。 | ~T6356658
+S I'm staying <at a hotel in Boston>. | 我住波士頓的飯店。 | 官員問你住哪裡，你訂的房間在波士頓。 | T3024161
+= It's my 〇〇 | 說這是你第幾次、第幾天 | first/second/third/fourth
+S It's my <first time here>. | 我第一次來。 | 官員問你以前來過沒有，你從來沒來過。 | T3823990
+S It's my <second time here>. | 我第二次來。 | 官員問你以前來過嗎，三年前來過一次。 | ~T3823990
+S It's my <first trip to the US>. | 這是我第一次到美國旅行。 | 在台灣跟朋友說，你去過日本、韓國，這次終於要去美國。 | ~T8373849
+S It's my <third visit>. | 這是我第三次來。 | 前年、去年都來過，今年又來了。 | ~T9944444
+S It's my <first time in New York>. | 我第一次來紐約。 | 計程車司機問你對紐約熟不熟，你以前只去過洛杉磯。 | ~T5849591
+S It's my <first time traveling alone>. | 我第一次一個人旅行。 | 旁邊的阿姨問你怎麼這麼緊張，以前都有朋友陪。 | ~T12005081
+S It's my <first day here>. | 今天是我來的第一天。 | 店員問你來多久了，你早上才下飛機。 | ~T6575857
+S It's my <fourth time here>. | 我第四次來。 | 官員問你來過幾次，這次之前你已經來過三次。 | ~T3823990
+= I don't have 〇〇 | 說你沒有帶、沒有那樣東西 | don't have/have no
+S I don't have <anything to declare>. | 我沒有東西要申報。 | 官員問你有沒有東西要報給海關，你都沒有。 | T269547
+S I don't have <any food>. | 我沒有帶吃的。 | 官員指著你的背包，問裡面有沒有餅乾、泡麵。 | T8340369
+S I don't have <any fruit>. | 我沒有帶水果。 | 官員問你有沒有蘋果、香蕉這一類的。 | ~T8340369
+S I don't have <any meat>. | 我沒有帶肉類。 | 官員問你有沒有香腸、肉乾。 | ~T8340369
+S I don't have <any relatives here>. | 我在這裡沒有親戚。 | 官員問你有沒有家人住在美國。 | ~T6665052
+S I don't have <that much cash>. | 我沒有帶那麼多現金。 | 官員問你身上有沒有超過一萬美元。 | ~T2574440
+S I don't have <any checked bags>. | 我沒有託運行李。 | 官員問你還有沒有行李要領，你只有一個背包。 | ~T10164827
+S I don't have <a middle name>. | 我沒有中間名。 | 表格多一格要填名字，你只有姓和名。 | T2891379
+
+[聽]
+L What's the purpose of your visit? | 你這次來做什麼？ | purpose | W:studyinthestates.dhs.gov
+L How long are you staying? | 你要待多久？ | how long | T66154
+L Where will you be staying? | 你會住在哪裡？ | where | T38125
+L Is this your first time in the US? | 你第一次來美國嗎？ | first time | -
+L Do you have a return ticket? | 你有回程機票嗎？ | return ticket | -
+L Do you have anything to declare? | 你有東西要申報嗎？ | declare | T23665
+L Are you bringing any food with you? | 你有帶吃的東西嗎？ | food | W:cbp.gov
+L Okay, you're good to go. | 好，你可以走了。 | good to go | -
+
+[上場]
+O 飛了十三個小時，輪到你了。你走到入境櫃台，把護照交給官員。
+# purpose
+N What's the purpose of your visit? | 你這次來做什麼？ | W:studyinthestates.dhs.gov
+N What brings you to the US? | 你來美國做什麼？ | -
+E Are you here on vacation? Or on business? | 你來玩？還是出差？
+W vacation 你是來玩的
+W friend 你來找一個朋友
+W business 你來出差，要開會
+A friend | I'm here to visit a friend. | 我來找朋友。 | friend
+A business | I'm here on business. | 我來出差。 | business/meeting/conference
+A vacation | I'm here on vacation. | 我來玩的。 | vacation/holiday/travel/tourist/tourism/sightseeing/trip/fun/visit
+R friend | Okay. | 好。
+R business | All right. | 好。
+R vacation | Okay. | 好。
+# long
+N How long are you staying? | 你要待多久？ | T66154
+N How long will you be here? | 你會在這裡待多久？ | T37611
+E How many days? | 幾天？
+W five 你要待五天
+W week 你要待一個禮拜
+W sunday 你待到星期天
+A sunday | I'm staying until Sunday. | 我待到星期天。 | sunday
+A week | I'm staying for a week. | 我待一個禮拜。 | week/seven day
+A five | I'm staying for five days. | 我待五天。 | five/day
+R sunday | Okay. Until Sunday. | 好，到星期天。
+R week | Okay. | 好。
+R five | Okay. Five days. | 好，五天。
+# where *
+N Where will you be staying? | 你會住在哪裡？ | T38125
+N Where are you staying? | 你住哪裡？ | T37978
+E A hotel? Or a friend's house? | 飯店？還是朋友家？
+W hotel 你住飯店，手上有訂房單
+W friend 你住朋友家
+A friend | I'm staying with a friend. | 我住朋友家。 | friend/house
+A hotel | I'm staying at this hotel. | 我住這間飯店。 | hotel/this/airbnb/motel/hostel
+R friend | Okay. | 好。
+R hotel | Okay. | 好。
+# first *
+N Is this your first time in the US? | 你第一次來美國嗎？ | -
+N First time in the States? | 第一次來美國？ | -
+E Is this your first visit? | 你第一次來嗎？
+W first 你以前沒來過美國
+W second 你三年前來過美國一次
+A second | No, it's my second time here. | 不是，這是我第二次來。 | ^no/second/twice/before/third/not
+A first | Yes, it's my first time here. | 對，我第一次來。 | yes/yeah/yep/first
+R second | Welcome back. | 歡迎回來。
+R first | All right. | 好。
+# declare
+N Do you have anything to declare? | 你有東西要申報嗎？ | T23665
+N Are you bringing any food with you? | 你有帶吃的東西嗎？ | W:cbp.gov
+E Any food in your bags? Fruit? Meat? | 行李裡有吃的嗎？水果？肉？
+W no 你什麼吃的都沒帶，也沒東西要申報
+W yes 你帶了鳳梨酥要送人
+A no | No, I don't have anything to declare. | 沒有，我沒有東西要申報。 | ^no/don't/nothing
+A yes | Yes, I have some pineapple cakes. | 有，我帶了鳳梨酥。 | yes/yeah/have/some/pineapple/cake/snack/tea/cookie
+R no | Okay. | 好。
+R yes | Okay. | 好。
+G yes > meat
+# meat ?
+N Is there any meat in them? | 裡面有肉嗎？ | -
+E Any meat in these? | 這些裡面有肉嗎？
+W no 鳳梨酥裡面沒有肉
+A no | No, there's no meat. | 沒有，沒有肉。 | ^no/don't/not/just/only/without
+R no | Okay, that's fine. | 好，那可以。
+# bags
+C 他低頭在打字，你趁這時候問他行李要去哪裡拿。
+A ask | Where do I get my luggage? | 行李要去哪裡拿？ | luggage/bag/baggage/suitcase/where
+I Go straight, then down the stairs. | 直走，然後下樓梯。 | 直走，再下樓梯
+I Go through those doors. It's on your left. | 走過那道門，就在你左邊。 | 過了門，在左邊
+I Turn right and follow the signs. | 右轉，跟著指示牌走。 | 右轉，跟著牌子走
+I It's downstairs. Take the escalator. | 在樓下，搭手扶梯下去。 | 搭手扶梯下樓
+Q 行李要去哪裡拿？
+# job ! <bags
+N What do you do for work? | 你做什麼工作？ | T5577230
+E What's your job? | 你的工作是什麼？
+W job 你是剪影片的
+A job | I'm a video editor. | 我是影片剪輯師。 | *
+R job | Okay. | 好。
+# alone ! <bags
+N Are you traveling alone? | 你一個人來嗎？ | T6630731
+E Just you? Or are you with someone? | 只有你？還是有人一起？
+W alone 你自己一個人來
+W friend 你跟一個朋友一起來
+A friend | No, I'm with a friend. | 不是，我跟朋友一起。 | ^no/friend/family/wife/husband/brother/sister
+A alone | Yes, I'm traveling alone. | 對，我一個人。 | yes/yeah/alone/myself/just me
+R friend | Okay. | 好。
+R alone | Okay. | 好。
+# scan ! <bags
+N Look at the camera, please. | 請看鏡頭。 | -
+E Look right here, please. | 請看這裡。
+W ok 看著鏡頭，問他這樣對不對
+A ok | Like this? | 這樣嗎？ | like this/okay/yes/sure/here/this/right
+R ok | Perfect. Thank you. | 很好，謝謝。
+Z Okay, you're good to go. Welcome to the United States. | 好，你可以走了。歡迎來到美國。
+Z You're all set. Enjoy your trip. | 好了，祝你旅途愉快。
+
+[地雷]
+! I'm here on business. | 出差、開會說 on business。不要說 I'm here to work，會被聽成你要在美國上班賺錢，官員可能會追問工作簽證。
+! Yes, I have some food. | 有帶吃的就老實說有。先說了，頂多被收走；沒說被查到，可能會被罰錢。
+
+[字]
+staying=住、待; for five days=待五天; days=天; until sunday=到星期天; sunday=星期天; hotel=飯店; friend=朋友; friend's house=朋友家; brother=哥哥、弟弟; new york=紐約; boston=波士頓; first time=第一次; second time=第二次; first=第一; third=第三; visit=拜訪、來訪; trip=旅行; the us=美國; the states=美國（口語）; united states=美國; traveling=旅行; alone=一個人; day=天; fourth=第四; time=次; declare=申報; food=食物; fruit=水果; meat=肉類; relatives=親戚; that much=那麼多; cash=現金; checked bags=託運行李; bags=行李、包包; middle name=中間名
+purpose=目的; return ticket=回程機票; are you bringing=你有帶…嗎; what brings you to=什麼事讓你來; good to go=可以走了; on vacation=來玩、度假; on business=出差; a week=一個禮拜; welcome back=歡迎回來; welcome=歡迎; pineapple cakes=鳳梨酥; fine=可以; all right=好的
+go straight=直走; down the stairs=下樓梯; through those doors=穿過那道門; on your left=在你左邊; turn right=右轉; follow the signs=跟著指示牌; downstairs=樓下; escalator=手扶梯; luggage=行李; for work=工作上; work=工作; job=工作; video editor=影片剪輯師; look at=看; look right here=看這裡; camera=鏡頭; like this=像這樣; perfect=很好; you're all set=都好了; enjoy your trip=祝你旅途愉快

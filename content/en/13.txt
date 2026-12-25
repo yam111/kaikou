@@ -1,0 +1,186 @@
+@no 13
+@title 結帳、刷卡、小費
+@sign Check, Please
+@goal 順利付完錢：請她拿帳單、分開算、問能不能刷卡，弄清楚小費算進去了沒
+@npc 服務生，二十幾歲女生，很有活力，一個人顧好幾桌
+@voice us-f2
+@scene 晚上的美國平價餐廳，你跟朋友吃飽了，坐在位子上準備結帳
+@persona 你是美國平價餐廳的服務生，二十幾歲女生，熱情、動作快，叫客人 you guys。客人吃飽後先問還要不要別的，再問帳單一起還是分開、剩菜要不要打包。不催客人，也不主動提小費，被問到才老實回答。一次只問一件事，沒聽懂就換短句。
+
+[骨架]
+= Can we get 〇〇? | 請服務生拿東西來 | can we get/could we get/can we have/could we have/can i get/could i get/can i have/could i have/can i see/could i see/may i have/may we have/we'd like
+S Could we get <the check>, please? | 麻煩給我們帳單。 | 在美國的餐廳，你們吃飽了，想付錢離開。 | T2867202
+S Could we get <separate checks>, please? | 可以幫我們分開算嗎？ | 你跟三個朋友吃飯，每個人想付自己的。 | ~T2867202
+S Can I get <a box for this>? | 可以給我一個盒子裝這個嗎？ | 披薩吃不完，你想自己裝起來帶回去。 | ~T11490799
+S Can I get <that to go>? | 那個可以外帶嗎？ | 服務生推薦起司蛋糕，你太飽，想帶回飯店吃。 | T13625718
+S Can we get <some more water>? | 可以再給我們一點水嗎？ | 你們的杯子都空了，嘴巴還很渴。 | ~T6713324
+S Could I see <the menu again>? | 可以再給我看一下菜單嗎？ | 主餐吃完了，你還想點甜點。 | T12463929
+S Can we have <a minute>? | 可以再給我們一點時間嗎？ | 服務生來收錢，可是你們還在看帳單。 | T5753483
+S Could we have <the bill>, please? | 麻煩買單。 | 你在倫敦吃完飯要付錢，那裡的人用另一個字。 | T9987307
+= Do you take 〇〇? | 問能不能這樣付錢 | do you take/do you also take/do you accept/can i use/can i pay/can we pay
+S Do you take <credit cards>? | 你們收信用卡嗎？ | 你身上沒什麼現金，坐下來之前先問清楚。 | T3825866
+S Do you take <cash>? | 你們收現金嗎？ | 前面的人全都刷卡，你手上只有鈔票。 | ~T3825866
+S Do you take <Apple Pay>? | 可以用 Apple Pay 嗎？ | 你沒帶錢包，想拿手機感應付錢。 | ~T4795804
+S Do you take <this card>? | 你們收這張卡嗎？ | 你的卡是台灣的銀行發的，先拿給店員看。 | ~T61255
+S Do you take <debit cards>? | 你們收簽帳金融卡嗎？ | 你想直接從銀行戶頭扣錢，不是下個月才繳。 | T5386809
+S Do you also take <American Express>? | 你們也收美國運通嗎？ | 門口貼了兩家信用卡的標誌，沒有你這一家。 | T3349811
+S Do you take <these coupons>? | 你們收這些折價券嗎？ | 你從旅遊手冊撕了兩張打折的券，拿給店員看。 | T12438906
+S Do you take <hundred-dollar bills>? | 你們收一百元的鈔票嗎？ | 你換到的都是最大張的美金，怕小店不收。 | ~T3825866
+= Is 〇〇 included? | 問價錢裡有沒有包含 | included/include/includes
+S Is <the tip> included? | 小費有包含在裡面嗎？ | 帳單來了，你看不出要不要另外給服務生錢。 | ~T4870573
+S Is <service> included? | 有含服務費嗎？ | 你在歐洲吃飯，聽說有些餐廳會先加一筆。 | ~T4870573
+S Is <tax> included? | 有含稅嗎？ | 菜單寫二十塊，你怕結帳時又多出幾塊錢。 | ~T4870573
+S Is <the drink> included? | 飲料有包含在裡面嗎？ | 你點了午餐特餐配可樂，不知道可樂要不要另外算。 | ~T4870573
+S Is <breakfast> included? | 有含早餐嗎？ | 你在訂飯店，想知道早上有沒有東西吃。 | T4870573
+S Is <lunch> included in this price? | 這個價錢有含午餐嗎？ | 你要報名一日遊，怕中午還要自己花錢。 | T56511
+S Does that price include <soup and salad>? | 那個價錢有含湯和沙拉嗎？ | 牛排一份三十塊，你不知道附餐要不要另外付錢。 | T45251
+
+[聽]
+L Can I get you guys anything else? | 你們還需要什麼嗎？ | anything else | -
+L Are you still working on that? | 那盤還在吃嗎？ | still working on | -
+L Did you save room for dessert? | 還吃得下甜點嗎？ | dessert | ~T12281774
+L Are you paying together or separately? | 你們要一起付還是分開付？ | together or separately | T5571826
+L You want a box for that? | 那個要盒子裝嗎？ | a box | -
+L I'll take that whenever you're ready. | 你們準備好了，我再來收。 | whenever you're ready | ~T11960425
+L I'll be right back with your card. | 我馬上把卡拿回來給你。 | right back | -
+L Do you need change? | 要找錢嗎？ | change | -
+
+[上場]
+O 你跟朋友吃飽了，盤子裡還剩半個漢堡。服務生笑著走過來。
+# more
+N How are we doing over here? Can I get you guys anything else? | 這邊都還好嗎？還需要什麼嗎？ | -
+N Can I get you guys anything else tonight? | 今晚還需要什麼嗎？ | -
+E Anything else? | 還要什麼嗎？
+W check 吃飽了，請她拿帳單來
+W water 水喝完了，先跟她要一點水
+A check | Could we get the check, please? | 麻煩給我們帳單。 | check/bill/pay
+A water | Can we get some more water? | 可以再給我們一點水嗎？ | water
+A no | No, we're good, thanks. | 不用了，謝謝。 | ^no/we're good/i'm good/we're okay/i'm okay/we're fine/i'm fine/that's all/that's it/nothing
+R check | Sure thing. | 沒問題。
+R water | Of course. There you go. | 當然，加好了。
+R no | Okay! I'll go grab your check, then. | 好，那我去拿你們的帳單。
+G water > bill
+# bill ?
+C 她幫你們加好水了。你們也吃飽了，請她拿帳單來。
+A check | Could we get the check, please? | 麻煩給我們帳單。 | check/bill/pay
+R check | You got it. | 好的。
+# split
+N Is this all together, or separate checks? | 要一起算，還是分開算？ | -
+N Are you paying together or separately? | 你們要一起付還是分開付？ | T5571826
+E One check or two? | 一張帳單還是兩張？
+W split 你跟朋友各付各的，請她分開算
+W one 今天你請客，兩個人的一起算
+A split | Separate checks, please. | 分開算，麻煩你。 | separate/separately/split/two checks/two bills/each/our own
+A one | Together, please. | 一起算，麻煩你。 | together/one/all/my treat/i'll pay/i'm paying/on me/both
+R split | No problem. I'll be right back with those. | 沒問題，我馬上拿來。
+R one | You got it. I'll be right back with that. | 好的，我馬上拿來。
+# box *
+C 漢堡還剩一半，你想帶回飯店。跟她要一個盒子。
+A box | Can I get a box for this? | 可以給我一個盒子裝這個嗎？ | box/to go/container/doggy bag/wrap/take this/take it
+R box | Of course! I'll grab one for you. | 當然！我去幫你拿一個。
+# card *
+C 你想刷卡，先問她這裡收不收。
+A ask | Do you take credit cards? | 你們收信用卡嗎？ | card/credit/visa/mastercard/american express/apple pay
+I Yep, we take all the major cards. | 收，主要的信用卡都可以。 | 可以，主要的卡都收
+I We do, but we don't take American Express. | 收，但是不收美國運通。 | 可以，但不收美國運通
+I We do, but there's a small fee for cards. | 收，不過刷卡要加一點手續費。 | 可以，但要加一點手續費
+I We do, and we take Apple Pay, too. | 收，也收 Apple Pay。 | 可以，也能用 Apple Pay
+Q 這裡可以刷卡嗎？
+# tip *
+C 帳單來了，你看不出小費算進去了沒，問她。
+A ask | Is the tip included? | 小費有包含在裡面嗎？ | tip/gratuity/service
+I No, it's not. There's a line for it on the receipt. | 沒有，簽單上有一欄可以寫。 | 沒有，簽單上可以自己寫
+I Yes, it's already in the total. | 有，已經算在總金額裡了。 | 有，已經算進去了
+I No, we only add it for big groups. | 沒有，人數多的大桌我們才會先加。 | 沒有，大桌才會先加
+I No, it's totally up to you. | 沒有，要給多少看你們。 | 沒有，給多少自己決定
+Q 小費算進去了沒？
+# pay
+N You guys all set? I can take that for you. | 你們都好了嗎？我可以幫你們拿去結。 | -
+N All set? I'll take that whenever you're ready. | 好了嗎？你們準備好了，我再來收。 | -
+E Are you ready to pay? | 可以結帳了嗎？
+W card 卡放好了，請她拿去刷
+W cash 你決定付現金，錢也放好了
+W wait 你們還在看帳單，請她等一下
+A wait | Can we have a minute? | 可以再給我們一點時間嗎？ | minute/moment/second/not yet/wait/more time/^no
+A cash | Yes, I'm paying in cash. | 好了，我付現金。 | cash
+A card | Yes, here's my card. | 好了，這是我的卡。 | card/yes/yeah/yep/here/sure/ready/all set/okay/go ahead
+R wait | Of course! Take your time. | 當然，慢慢來。
+R card | Great. I'll be right back. | 好，我馬上回來。
+G wait > ready
+G cash > change
+G card > declined
+# ready ?
+C 你們看完帳單了。叫她過來，跟她說可以結帳了。
+A ready | Excuse me, we're ready to pay. | 不好意思，我們可以結帳了。 | ready/pay/card/check/here you go
+R ready | Perfect. I'll take care of that for you. | 好的，我來幫你們處理。
+# declined ?
+N I'm so sorry, this card didn't go through. Do you have another one? | 真的很抱歉，這張卡刷不過。你有別張嗎？ | -
+N Sorry, it's not taking your card. Do you wanna try a different one? | 不好意思，你的卡刷不過。要換一張試試嗎？ | -
+E This card isn't working. Do you have another one? | 這張卡不能用。你有別張嗎？
+W other 拿另一張卡給她刷
+W again 請她用同一張再刷一次
+W cash 不刷卡了，改付現金
+A cash | I'll just pay in cash. | 那我付現金就好。 | cash
+A no | No, that's my only card. | 沒有，我只有這張卡。 | ^no/only/don't have
+A again | Could you try it again? | 可以再試一次嗎？ | again/try it/same
+A other | Sure, try this one. | 好，試試這張。 | this/another/other/different/yes/yeah/sure/here
+R cash | No problem at all. | 完全沒問題。
+R no | That's okay. We take cash, too. | 沒關係，我們也收現金。
+R again | Sure. Oh, it worked this time! | 好。喔，這次過了！
+R other | That one worked. Thank you! | 這張過了，謝謝你！
+# change ?
+N Thank you! Do you need change? | 謝謝！要找錢嗎？ | -
+N Thanks! Do you want change back? | 謝謝！要找錢給你嗎？ | -
+E Do you want your change? | 要找錢給你嗎？
+W yes 要找錢，請她找給你
+W keep 不用找了，剩的給她當小費
+A keep | No, keep the change. | 不用，零錢不用找了。 | keep/^no/all yours/for you/that's okay/we're good/i'm good
+A yes | Yes, please. | 要，麻煩你。 | ^yes/^yeah/^sure/please/change/back
+R keep | Aw, thank you so much! | 哇，太謝謝你了！
+R yes | Sure. Here you go. | 好，找你的。
+# wrong ! <split
+N And here's your cheesecake! Enjoy! | 你們的起司蛋糕來了！慢慢享用！ | -
+N Okay, one cheesecake for you guys! | 好，你們的起司蛋糕！ | -
+E This is your cheesecake. | 這是你們的起司蛋糕。
+W wrong 你們沒點這個，跟她說
+A wrong | Sorry, we didn't order this. | 不好意思，我們沒點這個。 | didn't order/didn't ask/not ours/not mine/not our/not my/wrong/^no/not
+R wrong | Oh, my mistake! That's for the next table. | 喔，我搞錯了！那是隔壁桌的。
+# plates ! <split
+N Can I get these plates out of your way? | 這些盤子幫你們收走好嗎？ | -
+N Can I clear these plates for you? | 這些盤子可以幫你們收嗎？ | -
+E Can I take these? | 這些可以收走嗎？
+W yes 空盤子可以收了
+W no 薯條還沒吃完，請她先別收
+A no | We're still working on the fries. | 薯條我們還在吃。 | still/^no/not yet/not done/leave/wait
+A yes | Yes, please. | 好，麻煩你。 | ^yes/^yeah/^sure/please/go ahead/okay/done/finished/thanks/thank you
+R no | Oh, sorry! Take your time. | 喔，不好意思！慢慢吃。
+R yes | Great, I'll get those for you. | 好，我來收。
+# plans !
+N So, you guys have any fun plans tonight? | 你們今晚有什麼好玩的計畫嗎？ | -
+N So, what are you guys up to after this? | 你們等一下要做什麼？ | -
+E What are you doing after this? | 你們等一下要做什麼？
+W movie 你們等一下要去看電影
+W hotel 你們累了，要回飯店休息
+A movie | We're gonna see a movie. | 我們要去看電影。 | movie/film/theater/show
+A hotel | We're just going back to the hotel. | 我們就直接回飯店了。 | hotel/sleep/rest/tired/bed/nothing/home/^no/not really
+A other | We're gonna walk around. | 我們要去附近走走。 | going to/walk/bar/drink/shopping/music/game
+R movie | Oh, fun! I love movies. | 喔，真好！我超愛看電影。
+R hotel | Nice. Sounds relaxing. | 不錯，聽起來很放鬆。
+R other | Nice! Sounds fun. | 真好！聽起來很好玩。
+Z Thank you guys so much! Have a great night! | 太謝謝你們了！祝你們有個愉快的夜晚！
+Z Thanks for coming in! Enjoy your evening! | 謝謝光臨！祝你們今晚愉快！
+
+[地雷]
+! Is the tip included? | 帳單上的 gratuity 就是小費。那一行已經印好金額、也算進總額，通常就是收過了；空白的是讓你自己填，寫 suggested 的只是建議金額。不確定就問這一句。
+! No, keep the change. | 付現金時，服務生可能會問 Do you need change?，意思是「要不要找錢」。回 No，剩下的通常就會當成小費。要找錢就說 Yes, please.
+
+[字]
+the check=帳單; go grab your check=去拿你們的帳單; separate checks=分開的帳單; one check or two=一張帳單還是兩張; can i get a box=可以給我一個盒子嗎; a box for this=裝這個的盒子; you want a box=你要盒子嗎; can i get that=可以給我那個嗎; to go=外帶; some more water=再一點水; menu=菜單; can we have a minute=可以給我們一點時間嗎; bill=帳單（英國比較常用）; can we get=可以給我們…嗎; could we get=可以給我們…嗎（比較客氣）
+do you take=你們收…嗎; do you also take=你們也收…嗎; we take=我們收; don't take=不收; we do but=有收，但是; we do and=有收，而且; credit cards=信用卡; card=卡; cards=信用卡; for cards=刷卡的話; cash=現金; in cash=付現金; apple pay=Apple Pay（用手機付錢）; debit cards=簽帳金融卡; american express=美國運通（信用卡）; coupons=折價券; hundred-dollar bills=一百元鈔票
+tip=小費; included=包含在內; include=包含; service=服務費; tax=稅; drink=飲料; breakfast=早餐; lunch=午餐; price=價錢; soup=湯; salad=沙拉
+you guys=你們（口語）; can i get you guys=要幫你們拿…嗎; for you guys=給你們; anything else=其他東西; still working on=還在吃; save room for=留肚子吃…; dessert=甜點; paying=付錢; together=一起; all together=全部一起; separately=分開; i'll take that=我來收走; whenever you're ready=你們準備好的時候; be right back=馬上回來; do you need change=要找錢嗎; do you want change back=要找錢給你嗎; do you want your change=要找錢給你嗎; keep the change=零錢不用找了
+how are we doing=還好嗎; over here=這邊; tonight=今晚; we're good=我們不用了; sure thing=沒問題; of course=當然; there you go=好了; grab=拿; you got it=好的; no problem=沒問題; no problem at all=完全沒問題; major=主要的; small=小的、一點點的; fee=手續費; a line for it=有一欄可以寫; receipt=簽單、收據; already=已經; in the total=在總金額裡; only=只; add=加上去; for big groups=人數多的大桌; card reader's=刷卡機; ask=問
+all set=都好了; pay=付錢; ready to pay=可以付錢了; perfect=好的; take care of that=處理那件事; take your time=慢慢來; didn't go through=刷不過; another one=另一張; not taking=不接受; try=試; a different one=另外一張; isn't working=不能用、壞了; my only card=我唯一的一張卡; sure try this one=好，試試這張; that one worked=那張刷過了; worked=成功了、刷過了; this time=這次; that's okay=沒關係; aw thank you=哇，謝謝你; thank you guys=謝謝你們; so much=非常
+cheesecake=起司蛋糕; enjoy=好好享用; didn't order=沒有點; my mistake=我搞錯了; next table=隔壁桌; can i get these plates=這些盤子我可以拿走嗎; clear these plates=收走這些盤子; out of your way=從你面前拿開; fries=薯條; fun=好玩的; have fun=玩得開心; plans=計畫; up to=在忙、打算做; doing=做; see a movie=看電影; enjoy the movie=電影看得開心; going back=回去; hotel=飯店; walk around=到處走走; get some rest=好好休息; nice=不錯; have a great night=祝你們有個愉快的夜晚; coming in=光臨; get home safe=平安到家
+totally=完全;love=超愛;movies=電影;sounds=聽起來;relaxing=放鬆
+evening=晚上、傍晚

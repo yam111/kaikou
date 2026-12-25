@@ -1,0 +1,5 @@
+__pycache__/
+*.tmp
+tools/voice_list.json
+tools/fonts/
+tools/pylib/

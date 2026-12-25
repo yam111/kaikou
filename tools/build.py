@@ -1,0 +1,122 @@
+# 把 content/ 打包成 App 用的 data/*.json，並列出需要的聲音檔（data/voice_list.json，不上線）。
+import glob, hashlib, json, os, re, subprocess, sys
+import course as C
+import extra
+
+# 聲音：代號 → (edge-tts 聲音, 音高, 語速)
+VOICE = {
+    'ja': {'f': ('ja-JP-NanamiNeural', 0, 0), 'm': ('ja-JP-KeitaNeural', 0, 0), 'of': ('ja-JP-NanamiNeural', -22, -8), 'om': ('ja-JP-KeitaNeural', -14, -8)},
+    'en': {'us-f': ('en-US-AvaNeural', 0, 0), 'us-m': ('en-US-AndrewNeural', 0, 0), 'us-f2': ('en-US-EmmaNeural', 0, 0), 'us-m2': ('en-US-BrianNeural', 0, 0),
+           'uk-f': ('en-GB-HollieNeural', 0, 0), 'uk-m': ('en-GB-OliverNeural', 0, 0), 'au-f': ('en-AU-NatashaNeural', 0, 0), 'au-m': ('en-AU-WilliamMultilingualNeural', 0, 0),
+           'in-f': ('en-IN-NeerjaNeural', 0, 0), 'in-m': ('en-IN-PrabhatNeural', 0, 0), 'sg-f': ('en-SG-LunaNeural', 0, 0), 'sg-m': ('en-SG-WayneNeural', 0, 0),
+           'ie-m': ('en-IE-ConnorNeural', 0, 0), 'ca-f': ('en-CA-ClaraNeural', 0, 0)},
+}
+MODEL = {'ja': ('f', 'm'), 'en': ('us-f', 'us-m')}               # 他要學的句子：兩個人各念一次
+FIX = os.path.join(C.ROOT, 'tools', 'tts_fix.json')                # 合成語音會念錯的句子，改餵這個寫法
+
+
+def speak_text(lang, t, fix):
+    s = C.plain(t) if lang == 'ja' else re.sub(r'[<>]', '', t).strip()
+    return fix.get(s, s).replace('あはは', 'アハハ')              # 平假名會被念成 a wa wa
+
+
+def main():
+    os.makedirs(os.path.join(C.ROOT, 'data'), exist_ok=True)
+    fix = json.load(open(FIX, encoding='utf-8')) if os.path.exists(FIX) else {}
+    groups = json.load(open(os.path.join(C.ROOT, 'content', 'groups.json'), encoding='utf-8'))
+    voices, stat = {}, []
+    subprocess.run(['python', os.path.join(C.ROOT, 'tools', 'signs.py')], check=True)      # 招牌字型（要系統的 python，那邊有 fonttools）
+    signs = json.load(open(os.path.join(C.ROOT, 'tools', 'signs.json'), encoding='utf-8'))
+    for lang in ('ja', 'en'):
+        ds, gen = [], []
+
+        def au(x, v, rate=0):
+            """這句用這個聲音念 → 聲音檔代號"""
+            name, pitch, r = VOICE[lang][v]
+            text = fix.get(x['say'], x['say']) if x.get('say') else speak_text(lang, x['t'], fix)
+            h = hashlib.sha1(('%s|%d|%d|%s' % (name, pitch, r + rate, text)).encode()).hexdigest()[:10]
+            voices[h] = {'lang': lang, 'v': name, 'pitch': pitch, 'rate': r + rate, 'text': text}
+            if lang == 'ja':
+                voices[h]['r'] = x.get('r') or C.romaji(x['t'])       # 該怎麼念、原句：tts_check 拿來對有沒有念錯字
+                voices[h]['src'] = x['say'] if x.get('say') else re.sub(r'[<>]', '', x['t'])
+            return h
+
+        for f in sorted(glob.glob(os.path.join(C.ROOT, 'content', lang, '[0-9][0-9].txt'))):
+            d, err, warn = C.lint(f)
+            if err:
+                print('✗ %s 有錯，跳過：%s' % (f, err[:3]))
+                continue
+            v = d['voice'] if d['voice'] in VOICE[lang] else MODEL[lang][0]
+            a, b = MODEL[lang]
+            for sk in d['say']:
+                for s in sk['s']:
+                    s['a'] = [au(s, a), au(s, b)]
+                    s.pop('ln', None)
+                sk.pop('core', None)
+            for h in d['hear']:
+                h['a'] = [au(h, v, 5)]
+                h.pop('ln', None); h.pop('src', None)
+            mine = b if v[-1:] == 'f' or v in ('of', 'us-f2') else a    # 他的示範回答用跟對方不同的聲音，聽得出誰在講
+            for t in d['sim']['turns']:
+                for x in t['npc'] + [r for rs in t['react'].values() for r in rs] + t['info']:
+                    x['a'] = [au(x, v, 6)]
+                if t['easy']:
+                    t['easy']['a'] = [au(t['easy'], v, -8)]
+                for x in t['ans']:
+                    x['a'] = [au(x, mine)]
+                    x.pop('pat', None)
+                for x in t['npc'] + [r for rs in t['react'].values() for r in rs] + t['info'] + t['ans'] + ([t['easy']] if t['easy'] else []):
+                    x.pop('ln', None); x.pop('src', None)
+                t.pop('ln', None)
+            for z in d['sim']['end']:
+                z['a'] = [au(z, v, 6)]; z.pop('ln', None)
+            for x in d['trap']:
+                x['a'] = [au(x, a)]; x.pop('ln', None)
+            g = [x for x in C_generic(lang)]
+            for x in g:
+                x['a'] = [au(x, v, 4)]
+            d['generic'] = g
+            d['word'] = {C.key_of(lang, k): z for k, z in d['word'].items()}
+            d['no'] = int(d['no'])
+            d['sg'] = signs[lang][str(d['no'])]
+            stat.append((lang, d['no'], d['title'], d.pop('_src')))
+            for k in ('lang', 'persona'):
+                d.pop(k, None)
+            ds.append(d)
+        lex = C.lexicon(ds) if lang == 'ja' else {}
+        more = os.path.join(C.ROOT, 'tools', 'kana_lex.json')          # 手機可能寫出來的其他漢字；同一個字有兩種念法就用 | 併在一起
+        if lang == 'ja' and os.path.exists(more):
+            for k, v in json.load(open(more, encoding='utf-8')).items():
+                lex[k] = '|'.join(dict.fromkeys((lex[k].split('|') if k in lex else []) + v.split('|')))
+        out = {'lang': lang, 'groups': groups, 'common': C.common(lang), 'lex': lex, 'levels': ds}
+        # 隨身：聽數字（每題換一個人念）、五十音
+        who = {'ja': ('f', 'm', 'of', 'om'), 'en': ('us-f', 'uk-m', 'us-m', 'au-f', 'uk-f', 'in-f', 'us-m2', 'au-m')}[lang]
+        out['num'] = extra.ja() if lang == 'ja' else extra.en()
+        for i, x in enumerate(out['num']):
+            x['a'] = [au(x, who[(i * 3 + i // len(who)) % len(who)], 4)]
+            x.pop('say', None)
+        if lang == 'ja':
+            out['things'] = json.load(open(os.path.join(C.ROOT, 'content', 'ja', 'things.json'), encoding='utf-8'))
+            for x in out['things']:
+                x['r'], x['a'] = C.romaji(x['t']), [au(x, 'f')]
+                x['v'] = [{'t': t, 'zh': zh, 'r': C.romaji(t), 'a': [au({'t': t}, 'm')]} for t, zh in x['v']]
+            out['kana'] = {x['c']: {'r': x['r'], 'a': au({'t': x['c'], **x}, 'f', -10)} for x in extra.kana()}
+        kk = os.path.join(C.ROOT, 'tools', 'kk.json')
+        if lang == 'en' and os.path.exists(kk):
+            out['kk'] = json.load(open(kk, encoding='utf-8'))
+        json.dump(out, open(os.path.join(C.ROOT, 'data', lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        n = sum(len(k['s']) for d in ds for k in d['say'])
+        print('%s：%d 關、骨架句 %d、檔案 %.0f KB' % (lang, len(ds), n, os.path.getsize(os.path.join(C.ROOT, 'data', lang + '.json')) / 1024))
+    json.dump(voices, open(os.path.join(C.ROOT, 'tools', 'voice_list.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print('需要的聲音 %d 個' % len(voices))
+
+
+def C_generic(lang):
+    for l in open(os.path.join(C.ROOT, 'content', lang, '_generic.txt'), encoding='utf-8-sig'):
+        l = l.strip()
+        if l and not l.startswith('//'):
+            t, zh = [x.strip() for x in l.split('|')]
+            x = {'t': t, 'zh': zh}
+            if lang == 'ja':
+                x['r'] = C.romaji(t)
+            yield x

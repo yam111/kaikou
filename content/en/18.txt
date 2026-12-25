@@ -1,0 +1,144 @@
+@no 18
+@title 坐計程車
+@sign TAXI
+@goal 讓司機載你到對的地方，問到要多久，在想下車的地方下車
+@npc 計程車司機，五十幾歲男生，愛聊天，車裡放著音樂
+@voice us-m2
+@scene 你剛下飛機，拖著大行李箱站在機場外面，一台計程車停下來
+@persona 你是開了二十年車的美國計程車司機，五十幾歲，愛聊天，也愛抱怨塞車。會問客人要去哪、從哪裡來、要停在哪裡，報車資講得很快。客人沒聽懂就改講更短的句子。車上放著音樂，客人嫌吵就關小聲。
+
+[骨架]
+= Can you take me to 〇〇? | 上車後說要去哪裡 | take me/take us
+S Can you take me to <this address>? | 可以載我到這個地址嗎？ | 你把手機上的地址拿給司機看。 | T3766666
+S Can you take me to <the airport>? | 可以載我去機場嗎？ | 你拖著行李，要趕晚上的飛機。 | T6585302
+S Can you take me to <this hotel>? | 可以載我到這間飯店嗎？ | 你剛到這個城市，拿訂房紀錄給司機看。 | ~T3766666
+S Can you take me to <the train station>? | 可以載我去火車站嗎？ | 你要搭一小時後的火車。 | ~T6585302
+S Can you take me <downtown>? | 可以載我去市中心嗎？ | 你想去最熱鬧的地方逛街吃飯。 | ~T3327767
+S Can you take me to <the nearest hospital>? | 可以載我去最近的醫院嗎？ | 你手腕扭到，腫得很大，想看醫生。 | ~T6585302
+S Can you take me <back to my hotel>? | 可以載我回飯店嗎？ | 玩了一整天，你想回去休息。 | ~T953165
+= Can you 〇〇? | 請司機做一件事 | can you/could you
+S Can you <stop here>? | 可以停這裡嗎？ | 你看到要去的店就在旁邊。 | T14039190
+S Can you <drop me off at the corner>? | 可以在轉角放我下車嗎？ | 前面塞住了，你想在轉角下車用走的。 | ~T3329586
+S Can you <open the trunk>? | 可以開後車廂嗎？ | 你的行李箱太大，放不進座位。 | ~T3819058
+S Can you <turn on the AC>? | 可以開冷氣嗎？ | 車裡又悶又熱，你一直流汗。 | ~T12522377
+S Can you <open the window>? | 可以開窗嗎？ | 車裡有股怪味，你想讓外面的風吹進來。 | T69952
+S Can you <wait here>? | 可以在這裡等一下嗎？ | 你要進飯店拿個東西，馬上回來。 | ~T9062312
+S Can you <turn down the music>? | 音樂可以小聲一點嗎？ | 你在講電話，車上音樂太大聲。 | T9709220
+= How long does it take 〇〇? | 問要多久 | how long
+S How long does it take <to get there>? | 到那裡要多久？ | 你跟司機說完地點，想知道要坐多久。 | T12691474
+S How long does it take <to get downtown>? | 到市中心要多久？ | 你在機場，想先去市區吃晚餐。 | T8341142
+S How long does it take <by car>? | 開車要多久？ | 櫃台說搭地鐵要一小時，你問坐車的話呢。 | T265454
+S How long does it take <by bus>? | 搭公車要多久？ | 計程車太貴，你考慮改搭公車。 | T35396
+S How long does it take <from here>? | 從這裡過去要多久？ | 你指著地圖上的景點，問從你站的地方過去。 | ~T5942551
+S How long does it take <to walk there>? | 走路過去要多久？ | 你想省車錢，打算用走的。 | T5851272
+S How long does it take <with traffic>? | 塞車的話要多久？ | 現在是下班時間，路上很塞，你怕遲到。 | ~T36829
+
+[聽]
+L Where you headed? | 你要去哪裡？ | headed | ~T1886640
+L You want me to pop the trunk? | 要我開後車廂嗎？ | trunk | -
+L It's gonna take about forty minutes. | 大概要四十分鐘。 | forty minutes | -
+L Traffic is terrible right now. | 現在塞得很嚴重。 | Traffic | ~T12506842
+L You wanna take the highway? | 要走高速公路嗎？ | highway | -
+L Is right here okay? | 停這裡可以嗎？ | right here | -
+L That'll be twenty-six fifty. | 總共二十六塊五。 | twenty-six fifty | -
+L You need a receipt? | 要收據嗎？ | receipt | -
+
+[上場]
+O 你剛下飛機，拖著大行李箱站在機場外面。一台計程車停在你面前，司機搖下車窗。
+# where
+N Hey there. Where you headed? | 嗨，要去哪裡？ | -
+N Where to, my friend? | 朋友，去哪裡？ | -
+E Where do you want to go? | 你想去哪裡？
+W hotel 你要去訂好的飯店，拿訂房紀錄給他看
+W address 你手機裡有地址，要去那裡
+W downtown 你要去市中心
+A downtown | Can you take me downtown? | 可以載我去市中心嗎？ | downtown/down town/city center
+A hotel | Can you take me to this hotel? | 可以載我到這間飯店嗎？ | hotel
+A address | Can you take me to this address? | 可以載我到這個地址嗎？ | address/this place/here/take me
+R downtown | You got it. Hop in. | 沒問題，上車。
+R hotel | Oh, nice place. Hop in. | 喔，那間不錯。上車吧。
+R address | Let me see. Okay, I know where that is. | 我看看。好，我知道在哪。
+# trunk
+C 你的行李箱很大，放不進後座，請他開後車廂。
+A trunk | Can you open the trunk? | 可以開後車廂嗎？ | trunk/open/suitcase/luggage/bag
+R trunk | Sure, let me get that for you. | 好，我來幫你。
+# time *
+C 車子開了，你想知道要坐多久，問他。
+A ask | How long does it take to get there? | 到那裡要多久？ | how long/how many minutes/how much time/far/what time/when
+I About twenty minutes. Traffic is pretty light today. | 大概二十分鐘，今天車不多。 | 車不多，二十分鐘左右
+I It's gonna be about forty-five minutes with this traffic. | 這樣塞，大概要四十五分鐘。 | 塞車，四十五分鐘左右
+I Not long. Ten minutes, maybe less. | 不久，十分鐘，可能更快。 | 很快，十分鐘以內
+I It's rush hour, so probably about an hour. | 現在是尖峰時間，大概要一個小時。 | 尖峰時間，一小時左右
+Q 大概要多久？
+# comfort *
+C 車上有件事讓你不太舒服，跟他說。
+W ac 車裡很熱，請他開冷氣
+W music 音樂太大聲，請他關小聲
+A music | Can you turn down the music? | 音樂可以小聲一點嗎？ | music/radio/volume/loud/turn it down/turn that down
+A ac | Can you turn on the AC? | 可以開冷氣嗎？ | ac/a c/air/hot/cool/window
+R music | Oh, sorry about that. Is that better? | 喔，不好意思。這樣好一點嗎？
+R ac | Sure. Let me know if it gets too cold. | 好，太冷再跟我說。
+# stop
+N Okay, we're almost there. Where should I stop? | 好，快到了。要停哪裡？ | -
+N It's coming up on the right. Where do you want me to stop? | 快到了，在右手邊。你要我停哪裡？ | -
+E Where do you want to get out? | 你想在哪裡下車？
+W here 就停這裡
+W corner 前面塞住了，在轉角下車
+A corner | Can you drop me off at the corner? | 可以在轉角放我下車嗎？ | corner
+A here | Can you stop here? | 可以停這裡嗎？ | here/stop/this is fine/this is good/right there/in front/entrance
+R corner | Sure, no problem. | 好，沒問題。
+R here | Sure. Right here. | 好，就停這裡。
+# price
+C 車停了，問他總共多少錢。
+A ask | How much is it? | 多少錢？ | how much/total/cost/do i owe
+I That'll be twenty-six fifty. | 總共二十六塊五。 | 26.50 美元
+I It's thirty-two even. | 剛好三十二塊。 | 32 美元
+I That's thirty-eight seventy-five. | 三十八塊七毛五。 | 38.75 美元
+I That'll be forty-one twenty. | 總共四十一塊二。 | 41.20 美元
+Q 總共多少錢？
+# cash !
+N Hey, my card reader's not working. You got cash? | 欸，我的刷卡機壞了。你有現金嗎？ | -
+E I can't take cards. Do you have cash? | 我不能刷卡。你有現金嗎？
+W yes 你有現金
+W no 你身上只有卡
+A no | No, I only have a card. | 沒有，我只有卡。 | ^no/only have a card/only have card/only have my card/don't have/just have a card/only a card/only card/just card
+A yes | Yeah, I have cash. | 有，我有現金。 | ^yes/^yeah/^sure/cash/i do/okay
+R no | No problem. Oh, wait, it's working again. | 沒關係。喔等等，機器又好了。
+R yes | Perfect, thank you. | 太好了，謝謝。
+# firsttime !
+N So, is this your first time here? | 你是第一次來這裡嗎？ | ~T4135194
+E First time in this city? | 第一次來這個城市？
+W yes 你第一次來
+W no 你來過一次了
+A no | No, it's my second time. | 不是，我第二次來。 | ^no/second/third/been here/came here
+A yes | Yeah, it's my first time. | 對，我第一次來。 | ^yes/^yeah/^yep/first
+R no | Well, welcome back! | 那歡迎回來！
+R yes | Well, welcome! You're gonna love it. | 歡迎歡迎！你一定會喜歡的。
+# day !
+N So, how's your day going? | 今天過得怎麼樣？ | -
+E Are you having a good day? | 今天過得好嗎？
+W good 今天很順利，也反問他一句
+W tired 坐了很久的飛機，有點累
+A tired | I'm a little tired. It was a long flight. | 有點累，飛機坐了很久。 | tired/long/sleepy/exhausted/jet lag/^no
+A good | Pretty good, thanks. How about you? | 很不錯，謝謝。你呢？ | good/great/fine/not bad/okay/fun/nice/so so/^yes/^yeah
+R tired | I bet. Get some rest tonight. | 一定很累。今晚好好休息。
+R good | Can't complain! | 我也不錯囉！
+Z All right, take care! Don't forget your bag. | 好，保重！別忘了你的行李。
+Z Thanks! Enjoy your stay! | 謝謝！祝你玩得愉快！
+
+[地雷]
+! Can you take me downtown? | downtown（市中心）前面不用加 to，直接說 take me downtown、go downtown。去機場、飯店這些地方才要加 to。
+! Keep the change. | 付現金時說這句，意思是零錢不用找，當作小費。在美國坐計程車習慣給小費，大約車資的 15% 到 20%；刷卡時，機器通常也會問你要給多少。
+
+[字]
+take me=載我; take me to=載我去; address=地址; airport=機場; hotel=飯店; train=火車; station=車站; train station=火車站; downtown=市中心; nearest=最近的; hospital=醫院; back to my hotel=回飯店
+stop=停; stop here=停這裡; drop=放下; drop me off=放我下車; corner=轉角; at the corner=在轉角; open=打開; trunk=後車廂; turn=轉; turn on=打開（電器）; ac=冷氣; slow=慢; slow down=開慢一點; little=一點; a little=一點; wait=等; wait here=在這裡等; turn down=關小聲; music=音樂
+how long does it take=要多久; get there=到那裡; get downtown=到市中心; car=車子; by car=開車; bus=公車; by bus=搭公車; walk=走路; traffic=路上的車流、塞車; with traffic=塞車的話; with this traffic=這麼塞的話
+headed=要去; where you headed=你要去哪裡; want me to=要我…; pop=打開; pop the trunk=開後車廂; forty=四十; minutes=分鐘; terrible=很糟糕; right now=現在; highway=高速公路; take the highway=走高速公路; right here=就在這裡; twenty-six=二十六; fifty=五十; twenty-six fifty=26.50 美元; receipt=收據
+where to=去哪裡; friend=朋友; my friend=朋友（對客人友善的稱呼）; got=有; you got it=沒問題; you got cash=你有現金嗎; hop=跳; hop in=上車; nice=不錯; place=地方; let=讓; let me=讓我; let me see=我看看; let me know=跟我說
+twenty=二十; pretty=滿、相當; light=（車）很少; today=今天; forty-five=四十五; long=久; not long=不久; maybe=可能; less=更少; rush=趕; hour=小時; rush hour=上下班尖峰時間; an hour=一個小時; probably=大概; better=好一點; gets=變得; cold=冷; too cold=太冷
+almost=快要; almost there=快到了; coming=來; coming up=快到了; on the right=在右手邊; problem=問題; no problem=沒問題; get out=下車; how much is it=多少錢; thirty-two=三十二; even=剛好（沒有零頭）; thirty-eight=三十八; seventy-five=七十五; thirty-eight seventy-five=38.75 美元; forty-one=四十一; forty-one twenty=41.20 美元
+card=卡; cards=卡; take cards=收卡、刷卡; reader's=讀卡機（reader is 縮短）; card reader's=刷卡機（reader is 縮短）; working=運作; not working=壞了; cash=現金; find=找; atm=提款機; perfect=太好了; only=只有; first=第一; time=次; first time=第一次; second=第二; second time=第二次; city=城市; welcome=歡迎; welcome back=歡迎再來; love=很喜歡
+day=一天; going=進行; how's your day going=今天過得怎麼樣; having=過; having a good day=今天過得好; tired=累; flight=班機; bet=打賭; i bet=一定的、我想也是; rest=休息; get some rest=好好休息; tonight=今天晚上; pretty good=很不錯; complain=抱怨; can't complain=還不錯（沒什麼好抱怨）
+care=照顧; take care=保重; forget=忘記; bag=行李、包包; enjoy=享受; stay=停留; enjoy your stay=祝你玩得愉快; keep=留著; change=找的零錢; keep the change=零錢不用找
+hey there=嗨; let me get that=我來處理; for you=幫你; that'll be=總共是; sorry about that=不好意思; all right=好; window=窗戶

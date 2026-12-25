@@ -1,0 +1,152 @@
+@no 23
+@title 網路、東西壞了
+@sign Guest Services
+@goal 打電話給櫃台：問到密碼、請人來修、要到東西
+@npc 飯店櫃台，二十幾歲女生，電話裡聲音很有精神
+@voice us-f
+@scene 晚上九點，你在飯店房間裡，拿起床頭的電話打給櫃台
+@persona 你是美國飯店的晚班櫃台，接房客從房間打來的電話，有精神、客氣。先聽是什麼壞了，再問房號，說馬上派人上去、大概要多久。客人講不清楚，就用簡單的問題確認是哪一個、要幾個。一次只問一件事。偶爾請客人先關掉再打開試試看，或問明天要不要叫他起床。
+
+[骨架]
+= What's 〇〇? | 問密碼、號碼、地址 | what's/what is/tell me/do you know
+S What's <the Wi-Fi password>? | 無線網路密碼是什麼？ | 手機找到飯店的網路了，連上去卻要你輸入一串字。 | T6063929
+S What's <the network name>? | 網路叫什麼名字？ | 手機跳出十幾個無線網路，不知道哪個是飯店的。 | ~T6063929
+S What's <my room number>? | 我的房號是幾號？ | 在櫃台剛拿到房卡，上面沒寫你住哪一間。 | T4662375
+S What's <the number for the front desk>? | 櫃台的電話是幾號？ | 你在櫃台辦入住，想先問好回房後怎麼打給他們。 | ~T13060483
+S What's <the address here>? | 這裡的地址是什麼？ | 你要叫外送，要填飯店在哪條路幾號。 | ~T5769801
+S What's <the red button on the wall> for? | 牆上那個紅色按鈕是做什麼的？ | 你看到一顆不敢亂按的按鈕，打電話到櫃台問。 | -
+S What's <the password again>? | 密碼再說一次是什麼？ | 櫃台剛剛講過上網要輸入的字，你一轉身就忘了。 | T6088843
+= 〇〇 isn't working | 說房間裡什麼東西壞了 | isn't working/not working/doesn't work/won't work
+S <The air conditioner> isn't working. | 冷氣壞了。 | 房間熱得像烤箱，遙控器按了都沒反應。 | T8341748
+S <The TV> isn't working. | 電視壞了。 | 你想看球賽，螢幕一片黑。 | ~T8037474
+S <The shower> isn't working. | 淋浴壞了。 | 你要洗澡，轉開來一滴水都沒有。 | ~T11968158
+S <My key card> isn't working. | 我的房卡不能用。 | 你在門口刷了五次都打不開，只好下樓跟櫃台說。 | ~T9314948
+S <The Wi-Fi> isn't working. | 無線網路不能用。 | 密碼打對了，手機還是上不了網。 | ~T2860191
+S <The light> isn't working. | 燈壞了。 | 浴室的開關按了，還是一片黑。 | T11968158
+S <The elevator> isn't working. | 電梯壞了。 | 你住十二樓，按了十分鐘都沒有來。 | T5301742
+S <The heater> isn't working. | 暖氣壞了。 | 外面下雪，房間冷到要穿外套睡覺。 | ~T9644205
+= Could I have 〇〇? | 跟櫃台要東西 | could i have/can i have/could i get/can i get/may i have
+S Could I have <some more towels>? | 可以多給我幾條毛巾嗎？ | 兩個人住，浴室只剩一條擦身體的。 | T10606957
+S Could I have <another pillow>? | 可以再給我一個枕頭嗎？ | 你睡覺習慣頭墊高，一個不夠。 | ~T13558928
+S Could I have <a blanket>? | 可以給我一條毯子嗎？ | 被子太薄，半夜會冷。 | ~T323548
+S Could I have <a new key card>? | 可以給我一張新的房卡嗎？ | 你的房卡折到了，打電話問櫃台能不能換。 | ~T10317516
+S Could I have <some toilet paper>? | 可以給我衛生紙嗎？ | 廁所的捲筒空了，櫃子裡也沒有備用的。 | ~T3031000
+S Could I have <a toothbrush>? | 可以給我一支牙刷嗎？ | 睡前要刷牙才發現忘了帶，浴室裡也沒有。 | ~T4405236
+S Could I have <a different room>? | 可以換一間房間嗎？ | 隔壁一直很吵，你想早點睡卻睡不著。 | T11090653
+
+[聽]
+L Front desk. How can I help you? | 櫃台你好，需要什麼嗎？ | front desk | -
+L What's your room number? | 你是幾號房？ | room number | T2666471
+L I'm so sorry about that. | 真的很不好意思。 | sorry | -
+L I'll send someone right up. | 我馬上派人上去。 | send someone | -
+L Give us about ten minutes. | 給我們大概十分鐘。 | ten minutes | -
+L Have you tried turning it off and on again? | 你有試過關掉再打開嗎？ | off and on | -
+L How many do you need? | 你需要幾個？ | how many | T619710
+L The password is on your key card. | 密碼寫在你的房卡上。 | key card | -
+
+[上場]
+O 你在飯店房間裡拿起電話，按了櫃台那個鍵，有人接了。
+# hello
+N Front desk, this is Emily. How can I help you? | 櫃台你好，我是艾蜜莉，需要什麼嗎？ | -
+N Hi, front desk. What can I do for you? | 你好，這裡是櫃台，需要什麼嗎？ | -
+E How can I help? | 需要什麼幫忙嗎？
+W ac 冷氣不會動，請人來修
+W tv 電視打不開，請人來修
+W light 浴室的燈不會亮，請人來修
+A ac | Hi, the air conditioner isn't working. | 你好，冷氣壞了。 | air conditioner/air conditioning/ac/a c/aircon/air con/hot
+A tv | Hi, the TV isn't working. | 你好，電視壞了。 | tv/t v/television
+A light | Hi, the bathroom light isn't working. | 你好，浴室的燈壞了。 | light/lamp/dark
+R ac | Oh no, I'm so sorry about that. | 啊，真的很不好意思。
+R tv | Oh, I'm sorry about that. | 喔，不好意思。
+R light | Oh, I'm sorry about that. | 喔，不好意思。
+# room
+N What's your room number? | 你是幾號房？ | T2666471
+N And what room are you in? | 你在哪一間？ | -
+E Your room number, please? | 請問你的房號是？
+W low 你住 412 號房
+W high 你住 1807 號房
+A low | I'm in room four twelve. | 我在 412 號房。 | four twelve/four one two/412
+A high | I'm in room eighteen oh seven. | 我在 1807 號房。 | eighteen oh seven/eighteen seven/eighteen zero seven/one eight oh seven/one eight zero seven/1807
+R low | Room four twelve. Got it. | 412，了解。
+R high | Eighteen oh seven. Got it. | 1807，了解。
+# fix
+N I'll send someone right up. Is now a good time? | 我馬上派人上去，現在方便嗎？ | -
+N Someone can be there in five minutes. Is that okay? | 五分鐘後就有人到，可以嗎？ | -
+E Can someone come to your room now? | 現在可以派人去你房間嗎？
+W yes 現在就可以來
+W later 你現在不方便，請他半小時後再來
+A later | Could you give me thirty minutes? | 可以給我半小時嗎？ | thirty/half/later/not now/^no/wait/shower
+A yes | Yes, that's fine. | 可以，沒問題。 | yes/yeah/sure/okay/now/fine/good/please/great
+R later | No problem. Half an hour. | 沒問題，半小時後。
+R yes | Great. He's on his way. | 好，他馬上過去。
+# wifi *
+C 你想用飯店的網路，問她密碼。
+A ask | What's the Wi-Fi password? | 無線網路密碼是什麼？ | password/wi-fi/wifi/internet
+I It's your last name and your room number. | 是你的姓加上房號。 | 你的姓加房號
+I It's "welcome," all lowercase. | 是 welcome 這個字，全部小寫。 | welcome，全部小寫
+I You don't need one. Just open your browser. | 不用密碼，打開瀏覽器就好。 | 不用密碼
+I It's on the back of your key card. | 寫在你房卡的背面。 | 寫在房卡背面
+Q 無線網路的密碼是什麼？
+# need *
+N Is there anything else you need tonight? | 今晚還需要什麼嗎？ | -
+N Can I send anything else up for you? | 還要送什麼東西上去給你嗎？ | -
+E Do you need towels? A pillow? Anything? | 需要毛巾、枕頭，還是別的？
+W towels 毛巾不夠，想多要幾條
+W pillow 你想再要一個枕頭
+W tooth 你忘了帶刷牙的東西
+W paper 廁所的衛生紙用完了
+A towels | Could I have some more towels? | 可以多給我幾條毛巾嗎？ | towel
+A pillow | Could I have another pillow? | 可以再給我一個枕頭嗎？ | pillow
+A tooth | Could I have a toothbrush? | 可以給我一支牙刷嗎？ | toothbrush/tooth
+A paper | Could I have some toilet paper? | 可以給我衛生紙嗎？ | toilet paper/tissue/paper
+A no | No, that's all. Thank you. | 沒有，就這樣，謝謝。 | ^no/nothing/that's all/that's it/i'm good
+R towels | Sure. | 好。
+R pillow | Of course. I'll send one up. | 當然，我送一個上去。
+R tooth | Sure. I'll send one up. | 好，我送一支上去。
+R paper | Oh no! I'll send some right up. | 哎呀！我馬上送上去。
+R no | Okay. | 好的。
+G towels > count
+# count ?
+N How many do you need? | 你需要幾條？ | T619710
+E Two? Three? | 兩條？三條？
+W two 毛巾要兩條
+W three 毛巾要三條
+A three | Three, please. | 三條，謝謝。 | three
+A two | Two, please. | 兩條，謝謝。 | two/couple
+R three | You got it. | 好的。
+R two | You got it. | 好的。
+# reset ! <fix
+N Oh, and did you try turning it off and on again? | 喔對了，你有試過關掉再打開嗎？ | -
+E Turn it off, then turn it on. Did you try that? | 先關掉，再打開。試過了嗎？
+W yes 你關掉再打開過，還是不行
+W no 你還沒試過關掉再打開
+A no | No, not yet. | 還沒。 | ^no/not yet/haven't
+A yes | Yes, but it's still not working. | 有，可是還是不行。 | yes/yeah/still/tried/already/did
+R no | Okay, you can try that while you wait. | 好，等的時候可以先試試看。
+R yes | Okay, I'll let them know. | 好，我會跟他們說。
+# wake !
+N Would you like a wake-up call tomorrow? | 明天要打電話叫你起床嗎？ | -
+E Do you want us to call you in the morning? | 明天早上要打電話給你嗎？
+W yes 明天七點要起床趕飛機
+W no 你自己有設鬧鐘，不用叫
+A no | No, thanks. I'm good. | 不用，謝謝。 | ^no/i'm good/don't/alarm
+A yes | Yes, please. At seven. | 好，麻煩你，七點。 | yes/yeah/please/seven/sure
+R no | Okay. | 好的。
+R yes | Seven o'clock. You got it. | 七點，好的。
+# name !
+N Can I get your last name, please? | 可以給我你的姓嗎？ | -
+E What's your family name? | 你姓什麼？
+A name | It's Lin. | 我姓林。 | *
+R name | Thank you. | 謝謝。
+Z All right. Call us if you need anything. Good night! | 好，有需要再打給我們，晚安！
+Z Sorry again about that. Good night! | 再次跟你說不好意思，晚安！
+
+[地雷]
+! I'm in room four twelve. | 房號常分成兩段念：412 可以念 four twelve，1807 可以念 eighteen oh seven（0 念成字母 O 的音）。一個數字一個數字念，對方一樣聽得懂。
+! The TV won't turn on. | 「電視打不開」用 turn on，不能說 The TV can't open。open 是打開門、箱子、瓶蓋；開燈、開冷氣都是 turn on。
+
+[字]
+wi-fi password=無線網路密碼; wi-fi=無線網路; password=密碼; network name=網路的名字; name=名字; room number=房號; number=號碼; front desk=櫃台; address=地址; button=按鈕; red button=紅色按鈕; red=紅色的; wall=牆壁; air conditioner=冷氣; isn't working=壞了、不能用; working=正常運作; tv=電視; shower=淋浴; key card=房卡; light=燈; elevator=電梯; heater=暖氣; some more=再多一些; towels=毛巾; another=再一個; pillow=枕頭; blanket=毯子; new=新的; toilet paper=衛生紙; toothbrush=牙刷; different=不一樣的; room=房間
+help=幫忙; send someone right up=馬上派人上去; send=派、送; give us=給我們; give me=給我; minutes=分鐘; tried=試過; try=試; turning it off and on=關掉再打開; turn it off=把它關掉; turn it on=把它打開; turn on=打開（電器）; emily=艾蜜莉（人名）; problem=問題; bathroom=浴室; four twelve=412; eighteen oh seven=1807; got it=知道了; good time=方便的時候; fine=可以; thirty minutes=三十分鐘; no problem=沒問題; half an hour=半小時; on his way=已經出發了
+last name=姓; family name=姓; welcome=歡迎; lowercase=小寫; open=打開; browser=瀏覽器; on the back of=在…背面; anything else=還有別的; tonight=今晚; that's all=就這樣; of course=當然; right now=馬上; you got it=好的; not yet=還沒; still=還是; try that first=先試試看那個; let them know=跟他們說一聲; wake-up call=叫你起床的電話; tomorrow=明天; call=打電話; in the morning=早上; i'm good=我不用了; seven o'clock=七點; lin=林（姓）; take care of that=處理那件事; have a good night=晚安; good night=晚安
+while=趁…的時候;wait=等

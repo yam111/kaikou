@@ -1,0 +1,166 @@
+@no 28
+@title 約朋友出來
+@sign Let's Meet
+@goal 約朋友出來玩：講好做什麼、幾點、在哪碰面，不行的時候客氣推掉
+@npc 語言交換認識的美國朋友，二十幾歲女生，熱情、說走就走
+@voice us-f2
+@scene 語言交換結束，你跟美國朋友一起走出咖啡店，站在路邊聊天
+@persona 你是二十六歲的美國上班族，熱情、說走就走，在語言交換認識了這位台灣朋友，聊得來，想約出來玩。你行程很滿但很好約，會問要做什麼、幾點、在哪碰面，也會順便找對方參加星期天的活動。句子短、很口語，一次只問一件事。
+
+[骨架]
+= Are you free 〇〇? | 問對方什麼時候有空 | are you free/are you busy/you free
+S Are you free <tonight>? | 你今天晚上有空嗎？ | 快下班了，你臨時想找朋友等一下去吃飯。 | T243262
+S Are you free <this weekend>? | 你這個週末有空嗎？ | 才禮拜三，你想先約朋友六日出去玩。 | T58568
+S Are you free <tomorrow night>? | 你明天晚上有空嗎？ | 你手上有兩張隔天晚上的電影票，想找朋友去。 | T4600690
+S Are you free <for lunch>? | 中午有空一起吃飯嗎？ | 快十二點了，你想找同事一起去吃。 | T3199081
+S Are you free <on Saturday>? | 你星期六有空嗎？ | 你禮拜六要在家裡烤肉，想約新朋友來。 | ~T11742153
+S Are you free <right now>? | 你現在有空嗎？ | 你有急事想馬上找朋友講，先問他方不方便。 | T5413927
+S Are you free <after work>? | 你下班後有空嗎？ | 你想約同事，等他五點打完卡一起去喝一杯。 | ~T321007
+S Are you free <next Friday>? | 你下禮拜五有空嗎？ | 演唱會在下個禮拜五，你多一張票，想找人去。 | ~T9347405
+= How about 〇〇? | 提議時間、地點、做什麼，或把問題丟回去 | how about/what about
+S How about <seven>? | 七點怎麼樣？ | 對方問幾點見面，你想約晚上七點。 | ~T73334
+S How about <Sunday>? | 星期天怎麼樣？ | 對方說禮拜六不行，你提議隔天。 | ~T1358780
+S How about <next week>? | 下禮拜怎麼樣？ | 這幾天兩個人都很忙，你提議往後延七天。 | ~T6666887
+S How about <Italian food>? | 義大利菜怎麼樣？ | 討論晚餐吃什麼，你想吃披薩、義大利麵那類。 | ~T41103
+S How about <the coffee shop near the station>? | 車站附近那間咖啡店怎麼樣？ | 對方問在哪碰面，你想到車站旁邊有間咖啡店。 | -
+S How about <going to the movies>? | 去看電影怎麼樣？ | 下雨天不能爬山，你提議改去電影院。 | T26445
+S How about <I call you tomorrow>? | 我明天打給你怎麼樣？ | 今天講不完了，你提議隔天再打電話聊。 | T10793285
+S How about <you>? | 你呢？ | 對方問你想喝什麼，你講完了，換你問他。 | T16491
+= Sorry, I 〇〇. | 客氣推掉，順便說原因 | sorry
+S Sorry, I <can't make it>. | 不好意思，我去不了。 | 朋友辦生日會找你，你那天沒辦法過去。 | ~T5919646
+S Sorry, I <have to work>. | 不好意思，我要上班。 | 朋友約你禮拜天去海邊，可是你排到班。 | ~T2718419
+S Sorry, I <have plans>. | 不好意思，我有約了。 | 朋友約你今晚吃飯，你早就答應別人了。 | ~T5335410
+S Sorry, I <have to go>. | 不好意思，我得走了。 | 聊到一半，你等的公車進站了。 | T12115783
+S Sorry, I <have an appointment>. | 不好意思，我那時候有預約。 | 對方約你三點，那個時間你掛了牙醫的號。 | ~T1887356
+S Sorry, I <can't stay long>. | 不好意思，我不能待太久。 | 你到朋友的派對露個臉，等一下還有事。 | T4492069
+S Sorry, I <forgot>. | 抱歉，我忘了。 | 說好要幫朋友帶一本書，結果你兩手空空。 | T1110451
+S Sorry, <I'm a little busy>. | 不好意思，我有點忙。 | 朋友叫你去打球，你手上的工作還沒做完。 | T13486808
+
+[聽]
+L What time works for you? | 你幾點方便？ | What time | -
+L Wanna grab dinner sometime? | 改天要不要一起吃個晚餐？ | grab dinner | -
+L Let's meet in front of the station. | 我們在車站前面碰面。 | in front of the station | T5179259
+L Can we do Sunday instead? | 可以改成星期天嗎？ | Sunday instead | -
+L I'm running a little late. | 我會晚一點到。 | running a little late | T2544686
+L Something came up. | 我臨時有事。 | came up | T3089470
+L I'll pick you up at seven. | 我七點去接你。 | pick you up | T4861621
+L Sounds good! See you then! | 好啊！到時候見！ | See you then | -
+
+[上場]
+O 語言交換剛結束，你跟美國朋友走出咖啡店。你想約她出來玩。
+# ask
+C 開口約她，先問她有沒有空。
+W saturday 問她星期六有沒有空
+W tonight 問她今天晚上有沒有空
+W weekend 問她這個週末有沒有空
+A saturday | Are you free on Saturday? | 你星期六有空嗎？ | saturday
+A tonight | Are you free tonight? | 你今天晚上有空嗎？ | tonight/this evening
+A weekend | Are you free this weekend? | 你這個週末有空嗎？ | weekend
+A other | Are you free tomorrow? | 你明天有空嗎？ | free/busy/time
+R saturday | Saturday? Yeah, I'm free! | 星期六？有啊，我有空！
+R tonight | Tonight? Yeah, I'm not doing anything! | 今天晚上？有啊，我沒事！
+R weekend | This weekend? Yeah, I think so! | 這個週末？應該有喔！
+R other | Yeah, I think so! | 應該有喔！
+# what
+N So, what do you wanna do? | 那，你想做什麼？ | -
+N Cool! What do you feel like doing? | 太好了！你想做什麼？ | -
+E What do you want to do? | 你想做什麼？
+W food 你想去吃義大利菜
+W movie 你想去看電影
+W karaoke 你想去唱卡拉OK
+A food | How about Italian food? | 義大利菜怎麼樣？ | italian/pasta/pizza/food/eat/dinner/restaurant
+A movie | How about going to the movies? | 去看電影怎麼樣？ | movie/film/theater/cinema
+A karaoke | How about karaoke? | 去唱卡拉OK怎麼樣？ | karaoke/sing/singing
+R food | Ooh, yes! I've been craving pasta all week! | 喔，好耶！我這整個禮拜都超想吃義大利麵！
+R movie | Sounds good! I haven't been to the movies in forever! | 好啊！我好久好久沒去看電影了！
+R karaoke | Okay, but I'm a terrible singer! | 好啊，可是我歌唱得很爛喔！
+# time *
+N What time works for you? | 你幾點方便？ | -
+N Okay! So, what time? | 好！那，幾點？ | -
+E What time should we meet? | 我們幾點碰面？
+W seven 你想約七點
+W sixthirty 你想約六點半
+W eight 你想約八點
+A sixthirty | How about six thirty? | 六點半怎麼樣？ | six thirty/half past six
+A seven | How about seven? | 七點怎麼樣？ | seven
+A eight | How about eight? | 八點怎麼樣？ | eight
+A other | How about six? | 六點怎麼樣？ | six/five/nine/ten/noon/o'clock
+R sixthirty | Six thirty works for me! | 六點半我可以！
+R seven | Seven's perfect! | 七點剛剛好！
+R eight | Eight's a little late, but okay! | 八點有點晚，不過可以！
+R other | Okay, that works! | 好，可以！
+# where *
+C 問她你們要在哪裡碰面。
+A ask | Where should we meet? | 我們要在哪裡碰面？ | where/which place/what place/meet
+R ask | Good question! | 好問題！
+I Let's meet in front of the station. | 我們在車站前面碰面。 | 車站前面
+I I'll come pick you up at your place. | 我去你家接你。 | 她來你家接你
+I Let's meet at the coffee shop across from the park. | 在公園對面的咖啡店碰面。 | 公園對面的咖啡店
+I How about right here? It's easy to find. | 就在這裡怎麼樣？很好找。 | 就在這裡
+Q 你們要在哪裡碰面？
+# sunday
+N Oh, and we're having a barbecue on Sunday. You should come! | 喔對了，我們星期天要烤肉。你也來嘛！ | -
+N Hey, we're having a barbecue on Sunday. Wanna come? | 嘿，我們星期天要烤肉。要不要來？ | -
+E Want to come to our barbecue on Sunday? | 星期天要不要來我們的烤肉？
+W work 她約你星期天，可是你那天要上班
+W plans 她約你星期天，可是你那天跟別人有約了
+W yes 她約你星期天，你很想去
+A work | Sorry, I have to work. | 不好意思，我要上班。 | work
+A plans | Sorry, I have plans. | 不好意思，我有約了。 | plan/appointment/already
+A no | Sorry, I can't make it. | 不好意思，我去不了。 | can't/sorry i/busy/not/have to
+A yes | Sure, I'd love to! | 好啊，我很想去！ | sure/yes/yeah/love to/okay/sounds good/of course/great/no problem/i'll be
+A no | Sorry, maybe next time. | 不好意思，下次吧。 | ^no/next time
+R work | On a Sunday? That's no fun! | 星期天還要上班？好可憐喔！
+R plans | Aw, okay. Next time, then! | 噢，好吧。那下次囉！
+R no | No worries! Maybe next time. | 沒關係！也許下次吧。
+R yes | Yay! It's gonna be so much fun! | 耶！一定會超好玩！
+# bus
+N Oh my gosh, did I tell you about my roommate? | 天啊，我有跟你說過我室友的事嗎？ | -
+N Wait, you have to hear about my roommate! | 等等，你一定要聽聽我室友的事！ | -
+E Can I tell you about my roommate? | 我可以跟你說我室友的事嗎？
+W go 你的公車來了，跟她說你得走了
+A go | Sorry, I have to go. My bus is here. | 不好意思，我得走了。我的公車來了。 | have to go/gotta go/need to go/should go/bus/get going/leave
+R go | Oh, go, go! Don't miss it! | 喔，快去快去！別錯過了！
+# friend ! <sunday
+N Oh, is it okay if I bring a friend? | 喔對了，我可以帶一個朋友嗎？ | -
+E Can I bring a friend? | 我可以帶朋友來嗎？
+W yes 她想帶朋友來，你說沒問題
+A yes | Sure, no problem! | 好啊，沒問題！ | sure/yes/yeah/of course/okay/no problem/why not/fine/great
+A no | Sorry, maybe next time. | 不好意思，下次吧。 | ^no/not/next time
+R yes | Awesome! You're gonna love her! | 太棒了！你一定會很喜歡她！
+R no | Okay, no worries! | 好，沒關係！
+# number ! <bus
+N Wait, what's your number? I'll text you. | 等等，你電話幾號？我傳訊息給你。 | -
+E Can you tell me your phone number? | 可以跟我說你的電話號碼嗎？
+W number 你的電話號碼是 212-555-0123，講給她聽
+A number | It's two one two, five five five, oh one two three. | 是 212-555-0123。 | five/zero/oh one/my number/number is
+R number | Got it! I just texted you. | 收到！我剛傳訊息給你了。
+# eat ! <bus
+N Oh, is there anything you don't eat? | 喔對了，你有什麼不吃的嗎？ | -
+E Is there any food you can't eat? | 有什麼東西是你不能吃的嗎？
+W beef 你不吃牛肉
+W all 你什麼都吃
+A beef | Yeah, I don't eat beef. | 有，我不吃牛肉。 | beef
+A all | No, I eat everything. | 沒有，我什麼都吃。 | ^no/nothing/everything/anything
+A other | Yeah, I don't eat spicy food. | 有，我不吃辣的。 | don't/can't/allergic
+R beef | Got it! No beef. | 知道了！不吃牛肉。
+R all | Nice! That makes it easy! | 太好了！那就簡單了！
+R other | Okay, good to know! | 好，我知道了！
+Z See you then! Bye! | 到時候見！掰掰！
+Z Can't wait! See you! | 好期待！到時候見！
+
+[地雷]
+! Are you free tonight? | 問對方方不方便，不能說 Are you convenient?。convenient 是說事情方便，不能拿來說人。問有沒有空，用 free。
+! Sorry, I have plans. | 跟朋友有約，說 have plans 就好。appointment 是看醫生、跟客戶約時間那種正式的預約。
+
+[字]
+free=有空、免費; tonight=今天晚上; weekend=週末; tomorrow night=明天晚上; tomorrow=明天; lunch=午餐; saturday=星期六; right now=現在、馬上; work=工作、上班; next friday=下禮拜五; friday=星期五
+sunday=星期天; next week=下禮拜; italian food=義大利菜; food=食物、吃的; coffee shop=咖啡店; station=車站; going to the movies=去看電影; call=打電話
+can't make it=去不了; have to=得、必須; have plans=有約了; appointment=預約（看醫生、談事情）; stay long=待很久; forgot=忘了; a little=有一點; busy=忙
+time=時間; what time works for you=你幾點方便; works for me=我可以; grab dinner=去吃晚餐; sometime=改天; meet=碰面; in front of=在…前面; can we do sunday instead=可以改成星期天嗎; running a little late=會晚一點到; something came up=臨時有事; pick you up=去接你; sounds good=好啊、聽起來不錯; see you then=到時候見
+i think so=應該是、應該有; not doing anything=沒事做; feel like doing=想做; cool=很酷、太好了; ooh=喔; craving=超想吃; pasta=義大利麵; all week=整個禮拜; i haven't been to the movies=我沒去看電影; been to the movies=去看電影; haven't=沒有; in forever=好久好久; karaoke=卡拉OK; terrible singer=歌唱得很爛的人
+thirty=三十; six thirty=六點半; seven's perfect=七點剛剛好; eight's=八點…; a little late=有點晚; late=晚、遲到; that works=這樣可以; good question=好問題; your place=你家; across from=在…對面; park=公園; easy to find=很好找; right here=就在這裡
+having a barbecue=要烤肉; i'd love to=我很想; on a sunday=在星期天; that's no fun=好可憐、真掃興; aw=噢; next time=下次; no worries=沒關係; maybe=也許; yay=耶; so much fun=超好玩
+oh my gosh=天啊; did i tell you about=我有沒有跟你說過; roommate=室友; wait=等、等一下; have to hear about=一定要聽聽; tell you about=跟你說…的事; have time=有時間; talk=講話、聊; more=更多; my bus is here=我的公車來了; miss it=錯過、沒搭上
+is it okay if=可不可以; bring=帶、帶來; friend=朋友; no problem=沒問題; awesome=太棒了; love=愛、很喜歡; number=號碼; phone=手機、電話; text=傳訊息; texted=傳了訊息; zero=零; oh=（唸號碼時的）零; two=二; one=一; five=五; three=三; our=我們的; got it=收到、知道了
+eat=吃; beef=牛肉; barbecue=烤肉; that makes it easy=那就簡單了; spicy food=辣的東西; good to know=我知道了; bye=再見; can't wait=好期待; see you=再見、到時候見; nice=很好、真好

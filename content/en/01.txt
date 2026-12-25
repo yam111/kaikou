@@ -1,0 +1,164 @@
+@no 1
+@title 請再說一次
+@sign Burger Bar
+@goal 聽不懂的時候把對方攔下來，請他再說一次、講慢、講大聲，把漢堡點完
+@npc 漢堡店店員，二十出頭的男生，後面排了一排人，講話像連珠炮
+@voice us-m
+@scene 美國的漢堡店，中午最忙的時候，店裡很吵，你站在櫃台前
+@persona 你是漢堡店櫃台店員，二十二歲男生，中午很忙，講話很快，愛用縮短音，但是人很好。一次只問一件事。客人聽不懂時你會先說聲抱歉，馬上換成很短很簡單的講法。偶爾問內用還是外帶、有沒有 App、還要不要別的。
+
+[骨架]
+= Could you 〇〇? | 沒聽清楚，請對方再講一次、講慢、講大聲 | could you/can you/would you
+S Could you <say that again>? | 可以再說一次嗎？ | 店員講了一句，你整句都沒聽懂，請他重講。 | T1060025
+S Could you <say that one more time>? | 可以再說一遍嗎？ | 他重講過了，你還是沒聽清楚，再拜託他。 | T6048665
+S Could you <speak more slowly>? | 可以講慢一點嗎？ | 對方講話像連珠炮，你跟不上，請他放慢。 | T434474
+S Could you <speak up a little>? | 可以大聲一點嗎？ | 店裡音樂很大，他聲音太小，請他放大音量。 | ~T11922699
+S Could you <repeat that last part>? | 最後那段可以再說一次嗎？ | 前面都聽懂了，請他重講你漏掉的結尾。 | T8125378
+S Could you <say that in simpler words>? | 可以用簡單一點的字講嗎？ | 他用了一堆很難的字，你想聽白話一點的。 | -
+S Could you <spell that>? | 可以拼給我聽嗎？ | 他說了一個路名，你要把字母打進手機地圖。 | T7930287
+= Sorry, I didn't 〇〇. | 告訴對方你漏聽了，他通常會自己再講一次 | didn't/did not + catch/hear/get/understand
+S Sorry, I didn't <catch that>. | 不好意思，我沒聽清楚。 | 他講太快，一下就過去了，跟他說你漏掉了。 | ~T2361910
+S Sorry, I didn't <hear you>. | 不好意思，我沒聽到你說話。 | 你戴著耳機，拿下來才發現有人在跟你說話。 | T2396321
+S Sorry, I didn't <understand that>. | 不好意思，我沒聽懂。 | 聲音聽得很清楚，可是意思不懂，老實跟他說。 | T12599150
+S Sorry, I didn't <catch your name>. | 不好意思，我沒聽清楚你的名字。 | 對方剛自我介紹，名字一下就帶過去了。 | ~T2539728
+S Sorry, I didn't <hear the question>. | 不好意思，我沒聽到問題。 | 櫃台問了你一題，剛好旁邊有人大笑，你漏聽了。 | ~T13182601
+S Sorry, I didn't <catch the last word>. | 不好意思，最後一個字我沒聽清楚。 | 整句都懂，只差最後那個字，跟他說你漏聽了。 | ~T2715925
+S Sorry, I didn't <hear my number>. | 不好意思，我沒聽到我的號碼。 | 店裡在叫號，你剛剛在講電話，跟櫃台說你漏聽了。 | ~T13182601
+= I don't understand 〇〇. | 指出是哪裡不懂，對方才知道要解釋什麼 | don't understand/can't understand/don't get
+S I don't understand <this word>. | 這個字我看不懂。 | 菜單上有個字你不認識，指給店員看。 | T57974
+S I don't understand <the question>. | 我不懂這題在問什麼。 | 你在填表，其中一題不知道在問什麼。 | T2276246
+S I don't understand <this sign>. | 這個告示我看不懂。 | 櫃台上立著一張告示，你看了半天，指給店員看。 | ~T57974
+S I don't understand <this part>. | 這個部分我看不懂。 | 說明書有一段你看不懂，指著那一段問朋友。 | T6822253
+S I don't understand <what this means>. | 我看不懂這是什麼意思。 | 手機跳出一段外文訊息，你拿給朋友看。 | T3735935
+S I don't understand <how this works>. | 我不知道這個怎麼用。 | 自助點餐機你按了半天，不知道下一步。 | T503528
+S I don't understand <what you mean>. | 我不懂你的意思。 | 朋友解釋了半天，你還是不懂他想說什麼。 | T2669788
+
+[聽]
+L Am I talking too fast? | 我是不是講太快了？ | too fast | T1886368
+L Let me say that again. | 我再說一次。 | say that again | T4969828
+L Does that make sense? | 這樣講你懂嗎？ | make sense | T2871635
+L You want me to write it down? | 要我寫下來嗎？ | write it down | -
+L Hang on, gimme one sec. | 等我一下。 | one sec | -
+L Which part didn't you get? | 你是哪裡沒聽懂？ | which part | -
+L Never mind. | 沒事，算了。 | never mind | T20392
+
+[上場]
+O 中午的漢堡店，後面排了一排人。你剛指著照片點了一個漢堡，店員開始劈里啪啦講一長串。
+# fries r
+N Okay, so heads up, the fryer's down, so I can't do fries today, but you can get chips or a side salad instead. | 好，先跟你說一聲，炸鍋壞了，今天沒辦法做薯條，不過可以換成洋芋片或小份沙拉。 | -
+N Alright, so we actually just ran out of fries, so for your side it's gonna be either chips or a salad. | 好，我們的薯條剛好賣完了，所以你的附餐只能選洋芋片或沙拉。 | -
+E No fries today. Chips or salad? | 今天沒有薯條。洋芋片還是沙拉？
+W again 他劈里啪啦講了一長串，請他再說一次
+W slow 他劈里啪啦講了一長串，請他講慢一點
+A slow | Could you speak more slowly? | 可以講慢一點嗎？ | slow/slower/slowly/too fast
+A again | Could you say that again? | 可以再說一次嗎？ | again/one more time/repeat/catch/hear/get that/understand/pardon/^sorry/^what/^excuse me
+A direct | Chips, please. | 洋芋片，謝謝。 | chip/salad
+R slow | Oh, sorry. I talk too fast. | 喔，抱歉，我講話太快了。
+R again | Oh, yeah, sure. | 喔，好啊，沒問題。
+R direct | You got it. | 好的。
+G slow > side
+G again > side
+# side ?
+N No fries today. You can have chips or salad. | 今天沒有薯條。你可以選洋芋片或沙拉。 | -
+E Chips? Or salad? | 洋芋片？還是沙拉？
+W chips 附餐要洋芋片
+W salad 附餐要沙拉
+A chips | Chips, please. | 洋芋片，謝謝。 | chip
+A salad | Salad, please. | 沙拉，謝謝。 | salad
+R chips | You got it. | 好的。
+R salad | Sure thing. | 沒問題。
+# drink r *
+N And did you want something to drink with that? It's two bucks, and you get free refills. | 要不要配個飲料？兩塊美金，可以免費續杯。 | -
+N You wanna add a drink to that? It's only two bucks, and refills are free. | 要不要加一杯飲料？只要兩塊美金，而且續杯免費。 | -
+E Do you want a drink? | 你要飲料嗎？
+W loud 他問你一件事，可是機器很吵，請他大聲一點
+W hear 他問你一件事，剛好有人大笑，跟他說你沒聽到
+A loud | Could you speak up a little? | 可以大聲一點嗎？ | speak up/louder/loud
+A hear | Sorry, I didn't hear you. | 不好意思，我沒聽到。 | hear/catch/again/one more time/repeat/get that/understand/slow/slower/slowly/pardon/^sorry/^what/^excuse me
+A no | No, thank you. | 不用，謝謝。 | ^no/i'm good/i'm okay/i'm fine/that's okay/it's okay
+A yes | Yes, please. | 好，麻煩你。 | yes/yeah/sure/okay/please
+R loud | Oh, sorry! It's so loud in here. | 喔，抱歉！這裡面好吵。
+R hear | Oh, sorry about that. | 喔，不好意思。
+R no | Okay, no problem. | 好，沒問題。
+R yes | Here's your cup. | 這是你的杯子。
+G loud > cup
+G hear > cup
+# cup ?
+N Do you want a drink? | 你要飲料嗎？ | -
+E Want a drink? | 要喝的嗎？
+W yes 要加一杯飲料
+W no 飲料不用了
+A no | No, thank you. | 不用，謝謝。 | ^no/i'm good/i'm okay/i'm fine/that's okay/it's okay/don't
+A yes | Yes, please. | 好，麻煩你。 | yes/yeah/yep/sure/okay/please/drink
+R no | Okay, no problem. | 好，沒問題。
+R yes | Here's your cup. | 這是你的杯子。
+# sauce r *
+C 店員遞來一張醬料單，要你挑一種。上面有個字你看不懂，指著它跟他說。
+A pick | What's this one? | 這個是什麼？ | this one/that one/garlic/ketchup
+A word | Sorry, I don't understand this word. | 不好意思，這個字我看不懂。 | understand/what is/what does/mean/this word/don't know/can't read/^sorry
+I Oh, that's garlic sauce. It's really good. | 喔，那是大蒜醬，很好吃。 | 大蒜醬
+I Oh, that's hot sauce. It's super spicy. | 喔，那是辣醬，超級辣。 | 辣醬
+I Oh, that's honey mustard. It's kind of sweet. | 喔，那是蜂蜜芥末醬，有點甜。 | 蜂蜜芥末醬
+Q 你指的那個是什麼醬？
+G word > try
+G pick > try
+# try ?
+N You wanna try it? | 你要試試看嗎？ | -
+E Do you want this sauce? | 你要這個醬嗎？
+W yes 好，就要這個醬
+W no 不要這個醬
+A no | No, thank you. | 不用，謝謝。 | ^no/i'm good/i'm okay/i'm fine/that's okay/it's okay/don't/spicy
+A yes | Yes, please. | 好，麻煩你。 | yes/yeah/yep/sure/okay/please/try/sounds good/this one/^good/^great
+R no | No problem. | 沒問題。
+R yes | Cool, I'll put it on the side. | 好，我幫你把醬另外裝。
+# number r
+N Alright, you're all set. Your number's on the receipt, so just listen for it. It shouldn't take too long. | 好，都好了。你的號碼在收據上，留意一下叫號就好。應該不用等太久。 | -
+N Okay, so just hang out over there, and they'll call your number when it's ready, alright? | 好，你先在那邊等，好了他們會叫你的號碼，可以嗎？ | -
+E You can wait over there. We'll call your number. | 你可以在那邊等，我們會叫號。
+W catch 他最後交代了一件事，講得太快，跟他說你沒聽清楚
+A catch | Sorry, I didn't catch that. | 不好意思，我沒聽清楚。 | catch/hear/get that/again/one more time/repeat/understand/slow/slower/slowly/speak up/louder/pardon/^sorry/^what/^excuse me
+A okay | Okay, thank you. | 好，謝謝。 | okay/yes/yeah/sure/thank/thanks/got it
+I Wait over there. Your number is fifteen. | 在那邊等。你的號碼是十五號。 | 15 號
+I Wait over there. Your number is thirty-two. | 在那邊等。你的號碼是三十二號。 | 32 號
+I Wait over there. Your number is sixty. | 在那邊等。你的號碼是六十號。 | 60 號
+Q 你的號碼是幾號？
+# here ! <number
+N Oh, is that for here or to go? | 喔，這份是內用還是外帶？ | -
+E Are you eating here? | 你在這裡吃嗎？
+W here 你要在店裡吃
+W togo 你要帶走
+A togo | To go, please. | 外帶，謝謝。 | to go/take out/take away/take it/^no
+A here | For here, please. | 內用，謝謝。 | for here/here/eat in/^yes/^yeah
+R togo | Got it. I'll get you a bag. | 好，我幫你拿個袋子。
+R here | Cool. I'll get you a tray. | 好，我幫你拿個托盤。
+# app ! <number
+N Oh, real quick, do you have our app? | 喔，很快問一下，你有我們的 App 嗎？ | -
+E Our app. Is it on your phone? | 我們的 App，你手機裡有嗎？
+W no 你手機裡沒有他們的 App
+A no | No, I don't. | 沒有。 | ^no/don't/not
+A yes | Yes, I do. | 有。 | yes/yeah/i do/i have
+R no | No worries. | 沒關係。
+R yes | Cool, just scan it right there. | 好，在那邊掃一下就好。
+# else ! >drink <number
+N Anything else for you? | 還需要什麼嗎？ | -
+E Do you want something else? | 你還想要別的嗎？
+W no 就這些，不用別的
+W water 還想要一杯水
+A water | Can I have some water? | 可以給我一杯水嗎？ | water
+A no | No, that's it. | 沒有，就這些。 | ^no/that's it/that's all/nothing/i'm good
+R water | Sure, here you go. | 好，給你。
+R no | Alright. | 好。
+Z Thanks! Enjoy your burger! | 謝謝！漢堡慢慢享用！
+Z Thanks for your patience! | 謝謝你的耐心！
+
+[地雷]
+! Sorry? | 沒聽清楚時，尾音往上揚，意思就是「不好意思，你剛剛說什麼？」。單說「What?」有時會顯得有點衝，跟陌生人說「Sorry?」比較保險。
+! Sorry, I don't understand. | 不好意思，我聽不懂。聽不懂時別用「I don't know」，那是「我不知道」，對方可能以為你聽懂了問題，只是不知道怎麼回答。也別隨便點頭說「Yes」，店員可能會以為你同意了剛才的提議。
+
+[字]
+one more time=再一次; more slowly=慢一點; more simply=簡單一點; more=更、再; time=次; speak up=大聲一點; speak=說話; slowly=慢慢地; a little=一點; little=一點; repeat=再說一次; last=最後的; part=部分; simply=簡單地; simpler=更簡單的; words=字; sign=告示; we'll=我們會; spell=拼出字母; catch=聽清楚; hear=聽到; understand=聽懂、看懂; name=名字; question=問題; word=字; number=號碼; menu=菜單; means=意思是; mean=意思是; how this works=這個怎麼用; works=運作、能用;
+talking=講話; talk=講話; too fast=太快; fast=快; let me=讓我; let=讓; make sense=說得通、聽得懂; sense=道理; write it down=寫下來; write=寫; hang on=等一下; hang out=待著; hang=待著、等; gimme=給我（give me 連起來念）; one sec=一下下; sec=一秒、一下子; never mind=算了、沒事; never=從不; mind=在意;
+heads up=先跟你說一聲; heads=頭（heads up 是「先提醒你」）; fryer's=炸鍋是; fries=薯條; today=今天; chips=洋芋片; side salad=小份沙拉; on the side=醬另外裝; side=附餐、旁邊; salad=沙拉; instead=代替; alright=好; actually=其實; ran out of=賣完了; ran=跑（ran out of 是「賣完了」）; either=二選一; you got it=好的; sure thing=沒問題; got=拿到; thing=東西;
+something to drink=喝的東西; drink=飲料; bucks=塊錢（美金）; free refills=免費續杯; free=免費; refills=續杯; add=加; only=只、才; loud=大聲、吵; no problem=沒問題; problem=問題; cup=杯子; sauce=醬; garlic=大蒜; hot sauce=辣醬; hot=辣; super=超級; spicy=辣; honey mustard=蜂蜜芥末醬; honey=蜂蜜; mustard=芥末醬; kind of=有點; kind=種類; sweet=甜; try=試; ketchup=番茄醬; cool=好啊; put=放;
+all set=都好了; set=好了; number's=號碼在; receipt=收據; listen for=注意聽; listen=聽; take too long=花太久; shouldn't=應該不會; long=久; they'll=他們會; call=叫; ready=準備好; wait=等; over there=那邊; fifteen=十五; thirty-two=三十二; sixty=六十;
+for here=內用; to go=外帶; eating=吃; bag=袋子; anywhere you like=你喜歡哪裡都行; anywhere=任何地方; sit=坐; real quick=很快問一下; real=很; quick=快; app=手機程式; phone=手機; no worries=沒關係; worries=擔心; scan=掃描; right there=就在那邊; anything else=還要別的; something else=別的; else=別的; that's it=就這些; water=水; here you go=給你; enjoy=享用; burger=漢堡; patience=耐心; tray=托盤

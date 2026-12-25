@@ -1,0 +1,134 @@
+@no 20
+@title 買車票、加值
+@sign Tickets
+@goal 買到對的車票：幾張、單程還是來回、幾點開、幾點到
+@npc 火車站售票員，五十幾歲女生，動作俐落
+@voice us-f
+@scene 美國的火車站，你和一個朋友在排隊，要買去波士頓的票
+@persona 你是美國火車站的售票員，五十幾歲女生，做了很多年，動作俐落、語氣平穩。會一項一項問：去哪裡、幾張、單程還是來回、怎麼付錢，時間和月台講得很快。對方沒聽懂就把數字分開再講一次。
+
+[骨架]
+= 〇〇 to 〇〇, please. | 買票：先說幾張、什麼票，再說到哪裡 | to
+S <Two tickets> to <Boston>, please. | 兩張到波士頓，麻煩你。 | 你和朋友兩個人，要買去波士頓的票。 | T10865866
+S <One adult> to <Philadelphia>, please. | 一張全票到費城，麻煩你。 | 只有你一個大人，要去費城。 | -
+S <A round trip> to <Washington>, please. | 一張來回票到華盛頓，麻煩你。 | 你去華盛頓玩，隔天就回來，去回都要買。 | ~T9460875
+S <A one-way ticket> to <Boston>, please. | 一張單程票到波士頓，麻煩你。 | 你去波士頓，回程朋友會開車載你。 | T9142979
+S <One adult and two children> to <Chicago>, please. | 一個大人兩個小孩到芝加哥，麻煩你。 | 你帶兩個小孩，三個人要去芝加哥。 | -
+S <Three tickets> to <the airport>, please. | 三張到機場，麻煩你。 | 你們三個人要搭接駁巴士去機場。 | ~T8758567
+S <Two tickets> to <San Diego>, please. | 兩張到聖地牙哥，麻煩你。 | 你和朋友在洛杉磯，要去聖地牙哥玩。 | T53932
+= I'd like to 〇〇. | 客氣地說你想辦什麼事 | i'd like to/we'd like to/i want to
+S I'd like to <add money to my card>. | 我想加值。 | 你的地鐵卡快沒錢了，走到服務台。 | ~T1788344
+S I'd like to <change my ticket>. | 我想改票。 | 你睡過頭，想改搭晚一點的車。 | T3753826
+S I'd like to <cancel my ticket>. | 我想取消車票。 | 票已經買了，但行程取消，你不去了。 | T3753818
+S I'd like to <reserve a seat>. | 我想訂位子。 | 週末人很多，你怕上車沒位子。 | T272108
+S I'd like to <change my seat>. | 我想換座位。 | 隔壁的人一直大聲講電話，你找站務員。 | T272107
+S <We'd> like to <sit together>. | 我們想坐在一起。 | 你和朋友不想被分開坐。 | ~T5401479
+S I'd like to <get a refund>. | 我想退款。 | 你的車班臨時取消了，想把票錢拿回來。 | T319868
+= What time does 〇〇? | 問幾點開、幾點到 | what time/when
+S What time does <it leave>? | 幾點開？ | 售票員說有一班直達的，你問那班的時間。 | ~T2706707
+S What time does the <next train> leave? | 下一班火車幾點開？ | 你剛好錯過一班，想搭再來那班。 | T401621
+S What time does the <last bus> leave? | 末班公車幾點開？ | 你想玩到很晚，怕沒車回去。 | T10646811
+S What time does <the next one come>? | 下一班幾點來？ | 公車剛開走，你問站牌旁的人。 | ~T10900334
+S What time <do we get there>? | 我們幾點會到？ | 朋友要來車站接你們，你要跟他說時間。 | ~T5536605
+S What time does <the ticket office close>? | 售票處幾點關？ | 你想吃完晚餐再回來買票。 | ~T10652763
+S What time does the <first train> leave? | 首班車幾點開？ | 你明天一大早就要出發。 | T245548
+
+[聽]
+L One way or round trip? | 單程還是來回？ | round trip | ~T1655645
+L Can I see your ID? | 可以看一下你的證件嗎？ | ID | -
+L It leaves at three fifteen from track nine. | 三點十五分，九號月台開。 | three fifteen | -
+L It's running about twenty minutes late. | 大概晚二十分鐘。 | twenty minutes late | -
+L You're gonna have to change trains. | 你得換車。 | change trains | -
+L Sorry, we're sold out tonight. | 不好意思，今晚的票賣完了。 | sold out | ~T3819186
+L Window or aisle? | 靠窗還是靠走道？ | aisle | T516633
+L How much do you wanna add? | 要加值多少？ | How much | -
+
+[上場]
+O 你和朋友在火車站，要去波士頓。輪到你們了，售票員抬頭看你。
+# ticket
+N Next, please! Hi, where to? | 下一位！你好，要去哪裡？ | -
+N Hi there. Where are you headed today? | 你好，今天要去哪裡？ | -
+E Where are you going? | 你要去哪裡？
+W two 你跟朋友兩個人，要去波士頓
+A two | Two tickets to Boston, please. | 兩張到波士頓，麻煩你。 | boston/ticket
+R two | Okay, two to Boston. | 好，兩張到波士頓。
+# trip
+N One way or round trip? | 單程還是來回？ | ~T1655645
+N Is that one way or round trip? | 是單程還是來回？ | -
+E Need a ticket back? | 回程票要嗎？
+W round 你們後天就回來，去回都要買
+W one 你們只要去的票，不用回程
+A one | One way, please. | 單程，麻煩你。 | one way/single/not coming/just going/only going/^no
+A round | Round trip, please. | 來回，麻煩你。 | round/return/both/come back/coming back/^yes/^yeah
+R one | One way. You got it. | 單程，好的。
+R round | Round trip. You got it. | 來回，好的。
+# when
+C 你想知道搭哪一班、去哪個月台，問她火車幾點開。
+A ask | What time does the train leave? | 火車幾點開？ | leave/depart/next train/next one/what time is/when is/go
+I The next one leaves at three thirty, from track nine. | 下一班三點半開，九號月台。 | 3:30，九號月台
+I There's one at three forty. Go to track seven. | 三點四十分有一班，去七號月台。 | 3:40，七號月台
+I It leaves at three fifty, from track twelve. | 三點五十分開，十二號月台。 | 3:50，十二號月台
+I It leaves in ten minutes, from track five. | 再十分鐘就開，五號月台。 | 再十分鐘，五號月台
+Q 幾點開？在哪個月台？
+# arrive
+C 朋友的家人要來接你們，問她你們幾點會到。
+A ask | What time do we get there? | 我們幾點會到？ | get there/get to/get in/arrive/arrival/be there/boston
+I You'll get in around seven thirty. | 大概七點半到。 | 7:30 左右
+I It gets there at seven forty-five. | 七點四十五分到。 | 7:45
+I You should be there by eight. | 你們應該最晚八點會到。 | 8:00 以前
+I Ten after eight, if it's on time. | 準點的話，八點十分到。 | 8:10
+Q 幾點會到？
+# pay
+N That'll be one hundred and sixty dollars. How would you like to pay? | 總共一百六十塊。你要怎麼付？ | -
+N Okay, your total is one sixty. Cash or card? | 好，總共一百六。付現還是刷卡？ | -
+E One hundred sixty dollars. Cash? Card? | 一百六十元。現金？刷卡？
+W card 刷信用卡
+W cash 付現金
+A card | Card, please. | 刷卡，麻煩你。 | card/credit/visa/mastercard
+A cash | Cash, please. | 付現，麻煩你。 | cash
+R card | Okay, go ahead and insert your card. | 好，請插卡。
+R cash | Out of two hundred? Here's your change. | 收你兩百？這是找你的錢。
+# card
+C 買完票，你想順便幫地鐵卡加值，跟她說。
+A ask | I'd like to add money to my card. | 我想加值。 | add/reload/refill/top up/money/charge/recharge/card
+I Sorry, not here. Use the machine by the stairs. | 不好意思，這裡不行。用樓梯旁邊的機器。 | 用樓梯旁邊的機器
+I You can do that at the subway station, downstairs. | 樓下的地鐵站可以加值。 | 去樓下的地鐵站
+I You can do it at those machines over there. They take cash and cards. | 那邊那幾台機器可以加值，現金、刷卡都行。 | 用那邊的機器，現金、刷卡都行
+I We don't do that here. Ask at the subway station across the street. | 我們這裡沒辦法，去對面的地鐵站問問看。 | 去對面的地鐵站問
+Q 要去哪裡加值？
+# id ! <pay
+N Can I see your ID, please? | 可以看一下你的證件嗎？ | -
+E Your ID, please? | 請給我看證件？
+W id 你把護照拿給她看
+A id | Sure, here's my passport. | 好，這是我的護照。 | passport/here/^sure/^yes/^yeah/okay/id
+R id | Thank you. Here you go. | 謝謝，還給你。
+# late !
+N Just so you know, trains are running a little late today. Is that okay? | 先跟你說一聲，今天的車都有點誤點。可以嗎？ | -
+E The trains are late today. Is that okay? | 今天火車會晚到。可以嗎？
+W ok 晚一點沒關係
+A ok | That's okay. | 沒關係。 | okay/fine/no problem/all right/alright/got it/thanks/thank/no worries/sure/don't mind/^yes/^yeah
+R ok | Thanks for understanding. | 謝謝你的體諒。
+# computer !
+N Sorry, my computer froze. Can you give me a minute? | 不好意思，我的電腦當掉了。可以等我一下嗎？ | -
+E Can you wait a minute? | 可以等一下嗎？
+W ok 跟她說沒問題，你可以等
+A ok | Sure, no problem. | 好，沒問題。 | sure/okay/no problem/no worries/take your time/^yes/^yeah/of course/fine
+R ok | Okay, it's back. Thanks for waiting. | 好，恢復了。謝謝你等我。
+Z You're all set. Have a nice trip! | 都好了。祝你們旅途愉快！
+Z Here are your tickets. Enjoy Boston! | 這是你們的票。祝你們在波士頓玩得開心！
+
+[地雷]
+! It leaves at three fifteen. | 15 和 50 很容易聽錯：fifteen 後半拉長、念重；fifty 前半念重，後面又短又輕。沒把握就反問 One five or five zero?，對方馬上就懂。
+! A round trip to Boston, please. | 美國的來回票叫 round trip，單程叫 one way。到英國買票要改說 return（來回）和 single（單程）。
+
+[字]
+tickets=票; ticket=票; boston=波士頓; adult=大人; one adult=一個大人; philadelphia=費城; round=（round trip＝來回）; round trip=來回; trip=旅程; washington=華盛頓; one-way=單程的; one-way ticket=單程票; children=小孩; chicago=芝加哥; airport=機場; san diego=聖地牙哥
+add=加; money=錢; add money to my card=加值（把錢加進卡裡）; card=卡; change=改、換; change my ticket=改票; cancel=取消; reserve=預訂; seat=座位; sit=坐; by the window=靠窗; together=一起; sit together=坐在一起; pay=付錢; credit=信用; credit card=信用卡; pay by credit card=刷信用卡
+time=時間; what time=幾點; leave=開走; leaves=開走; next=下一個; train=火車; next train=下一班火車; last=最後的; bus=公車; last bus=末班公車; next one=下一班; get there=到那裡; office=辦公室; ticket office=售票處; close=關門; first=第一個; first train=首班車
+way=路; one way=單程; id=證件; fifteen=十五; three fifteen=三點十五分; track=月台、軌道; track nine=九號月台; running=行駛; twenty=二十; minutes=分鐘; late=晚、誤點; twenty minutes late=晚二十分鐘; have to=必須、得; trains=火車; change trains=換車; sold=賣; sold out=賣完了; tonight=今天晚上
+next please=下一位; hi there=你好; where to=去哪裡; headed=要去; today=今天; going=去; coming=來; coming back=回來; got=得到; you got it=好的、沒問題; thirty=三十; three thirty=三點半; forty=四十; three forty=三點四十分; track seven=七號月台; fifty=五十; three fifty=三點五十分; twelve=十二; track twelve=十二號月台; in ten minutes=再十分鐘; track five=五號月台
+get in=到達; around=大約; seven thirty=七點半; gets=到; gets there=到那裡; forty-five=四十五; seven forty-five=七點四十五分; by eight=八點以前; ten after eight=八點十分; on time=準時
+hundred=百; one hundred=一百; sixty=六十; one sixty=一百六十; dollars=元; how would you like=你想怎麼…; total=總共; cash=現金; pay in cash=付現金; ahead=往前; go ahead=請（動手做）; insert=插入; out of two hundred=收你兩百; here's your change=這是找你的錢
+not here=這裡不行; use=用; machine=機器; machines=機器; stairs=樓梯; by the stairs=在樓梯旁邊; do that=做那件事; subway=地鐵; station=車站; subway station=地鐵站; downstairs=樓下; cards=卡; take cash and cards=收現金也收卡; ask=問; across=在對面; street=街; across the street=在對面
+passport=護照; here you go=給你; just so you know=先跟你說一聲; little=一點; a little late=有點晚; understanding=體諒; computer=電腦; froze=當掉了; give=給; minute=分鐘; give me a minute=等我一下; wait=等; wait a minute=等一下; problem=問題; no problem=沒問題; it's back=恢復了; waiting=等; set=準備好; you're all set=都好了; nice=愉快的; have a nice trip=祝你旅途愉快; enjoy=享受; enjoy boston=在波士頓好好玩
+window=窗戶、靠窗; aisle=走道、靠走道; there's one=有一班; over there=在那邊; that'll be=總共是; is that okay=可以嗎; that's okay=沒關係; be there=到那裡; here are your tickets=這是你的票; thanks for=謝謝你…; change my seat=換座位; get a refund=退款; refund=退款; need=需要

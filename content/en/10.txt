@@ -1,0 +1,211 @@
+@no 10
+@title 看菜單點餐
+@sign Bar & Grill
+@goal 點到想吃的：問出什麼好吃、點好主餐，不吃的東西請她拿掉
+@npc 服務生，二十幾歲女生，很有活力，愛跟客人聊兩句
+@voice us-f2
+@scene 美國一間平價餐廳，你跟朋友剛坐下，桌上放著兩本菜單
+@persona 你是美國平價餐廳的服務生，二十幾歲女生，活潑熱情，叫客人 you guys。先問喝什麼，等客人看完菜單再點餐；點主餐會追問要湯還是沙拉、牛排要幾分熟。上菜後會回來問好不好吃。一次只問一件事，沒聽懂就換短句再問。
+
+[骨架]
+= I'll have 〇〇 | 點餐，說你要什麼 | i'll have/i'd like/i'll take/i'll get/can i get/can i have/could i get/could i have
+S I'll have <this>, please. | 我要這個，麻煩你。 | 菜單上有照片，你指著其中一道。 | ~T10908803
+S I'll have <the same>. | 我要一樣的。 | 朋友點的聽起來很好吃，你也想吃那個。 | T1846830
+S I'll have <the chicken>. | 我要雞肉。 | 主餐有牛、有魚、有雞，你今天想吃雞。 | T6532178
+S I'll have <today's special>. | 我要今天的特餐。 | 黑板上寫著今天的特別菜色，你想試試看。 | T7977859
+S I'll have <water>. | 我喝水就好。 | 服務生問喝什麼，你不想喝甜的，也不想喝酒。 | T13892724
+S I'll have <the soup and a salad>. | 我要湯，再一份沙拉。 | 你不太餓，喝碗湯、配點生菜就飽了。 | ~T7977815
+S I'll have <another beer>. | 我要再一杯啤酒。 | 第一杯啤酒喝完了，你還想喝。 | T2546686
+= What's 〇〇? | 問這是什麼、什麼好吃、有沒有附 | what's/what is/what are/what do/does that/does this/does it
+S What's <good here>? | 你們這裡什麼好吃？ | 第一次來這家店，不知道哪些菜比較厲害。 | ~T2203693
+S What's <in this>? | 這裡面有什麼？ | 你指著一道菜名，想知道是用哪些東西做的。 | ~T12556612
+S What's <this>? | 這是什麼？ | 服務生端來一小盤東西，你沒有點。 | T413821
+S What's <the soup of the day>? | 今天的湯是什麼？ | 套餐附湯，每天不一樣，你想先知道再決定。 | T9815068
+S What's <today's special>? | 今天的特餐是什麼？ | 門口說每天有一道特別的菜，但沒寫是什麼。 | T3123959
+S What do you <recommend>? | 你推薦什麼？ | 菜單太長看不完，你想直接聽服務生的意見。 | T65040
+S Does that <come with fries>? | 那個有附薯條嗎？ | 你點了漢堡，想知道薯條要不要另外點。 | T10646902
+S Does this <have meat in it>? | 這個裡面有肉嗎？ | 朋友吃素，你幫他問這道菜能不能吃。 | T9667928
+= No 〇〇, please | 說不要加什麼、不吃什麼 | no/without/on the side/don't eat/allergic
+S No <onions>, please. | 不要洋蔥，麻煩你。 | 你點了漢堡，但是很怕生洋蔥的味道。 | ~T13625715
+S No <ice>, please. | 不要冰塊，麻煩你。 | 你點了可樂，可是牙齒怕冰。 | ~T13625715
+S No <cilantro>, please. | 不要香菜，麻煩你。 | 你點了墨西哥菜，偏偏受不了香菜。 | ~T13625715
+S Can I get it without <cheese>? | 可以不要加起司嗎？ | 你想點那個漢堡，可是你不吃起司。 | ~T10974490
+S Can I get <the dressing> on the side? | 醬可以另外放嗎？ | 沙拉常常淋太多醬，你想自己慢慢加。 | T13625867
+S I don't eat <beef>. | 我不吃牛肉。 | 服務生推薦牛排，可是你不吃牛。 | T5860710
+S I'm allergic to <shrimp>. | 我對蝦子過敏。 | 你一吃蝦子就起疹子，點餐前要先講。 | T12108042
+
+[聽]
+L Can I start you off with something to drink? | 要不要先點個喝的？ | something to drink | -
+L You guys ready to order? | 你們可以點餐了嗎？ | ready to order | -
+L Do you need a few more minutes? | 還要再看一下菜單嗎？ | a few more minutes | -
+L And for you? | 那你要點什麼？ | for you | W:phrasemix.com
+L How would you like that cooked? | 要幾分熟？ | cooked | -
+L Do you want soup or salad with that? | 附餐要湯還是沙拉？ | soup or salad | -
+L Any allergies I should know about? | 有沒有什麼東西會過敏？ | allergies | -
+L How's everything tasting? | 餐點還合口味嗎？ | tasting | W:pos.toasttab.com
+
+[上場]
+O 你跟朋友剛坐下，正在看菜單。服務生笑著走到桌邊。
+# drink
+N Hey guys! Can I start you off with something to drink? | 嗨，兩位！要不要先點個喝的？ | -
+N Hi there! What can I get you to drink? | 嗨！要喝什麼？ | -
+E What do you want to drink? | 你想喝什麼？
+W water 喝水就好，不要冰塊
+W beer 點一杯啤酒
+W coke 點一杯可樂
+A water | Water, no ice, please. | 水，不要冰塊，麻煩你。 | water
+A beer | I'll have a beer. | 我要一杯啤酒。 | beer
+A coke | I'll have a Coke, please. | 我要一杯可樂，麻煩你。 | coke/cola/pepsi/soda
+A other | I'll have an iced tea. | 我要一杯冰紅茶。 | tea/coffee/juice/lemonade/wine/i'll have/can i get/can i have/i'd like
+R water | You got it. | 好的。
+R other | Sure, coming right up. | 好，馬上來。
+G beer > id
+G coke > pepsi
+# id ?
+N Can I see your ID real quick? | 可以看一下你的證件嗎？ | -
+E I need to see your ID. | 我需要看你的證件。
+W yes 護照有帶，拿給她看
+W no 護照放在飯店，沒帶出來
+A no | Sorry, it's at my hotel. | 不好意思，放在飯店了。 | ^no/don't/not/hotel/forgot/left
+A yes | Sure, here you go. | 好，給你。 | yes/yeah/sure/here/passport/okay/of course
+R no | Sorry, I can't bring you a beer without it. I'll get you some water. | 不好意思，沒有證件不能給你啤酒。我幫你拿水來。
+R yes | Perfect, thanks. | 好的，謝謝。
+# pepsi ?
+N Is Pepsi okay? | 百事可樂可以嗎？ | -
+E We don't have Coke. We have Pepsi. Is that okay? | 我們沒有可口可樂，只有百事，可以嗎？
+W yes 百事可樂也可以
+W water 那就改喝水
+A water | I'll just have water, then. | 那我喝水就好。 | water/something else/instead/tea/juice
+A yes | Yeah, that's fine. | 可以，沒問題。 | yes/yeah/yep/fine/okay/sure/good/no problem/please
+A no | No, thanks. | 不用了，謝謝。 | ^no
+R water | You got it. | 好的。
+R yes | Perfect. | 好的。
+R no | Okay, I'll bring you some water, then. | 好，那我拿水給你。
+# ask
+C 菜單太長，你不知道點什麼。問她這裡什麼好吃。
+A ask | What's good here? | 你們這裡什麼好吃？ | good/recommend/popular/best/favorite/suggest/special/famous
+I The burgers are really popular. | 漢堡很多人點。 | 漢堡
+I Everybody loves our fried chicken. | 大家都很愛我們的炸雞。 | 炸雞
+I You gotta try the fish tacos. | 魚肉塔可一定要吃吃看。 | 魚肉塔可
+I Honestly, I'd get the steak. | 老實說，是我的話會點牛排。 | 牛排
+I The pasta's really good. It's my favorite. | 義大利麵很好吃，是我的最愛。 | 義大利麵
+Q 服務生推薦什麼？
+# order
+N Okay, one burger for your friend. And what can I get for you? | 好，你朋友一個漢堡。那你要點什麼？ | -
+N All right, your friend's having the burger. How about you? | 好，你朋友點漢堡。那你呢？ | -
+E What would you like to eat? | 你想吃什麼？
+W same 朋友點了漢堡，你也要一樣的
+W chicken 主餐點雞肉
+W steak 主餐點牛排
+W fish 主餐點鮭魚
+A same | I'll have the same. | 我要一樣的。 | same
+A chicken | I'll have the chicken. | 我要雞肉。 | chicken
+A steak | I'll have the steak. | 我要牛排。 | steak
+A fish | I'll have the salmon. | 我要鮭魚。 | salmon/fish
+A other | I'll have this, please. | 我要這個，麻煩你。 | i'll have/i'll take/i'll get/i'd like/can i get/can i have/this/that/burger/pasta/soup/salad/taco/special
+R same | Two burgers. Got it. | 兩個漢堡，好的。
+R other | Good choice. | 很會選喔。
+G chicken > side
+G steak > cooked
+G fish > out
+# side ?
+N That comes with soup or salad. Which would you like? | 那個有附湯或沙拉，你要哪一個？ | W:phrasemix.com
+N Do you want soup or salad with that? | 附餐要湯還是沙拉？ | -
+E Soup? Or salad? | 湯？還是沙拉？
+W soup 附餐選湯
+W salad 附餐選沙拉
+A soup | Soup, please. | 湯，麻煩你。 | soup
+A salad | I'll have the salad. | 我要沙拉。 | salad
+R soup | Sure. It's tomato soup today. | 好，今天是番茄湯。
+R salad | You got it. | 好的。
+# cooked ?
+N How would you like that cooked? | 要幾分熟？ | -
+N And how do you want your steak? | 牛排要幾分熟？ | -
+E Medium rare, medium, or well done? | 三分熟、五分熟，還是全熟？
+W mr 牛排要三分熟
+W medium 牛排要五分熟
+W well 牛排要全熟
+A mr | Medium rare, please. | 三分熟，麻煩你。 | medium rare
+A mw | Medium well, please. | 七分熟，麻煩你。 | medium well
+A well | Well done, please. | 全熟，麻煩你。 | well done/^well/fully
+A rare | Rare, please. | 一分熟，麻煩你。 | rare
+A medium | Medium, please. | 五分熟，麻煩你。 | medium
+R mr | You got it. | 好的。
+R mw | You got it. | 好的。
+R well | You got it. | 好的。
+R rare | You got it. | 好的。
+R medium | You got it. | 好的。
+# out ?
+N Oh, I'm sorry. We're all out of the salmon. | 啊，不好意思，鮭魚賣完了。 | W:phrasemix.com
+E No more salmon today. Sorry! | 今天沒有鮭魚了，抱歉！
+W chicken 那就改點雞肉
+A chicken | Okay, I'll have the chicken, then. | 好，那我要雞肉。 | chicken
+A what | Okay, what else is good? | 好，那還有什麼好吃的？ | what/recommend/suggest
+A other | Then I'll have the burger. | 那我要漢堡。 | burger/steak/pasta/same/this/that/i'll have/soup/salad/taco
+R chicken | Good choice. Sorry about that. | 很會選，剛剛不好意思。
+R what | Try the burger. You'll love it. | 吃吃看漢堡，你一定會喜歡。
+R other | Sure thing. Sorry about that. | 沒問題，剛剛不好意思。
+# change
+C 跟她說你不要加的東西。
+W onions 你不吃洋蔥
+W cheese 你不要起司
+W side 醬不要直接淋，請她另外放
+A onions | No onions, please. | 不要洋蔥，麻煩你。 | onion + no/without/don't/not/hold/allergic
+A cheese | No cheese, please. | 不要起司，麻煩你。 | cheese + no/without/don't/not/hold/allergic
+A side | Can I get the sauce on the side? | 醬可以另外放嗎？ | on the side/separate/separately
+A other | No mayo, please. | 不要美乃滋，麻煩你。 | no/without/don't/hold/allergic
+R onions | No onions. You got it. | 不要洋蔥，好的。
+R cheese | Sure, no cheese. | 好，不加起司。
+R side | Of course. | 當然可以。
+R other | No problem. | 沒問題。
+# taste
+C 菜上桌了，你吃了幾口，她又走過來。
+N How's everything tasting? | 餐點還合口味嗎？ | W:pos.toasttab.com
+N How is everything? | 都還好嗎？ | T401188
+E Is the food good? | 好吃嗎？
+W good 很好吃，跟她說一聲
+W fork 很好吃，不過叉子掉了，要再一支
+A fork | It's great. Could I get another fork? | 很好吃。可以再給我一支叉子嗎？ | fork/can i/could i/can we/could we
+A good | It's really good, thanks. | 很好吃，謝謝。 | good/great/delicious/amazing/yes/yeah/fine/perfect/love
+R fork | Sure, here's a clean one. | 好，這支乾淨的給你。
+R good | Awesome. Enjoy! | 太好了，慢慢享用！
+# celebrate ! <order
+N So, are you guys celebrating anything today? | 你們今天有要慶祝什麼嗎？ | -
+E Is today a special day? | 今天是特別的日子嗎？
+W birthday 今天是你朋友生日
+W no 沒什麼特別的，就是來吃晚餐
+A birthday | Yeah, it's my friend's birthday. | 對，今天是我朋友生日。 | birthday/anniversary/^yes/^yeah
+A no | No, we're just having dinner. | 沒有，我們只是來吃晚餐。 | ^no/nothing/just/dinner
+R birthday | Aw, happy birthday! | 哇，生日快樂！
+R no | Well, I'm glad you're here. | 很高興你們來。
+# water ! >change <taste
+C 過了一會兒，她拿著水壺走過來。
+N Can I top off your water? | 要幫你加水嗎？ | -
+N Can I get you some more water? | 要再來一點水嗎？ | -
+E More water? | 還要水嗎？
+W yes 要，請她加水
+W no 不用，水還夠
+A no | No, I'm good, thanks. | 不用了，謝謝。 | ^no/i'm good/i'm okay/i'm fine/we're good
+A yes | Yes, please. | 好，麻煩你。 | yes/yeah/yep/sure/please/okay/thanks/thank you
+R no | Okay! | 好！
+R yes | There you go. | 好了。
+# busy ! <order
+N Sorry about the wait, guys. It's crazy in here today. | 不好意思，讓你們久等了。今天店裡忙翻了。 | -
+E Sorry. We're very busy today. | 抱歉，我們今天很忙。
+W ok 跟她說沒關係
+A ok | No problem. Take your time. | 沒關係，慢慢來。 | no problem/okay/fine/no worries/all right/take your time/good/don't worry/yes/yeah/sure
+R ok | You guys are the best. | 你們人真好。
+Z Just let me know if you need anything else! | 還需要什麼再跟我說！
+
+[地雷]
+! I'll have the chicken. | 點餐說 I'll have… 或 Can I get…。I want… 文法沒錯，但聽起來像在命令人，有點衝。
+! Soup, please. | 「soup or salad?」講快了會黏在一起，很多人聽成 super salad（超級沙拉）就回 Yes。其實是二選一：湯還是沙拉。
+
+[字]
+the same=一樣的; chicken=雞肉; today's special=今天的特餐; water=水; soup=湯; salad=沙拉; another=再一個、另一個; another beer=再一杯啤酒; beer=啤酒; good here=這裡好吃的; soup of the day=今天的湯（每天不一樣）; recommend=推薦; come with=有附; comes with=有附; fries=薯條; meat=肉; onions=洋蔥; ice=冰塊; cilantro=香菜; cheese=起司; dressing=沙拉醬; sauce=醬; on the side=另外放; eat=吃; beef=牛肉; allergic to=對…過敏; shrimp=蝦子
+start you off with=先幫你上…; something to drink=喝的; drink=喝; you guys=你們（口語）; hey guys=嗨，各位; guys=各位; ready to order=準備好點餐; a few more minutes=再幾分鐘; how would you like=你要怎麼…; cooked=煮（幾分熟）; allergies=會過敏的東西; should know about=該知道的; how's everything tasting=餐點吃起來怎麼樣; hi there=嗨; what can i get=要幫你拿什麼
+coke=可樂; pepsi=百事可樂; iced tea=冰紅茶; you got it=好的; coming right up=馬上來; id=證件; real quick=一下下、很快; hotel=飯店; here you go=給你; bring=拿來; perfect=好的、太好了; be right back=馬上回來; fine=可以、沒問題; not really=不太想
+burgers=漢堡; burger=漢堡; popular=很受歡迎; everybody=大家; loves=很愛; fried chicken=炸雞; gotta try=一定要試試; fish=魚; fish tacos=魚肉塔可（墨西哥捲餅）; honestly=老實說; steak=牛排; pasta's=義大利麵; my favorite=我的最愛; all right=好; tonight=今晚; got it=好、知道了; good choice=很會選; salmon=鮭魚; tomato soup=番茄湯; today=今天
+medium rare=三分熟; medium well=七分熟; medium or well done=五分熟還是全熟; well done=全熟; medium please=五分熟，麻煩你; rare=一分熟（很生）; all out of=…賣完了; no more salmon=沒有鮭魚了; what else=還有什麼; try the=吃吃看…; you'll love it=你一定會喜歡; sure thing=沒問題; sorry about that=剛剛不好意思; of course=當然; no problem=沒問題; mayo=美乃滋
+food=菜、食物; fork=叉子; another fork=再一支叉子; awesome=太好了; enjoy=慢慢享用; celebrating=慶祝; special day=特別的日子; friend's=朋友的; birthday=生日; happy birthday=生日快樂; aw=哇; having dinner=吃晚餐; glad=很高興; top off your water=幫你把水加滿; some more water=再一點水; more water=再一點水; i'm good=我不用了; there you go=好了; about the wait=讓你們等; crazy in here=這裡忙翻了; busy=忙; take your time=慢慢來; the best=最棒的; let me know=跟我說; anything else=其他東西
+friend=朋友; having=點、吃; clean=乾淨的

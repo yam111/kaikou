@@ -1,0 +1,160 @@
+@no 29
+@title 聊喜歡的東西
+@sign House Party
+@goal 講得出自己喜歡什麼、不太喜歡什麼，也會反問對方
+@npc 朋友的同事，二十幾歲女生，第一次見面，愛笑、好奇心重
+@voice us-f
+@scene 朋友家的聚會，你坐在沙發上，旁邊是第一次見面的美國女生
+@persona 你是二十八歲的美國上班族，在同事家的聚會上第一次見到這位台灣人。外向、愛笑、好奇心重，愛看現場演出，家裡有兩隻貓，很怕恐怖片。聽到一樣的興趣會很興奮，會追問喜歡哪一個、為什麼，也會主動約人一起去玩。句子短、很口語，一次只問一件事。
+
+[骨架]
+= I like 〇〇. | 說自己喜歡什麼 | i like/i love/i really like/i'm into/i'm really into
+S I like <listening to music>. | 我喜歡聽音樂。 | 新朋友問你的興趣，你走到哪都戴著耳機。 | T256342
+S I like <playing video games>. | 我喜歡打電動。 | 新朋友問你的興趣，你一放假就開主機玩到半夜。 | T6784453
+S I like <singing>. | 我喜歡唱歌。 | 新朋友問你的興趣，你每個禮拜都約人去 KTV。 | T256533
+S I like <playing the guitar>. | 我喜歡彈吉他。 | 新朋友問你放假都在做什麼，你最常抱著那把琴。 | T12483786
+S I like <watching anime>. | 我喜歡看日本動畫。 | 新朋友問你的興趣，每一季的新番你都會追。 | ~T684673
+S I like <Japanese food>. | 我喜歡日本料理。 | 新朋友問你愛吃什麼，你最愛壽司跟拉麵。 | T259836
+S I like <spicy food>. | 我喜歡吃辣的。 | 新朋友問你愛吃什麼，你吃麵一定加一堆辣椒。 | T8825441
+S I like <cats>. | 我喜歡貓。 | 新朋友問你喜歡什麼動物，你手機裡全是橘貓。 | T354379
+= I don't really like 〇〇. | 客氣地說不太喜歡 | don't really like/don't like/not really into/not into/not a big fan/not a fan
+S I don't really like <coffee>. | 我不太喜歡咖啡。 | 同事問你怎麼都不喝拿鐵、美式，你平常只喝茶。 | ~T10512030
+S I don't really like <horror movies>. | 我不太喜歡恐怖片。 | 朋友想看鬼片，你看完會不敢關燈睡覺。 | T8030231
+S I don't really like <crowds>. | 我不太喜歡人多的地方。 | 朋友約你去跨年晚會，你一想到人擠人就累。 | ~T10177257
+S I don't really like <sweets>. | 我不太喜歡甜食。 | 朋友發現你糖果、蛋糕、餅乾都不碰，問你為什麼。 | ~T6573905
+S I don't really like <getting up early>. | 我不太喜歡早起。 | 朋友約你清晨五點去看日出，你最怕那種時間。 | ~T6914516
+S I don't really like <cold weather>. | 我不太喜歡冷天氣。 | 朋友約你冬天去加拿大玩，你一冷就全身發抖。 | ~T4890075
+S I don't really like <beer>. | 我不太喜歡啤酒。 | 朋友問你怎麼每次都不點啤酒，你喝不慣那個苦味。 | T9020886
+S I'm not really into <sports>. | 我對運動沒什麼興趣。 | 新朋友問你支持哪一隊，你從來不看球賽。 | T7113086
+= What kind of 〇〇 do you like? | 反問對方喜歡哪一種 | what kind of/what type of/what sort of
+S What kind of <music> do you like? | 你喜歡什麼樣的音樂？ | 對方說他每個月都去聽演唱會，你想知道他都聽哪種。 | T2954145
+S What kind of <food> do you like? | 你喜歡吃什麼樣的東西？ | 你想請新朋友吃晚餐，先問他的口味。 | T679874
+S What kind of <movies> do you like? | 你喜歡什麼樣的電影？ | 你們約好進戲院，由你挑片，先問他的喜好。 | T2184058
+S What kind of <games> do you like? | 你喜歡什麼樣的遊戲？ | 對方說他家有三台主機，你也愛玩，想繼續聊。 | T6258215
+S What kind of <books> do you like? | 你喜歡什麼樣的書？ | 對方家整面牆都是書櫃，你想知道他愛看哪種。 | T3071189
+S What kind of <anime> do you like? | 你喜歡什麼樣的日本動畫？ | 對方的手機殼是日本動畫角色，你想問他都看哪種。 | ~T2954145
+S What kind of <beer> do you like? | 你喜歡哪一種啤酒？ | 你要請對方喝一杯，酒吧牆上寫了二十幾種。 | T12170816
+
+[聽]
+L What are you into these days? | 你最近在迷什麼？ | into | T243812
+L Are you a cat person or a dog person? | 你是貓派還是狗派？ | cat person | T11890947
+L I'm really into hiking. | 我很迷爬山。 | really into | ~T6873197
+L I'm not a big fan of spicy food. | 我不太愛吃辣。 | not a big fan | ~T6377899
+L That's not really my thing. | 那個不太是我的菜。 | not really my thing | T4999047
+L Who's your favorite singer? | 你最喜歡哪個歌手？ | favorite singer | T2711778
+L No way! Me too! | 真的假的！我也是！ | Me too | -
+L It depends. | 看情況。 | depends | ~T4853367
+
+[上場]
+O 朋友家的聚會，你坐在沙發上，旁邊是第一次見面的美國女生。她笑著跟你聊起來。
+# fun
+N So what do you do for fun? | 那你平常都做什麼消遣？ | T8394443
+N So, what are you into? | 那你平常喜歡什麼？ | -
+E What do you like to do? | 你喜歡做什麼？
+W guitar 你平常最愛彈吉他
+W games 你平常最愛打電動
+W sing 你平常最愛唱歌
+W anime 你平常最愛看日本動畫
+A guitar | I like playing the guitar. | 我喜歡彈吉他。 | guitar
+A games | I like playing video games. | 我喜歡打電動。 | game/gaming/gamer
+A sing | I like singing. | 我喜歡唱歌。 | sing/singing/karaoke
+A anime | I like watching anime. | 我喜歡看日本動畫。 | anime/cartoon
+A other | I like listening to music. | 我喜歡聽音樂。 | music/listen/listening/like/love/into/enjoy/watch/watching/play/playing/read/reading
+R guitar | That's so cool! You should play something for us! | 好酷喔！你彈一首給我們聽嘛！
+R games | Same here! I was up until two last night! | 我也是！我昨天玩到兩點！
+R sing | Nice! I only sing in the shower. | 不錯耶！我只敢在洗澡的時候唱。
+R anime | No way, me too! I watch it every night! | 真的假的，我也是！我每天晚上都看！
+R other | Nice! Me too! | 不錯耶！我也是！
+# music *
+C 換你問她：她喜歡什麼樣的音樂。
+A ask | What kind of music do you like? | 你喜歡什麼樣的音樂？ | music/song/listen/band/singer
+I Rock, mostly. I go to a lot of live shows. | 大部分是搖滾。我常去看現場。 | 搖滾
+I I'm really into jazz. It helps me relax. | 我很迷爵士，聽了會放鬆。 | 爵士
+I Honestly? K-pop. I know all the dances! | 老實說？韓國流行歌。舞我全都會跳！ | 韓國流行歌
+I Country. I grew up in Texas! | 鄉村音樂。我在德州長大的！ | 鄉村音樂
+Q 她喜歡聽什麼音樂？
+# food *
+N Is there any food you don't like? | 有什麼你不喜歡吃的嗎？ | -
+N Are you a picky eater? | 你會挑食嗎？ | T6027159
+E Any food you don't like? | 有不喜歡吃的嗎？
+W sweets 你不太喜歡甜食
+W cilantro 你不太喜歡香菜
+W none 你什麼都喜歡吃
+A sweets | I don't really like sweets. | 我不太喜歡甜食。 | sweet/dessert/cake/candy/sugar
+A cilantro | I don't really like cilantro. | 我不太喜歡香菜。 | cilantro/coriander
+A none | No, I like everything. | 沒有，我什麼都喜歡。 | ^no/^not really/everything/nothing/anything
+A other | I don't really like seafood. | 我不太喜歡海鮮。 | don't/not/hate/can't/yes/yeah
+R sweets | Really? More dessert for me, then! | 真的喔？那甜點都歸我囉！
+R cilantro | Oh my gosh, same! It tastes like soap! | 天啊，我也是！吃起來像肥皂！
+R none | Lucky you! I'm so picky. | 真好！我超挑食的。
+R other | Okay, good to know! | 好，我知道了！
+# movie *
+N Do you like horror movies? | 你喜歡恐怖片嗎？ | T2980150
+N How do you feel about scary movies? | 你覺得恐怖片怎麼樣？ | -
+E Do you like scary movies? | 你喜歡恐怖片嗎？
+W no 你不太喜歡恐怖片
+W yes 恐怖片你超愛看
+A no | I don't really like horror movies. | 我不太喜歡恐怖片。 | don't/not/hate/scared/^no/can't/too scary
+A yes | I love them! | 我超愛的！ | love/like/yes/yeah/great/fun
+R no | Same! I can't sleep after watching one. | 我也是！看完都睡不著。
+R yes | Wow, you're brave! I always cover my eyes. | 哇，你膽子好大！我每次都摀住眼睛。
+# pet *
+N Are you a cat person or a dog person? | 你是貓派還是狗派？ | T11890947
+N So, cats or dogs? | 那，貓還是狗？ | -
+E Do you like cats or dogs? | 你喜歡貓還是狗？
+W cat 你比較喜歡貓
+W dog 你比較喜歡狗
+W both 貓跟狗你都喜歡
+A both | I like both. | 我兩種都喜歡。 | both/cats and dogs/dogs and cats
+A dog | I'm a dog person. | 我是狗派。 | dog person/like dog/love dog/prefer dog/dog more/dog better/^dog/a dog/my dog/definitely dog/probably dog/maybe dog/think dog/say dog
+A cat | I'm a cat person. | 我是貓派。 | cat
+R both | Good answer! | 很會回答喔！
+R cat | Yes! I have two cats at home! | 耶！我家有兩隻貓！
+R dog | Aw, dogs are great. I have two cats, though! | 噢，狗很棒。不過我家養兩隻貓！
+# drink !
+N The drinks are right here. You want anything? | 飲料就在這裡，你要喝什麼嗎？ | -
+E Do you want a drink? | 你要喝什麼嗎？
+W water 你想喝水
+W no 你的飲料還有，不用拿
+A no | No thanks, I'm good. | 不用，謝謝。 | ^no/i'm good/i'm okay/i'm fine/still have
+A water | Just water, please. | 水就好，麻煩你。 | water/soda/coke/tea/juice/beer/please/yes/yeah/sure
+R no | Okay, cool! | 好喔！
+R water | You got it! Here you go. | 沒問題！來，給你。
+# concert !
+N We're going to a concert on Saturday. Wanna come? | 我們星期六要去看演唱會，要不要一起來？ | -
+E Do you want to go to a concert with us? | 你想跟我們去看演唱會嗎？
+W yes 你很想去，開心地答應
+W no 你星期六已經有約了
+A no | Sorry, I already have plans. | 不好意思，我已經有約了。 | ^no/sorry/plans/can't/busy/have to/work
+A yes | Sure, I'd love to! | 好啊，我很想去！ | sure/yes/yeah/love to/like to/want to/okay/sounds good/sounds fun/sounds great/of course/i'm in
+R yes | Awesome! It's gonna be so fun! | 太棒了！一定超好玩！
+R no | Aw, bummer! Maybe next time! | 噢，好可惜！那就下次吧！
+# shoes !
+N Oh my gosh, I love your shoes! Where'd you get them? | 天啊，我好喜歡你的鞋子！在哪裡買的？ | ~T6527990
+E Nice shoes! Where did you buy them? | 鞋子好看耶！你在哪裡買的？
+W taiwan 鞋子是在台灣買的
+W online 鞋子是網路上買的
+A taiwan | Thanks! I got them in Taiwan. | 謝謝！我在台灣買的。 | taiwan/taipei
+A online | Thanks! I got them online. | 謝謝！我在網路上買的。 | online/internet/website
+A other | Thanks! I don't remember where I got them. | 謝謝！我不記得在哪裡買的了。 | thanks/thank you/store/shop/bought/got/remember/forgot/don't know
+R taiwan | No way! I've always wanted to go to Taiwan! | 真的假的！我一直很想去台灣！
+R online | Ooh, send me the link later! | 喔，晚點把連結傳給我！
+R other | They're so cute! | 好可愛喔！
+Z Hey, it was really nice talking to you! | 跟你聊天很開心！
+Z It was so nice meeting you! | 很高興認識你！
+
+[地雷]
+! I really like music. | 「很喜歡」是 really like。照中文說成 I very like 是錯的，把 very 換成 really 就對了。
+! I don't really like coffee. | 「不太喜歡」是 don't really like。順序換成 really don't like，會變成「真的很不喜歡」，語氣重很多。
+
+[字]
+listening to music=聽音樂; listening=聽; music=音樂; playing video games=打電動; video games=電動、電玩; video=影片、電子（遊戲）; games=遊戲; singing=唱歌; playing the guitar=彈吉他; playing=玩、彈; guitar=吉他; watching anime=看動畫; watching=看; anime=動畫（日本的）; japanese food=日本料理; japanese=日本的; food=食物、吃的; spicy food=辣的東西; spicy=辣的; cats=貓; cat=貓
+don't really like=不太喜歡; coffee=咖啡; horror movies=恐怖片; horror=恐怖; movies=電影; crowds=人擠人的地方; sweets=甜食; getting up early=早起; getting up=起床; getting=變得、起（床）; early=早; cold weather=冷天氣; cold=冷; weather=天氣; beer=啤酒; not really into=沒什麼興趣; into=對…有興趣、迷上; sports=運動、球賽
+what kind of=什麼樣的; kind=種類; books=書; what are you into=你喜歡什麼、在迷什麼; these days=最近; days=日子; cat person=貓派; dog person=狗派; person=人; dog=狗; dogs=狗; really into=很迷; hiking=爬山、健行; not a big fan of=不太喜歡; big=大; fan=粉絲; not really my thing=不太是我的菜; thing=東西、事情; favorite=最喜歡的; singer=歌手; no way=真的假的、不會吧; way=方法; me too=我也是; it depends=看情況; depends=要看
+for fun=當消遣、好玩; fun=好玩; cool=酷; play=彈、玩; same here=我也是; same=一樣; was up until two=到兩點都還沒睡; last night=昨天晚上; last=上一個; night=晚上; nice=不錯、真好; only=只; sing=唱; in the shower=洗澡的時候; shower=淋浴; watch=看; every night=每天晚上; every=每一個
+rock=搖滾; mostly=大部分; a lot of=很多; lot=很多; live shows=現場演出; live=現場的; shows=演出; jazz=爵士; helps=幫助; relax=放鬆; honestly=老實說; k-pop=韓國流行歌; dances=舞、舞步; country=鄉村音樂; grew up=長大; grew=成長; texas=德州
+picky eater=挑食的人; picky=挑食、挑剔; eater=吃東西的人; cilantro=香菜; seafood=海鮮; more=更多; dessert=甜點; oh my gosh=天啊; gosh=天啊; tastes like=吃起來像; tastes=吃起來; soap=肥皂; lucky you=你真好命、真好; lucky=幸運的; good to know=我知道了
+feel about=覺得…怎麼樣; feel=覺得; scary=可怕的; sleep=睡覺; after watching one=看完一部之後; wow=哇; brave=勇敢; always=每次、總是; cover=遮住; eyes=眼睛; love=很愛; both=兩個都; good answer=回答得好; answer=回答; at home=在家裡; home=家; aw=噢; though=不過
+grab a drink=拿杯喝的; grab=拿; drink=飲料、喝; water=水; i'm good=我不用了; you got it=沒問題; here you go=來，給你; got=買到、拿到; concert=演唱會; saturday=星期六; already=已經; have plans=有約了; plans=計畫、約; i'd love to=我很想; awesome=太棒了; so fun=超好玩; bummer=好可惜、掃興; maybe=也許; next time=下次; next=下一個; time=次、時間
+love your shoes=好喜歡你的鞋子; shoes=鞋子; where'd you get them=在哪裡買的; where'd=在哪裡（過去）; buy=買; remember=記得; taiwan=台灣; online=在網路上; always wanted to=一直很想; wanted=想要; ooh=喔; send me the link=把連結傳給我; send=傳、寄; link=連結; later=晚一點; cute=可愛; nice talking to you=跟你聊天很開心; talking=講話、聊天; nice meeting you=很高興認識你; meeting=認識
+drinks=飲料

@@ -1,0 +1,147 @@
+@no 17
+@title 問廁所、車站在哪
+@sign Restrooms
+@goal 問到路，聽懂要往哪走，再跟對方確認一次
+@npc 路人，四十幾歲男生，牽著狗在等紅燈，住這附近
+@voice us-m
+@scene 美國城市的市中心街角，你手機快沒電了，旁邊有個路人在等紅燈
+@persona 你是住在市中心的美國人，四十幾歲，牽著狗散步，友善但不囉嗦。指路時用路口、紅綠燈和店家當地標，講話自然、有點快。對方沒聽懂就拆成短句再講一次。會順口問對方從哪裡來、用走的還是開車。
+
+[骨架]
+= Is there 〇〇 near here? | 問附近有沒有 | is there
+S Is there <a restroom> near here? | 這附近有廁所嗎？ | 逛到一半，你急著想上廁所。 | ~T38946
+S Is there <a subway station> near here? | 這附近有地鐵站嗎？ | 你想搭地鐵，但街上看不到入口。 | ~T492050
+S Is there <an ATM> near here? | 這附近有提款機嗎？ | 你身上沒現金了，要領錢。 | T6922493
+S Is there <a convenience store> near here? | 這附近有便利商店嗎？ | 半夜口渴，你想買瓶水和零食。 | T6528557
+S Is there <a pharmacy> near here? | 這附近有藥局嗎？ | 你頭痛，想去買止痛藥。 | T8902898
+S Is there <a bus stop> near here? | 這附近有公車站牌嗎？ | 你走累了，想改搭公車。 | ~T492050
+S Is there <a good coffee shop> near here? | 這附近有不錯的咖啡店嗎？ | 你想坐下來喝杯好咖啡，問當地人。 | ~T6528557
+= How do I get to 〇〇? | 問某個地方怎麼走 | how do i get/how can i get
+S How do I get to <the train station>? | 火車站怎麼走？ | 你要搭火車，問路人怎麼走。 | T1655633
+S How do I get to <the airport>? | 機場要怎麼去？ | 下午要搭飛機，你人還在市區。 | T1655867
+S How do I get to <this address>? | 這個地址怎麼走？ | 你把手機上的地址拿給路人看，問路線。 | ~T12209817
+S How do I get to <this hotel>? | 這間飯店怎麼走？ | 你拿訂房紀錄給路人看，找不到飯店。 | ~T7782720
+S How do I get to <the museum>? | 博物館怎麼走？ | 你要去看展覽，走到一半迷路了。 | T6289376
+S How do I get to <the beach>? | 海灘怎麼去？ | 你穿著拖鞋拿著毛巾，想去玩水。 | T885053
+S How do I get to <Chinatown>? | 中國城怎麼走？ | 你想吃中餐，聽說這城市有一區都是。 | T40204
+= So I 〇〇? | 把聽到的路線重講一次，跟對方確認 | so i/so
+S So I <turn left>? | 所以我要左轉？ | 他講了一串，手往左邊比，你跟他確認。 | -
+S So I <go straight>? | 所以我直走就好？ | 他的手一直往前比，你跟他確認。 | -
+S So I <cross the street>? | 所以我要過馬路？ | 他指著對面，你確認是不是要走過去。 | -
+S So I <take the second right>? | 所以第二個路口右轉？ | 他比了個二，手又往右比，你跟他確認。 | -
+S So I <go past the bank>? | 所以要走過那間銀行？ | 他說看到銀行還要再往前，你跟他確認。 | -
+S So I <turn right at the light>? | 所以到紅綠燈右轉？ | 他指著前面的紅綠燈，手再往右比。 | -
+
+[聽]
+L Walk two blocks and turn right. | 走兩個路口，然後右轉。 | two blocks | T9289856
+L You're gonna make a left at the light. | 你到紅綠燈要左轉。 | make a left | -
+L It's just around the corner. | 轉個彎就到了。 | around the corner | T52272
+L It's across the street. | 在對面。 | across the street | T278384
+L It's on your left. | 在你左手邊。 | on your left | T9145953
+L It's about a ten-minute walk. | 走路大概十分鐘。 | ten-minute walk | ~T3605508
+L You can't miss it. | 你一定看得到。 | can't miss it | T52103
+L Sorry, I'm not sure. | 不好意思，我不太確定。 | not sure | -
+
+[上場]
+O 你在市中心的街角，手機快沒電了。旁邊有個牽著狗的路人在等紅燈。
+# restroom
+C 你急著上廁所，叫住他，問附近有沒有廁所。
+A ask | Excuse me, is there a restroom near here? | 不好意思，這附近有廁所嗎？ | restroom/rest room/bathroom/bath room/toilet/washroom
+I There's one in the coffee shop across the street. | 對面的咖啡店裡有。 | 對面的咖啡店
+I There's one in the library, on the first floor. | 圖書館的一樓有。 | 圖書館一樓
+I Go straight, and there's one in the park on your left. | 直走，左手邊的公園裡有。 | 直走，左邊的公園裡
+I Try the mall on the corner. There's one on the second floor. | 去轉角的購物中心看看，二樓有。 | 轉角的購物中心二樓
+Q 廁所在哪裡？
+# station *
+C 你等一下要搭火車，問他火車站怎麼走。
+A ask | How do I get to the train station? | 火車站怎麼走？ | station/train/subway
+I Go two blocks and turn left. | 走兩個路口，然後左轉。 | 走兩個路口，左轉
+I Go straight and turn right at the light. | 直走，到紅綠燈右轉。 | 直走到紅綠燈，右轉
+I Cross the street and take the first left. | 過馬路，第一個路口左轉。 | 過馬路，第一個路口左轉
+I Keep going straight. It's past the bank, on your right. | 一直直走，過了銀行，在你右手邊。 | 一直直走，過了銀行的右手邊
+Q 火車站怎麼走？
+# place *
+C 你還要找一個地方，問他附近有沒有。
+W atm 你沒現金了，要領錢
+W store 你口渴，想買瓶水和零食
+W drug 你頭痛，要買止痛藥
+A atm | Is there an ATM near here? | 這附近有提款機嗎？ | atm/a t m/cash machine/bank
+A drug | Is there a pharmacy near here? | 這附近有藥局嗎？ | pharmacy/drugstore/drug store/medicine
+A store | Is there a convenience store near here? | 這附近有便利商店嗎？ | store/market/shop/7-eleven/supermarket/grocery
+I There's one right around the corner, next to the pizza place. | 轉個彎就有，在披薩店旁邊。 | 轉角，披薩店旁邊
+I Yeah, there's one two blocks down, on your right. | 有，往前兩個路口，在你右手邊。 | 往前兩個路口，右手邊
+I The closest one's about a ten-minute walk from here. | 最近的從這裡走過去大概十分鐘。 | 最近的要走十分鐘
+I There's one inside the train station. | 火車站裡面有。 | 火車站裡面
+Q 最近的在哪裡？
+# visit *
+C 你下午想去一個地方玩，問他怎麼走。
+W museum 你想去博物館看展覽
+W beach 你想去海灘玩水
+A beach | How do I get to the beach? | 海灘怎麼去？ | beach
+A museum | How do I get to the museum? | 博物館怎麼走？ | museum
+G museum > left
+G beach > right
+# left ?
+N Keep going straight, then make a left at the light. | 一直直走，到紅綠燈左轉。 | -
+N Go down this street, then turn left at the bank. | 沿著這條街走，到銀行左轉。 | -
+N Go down to the gas station and take a left there. | 到加油站那邊，在那裡左轉。 | -
+E Go straight. Then turn left. | 直走。然後左轉。
+W left 把你聽到的路線重講一次，跟他確認
+A right | So I turn right? | 所以我要右轉？ | turn right/go right/a right/to the right/on the right
+A left | So I turn left? | 所以我要左轉？ | left
+A straight | So I go straight? | 所以我直走？ | straight/go down/walk down
+R right | No, no. Left. You turn left. | 不對不對，是左邊。你要左轉。
+R left | Yep, you got it. You can't miss it. | 對，沒錯。你一定看得到。
+R straight | Yeah, and then you turn left. | 對，然後再左轉。
+# right ?
+N Go down this street, then make a right at the light. | 沿著這條街走，到紅綠燈右轉。 | -
+N Go two blocks, then turn right at the gas station. | 過兩個路口，到加油站右轉。 | -
+N Keep going straight, then take a right at the bank. | 一直直走，到銀行右轉。 | -
+E Go straight. Then turn right. | 直走。然後右轉。
+W right 把你聽到的路線重講一次，跟他確認
+A left | So I turn left? | 所以我要左轉？ | left
+A right | So I turn right? | 所以我要右轉？ | right
+A straight | So I go straight? | 所以我直走？ | straight/go down/two blocks/walk down
+R left | No, no. Right. You turn right. | 不對不對，是右邊。你要右轉。
+R right | Yep, you got it. You can't miss it. | 對，沒錯。很好找，你一定看得到。
+R straight | Yeah, and then you turn right. | 對，然後再右轉。
+# walking !
+N Are you walking or driving? | 你是走路還是開車？ | -
+E Are you driving? | 你開車嗎？
+W walk 你是用走的
+W drive 你是開車來的
+A walk | I'm walking. | 我用走的。 | walking/walk/on foot/foot/don't have a car/no car/^no
+A drive | I'm driving. | 我開車。 | driving/drive/car/^yes/^yeah
+R drive | Oh boy. Parking around here is terrible. | 哎呀，這附近超難停車。
+R walk | Good. Parking around here is terrible. | 那就好，這附近超難停車。
+# phone !
+N Do you have a map on your phone? I can show you. | 你手機有地圖嗎？我可以指給你看。 | -
+E Got a map on your phone? | 你手機有地圖嗎？
+W no 你的手機快沒電了，開不了地圖
+W yes 你的手機還剩一點電，打開地圖給他看
+A no | Sorry, my phone's almost dead. | 不好意思，我手機快沒電了。 | ^no/sorry/dead/died/battery/almost/don't have/not working
+A yes | Yeah, here you go. | 有，給你看。 | ^yes/^yeah/^sure/here/okay
+R no | That's okay. It's easy to find. | 沒關係，很好找。
+R yes | Okay, so we're right here. | 好，我們現在在這裡。
+# from !
+N So, where are you visiting from? | 你是從哪裡來玩的？ | -
+E Where are you from? | 你從哪裡來？
+W taiwan 跟他說你從台灣來
+A taiwan | I'm from Taiwan. | 我從台灣來。 | taiwan/taipei
+R taiwan | Oh, cool! I've always wanted to go there. | 喔，酷！我一直很想去。
+Z Oh, that's my light. Enjoy your trip! | 喔，綠燈了，我先走囉。祝你玩得開心！
+Z Well, good luck. Have a good one! | 那就祝你順利，掰掰！
+
+[地雷]
+! So I turn left? | 對方只回 Right.，通常是「對、沒錯」的意思；如果回的是 No, right.，通常是在糾正你「是右邊」。聽不出來就指著那個方向再問一次。
+! Is there a restroom near here? | 在美國問廁所，說 restroom 或 bathroom。講 toilet 對方聽得懂，但在美國那個字是指馬桶，聽起來太直接；到了英國，toilet 才是平常的講法。
+
+[字]
+is there=有沒有; there's one=有一個; near here=這附近; restroom=廁所、洗手間; subway=地鐵; subway station=地鐵站; station=車站; atm=提款機; convenience=方便; convenience store=便利商店; store=店; pharmacy=藥局; bus=公車; bus stop=公車站牌; stop=站牌、站; coffee=咖啡; coffee shop=咖啡店; shop=店
+how do i get to=…怎麼走; train=火車; train station=火車站; airport=機場; address=地址; hotel=飯店; museum=博物館; beach=海灘; chinatown=中國城
+turn=轉彎; left=左邊; turn left=左轉; turn right=右轉; make a left=左轉; make a right=右轉; take a left=左轉; take a right=右轉; straight=直直地; go straight=直走; keep=繼續; going=走; keep going=繼續走; keep going straight=一直直走; cross=穿過; cross the street=過馬路; street=街、馬路; second=第二個; take the second right=第二個路口右轉; first=第一個; take the first left=第一個路口左轉; past=過了; go past=走過; bank=銀行; light=紅綠燈; at the light=到紅綠燈
+walk=走路; blocks=路口、街區; two blocks=兩個路口; two blocks down=往前兩個路口; around=繞過、附近; corner=轉角; around the corner=轉個彎; right around the corner=轉個彎就到; on the corner=在轉角; across=在對面; across the street=在對面; on your left=在你左手邊; on your right=在你右手邊; ten-minute=十分鐘的; ten-minute walk=走路十分鐘; miss=錯過; can't miss it=一定看得到; not from around here=不是這裡人; go down this street=沿著這條街走; walk down to=往前走到
+library=圖書館; floor=樓層; first floor=一樓; second floor=二樓; park=公園; try=去…看看; mall=購物中心; next=下一個; next to=在…旁邊; pizza=披薩; place=店、地方; pizza place=披薩店; gas=汽油; gas station=加油站; closest=最近的; one's=那個（one is 縮短）; closest one's=最近的那個; inside=在…裡面; got=得到; you got it=沒錯; nice=舒服、不錯; nice walk=走起來很舒服
+walking=走路; driving=開車; car=車子; luck=運氣; good luck=祝你好運、祝你順利; parking=停車; terrible=很糟糕; map=地圖; phone=手機; phone's=手機（phone is 縮短）; dead=沒電; show=給…看; easy=容易; find=找; easy to find=很好找; that's okay=沒關係; here you go=給你; right here=就在這裡; visiting=來玩; visiting from=從…來玩; taiwan=台灣; cool=酷; always=一直; wanted=想; always wanted to=一直很想; that's my light=輪到我過馬路了; enjoy=享受; trip=旅行; enjoy your trip=祝你玩得開心; have a good one=祝你愉快
+go two blocks=走兩個路口; walk two blocks=走兩個路口; around here=這附近; i've always wanted to=我一直很想; sure=確定; not sure=不確定; are you driving=你開車嗎; almost dead=快沒電
+boy=（oh boy）哎呀

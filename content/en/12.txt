@@ -1,0 +1,184 @@
+@no 12
+@title 咖啡店點飲料
+@sign Coffee
+@goal 點到想喝的：尺寸、牛奶、甜不甜、內用外帶都講清楚
+@npc 咖啡師，二十幾歲男生，講話輕鬆，手邊一直在忙
+@voice us-m2
+@scene 早上的美國街角咖啡店，輪到你站在收銀機前面
+@persona 你是美國街角咖啡店的咖啡師，二十幾歲男生，早上客人多，講話輕鬆、句子很短。先問要喝什麼，再一個一個問尺寸、牛奶、甜度、內用還是外帶，最後問名字好叫號。客人沒聽懂就換更短的講法。偶爾問要不要配點心，或說要等幾分鐘。
+
+[骨架]
+= Can I get 〇〇? | 在櫃台點飲料、要東西 | can i get/can i have/could i get/could i have/i'll have/i'd like
+S Can I get <a small latte>? | 可以給我一杯小杯拿鐵嗎？ | 你想喝拿鐵，但喝不多，小的就好。 | ~T3328173
+S Can I get <a medium iced coffee>? | 可以給我一杯中杯冰咖啡嗎？ | 天氣很熱，你要冰的咖啡，不大不小的那種。 | ~T3328173
+S Can I get <a hot tea>? | 可以給我一杯熱茶嗎？ | 外面很冷，你不喝咖啡，想喝茶暖一暖。 | ~T3328173
+S Can I get <a decaf latte>? | 可以給我一杯低咖啡因拿鐵嗎？ | 晚上想喝拿鐵，可是怕喝了睡不著。 | ~T3328173
+S Can I get <a coffee to go>? | 可以給我一杯咖啡外帶嗎？ | 你在趕時間，咖啡拿了就要走。 | T3328173
+S Can I have <a muffin>? | 可以給我一個瑪芬嗎？ | 玻璃櫃裡的瑪芬看起來很好吃，你想要一個。 | ~T3327507
+S Can I get <a refill>? | 可以續杯嗎？ | 咖啡喝完了，你拿空杯去櫃台，還想再喝。 | T13625692
+S Can I get <a cup of water>? | 可以給我一杯水嗎？ | 你要吞一顆藥，跟店員要杯白開水。 | ~T3328451
+= With 〇〇, please | 說飲料裡要加什麼、不加什麼 | with/without
+S A latte with <oat milk>, please. | 拿鐵換燕麥奶，麻煩你。 | 你喝牛奶會拉肚子，拿鐵想換成燕麥做的奶。 | ~T29490
+S A latte with <an extra shot>, please. | 拿鐵多加一份濃縮，麻煩你。 | 昨晚沒睡好，拿鐵想喝咖啡味重一點的。 | ~T29490
+S An iced coffee with <light ice>, please. | 冰咖啡少冰，麻煩你。 | 冰咖啡常常半杯都是冰塊，你想要少一點。 | ~T29490
+S Coffee with <cream and sugar>, please. | 咖啡加奶加糖，麻煩你。 | 你怕咖啡苦，想喝又香又甜的。 | ~T484733
+S A tea with <lemon>, please. | 茶加檸檬，麻煩你。 | 你點了茶，想喝起來酸酸的。 | T29490
+S Coffee with <milk>, please. | 咖啡加牛奶，麻煩你。 | 黑咖啡喝了胃不舒服，你想加一點白色的。 | ~T484733
+S A mocha with <no whipped cream>, please. | 摩卡不要鮮奶油，麻煩你。 | 你點摩卡，上面那坨白白的你不要。 | ~T29490
+= Is there 〇〇? | 問店裡有沒有某樣東西 | is there/are there/do you have
+S Is there <Wi-Fi here>? | 這裡有無線網路嗎？ | 你想坐下來用手機上網，先問店員。 | ~T8522918
+S Is there <an outlet>? | 有插座嗎？ | 手機只剩百分之三，你要找地方充電。 | T13386588
+S Is there <a restroom here>? | 這裡有洗手間嗎？ | 等咖啡的時候，你突然想上廁所。 | ~T9974544
+S Is there <a code for the restroom>? | 洗手間要密碼嗎？ | 廁所門鎖著，門上有按鍵，你去問店員。 | ~T12603431
+S Are there <any seats left>? | 還有空位嗎？ | 店裡擠滿人，你想知道還有沒有地方坐。 | T10794628
+S Do you have <any sugar>? | 有糖嗎？ | 咖啡太苦，桌上又找不到甜的可以加。 | T5311613
+S Is there <milk in this>? | 這裡面有牛奶嗎？ | 朋友對牛奶過敏，你要確認這杯能不能喝。 | ~T12100729
+
+[聽]
+L What can I get started for you? | 要幫你做什麼飲料？ | get started | -
+L For here or to go? | 內用還是外帶？ | to go | T9176763
+L What size would you like? | 要多大杯？ | size | -
+L Hot or iced? | 熱的還是冰的？ | iced | -
+L What kind of milk would you like? | 要哪一種奶？ | kind of milk | -
+L Do you want that warmed up? | 要幫你加熱嗎？ | warmed up | -
+L Can I get a name for the order? | 請問要留什麼名字？ | name | -
+L It's just gonna ask you a question here. | 螢幕上會問你一個問題（要不要給小費）。 | ask you a question | -
+
+[上場]
+O 早上的咖啡店，輪到你了。店員在收銀機後面看著你。
+# order
+N Hey, good morning! What can I get started for you? | 嘿，早安！要幫你做什麼飲料？ | -
+N Hi there. What can I get for you today? | 嗨，今天要點什麼？ | -
+E What would you like to drink? | 你想喝什麼？
+W latte 點一杯冰拿鐵
+W coffee 點一杯熱咖啡
+W tea 點一杯冰紅茶
+A latte | Can I get an iced latte? | 可以給我一杯冰拿鐵嗎？ | latte
+A tea | Can I get an iced black tea? | 可以給我一杯冰紅茶嗎？ | tea
+A coffee | Can I get a hot coffee? | 可以給我一杯熱咖啡嗎？ | coffee/americano
+A other | Can I get a cappuccino? | 可以給我一杯卡布奇諾嗎？ | cappuccino/mocha/juice/chocolate/water/can i get/can i have/could i get/could i have/i'll have/i'd like
+R other | Sure thing. | 沒問題。
+G latte > milk
+G coffee > cream
+G tea > sweet
+# milk ?
+N What kind of milk would you like? | 要哪一種奶？ | -
+N And what kind of milk for that? | 那奶要哪一種？ | -
+E Regular milk or oat milk? | 一般牛奶還是燕麥奶？
+W oat 牛奶換成燕麥奶
+W regular 用一般的牛奶就好
+A oat | Oat milk, please. | 燕麥奶，麻煩你。 | oat
+A other | Almond milk, please. | 杏仁奶，麻煩你。 | almond/soy/coconut
+A regular | Just regular milk, please. | 一般牛奶就好，麻煩你。 | regular/whole/normal/milk
+R oat | You got it. | 好的。
+R other | You got it. | 好的。
+R regular | Perfect. | 好的。
+# cream ?
+N Do you want any cream or sugar in that? | 要加奶或糖嗎？ | -
+N Cream and sugar? | 奶跟糖要嗎？ | -
+E Cream or sugar? | 要加奶或糖嗎？
+W both 加奶也加糖
+W black 什麼都不加，喝黑咖啡
+A cream | With cream, no sugar, please. | 加奶不加糖，麻煩你。 | no sugar/without sugar/just cream/just milk/only cream/only milk
+A black | No thanks, just black. | 不用，黑咖啡就好。 | black/^no/nothing/without/don't/plain
+A both | With cream and sugar, please. | 加奶加糖，麻煩你。 | both/cream/milk/sugar/yes/yeah/sure/please
+R cream | You got it. | 好的。
+R black | Okay, easy enough. | 好，這個簡單。
+R both | You got it. | 好的。
+# sweet ?
+N Do you want that sweetened or unsweetened? | 要加糖還是不加糖？ | -
+N Sweetened or unsweetened? | 甜的還是不甜的？ | -
+E Sugar or no sugar? | 要糖還是不要糖？
+W no 冰紅茶不要加糖
+W yes 冰紅茶要甜的
+A no | Without sugar, please. | 不要糖，麻煩你。 | unsweetened/un sweetened/no/not/without/don't
+A yes | With sugar, please. | 要加糖，麻煩你。 | sweetened/sweet/sugar/yes/yeah/sure/please
+R no | Got it, no sugar. | 好，不加糖。
+R yes | You got it. | 好的。
+# size *
+N What size would you like? | 要多大杯？ | -
+N And what size? | 要什麼尺寸？ | -
+E Small, medium, or large? | 小杯、中杯還是大杯？
+W small 要小杯的
+W medium 要中杯的
+W large 要大杯的
+A small | Small, please. | 小杯，麻煩你。 | small/tall
+A medium | A medium, please. | 中杯，麻煩你。 | medium/regular/grande
+A large | Large, please. | 大杯，麻煩你。 | large/big/venti
+R small | Perfect. | 好的。
+R medium | Perfect. | 好的。
+R large | Perfect. | 好的。
+# here *
+N Is that for here or to go? | 這是內用還是外帶？ | -
+N For here or to go? | 內用還是外帶？ | T9176763
+E Drink it here? Or take it with you? | 在這裡喝？還是帶走？
+W here 要坐在店裡喝
+W go 要帶走
+A go | To go, please. | 外帶，麻煩你。 | to go/take out/take it/take away/with me
+A here | For here, please. | 內用，麻煩你。 | here/stay/eat in/drink in/sit
+R go | You got it. | 好的。
+R here | Sure, sit anywhere you like. | 好，位子隨便坐。
+# name
+N Can I get a name for the order? | 請問要留什麼名字？ | -
+N And your name? | 你的名字是？ | -
+E What's your name? | 你叫什麼名字？
+W name 留你的名字（英文名或姓都可以）
+A name | It's Kevin. | 我叫 Kevin。 | *
+R name | Perfect. It'll be ready at the end of the counter. | 好的，等一下在櫃台最那邊拿。
+# ask
+C 你想上廁所。問他這裡有沒有洗手間。
+A ask | Is there a restroom here? | 這裡有洗手間嗎？ | restroom/bathroom/toilet/washroom/men's room
+I Yeah, it's in the back, on the left. | 有，在最裡面，左手邊。 | 最裡面的左手邊
+I Yep, down the hall, on your right. | 有，沿著走廊走，在你右手邊。 | 走廊的右手邊
+I Sure, it's right behind you. | 有，就在你後面。 | 就在你後面
+I It's upstairs, first door on the left. | 在樓上，左邊第一個門。 | 樓上，左邊第一個門
+I Sorry, we don't have one, but there's one next door. | 不好意思，我們沒有，不過隔壁有。 | 店裡沒有，隔壁有
+Q 洗手間在哪裡？
+# eat ! <name
+N Do you want anything to eat today? | 今天要配點吃的嗎？ | -
+N Anything to eat today? | 要吃點什麼嗎？ | -
+E Do you want some food? | 你要吃的嗎？
+W muffin 再點一個瑪芬
+W no 只要飲料就好
+A no | No, that's all, thanks. | 不用，這樣就好，謝謝。 | ^no/that's all/that's it/i'm good/i'm okay/i'm fine/nothing/just the
+A muffin | Can I get a muffin? | 可以給我一個瑪芬嗎？ | muffin/cake/cookie/bagel/sandwich/can i/i'll have/yes/yeah/sure
+R no | Okay, no problem. | 好，沒問題。
+G muffin > warm
+# warm ?
+N Do you want that warmed up? | 要幫你加熱嗎？ | -
+E Do you want it hot? | 你要熱的嗎？
+W yes 瑪芬要加熱
+W no 瑪芬不用加熱
+A no | No, that's okay. | 不用，沒關係。 | ^no/that's okay/i'm good/i'm fine/don't
+A yes | Yes, please. | 好，麻煩你。 | yes/yeah/yep/sure/please/okay
+R no | Okay! | 好！
+R yes | Sure thing. | 沒問題。
+# wait !
+N It's gonna be about ten minutes. Is that okay? | 大概要等十分鐘，可以嗎？ | -
+E You have to wait ten minutes. Is that okay? | 你要等十分鐘，可以嗎？
+W yes 沒關係，你可以等
+A yes | That's fine. | 沒關係。 | no problem/fine/okay/yes/yeah/sure/good/no worries/all right/can wait
+A no | Sorry, I'm in a hurry. | 不好意思，我在趕時間。 | ^no/hurry/can't/late/too long/not
+R yes | Awesome, thanks. | 太好了，謝謝。
+R no | Okay, I'll try to be quick. | 好，我盡量快一點。
+# app ! <name
+N Do you have our app? | 你有我們的手機程式嗎？ | -
+E Our app? On your phone? | 我們的程式？你手機裡有嗎？
+W no 你沒有裝他們的手機程式
+A no | No, I don't. | 沒有。 | ^no/don't/not
+A yes | Yes, it's right here. | 有，在這裡。 | yes/yeah/yep/here/sure
+R no | No worries. | 沒關係。
+R yes | Great, go ahead and scan it. | 好，直接掃就可以了。
+Z You're all set. We'll call your name when it's ready. | 都好了，做好會叫你的名字。
+Z Thanks! Have a great day. | 謝謝！祝你有美好的一天。
+
+[地雷]
+! An iced coffee with light ice, please. | 少冰常說 light ice，去冰是 no ice；little ice 比較少這樣講。美國一般咖啡店不一定有固定的半糖、微糖選項，想少甜一點可以說 half sweet（半糖）。
+! Black tea, please. | 紅茶是 black tea，不是 red tea。說 red tea，對方會以為你要的是別種茶。
+
+[字]
+do you have=你們有…嗎; our app=我們的手機程式; small=小的、小杯; latte=拿鐵; medium iced coffee=中杯冰咖啡; a medium please=中杯，麻煩你; small medium or large=小杯、中杯還是大杯; large=大的、大杯; iced=冰的; coffee=咖啡; hot=熱的; tea=茶; iced tea=冰紅茶; black tea=紅茶; decaf=低咖啡因; coffee to go=咖啡外帶; muffin=瑪芬; refill=續杯; cup of water=一杯水; cappuccino=卡布奇諾; mocha=摩卡; lemon tea=檸檬茶; lemon=檸檬
+milk=牛奶; oat milk=燕麥奶; almond milk=杏仁奶; regular milk=一般牛奶; kind of milk=…種奶; extra shot=多加一份濃縮; light ice=少冰; cream=奶（加進咖啡的）; whipped cream=鮮奶油; sugar=糖; sweetened=加糖的; unsweetened=不加糖的; just black=黑咖啡就好
+wi-fi=無線網路; outlet=插座; restroom=洗手間; code=密碼; seats left=剩下的位子; get started for you=先幫你做; for here or to go=內用還是外帶; to go please=外帶，麻煩你; what size would you like=要多大杯; what size=多大杯; warmed up=加熱; the order=這份餐點; name=名字; ask you a question=問你一個問題; good morning=早安; hi there=嗨; what can i get=要幫你拿什麼; today=今天; drink=喝
+sure thing=沒問題; you got it=好的; got it=好、知道了; perfect=好的、太好了; easy enough=這個簡單; sit=坐; anywhere you like=你喜歡的地方; ready=做好了; end of the counter=櫃台最那邊; kevin=Kevin（人名）; in the back=在後面、最裡面; on the left=在左邊; on your right=在你右手邊; down the hall=沿著走廊走; right behind you=就在你後面; upstairs=樓上; first door=第一個門; next door=隔壁
+eat=吃; food=食物; that's all=這樣就好; that's okay=沒關係; no problem=沒問題; ten minutes=十分鐘; have to wait=得等; fine=可以、沒問題; awesome=太好了; in a hurry=趕時間; try to be quick=盡量快一點; app=手機程式; use=用; phone=手機; right here=就在這裡; no worries=沒關係; go ahead and=直接…就好; scan=掃（條碼）; you're all set=都好了; call your name=叫你的名字; have a great day=祝你有美好的一天

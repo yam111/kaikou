@@ -1,0 +1,49 @@
+# 產生 credits.html：課文用到的 Tatoeba 例句是誰寫的（CC BY 2.0 FR 要標作者）。打包時會自動跑。
+import bz2, glob, html, json, os, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = 'C:/tmp/lang_method/corpus_native/%s_sentences_detailed.tsv.bz2'
+DB = os.path.join(ROOT, 'tools', 'authors.json')                       # 句子編號 → 作者，查過就記著
+
+
+def main():
+    db = json.load(open(DB, encoding='utf-8')) if os.path.exists(DB) else {}
+    use = {}
+    for lang in ('ja', 'en'):
+        use[lang] = {}
+        for f in glob.glob(os.path.join(ROOT, 'content', lang, '[0-9][0-9].txt')):
+            for m in re.finditer(r'\|\s*(~?)T(\d+)\s*$', open(f, encoding='utf-8').read(), re.M):
+                use[lang][m.group(2)] = use[lang].get(m.group(2), True) and bool(m.group(1))   # True＝只有改寫過
+        need = {i for i in use[lang] if i not in db}
+        if need:
+            with bz2.open(SRC % {'ja': 'jpn', 'en': 'eng'}[lang], 'rt', encoding='utf-8') as fp:
+                for l in fp:
+                    p = l.rstrip('\n').split('\t')
+                    if p[0] in need:
+                        db[p[0]] = p[3] if len(p) > 3 and p[3] not in ('', '\\N') else ''
+    json.dump(db, open(DB, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+    out, tot = [], 0
+    for lang, name in (('ja', '日文'), ('en', '英文')):
+        by = {}
+        for i in sorted(use[lang], key=int):
+            by.setdefault(db.get(i) or '（沒有署名）', []).append(i)
+        tot += len(use[lang])
+        out.append('<h2>%s例句　%d 句</h2>' % (name, len(use[lang])))
+        for a in sorted(by, key=lambda a: (-len(by[a]), a.lower())):
+            out.append('<p><b>%s</b> %s</p>' % (html.escape(a), ' '.join('<a href="https://tatoeba.org/zh-tw/sentences/show/%s">%s%s</a>' % (i, i, '＊' if use[lang][i] else '') for i in by[a])))
+    page = '''<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>開口・例句作者</title><meta name="theme-color" content="#0e131c">
+<style>body{margin:0;background:#0e131c;color:#cfd6e2;font:15px/1.7 system-ui,"PingFang TC","Noto Sans TC",sans-serif;padding:max(22px,env(safe-area-inset-top)) 20px 60px;max-width:760px;margin:auto}
+h1{font-size:22px;color:#fff;margin:0 0 6px}h2{font-size:17px;color:#fff;margin:34px 0 8px}p{margin:6px 0;color:#8b95a7;font-size:13px;word-break:break-word}b{color:#cfd6e2;font-size:14px;margin-right:4px}a{color:#8b95a7;text-decoration:none}.i{font-size:15px;color:#cfd6e2}.i a{color:#ffb84d}</style></head><body>
+<h1>例句作者</h1>
+<p class="i">課程裡的例句選自 <a href="https://tatoeba.org">Tatoeba</a>，由下面這些母語者寫成或認領，照 <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a> 授權使用。數字是句子編號，後面有＊的表示課程裡換過字。中文意思和情境是另外寫的。</p>
+<p class="i">英文音標取自 CMU Pronouncing Dictionary（BSD 授權）。招牌字型來自 Google Fonts（SIL OFL 1.1）。</p>
+%s
+</body></html>
+''' % '\n'.join(out)
+    open(os.path.join(ROOT, 'credits.html'), 'w', encoding='utf-8', newline='\n').write(page)
+    print('credits.html：%d 句、%d 位作者' % (tot, len({db.get(i) for l in use for i in use[l]})))
+
+
+if __name__ == '__main__':
+    main()

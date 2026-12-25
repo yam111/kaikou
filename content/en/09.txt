@@ -1,0 +1,152 @@
+@no 9
+@title 幾位、要等多久
+@sign Please Wait
+@goal 順利坐下來：講清楚幾位、問到要等多久、坐到想坐的位子
+@npc 餐廳門口的帶位員，二十幾歲男生，店裡很忙，動作快但很親切
+@voice us-m
+@scene 美國一家很熱門的餐廳，週五晚上七點，門口站滿等位子的人
+@persona 你是美國熱門餐廳的帶位員，二十幾歲男生，週五晚上客滿，講話快但很客氣。先問幾位、有沒有訂位，再報要等多久、留名字和電話。一次只問一件事，客人沒聽懂就換更短的講法。偶爾會多問人到齊了沒、坐沙發座可不可以。
+
+[骨架]
+= A table for 〇〇, please | 跟帶位的人說你們幾位 | table for/just/of us/waiting for
+S A table for <two>, please. | 兩位，麻煩你。 | 週末跟一個朋友走進餐廳，帶位的人看著你們。 | T13360549
+S A table for <four>, please. | 四位，麻煩你。 | 你跟爸媽、妹妹來吃飯，在門口跟店員說。 | T11031293
+S Just <one>, please. | 一位，麻煩你。 | 你自己一個人來吃飯，店員問幾位。 | ~T2891672
+S It's just <the two of us>. | 就我們兩個。 | 店員以為後面還有人，其實只有你跟朋友。 | T3636152
+S There are <five of us>. | 我們有五個人。 | 同事一起聚餐，連你一共五個。 | T13035171
+S A table for <two adults and a child>, please. | 兩個大人、一個小孩，麻煩你。 | 你跟哥哥帶姪子來吃飯，要讓店員知道有小孩。 | ~T13360549
+S We're <waiting for one more>. | 我們還在等一個人。 | 店員問人到齊了沒，還有一個朋友在路上。 | ~T3310987
+= How long 〇〇? | 問要等多久、能不能在這裡等 | how long/how much longer/is there a wait/can we wait/could we wait/can i wait
+S How long is <the wait>? | 要等多久？ | 門口站滿等位子的人，你想先知道再決定留不留。 | T11994627
+S <How long> will it be? | 大概要多久？ | 店員說現在沒位子，你跟朋友肚子都很餓。 | T275308
+S Is there <a wait>? | 現在要等嗎？ | 剛走進店裡，看起來很滿，不確定有沒有位子。 | ~T9434218
+S How much longer <will it be>? | 還要多久？ | 已經等了半小時，還沒輪到你，你去問店員。 | T2912616
+S How long is the wait <for a table outside>? | 戶外的位子要等多久？ | 裡面有位子，但你們只想坐露天的。 | ~T7006303
+S Can we wait <here>? | 我們可以在這裡等嗎？ | 店員說要等二十分鐘，門口剛好有張長椅。 | T8595360
+S Can we wait <at the bar>? | 我們可以在吧台等嗎？ | 位子還沒好，你們想先去吧台喝一杯。 | ~T8595360
+= Can we sit 〇〇? | 問能不能坐想坐的位子 | can we sit/could we sit/may we sit/can i sit/could i sit
+S Can we sit <over there>? | 我們可以坐那邊嗎？ | 角落有張空桌，你指給店員看。 | T4135172
+S Can we sit <outside>? | 我們可以坐外面嗎？ | 天氣很好，門口有露天的座位。 | ~T4135172
+S Can we sit <by the window>? | 我們可以坐窗邊嗎？ | 你們想一邊吃、一邊看街景。 | ~T4135172
+S Can we sit <at the bar>? | 我們可以坐吧台嗎？ | 桌子都滿了，吧台還有兩個空位。 | ~T4135172
+S Can we sit <in the back>? | 我們可以坐後面一點嗎？ | 靠門口很吵，你想坐最後面那一區。 | T8596637
+S Can we sit <together>? | 我們可以坐在一起嗎？ | 你們有六個人，店員想拆成兩桌。 | ~T3222932
+S Can we sit <inside>? | 我們可以坐室內嗎？ | 店員帶你們到露天座位，可是外面太熱。 | ~T4135172
+
+[聽]
+L How many in your party? | 你們幾位？ | How many | W:pos.toasttab.com
+L Do you have a reservation? | 有訂位嗎？ | reservation | T54308
+L It's gonna be about a twenty-minute wait. | 大概要等二十分鐘。 | twenty-minute wait | W:phrasemix.com
+L Can I get your name? | 請問怎麼稱呼？ | your name | W:phrasemix.com
+L We'll text you when your table's ready. | 位子好了會傳簡訊給你。 | text you | -
+L Is a booth okay? | 坐沙發座可以嗎？ | booth | -
+L Is your whole party here? | 你們的人都到齊了嗎？ | whole party | -
+L Right this way. | 這邊請。 | this way | T13054891
+
+[上場]
+O 週五晚上七點，你走進一家很熱門的餐廳。門口的帶位員抬起頭來。
+# party
+N Hi, welcome in! How many in your party? | 嗨，歡迎光臨！請問幾位？ | W:pos.toasttab.com
+N Hey, how's it going? How many tonight? | 嘿，你好！今晚幾位？ | -
+E How many people? | 幾個人？
+W two 總共兩個人，你跟一個朋友
+W three 總共三個人
+W five 總共五個人
+A five | There are five of us. | 我們有五個人。 | five
+A three | A table for three, please. | 三位，麻煩你。 | three
+A one | Just one, please. | 一位，麻煩你。 | one/just me/myself/alone
+A two | A table for two, please. | 兩位，麻煩你。 | two/my friend/both of us
+R five | Five? Okay, let me see what I have. | 五位？好，我看一下位子。
+R three | Three, got it. | 三位，好的。
+R one | Just one? No problem. | 一位嗎？沒問題。
+R two | Just the two of you? Great. | 就兩位嗎？好的。
+# booking
+N Do you have a reservation? | 有訂位嗎？ | T54308
+N Do you guys have a reservation tonight? | 你們今晚有訂位嗎？ | -
+E Did you book a table? | 你們有先訂位嗎？
+W no 你們沒有訂位，直接走進來的
+A no | No, we don't have a reservation. | 沒有，我們沒訂位。 | ^no/don't/didn't/not/without/walk in
+A yes | Yes, it's under Kevin. | 有，用 Kevin 訂的。 | yes/yeah/yep/under/we do/i do/we have/i have
+R no | No problem. We're pretty full right now, though. | 沒關係，不過我們現在滿滿的。
+R yes | Hmm, I'm not seeing it. Let me put you on the list. | 嗯，我沒看到。我先幫你排候位。
+# seat
+C 跟他說你們想坐哪裡。
+W outside 想坐外面的露天座位
+W window 想坐窗邊
+W bar 想坐吧台
+A outside | Can we sit outside? | 我們可以坐外面嗎？ | outside/patio/outdoor
+A window | Can we sit by the window? | 我們可以坐窗邊嗎？ | window
+A bar | Can we sit at the bar? | 我們可以坐吧台嗎？ | bar/counter
+A other | Can we sit over there? | 我們可以坐那邊嗎？ | sit/table/over there/inside/anywhere/booth
+R outside | Sure, but there's a wait for the patio. | 可以，不過露天座位要等。
+R window | I can do that, but it'll be a bit of a wait. | 可以，不過要等一下。
+R bar | The bar's full right now, but I can put you on the list. | 吧台現在滿了，不過我可以幫你排候位。
+R other | Sure, let me see what I can do. | 好，我幫你看看能不能安排。
+# wait
+C 問他要等多久。
+A ask | How long is the wait? | 要等多久？ | how long/how much longer/how many minutes/wait/how soon/how much time
+R ask | Let me check. | 我看一下。
+I It's gonna be about twenty minutes. | 大概二十分鐘。 | 二十分鐘左右
+I Probably forty to forty-five minutes. | 大概四十到四十五分鐘。 | 四十到四十五分鐘
+I Not too long. Maybe ten, fifteen minutes. | 不會太久，大概十到十五分鐘。 | 十到十五分鐘
+I It's about an hour and a half right now. | 現在大概要一個半小時。 | 一個半小時
+I About thirty minutes, maybe a little less. | 大概三十分鐘，可能再短一點。 | 三十分鐘左右
+Q 要等多久？
+# name
+N Okay, can I get a name for the list? | 好，候位要留什麼名字？ | -
+N And what's the name? | 請問怎麼稱呼？ | -
+E What's your name? | 你叫什麼名字？
+W name 留你的名字（英文名或姓都可以）
+A name | It's Kevin. | 我叫 Kevin。 | *
+R name | Perfect. | 好的。
+# phone
+N Can I get a phone number? We'll text you when your table's ready. | 可以留電話嗎？位子好了會傳簡訊給你。 | -
+N And what's a good number? We'll text you when it's ready. | 請問電話幾號？好了會傳簡訊給你。 | -
+E Your phone number, please? | 你的電話號碼？
+W none 你沒有美國的電話號碼
+A none | I don't have a US phone number. | 我沒有美國的電話號碼。 | don't have/no phone/no number/^no/not/taiwan/without
+A number | Sure, here's my number. | 好，這是我的號碼。 | *
+R none | That's okay. Just stay close, and I'll call your name. | 沒關係。不要走遠，我會叫你的名字。
+R number | Great, you're all set. | 好的，都登記好了。
+# here !
+N Is your whole party here? | 你們的人都到齊了嗎？ | -
+N Is everybody here, or are you waiting for someone? | 大家都到了，還是在等人？ | -
+E Is everyone here now? | 現在大家都到了嗎？
+W yes 大家都到了
+W no 還有一個朋友在路上
+A no | No, we're waiting for one more. | 還沒，我們還在等一個人。 | ^no/not/waiting/one more/on the way/on his way/on her way/coming/late
+A yes | Yes, we're all here. | 對，都到了。 | yes/yeah/yep/all here/everyone/everybody
+R no | Okay, just let me know when they get here. | 好，人到了再跟我說。
+R yes | Perfect. | 好的。
+# booth ! >seat
+N A booth might be a little faster. Is that okay? | 沙發座可能會快一點，可以嗎？ | -
+N I can get you a booth sooner. Is that okay? | 沙發座可以比較快安排，可以嗎？ | -
+E The seats are like sofas. Is that okay? | 座位像沙發那樣，可以嗎？
+W yes 坐沙發座可以
+W no 不要沙發座，寧願照原本的等
+A no | No thanks, we'll wait. | 不用了，我們等就好。 | ^no/table/not/prefer/rather/wait/don't
+A yes | Yeah, a booth is fine. | 可以，沙發座沒問題。 | yes/yeah/yep/fine/okay/sure/good/great/booth
+R no | Sure, no problem. | 好，沒問題。
+R yes | Great, I'll see what I can do. | 好，我幫你安排看看。
+# closing !
+N Just so you know, the kitchen closes at nine-thirty. Is that okay? | 先跟你說一下，廚房九點半就收了，可以嗎？ | -
+E We stop cooking at nine-thirty. Is that okay? | 我們九點半以後就不做菜了，可以嗎？
+W yes 沒關係，時間夠
+A yes | That's fine. | 沒關係。 | no problem/not a problem/fine/okay/yes/yeah/sure/good/all right/got it
+A no | That's a little early for us. | 對我們來說有點早。 | ^no/early/not
+R yes | Okay, just wanted to let you know. | 好，先跟你說一聲。
+R no | Okay, I'll try to get you in sooner. | 好，我盡量早點幫你安排。
+Z Thanks for waiting! Your table's ready. Right this way. | 久等了！位子好了，這邊請。
+Z Okay, your table's ready. Follow me! | 好，你們的位子好了，跟我來！
+
+[地雷]
+! How many in your party? | 這裡的 party 是「一起來的這組人」，不是派對。他只是在問幾位，回 Two, please. 就好。
+! Two, please. | 直接說數字就好。two person 是錯的，兩個人要說 two people。門口牌子寫 Please wait to be seated＝請等人帶位；寫 Please seat yourself 才是自己找位子坐。
+
+[字]
+table for=（幾位的）桌位; table=桌位、桌子; adults=大人; child=小孩; the two of us=我們兩個; the two of you=你們兩位; five of us=我們五個人; waiting for=在等; one more=再一個; have to=得、必須; how much longer=還要多久; the wait=要等的時間; a wait=要等; a bit of a wait=要等一下; twenty-minute wait=等二十分鐘; wait=等; outside=外面; inside=室內; sit=坐; together=一起; window=窗戶; by the window=在窗邊; over there=那邊; bar=吧台; at the bar=在吧台; in the back=在後面、最裡面
+in your party=你們這一組人; whole party=你們整組人; reservation=訂位; name=名字; text you=傳簡訊給你; table's ready=位子好了; ready=準備好了; booth=沙發座; right this way=這邊請
+welcome in=歡迎光臨; how's it going=你好（打招呼）; tonight=今晚; people=人; let me see=我看看; see what i have=看看有什麼位子; got it=好、知道了; no problem=沒問題; you guys=你們（口語）; book a table=訂位; pretty full=滿滿的; full=滿的; bar's full=吧台滿了; right now=現在; though=不過; hmm=嗯; under kevin=用 Kevin 這個名字; it's under=是用…的名字訂的; not seeing it=沒看到; let me=讓我; put you on the list=幫你排候位; list=名單; patio=露天座位; see what i can do=看看能怎麼安排
+let me check=我看一下; twenty=二十; minutes=分鐘; probably=大概; forty=四十; forty-five=四十五; not too long=不會太久; maybe=可能、大概; fifteen=十五; an hour and a half=一個半小時; thirty=三十; a little=有一點; a little less=再少一點; perfect=好的、太好了; kevin=Kevin（人名）
+phone number=電話號碼; us phone number=美國的電話號碼; good number=（聯絡得到的）號碼; number=號碼; stay close=不要走遠; call your name=叫你的名字; you're all set=都好了; everybody=大家; everyone=大家; all here=都到了; let me know=跟我說; get here=到這裡; might be=可能會; faster=快一點; sooner=早一點; get you in=讓你們進去坐; seats=座位; like sofas=像沙發; fine=可以、沒問題
+just so you know=先跟你說一下; kitchen=廚房; closes=收、關; nine-thirty=九點半; stop cooking=不做菜了; wanted to=想要; let you know=跟你說; early=早; try to=盡量; follow me=跟我來; thanks for waiting=久等了

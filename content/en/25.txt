@@ -1,0 +1,160 @@
+@no 25
+@title 哪裡不舒服
+@sign Urgent Care
+@goal 跟診所說清楚哪裡不舒服、從什麼時候開始
+@npc 診所櫃台的護理師，五十幾歲女生，講話溫和，很有耐心
+@voice us-f2
+@scene 旅行第三天身體不對勁，你走進一間不用預約的診所
+@persona 你是美國診所櫃台的護理師，五十幾歲，溫和、有耐心。先問今天哪裡不舒服，再問多久了、還有沒有別的症狀、現在感覺怎麼樣，最後請他填表、坐著等。不下診斷，也不建議吃什麼藥，都交給醫生。一次只問一件事，聽不懂就用更短的講法。偶爾問有沒有對藥過敏、有沒有保險。
+
+[骨架]
+= My 〇〇 hurts | 說身體哪裡痛 | hurt/pain/sore
+S My <head> hurts. | 我頭痛。 | 你起身撞到櫃子門，頭上腫了一包，朋友問你怎麼了。 | T456425
+S My <stomach> hurts. | 我肚子痛。 | 吃完生蠔兩小時，你抱著肚子走不動。 | T28159
+S My <back> hurts. | 我背痛。 | 昨天搬了一整天行李，今天彎不下腰。 | T881871
+S My <knee> hurts. | 我膝蓋痛。 | 你跌倒跪在地上，站起來一拐一拐的。 | T2751027
+S My <tooth> hurts. | 我牙齒痛。 | 一咬東西就不行，半邊臉都腫了。 | T456485
+S My <throat> hurts. | 我喉嚨痛。 | 昨晚唱了五個小時的歌，現在連講話都難過。 | T3256233
+S My <feet> hurt. | 我腳痛。 | 你穿新鞋走了兩萬步，很想坐下來脫鞋。 | T501901
+S My throat hurts <when I swallow>. | 我吞東西的時候喉嚨痛。 | 護理師問你喉嚨什麼時候最痛，你連吞口水都不行。 | T268673
+= I have 〇〇 | 說你有什麼症狀 | i have/i've got
+S I have <a fever>. | 我發燒了。 | 你全身發燙，溫度計量到三十八度五。 | T282102
+S I have <a headache>. | 我頭在痛。 | 開了一整天的會，兩邊太陽穴一直跳。 | ~T497934
+S I have <a cough>. | 我在咳嗽。 | 你喉嚨一直癢，整晚咳到睡不著。 | T51340
+S I have <a cold>. | 我感冒了。 | 鼻塞、打噴嚏、有點累，同事問你怎麼了。 | T321954
+S I have <a runny nose>. | 我一直流鼻水。 | 一包面紙一下就用完，你一直在擤。 | T318207
+S I have <diarrhea>. | 我拉肚子。 | 吃壞東西，一個早上跑了六趟廁所。 | ~T1522005
+S I have <a rash>. | 我起疹子。 | 手臂冒出一片紅點，很癢。 | T5829222
+S I have <a cut here>. | 我這裡割傷了。 | 切水果切到手指，你伸出來給護理師看。 | T61737
+= I feel 〇〇 | 說整個人感覺怎麼樣 | feel/feeling
+S I feel <awful>. | 我很不舒服。 | 你臉色發白，朋友問你還好嗎。 | T2245736
+S I feel <dizzy>. | 我頭暈。 | 一站起來，整個房間都在轉。 | T436583
+S I feel <tired>. | 我好累。 | 飛了十幾個小時又沒睡，眼睛快閉上了。 | T1495914
+S I feel <cold>. | 我覺得冷。 | 別人穿短袖，你包著外套還在發抖。 | T21124
+S I feel <weak>. | 我全身沒力氣。 | 兩天沒吃什麼，你連瓶蓋都轉不開。 | T2245759
+S I feel <better>. | 我好多了。 | 睡了一天，護理師問你今天怎麼樣。 | T2245739
+S I feel <like throwing up>. | 我想吐。 | 坐車坐到一半，胃一直翻，要趕快下車。 | T279379
+
+[聽]
+L Do you have an appointment? | 你有預約嗎？ | appointment | T324736
+L What brings you in today? | 今天哪裡不舒服？ | what brings you in | T11787848
+L Where does it hurt? | 哪裡痛？ | where does it hurt | T37512
+L When did it start? | 什麼時候開始的？ | start | T5505202
+L Are you allergic to any medications? | 你有對什麼藥過敏嗎？ | allergic | T4014533
+L Could you fill this out? | 可以填一下這個嗎？ | fill this out | T10355025
+L Go ahead and have a seat. | 你先坐一下。 | have a seat | -
+L The doctor will be right with you. | 醫生馬上就來。 | doctor | -
+
+[上場]
+O 你走進診所，身體很不舒服，櫃台的護理師抬頭看你。
+# hello
+N Hi there. What brings you in today? | 你好，今天哪裡不舒服？ | -
+N Hi, how can I help you today? | 你好，今天需要什麼幫忙？ | -
+E What's wrong? Where does it hurt? | 怎麼了？哪裡痛？
+W head 你的頭很痛
+W stomach 你的肚子很痛
+W throat 你的喉嚨很痛
+A head | My head hurts. | 我頭痛。 | head/headache
+A stomach | My stomach hurts. | 我肚子痛。 | stomach/stomachache/tummy/belly
+A throat | My throat hurts. | 我喉嚨痛。 | throat
+A other | I don't feel well. | 我不太舒服。 | feel/sick/hurt/pain/fever/cold/cough/doctor
+R head | Oh, I'm sorry to hear that. | 喔，辛苦你了。
+R stomach | Oh no, I'm sorry. | 喔不，真辛苦。
+R throat | Oh, I'm sorry to hear that. | 喔，辛苦你了。
+R other | Oh, I'm sorry to hear that. | 喔，辛苦你了。
+# since
+N How long has it been hurting? | 痛多久了？ | -
+N How long has this been going on? | 這樣多久了？ | -
+E When did it start? Today? Yesterday? | 什麼時候開始的？今天？昨天？
+W yesterday 從昨天就開始了
+W morning 今天早上才開始的
+W two 已經兩天了
+A yesterday | Since yesterday. | 從昨天開始。 | yesterday
+A morning | Since this morning. | 從今天早上開始。 | morning/today
+A two | For two days. | 兩天了。 | two day/couple/day
+R yesterday | Okay. | 好。
+R morning | Okay, got it. | 好，了解。
+R two | Two days. Okay. | 兩天，好。
+# other * >feel
+N Do you have any other symptoms? | 還有其他症狀嗎？ | T12196295
+N Anything else? A fever? A cough? | 還有別的嗎？發燒？咳嗽？ | -
+E Fever? Cough? Runny nose? | 發燒？咳嗽？流鼻水？
+W fever 你還有發燒
+W cough 你還一直咳嗽
+W nose 你還一直流鼻水
+W none 沒有別的症狀了
+A none | No, that's all. | 沒有，就這樣。 | ^no/nothing/that's it/that's all
+A fever | Yes, I have a fever. | 有，我發燒了。 | fever/temperature
+A cough | Yes, I also have a cough. | 有，我還有咳嗽。 | cough/coughing
+A nose | Yes, I have a runny nose. | 有，我一直流鼻水。 | nose
+R none | Okay, good. | 好的。
+R fever | Okay, I'll write that down. | 好，我記下來。
+R cough | Okay, I'll write that down. | 好，我記下來。
+R nose | Okay, I'll write that down. | 好，我記下來。
+# feel *
+N How are you feeling right now? | 你現在感覺怎麼樣？ | -
+N And how do you feel right now? | 那你現在感覺怎麼樣？ | -
+E Do you feel dizzy? Weak? Cold? | 會頭暈嗎？沒力氣？會冷？
+W dizzy 你一站起來就覺得在轉
+W weak 你全身沒有力氣
+W cold 你一直發抖，想多蓋一件
+A dizzy | I feel dizzy. | 我頭暈。 | dizzy/spinning
+A weak | I feel weak. | 我全身沒力氣。 | weak/tired/energy
+A cold | I feel cold. | 我覺得冷。 | cold/freezing/chill
+A other | I feel awful. | 我很不舒服。 | awful/sick/bad/good/better/okay/fine/not
+R dizzy | Oh, go ahead and sit down. | 喔，你先坐下。
+R weak | Okay, you can sit right here. | 好，你可以坐這裡。
+R cold | Okay, I'll get you a blanket. | 好，我拿條毯子給你。
+R other | Okay. | 好。
+# wait
+C 你想知道還要等多久才看得到醫生。
+A ask | How long is the wait? | 要等多久？ | how long/wait/when
+I It's about twenty minutes. | 大概二十分鐘。 | 二十分鐘
+I We're pretty busy today. About an hour. | 今天人很多，大概一小時。 | 一小時
+I Not long. There's just one person ahead of you. | 不會很久，你前面只有一個人。 | 前面只有一個人
+I Just five minutes or so. | 五分鐘左右就好。 | 五分鐘左右
+Q 看醫生要等多久？
+# allergy !
+N Are you allergic to any medications? | 你有對什麼藥過敏嗎？ | T4014533
+E Is there any medicine you can't take? | 有什麼藥你不能吃嗎？
+W no 你沒有對藥過敏
+W yes 你對盤尼西林過敏
+A no | No, I'm not. | 沒有。 | ^no/not/nothing/don't
+A yes | Yes, I'm allergic to penicillin. | 有，我對盤尼西林過敏。 | yes/yeah/penicillin/allergic/aspirin
+R no | Okay, good. | 好的。
+R yes | Okay, I'll let the doctor know. | 好，我會跟醫生說。
+# insurance !
+N Do you have insurance? | 你有保險嗎？ | T4497961
+E Do you have insurance? Or will you pay yourself? | 有保險嗎？還是自己付？
+W travel 你有買旅遊險
+W no 你沒有保險，要自己付
+A no | No, I'll pay for it myself. | 沒有，我自己付。 | ^no/don't/pay/myself/cash
+A travel | Yes, I have travel insurance. | 有，我有旅遊險。 | travel/yes/yeah/insurance
+R no | Okay, no problem. | 好，沒問題。
+R travel | Okay, great. | 好的。
+# form !
+N Could you fill this out? | 可以填一下這個嗎？ | T10355025
+E Please write your name here. | 請在這裡寫你的名字。
+W pen 要填表，可是你沒有筆
+W ok 要填表，你自己有筆
+A pen | Sure. Do you have a pen? | 好。你有筆嗎？ | pen
+A ok | Sure, no problem. | 好，沒問題。 | sure/okay/yes/yeah/no problem/of course
+R pen | Here you go. | 給你。
+R ok | Thank you. | 謝謝。
+Z Okay, we'll call your name when the doctor's ready. | 好，醫生好了我們會叫你的名字。
+Z Okay. I hope you feel better soon. | 好，希望你快點好起來。
+
+[地雷]
+! Since yesterday. | 「從昨天開始」說 since yesterday。照中文說 from yesterday 是錯的。
+! My stomach hurts. | 「我很痛」通常不說 I'm painful，聽起來很怪。可以說 I'm in a lot of pain，或直接說哪裡痛。
+
+[字]
+head=頭; stomach=肚子、胃; back=背; knee=膝蓋; tooth=牙齒; throat=喉嚨; feet=腳（兩隻）; hurts=痛; hurt=痛; hurting=在痛; when i swallow=吞東西的時候; swallow=吞
+a fever=發燒; fever=發燒; a headache=頭痛; headache=頭痛; a cough=咳嗽; cough=咳嗽; a cold=感冒; cold=冷; a runny nose=流鼻水; runny nose=流鼻水; diarrhea=拉肚子; a rash=疹子; a cut=割傷的傷口
+feel=覺得; feeling=覺得（現在）; sick=不舒服; also=也、還; awful=很糟、很難受; in a lot of pain=很痛; painful=讓人痛的; dizzy=頭暈; tired=累; weak=沒力氣; better=比較好; like throwing up=想吐
+appointment=預約; what brings you in=你今天怎麼會來、哪裡不舒服; what's wrong=怎麼了; start=開始; allergic=過敏; allergic to=對…過敏; medications=藥; medicine=藥; penicillin=盤尼西林; fill this out=填這個; go ahead and=直接…就好; have a seat=請坐; sit down=坐下; sit=坐; doctor=醫生; right with you=馬上來
+help=幫忙; today=今天; i'm sorry to hear that=聽到你這樣真不好意思、辛苦你了; hear=聽到; going on=持續、發生; yesterday=昨天; since=從…開始（到現在）; this morning=今天早上; morning=早上; days=天; got it=了解
+other=別的; symptoms=症狀; anything else=還有別的嗎; that's all=就這樣; write that down=記下來; get you a blanket=拿條毯子給你; blanket=毯子; right here=就在這裡
+wait=等、等待的時間; twenty minutes=二十分鐘; twenty=二十; minutes=分鐘; five minutes or so=五分鐘左右; pretty busy=滿忙的; an hour=一小時; hour=小時; not long=不會很久; person=人; ahead of you=在你前面
+let the doctor know=跟醫生說; let=讓; insurance=保險; travel insurance=旅遊險; pay=付錢; pay for it=付這筆錢; myself=我自己; yourself=你自己; no problem=沒問題; write=寫; name=名字; pen=筆; here you go=給你、拿去; call your name=叫你的名字; all right=好; hope=希望; soon=很快
+doctor's=醫生已經（doctor is）;ready=準備好;call=叫

@@ -1,0 +1,147 @@
+@no 3
+@title 叫人、道謝、道歉
+@sign Corner Cafe
+@goal 在客滿的咖啡店跟陌生人併桌，叫人、道謝、道歉都講得自然
+@npc 隔壁座位的客人，三十幾歲女生，抱著筆電工作，愛聊天，講話快
+@voice us-f2
+@scene 假日下午的咖啡店，全坐滿了，你端著咖啡找位子
+@persona 你是咖啡店裡的客人，三十幾歲女生，接案做設計，抱著筆電坐了一下午。個性隨和，愛跟旁邊的人聊天，講話快，常常突然換話題。別人跟你道歉，你都說沒關係。一次只問一件事，對方沒聽懂就換短句再講一次。
+
+[骨架]
+= Excuse me, 〇〇? | 叫住不認識的人，開口問事情或借過 | excuse me/sorry
+S Excuse me, <do you work here>? | 不好意思，你是這裡的店員嗎？ | 你想問東西在哪，不確定這個人是不是店員。 | T4015360
+S Excuse me, <can I get by>? | 不好意思，借過一下。 | 走道上有人擋著，你要過去。 | T12141134
+S Excuse me, <is anyone sitting here>? | 不好意思，這裡有人坐嗎？ | 咖啡店很擠，你看到一張空椅子。 | ~T9999415
+S Excuse me, <can I ask you something>? | 不好意思，可以問你一件事嗎？ | 你在路上想找人問事情，先開個頭。 | ~T1125825
+S Excuse me, <is this yours>? | 不好意思，這是你的嗎？ | 地上有一支手機，你撿起來問旁邊的人。 | T8808786
+S Excuse me, <can you help me>? | 不好意思，可以幫我一下嗎？ | 行李太重，一個人放不上架子，你找旁邊的人。 | T4014500
+S Excuse me, <do you have a pen>? | 不好意思，你有筆嗎？ | 你要填表，身上沒有東西可以寫。 | T4013815
+= Thanks for 〇〇. | 道謝，順便講清楚謝什麼 | thanks/thank you
+S Thanks for <your help>. | 謝謝你的幫忙。 | 路人幫你把行李搬上樓梯。 | T1465186
+S Thanks for <waiting>. | 謝謝你等我。 | 你去上廁所，朋友一直在外面等，跟他道謝。 | T2250089
+S Thanks for <the ride>. | 謝謝你載我。 | 朋友開車送你回飯店，你要下車了。 | T1520866
+S Thanks for <dinner>. | 謝謝你請我吃晚餐。 | 朋友請客，吃完走出餐廳。 | T1898231
+S Thanks for <letting me know>. | 謝謝你告訴我。 | 有人提醒你背包拉鍊沒拉。 | T2707067
+S Thanks for <coming>. | 謝謝你來。 | 你辦了生日派對，在門口送朋友離開。 | T1820281
+S Thanks for <everything>. | 謝謝你這段時間的照顧。 | 借住朋友家三天，今天要走了。 | T2107841
+= Sorry 〇〇. | 小事道歉，講一下原因就好 | sorry
+S Sorry <I'm late>. | 抱歉，我遲到了。 | 約七點，你七點十五才到。 | T808702
+S Sorry <about that>. | 剛剛不好意思。 | 你的背包不小心撞到別人。 | T869496
+S Sorry <to bother you>. | 抱歉，打擾你一下。 | 同事正在忙，你有事要問他。 | T461156
+S Sorry, <I forgot>. | 抱歉，我忘了。 | 你答應帶書給朋友，結果沒帶。 | T1110451
+S Sorry <about the mess>. | 抱歉，這裡很亂。 | 朋友突然來你房間，地上都是衣服。 | T1790781
+S Sorry <to keep you waiting>. | 抱歉，讓你久等了。 | 客人在門口等了十分鐘，你才出來，先賠不是。 | T2751025
+S Sorry, <I've got to go>. | 抱歉，我得走了。 | 聊得正開心，你的車快來了。 | T56371
+S Sorry, <my mistake>. | 抱歉，是我弄錯了。 | 你拿錯別人的咖啡，趕快還給他。 | T2774082
+
+[聽]
+L Oh, you're fine. | 喔，沒關係。 | you're fine | ~T2202857
+L Oh, sure, go ahead. | 喔，好啊，請。 | go ahead | ~T38546
+L It's all yours. | 沒人坐，給你坐。 | all yours | T1122840
+L Sorry, someone's sitting there. | 不好意思，那裡有人坐。 | someone's sitting | ~T11712063
+L Sure, what's up? | 好啊，什麼事？ | what's up | -
+L You bet. | 不客氣。 | you bet | -
+L Can you watch my stuff for a sec? | 可以幫我看一下東西嗎？ | watch my stuff | ~T10115998
+
+[上場]
+O 假日下午的咖啡店，每張桌子都有人。你端著咖啡，看到一個用筆電的女生旁邊有空椅子。
+# seat
+C 你想坐她旁邊的空椅子。先叫她，問這裡有沒有人坐。
+A seat | Excuse me, is anyone sitting here? | 不好意思，這裡有人坐嗎？ | sitting/sit/seat/taken/free/anyone/open
+I Nope, it's all yours. | 沒有人坐，給你坐。 | 這張可以坐
+I This one's taken, but you can sit on my other side. | 這張有人坐了，不過你可以坐我另一邊。 | 這張不行，坐她另一邊
+I My friend was, but she just left. Go ahead. | 本來是我朋友坐的，不過她剛走，你坐吧。 | 她朋友剛走，可以坐
+Q 你可以坐嗎？
+# bump
+C 你坐下的時候，背包不小心撞到她的手。跟她道歉。
+A sorry | Oh, sorry about that! | 喔，不好意思！ | sorry/my bad/my fault/apologize
+R sorry | Oh, you're fine. | 喔，沒關係。
+R sorry | Oh, no worries. | 喔，沒事沒事。
+# bag *
+N Hey, just so you know, your backpack's open. | 嘿，跟你說一下，你的背包沒拉。 | -
+N Oh, hey, your backpack's wide open, by the way. | 喔，對了，你的背包整個開著喔。 | -
+E Your bag is open. | 你的包包開著。
+W thanks 她提醒你一件事，謝謝她告訴你
+A thanks | Oh, thanks for letting me know. | 喔，謝謝你告訴我。 | thank/thanks/appreciate
+R thanks | You bet. | 不客氣。
+R thanks | No problem! | 不會！
+# music r *
+N So they do this open mic thing here every Friday, and it's actually pretty good, so you should totally come check it out. | 這裡每個星期五都有開放大家上台表演的活動，其實滿不錯的，你一定要來看看。 | -
+N Oh, hey, there's live music here on Friday night, so if you're into that kinda thing, you should definitely come. | 喔，對了，這裡星期五晚上有現場演出，如果你喜歡那種的，一定要來。 | -
+E There's a show here on Friday nights. | 這裡星期五晚上有表演。
+W catch 她突然講了一長串，跟她說你沒聽清楚
+A catch | Sorry, I didn't catch that. | 不好意思，我沒聽清楚。 | catch/hear/get that/again/one more time/repeat/understand/slow/slower/slowly/pardon/^sorry/^what/^excuse me
+A cool | Oh, that sounds like fun. | 喔，聽起來很好玩。 | fun/sounds/cool/nice/great/^yes/^yeah/^okay/love to
+G catch > friday
+G cool > friday
+# friday ?
+N There's live music here on Friday. You wanna come? | 這裡星期五有現場音樂，你要來嗎？ | -
+E There's music on Friday. Want to come? | 星期五有音樂表演，想來嗎？
+W yes 她約你星期五來聽音樂，你想去
+W no 她約你星期五來聽音樂，可是你那天有事
+A no | Sorry, I'm busy on Friday. | 不好意思，我星期五有事。 | ^no thank/^no i/^no sorry/can't/don't/busy/have to/have plans/next time/maybe/^sorry
+A yes | Sure, I'd love to. | 好啊，我很想去。 | no problem/sure/yes/yeah/love to/okay/of course/sounds/come/want to/^good/^great
+R no | Aw, that's too bad. | 啊，好可惜。
+R yes | Yay! It's gonna be fun. | 耶！一定會很好玩。
+# watch r
+N Hey, sorry, would you mind keeping an eye on my stuff? I just gotta run to the restroom real quick. | 嘿，不好意思，可以幫我看一下東西嗎？我去一下洗手間，很快。 | -
+N Hey, are you gonna be here for a few minutes? I gotta take this call outside, so could you watch my stuff? | 嘿，你這幾分鐘都會在嗎？我要去外面接個電話，可以幫我看一下東西嗎？ | -
+E Can you watch my bag? | 可以幫我看一下包包嗎？
+W again 她急急忙忙講了一長串，請她再說一次
+W slow 她急急忙忙講了一長串，請她講慢一點
+A slow | Sorry, could you speak more slowly? | 不好意思，可以講慢一點嗎？ | slow/slower/slowly/too fast
+A again | Sorry, could you say that again? | 不好意思，可以再說一次嗎？ | again/one more time/repeat/catch/hear/get that/understand/mean/pardon/^sorry/^what/^excuse me
+A yes | Sure, no problem. | 好啊，沒問題。 | sure/^yes/^yeah/no problem/^okay/of course
+G slow > stuff
+G again > stuff
+R yes | Thank you! I'll be right back. | 謝謝！我馬上回來。
+# stuff ?
+N Can you watch my bag? I'll be right back. | 可以幫我看一下包包嗎？我馬上回來。 | ~T10115998
+E My bag. Can you watch it for me? | 我的包包，可以幫我看一下嗎？
+W yes 她請你幫忙看一下包包，答應她
+A yes | Sure, no problem. | 好啊，沒問題。 | sure/^yes/^yeah/no problem/^okay/of course/that's okay/it's okay/that's fine
+A no | Sorry, I can't. | 不好意思，沒辦法。 | ^no/can't/^sorry
+R yes | Thank you! You're the best. | 謝謝！你人真好。
+R no | Oh, okay. No worries. | 喔，好，沒關係。
+# leave
+C 過了一會兒，你的公車快到了。跟她說你得走了。
+A go | Sorry, I've got to go. | 不好意思，我得走了。 | go/leave/leaving/bus/run/bye/see you
+R go | Oh, okay. It was nice talking to you! | 喔，好。跟你聊天很開心！
+# yours ! <watch
+N Hey, is this yours? | 嘿，這是你的嗎？ | ~T8808786
+E This pen. Is it yours? | 這支筆，是你的嗎？
+W yes 她撿到一支筆，那是你的，跟她說並謝謝她
+W no 她撿到一支筆，跟她說那不是你的
+A no | No, that's not mine. | 不是，那不是我的。 | ^no/not mine/isn't mine/not
+A yes | Yeah, that's mine. Thanks! | 對，那是我的，謝謝！ | mine/yes/yeah/thank/thanks
+R yes | You bet. | 不客氣。
+R no | Okay. I'll leave it at the counter. | 好，那我拿去放櫃台。
+# wifi ! <watch
+N Oh, real quick, do you know the Wi-Fi password here? | 喔，很快問一下，你知道這裡的 Wi-Fi 密碼嗎？ | -
+E The Wi-Fi. What's the password? | Wi-Fi 的密碼是什麼？
+W no 她問你 Wi-Fi 密碼，跟她說你也不知道
+W receipt 她問你 Wi-Fi 密碼，你看到印在收據上，跟她說
+A receipt | It's on the receipt. | 在收據上。 | receipt
+A no | Sorry, I don't know. | 不好意思，我不知道。 | don't know/no idea/not sure/^no/^sorry
+R receipt | Oh, perfect. Thanks! | 喔，太好了，謝謝！
+R no | Okay, no worries. I'll ask later. | 好，沒關係，我晚點再問。
+# bless ! <watch
+N Bless you! | （聽到你打噴嚏）祝你健康！ | T434328
+E You sneezed. Bless you! | 你剛剛打噴嚏了。祝你健康！
+W thanks 你打了一個噴嚏，她對你說了一句話，謝謝她
+A thanks | Oh, thank you. | 喔，謝謝。 | thank/thanks
+Z See you around! | 下次見！
+Z Have a good one! | 祝你有愉快的一天！
+
+[地雷]
+! You're fine. | 你道歉之後對方說這句，意思是「沒關係」，不是在稱讚你。
+! Thanks for your help. | 常見的錯是「Thanks for your helping」。your 後面放 help；想用 helping 就不加 your：「Thanks for helping me.」
+
+[字]
+do you work here=你是這裡的店員嗎; work=工作; get by=借過、過去; sitting=坐著; ask=問; help me=幫我; your help=你的幫忙; help=幫忙; pen=筆; keep you waiting=讓你一直等; waiting=等; the ride=載我一程; ride=搭車; dinner=晚餐; letting me know=告訴我; letting=讓; coming=過來; late=遲到; to bother you=打擾你; bother=打擾; forgot=忘了; mess=亂七八糟; keeping an eye on=幫忙看著; keeping=保持; keep=讓…一直; i've got to go=我得走了; got=得到（I've got to 是「我得…」）; my mistake=是我弄錯了; mistake=錯誤;
+you're fine=沒關係; fine=沒事; go ahead=請、你先; ahead=往前; someone's=有人在; you bet=不客氣; bet=打賭; watch my stuff=幫我看東西; watch=看著; stuff=東西; for a sec=一下子; sec=一秒; it's all yours=給你用; this one's=這個是; one's=一個是; taken=有人坐了; free=空著; friend=朋友; leaving=要離開; in a minute=馬上; a few minutes=幾分鐘; few=幾個; minutes=分鐘; minute=分鐘; no worries=沒關係; worries=擔心; just so you know=跟你說一聲; backpack's=背包是; wide open=整個開著; open mic=開放大家上台表演; open=開著; wide=寬、大大地; by the way=對了、順便說; way=路; bag=包包; no problem=不會、沒問題; problem=問題;
+mic=麥克風; that kinda thing=那種的; thing=東西、事情; every=每一個; friday=星期五; actually=其實; pretty good=滿不錯的; pretty=滿、相當; totally=絕對、真的; check it out=去看看; check=看看; live music=現場音樂; live=現場的; music=音樂; night=晚上; you're into=你喜歡; into=到…裡（be into 是「喜歡」）; kinda=種（kind of 的口語）; definitely=一定; catch=聽清楚; sounds like fun=聽起來很好玩; sounds=聽起來; fun=好玩; aw=啊（可惜）; that's too bad=好可惜; bad=不好; yay=耶; busy=有事、忙; i'd love to=我很樂意; love=很喜歡;
+would you mind=可不可以麻煩你; mind=介意; eye=眼睛; run to=跑一趟; run=跑; restroom=洗手間; real quick=很快一下; real=很; quick=快; take this call=接這通電話; call=電話; outside=外面; more slowly=慢一點; speak=說話; more=更; slowly=慢慢地; you're the best=你人真好; best=最好的; nice talking to you=跟你聊天很開心; nice=愉快; talking=聊天; leave it at=拿去放在; leave=放、離開; counter=櫃台; wi-fi=無線網路; password=密碼; perfect=太好了; receipt=收據; bless you=別人打噴嚏時的祝福語; show=表演; nights=晚上; bless=保佑; sneezed=打噴嚏了; see you around=下次見; around=附近、到處; have a good one=祝你愉快;
+left=離開了、走了
+sit=坐; other side=另一邊; other=另外的; side=邊、側
+later=晚點

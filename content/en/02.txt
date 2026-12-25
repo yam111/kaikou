@@ -1,0 +1,142 @@
+@no 2
+@title 這個怎麼說
+@sign Housewares
+@goal 不知道英文怎麼說、牌子看不懂，也能問到東西在哪、把它買下來
+@npc 生活用品店店員，四十幾歲女生，很熱心，講話快
+@voice us-f
+@scene 美國的生活用品店，你要買衣架，可是不知道英文叫什麼，手機裡有照片
+@persona 你是美國生活用品店的店員，四十幾歲女生，對店裡的東西很熟，熱心，講話快，一講起路線就是一長串。客人說聽不懂，你會直接帶他去、寫給他看，或換很簡單的字解釋。一次只問一件事。偶爾問要不要籃子、從哪裡來玩。
+
+[骨架]
+= How do you say 〇〇 in English? / What's 〇〇 called? | 不知道英文叫什麼，指著東西或照片問 | how do you say/called/do you call
+S How do you say <this> in English? | 這個英文怎麼說？ | 你拿出衣架的照片，想知道英文叫什麼。 | T8677520
+S How do you say <this word> in English? | 這個字英文怎麼說？ | 朋友會中文，你寫了一個中文字問他。 | ~T387499
+S What's <that> called? | 那個叫什麼？ | 遠處有一棟很特別的大樓，你指過去問。 | T2234096
+S What's <this color> called? | 這個顏色叫什麼？ | 你想買一樣顏色的油漆，指著色卡問。 | ~T13557151
+S What's <this street> called? | 這條路叫什麼？ | 朋友打電話問你在哪條路，你轉頭問路人。 | T453384
+S What's <this song> called? | 這首歌叫什麼？ | 咖啡店放的歌很好聽，你想找來聽。 | ~T10910537
+S What's <this dish> called? | 這道菜叫什麼？ | 朋友煮了一道菜，好吃到你想記下名字。 | ~T2247342
+= What does 〇〇 mean? | 看到、聽到不懂的字，問是什麼意思 | what does + mean
+S What does <this word> mean? | 這個字是什麼意思？ | 說明書裡有個字你不認識，指給朋友看。 | T48085
+S What does <this sign> mean? | 這個牌子是什麼意思？ | 停車場立了一塊牌子，你看不懂，怕被開單。 | T499475
+S What does <that> mean? | 那是什麼意思？ | 朋友講了一句流行語，你第一次聽到。 | T954533
+S What does <"sold out"> mean? | 「sold out」是什麼意思？（賣完了） | 售票口貼出賣完的牌子，你問那兩個字。 | ~T5745890
+S What does <"out of order"> mean? | 「out of order」是什麼意思？（故障） | 廁所門上貼著故障的紙，你問上面那幾個字。 | ~T5745890
+S What does <"half off"> mean? | 「half off」是什麼意思？（打五折） | 衣服上掛著打五折的牌子，你問店員。 | ~T5745890
+S What does <"no refunds"> mean? | 「no refunds」是什麼意思？（不能退錢） | 收銀台貼著不能退錢的告示，你問店員。 | ~T5745890
+= Could you 〇〇? | 用聽的聽不懂，請對方寫、畫、示範給你看 | could you/can you/would you
+S Could you <write that down for me>? | 可以幫我寫下來嗎？ | 他說了一長串地址，你記不住，遞筆給他。 | T10647001
+S Could you <show me>? | 可以示範給我看嗎？ | 他用講的你聽不懂，想請他直接做一次。 | ~T2210814
+S Could you <show me on the map>? | 可以在地圖上指給我看嗎？ | 你打開手機地圖，想知道是哪個點。 | ~T434430
+S Could you <draw a map for me>? | 可以幫我畫張地圖嗎？ | 手機沒電，他用講的教路你聽不懂，遞紙筆給他畫。 | T277236
+S Could you <spell it for me>? | 可以拼給我聽嗎？ | 他說了一個牌子的名字，你想上網搜尋。 | ~T6576132
+S Could you <type it here>? | 可以打在這裡嗎？ | 你打開翻譯軟體，把手機遞給他。 | -
+S Could you <read this for me>? | 可以幫我唸這個嗎？ | 字寫得太潦草，你一個字都認不出來。 | T1886229
+
+[聽]
+L Oh, it's called a hanger. | 喔，那個叫做衣架。 | called | -
+L You mean this one? | 你是說這個嗎？ | you mean | ~T3168278
+L It means we're all out. | 意思是我們都賣完了。 | all out | -
+L It means it's broken. | 意思是它壞掉了。 | broken | -
+L Here, let me show you. | 來，我示範給你看。 | show you | ~T3012456
+L It's kinda like a towel, but smaller. | 有點像毛巾，但是比較小。 | kinda like | -
+L Do you have a pen? | 你有筆嗎？ | pen | T33771
+
+[上場]
+O 你在美國的生活用品店想買衣架，不知道英文叫什麼。你打開手機裡的照片，店員剛好走過來。
+# ask
+N Hi there! Are you finding everything okay? | 你好！東西都找得到嗎？ | -
+N Hey, can I help you find something? | 嗨，要幫你找什麼嗎？ | -
+E What are you looking for? | 你在找什麼？
+W ask 拿衣架的照片給她看，問這個英文怎麼說
+A ask | How do you say this in English? | 這個英文怎麼說？ | how do you say/called/do you call/what is this/what is it/in english/looking for/do you have
+I Oh, that's a hanger! They're in aisle five. | 喔，那是衣架！在第五走道。 | 第 5 走道
+I Oh, a hanger! Those are in aisle nine. | 喔，衣架啊！在第九走道。 | 第 9 走道
+I Oh, that's a hanger! They're all in aisle twelve. | 喔，那是衣架！都在第十二走道。 | 第 12 走道
+Q 衣架在第幾走道？
+# way
+N So you're gonna go past the lamps, make a left at the paint, and they'll be right there on your right. | 你先走過檯燈那區，到油漆那邊左轉，就在你的右手邊。 | -
+N Okay, so just head straight back, hang a left at the candles, keep going, and you'll see them on your right. | 好，你就往裡面直走，到蠟燭那邊左轉，再一直走，就會看到在你右手邊。 | -
+E Go straight. Then turn left. | 直走，然後左轉。
+W show 她講了一長串路線，你記不住，請她直接帶你去看
+W write 她講了一長串路線，你記不住，請她幫你寫下來
+A show | Could you show me? | 可以帶我去看嗎？ | show/take me/come with me/go with me/with me
+A write | Could you write that down for me? | 可以幫我寫下來嗎？ | write/draw/map/note/type
+A okay | Okay, thank you. | 好，謝謝。 | okay/thank/thanks/got it/^yes/^yeah/^sure
+R show | Sure, follow me. | 好啊，跟我來。
+R write | Sure, here you go. | 好啊，給你。
+R okay | Sure thing. | 不客氣。
+# sign
+C 你找到衣架了，架上貼著一張牌子，你看不懂。問旁邊的店員那是什麼意思。
+A sign | What does this sign mean? | 這個牌子是什麼意思？ | what does/mean/sign/what is this/say
+I It means they're half price today. | 意思是今天半價。 | 今天半價
+I It means buy one, get one free. | 意思是買一送一。 | 買一送一
+I It means you can only buy two. | 意思是一個人只能買兩個。 | 一個人限買兩個
+Q 那張牌子是什麼意思？
+# final r
+N Oh, and just so you know, all sales are final on these, so no returns and no exchanges. | 喔，跟你說一聲，這些賣出去就不能退，也不能換。 | -
+N Oh, just a heads-up, these are final sale, so you can't return them once you buy them. | 喔，先提醒你，這些是售出不退的商品，買了就不能退。 | -
+E You can't bring them back. Okay? | 買了就不能拿回來退。可以嗎？
+W mean 她提醒你一件事，有個說法你沒聽過，問她那是什麼意思
+A mean | What does that mean? | 那是什麼意思？ | mean/understand/again/one more time/repeat/catch/hear/get that/slow/slower/slowly/pardon/^sorry/^what/^excuse me
+A okay | That's okay. | 沒關係。 | okay/fine/no problem/^yes/^yeah/^sure
+R mean | It means you can't bring them back. | 意思是買了就不能拿回來退。
+R okay | Great. You can pay up front. | 好，在前面結帳就可以了。
+G mean > keep
+# keep ?
+N No returns. Is that okay? | 不能退貨，這樣可以嗎？ | -
+E You can't return these. Okay? | 這些不能退。可以嗎？
+W yes 不能退也沒關係，你還是要買
+W no 不能退的話，你就不買了
+A yes | Yes, that's okay. | 可以，沒關係。 | no problem/^yes/^yeah/^sure/^okay/^that's okay/^that's fine/^it's okay/^fine/i'll take/still want/i want
+A no | No, thank you. | 不用了，謝謝。 | ^no/don't want/never mind
+R yes | Great. You can pay up front. | 好，在前面結帳就可以了。
+R no | That's okay. Take your time. | 沒關係，你慢慢看。
+# shop
+N If you can't find something here, try Miller's. It's just down the street. | 這裡找不到的東西，可以去 Miller's 看看，沿著這條街走就到了。 | -
+E There's another store. It's called Miller's. | 還有一家店，叫做 Miller's。
+W type 她跟你推薦另一家店，請她把店名打在你的手機上
+W spell 她跟你推薦另一家店，請她把店名拼給你聽
+A spell | Could you spell it for me? | 可以拼給我聽嗎？ | spell
+A type | Could you type it here? | 可以打在這裡嗎？ | type/phone/put it/enter/write
+A okay | Okay, thank you. | 好，謝謝。 | okay/thank/thanks/got it/^yes/^yeah/^sure
+R spell | Sure. M, I, L, L, E, R, apostrophe, S. | 好啊。M、I、L、L、E、R、撇號、S。
+R type | Sure, there you go. | 好，打好了。
+R okay | Sure thing. | 不客氣。
+# basket ! <final
+N Do you need a basket? | 你需要籃子嗎？ | ~T4573458
+E A basket, for your things. You want one? | 籃子，裝東西用的。要一個嗎？
+W yes 你手上東西有點多，跟她要一個籃子
+W no 你手拿就好，跟她說不用籃子
+A no | No, I'm okay, thanks. | 不用，謝謝。 | ^no/i'm okay/i'm good/i'm fine/that's okay/it's okay/don't
+A yes | Yes, please. | 好，麻煩你。 | yes/yeah/sure/okay/please
+R no | Okay, no problem. | 好，沒問題。
+R yes | Here you go. | 給你。
+# visit !
+N So, where are you visiting from? | 你從哪裡來玩的啊？ | -
+E Where are you from? | 你從哪裡來？
+W taiwan 跟她說你從台灣來
+A taiwan | I'm from Taiwan. | 我從台灣來。 | taiwan/taiwanese/taipei/from
+R taiwan | Oh, nice! Welcome! | 喔，真好！歡迎你來！
+# else ! >way
+N Are you looking for anything else? | 你還在找別的東西嗎？ | -
+E Do you need something else? | 你還需要別的嗎？
+W no 跟她說沒有要找別的了
+W towel 你還想找毛巾，問她在哪裡
+A towel | Where are the towels? | 毛巾在哪裡？ | towel
+A no | No, that's all, thanks. | 沒有了，謝謝。 | ^no/that's all/that's it/nothing/i'm good
+R towel | They're right over there, on the left. | 就在那邊，左手邊。
+R no | Okay, sounds good. | 好，沒問題。
+Z Have a great day! | 祝你有美好的一天！
+Z Thanks for stopping by! | 謝謝光臨！
+
+[地雷]
+! How do you say this in English? | 台灣人很常說成「How to say this?」，那不是完整的問句。用「How do you say」開頭才對。
+! What does this word mean? | 常見的錯是「What is this word mean?」。問意思要用「What does」開頭。
+
+[字]
+english=英文; word=字; called=叫做; color=顏色; down the street=沿著這條街過去; street=街、路; song=歌; dish=菜; mean=意思是; means=意思是; sign=牌子; sold out=賣完了; sold=賣掉（過去）; out of order=故障; order=順序; half off=打五折; half price=半價; half=一半; no refunds=不能退錢; refunds=退錢; write down=寫下來; write=寫; show=示範給…看、指給…看; map=地圖; draw=畫; spell=拼出字母; type=打字; read=唸、讀;
+hanger=衣架; candles=蠟燭; all out=都賣完了; broken=壞掉; let me=讓我; let=讓; kinda like=有點像; kinda=有點（kind of 的口語）; towels=毛巾; towel=毛巾; smaller=比較小; pen=筆; finding=找到; help=幫忙; find=找; looking for=在找; looking=在找、在看; aisle=走道; twelve=十二; past=經過; lamps=檯燈; make a left=左轉; hang a left=左轉; turn left=左轉; left=左邊; paint=油漆; they'll=它們會; head=往…走; straight back=往裡面直走; straight=直直地; hang=掛; keep going=繼續走; keep=繼續、留著; going=走; turn=轉; follow me=跟我來; follow=跟著; sure thing=不客氣、沒問題; thing=東西;
+price=價格; today=今天; buy=買; free=免費; only=只能; all sales are final=賣出就不能退換; sales=賣出的東西; final sale=售出不退; final=最後的、不能改的; returns=退貨; return=退貨; exchanges=換貨; heads-up=提醒; sale=賣; once=一旦; bring=帶、拿; pay=付錢; up front=在前面; front=前面; take your time=慢慢來; time=時間; try=試試看; miller's=（店名）; another=另外一個; store=店; there you go=好了、給你; here you go=給你;
+basket=籃子; things=東西; no problem=沒問題; problem=問題; visiting=來玩、拜訪; nice=真好; welcome=歡迎; taiwan=台灣; something else=別的; anything else=別的; else=別的; that's all=就這些; day=一天; stopping by=過來逛逛; stopping=停下來;
+m=字母 M; l=字母 L; e=字母 E; r=字母 R; s=字母 S; apostrophe=撇號（'）; sounds good=好、沒問題; sounds=聽起來

@@ -1,0 +1,176 @@
+@no 30
+@title 昨天做了什麼
+@sign Break Room
+@goal 講得出昨天做了什麼、覺得怎麼樣，也會問對方過得如何
+@npc 同一間共享辦公室的美國朋友，三十幾歲男生，反應很大、愛追問
+@voice us-m
+@scene 星期一早上，你在共享辦公室的茶水間倒咖啡，朋友走了進來
+@persona 你是三十四歲的美國人，跟這位台灣朋友在同一間共享辦公室工作。星期一早上在茶水間碰到，想知道他昨天怎麼過。講話隨性、反應很大，聽到好玩的會一直追問，也會抱怨自己的週末多慘。看對方很累會關心一下。句子短、很口語，一次只問一件事。
+
+[骨架]
+= I 〇〇 yesterday. | 說昨天做了什麼 | yesterday
+S I <went shopping> yesterday. | 我昨天去逛街買東西。 | 朋友問你昨天做什麼，你逛了一下午，提了三袋回家。 | T11047477
+S I had <pizza> yesterday. | 我昨天吃了披薩。 | 朋友問你昨天吃什麼，你叫了一個大的，切成八片。 | ~T3120553
+S I <met up with a friend> yesterday. | 我昨天跟朋友見面。 | 朋友問你昨天做什麼，你約了老同學出來聊天。 | ~T12064070
+S I <watched a movie> yesterday. | 我昨天看了一部電影。 | 朋友問你昨天做什麼，你窩在沙發上看完一部片。 | ~T10713880
+S I <stayed home> yesterday. | 我昨天待在家。 | 朋友問你昨天去哪，外面下大雨，你一步都沒出門。 | T8597971
+S I <worked all day> yesterday. | 我昨天工作了一整天。 | 朋友以為你昨天放假，其實你從早到晚都在趕案子。 | T2509425
+S I <went to the beach> yesterday. | 我昨天去了海邊。 | 朋友看你曬得好紅，問你昨天去哪，你去踩浪、看海。 | T2528478
+S I <didn't do much> yesterday. | 我昨天沒做什麼。 | 朋友問你昨天做什麼，你就躺著滑手機，沒什麼好講的。 | T3818354
+= How was 〇〇? | 問對方過得怎麼樣、好不好玩 | how was/how were/how'd/how did
+S How was <your weekend>? | 你週末過得怎麼樣？ | 星期一早上碰到朋友，問他這兩天放假過得如何。 | T466007
+S How was <your trip>? | 你的旅行怎麼樣？ | 朋友剛從夏威夷玩回來，曬得好黑。 | T1140188
+S How was <the movie>? | 電影怎麼樣？ | 朋友昨晚進戲院看了新片，你想知道好不好看。 | T3568460
+S How was <dinner>? | 晚餐怎麼樣？ | 朋友昨晚去吃一家很難訂的餐廳，你很好奇。 | T3563961
+S How was <your flight>? | 你飛機坐得怎麼樣？ | 你去機場接朋友，他剛飛了十二個小時。 | T513059
+S How was <the concert>? | 演唱會怎麼樣？ | 朋友昨晚去聽他最愛的樂團唱現場。 | T895660
+S How was <work>? | 上班怎麼樣？ | 室友傍晚下班回來，包包一丟就倒在沙發上。 | T11931261
+= It was 〇〇. | 說感想：好玩、還可以、人很多 | it was/that was
+S It was <great>. | 很棒。 | 朋友問你週末過得怎麼樣，你睡得飽又玩得開心。 | T2248835
+S It was <a lot of fun>. | 很好玩。 | 朋友問你昨天去遊樂園怎麼樣，你從早笑到晚。 | T503864
+S It was <okay>. | 還可以。 | 朋友問你那部片好不好看，你覺得普普通通。 | ~T2248867
+S It was <boring>. | 很無聊。 | 朋友問你那部片好不好看，你看到一半就睡著了。 | T4074360
+S It was <really crowded>. | 人超多。 | 朋友問你昨天的夜市怎麼樣，你被擠到走不動。 | ~T4397607
+S It was <amazing>. | 超讚的。 | 你第一次親眼看到極光，朋友問你感覺怎麼樣。 | T2248801
+S It was <really good>. | 很好吃。 | 朋友問你昨晚那家拉麵怎麼樣，你連湯都喝光了。 | T31377
+S It was <a long day>. | 真是漫長的一天。 | 你昨天開了八個會又加班，朋友問你昨天過得如何。 | T4999997
+
+[聽]
+L What'd you do yesterday? | 你昨天做了什麼？ | What'd you do | ~T70131
+L How'd it go? | 結果怎麼樣？ | How'd it go | ~T3731788
+L I didn't do much. | 我沒做什麼。 | didn't do much | T2271706
+L I slept in. | 我睡到很晚才起來。 | slept in | T11848114
+L The place was packed. | 那裡人爆滿。 | packed | ~T3412973
+L We had a blast! | 我們玩得超開心！ | a blast | T1893858
+L I'm exhausted. | 我累壞了。 | exhausted | T20405
+L That sounds like fun! | 聽起來很好玩耶！ | sounds like fun | T1897763
+
+[上場]
+O 星期一早上，你在茶水間倒咖啡。朋友走進來跟你打招呼，問你週末做了什麼。
+# what
+N Morning! What'd you do this weekend? | 早！你這個週末做了什麼？ | ~T4011975
+N Hey! Did you do anything fun this weekend? | 嘿！你這個週末有做什麼好玩的嗎？ | ~T12205727
+E What did you do this weekend? | 你這個週末做了什麼？
+W beach 你昨天去了海邊
+W movie 你昨天看了一部電影
+W shopping 你昨天去逛街買東西
+W home 你昨天待在家
+A beach | I went to the beach yesterday. | 我昨天去了海邊。 | beach/ocean/swimming/swim/the sea/seaside
+A movie | I watched a movie yesterday. | 我昨天看了一部電影。 | movie/film/theater
+A shopping | I went shopping yesterday. | 我昨天去逛街買東西。 | shopping/shop/store/mall/bought
+A work | I worked all day yesterday. | 我昨天工作了一整天。 | work/worked/working/office
+A home | I stayed home yesterday. | 我昨天待在家。 | home/house/nothing/not/slept/sleep
+A other | I met up with a friend yesterday. | 我昨天跟朋友見面。 | friend/went/had/watched/saw/played/ate/met/hung out/made/cooked/sang/hiked/hiking/practiced/visited
+R beach | Ooh, nice! | 喔，真好！
+R movie | Oh yeah? | 喔，是喔？
+R shopping | Ooh, fun! | 喔，好玩！
+R work | Man, that's rough. | 天啊，真辛苦。
+R home | Nice. Sometimes that's the best. | 不錯啊，有時候這樣最棒。
+R other | Nice! Sounds like fun! | 不錯耶！聽起來很好玩！
+G beach > waves
+G movie > film
+G shopping > bags
+# waves ?
+N So how was it? | 那，怎麼樣？ | -
+E Was it fun? | 好玩嗎？
+W crowded 海邊人超多，很擠
+W fun 你玩得很開心
+A crowded | It was really crowded. | 人超多。 | crowded/packed/busy/people/full
+A okay | It was okay. | 還可以。 | okay/not/so so/^no/boring
+A fun | It was a lot of fun. | 很好玩。 | fun/great/good/nice/amazing/awesome/beautiful/yes/yeah/love/loved
+R crowded | Yeah, it's always packed on Sundays. | 對啊，星期天那裡都爆滿。
+R okay | Well, at least you got some sun! | 嗯，至少有曬到太陽！
+R fun | Man, I'm so jealous! | 天啊，我好羨慕！
+# film ?
+N Was it any good? | 好看嗎？ | ~T3393277
+E Did you like it? | 你喜歡嗎？
+W amazing 你覺得那部片超讚
+W boring 你覺得那部片很無聊
+W okay 你覺得那部片普普通通
+A okay | It was okay. | 還可以。 | okay/not bad/so so/all right
+A boring | It was boring. | 很無聊。 | boring/bored/bad/terrible/asleep/^no/not/didn't
+A amazing | It was amazing. | 超讚的。 | amazing/great/awesome/good/love/loved/liked/interesting/yes/yeah/fun
+R okay | Got it. I'll skip that one, then. | 了解，那我就不看那部了。
+R boring | Ha! Thanks for the warning! | 哈！謝謝你先警告我！
+R amazing | Okay, now I have to see it! | 好，那我一定要去看！
+# bags ?
+N What'd you buy? | 你買了什麼？ | ~T24674
+N Did you buy anything good? | 有買到什麼好東西嗎？ | ~T3738007
+E What did you buy? | 你買了什麼？
+W clothes 你買了幾件衣服
+W nothing 你逛了很久，什麼都沒買
+A nothing | I didn't buy anything. | 我什麼都沒買。 | ^no/nothing/not/didn't/anything/just looking/just looked
+A clothes | I bought some clothes. | 我買了一些衣服。 | clothes/shirt/shoes/jacket/pants/bought/got
+R nothing | Ha! Well, that's good for your wallet. | 哈！那對你的錢包是好事。
+R clothes | Nice! I need new clothes too. | 不錯耶！我也需要買新衣服了。
+# dinner
+N What'd you have for dinner last night? | 你昨天晚餐吃了什麼？ | -
+N Did you eat anything good last night? | 你昨天晚上有吃什麼好吃的嗎？ | -
+E What did you eat last night? | 你昨天晚上吃了什麼？
+W pizza 你昨天晚餐吃了披薩
+W hotpot 你昨天晚餐吃了火鍋
+W ramen 你昨天晚餐吃了拉麵
+A pizza | I had pizza. | 我吃了披薩。 | pizza
+A hotpot | I had hot pot. | 我吃了火鍋。 | hot pot/hotpot
+A ramen | I had ramen. | 我吃了拉麵。 | ramen/noodle
+A other | I had fried rice. | 我吃了炒飯。 | had/ate/rice/chicken/burger/steak/salad/sandwich/nothing/didn't
+R pizza | Ooh, you can't go wrong with pizza. | 喔，吃披薩準沒錯。
+R hotpot | Ooh, I love hot pot! | 喔，我超愛火鍋！
+R ramen | Lucky! I had cereal for dinner. | 真好！我晚餐吃麥片。
+R other | Nice! I had cereal for dinner. | 不錯耶！我晚餐吃麥片。
+# you *
+C 換你問他週末過得怎麼樣。
+A ask | How was your weekend? | 你週末過得怎麼樣？ | weekend/how about you/what about you/how was yours/did you do
+I It was great! I went camping with some friends. | 很棒！我跟幾個朋友去露營。 | 去露營
+I Exhausting. I moved into a new apartment. | 累死了。我搬進新公寓。 | 搬家
+I Pretty boring. I just did laundry. | 滿無聊的，就洗洗衣服。 | 洗衣服
+I It was nice! My parents came to visit. | 很不錯！我爸媽來找我。 | 爸媽來找他
+Q 他週末做了什麼？
+# trip *
+C 他上個月去了紐約玩。問他那趟旅行怎麼樣。
+A ask | How was your trip to New York? | 你去紐約玩得怎麼樣？ | trip/new york/travel/vacation/how was
+I It was amazing! The food was so good. | 超讚的！東西超好吃。 | 超讚，東西好吃
+I It was fun, but everything was so expensive. | 很好玩，可是什麼都好貴。 | 好玩，可是很貴
+I It was okay. It rained the whole time. | 還可以。從頭到尾都在下雨。 | 還可以，一直下雨
+Q 他去紐約玩得怎麼樣？
+# game !
+N Hey, did you catch the game last night? | 對了，你昨晚有看比賽嗎？ | ~T12502047
+E Did you watch the game? | 你有看比賽嗎？
+W no 你昨晚沒看比賽
+W yes 你昨晚有看比賽，超精彩
+A no | No, I missed it. Who won? | 沒有，我沒看到。誰贏了？ | ^no/missed/didn't/who won/not
+A yes | Yeah, it was amazing! | 有，超精彩的！ | yes/yeah/amazing/great/good/saw/watched/crazy
+R no | We did! It was so close! | 我們贏了！比數超接近！
+R yes | I know, right? What a game! | 對吧？那場真是太精彩了！
+# tired !
+N You look tired. Did you stay up late? | 你看起來好累，昨天熬夜喔？ | ~T63218
+E Did you go to bed late? | 你昨天很晚睡嗎？
+W late 你昨天半夜兩點才睡
+W fine 你沒事，只是還沒喝咖啡
+A late | Yeah, I went to bed at two. | 對，我兩點才睡。 | bed/late/^yes/^yeah/slept/stayed up/up until/asleep/didn't sleep/couldn't sleep/can't sleep/i'm tired/so tired
+A fine | No, I'm fine. I just need coffee. | 沒有，我沒事，只是需要咖啡。 | ^no/fine/okay/good/coffee/not
+R fine | Ha, same here! | 哈，我也是！
+R late | Ouch. You need more coffee! | 哎唷，那你要多喝點咖啡！
+# text !
+N Hey, did you see the text I sent you? | 對了，你有看到我傳給你的訊息嗎？ | -
+E Did you see my text? | 你有看到我的訊息嗎？
+W no 他傳的訊息你還沒看，跟他說抱歉
+W yes 他傳的訊息你看到了
+A no | Sorry, I haven't seen it yet. | 不好意思，我還沒看到。 | sorry/not/haven't/^no/didn't
+A yes | Yeah, I saw it. | 有，我看到了。 | yes/yeah/saw/got/i did/funny
+R no | No worries. It's just a funny video. | 沒關係，只是一個好笑的影片。
+R yes | Pretty funny, right? | 很好笑吧？
+Z All right, I should get back to work. See you around! | 好啦，我該回去工作了。回頭見！
+Z Okay, back to work! Catch you later! | 好，回去工作囉！晚點見！
+
+[地雷]
+! I went shopping yesterday. | 說昨天的事，動詞要換成過去的樣子：go 變 went，have 變 had。說 I go shopping yesterday，對方猜得到意思，但文法是錯的。
+! It was fun. | 「好玩」是 fun。funny 是「好笑」或「怪怪的」，說 My trip was funny，對方容易以為旅行中發生了什麼好笑或奇怪的事。
+
+[字]
+went shopping=去逛街買東西; went to the beach=去了海邊; went camping=去露營; go to bed=上床睡覺; went to bed=上床睡覺; went=去了; shopping=買東西、逛街; yesterday=昨天; pizza=披薩; met up with=跟…見面; met=見面; friend=朋友; friends=朋友們; watched a movie=看了電影; watched=看了; movie=電影; stayed home=待在家; stayed=待在; home=家; worked all day=工作了一整天; worked=工作了; day=天; beach=海邊; didn't do much=沒做什麼; much=很多
+this weekend=這個週末; weekend=週末; trip=旅行; dinner=晚餐; flight=飛機航程; concert=演唱會; work=工作、上班; a lot of fun=很好玩; lot=很多; fun=好玩; boring=無聊; crowded=人很多、很擠; amazing=超讚; really good=很好、很好吃; a long day=漫長的一天; long=長的
+what'd you do=你做了什麼; what'd=what did 的口語; how'd it go=結果怎麼樣; how'd=how did 的口語; slept in=睡到很晚; slept=睡了; place=地方; packed=人爆滿; had a blast=玩得超開心; blast=（have a blast 是「玩得超開心」）; exhausted=累壞了; sounds like fun=聽起來很好玩; sounds=聽起來
+morning=早安、早上; anything fun=好玩的事; ooh=喔; nice=不錯、真好; man=天啊（感嘆）; that's rough=真辛苦; rough=辛苦、難熬; sometimes=有時候; the best=最棒; best=最好的; always=總是; on sundays=每個星期天; sundays=星期天; at least=至少; least=最少; got some sun=曬到太陽; got=得到; sun=太陽; jealous=羨慕; any good=好看嗎、好不好; skip=跳過、不看; got it=了解; ha=哈; warning=警告; buy=買; wallet=錢包; new=新的; clothes=衣服; bought=買了
+have for dinner=晚餐吃; last night=昨天晚上; last=上一個; night=晚上; eat=吃; can't go wrong with=選…準沒錯; wrong=錯; love=很愛; hot pot=火鍋; hot=熱的; pot=鍋子; lucky=真幸運、真好; cereal=麥片; ramen=拉麵; fried rice=炒飯; fried=炒的、炸的; rice=飯; camping=露營; exhausting=累死人; moved into=搬進; moved=搬家了; into=到…裡; apartment=公寓; pretty=滿、相當; did laundry=洗衣服; laundry=要洗的衣服; parents=爸媽; came to visit=來找我; came=來了; visit=拜訪; food=食物、吃的; expensive=貴; rained=下雨了; the whole time=從頭到尾; whole=整個; time=時間; new york=紐約; york=（New York 是紐約）
+catch the game=看比賽; catch=趕上、看到; game=比賽; watch=看; so close=比數超接近; close=接近; missed it=沒看到、錯過了; missed=錯過了; who won=誰贏了; won=贏了; i know, right=對吧; what a game=真是精彩的比賽; look tired=看起來很累; look=看起來; tired=累; stay up late=熬夜; stay=待; late=晚; same here=我也是; same=一樣; ouch=哎唷; more=更多; coffee=咖啡; fine=沒事、很好; bed=床; at two=兩點; text=訊息; sent=傳了; haven't seen it yet=還沒看到; haven't=還沒; seen=看到; yet=還（沒）; no worries=沒關係; worries=擔心; just a funny video=只是好笑的影片; funny=好笑; video=影片; pretty funny=很好笑; saw=看到了; get back to work=回去工作; back to work=回去工作; see you around=回頭見; around=附近; catch you later=晚點見; later=晚一點; all right=好

@@ -1,0 +1,156 @@
+@no 26
+@title 藥局買藥
+@sign Pharmacy
+@goal 買到要的藥，講清楚對什麼過敏，問清楚怎麼吃
+@npc 藥局的藥師，四十幾歲男生，穿白袍，講話不急，一樣一樣跟你確認
+@voice us-m
+@scene 旅行到一半身體不舒服，你走進美國的連鎖藥局，站到藥師的櫃台前
+@persona 你是美國連鎖藥局的藥師，四十幾歲，和氣、不急。先問要找什麼藥，再確認有沒有過敏、有沒有在吃別的藥，拿藥給客人之後問他還有沒有問題。用法只照盒子上寫的念，不保證有效，也不自己建議吃幾顆；對方說很嚴重，就勸他去看醫生。聽不懂就換更短的講法。
+
+[骨架]
+= Do you have anything for 〇〇? | 跟藥師講你哪裡不舒服，要買什麼藥 | anything for/something for/medicine for
+S Do you have anything for <a headache>? | 有沒有頭痛藥？ | 你開了一整天的會，頭痛得受不了，去藥局找藥。 | T280179
+S Do you have anything for <a cold>? | 有沒有感冒藥？ | 你昨晚著涼，今天鼻塞、全身沒力。 | T319743
+S Do you have anything for <a cough>? | 有沒有咳嗽藥？ | 你咳了三天，晚上咳到睡不著。 | ~T319743
+S Do you have anything for <a sore throat>? | 有沒有喉嚨痛的藥？ | 你昨晚唱太多歌，今天吞口水都像刀割。 | ~T319743
+S Do you have anything for <allergies>? | 有沒有過敏的藥？ | 公園裡花粉很多，你眼睛癢、一直打噴嚏。 | ~T10694549
+S Do you have anything for <an upset stomach>? | 有沒有腸胃不舒服的藥？ | 你晚餐吃太油，胃很不舒服，有點想吐。 | ~T280179
+S Do you have anything for <mosquito bites>? | 有沒有蚊子咬的藥？ | 你去湖邊露營，兩條腿被叮得都是包。 | ~T10694549
+S Do you have anything for <motion sickness>? | 有沒有暈車藥？ | 明天要坐六小時的巴士，你一坐車就想吐。 | ~T280179
+= Do I take it 〇〇? | 藥拿到了，問藥師怎麼吃 | i take
+S <How often> should I take this? | 這個多久要吃一次？ | 藥師把藥拿給你，你不知道隔幾個小時要再吃。 | ~T9928454
+S <How many of these> should I take? | 這個要吃幾顆？ | 打開盒子，裡面是一排一排的小藥丸。 | T8341135
+S <When> should I take it? | 什麼時候吃？ | 你不知道這個藥是早上吃還是晚上吃。 | ~T12143834
+S Do I take it <with food>? | 要配東西吃嗎？ | 你還沒吃晚餐，怕空著肚子吃藥會胃痛。 | -
+S Do I take it <every day>? | 每天都要吃嗎？ | 你的症狀時好時壞，不知道好的那幾天要不要停。 | -
+S Do I take it <before bed>? | 睡前吃嗎？ | 藥師說吃了會想睡，你想確認是不是上床前吃。 | -
+S Can I take this <with my other medicine>? | 這個可以跟我其他的藥一起吃嗎？ | 你每天都在吃高血壓的藥，怕兩種不能混。 | ~T9805261
+= I'm allergic to 〇〇. | 先講清楚什麼東西你不能吃、不能碰 | allergic
+S I'm allergic to <penicillin>. | 我對盤尼西林過敏。 | 藥師問你有沒有不能用的藥，你打盤尼西林會起疹子。 | T8338444
+S I'm allergic to <aspirin>. | 我對阿斯匹靈過敏。 | 你吃過阿斯匹靈，臉整個腫起來，先跟藥師說。 | ~T8338444
+S I'm allergic to <nuts>. | 我對堅果過敏。 | 空服員發點心，你吃到核桃、腰果喉嚨會腫。 | T9678207
+S I'm allergic to <eggs>. | 我對蛋過敏。 | 早餐店要幫你煎歐姆蛋，你一吃就起疹子。 | ~T9678207
+S I'm allergic to <seafood>. | 我對海鮮過敏。 | 朋友想帶你去吃龍蝦，你吃魚蝦蟹都會全身癢。 | T3774701
+S I'm allergic to <this>. | 我對這個過敏。 | 盒子背面的成分有一樣你不能吃，你指給藥師看。 | ~T9678207
+S I'm <not> allergic to <anything>. | 我沒有對任何東西過敏。 | 藥師問你有沒有吃什麼、碰什麼會起疹子，你都沒有。 | ~T6873076
+
+[聽]
+L Are you taking any other medications? | 你有在吃別的藥嗎？ | other medications | T4014532
+L It's right over here, in aisle five. | 就在這邊，第五排走道。 | aisle five | -
+L You're gonna wanna take it with food. | 這個最好配東西吃。 | with food | -
+L It might make you a little drowsy. | 吃了可能會有點想睡。 | drowsy | -
+L Don't drink alcohol with this. | 吃這個不要喝酒。 | alcohol | W:fda.gov
+L You need a prescription for that one. | 那個要有處方箋才能買。 | prescription | -
+L If it doesn't get better, go see a doctor. | 一直沒好的話，要去看醫生。 | see a doctor | W:fda.gov
+
+[上場]
+O 旅行到一半身體不舒服，你走進藥局，站到藥師的櫃台前。
+# need
+N Hi there. Can I help you find something? | 你好，要幫你找什麼嗎？ | -
+N Hi, what can I help you with? | 你好，有什麼可以幫你的嗎？ | -
+E What do you need today? | 今天需要什麼？
+W headache 你頭很痛，問他有沒有藥
+W cold 你感冒了，問他有沒有藥
+W stomach 你胃不舒服，問他有沒有藥
+W throat 你喉嚨很痛，問他有沒有藥
+A headache | Do you have anything for a headache? | 有沒有頭痛藥？ | headache/head/migraine
+A cold | Do you have anything for a cold? | 有沒有感冒藥？ | cold/flu
+A stomach | Do you have anything for an upset stomach? | 有沒有腸胃不舒服的藥？ | stomach/stomachache/tummy/belly/diarrhea
+A throat | Do you have anything for a sore throat? | 有沒有喉嚨痛的藥？ | throat
+A other | Do you have anything for allergies? | 有沒有過敏的藥？ | anything for/something for/medicine/allergy/allergies/cough/fever/pain/bite/sick
+R headache | Sure, the pain relievers are right over here. | 有，止痛藥就在這邊。
+R cold | Sure, the cold medicine's right over here. | 有，感冒藥就在這邊。
+R stomach | Sure, let me show you. | 有，我給你看一下。
+R throat | Sure, let me grab something for you. | 有，我幫你拿。
+R other | Sure, let me grab something for you. | 有，我幫你拿。
+# allergy *
+N Are you allergic to any medications? | 你有對什麼藥過敏嗎？ | T4014533
+N Do you have any allergies? | 你有對什麼過敏嗎？ | T66996
+E Any allergies? | 有過敏嗎？
+W no 你沒有對任何東西過敏
+W penicillin 你對盤尼西林過敏
+W aspirin 你對阿斯匹靈過敏
+A penicillin | Yes, I'm allergic to penicillin. | 有，我對盤尼西林過敏。 | penicillin
+A aspirin | Yes, I'm allergic to aspirin. | 有，我對阿斯匹靈過敏。 | aspirin
+A no | No, I'm not allergic to anything. | 沒有，我沒有對任何東西過敏。 | ^no/nope/not allergic/not that/not really/nothing/don't have/don't think
+A other | Yes, I'm allergic to ibuprofen. | 有，我對布洛芬過敏。 | allergic/yes/yeah/allergy/ibuprofen/nut/peanut/egg/seafood/shrimp/can't
+R no | Okay, great. | 好的。
+R penicillin | Okay. This one doesn't have any penicillin in it. | 好，這個裡面沒有盤尼西林。
+R aspirin | Okay, I'll find you one without aspirin. | 好，我幫你找沒有阿斯匹靈的。
+R other | Okay, let me check the ingredients. | 好，我看一下成分。
+# meds *
+N Are you taking any other medications? | 你有在吃別的藥嗎？ | T4014532
+N Are you on any other medications right now? | 你現在有在吃別的藥嗎？ | ~T4014061
+E Do you take any other medicine? | 你有吃別的藥嗎？
+W no 你沒有在吃別的藥
+W yes 你平常有在吃高血壓的藥
+A no | No, nothing else. | 沒有，沒有別的了。 | ^no/not/nothing/don't
+A yes | Yes, I take blood pressure medicine. | 有，我有在吃高血壓的藥。 | yes/yeah/blood pressure/take/taking/medicine/pill/vitamin
+R no | All right. | 好。
+R yes | Okay, let me make sure you can take them together. | 好，我確認一下能不能一起吃。
+# how
+C 藥師把藥拿給你了。問他這個多久要吃一次。
+A ask | How often should I take this? | 這個多久要吃一次？ | how often/how many times/often/when/how do i/how should/how much/how many
+R ask | Let's see what the box says. | 我們看看盒子上怎麼寫。
+I It says every four to six hours. | 上面寫每四到六個小時一次。 | 四到六個小時一次
+I It says twice a day, morning and night. | 上面寫一天兩次，早晚各一次。 | 一天兩次，早晚各一次
+I It says once a day, in the morning. | 上面寫一天一次，早上吃。 | 一天一次，早上
+I It says once a day, at bedtime. | 上面寫一天一次，睡前吃。 | 一天一次，睡前
+Q 盒子上寫多久吃一次？
+# questions
+N Do you have any questions for me? | 還有什麼要問我的嗎？ | T3822529
+N Any questions about this one? | 這個還有什麼要問的嗎？ | -
+E Any questions? | 有問題嗎？
+W food 你還沒吃飯，問他要不要配東西吃
+W sleepy 你怕影響精神，問他吃了會不會想睡
+W many 問他這個要吃幾顆
+A food | Do I take it with food? | 要配東西吃嗎？ | food/eat/eating/meal/empty stomach
+A sleepy | Will it make me sleepy? | 吃了會想睡嗎？ | sleepy/drowsy/tired/sleep/drive
+A many | How many of these should I take? | 這個要吃幾顆？ | how many/how much/many
+A no | No, I'm good. Thanks. | 沒有了，謝謝。 | ^no/i'm good/that's all/that's it
+R food | Yeah, it says to take it with food. | 對，上面寫要配東西吃。
+R sleepy | It might, so don't drive after you take it. | 有可能，所以吃了不要開車。
+R many | The label says to take one tablet. | 標示上寫吃一顆。
+R no | Okay, great. | 好的。
+# brand ! <how
+N We also have a store brand that's cheaper. Do you want that one? | 我們也有比較便宜的自家品牌，要那個嗎？ | -
+E This one's cheaper. Do you want it? | 這個比較便宜，要這個嗎？
+W yes 換成便宜的那個就可以
+W no 你想買原本有名的那個牌子
+A yes | Sure, that's fine. | 好，可以。 | sure/yes/yeah/okay/fine/great/no problem/take the cheaper/cheaper one please/^cheaper/^the cheaper
+A no | I'd like the name brand, please. | 我要有名的那個牌子，麻煩你。 | ^no/name brand/famous/original/other one/not/don't/the brand
+R yes | Great. It's the same medicine. | 好，藥是一樣的。
+R no | No problem. | 沒問題。
+# before !
+N Have you taken this before? | 你以前吃過這個嗎？ | ~T12192083
+E Have you tried it before? | 以前吃過嗎？
+W no 你從來沒吃過這個藥
+W yes 你以前吃過這個藥
+A no | No, this is my first time. | 沒有，這是第一次。 | ^no/first time/never/not
+A yes | Yes, I have. | 有，我吃過。 | yes/yeah/i have/before
+R no | Okay, just read the label before you take it. | 好，吃之前先看一下標示。
+R yes | Okay, good. | 好的。
+# else !
+N Do you need anything else today? | 今天還需要什麼嗎？ | ~T2219921
+E Anything else? | 還要別的嗎？
+W bandaid 你還想買 OK 繃
+W no 沒有其他要買的了
+A bandaid | Yes, some Band-Aids, please. | 有，我還要 OK 繃。 | band-aid/bandaid/bandage
+A no | No, that's all. Thanks. | 沒有，就這樣，謝謝。 | ^no/that's all/that's it/i'm good/nothing
+R bandaid | Sure, they're right behind you. | 好，就在你後面。
+R no | Okay, great. | 好的。
+Z All right, you can pay at the front. Feel better! | 好，去前面結帳就可以了。祝你早日康復！
+Z Okay, you're all set. I hope you feel better soon! | 好，這樣就可以了。希望你快點好起來！
+
+[地雷]
+! Do I take it with food? | 「吃藥」的吃，英文用 take，藥丸、藥水都一樣。照中文說 eat medicine，對方猜得到意思，但聽起來不自然。
+! Do you have anything for a headache? | 去藥局買藥，比較自然的是說 medicine，或像這句直接用 anything for 加症狀。平常聊天單獨說 drugs，容易被聽成毒品。
+
+[字]
+a headache=頭痛; headache=頭痛; a cold=感冒; cold=感冒; a cough=咳嗽; cough=咳嗽; a sore throat=喉嚨痛; sore throat=喉嚨痛; sore=痛的; throat=喉嚨; allergies=過敏; an upset stomach=腸胃不舒服; upset stomach=腸胃不舒服; upset=不舒服的; stomach=胃、肚子; mosquito bites=蚊子咬的包; mosquito=蚊子; bites=咬的包; motion sickness=暈車、暈船; motion=晃動; sickness=不舒服
+how often=多久一次; often=常常; with food=配東西吃; food=食物、吃的東西; every day=每天; every=每、每一個; day=天; before bed=睡前; bed=床、睡覺; other=別的、其他的; medicine=藥; allergic to=對…過敏; allergic=過敏; penicillin=盤尼西林; aspirin=阿斯匹靈; ibuprofen=布洛芬（止痛藥的成分）; nuts=堅果; eggs=蛋; seafood=海鮮
+taking=在吃（藥）; medications=藥; right over here=就在這邊; aisle five=第五排走道; aisle=走道; a little=有一點; little=一點; drowsy=想睡、昏昏的; drink=喝; alcohol=酒; prescription=處方箋; that one=那個; get better=好起來; better=比較好; see a doctor=去看醫生; doctor=醫生
+help=幫忙; help you find=幫你找; find=找、找到; help you with=幫你什麼; today=今天; pain relievers=止痛藥; pain=痛; relievers=緩解的藥; medicine's=藥在…、藥是; let me=讓我、我來; let=讓; show=給…看; grab=拿; check=看一下、確認; ingredients=成分; right now=現在; together=一起; nothing else=沒有別的; else=別的; blood pressure medicine=高血壓的藥; blood pressure=血壓; blood=血; pressure=壓力; make sure=確認
+says=上面寫; it says=上面寫; hours=小時; every four to six hours=每四到六個小時; twice a day=一天兩次; twice=兩次; morning and night=早上和晚上; in the morning=早上; morning=早上; night=晚上; once a day=一天一次; once=一次; at bedtime=睡前; bedtime=睡覺時間; box=盒子; questions=問題; drive=開車; label=標示、標籤; tablet=藥片; sleepy=想睡; i'm good=我不用了、沒有了
+store brand's=店家自有品牌是…; store=店; brand's=牌子是…; brand=牌子; cheaper=比較便宜; instead=換成、改要; one's=那個是; same=一樣的; no problem=沒問題; problem=問題; that's fine=可以、沒關係; fine=可以; name brand=有名的牌子; name=名字
+taken=吃過（藥）; tried=試過; this is my first time=這是我第一次; first time=第一次; first=第一; time=次、時間; read=讀、看; anything else=還要別的嗎; that's all=就這樣; band-aids=OK 繃; behind=在…後面; pay=付錢; at the front=在前面; front=前面; feel better=好起來、早日康復; feel=覺得; you're all set=都好了; set=準備好; hope=希望; soon=很快; all right=好

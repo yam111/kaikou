@@ -1,0 +1,153 @@
+@no 22
+@title 寄行李、退房
+@sign Bell Desk
+@goal 退好房，把行李寄在飯店，再請櫃台幫你一個忙
+@npc 飯店櫃台，四十幾歲女生，親切，什麼都願意幫你問
+@voice us-f2
+@scene 早上十點的飯店大廳，你拿著房卡、拖著行李走到櫃台
+@persona 你是美國飯店的早班櫃台，四十幾歲，親切、有耐心。流程是確認退房、問住得怎麼樣、問收據怎麼給。客人要寄行李，就說可以放到幾點，再問幾點回來拿。一次只問一件事，沒聽懂就換更短的講法。偶爾問有沒有拿迷你吧的東西、接下來要去哪裡玩。
+
+[骨架]
+= Can I leave 〇〇 here? | 問能不能把東西寄放在這裡 | leave/store/keep
+S Can I leave <my bags> here? | 行李可以寄放在這裡嗎？ | 早上退了房，飛機是晚上的，不想拖著大包小包逛街。 | ~T3779340
+S Can I leave <this suitcase> here? | 這個行李箱可以寄放在這裡嗎？ | 你只想寄放最大的那一件，背包自己揹。 | ~T9207328
+S Can I leave <this box> here? | 這個箱子可以放這裡嗎？ | 你買了一整箱紀念品，不想抱著去吃飯。 | ~T12259668
+S Can I leave <my guitar> here? | 我的吉他可以放這裡嗎？ | 你揹著樂器，想空手出去走走。 | ~T3779340
+S Can I leave <my bike> here? | 我的腳踏車可以停這裡嗎？ | 你騎單車回到飯店門口，不知道能停哪。 | T9360241
+S Can I leave <my coat> here? | 我的外套可以放這裡嗎？ | 外面變熱了，厚衣服不想穿也不想拿。 | ~T3779340
+S Can I leave <the key> here? | 鑰匙放這裡就可以了嗎？ | 退房時櫃台在忙，你想把房間鑰匙擱桌上就走。 | ~T9159652
+S Can I leave my bags here <until five>? | 行李可以放到五點嗎？ | 你五點才要去機場，問能不能寄放到那時候。 | ~T3779340
+= I'll be back 〇〇 | 說你什麼時候回來 | back
+S I'll be back <at five>. | 我五點回來。 | 寄放行李時，跟櫃台約好下午五點來拿。 | ~T1085017
+S I'll be back <in an hour>. | 我一小時後回來。 | 你只是去附近吃個飯，六十分鐘就夠了。 | T73155
+S I'll be back <this afternoon>. | 我今天下午回來。 | 現在是早上，你還不確定幾點，反正兩三點以後會到。 | T2543698
+S I'll be back <before dinner>. | 我晚餐前回來。 | 你跟朋友約在飯店吃晚飯，在那之前會到。 | ~T28432
+S I'll be back <tomorrow morning>. | 我明天早上回來。 | 你今晚睡朋友家，隔天一早才來拿行李。 | T13096593
+S I'll be back <after lunch>. | 我吃完午餐回來。 | 你正要去吃中飯，吃飽就回來。 | T2545509
+S I'll be <right> back. | 我馬上回來。 | 退房到一半，發現手機忘在房間，要上去拿一下。 | T53489
+S I'll be back <for my suitcases later>. | 我晚點回來拿行李箱。 | 行李箱先寄著，出門前跟櫃台說一聲。 | T2539814
+= Could you 〇〇? | 請櫃台幫你做一件事 | could you/can you/would you
+S Could you <call me a taxi>? | 可以幫我叫計程車嗎？ | 你要去機場，不會用叫車的手機程式。 | T6337932
+S Could you <help me with my bags>? | 可以幫我拿行李嗎？ | 行李太重，你一個人搬不上車。 | ~T4013180
+S Could you <hold this for me>? | 可以幫我拿一下這個嗎？ | 你要翻包包找護照，手上的咖啡沒地方放。 | T10989671
+S Could you please <print this>? | 可以麻煩你印這個嗎？ | 登機證在手機裡，你想要紙本的。 | T8937240
+S Could you <watch my bag>? | 可以幫我看一下包包嗎？ | 你想去廁所，包包放在大廳椅子上。 | ~T12179296
+S Could you <give me a wake-up call at seven>? | 可以七點打電話叫我起床嗎？ | 明天要趕飛機，你怕鬧鐘叫不醒你。 | T72361
+S Could you <recommend a good restaurant>? | 可以推薦好吃的餐廳嗎？ | 你肚子餓了，對附近完全不熟。 | ~T693872
+
+[聽]
+L Are you checking out today? | 你今天要退房嗎？ | checking out | -
+L How was your stay? | 住得怎麼樣？ | how was your stay | T275338
+L Did you have anything from the minibar? | 有拿迷你吧的東西嗎？ | minibar | -
+L Would you like a copy of your receipt? | 你要一份收據嗎？ | receipt | -
+L What time are you gonna be back? | 你大概幾點回來？ | what time | -
+L We can hold your bags until six. | 行李可以幫你放到六點。 | until six | -
+L Here's your claim ticket. | 這是你的行李領取單。 | claim ticket | -
+L Your cab will be here in five minutes. | 你的計程車五分鐘後到。 | five minutes | -
+
+[上場]
+O 早上十點，你拖著行李走到飯店櫃台，手上拿著房卡。
+# hello
+N Good morning! Are you checking out? | 早安！你要退房嗎？ | -
+N Morning! What can I do for you? | 早！需要什麼嗎？ | -
+E Are you leaving today? | 你今天要走了嗎？
+W out 你要退房
+A out | Hi, I'd like to check out, please. | 你好，我要退房。 | yes/yeah/yep/check out/checkout/checking out/leaving/leave
+R out | Okay, I can take your key. | 好，房卡給我就可以。
+# stay *
+N How was your stay? | 住得怎麼樣？ | T275338
+N Did you enjoy your stay? | 住得還開心嗎？ | T12258273
+E Was everything okay? | 都還好嗎？
+W good 你住得很滿意
+W noisy 晚上有點吵，你沒睡好
+A noisy | It was a little noisy at night. | 晚上有點吵。 | noisy/noise/loud/sleep/not good/^no
+A good | It was great, thank you. | 很好，謝謝。 | great/good/nice/fine/yes/yeah/enjoyed/loved/perfect/okay/not bad
+R noisy | Oh, I'm so sorry about that. I'll tell my manager. | 真的很不好意思，我會跟主管說。
+R good | I'm so glad to hear that. | 很高興聽你這麼說。
+# receipt *
+N Would you like a copy of your receipt? | 你要一份收據嗎？ | -
+N Can I email you the receipt? | 收據用電子郵件寄給你好嗎？ | -
+E Do you want the receipt? | 你要收據嗎？
+W yes 收據要拿，回去要報帳
+W no 你不需要收據
+A no | No, thanks. I don't need it. | 不用，謝謝。 | ^no/don't need/i'm good
+A yes | Yes, please. | 好，麻煩你。 | yes/yeah/please/sure/okay/email/print
+R no | Okay, no problem. | 好，沒問題。
+R yes | Okay, you got it. | 好的，沒問題。
+# bags
+C 你的飛機是晚上的，行李想先寄放在飯店。
+A ask | Can I leave my bags here? | 行李可以寄放在這裡嗎？ | leave/store/keep/hold/bag/luggage/suitcase
+I Of course. We can hold them until six. | 當然可以，可以幫你放到六點。 | 放到六點
+I Sure. You can leave them here all day. | 可以，放一整天都行。 | 放一整天都行
+I No problem. Just pick them up before ten tonight. | 沒問題，今晚十點以前來拿就好。 | 晚上十點以前
+I Sure, but only until four. | 可以，不過只能放到四點。 | 只能放到四點
+Q 行李最晚可以放到什麼時候？
+# when
+N Okay. What time will you be back? | 好。你幾點會回來？ | -
+N And when will you be back for them? | 那你什麼時候回來拿？ | -
+E Back at one? At two? At three? | 一點？兩點？還是三點回來？
+W three 你下午三點會回來拿
+W lunch 你吃完午餐就回來拿
+W hour 你去市中心逛一下，一小時後就回來
+A lunch | I'll be back after lunch. | 我吃完午餐回來。 | lunch
+A hour | I'll be back in an hour. | 我一小時後回來。 | hour
+A three | I'll be back at three. | 我三點回來。 | three
+A other | I'll be back this afternoon. | 我今天下午回來。 | back/afternoon/evening/tonight/pick
+R lunch | Perfect. Here's your claim ticket. | 好的，這是你的行李領取單。
+R hour | Okay. Here's your claim ticket. | 好，這是你的行李領取單。
+R three | Okay, three o'clock. Here's your claim ticket. | 好，三點。這是你的行李領取單。
+R other | Okay. Here's your claim ticket. | 好，這是你的行李領取單。
+# favor
+N Is there anything else I can help you with? | 還有什麼我可以幫忙的嗎？ | -
+N Anything else I can do for you? | 還需要我幫什麼嗎？ | -
+E Do you need a taxi? A good place to eat? | 要叫計程車嗎？還是想找好吃的？
+W taxi 你想搭計程車去市中心
+W print 手機裡的登機證想印出來
+W eat 你想吃午餐，請她介紹餐廳
+A no | No, that's all. Thank you. | 沒有，就這樣，謝謝。 | ^no/that's all/that's it/i'm good/nothing
+A taxi | Could you call me a taxi? | 可以幫我叫計程車嗎？ | taxi/cab/uber/ride
+A print | Could you please print this? | 可以麻煩你印這個嗎？ | print/boarding pass
+A eat | Could you recommend a good restaurant? | 可以推薦好吃的餐廳嗎？ | restaurant/recommend/place to eat/eat/lunch/food/hungry
+R no | Okay! | 好的！
+R taxi | Sure. It'll be here in about ten minutes. | 好，大概十分鐘會到。
+R print | Of course. Just email it to me. Got it. Here you go. | 當然可以，寄給我就好。收到了，印好給你。
+R eat | Sure. There's a great pizza place across the street. | 好，對面有一家很好吃的披薩店。
+# minibar ! <bags
+N Did you have anything from the minibar? | 有拿迷你吧的東西嗎？ | -
+E Did you eat or drink anything from the small fridge? | 小冰箱裡的東西，你有吃或喝嗎？
+W no 小冰箱的東西你都沒動
+W coke 你喝了小冰箱裡的一罐可樂
+A no | No, nothing. | 沒有，都沒有。 | ^no/nothing/didn't
+A coke | Yes, I had one Coke. | 有，我喝了一罐可樂。 | yes/yeah/coke/cola/soda/had/drank
+R no | Great. | 好的。
+R coke | No problem. That's four dollars. | 沒問題，四塊錢。
+# where !
+N So, where are you headed next? | 那你接下來要去哪裡？ | -
+E Where are you going today? | 你今天要去哪裡？
+W home 你今晚要飛回台灣
+W downtown 你要去市中心逛逛
+A home | I'm flying back to Taiwan tonight. | 我今晚要飛回台灣。 | taiwan/home/airport/flying/flight
+A downtown | I'm going downtown. | 我要去市中心。 | downtown/shopping/city/walk/museum/lunch/around
+R home | Oh, back to Taiwan tonight! Nice. | 喔，今晚就回台灣啊！真好。
+R downtown | Nice! It's a beautiful day for that. | 不錯耶！今天天氣很適合。
+# keys ! <bags
+N Do you have both of your keys? | 兩張房卡都有帶嗎？ | -
+E Two keys? Or just one? | 兩張？還是只有一張？
+W both 兩張房卡都在你手上
+W one 有一張房卡忘在房間裡
+A one | Sorry, one is still in the room. | 不好意思，有一張還在房間裡。 | still/in the room/one/forgot/left/^no
+A both | Yes, here you go. | 有，給你。 | yes/yeah/here/both/two
+R one | That's okay. We'll get it. | 沒關係，我們會去拿。
+R both | Thank you. | 謝謝。
+Z You're all set. Have a great day! | 都好了，祝你有美好的一天！
+Z Thank you for staying with us! | 謝謝你來住！
+
+[地雷]
+! I'll be back in an hour. | 「一小時後」是 in an hour。照中文說 after one hour 很不自然。這裡的 in 是「再過多久」，不是「在…裡面」。
+! Can I leave my bags here? | 寄放東西用 leave。說 Can I put my bags here? 只是問「可以擺這裡一下嗎」，對方不一定知道你是人要走、東西先留著。
+
+[字]
+leave=寄放、留下; my bags=我的行李; bags=行李、包包; bag=包包; suitcase=行李箱; suitcases=行李箱; box=箱子; guitar=吉他; bike=腳踏車; coat=外套; key=鑰匙、房卡; keys=鑰匙、房卡; until five=到五點; in an hour=一小時後; hour=小時; afternoon=下午; dinner=晚餐; tomorrow morning=明天早上; lunch=午餐; right back=馬上回來; later=晚一點; call me a taxi=幫我叫計程車; taxi=計程車; help me with=幫我弄…; help=幫忙; hold this=拿著這個; hold=拿著、保管; print=列印; watch my bag=看著我的包包; give me=給我; wake-up call=叫你起床的電話; recommend=推薦; restaurant=餐廳
+check out=退房; checking out=退房; today=今天; stay=住（這幾天）; minibar=迷你吧（房間裡要付錢的小冰箱）; a copy of=一份; receipt=收據; what time=幾點; claim ticket=行李領取單; cab=計程車; minutes=分鐘; good morning=早安; morning=早安; leaving=離開; enjoy=喜歡、開心; everything okay=都順利; a little=有點; noisy=吵; at night=晚上; manager=主管; so glad to hear that=很高興聽到這個; email=用電子郵件寄; no problem=沒問題; got it=懂了; you got it=好的; of course=當然; all day=一整天; pick them up=來拿; tonight=今晚; only=只; perfect=很好
+anything else=還有別的; good place to eat=好吃的地方; that's all=就這樣; pizza place=披薩店; across the street=馬路對面; eat=吃; drink=喝; small=小的; fridge=冰箱; dollars=美元; coke=可樂; headed=要去、前往; next=接下來; going=去; flying back=飛回去; taiwan=台灣; downtown=市中心; safe flight=一路平安（搭飛機）; nice=不錯; beautiful day=好天氣; both of=兩張都; here you go=給你、拿去; still=還; room=房間; that's okay=沒關係; you're all set=都好了; have a great day=祝你有美好的一天; staying with us=住我們這裡
+o'clock=點鐘

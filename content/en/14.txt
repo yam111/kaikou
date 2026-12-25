@@ -1,0 +1,155 @@
+@no 14
+@title 店裡東西在哪
+@sign Superstore
+@goal 在大賣場找到東西：會問在哪裡、有沒有賣，聽得懂第幾走道、前面還是後面
+@npc 大賣場店員，五十幾歲男生，正在補貨，很熱心，會帶客人走過去
+@voice us-m
+@scene 美國的大賣場，貨架一排又一排，你手上抱著幾樣東西
+@persona 你是美國大賣場的店員，五十幾歲男生，正在補貨，熱心、愛開玩笑。客人問東西在哪，就講第幾走道、前面還是後面、左邊還是右邊；沒聽懂就換短句，或直接帶他過去。賣完了、沒有賣都老實講，再給別的建議。一次只講一件事。
+
+[骨架]
+= Where can I find 〇〇? | 問東西、地方在哪裡 | where can i/where's/where is/where are/where do
+S Where can I find <the milk>? | 牛奶在哪裡？ | 你買了早餐要泡的麥片，還缺一樣喝的。 | T3395550
+S Where can I find <sunscreen>? | 哪裡有防曬乳？ | 明天要去海邊玩一整天，你怕曬傷。 | ~T10646850
+S Where can I find <a shopping cart>? | 哪裡有購物車？ | 東西越拿越多，兩隻手快抱不住了。 | ~T13882716
+S Where are <the batteries>? | 電池在哪裡？ | 你的相機沒電了，要買新的來換。 | T9389275
+S Where is <the elevator>? | 電梯在哪裡？ | 玩具在三樓，你推著車，沒辦法走樓梯。 | T65239
+S Where are <the restrooms>? | 洗手間在哪裡？ | 逛到一半肚子痛，你急著要上。 | T687554
+S Where do you keep <the paper towels>? | 廚房紙巾放在哪裡？ | 住的地方沒有擦桌子的紙，你想買一大捲。 | T12522135
+S Where do I <pay>? | 要在哪裡付錢？ | 東西都拿好了，你找不到結帳的地方。 | T9714198
+= Do you have any 〇〇? | 問有沒有賣 | do you have/do you sell/do you carry
+S Do you have any <umbrellas>? | 你們有雨傘嗎？ | 外面突然下大雨，你什麼都沒帶。 | ~T8034407
+S Do you have any <headphones>? | 你們有耳機嗎？ | 你想在飛機上聽歌，可是東西忘在台灣了。 | T10573218
+S Do you have any <travel adapters>? | 你們有旅行用的轉接插頭嗎？ | 下一站要飛倫敦，那裡的插座形狀不一樣。 | ~T10573218
+S Do you have any <postcards>? | 你們有明信片嗎？ | 你想寫幾句話，從美國寄回台灣給朋友。 | ~T8034407
+S Do you have any <bug spray>? | 你們有防蚊液嗎？ | 週末要去露營，你很容易被蚊子叮。 | T8523073
+S Do you have any <bigger ones>? | 你們有大一點的嗎？ | 你要買行李箱，可是架上的都太小。 | T3315055
+S Do you have any <more of these>? | 這個還有嗎？ | 架上只剩一包，可是你想買三包。 | ~T3333947
+S Do you sell <stamps>? | 你們有賣郵票嗎？ | 明信片寫好了，還缺一樣東西才能寄。 | T6357884
+= I'm looking for 〇〇. | 跟店員說你在找什麼 | looking for/trying to find
+S I'm looking for <a phone charger>. | 我在找手機充電器。 | 手機快沒電了，你把插頭忘在飯店。 | ~T10620775
+S I'm looking for <a gift for my friend>. | 我在找要送朋友的禮物。 | 朋友下週生日，店員問你想找什麼。 | ~T7113393
+S I'm looking for <this book>. | 我在找這本書。 | 在書店裡，你把手機上的封面照片拿給店員看。 | ~T4491204
+S I'm looking for <the exit>. | 我在找出口。 | 東西買好了，可是店太大，你走不出去。 | ~T12562344
+S I'm looking for <my friend>. | 我在找我朋友。 | 你們逛到走散了，店員看你東張西望。 | T5358154
+S I'm looking for <something smaller>. | 我想找小一點的。 | 店員拿了大行李箱，你只要能帶上飛機的。 | ~T3824972
+S I'm looking for <a birthday card>. | 我在找生日卡片。 | 朋友生日，你想寫幾句祝福的話給他。 | ~T12933542
+
+[聽]
+L Can I help you find something? | 需要幫你找什麼嗎？ | help you find | -
+L You finding everything okay? | 要找的東西都有找到嗎？ | finding everything | -
+L They're in aisle two. | 在第二走道。 | aisle two | T72782
+L It's all the way in the back, on your left. | 在最裡面，你的左手邊。 | in the back | -
+L Follow me. I'll show you. | 跟我來，我帶你去看。 | Follow me | -
+L We're all out of those right now. | 那個現在賣完了。 | all out of | -
+L Sorry, we don't carry those. | 不好意思，我們沒有賣那個。 | don't carry | -
+L Let me look that up for you. | 我幫你查一下。 | look that up | -
+
+[上場]
+O 大賣場好大，你抱著幾樣東西繞了兩圈，還是找不到想買的。旁邊有個補貨的店員看到你，走了過來。
+# help
+N Hi there! Can I help you find something? | 嗨！需要幫你找什麼嗎？ | -
+N Hey! You finding everything okay? | 嗨！要找的東西都有找到嗎？ | -
+E What are you looking for? | 你在找什麼？
+W sunscreen 你在找防曬乳
+W batteries 你在找電池
+W charger 你在找手機充電器
+A sunscreen | I'm looking for sunscreen. | 我在找防曬乳。 | sunscreen/sunblock/sun screen/sun block
+A batteries | I'm looking for batteries. | 我在找電池。 | battery/batteries
+A charger | I'm looking for a phone charger. | 我在找手機充電器。 | charger/charging/cable
+A other | I'm looking for this. | 我在找這個。 | looking for/where/find/this/have any/need
+I Aisle nine, on your right. | 第九走道，在你右手邊。 | 第九走道，右手邊
+I All the way in the back, next to the milk. | 在最裡面，牛奶旁邊。 | 最裡面，牛奶旁邊
+I Up front, right by the registers. | 在前面，就在收銀台旁邊。 | 前面，收銀台旁邊
+I Two aisles over, on the bottom shelf. | 再過去兩排，最下面那一層。 | 再過去兩排，最下層
+Q 東西在哪裡？
+# walk
+N You want me to show you? | 要我帶你去看嗎？ | -
+N Want me to walk you over there? | 要我陪你走過去嗎？ | -
+E Want me to take you there? | 要我帶你去嗎？
+W yes 怕又迷路，請他帶你過去
+W no 你聽懂了，自己去就好
+A no | That's okay, I can find it. Thanks! | 沒關係，我找得到，謝謝！ | ^no/i can find/i'm good/i'm okay/i'm fine/that's okay/i got it
+A yes | Yes, please. That'd be great. | 好，麻煩你，那太好了。 | ^yes/^yeah/^sure/please/great/okay/thanks/thank you
+R no | Okay, no problem! | 好，沒問題！
+R yes | Sure. Follow me! | 好，跟我來！
+# cart *
+C 東西越拿越多，兩隻手快抱不住了。問他哪裡有購物車。
+A ask | Where can I find a shopping cart? | 哪裡有購物車？ | cart/trolley/basket
+I There should be some by the front door. | 大門旁邊應該有。 | 大門旁邊
+I They're all out in the parking lot. It's been busy! | 都在外面的停車場，今天很忙！ | 外面的停車場
+I There are usually a few by the registers. | 收銀台那邊通常會有幾台。 | 收銀台那邊
+I Here, take this one. Nobody's using it. | 來，這台給你，沒有人在用。 | 他旁邊那台直接拿去用
+Q 購物車在哪裡？
+# umbrella *
+C 外面突然下大雨，你什麼都沒帶。問他有沒有雨傘。
+A ask | Do you have any umbrellas? | 你們有雨傘嗎？ | umbrella
+I Yeah, they're over by the jackets. | 有，在外套那邊。 | 有，在外套那邊
+I We just sold the last one. Sorry about that! | 我們剛賣掉最後一把，不好意思！ | 剛賣完
+I We don't carry those. Try the drugstore next door. | 我們沒有賣，去隔壁的藥妝店看看。 | 這裡沒賣，可以去隔壁藥妝店
+I Just the small ones. They're at the end of this aisle. | 只有小的，在這排走道的盡頭。 | 只有小的，在這排走道盡頭
+Q 有沒有雨傘？
+# gift *
+C 你還想買個禮物送朋友。跟他說你在找什麼。
+A gift | I'm looking for a gift for my friend. | 我在找要送朋友的禮物。 | gift/present/something for/friend
+R gift | Oh, nice! | 喔，真好！
+G gift > likes
+# likes ?
+N So, what's your friend into? | 你朋友喜歡什麼？ | -
+N What kind of stuff does your friend like? | 你朋友喜歡哪一類的東西？ | -
+E What does your friend like? | 你朋友喜歡什麼？
+W coffee 你朋友很愛喝咖啡
+W cook 你朋友很愛做菜
+W music 你朋友很愛聽音樂
+A coffee | My friend loves coffee. | 我朋友很愛喝咖啡。 | coffee/tea
+A cook | My friend loves cooking. | 我朋友很愛做菜。 | cooking/cook/baking/bake/kitchen
+A music | My friend loves music. | 我朋友很愛音樂。 | music/song/sing/singing/guitar
+A other | My friend loves video games. | 我朋友很愛打電動。 | like/likes/love/loves/into/game/movie/sport/book/not sure/don't know
+R coffee | We've got some nice mugs in aisle four. | 第四走道有很不錯的馬克杯。
+R cook | We've got some nice aprons in aisle four. | 第四走道有很不錯的圍裙。
+R music | We've got some nice speakers in aisle four. | 第四走道有很不錯的喇叭。
+R other | You can't go wrong with a gift card. | 送禮物卡準沒錯。
+# pay
+C 要買的都拿好了。問他要在哪裡付錢。
+A ask | Where do I pay? | 要在哪裡付錢？ | pay/register/checkout/check out/cashier
+I The registers are up front, on your left. | 收銀台在前面，你的左手邊。 | 前面的左手邊
+I Go all the way down this aisle. You'll see the registers. | 沿著這排走道走到底，就會看到收銀台。 | 這排走道走到底
+I The self-checkout's by the front door. There's no line! | 自助結帳在大門旁邊，不用排隊！ | 大門旁邊的自助結帳
+I You can pay at the counter right over there. | 旁邊那個櫃台就可以付。 | 旁邊那個櫃台
+Q 要在哪裡付錢？
+# squeeze !
+N Can I just squeeze by you real quick? | 我可以從你旁邊過一下嗎？ | -
+N Sorry, can I get by you for a second? | 不好意思，可以借我過一下嗎？ | -
+E Can I get through? | 我可以過去嗎？
+W pass 他推著一車貨要過去，讓路請他先過
+A pass | Oh, sorry! Go ahead. | 喔，不好意思！你先過。 | sorry/go ahead/sure/yes/yeah/okay/of course/no problem/please/excuse me
+R pass | Thanks, I appreciate it. | 謝謝，感謝你。
+# closing !
+N Just a heads-up, we're closing in fifteen minutes. | 先跟你說一聲，我們再十五分鐘就打烊了。 | -
+E We close in fifteen minutes. | 我們再十五分鐘打烊。
+W ok 跟他說好，你快好了
+A ok | Okay, I'm almost done. | 好，我快好了。 | okay/almost/done/thanks/thank you/got it/all right/sure/hurry/no problem/quick
+R ok | No rush. Just letting you know. | 不急，只是跟你說一聲。
+# wet !
+N Careful, the floor's wet right there. | 小心，那邊的地板是濕的。 | -
+N Whoa, watch your step! Somebody spilled something. | 哇，小心腳下！有人打翻東西了。 | -
+E Careful! Wet floor! | 小心！地板濕的！
+W thanks 差點滑倒，跟他道謝
+A thanks | Oh, thanks! I didn't see that. | 喔，謝謝！我沒看到。 | thank/thanks/didn't see/okay/careful/got it
+R thanks | No problem. I'll get that cleaned up. | 不會，我會把那邊清乾淨。
+Z All right, let me know if you need anything else. | 好，還需要什麼再跟我說。
+Z Thanks for shopping with us. Have a good one! | 謝謝光臨，祝你有美好的一天！
+
+[地雷]
+! They're in aisle two. | aisle 是賣場裡兩排貨架中間的走道，上面通常掛著號碼。中間的 s 不發音，念起來跟 I'll 很像，很容易聽漏。
+! I'm looking for sunscreen. | 「還在找」用 looking for；find 是「找到」。說成 I'm finding sunscreen，聽起來會怪怪的。
+
+[字]
+where can i find=哪裡找得到; milk=牛奶; sunscreen=防曬乳; shopping cart=購物車; batteries=電池; elevator=電梯; restrooms=洗手間; where do you keep=你們把…放在哪裡; paper towels=廚房紙巾; pay=付錢; umbrellas=雨傘; headphones=耳機; travel adapters=旅行用的轉接插頭; postcards=明信片; bug spray=防蚊液; bigger ones=大一點的; more of these=更多這個; sell=賣; stamps=郵票
+looking for=在找; phone charger=手機充電器; gift=禮物; friend=朋友; my friend loves=我朋友很愛; for my friend=給我朋友; looking for my friend=在找我朋友; book=書; exit=出口; something smaller=小一點的東西; birthday card=生日卡片; help you find=幫你找; finding everything okay=東西都有找到; they're in=它們在…; aisle two=第二走道; aisle four=第四走道; aisle nine=第九走道; this aisle=這排走道; down this aisle=沿著這排走道; two aisles over=再過去兩排; all the way=一直到底; in the back=在後面、裡面; on your left=在你左手邊; on your right=在你右手邊
+follow me=跟我來; show=指給…看; all out of=…全部賣完了; right now=現在; carry=有賣（店裡有進貨）; let me=讓我; look that up=查一下; next to=在…旁邊; up front=在前面; right by=就在…旁邊; over by=在…那邊; they're over by=它們在…那邊; registers=收銀台; bottom shelf=最下面那一層; you want me to=你要我…; walk you over there=陪你走過去; take you there=帶你去; i can find it=我找得到; that'd=那會; come find me=來找我; if you need=如果你需要
+there should be=應該有; by the front door=在大門旁邊; they're all out in=它們都在外面的…; parking lot=停車場; busy=忙; check=看一下; people=大家、別人; leave=留下、放著; here take this one=來，拿這台; nobody's=沒有人在; using=用; jackets=外套; just sold=剛賣掉; last one=最後一個; sorry about that=不好意思; try the drugstore=去藥妝店看看; next door=隔壁; small=小的; they're at the end=它們在盡頭
+nice=真好、不錯的; into=很喜歡; kind of=…類的; stuff=東西; we've got=我們有; mugs=馬克杯; aprons=圍裙; speakers=喇叭; loves=很愛; coffee=咖啡; cooking=做菜; music=音樂; video games=電動遊戲; that's okay=沒關係、不用了; can't go wrong with=選…準沒錯; gift card=禮物卡; self-checkout's=自助結帳; there's no line=不用排隊; ring you up=幫你結帳; right over there=就在那邊; right there=就在那裡
+squeeze by you real quick=很快從你旁邊擠過去; get by=過去; for a second=一下子; get through=過去、通過; go ahead=你先; appreciate=感謝; heads-up=先提醒一下; closing=打烊; close=打烊; in fifteen minutes=再過十五分鐘; almost done=快好了; no rush=不急; letting you know=跟你說一聲; careful=小心; floor's=地板是; wet=濕的; wet floor=地板濕的; whoa=哇; watch your step=小心腳下; somebody=有人; spilled=打翻; no problem=沒問題; get that cleaned up=把那裡清乾淨; all right=好; let me know=跟我說; anything else=其他東西; shopping=買東西; have a good one=祝你有美好的一天
+counter=櫃台
+usually=通常; a few=幾個; few=幾個、少數

@@ -1,0 +1,164 @@
+@no 15
+@title 多少錢、我要這個
+@sign Gift Shop
+@goal 問清楚多少錢，要買就說要哪一個，不買也能客氣地走
+@npc 禮品店老闆，五十幾歲女生，親切愛聊天，很喜歡介紹自己店裡的東西
+@voice us-f
+@scene 美國海邊小鎮的禮品店，架上都是手工馬克杯，很多沒有標價
+@persona 你是美國海邊小鎮禮品店的老闆，五十幾歲女生，店開了二十年，親切愛聊天。客人想自己看就讓他慢慢看，問價錢就直接講數字，再順口說這是誰做的。客人猶豫不會硬推，要買就問是不是送人、要不要包裝。沒聽懂就換短句，講慢一點。
+
+[骨架]
+= How much is 〇〇? | 問多少錢 | how much
+S How much is <this>? | 這個多少錢？ | 你拿起一個杯子，底下沒有標價。 | T925040
+S How much is <that one>? | 那個多少錢？ | 你想買的在最上層，拿不到，指給店員看。 | ~T11133156
+S How much is <the blue one>? | 藍色的多少錢？ | 同一款杯子有紅的和藍的，價錢好像不一樣。 | ~T11133156
+S How much is <it with tax>? | 加稅是多少錢？ | 標價寫二十塊，你想知道結帳時實際要付多少。 | ~T320470
+S How much for <just one>? | 只買一個多少錢？ | 牌子寫三個十塊，可是你沒有要那麼多。 | ~T10642445
+S How much are <those>? | 那些多少錢？ | 櫃台後面有一排磁鐵，你指著問店員。 | T11277716
+S How much is <all this>? | 這些全部多少錢？ | 你挑了一堆小東西，全放在櫃台上。 | T6767379
+S How much is <shipping to Taiwan>? | 寄到台灣運費多少？ | 花瓶太大帶不上飛機，你想請店家寄回家。 | ~T11166683
+= I'll take 〇〇. | 決定買了，說你要哪個 | i'll take/i'll get/i'll buy/i'd like
+S I'll take <this one>. | 我要這個。 | 兩個杯子比了半天，你選了手上的。 | T54982
+S I'll take <both>. | 兩個我都要。 | 紅的藍的你都喜歡，決定全帶走。 | T11815107
+S I'll take <two of these>. | 這個我要兩個。 | 你想自己留一個，再送朋友一個一樣的。 | ~T6666444
+S I'll take <the big one>. | 我要大的那個。 | 同一款有大有小，店員問你要哪個。 | T11937797
+S I'll take <one of each>. | 每種我各要一個。 | 明信片有五款，你每一款都想帶一張。 | T11520830
+S I'll take <that one, too>. | 那個我也要。 | 已經選好一個了，又看到另一個喜歡的。 | T5591206
+S I'll take <it>. | 我要了。 | 店員說可以算你便宜一點，你馬上決定買。 | T54925
+= I'm just 〇〇. | 還不想買，客氣地說只是看看 | just/think about it/come back
+S I'm just <looking>, thanks. | 我只是看看，謝謝。 | 剛進店裡，店員問你要不要幫忙，你想自己逛。 | ~T38407
+S I'm just <looking around>. | 我只是到處看看。 | 你沒有特別要買什麼，只是進來逛一圈。 | T40017
+S I'm just <browsing>. | 我只是隨便翻翻。 | 你在書店一本一本翻，店員問你在找什麼。 | T13166619
+S I'm just <looking for now>. | 我先看看就好。 | 你可能會買，但想先看一圈再決定。 | ~T499998
+S I'm just <waiting for a friend>. | 我只是在等朋友。 | 朋友在裡面試衣服，店員過來問你要找什麼。 | ~T2545367
+S I'll <think about it>. | 我再想想。 | 東西不錯但有點貴，你今天還不想決定。 | T31268
+S I'll <come back later>. | 我晚點再回來。 | 你還想去別家比比看，先不買。 | T1351544
+
+[聽]
+L Let me know if you have any questions. | 有問題再跟我說。 | any questions | -
+L That one's twenty-four ninety-nine. | 那個二十四塊九毛九。 | twenty-four ninety-nine | -
+L They're two for fifteen. | 兩個十五塊。 | two for fifteen | -
+L That's before tax. | 那是還沒加稅的價錢。 | before tax | -
+L Everything on this table is half off. | 這張桌子上的東西全部半價。 | half off | -
+L Is this a gift? | 這是要送人的嗎？ | gift | -
+L Is that everything for you today? | 今天這樣就好了嗎？ | everything | -
+L There's a ten-dollar minimum for cards. | 刷卡要滿十塊才行。 | minimum | -
+
+[上場]
+O 你走進海邊小鎮的禮品店，架上都是手工馬克杯，好多都沒標價。老闆抬頭看你。
+# hello
+N Hi there! Let me know if you need any help. | 嗨！需要幫忙再跟我說。 | -
+N Hey, come on in! Can I help you find anything? | 嗨，請進！要幫你找什麼嗎？ | -
+E Do you need any help? | 需要幫忙嗎？
+W look 你想先自己逛，跟她說只是看看
+W friend 你其實在等朋友，順便進來逛
+A gift | I'm looking for a gift. | 我在找禮物。 | gift/present/souvenir/^yes/^yeah
+A friend | I'm just waiting for a friend. | 我只是在等朋友。 | waiting/wait/meeting/meet
+A look | I'm just looking, thanks. | 我只是看看，謝謝。 | just/looking/look around/browsing/^no/i'm good/i'm okay/i'm fine/okay/thanks/thank you
+R gift | You came to the right place! | 你來對地方了！
+R friend | No problem. Feel free to look around. | 沒問題，隨便看看。
+R look | Sure, take your time! | 好，慢慢看！
+# price
+C 你拿起一個藍色的小杯子，底下沒標價。問她多少錢。
+A ask | How much is this? | 這個多少錢？ | how much/price/cost
+R ask | Oh, I love that one! It's twenty dollars. | 喔，那個我好喜歡！二十塊。
+R ask | That one's twenty dollars. It's handmade. | 那個二十塊，是手工的。
+# tax
+C 你拿著那個二十塊的杯子，怕結帳時又變貴。問她加了稅是多少。
+A ask | How much is it with tax? | 加稅是多少錢？ | tax/total/altogether/all together
+I It's twenty-one sixty with tax. | 加稅是二十一塊六。 | 二十一塊六
+I It comes out to twenty-one forty. | 算起來是二十一塊四。 | 二十一塊四
+I Let's see. It's twenty-one even. | 我看看，剛好二十一塊。 | 剛好二十一塊
+I There's no sales tax here, so it's just twenty. | 這裡沒有消費稅，就是二十塊。 | 二十塊，這裡沒有消費稅
+Q 加稅後是多少錢？
+# big *
+C 最上層有個大的，你也想知道多少錢。指給她看，問她。
+A ask | How much is that one? | 那個多少錢？ | how much/price/cost
+I The big one? That's thirty-five. | 大的那個？三十五塊。 | 三十五塊
+I That one's forty-five. It's one of a kind. | 那個四十五塊，全世界只有這一個。 | 四十五塊
+I It was fifty, but it's on sale for thirty. | 原本五十，現在特價三十塊。 | 特價三十塊
+I That one's fifty. A local artist made it. | 那個五十塊，是本地的藝術家做的。 | 五十塊
+Q 大的那個現在賣多少錢？
+# ship *
+C 你怕杯子放在行李箱裡會破。問她寄到台灣要多少錢。
+A ask | How much is shipping to Taiwan? | 寄到台灣運費多少？ | ship/shipping/mail/send/taiwan
+I It's usually around forty dollars. | 通常四十塊左右。 | 四十塊左右
+I Sorry, we only ship within the US. | 不好意思，我們只寄美國國內。 | 只寄美國國內
+I Honestly, it costs more than the mug. | 老實說，運費比杯子還貴。 | 比杯子還貴
+I It depends on the weight. Maybe thirty dollars. | 要看重量，大概三十塊吧。 | 看重量，大概三十塊
+Q 寄到台灣要多少錢？
+# decide
+N So, what do you think? The small one or the big one? | 怎麼樣？要小的還是大的？ | -
+N So, did you decide which one you want? | 決定好要哪一個了嗎？ | -
+E Which one do you want? | 你要哪一個？
+W small 買小的那個
+W both 兩個都喜歡，兩個都買
+W think 還拿不定主意，跟她說你再想想
+A both | I'll take both. | 兩個我都要。 | both/one of each/all of them
+A think | I'll think about it. | 我再想想。 | think/^no/not today/come back/next time/not sure/just looking/maybe later/not yet
+A small | I'll take the small one. | 我要小的那個。 | small/smaller/little/blue/this
+A big | I'll take the big one. | 我要大的那個。 | big/bigger/large/larger/that
+R both | Oh, wonderful! They look great together. | 哇，太好了！放在一起很好看。
+R think | Sure, no pressure. We're open till six. | 好，不用有壓力，我們開到六點。
+R small | Great choice! | 很有眼光！
+R big | Great choice! | 很有眼光！
+G both > gift
+G small > gift
+G big > gift
+# gift ?
+N Is this a gift? We do free gift wrapping. | 這是要送人的嗎？我們免費包裝。 | -
+N Is this a gift, or is it for you? | 這是要送人的，還是你自己要用？ | -
+E Is it a present? | 這是禮物嗎？
+W yes 要送朋友的
+W no 你自己要用的
+A no | No, it's for me. | 不是，是我自己要用的。 | ^no/for me/myself/mine/keep
+A yes | Yes, it's for a friend. | 對，要送朋友的。 | ^yes/^yeah/gift/present/friend/mom/dad/family
+R yes | Aw, nice! I'll wrap that up for you. | 真好！我幫你包起來。
+R no | Nice. Treat yourself! | 不錯，對自己好一點！
+# stay !
+N So, how long are you in town? | 你會在這裡待多久？ | -
+N Are you in town for long? | 你會在這裡待很久嗎？ | -
+E How many days are you here? | 你在這裡待幾天？
+W two 只待兩天
+W week 待一個星期
+A two | Just two days. | 只待兩天。 | two days/couple/tomorrow/one day/weekend/short/not long/^no
+A week | I'm here for a week. | 我待一個星期。 | week/seven days
+A other | I'm here for five days. | 我待五天。 | day/days/month/night/long/^yes
+R two | Oh, that's so short! You'll have to come back. | 喔，好短喔！一定要再來。
+R week | Nice! You gotta see the lighthouse. | 真好！燈塔一定要去看。
+R other | Nice! Enjoy your stay! | 真好！在這裡玩得開心！
+# fudge !
+N We make our own fudge here. You wanna try some? | 這裡的奶油軟糖（像很濃的牛奶糖）是我們自己做的，要吃吃看嗎？ | -
+E Do you want to try some? | 要吃吃看嗎？
+W yes 看起來好好吃，試吃一塊
+W no 你剛吃飽，客氣地拒絕
+A no | No thanks, I just ate. | 不用了，謝謝，我剛吃飽。 | ^no/just ate/full/i'm good/i'm okay/i'm fine
+A yes | Sure, thank you! | 好啊，謝謝！ | ^yes/^yeah/^sure/please/thanks/thank you/okay/love to/why not
+R no | No worries! | 沒關係！
+R yes | That one's sea salt caramel. | 那塊是海鹽焦糖口味。
+# deal ! <decide
+N Just so you know, the magnets are three for ten. | 跟你說一聲，磁鐵三個十塊。 | -
+E Three magnets for ten dollars. | 三個磁鐵十塊錢。
+W yes 剛好要送同事，你要三個
+W no 你不需要，客氣地拒絕
+A no | I'm okay, thanks. | 不用了，謝謝。 | ^no/i'm okay/i'm good/i'm fine/don't need/not today
+A yes | I'll take three, then. | 那我要三個。 | three/i'll take/yes/yeah/sure/okay/great
+R no | Okay, just thought I'd let you know. | 好，只是跟你說一聲。
+R yes | Perfect. Pick any three you like. | 好的，隨便挑三個。
+Z Thanks for stopping by! Enjoy the beach! | 謝謝你來逛！去海邊玩得開心！
+Z Thanks for coming in. Have a great day! | 謝謝光臨，祝你有美好的一天！
+
+[地雷]
+! How much is it with tax? | 美國店裡的標價通常還沒加稅，結帳時會比標價多一點，不是算錯。每個地方的稅不一樣，也有幾個州不收。想先知道就問這一句。
+! Fifteen or fifty? | 這兩個很容易聽錯。fifteen 的重音常在後面，字尾有 n 的音；fifty 的重音在前面，字尾沒有 n。沒聽清楚就這樣問，或請她寫下來。
+
+[字]
+how much is=多少錢（一個）; how much are=多少錢（好幾個）; how much is that one=那個多少錢; the blue one=藍色的那個; with tax=加稅; how much for=買…多少錢; for just one=只買一個的話; all this=這些全部; shipping=運費; taiwan=台灣; i'll take this one=我要這個; i'll take both=兩個我都要; i'll take two of these=這個我要兩個; i'll take the big one=我要大的那個; i'll take the small one=我要小的那個; i'll take one of each=每種我各要一個; i'll take that one=我要那個; i'll take it=我要了; i'll take three=我要三個
+looking=看; looking around=到處看看; browsing=隨便看、翻翻; looking for now=先看看; looking for=在找; waiting for=在等; friend=朋友; think about it=想一想; come back later=晚點再回來
+let me know=跟我說; questions=問題; help=幫忙; that one's=那個是; twenty-four ninety-nine=二十四塊九毛九; they're two for fifteen=兩個十五塊; fifteen=十五; before tax=還沒加稅; table=桌子; half off=半價; gift=禮物; is that everything for you=這樣就好了嗎; today=今天; ten-dollar=十塊錢的; minimum=最低金額; for cards=刷卡的話
+come on in=請進; find=找; came to the right place=來對地方了; no problem=沒問題; feel free to=隨意…; look around=到處看看; take your time=慢慢來; i love that one=那個我好喜歡; twenty dollars=二十塊; twenty=二十; handmade=手工做的
+twenty-one sixty=二十一塊六; it comes out to=算起來是; twenty-one forty=二十一塊四; let's see=我看看; twenty-one even=剛好二十一塊; sales tax=消費稅; the big one=大的那個; the small one=小的那個; thirty-five=三十五; forty-five=四十五; one of a kind=獨一無二; fifty=五十; on sale for=特價只要; thirty=三十; a local artist=一位本地的藝術家; made it=做了它; usually=通常; around forty dollars=四十塊左右; only=只; ship=寄送; within the us=在美國國內; honestly=老實說; costs more than=比…還貴; mug=馬克杯; it depends on=要看…; weight=重量; let me=讓我; check=查一下
+decide=決定; which one you want=你要哪一個; which one do you want=你要哪一個; wonderful=太好了; look great together=放在一起很好看; no pressure=沒有壓力; open=開著; till six=到六點; choice=選擇; we do free gift wrapping=我們有免費包裝; or is it for you=還是你自己要用; present=禮物; aw nice=哇，真好; nice=真好; wrap that up=把它包起來; treat yourself=對自己好一點
+in town=待在這裡（這個鎮上）; for long=很久; days=天; two days=兩天; short=短; have to=一定要; come back=再來、回來; you gotta see=一定要看; lighthouse=燈塔; enjoy=好好享受; stay=停留; for a week=一個星期
+our own=我們自己的; fudge=奶油軟糖（像很濃的牛奶糖）; try some=吃吃看; you want to try some=你要吃吃看嗎; just ate=剛吃過; no worries=沒關係; sea salt caramel=海鹽焦糖; just so you know=跟你說一聲; magnets=磁鐵; three for ten=三個十塊; for ten dollars=十塊錢; i'm okay thanks=不用了，謝謝; thought i'd let you know=想說跟你講一聲; perfect=好的; pick=挑; any three you like=你喜歡的任何三個; stopping by=順路進來; enjoy the beach=去海邊玩得開心; coming in=光臨; have a great day=祝你有美好的一天
+maybe=大概;dollars=美元、塊

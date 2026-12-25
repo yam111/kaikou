@@ -1,0 +1,168 @@
+@no 8
+@title 去朋友家作客
+@sign Welcome
+@goal 到美國朋友家吃飯：送上小禮物、誇他家、借廁所，最後客氣地說要走了
+@npc 美國朋友，四十歲上下男生，第一次請你到家裡吃晚飯
+@voice us-m
+@scene 美國郊區的一棟房子，晚上六點，朋友請你來家裡吃晚飯
+@persona 你是住在美國郊區的四十歲男生，熱情、愛開玩笑，家裡有太太和一隻叫 Buddy 的大狗。今晚第一次請台灣朋友來吃飯，怕客人沒吃飽、不自在，會問要不要喝的、要不要再來一點，也很好奇對方帶了什麼來。句子短、口語，一次只問一件事。
+
+[骨架]
+= I brought you 〇〇. | 送小禮物、帶東西給人的時候說 | brought/got you/for you
+S I brought you <some tea>. | 我帶了一些茶給你。 | 朋友來開門，你手上是一盒台灣的茶葉，要送他。 | T7320074
+S I brought you <a little gift>. | 我帶了一個小禮物給你。 | 你包好一個小盒子要送朋友，先不說裡面是什麼。 | T10324577
+S I brought you <some snacks from Taiwan>. | 我帶了一些台灣的零食給你。 | 行李箱裡塞滿家鄉的餅乾糖果，要給美國朋友吃。 | ~T2815189
+S I brought <some dessert>. | 我帶了甜點來。 | 大家約好各帶一樣，你負責飯後吃的甜的東西。 | T2299542
+S I brought you <some coffee>. | 我幫你買了咖啡來。 | 同事熬夜趕工，你買了一杯熱的給他提神。 | T2299560
+S I brought you <some fruit>. | 我帶了一些水果給你。 | 朋友感冒在家休息，你提了一袋水果去看他。 | T2299562
+S I brought you <something to eat>. | 我帶了吃的東西給你。 | 朋友忙到沒空吃午餐，你買了一份拿去給他。 | T2064841
+S I brought you <some flowers>. | 我帶了花給你。 | 朋友表演結束走下台，你捧著一大束花走過去。 | T4133480
+= Can I 〇〇? | 在別人家想做什麼，先問一聲 | can i/could i/may i
+S Can I <come in>? | 我可以進來嗎？ | 朋友的房門開了一條縫，你敲敲門，想走進去。 | T427920
+S Can I <use your bathroom>? | 可以借個廁所嗎？ | 在朋友家喝了好幾杯茶，你突然很急。 | T3328187
+S Can I <sit here>? | 我可以坐這裡嗎？ | 朋友旁邊的沙發空著，你先問一聲再坐下。 | T1537275
+S Can I <have some more>? | 我可以再來一點嗎？ | 朋友煮的湯太好喝，你的碗已經空了。 | T6575273
+S Can I <help you with that>? | 要不要我幫你？ | 朋友一個人端著一大疊盤子，快拿不住了。 | T2650078
+S Can I <use the Wi-Fi>? | 我可以用一下 Wi-Fi 嗎？ | 你的手機沒有網路，想連朋友家的。 | T10079376
+S Can I <pet your dog>? | 我可以摸你的狗嗎？ | 朋友的狗對你搖尾巴，你好想伸手過去。 | T9237821
+S Can I <charge my phone here>? | 我可以在這裡充電嗎？ | 手機只剩百分之三，你看到沙發旁邊有插座。 | ~T12037631
+= I love 〇〇. | 稱讚對方的東西，或說你很喜歡 | i love/i really like/i like
+S I love <your place>. | 我好喜歡你家。 | 第一次到朋友家，客廳又大又漂亮，誇他一下。 | T2380247
+S I love <this song>. | 我超愛這首歌。 | 客廳放的音樂，剛好是你每天都在聽的那首。 | T1553458
+S I love <your dog>. | 我好喜歡你的狗。 | 朋友養的黃金獵犬一直趴在你腳上，你不想走了。 | ~T8636533
+S I love <this view>. | 我好喜歡這個風景。 | 站在朋友家的陽台，看出去整片都是海。 | T6532481
+S I love <this cake>. | 這個蛋糕我好喜歡。 | 朋友自己烤的巧克力蛋糕，你一口接一口。 | ~T6045771
+S I love <your jacket>. | 我好喜歡你的外套。 | 朋友今天穿了一件很好看的外套，你想誇一下。 | T2380246
+S I love <that idea>. | 這個主意我喜歡。 | 朋友提議等一下去院子烤棉花糖，你舉雙手贊成。 | T2380217
+S I love <it here>. | 我好喜歡這裡。 | 朋友問你習不習慣這個城市，你喜歡到不想走。 | T2380208
+
+[聽]
+L Come on in and make yourself at home. | 進來吧，當自己家。 | make yourself at home | T278725
+L Can I get you something to drink? | 要不要喝點什麼？ | something to drink | T25189
+L You didn't have to bring anything! | 你不用帶東西來啦！ | didn't have to | -
+L Dinner's almost ready. | 晚餐快好了。 | almost ready | T2245262
+L Help yourself to some cake. | 蛋糕自己拿，不要客氣。 | Help yourself | T6956394
+L Would you mind taking your shoes off? | 可以麻煩你脫鞋嗎？ | shoes | T6385012
+L Do you want some more? | 還要再來一點嗎？ | some more | T12074495
+L I'll walk you out. | 我送你到門口。 | walk you out | T1890947
+
+[上場]
+O 你到美國朋友家吃晚飯，手上提著要送他的東西。門打開了，他很開心看到你。
+# door
+N Hey, you made it! Come on in! | 嘿，你來啦！進來進來！ | -
+N There you are! Come in, come in! | 你來了！快進來！ | -
+E Hi! Please come in. | 嗨！請進。
+W thanks 謝謝他請你來家裡
+A thanks | Thanks for having me. | 謝謝你招待我。 | thanks/thank you/having me/inviting me
+A hi | Hi! Nice to see you! | 嗨！很高興見到你！ | hi/hello/hey/to see you
+R thanks | Of course! Make yourself at home. | 別客氣！當自己家。
+R hi | Good to see you, too! | 我也很高興見到你！
+# gift
+C 把你帶來的東西拿給他。
+W tea 跟他說，你帶了台灣的茶要送他
+W snacks 跟他說，你帶了台灣的零食要送他
+W dessert 跟他說，你帶了甜點來
+A tea | I brought you some tea from Taiwan. | 我帶了一些台灣的茶給你。 | tea
+A snacks | I brought you some snacks from Taiwan. | 我帶了一些台灣的零食給你。 | snack/cookie/candy
+A dessert | I brought some dessert. | 我帶了甜點來。 | dessert/cake/pie
+A this | This is for you. | 這個送你。 | for you/gift/present/something/this
+R tea | For me? Aw, you shouldn't have! | 送我的？噢，你太客氣了！
+R snacks | No way, from Taiwan? I'm so excited! | 不會吧，台灣來的？我好期待！
+R dessert | Ooh, dessert! My wife's gonna love you! | 喔，甜點！我太太一定會很喜歡你！
+R this | For me? Aw, you shouldn't have! | 送我的？噢，你太客氣了！
+G tea > open
+G snacks > open
+# open ?
+N Can I open it now? | 我現在可以打開嗎？ | -
+E Can I open it? | 我可以打開嗎？
+W yes 可以打開，希望他會喜歡
+A yes | Of course! I hope you like it. | 當然！希望你喜歡。 | of course/yes/yeah/sure/please/go ahead/okay/hope
+A no | Can you open it later? | 可以晚點再打開嗎？ | ^no/later/not
+R yes | Oh, wow! I've never had this before! | 哇！我從來沒吃過這個！
+R no | Okay, okay! I'll wait. | 好好好！我等一下再開。
+# place
+N So, this is the living room. Sorry about the mess! | 這裡是客廳。有點亂，不好意思！ | -
+N Well, this is our place! It's not very big. | 這就是我們家！不是很大啦。 | -
+E This is our living room. Sorry, it's messy! | 這是我們的客廳。抱歉，很亂！
+W place 他家很漂亮，誇一下
+W view 窗外的風景很漂亮，誇一下
+W song 客廳放的歌是你的最愛，跟他說
+A view | No, it's great! I love this view. | 不會啦，很棒！我好喜歡這個風景。 | view/window/outside
+A song | No, it's great! Oh, I love this song! | 不會啦，很棒！喔，我超愛這首歌！ | song/music
+A place | I love your place. | 我好喜歡你家。 | place/house/home/room/beautiful/nice/big/pretty/love it/like it/great
+R view | Right? That's why we live here! | 對吧？所以我們才住這裡！
+R song | Me too! I play it all the time! | 我也是！我一天到晚都在放！
+R place | Aw, thanks! We just moved in last year. | 噢，謝謝！我們去年才搬進來。
+# bathroom *
+C 你想上廁所，開口問他。
+A ask | Can I use your bathroom? | 可以借個廁所嗎？ | bathroom/restroom/toilet/washroom
+R ask | Of course! | 當然！
+I It's down the hall, on the left. | 走廊過去，在左邊。 | 走廊過去左邊
+I It's upstairs, first door on the right. | 在樓上，右邊第一間。 | 樓上右邊第一間
+I It's right next to the kitchen. | 就在廚房旁邊。 | 廚房旁邊
+I It's right there, behind you! | 就在那裡，你後面！ | 你的正後面
+Q 他家的廁所在哪裡？
+# more *
+N So, how's the food? You like it? | 東西怎麼樣？喜歡嗎？ | -
+N How is everything? Do you like it? | 餐點怎麼樣？喜歡嗎？ | -
+E Is the food good? | 東西好吃嗎？
+W more 菜很好吃，你想再來一點
+W full 菜很好吃，可是你吃飽了
+A full | It's so good, but I'm full. | 很好吃，可是我飽了。 | full/stuffed/enough/can't eat
+A more | It's so good! Can I have some more? | 很好吃！我可以再來一點嗎？ | more/another/seconds
+A good | Yeah, it's delicious! | 對啊，很好吃！ | good/delicious/love/yes/yeah/like/great/amazing
+R full | Already? Save some room for dessert! | 這麼快？留點肚子吃甜點！
+R more | Of course! There's plenty! | 當然！還有很多！
+R good | Oh, good! I was so nervous! | 喔，太好了！我超緊張的！
+# leave
+N Hey, you wanna watch a movie? | 嘿，要不要看個電影？ | -
+E How about a movie? | 要不要看個電影？
+W leave 時間晚了，跟他說你差不多該走了
+A leave | I'd love to, but I should get going. | 我很想，可是我該走了。 | get going/should go/have to go/gotta go/need to go/go home/going home/late/leave
+A stay | Sure, sounds fun! | 好啊，聽起來很好玩！ | ^yes/^yeah/^sure/okay
+R leave | Aw, already? Well, get home safe! | 噢，這麼快？那路上小心喔！
+R stay | Great! I'll drive you home later. | 太好了！我晚點開車送你回家。
+# dog ! <leave
+N Buddy, no! Down! Sorry. Are you okay with dogs? | Buddy，不行！下來！抱歉。有狗在旁邊，你可以嗎？ | -
+E Do you like dogs? | 你喜歡狗嗎？
+W yes 他的狗撲過來，你很喜歡狗
+W no 他的狗撲過來，你有點怕狗
+A yes | Yeah, I love dogs! | 可以啊，我超愛狗！ | love dogs/^yes/^yeah/^sure/^okay/no problem/i'm okay/i'm fine/it's okay/it's fine/i like/cute
+A no | Sorry, I'm a little scared of dogs. | 抱歉，我有點怕狗。 | scared/afraid/^no/not/allergic/don't
+R yes | Good, because he already loves you! | 那就好，因為牠已經愛上你了！
+R no | No problem! I'll take him outside. | 沒問題！我帶牠出去。
+# selfie ! <leave
+N Hey, let's take a picture together! | 嘿，我們一起拍張照！ | -
+E Can I take a picture with you? | 可以跟你合照嗎？
+W yes 跟他拍照，順便請他等一下傳給你
+A yes | Sure! Can you send it to me later? | 好啊！等一下可以傳給我嗎？ | sure/yes/yeah/okay/send/good/let's/great
+A no | Sorry, not today. | 不好意思，今天先不要。 | ^no/not/don't
+R yes | Of course! Ready? Say cheese! | 當然！好了嗎？笑一個！
+R no | Okay, no problem! | 好，沒問題！
+# call ! <leave
+N Oh, sorry, it's my mom. Can you give me a second? | 喔，不好意思，是我媽打來。可以等我一下嗎？ | -
+E My mom is calling. Can you wait a minute? | 我媽打電話來。你可以等一下嗎？
+W yes 他要接電話，請他慢慢來
+A yes | Sure, take your time. | 好啊，慢慢來。 | sure/yes/yeah/okay/no problem/take your time/go ahead/of course/no worries
+R yes | Thanks! … Okay, I'm back. She calls every night! | 謝謝！（過了一會兒）好，我回來了。她每天晚上都打來！
+Z Thanks for coming! Come back anytime! | 謝謝你來！隨時再來玩！
+Z I'm so glad you came tonight! | 你今晚能來，我好開心！
+
+[地雷]
+! Can I use your bathroom? | 「借廁所」最自然、最通用的說法是用 use；偶爾也會聽到有人用 borrow，初學的時候記住 use 就好。
+! I should get going. | 想走的時候直接說 I want to go home，聽起來像你不想待了。說這句（我差不多該走了）比較客氣。
+
+[字]
+movie=電影; messy=亂; sounds fun=聽起來很好玩; how about=…怎麼樣; brought=帶來了（bring 的過去式）; bring=帶來; tea=茶; little=小的; a little=有一點; gift=禮物; snacks=零食; taiwan=台灣; dessert=甜點; coffee=咖啡; fruit=水果; something to eat=吃的東西; something to drink=喝的東西; flowers=花
+come in=進來; come on in=進來吧; use=用; bathroom=廁所、浴室; sit=坐; some more=再一點; help you with that=幫你弄; help=幫忙; wi-fi=無線網路; pet your dog=摸你的狗; dog=狗; dogs=狗; charge my phone=幫手機充電
+love=愛、很喜歡; loves=愛、很喜歡; your place=你家; our place=我們家; song=歌; view=風景; cake=蛋糕; jacket=外套; idea=主意; love it here=很喜歡這裡
+make yourself at home=當自己家; didn't have to=不用、不必; dinner's=晚餐…了; almost ready=快好了; ready=準備好了; help yourself=自己來、不要客氣; would you mind=可以麻煩你…嗎; taking your shoes off=脫鞋; walk you out=送你到門口
+you made it=你來了; there you are=你來了、原來你在這; thanks for having me=謝謝你招待我; nice to see you=很高興見到你; good to see you=很高興見到你; of course=當然; aw=噢; ooh=喔; you shouldn't have=你太客氣了（收到禮物時說）; no way=不會吧; excited=興奮、好期待; my wife's gonna love you=我太太一定會很喜歡你; open it=打開; i hope you like it=希望你喜歡; later=晚一點; wow=哇; i've never had this before=我從來沒吃過這個; wait=等、等一下
+living room=客廳; sorry about the mess=有點亂，不好意思; big=大; house=房子、家; that's why=所以才…; live=住; play it all the time=一天到晚都在放; moved in=搬進來; last year=去年
+down the hall=走廊過去; on the left=在左邊; on the right=在右邊; upstairs=樓上; first door=第一個門; right next to=就在…旁邊; kitchen=廚房; right there=就在那裡; behind=在…後面
+food=食物、吃的; how is everything=都還好嗎; full=飽、滿; already=已經、這麼快; save some room for dessert=留點肚子吃甜點; plenty=很多; delicious=好吃; nervous=緊張
+watch a movie=看電影; stay=待著、留下來; play some cards=玩牌; longer=更久; i'd love to=我很想; get going=離開、動身; drive you home=開車送你回家
+buddy=Buddy（狗的名字）; are you okay with dogs=你會不會怕狗; scared=害怕; scared of=怕; because=因為; take him outside=帶牠出去; no problem=沒問題
+take a picture=拍照; together=一起; send it to me=傳給我; not today=今天先不要; say cheese=笑一個（拍照時說的）; mom=媽媽; give me a second=等我一下; is calling=打電話來; wait a minute=等一下; take your time=慢慢來; i'm back=我回來了; calls=打電話; every night=每天晚上
+get home safe=路上小心; anytime=隨時; text me=傳訊息給我; get home=到家
+coming=來; glad=很高興; came=來（過去）; tonight=今晚

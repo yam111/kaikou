@@ -1,0 +1,151 @@
+@no 5
+@title 來玩還是工作
+@sign Breakfast
+@goal 講清楚自己來做什麼、待多久、做哪一行，也問得到對方的
+@npc 排在你前面的加拿大阿姨 Carol，五十幾歲，很愛聊天
+@voice ca-f
+@scene 美國飯店的早餐區，大家在排隊等鬆餅機
+@persona 你是 Carol，五十幾歲的加拿大阿姨，住在這間飯店，早餐排隊時喜歡找人聊天。個性熱情，聽完對方的話會先接一句再問下一題，也很樂意講自己的家人和工作。一次只問一件事，對方沒聽懂就換短句再講一次。
+
+[骨架]
+= I'm here 〇〇. | 說明你來做什麼、跟誰來、待多久 | here
+S I'm here <on vacation>. | 我是來玩的。 | 鄰座的人問你來這裡做什麼，你來度假。 | T2547740
+S I'm here <on business>. | 我是來出差的。 | 公司派你來開會，有人問你來做什麼。 | T2547741
+S I'm here <for a wedding>. | 我是來參加婚禮的。 | 老朋友在這裡結婚，你特地飛過來。 | ~T3253777
+S I'm here <with a friend>. | 我跟朋友一起來的。 | 有人以為你一個人，其實朋友還在睡。 | T2546587
+S I'm here <by myself>. | 我自己一個人來的。 | 有人問你家人呢，這趟只有你一個。 | T7733791
+S I'm here <for five days>. | 我待五天。 | 對方問你這趟多久，一共五天。 | ~T8809683
+S I'm here <until Sunday>. | 我待到星期天。 | 對方問你哪天走，你是星期天的飛機。 | ~T11886912
+S I'm here <to see a friend>. | 我是來找朋友的。 | 大學同學住這裡，你專程來看他。 | ~T2740732
+= I'm a 〇〇. / I work 〇〇. | 說你的工作 | i'm/i work
+S I'm <a video editor>. | 我是影片剪輯師。 | 你幫客戶剪影片，有人問你做哪一行。 | ~T11452613
+S I'm <a designer>. | 我是設計師。 | 你做海報和招牌，有人問你做哪一行。 | T5851322
+S I'm <a student>. | 我是學生。 | 你還在念大學，有人問你做什麼工作。 | T567368
+S I work <from home>. | 我在家工作。 | 你不用進辦公室，每天在自己房間上班。 | ~T2549653
+S I'm <a freelancer>. | 我是自由接案的。 | 你沒有老闆，案子都自己接。 | -
+S I work <in a hospital>. | 我在醫院上班。 | 對方問你在哪裡上班，你在醫院。 | T455781
+S I work <part-time>. | 我是兼職的。 | 你一個禮拜只上三天班。 | T5858173
+S I'm <between jobs>. | 我現在剛好沒工作。 | 你上個月離職，還沒找到下一份。 | T2247946
+= Are you here 〇〇? / What do you do? | 反過來問對方來做什麼、做哪一行 | are you here/what do you do
+S Are you here <on vacation>? | 你是來玩的嗎？ | 對方背著相機、拿著地圖，你想聊兩句。 | T9999353
+S Are you here <for work>? | 你是來工作的嗎？ | 對方一早就穿西裝、抱著筆電。 | ~T5745344
+S Are you here <with your family>? | 你跟家人一起來的嗎？ | 對方端了四人份的早餐。 | T10646853
+S Are you here <for the weekend>? | 你是來過週末的嗎？ | 星期五晚上，電梯裡的人拖著行李。 | ~T5745344
+S Are you here <for the concert>? | 你是來聽演唱會的嗎？ | 電梯裡的人穿著樂團的衣服，今晚附近有表演。 | ~T5745344
+S What do you <do>? | 你是做什麼工作的？ | 聊了一陣子，你想知道他的工作。 | T17125
+S What do you do <for fun>? | 你平常喜歡做什麼？ | 你想知道他下班後都在玩什麼。 | T266094
+
+[聽]
+L So what do you do for a living? | 你是做什麼工作的？ | for a living | ~T410785
+L How long are you staying? | 你要待多久？ | how long | T66154
+L Is this your first time here? | 你第一次來嗎？ | first time | T4135194
+L Business or pleasure? | 出差還是來玩？ | business or pleasure | -
+L What are you up to today? | 你今天有什麼打算？ | up to | -
+L I'm in sales. | 我做業務的。 | in sales | -
+L You're gonna love it here. | 你一定會喜歡這裡。 | gonna love | ~T11790306
+L That sounds like fun. | 聽起來很好玩。 | sounds like fun | T1897763
+
+[上場]
+O 早上的飯店早餐區，你在排隊等鬆餅機，排在你前面的阿姨轉過來跟你聊天。
+# here
+N Good morning! So, are you here on vacation? | 早安！你是來玩的嗎？ | -
+N Morning! So what brings you here? | 早啊！你怎麼會來這裡？ | ~T1886801
+E Vacation? Or work? | 來玩？還是工作？
+W vacation 跟她說你是來玩的
+W work 跟她說你是來出差的
+W wedding 跟她說你是來參加婚禮的
+A work | I'm here on business. | 我是來出差的。 | business/work/working/meeting/conference
+A wedding | I'm here for a wedding. | 我是來參加婚禮的。 | wedding/married
+A vacation | I'm here on vacation. | 我是來玩的。 | vacation/holiday/travel/traveling/trip/sightseeing/^yes/^yeah/fun
+R work | Oh, no. Well, at least breakfast is free. | 喔不，至少早餐是免費的。
+R wedding | Aw, I love weddings! | 喔，我最喜歡婚禮了！
+R vacation | Oh, nice! That sounds like fun. | 喔，真好！聽起來很好玩。
+# long *
+N So how long are you staying? | 你要待多久？ | ~T66154
+N And how long are you here for? | 你這趟待幾天？ | -
+E How many days? | 幾天？
+W five 跟她說你這趟待五天
+W sunday 跟她說你待到星期天
+A sunday | I'm here until Sunday. | 我待到星期天。 | sunday
+A five | I'm here for five days. | 我待五天。 | five/day/week/night/month
+R five | Oh, good. That's plenty of time. | 喔，那很好，時間很夠。
+R sunday | Oh, nice. I'm leaving on Sunday, too. | 喔，真巧，我也是星期天走。
+# who *
+N And are you here with your family? | 你是跟家人一起來的嗎？ | ~T10646853
+N So are you here with friends? | 你是跟朋友一起來的嗎？ | -
+E With family? Or friends? | 跟家人？還是朋友？
+W friend 跟她說你跟一個朋友一起來
+W alone 跟她說你自己一個人來
+A friend | I'm here with a friend. | 我跟朋友一起來的。 | friend/^yes/^yeah
+A alone | No, I'm here by myself. | 沒有，我自己來的。 | myself/alone/my own/just me/^no
+R friend | Oh, nice. Well, save them a waffle! | 喔，真好。記得幫他留一片鬆餅！
+R alone | Oh, so it's just you this time. | 喔，所以這次就你一個人。
+# her
+C 換你問她是不是來玩的。
+A her | Are you here on vacation? | 你是來玩的嗎？ | vacation/here/you/trip/work/business
+I No, I'm here to see my daughter. She lives here. | 不是，我是來看我女兒的，她住這裡。 | 來看女兒
+I No, I'm here for work. It's just a short trip. | 不是，我是來工作的，行程很短。 | 來工作
+I Yeah, it's our anniversary! | 對，我們來慶祝結婚紀念日！ | 慶祝結婚紀念日
+Q 她來這裡做什麼？
+# job
+N So what do you do? | 你是做什麼工作的？ | ~T17125
+N And what do you do for a living? | 你做哪一行的？ | -
+E What's your job? | 你的工作是什麼？
+W editor 跟她說你是影片剪輯師
+W home 跟她說你在家工作
+A editor | I'm a video editor. | 我是影片剪輯師。 | editor/edit/editing/video
+A student | I'm a student. | 我是學生。 | student/school/college/university
+A home | I work from home. | 我在家工作。 | home/myself/freelance/freelancer
+R editor | Oh, wow, that's so cool. | 哇，好酷喔。
+R student | Oh, nice. Enjoy it while it lasts! | 喔，真好。趁現在好好享受！
+R home | Lucky you! No traffic. | 真好命！不用塞車。
+G editor > youtube
+# youtube ?
+N So is that, like, YouTube videos? | 就是像 YouTube 那種影片嗎？ | -
+E Do you make YouTube videos? | 你是做 YouTube 影片的嗎？
+W yes 跟她說對，就是剪 YouTube 的影片
+W ads 跟她說你大部分是剪廣告
+A ads | Mostly ads. | 大部分是廣告。 | ads/ad/adds/add/commercial/commercials/client/clients/^no
+A yes | Yeah, for YouTube. | 對，YouTube 用的。 | yes/yeah/youtube/sometimes
+R ads | Oh, so you make me buy things! | 喔，原來就是你害我一直買東西！
+R yes | My grandson watches that stuff all day. | 我孫子整天都在看那些。
+# hers
+C 換你問她是做什麼工作的。
+A hers | What do you do? | 你是做什麼工作的？ | do you do/your job/do you work/about you/for a living/and you
+I I'm a nurse. I work nights. | 我是護理師，都上夜班。 | 護理師
+I I'm a teacher. I teach kids. | 我是老師，教小孩。 | 老師
+I I'm in sales. | 我是跑業務的。 | 業務
+Q 她做什麼工作？
+# first !
+N Is this your first time here? | 你第一次來這裡嗎？ | T4135194
+E First time here? | 第一次來這裡嗎？
+W yes 跟她說這是你第一次來
+W no 跟她說你已經是第二次來了
+A no | No, it's my second time. | 不是，這是第二次。 | second/third/^no/before
+A yes | Yeah, it's my first time. | 對，第一次來。 | first/^yes/^yeah
+R yes | Oh, you're gonna love it. | 喔，你一定會喜歡的。
+R no | Oh, so you know all the good spots. | 喔，那好玩的地方你都知道了。
+# name !
+N I'm Carol, by the way. | 對了，我叫 Carol。 | -
+E My name's Carol. And you? | 我叫 Carol，你呢？
+W name 跟她報上名字，你叫 Leo
+A name | I'm Leo. Nice to meet you. | 我是 Leo，很高興認識你。 | i'm/my name/leo/call me/nice to meet/meet you
+R name | Nice to meet you! | 很高興認識你！
+# plate !
+N Could you hand me a plate? | 可以遞一個盤子給我嗎？ | -
+E Can I have a plate? | 可以給我一個盤子嗎？
+W yes 盤子就在你旁邊，拿一個給她
+A yes | Sure, here you go. | 好，給你。 | sure/here/yes/yeah/okay/no problem/of course
+R yes | Thank you, dear. | 謝謝你啊。
+Z Well, enjoy your waffle! | 好，你的鬆餅慢慢吃！
+Z It was so nice talking to you! | 跟你聊天好開心！
+
+[地雷]
+! I'm here on vacation. | 「來玩」不要說成「I come here to play」。play 是小孩玩耍、玩遊戲或運動，來旅行就說 on vacation。
+! Are you here with friends? | 別問陌生人「Are you here alone?」，會讓人覺得被搭訕、不安全。想知道他跟誰來，這樣問就好。
+
+[字]
+on vacation=來度假; vacation=假期; on business=來出差; business=公事、出差; wedding=婚禮; weddings=婚禮; friend=朋友; friends=朋友; by myself=自己一個人; for myself=替自己; myself=我自己; days=天; day=天; sunday=星期天; freelancer=自由接案的人; video editor=影片剪輯師; editor=剪輯師; videos=影片; video=影片; designer=設計師; student=學生; from home=在家裡; home=家; hospital=醫院; part-time=兼職; between jobs=兩份工作之間（目前沒工作）; between=在…之間; jobs=工作; job=工作; work nights=上夜班; work=工作; nights=晚上; family=家人; weekend=週末; concert=演唱會; for fun=當興趣、好玩; sounds like fun=聽起來很好玩; sounds=聽起來; fun=好玩;
+for a living=靠什麼賺錢; living=生活; staying=待、住; first time=第一次; first=第一個; second time=第二次; second=第二; plenty of time=很多時間; time=次、時間; plenty=很多; pleasure=玩樂; are you up to=你在忙什麼、有什麼打算; today=今天; in sales=做業務; sales=業務、銷售; love=很喜歡; good morning=早安; morning=早安; what brings you here=你怎麼會來這裡; brings=帶來; at least=至少; least=最少; breakfast=早餐; free=免費; aw=喔（覺得溫馨）; nice=真好; jealous=羨慕; leaving=離開; somebody=某個人; save=留; waffle=鬆餅; good for you=真不錯; brave=勇敢; daughter=女兒; lives=住; short=短; trip=行程、旅行; anniversary=結婚紀念日;
+wow=哇; cool=酷; enjoy it while it lasts=趁現在好好享受; enjoy=享受; while=在…的時候; lasts=持續; lucky you=你真好命; lucky=幸運; traffic=塞車、車流; youtube=YouTube（影片網站）; mostly=大部分; ads=廣告; buy=買; things=東西; grandson=孫子; watches=看; that stuff=那些東西; stuff=東西; all day=整天; nurse=護理師; teacher=老師; teach=教; kids=小孩; drive=開車; school bus=校車; school=學校; bus=公車; spots=地點; by the way=對了、順便說; way=路; carol=Carol（名字）; leo=Leo（名字）; name's=名字是; name=名字; nice to meet you=很高興認識你; meet=認識; hand me=遞給我; hand=遞; plate=盤子; here you go=給你; dear=親愛的（長輩對人的親切叫法）; talking=聊天;
+sales=業務、銷售

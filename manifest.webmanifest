@@ -1,0 +1,16 @@
+{
+  "name": "開口",
+  "short_name": "開口",
+  "description": "日文、英文開口練習：把事情講成，招牌就亮",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e131c",
+  "theme_color": "#0e131c",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
