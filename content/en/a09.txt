@@ -1,0 +1,26 @@
+@no 9
+@title 問對方的事
+@pic chats-circle
+@can 你做什麼工作？你呢？
+@who 艾瑪
+@voice us-f
+
+B Where are you from | 你從哪裡來 | 上一課聽過，這次換你問。
+B What do you do | 你做什麼工作 | 字面沒有「工作」，不過大家都這樣問。
+J What do you do? | 你做什麼工作？
+G 工作怎麼說 | 前面加 a，I'm a… 就是「我是…」。 | a student=學生; a teacher=老師; a nurse=護理師; a designer=設計師; a cook=廚師; a driver=司機
+X I'm a designer. | 我是設計師。 | 有人問你做什麼工作
+X I'm a student. | 我是學生。 | 有人問你做什麼工作
+B How about you | 你呢 | 回答完，想問對方同一件事，就講這句。
+J I'm a designer. How about you? | 我是設計師，你呢？
+B Oh, nice | 喔，不錯耶 | 聽到對方講的事，覺得不錯，就回這句。
+B Really | 真的喔 | 覺得意外的時候講，尾音往上。
+W so=那; Alex=艾力克斯; Canada=加拿大; a nurse=護理師; it's=那邊; cold=冷; there=那裡; yeah=對啊; really=真的
+D 你跟艾瑪聊了起來。
+> So, what do you do, Alex? | 那你做什麼工作，艾力克斯？
+< I'm a designer. How about you? | 說你是設計師，再反問對方
+> I'm a nurse. | 我是護理師。
+< Oh, nice. Where are you from? | 回一句，再問對方從哪裡來 | 喔，不錯耶。你從哪裡來？
+> Canada. It's really cold there! | 加拿大，那邊超冷！
+< Really? | 有點意外，回一句 | 真的喔？
+> Yeah, really cold! | 對啊，真的很冷！

@@ -1,0 +1,28 @@
+@no 12
+@title 問可不可以
+@pic camera
+@can 我可以坐這裡嗎？可以拍照嗎？
+@who 店員
+@voice us-m
+
+B Can I | 我可以…嗎 | 問自己可不可以做什麼，開頭用這句。
+B sit here | 坐這裡 | sit 是「坐」。
+J Can I sit here? | 我可以坐這裡嗎？
+B take a photo | 拍照 | 
+X Can I take a photo? | 我可以拍照嗎？
+B try this on | 試穿這件 | try on 是「穿穿看」。
+X Can I try this on? | 我可以試穿這件嗎？
+B use the restroom | 借洗手間 | use 是「用」。
+X Can I use the restroom? | 可以借一下洗手間嗎？
+W sure=可以; go ahead=請便; sorry=不好意思; no photos=不能拍照; no problem=沒問題; it's=它是; for customers only=只給客人用; yeah=好啊
+L Sure, go ahead. | 可以，請便。 | go ahead 是「儘管去做」。
+L Sorry, no photos. | 不好意思，不能拍照。 | no photos 就是「不能拍照」。
+H Sure, go ahead. | 可以，請便。 | 不好意思，不能拍照。 | 不好意思，沒有。
+D 你走進一家小咖啡店，窗邊剛好有空位。
+< Excuse me, can I sit here? | 指著窗邊，問可不可以坐 | 不好意思，我可以坐這裡嗎？
+> Sure, go ahead. | 可以，請坐。
+: 店裡很漂亮，你想拍一下。
+< Can I take a photo? | 問可不可以拍照
+> Yeah, no problem. | 好啊，沒問題。
+< Thank you. Can I use the restroom? | 道謝，再問能不能借洗手間 | 謝謝。可以借一下洗手間嗎？
+> Sure. Go straight and turn right. | 可以，直走然後右轉。

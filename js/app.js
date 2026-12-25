@@ -1,7 +1,7 @@
 // 開口：第一次打開、首頁、設定、分頁。
 import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo } from './ui.js';
-import { st, my, save, today, backup, restore } from './store.js';
-import { view, go, back, whenShown, redraw, TABS } from './nav.js';
+import { st, my, save, flush, today, backup, restore } from './store.js';
+import { view, go, back, cur, whenShown, redraw, TABS } from './nav.js';
 import { dueItems } from './path.js';
 import './stage.js';
 import './pocket.js';
@@ -69,7 +69,7 @@ function settings() {
     ${row('quiet', '現在不方便出聲', canHear() ? '不用麥克風，在心裡念，自己對答案' : '這個瀏覽器不能聽你講話，只能用這個方式')}
     ${row('hands', '麥克風自動打開', '不用每次都按，示範念完就換你講')}
     ${ja ? row('zi', '上課順便認字', '每課認幾個剛剛講過的字') + row('roma', '顯示羅馬拼音', '日文下面的英文字母。會看假名之後可以關掉') + row('kana', '漢字上面標假名', '關掉可以逼自己認漢字的念法') : ''}
-    ${row('sub', '對話時顯示文字', '在各個場合跟對方講話時，把他說的話寫出來')}
+    ${row('sub', '對話時顯示文字', '在各個場合練習時，把對方說的話寫出來')}
     <div class="set"><span>說話速度<small>示範和對方都會變</small></span><span class="seg">${[[.85, '慢'], [1, '正常'], [1.15, '快']].map(([v, t]) => `<button data-rate="${v}" aria-pressed="${s.rate === v}">${t}</button>`).join('')}</span></div>
     <div class="two" style="margin-top:18px"><button class="sub" data-bk>備份進度</button><button class="sub" data-rs>還原進度</button></div>
     <input type="file" accept=".json,application/json" hidden>
@@ -89,8 +89,15 @@ function settings() {
 $('#shade').onclick = closeSheet;
 document.addEventListener('click', e => { if (e.target.closest('[data-back]')) back(); });
 
+// ---------- 換新版 ----------
+// 背景程式（sw.js）換好新版會來問一聲：在外面的頁就馬上換，正在上課就等回到首頁再換。
+let fresh = false;
+const swap = n => { if (!fresh || !(n === 'hello' || TABS.includes(n)) || $('#sheet').classList.contains('on')) return; fresh = false; flush(); location.reload(); };
+navigator.serviceWorker?.addEventListener('message', e => { if (e.data !== 'kk-new') return; e.ports[0]?.postMessage('ok'); fresh = true; swap(cur().n); });
+
 // ---------- 分頁 ----------
 whenShown(n => {
+  swap(n);
   const nav = $('#nav'), on = TABS.includes(n), rv = on ? dueItems().length : 0;
   nav.hidden = !on;
   if (on) nav.innerHTML = [['home', '上課', 'home'], ['review', '複習', 'again'], ['pocket', '查句子', 'pocket']].map(([k, t, i]) => `<button data-n="${k}"${k === n ? ' aria-current="page"' : ''}>${ico(i)}${t}${k === 'review' && rv ? `<em>${rv}</em>` : ''}</button>`).join('');
@@ -102,6 +109,6 @@ $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.d
   setBody();
   try { await course(); } catch (e) { $('#view').innerHTML = `<div class="pg"><p class="empty">課程沒有下載下來。<br>連上網路再打開一次。</p></div>`; return; }
   go(st().seen.hi ? 'home' : 'hello', {}, { replace: true });
-  if ('serviceWorker' in navigator && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
 })();
 window.kk = { go, back, st, my, C };                                       // 自動測試用

@@ -3,6 +3,8 @@ import json, math, os, sys
 from PIL import Image
 from shot import App, OUT
 
+# 聲音放六倍快；可以只走一段：python test/walk.py all ja:101-110
+FAST = "(()=>{const P=HTMLMediaElement.prototype,d=Object.getOwnPropertyDescriptor(P,'playbackRate');Object.defineProperty(P,'playbackRate',{get(){return d.get.call(this)},set(v){d.set.call(this,Math.min(16,v*6))}})})();"
 EAR = "window.__miss=0;window.__ear=()=>new Promise(r=>setTimeout(()=>r(window.__miss-->0?['えっと']:[window.__ok||'']),60));"
 
 
@@ -33,6 +35,7 @@ def walk(a, name, shots=True, miss=(), limit=140):
             p.evaluate('window.__miss=1')
         st = p.evaluate("""(() => {
           const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent && !e.disabled);
+          if (document.querySelector('.yes')) return '等';
           const ok = window.__ok, o = v('.opts [data-a]').find(e => e.innerText.trim() === ok) || v('.pick [data-a]').find(e => e.dataset.a === ok || e.innerText.trim() === ok);
           if (o) { o.click(); return '選 ' + ok; }
           if (v('.opts [data-a],.pick [data-a]').length) return '選項裡沒有正確答案：' + ok;
@@ -48,7 +51,21 @@ def walk(a, name, shots=True, miss=(), limit=140):
     return got, limit
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and sys.argv[1] == 'all':                       # 每一課都從頭走到尾，只看會不會卡住、有沒有錯
+    sys.stdout.reconfigure(encoding='utf-8')
+    for arg in sys.argv[2:] or ['ja', 'en']:
+        lang, _, part = arg.partition(':')
+        lo, _, hi = (part or '0-999').partition('-')
+        a = App(lang, ear=FAST + EAR, state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1, 'how': 1}})
+        a.p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
+        for no in [n for n in a.p.evaluate('kk.C().zero.map(l=>l.no)') if int(lo) <= n <= int(hi)]:
+            a.p.evaluate('kk.go("lesson",{no:%d})' % no)
+            _, n = walk(a, '', shots=False, limit=260)
+            print(lang, no, '畫面', n, '會講', a.p.locator('.mine .it').count(), '句', a.err[:3], flush=True)
+            a.err.clear()
+        print(lang, '首頁：', a.p.evaluate("(kk.go('home'),document.querySelector('.hero h2')?.innerText)"), '｜上完', a.p.evaluate("Object.values(kk.my().lv).filter(v=>v.end).length"), '課、待複習', a.p.evaluate("Object.keys(kk.my().item).length"))
+        a.close()
+elif __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     lang, no, mode = sys.argv[1], int(sys.argv[2]), (sys.argv + [''])[3]
     st = {'v': 1, 'lang': lang, 'set': {'quiet': mode == 'quiet'}, 'seen': {'hi': 1}}

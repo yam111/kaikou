@@ -91,14 +91,14 @@ export async function course(lang = st().lang) {
     d.zero ||= [];                                                       // 從零開始的課
     d.zby = Object.fromEntries(d.zero.map(l => [l.no, l]));
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
-    for (const l of d.zero) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.k] ??= x.a;
+    for (const l of d.zero) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
     DATA[lang] = d;
   }
   return DATA[lang];
 }
 export const C = () => DATA[st().lang];
 // 上到第 no 課為止教過的字典
-export function taught(no = 999) { const o = {}; for (const l of C().zero) if (l.no <= no) Object.assign(o, l.word); return o; }
+export function taught(no = 999, more) { const o = {}; for (const l of C().zero) if (l.no <= no) Object.assign(o, l.word); return Object.assign(o, more); }
 export const url = h => `audio/${st().lang}/${h}.mp3`;
 export const pickA = x => url(x.a[Math.floor(Math.random() * x.a.length)]);
 export const urls = l => [...new Set(linesOf(l).flatMap(x => x.a.map(url)))];
@@ -143,7 +143,7 @@ document.addEventListener('click', e => {
     if (x) speak(x, { rate: b.dataset.slow ? .68 : 1, v: 0, box: b.closest('.hl') });
     return;
   }
-  const cp = e.target.closest('.cp:not(.off)'), au = cp && C()?.snd[cp.dataset.k];
+  const cp = e.target.closest('.cp:not(.off)'), au = cp && (C()?.snd[cp.dataset.k] || C()?.snd[cp.dataset.b]);   // 併了小字的（これを）沒有自己的聲音，念那個詞
   if (au) { cp.classList.add('on'); play(url(au[0]), { rate: st().set.rate }).then(() => cp.classList.remove('on')); return; }
   const w = e.target.closest('.w'), was = w?.classList.contains('at');
   hideTip();

@@ -5,7 +5,7 @@
 @who 店員
 @voice us-f
 
-G 這些字你早就會了 | 一個東西，前面都加一個 a，意思是「一個、一杯、一份」。點點看，聽聽美國人怎麼念。 | a coffee=一杯咖啡; a burger=一個漢堡; a Coke=一杯可樂; a menu=一份菜單
+G 這些字你早就會了 | 這幾個字前面加個 a，就是「一杯、一個、一份」。點點看，聽聽美國人怎麼念。 | a coffee=一杯咖啡; a burger=一個漢堡; a Coke=一杯可樂; a menu=一份菜單
 B Can I get | 可以給我 | 點餐、要東西，開頭都用這句。三個字連在一起念，像一個字。
 J Can I get a coffee? | 可以給我一杯咖啡嗎？ | 這樣就是完整的一句話了。
 X Can I get a burger? | 可以給我一個漢堡嗎？
@@ -20,7 +20,7 @@ L Sure. Here you go. | 好的，來，給你。 | Here you go 是把東西拿給
 D 你在美國一家小店坐下來。
 < Excuse me. | 叫店員過來 | 不好意思。
 > Hi! What can I get you? | 嗨！要點什麼？
-< Can I get a coffee, please? | 跟他點一杯咖啡 | 可以給我一杯咖啡嗎？麻煩你。
+< Can I get a coffee, please? | 跟對方點一杯咖啡 | 可以給我一杯咖啡嗎？麻煩你。
 > Sure. | 好的。
 : 等了一下，咖啡來了。
 > Here you go. | 來，給你。

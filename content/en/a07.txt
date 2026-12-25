@@ -1,0 +1,29 @@
+@no 7
+@title 有沒有這個
+@pic wifi-high
+@can 你們有 Wi-Fi 嗎？這附近有提款機嗎？
+@who 店員
+@voice us-f
+
+B Do you have | 你們有…嗎 | 問店裡有沒有，就用這句開頭。
+B Wi-Fi | 無線網路 | 
+J Do you have Wi-Fi? | 你們有 Wi-Fi 嗎？
+B a charger | 充電器 | 
+X Do you have a charger? | 你們有充電器嗎？
+B Is there | 有…嗎（這附近、這裡） | 問地方有沒有什麼，用這句。
+B an ATM | 提款機 | 
+B near here | 這附近 | 放在最後面。
+J Is there an ATM near here? | 這附近有提款機嗎？
++ a restroom
+X Is there a restroom near here? | 這附近有洗手間嗎？
+W yes=有; no=沒有; we do=我們有; we don't=我們沒有; sorry=不好意思; the password is on the receipt=密碼在收據上; there's one=有一個; across the street=在對面; a restroom=一間洗手間
+L Yes, we do. | 有。 | 問 do you have，對方就回 we do。
+L Sorry, we don't. | 不好意思，沒有。 | we don't 就是「我們沒有」。
+D 你在咖啡店，手機快沒電，也沒有現金。
+< Do you have Wi-Fi? | 問店員有沒有 Wi-Fi
+> Yes, we do. The password is on the receipt. | 有，密碼在收據上。
+< Do you have a charger? | 再問有沒有充電器
+> Sorry, we don't. | 不好意思，沒有。
+< Is there an ATM near here? | 問這附近有沒有提款機
+> Yes, there's one across the street. | 有，對面就有一台。
+< Got it. Thank you. | 跟對方道謝 | 知道了，謝謝。

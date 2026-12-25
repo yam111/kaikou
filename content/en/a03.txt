@@ -1,0 +1,25 @@
+@no 3
+@title 聽不懂的時候
+@pic ear
+@can 不好意思，可以再說一次嗎？
+@who 櫃台
+@voice us-f
+
+T 聽不懂很正常 | 外國人平常講話就很快，字還會黏在一起。會講這幾句，對方就會再說一次、說慢一點。
+B Sorry | 不好意思 | 沒聽清楚、撞到人，都先講這句。
+B Can you | 你可以…嗎 | 請人做事，開頭用這句。
+B say that again | 再說一次 | say 是「說」，again 是「再一次」。
+J Sorry, can you say that again? | 不好意思，可以再說一次嗎？
+B slow down a little | 慢一點 | a little 是「一點點」。
+X Can you slow down a little? | 可以慢一點嗎？ | 對方講太快了
+B I don't understand | 我聽不懂 | 
+J Sorry, I don't understand. | 不好意思，我聽不懂。
+B Got it | 懂了、知道了 | 聽懂了就回這句。
+W breakfast=早餐; is from seven to nine=是七點到九點; on the second floor=在二樓; seven to nine=七點到九點; so=好; second floor=二樓
+D 飯店櫃台把房卡給你，講了一長串。
+> Breakfast is from seven to nine on the second floor. | 早餐七點到九點，在二樓。
+< Sorry, can you say that again? | 沒聽懂，請對方再說一次
+> Sure. Breakfast is from seven to nine. | 好的。早餐是七點到九點。
+< Can you slow down a little? | 還是太快，請對方慢一點
+> Breakfast. Seven to nine. Second floor. | 早餐。七點到九點。二樓。
+< Got it. Thank you. | 這次懂了，跟對方道謝 | 知道了，謝謝。

@@ -1,0 +1,28 @@
+@no 8
+@title 介紹自己
+@pic hand-waving
+@can 嗨，我是艾力克斯，我從台灣來。
+@who 艾瑪
+@voice us-f
+
+B Hi | 嗨 | 跟誰都能這樣打招呼。
+B I'm | 我是 | 
++ Alex
+J Hi, I'm Alex. | 嗨，我是艾力克斯。 | 先用 Alex 練習。講你自己的名字，也算對。
+B Nice to meet you | 很高興認識你 | 第一次見面，報完名字就講這句。
+J Hi, I'm Alex. Nice to meet you. | 嗨，我是艾力克斯，很高興認識你。
+B from Taiwan | 從台灣來 | from 是「從」。
+J I'm from Taiwan. | 我從台灣來。
+T 別跟泰國搞混 | 泰國是 Thailand，開頭跟 Taiwan 有點像。Taiwan 要把後面的 wan 念重一點、念清楚。 | Taiwan | 台灣
+W Emma=艾瑪; Alex=艾力克斯; what's your name=你叫什麼名字; where are you from=你從哪裡來; oh=喔; cool=真棒; Taiwan=台灣
+L What's your name? | 你叫什麼名字？ | name 是「名字」。
+L Where are you from? | 你從哪裡來？ | 前面是 where，就是問地方。
+B Nice to meet you, too | 我也很高興認識你 | 對方先講了，你就加一個 too，是「也」。
+D 青年旅館的客廳，坐你旁邊的人跟你打招呼。
+> Hi, I'm Emma. What's your name? | 嗨，我是艾瑪。你叫什麼名字？
+< I'm Alex. | 跟對方說你的名字 | 我是艾力克斯。
+> Nice to meet you, Alex! | 很高興認識你，艾力克斯！
+< Nice to meet you, too. | 你也很高興認識對方 | 我也很高興認識你。
+> Where are you from? | 你從哪裡來？
+< I'm from Taiwan. | 說你從哪裡來
+> Oh, cool! | 喔，真棒！

@@ -1,0 +1,31 @@
+@no 18
+@title 好吃、好玩、好漂亮
+@pic smiley
+@can 真的很好吃！超好玩！
+@who 服務生
+@voice us-f
+
+B It's | 它是 | 講東西怎麼樣、天氣怎麼樣，常用這個開頭。中文常常省掉不講。
+B really good | 真的很好、很好吃 | really 是「真的、很」。好吃、好看都能用。
+J It's really good. | 真的很好吃。
+G 其他感想 | 前面加 It's 就是一句。 | beautiful=漂亮; fun=好玩; spicy=辣; hot=熱; cold=冷
+X It's beautiful. | 好漂亮。
+X It's cold. | 好冷。
+T 事情過了，用 was | 正在吃，講 It's good。吃完再講，就用 It was good。
+B It was | 它那時是 | It's 換成 It was，講的就是已經過去的事。
+J It was really good. | 剛剛那個真的很好吃。 | 吃完了，要走的時候
+X It was fun. | 很好玩。 | 朋友問你昨天玩得怎麼樣
+W how is everything=一切都還好嗎; how was your day=你今天過得怎麼樣; how was your trip=旅行怎麼樣; the check=帳單; can i get the check=可以給我帳單嗎; have a good night=祝你有美好的夜晚; so=那; how was everything=剛剛都還滿意嗎; awesome=太棒了
+L How is everything? | 餐點都還可以嗎？ | 吃到一半，服務生常會過來問這句。問的是餐點，不是問你好不好。
+B the check | 帳單 | 
+J Can I get the check, please? | 可以給我帳單嗎？麻煩你。 | 有服務生點餐的餐廳，吃完就跟對方講這句。
+D 你在美國的餐廳吃飯，服務生走過來。
+> How is everything? | 餐點都還可以嗎？
+< It's really good. Thank you. | 說真的很好吃，謝謝對方 | 真的很好吃，謝謝。
+> Awesome! | 太棒了！
+: 吃完了，你想結帳。
+< Excuse me, can I get the check, please? | 跟服務生要帳單 | 不好意思，可以給我帳單嗎？麻煩你。
+> Sure. How was everything? | 好的。剛剛都還滿意嗎？
+< It was really good. | 說真的很好吃 | 真的很好吃。
+> Great! Have a good night! | 太好了！祝你有美好的夜晚！
+< Thank you. You too. | 謝謝對方，也祝對方 | 謝謝，你也是。

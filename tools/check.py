@@ -2,6 +2,7 @@
 #   python tools/check.py run  [ja|en] [關…]     問還沒問過的
 #   python tools/check.py show [ja|en] [關…]     列出有人說 bad 的，和學習者的句子有三個以上說 note 的
 #   python tools/check.py run|show more          關卡以外的：身邊的東西、聽數字、對方沒聽懂時的反應
+#   python tools/check.py run|show zero [ja|en] [課…]   「從零開始」的課（外語、中文、說明都看）
 #   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
 import concurrent.futures as cf, glob, hashlib, json, os, re, subprocess, sys, threading, time
 import course as C
@@ -51,6 +52,26 @@ MORE = {
     'nums-en': '''你是嚴格的英文母語老師，在美國和英國生活過。
 下面是「聽數字」練習：店員、櫃台、車站會講的話（已經寫成念出來的樣子），學習者聽完要打出聽到的數字。
 逐句檢查：這個數字真的會這樣念嗎、這個場合會不會這樣講、等號後面的中文和數字對不對。
+''',
+}
+ZERO = {
+    'ja': '''你是嚴格的日文母語老師，在日本生活過，也教過很多完全不會日文的台灣人。
+下面是一課給零基礎的人的教材，照順序教。學習者會照著講給日本人聽，所以每一句都要是現在的日本人真的會這樣講、聽了不會覺得奇怪或沒禮貌的。方括號裡是讀音，等號後面是中文。
+逐條檢查：
+1. 日文的文法、用字、讀音有沒有錯。
+2. 學習者講的句子，外國初學者對店員、剛認識的人這樣講，自不自然、有沒有禮貌。句子故意很短，只要自然、對方聽得懂就是 ok，不用要求講得更完整、更客氣。
+3. 對方講的話，現場的人真的會不會這樣講。
+4. 中文意思對不對（台灣用語，意思一樣就好）。
+5. 說明的內容有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講了錯的、會讓人學錯，才算 bad。
+''',
+    'en': '''你是嚴格的英文母語老師，在美國生活過，也教過很多完全不會英文的台灣人。
+下面是一課給零基礎的人的教材，照順序教。學習者會照著講給美國人聽，所以每一句都要是現在的美國人真的會這樣講、聽了不會覺得奇怪或沒禮貌的。等號後面是中文。
+逐條檢查：
+1. 英文的文法、用字有沒有錯。
+2. 學習者講的句子，外國初學者對店員、剛認識的人這樣講，自不自然、有沒有禮貌。句子故意很短，只要自然、對方聽得懂就是 ok，不用要求講得更完整、更客氣。
+3. 對方講的話，現場的人真的會不會這樣講。
+4. 中文意思對不對（台灣用語，意思一樣就好）。
+5. 說明的內容有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講了錯的、會讓人學錯，才算 bad。
 ''',
 }
 TAIL = '''
@@ -187,6 +208,47 @@ def more():
         yield 'generic-' + lang, lang, HEAD[lang] + '\n場景：店裡或路上，學習者講了一句話，對方沒聽清楚\n', ls
 
 
+def zero_rows(args=()):
+    """從零開始的課，五課一批：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
+    import zero as Z
+    nos = [int(a) for a in args if a.isdigit()]
+    for lang in [a for a in args if a in ('ja', 'en')] or ['ja', 'en']:
+        ds, f, note = [d for d in Z.load(lang) if not nos or int(d['no']) in nos], lambda t: show_t(lang, t), lambda x: '　說明：' + x['note'] if x.get('note') else ''
+        for at in range(0, len(ds), 5):
+            ls, seen, part = [], set(), ds[at:at + 5]
+            for d in part:
+                def add(who, s):
+                    k = key('zero' + lang + who + s)
+                    if k not in seen:
+                        seen.add(k)
+                        ls.append((k, who, '（第 %s 課，%s）%s' % (d['no'], who, s)))
+                for s in d['steps']:
+                    k = s['k']
+                    if k == 'block':
+                        add('教這一塊', '%s ＝ %s%s' % (f(s['t']), s['zh'], note(s)))
+                    elif k in ('join', 'swap', 'recall'):
+                        add('學習者講', '%s ＝ %s%s%s' % (f(s['t']), s['zh'], note(s), '　情境：' + s['cue'] if s.get('cue') else ''))
+                    elif k == 'tip':
+                        add('說明', '%s：%s%s' % (s['title'], s['text'], '　例：%s ＝ %s' % (f(s['t']), s['zh']) if s['t'] else ''))
+                    elif k == 'grid':
+                        add('一組', '%s：%s　%s' % (s['title'], s['text'], '；'.join('%s＝%s' % (f(x['t']), x['zh']) for x in s['items'])))
+                    elif k in ('listen', 'quiz'):
+                        add('對方講', '%s ＝ %s%s' % (f(s['t']), s['zh'], note(s)))
+                    elif k == 'kana':
+                        o = ['%s←%s' % (c, Z.HIRA.get(c) or Z.KATA.get(c)) for c in dict.fromkeys(s['word']) if Z.HIRA.get(c) or Z.KATA.get(c)]
+                        add('說明', '假名「%s」每個字是從哪個漢字變來的：%s%s' % (s['word'], '、'.join(o), note(s)))
+                    elif k == 'talk':
+                        prev = s['open']
+                        for x in s['lines']:
+                            if x['who'] == 'act':
+                                prev = x['zh']
+                                continue
+                            zh = x['zh'] or next((y['zh'] for y in d['steps'] if y.get('t') and Z.key(lang, y['t']) == Z.key(lang, x['t']) and y.get('zh')), '')
+                            add('對話，前面是「%s」，%s' % (prev, '對方講' if x['who'] == 'npc' else '學習者講'), '%s%s' % (f(x['t']), ' ＝ ' + zh if zh else ''))
+                            prev = re.sub(r'\[[^\]]+\]', '', f(x['t']))
+            yield 'zero-%s-%02d' % (lang, int(part[0]['no'])), lang, '%s\n這幾課是：\n%s\n' % (ZERO[lang], '\n'.join('第 %s 課：%s。對方是%s。上完要會講「%s」' % (d['no'], d['title'], d['who'], d['can']) for d in part)), ls
+
+
 def ask(job):
     lang, no, model, d, items = job
     name = '%s%s_%s_%s' % (lang, no, model, hashlib.sha1(''.join(k for k, _, _ in items).encode()).hexdigest()[:6])
@@ -219,13 +281,13 @@ def ask(job):
 
 def run(args):
     db, jobs = load(), []
-    if 'more' in args:
-        for name, lang, head, ls in more():
+    if 'more' in args or 'zero' in args:
+        for name, lang, head, ls in (more() if 'more' in args else zero_rows(args)):
             for m in MODELS:
                 todo = [x for x in ls if m not in db.get(x[0], {})]
                 for i in range(0, len(todo), 110):
                     jobs.append((lang, name, m, head, todo[i:i + 110]))
-    for lang, f in [] if 'more' in args else files(args):
+    for lang, f in [] if 'more' in args or 'zero' in args else files(args):
         d, err, _ = C.lint(f)
         if err:
             print('✗ %s 還有錯，先不問' % os.path.basename(f))
@@ -253,7 +315,7 @@ def gate():
                 bad.append((where, s))
     for lang, f in files([]):
         see(lang + os.path.basename(f)[:2], lines(C.parse(f)))
-    for name, _, _, ls in more():
+    for name, _, _, ls in [*more(), *zero_rows()]:
         see(name, ls)
     return wait, bad
 
@@ -270,8 +332,8 @@ def show_gate(args):
 
 def show(args):
     db, tot, bad, wait = load(), 0, 0, 0
-    if 'more' in args:
-        for name, lang, _, ls in more():
+    if 'more' in args or 'zero' in args:
+        for name, lang, _, ls in (more() if 'more' in args else zero_rows(args)):
             print('== ' + name)
             for k, who, s in ls:
                 r = db.get(k, {})
@@ -282,7 +344,7 @@ def show(args):
                 if b or len(n) >= 3:
                     bad += bool(b)
                     print('  %s\n%s' % (s, '\n'.join('      %s %s：%s%s' % (r[m][0], m, r[m][1], '　→ ' + r[m][2] if r[m][2] else '') for m in b + n)))
-    for lang, f in [] if 'more' in args else files(args):
+    for lang, f in [] if 'more' in args or 'zero' in args else files(args):
         try:
             d = C.parse(f)
         except C.Bad as e:

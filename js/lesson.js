@@ -2,20 +2,27 @@
 // 從零開始的課、每個場合的句子、複習，全部都是同一種走法，只是步驟不同（步驟從 steps.js 或課文來）。
 import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, kkOf, ERR } from './ui.js';
 import { st, save } from './store.js';
-import { judge, plain, kanaOf } from './match.js';
+import { judge, hit, plain, kanaOf } from './match.js';
 import { preload, play } from './voice.js';
-import { chips, chipsHtml, chipHtml, beatsHtml, rubyHtml } from './text.js';
+import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml } from './text.js';
 
 const L = () => st().lang;
 const src = h => `audio/${L()}/${h}.mp3`;
 
 // ---- 判斷有沒有講到：每一塊實在的字都要出現（すみません、please 這種客氣話漏掉沒關係）----
 const SOFT = new Set(['すみません', 'はい', 'いいえ', 'あの', 'じゃあ', 'please', 'excuse me', 'sorry', 'thanks', 'thank you', 'yes', 'no', 'and', 'so', 'oh', 'hi', 'hello']);
+const NAMES = new Set(['リン', 'alex', 'lin']);                                 // 課文裡的姓名：講自己的也算對
 function core(x, cs) {
   const hard = cs.filter(c => !SOFT.has(c.k)), use = hard.length ? hard : cs;
-  return use.map(c => L() === 'ja' ? [plain('ja', c.k), kanaOf(c.k)] : [c.k]);
+  if (L() === 'en') return use.map(c => [c.k.split(' ').filter(w => !NAMES.has(w)).join(' ')]).filter(g => g[0]);
+  return use.flatMap(c => NAMES.has(c.k) ? c.keys.slice(1).map(k => [k]) : [[plain('ja', c.k), kanaOf(c.k)]]);
 }
-const verdict = (x, cs, alts) => judge(L(), x.t, core(x, cs), alts);
+function verdict(x, cs, alts) {
+  const need = core(x, cs), r = judge(L(), x.t, need, alts);
+  if (r.level === 2 || !cs.some(c => c.k.split(' ').some(w => NAMES.has(w)))) return r;
+  const h = alts.find(a => hit(L(), need, a));
+  return h ? { ...r, level: 2, heard: h } : r;
+}
 const tell = v => { window.__ok = v; };                                    // 自動測試用：現在的正確答案
 
 // ---- 畫面：上面進度，中間一件事，下面一顆最該按的按鈕 ----
@@ -74,8 +81,7 @@ const DO = {
     for (let miss = 0; ;) {
       const d = scr(box, miss ? '跟著念' : '先聽', `
         ${s.pic ? `<div class="pic">${pic(s.pic)}</div>` : ''}
-        <p class="one" lang="${L()}">${L() === 'ja' ? rubyHtml(s.t) : esc(s.t)}</p>
-        ${s.m ? beatsHtml(s.m) : ''}${kk ? `<p class="kk">${esc(kk)}</p>` : ''}
+        ${bigHtml(L(), s)}${kk ? `<p class="kk">${esc(kk)}</p>` : ''}
         <p class="mean">${esc(s.zh)}</p>
         ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}${c.first ? `<p class="note first">${L() === 'ja' ? '大字下面的英文字母是念法，照著念就好。' : '大字下面那排是音標，看不懂沒關係，跟著聲音念就好。'}</p>` : ''}
         ${hearBtns(s)}`, micFoot('按一下，跟著念', { right: ['skip', '跳過'] }));
@@ -132,7 +138,7 @@ const DO = {
         show.add(cs[i].k);
         peek = true;
         b.outerHTML = chipHtml(cs[i], false);
-        const h = C().snd[cs[i].k];
+        const h = C().snd[cs[i].j];
         if (h) play(src(h[0]), { rate: st().set.rate });
       });
       const r = await say(d, s, cs);
@@ -228,6 +234,7 @@ const DO = {
     d.addEventListener('click', tap);
     if (await choose(d) === null) return null;
     hush();
+    if (s.free) return 'ok';
     const q = shuffle(it).slice(0, Math.min(it.length, 5));
     for (let n = 0; n < q.length; n++) {
       const x = q[n];
@@ -258,7 +265,7 @@ const DO = {
     if (!st().set.zi || L() !== 'ja') return 'ok';
     const K = C().kana || {}, new_ = s.cs.map(x => x[0]), hold = c.kana;
     const cell = ch => { const o = s.cs.find(x => x[0] === ch); return `<button class="kc${o ? ' nu' : ''}" data-c="${ch}"><b lang="ja">${ch}</b><i>${K[toH(ch)]?.r || ''}</i></button>`; };
-    const d = scr(box, '認字', `<p class="say">${s.zh ? `「${esc(s.zh)}」` : '這個詞'}你會講了，日文是這樣寫的。每個字點點看。</p><div class="kr">${[...s.word].map(cell).join('')}</div><p class="note ori">亮的是這次新的字</p>`,
+    const d = scr(box, '認字', `<p class="say">${s.zh ? `「${esc(s.zh)}」` : '這個詞'}你會講了，日文是這樣寫的。每個字點點看。</p><div class="kr">${[...s.word].map(cell).join('')}</div><p class="note ori">亮的是這次新的字</p>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}`,
       `<div class="stack"><button class="cta" data-a="next">認得了，考考我</button><button class="lk" data-a="off">先不學認字</button></div>`);
     const tap = e => {
       const b = e.target.closest('.kc');
@@ -267,7 +274,7 @@ const DO = {
       $$('.kc.on', d).forEach(x => x.classList.remove('on'));
       b.classList.add('on');
       if (k) play(src(k.a), { rate: st().set.rate });
-      $('.ori', d).innerHTML = `<b lang="ja">${ch}</b> 念 ${k?.r || ''}${o?.[1] ? `，是從漢字「<b lang="ja">${o[1]}</b>」變來的` : ''}`;
+      $('.ori', d).innerHTML = `<b lang="ja">${ch}</b> 念 ${k?.r || ''}${o?.[1] ? `，是從漢字「<b lang="ja">${o[1]}</b>」變來的` : o?.[3] ? `，「<b lang="ja">${o[2]}</b>」右上角加${o[3] === '゛' ? '兩點' : '圈圈'}` : ''}`;
     };
     d.addEventListener('click', tap);
     const a0 = await choose(d);
@@ -323,7 +330,7 @@ const DO = {
       }
       let hint = 0, miss = 0;
       for (;;) {
-        setFoot(d, `<div class="turn"><small>換你講</small><p>${esc(x.cue)}</p></div>${hint ? `<div class="hintbox hl">${chipsHtml(cs, { mask: hint >= 2 ? null : 'all' })}</div>` : ''}${micFoot('按一下，開口講', { left: last && ['re', '再聽他說'], right: hint >= 2 ? ['skip', '跳過'] : ['hint', hint ? '看答案' : '提示'], said: '講好了' })}`);
+        setFoot(d, `<div class="turn"><small>換你講</small><p>${esc(x.cue)}</p></div>${hint ? `<div class="hintbox hl">${chipsHtml(cs, { mask: hint >= 2 ? null : 'all' })}</div>` : ''}${micFoot('按一下，開口講', { left: last && ['re', '再聽一次'], right: hint >= 2 ? ['skip', '跳過'] : ['hint', hint ? '看答案' : '提示'], said: '講好了' })}`);
         down();
         const r = await say(d, x, cs);
         if (r === null) return null;
@@ -334,7 +341,7 @@ const DO = {
         miss++;
         if (miss >= 2) { if (hint >= 2 && miss >= 4) break; hint = 2; res = 'miss'; }
         const h = $('.heard', d);
-        if (h) h.textContent = `他聽成「${r.heard}」，再講一次`;
+        if (h) h.textContent = `對方聽成「${r.heard}」，再講一次`;
         await wait(1500);
         if (!d.isConnected) return null;
       }

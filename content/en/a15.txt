@@ -1,0 +1,29 @@
+@no 15
+@title 講昨天做了什麼
+@pic calendar-check
+@can 我昨天去了海邊，吃了披薩。
+@who 艾瑪
+@voice us-f
+
+T 過去的事，字會變 | 「去」是 go，「去了」變成 went。常用的就那幾個，整個字直接記。
+B I went to | 我去了 | go 的過去是 went。
+J I went to the beach. | 我去了海邊。
+B yesterday | 昨天 | 什麼時候，放在最後面。
+J I went to the beach yesterday. | 我昨天去了海邊。
+B I had | 我吃了、我喝了 | 吃了什麼、喝了什麼，都可以用 had。
+X I had pizza. | 我吃了披薩。
+B I bought | 我買了 | buy 的過去是 bought。
+B a T-shirt | 一件 T 恤 | 
+X I bought a T-shirt. | 我買了一件 T 恤。
+F 什麼時候 | 放在句子最後面就好。 | yesterday=昨天; today=今天; last night=昨天晚上; this morning=今天早上
+W what did you do=你做了什麼; what did you eat=你吃了什麼; did you buy anything=你有買什麼嗎; how was it=怎麼樣; yesterday=昨天; cool=真棒; nice=不錯耶
+L What did you do yesterday? | 你昨天做了什麼？ | did 就是在問已經過去的事。
+L What did you eat? | 你吃了什麼？ | eat 是「吃」。
+D 你在旅館客廳又碰到艾瑪。
+> What did you do yesterday? | 你昨天做了什麼？
+< I went to the beach. | 你去了海邊
+> Oh, cool! What did you eat? | 喔，真棒！你吃了什麼？
+< I had pizza. | 你吃了披薩
+> Did you buy anything? | 你有買什麼嗎？
+< Yes, I bought a T-shirt. | 你買了一件 T 恤 | 有，我買了一件 T 恤。
+> Nice! | 不錯耶！

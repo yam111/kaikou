@@ -1,0 +1,35 @@
+@no 20
+@title 跟剛認識的人聊天
+@pic chats-circle
+@can 從打招呼聊到說再見，一整段自己講完。
+@who 隔壁客人
+@voice us-f
+
+T 這課沒有什麼新東西 | 前面 19 課學的句子，串起來就能聊一整段。先暖身幾句，再真的聊。
+R I'm from Taiwan. | 我從台灣來。 | 有人問你是哪裡人
+R It's really fun. | 真的很好玩。 | 有人問你這裡好不好玩
+R I went to the beach yesterday. | 我昨天去了海邊。 | 有人問你昨天做了什麼
+R I want to go to New York. | 我想去紐約。 | 有人問你接下來想去哪裡
+B So | 那 | 想換個話題，前面就加這個。
+J So, what do you do? | 那你做什麼工作？
+R Sorry, can you say that again? | 不好意思，可以再說一次嗎？ | 對方講太快，沒聽懂
+B It was nice talking to you | 跟你聊天很開心 | 聊完要走了，講這句再說再見。
+B Bye | 再見 | 
+W did you do anything fun=有做什麼好玩的事嗎; i love=我超喜歡; next=接下來; new york=紐約; great=很棒; hi=嗨; hey=嘿; are you visiting=你是來玩的嗎; oh cool=喔，真棒; where are you from=你從哪裡來; how do you like it here=你喜歡這裡嗎; what did you do yesterday=你昨天做了什麼; i love that place=我超愛那個地方; i'm a teacher=我是老師; so=那; what are you doing tomorrow=你明天要做什麼; nice=不錯耶; have fun=好好玩; you too=你也是; take care=保重; the beach is beautiful=海邊很漂亮
+D 你在洛杉磯的咖啡店，隔壁桌的人跟你講話。
+> Hi! Where are you from? | 嗨！你從哪裡來？
+< Hi, I'm from Taiwan. | 打招呼，說你從哪裡來 | 嗨，我從台灣來。
+> Oh, cool! How do you like it here? | 喔，真棒！你喜歡這裡嗎？
+< It's really fun. | 你覺得很好玩
+> Did you do anything fun yesterday? | 昨天有做什麼好玩的事嗎？
+< I went to the beach. It was beautiful. | 去了海邊，很漂亮 | 我去了海邊，很漂亮。
+> I love the beach! | 我超喜歡海邊！
+< So, what do you do? | 換你問對方做什麼工作 | 那你做什麼工作？
+> I'm a teacher. How about you? | 我是老師，你呢？
+< I'm a designer. | 說你是設計師
+> Oh, nice! Where do you want to go next? | 喔，不錯耶！你接下來想去哪裡？
+< I want to go to New York. | 你想去紐約
+> New York is great! Have fun! | 紐約很棒！好好玩！
+< Thank you. It was nice talking to you. | 道謝，說聊得很開心 | 謝謝，跟你聊天很開心。
+> You too! Take care! | 我也是！保重！
+< Bye! | 說再見 | 再見！

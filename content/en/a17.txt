@@ -1,0 +1,25 @@
+@no 17
+@title 請對方幫忙
+@pic hand-heart
+@can 可以幫我寫下來嗎？
+@who 路人
+@voice us-m
+
+B help me | 幫我 | 
+J Can you help me? | 你可以幫我嗎？
+B write it down | 寫下來 | write 是「寫」。
+X Can you write it down? | 可以寫下來嗎？ | 聽了好幾次還是聽不懂，請對方寫
+B show me | 給我看、指給我看 | 
+X Can you show me? | 可以指給我看嗎？ | 對方講的地方，你在地圖上找不到
+B take a photo of us | 幫我們拍照 | 
+X Can you take a photo of us? | 可以幫我們拍張照嗎？ | 你跟朋友想合照
+T 想更客氣，換成 could | Can you 已經夠禮貌了。跟陌生人想更客氣，就換成 Could you，其他都不用變。 | Could you help me? | 可以請你幫我嗎？
+W could you=可以請你…嗎; sure=可以; what's up=怎麼了; let me see=我看看; it's=它是; the blue line=藍線; take the blue line=搭藍線; get off at=在…下車; Main Street=緬因街; third stop=第三站; of course=當然; here you go=來，給你; and=然後
+D 你在車站，看不懂路線圖。
+< Excuse me, can you help me? | 找旁邊的人幫忙 | 不好意思，你可以幫我嗎？
+> Sure! What's up? | 可以啊！怎麼了？
+< Where's the exit? | 問對方出口在哪裡
+> Go straight, turn left, and go upstairs. | 直走、左轉，然後上樓。
+< Sorry, can you write it down? | 記不住，請對方寫下來 | 不好意思，可以寫下來嗎？
+> Of course. Here you go. | 當然，來，給你。
+< Thank you. | 跟對方道謝 | 謝謝。

@@ -1,0 +1,28 @@
+@no 10
+@title 點兩個、內用外帶
+@pic hamburger
+@can 可以給我兩杯咖啡和一個漢堡嗎？
+@who 店員
+@voice us-m
+
+T 兩個以上，尾巴加 s | 一杯咖啡是 a coffee，兩杯就是 two coffees。漏掉 s 對方也聽得懂，不用怕。
+G 兩個、三個 | 點點看，注意尾巴的 s。 | two coffees=兩杯咖啡; two burgers=兩個漢堡; three burgers=三個漢堡; three Cokes=三杯可樂
+J Can I get two coffees? | 可以給我兩杯咖啡嗎？
+X Can I get three burgers? | 可以給我三個漢堡嗎？
+B and | 和 | 放在兩樣東西中間。
+J Can I get two coffees and a burger? | 可以給我兩杯咖啡和一個漢堡嗎？
+B To go | 外帶 | 
+B For here | 內用 | 
+X To go, please. | 外帶，麻煩你。 | 店員問你內用還是外帶
+W hi=嗨; what can i get for you=要點什麼; for here or to go=內用還是外帶; or=還是; anything else=還要別的嗎; that's=是…; eighteen fifty=18.5 美元; what size=什麼大小
+L For here or to go? | 內用還是外帶？ | 在速食店、咖啡店點餐，常會聽到這句。or 是「還是」。
+D 你在速食店排到了，換你點。
+> Hi, what can I get for you? | 嗨，要點什麼？
+< Can I get two coffees and a burger? | 點兩杯咖啡和一個漢堡
+> For here or to go? | 內用還是外帶？
+< To go, please. | 你要帶走
+> Anything else? | 還要別的嗎？
+< That's all, thank you. | 跟對方說就這些 | 就這些，謝謝。
+> That's eighteen fifty. | 一共 18.5 美元。
+< Can I pay with a card? | 問能不能刷卡 | 可以刷卡嗎？
+> Sure. | 可以。

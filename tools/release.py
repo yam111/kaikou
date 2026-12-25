@@ -13,7 +13,17 @@ SW = """// 這個檔由 tools/release.py 產生，不要手改。
 const V = 'kk-%s', AUDIO = 'kk-audio';
 const SHELL = %s;
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kk-') && k !== V && k !== AUDIO).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+// 換上新版：開著的畫面先問一聲。會回話的自己找時機換（上課上到一半不打斷），不會回話的是很舊的版本，直接幫它換。
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const old = (await caches.keys()).filter(k => k.startsWith('kk-') && k !== V && k !== AUDIO);
+  await Promise.all(old.map(k => caches.delete(k)));
+  await self.clients.claim();
+  if (!old.length) return;
+  for (const c of await self.clients.matchAll({ type: 'window' })) {
+    const ok = await new Promise(r => { const m = new MessageChannel(); m.port1.onmessage = () => r(true); setTimeout(() => r(false), 1500); c.postMessage('kk-new', [m.port2]); });
+    if (!ok) c.navigate(c.url).catch(() => {});                            // 不能等它：這裡還沒結束，新畫面的請求會一直排隊
+  }
+})()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;

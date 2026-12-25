@@ -45,7 +45,7 @@ export function partsOf(l) {
     { id: 'sim', title: `跟${whoOf(l)}真的講一次`, sub: '用剛剛學的句子把事情辦完' }];
 }
 export function frameSteps(l, k, more = false) {
-  const own = taught(), dict = { ...C().common, ...l.word }, sk = l.say[k], known = knownSet(), out = [];
+  const own = taught(999, l.word), dict = C().common, sk = l.say[k], known = knownSet(), out = [];
   const S = sk.s.map((s, i) => ({ ...s, id: sid(l, k, i), rid: `s:${l.no}:${k}`, n: i })).sort((a, b) => size(a) - size(b) || a.n - b.n), use = more ? S.slice(5) : S.slice(0, 5);
   if (more) S.slice(0, 5).forEach(s => chips(lang(), s, own, dict).forEach(c => known.add(c.k)));
   use.forEach((s, i) => {
@@ -61,11 +61,11 @@ export function frameSteps(l, k, more = false) {
 // 聽到哪個詞就懂了：把那個詞的念法一起寫出來
 function catchWord(h) {
   if (!h.key) return '';
-  if (lang() !== 'ja') return `聽到 ${h.key.replace(/[<>]/g, '')}，就知道他在說什麼。`;
+  if (lang() !== 'ja') return `聽到 ${h.key.replace(/[<>]/g, '')}，就知道對方在說什麼。`;
   const strip = s => s.replace(/[<>、。？！\s]/g, ''), ws = h.t.split(/\s+/).filter(w => strip(w)), rs = h.r.split(' '), ks = h.key.split(/\s+/).map(strip).filter(Boolean);
   const i = ws.findIndex((_, a) => ks.every((k, j) => strip(ws[a + j] || '') === k));
   const r = i < 0 ? '' : rs.slice(i, i + ks.length).join(' ').replace(/[,.?!]/g, '');
-  return `聽到 ${r || plain('ja', h.key)}，就知道他在說什麼。`;
+  return `聽到 ${r || plain('ja', h.key)}，就知道對方在說什麼。`;
 }
 export function hearSteps(l) {
   const out = [];
@@ -87,17 +87,17 @@ export function reviewStep(id) {
   }
   const l = d.by[no];
   if (!l) return null;
-  const dict = { ...d.common, ...l.word };
+  const own = taught(999, l.word), dict = d.common;
   if (type === 's') {
     const sk = l.say[key];
     if (!sk) return null;
     const it = my().item[id] || {}, used = it.u || [], known = knownSet(), S = sk.s.map((s, i) => ({ s, i })), seen = S.slice().sort((a, b) => size(a.s) - size(b.s)).slice(0, 5);
-    seen.forEach(x => chips(lang(), x.s, taught(), dict).forEach(c => known.add(c.k)));
-    const left = S.filter(x => !used.includes(x.i)), x = shuffle(left.length ? left : S)[0], nu = chips(lang(), x.s, taught(), dict).filter(c => !known.has(c.k)).map(c => c.k);
-    return { ...x.s, k: 'recall', rid: id, dict, use: x.i, left: left.length, ...(nu.length ? { hint: 1, show: nu, tag: '換一塊，自己講講看' } : {}) };
+    seen.forEach(x => chips(lang(), x.s, own, dict).forEach(c => known.add(c.k)));
+    const left = S.filter(x => !used.includes(x.i)), x = shuffle(left.length ? left : S)[0], nu = chips(lang(), x.s, own, dict).filter(c => !known.has(c.k)).map(c => c.k);
+    return { ...x.s, k: 'recall', rid: id, own, dict, use: x.i, left: left.length, ...(nu.length ? { hint: 1, show: nu, tag: '換一塊，自己講講看' } : {}) };
   }
   const t = l.sim.turns.find(x => x.id === key);
   if (!t || !t.npc.length) return null;
   const want = t.want.length ? shuffle(t.want)[0] : null, a = best(t, want);
-  return { k: 'talk', rid: id, dict, who: whoOf(l), tag: '他這樣問你，怎麼回？', open: l.scene, lines: [{ who: 'npc', ...shuffle(t.npc)[0] }, { who: 'me', ...a, cue: want ? want.zh : t.cue || a.zh }] };
+  return { k: 'talk', rid: id, own, dict, who: whoOf(l), tag: '對方這樣說，你怎麼回？', open: l.scene, lines: [{ who: 'npc', ...shuffle(t.npc)[0] }, { who: 'me', ...a, cue: want ? want.zh : t.cue || a.zh }] };
 }

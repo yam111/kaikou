@@ -1,0 +1,28 @@
+@no 11
+@title 進餐廳
+@pic fork-knife
+@can 我有訂位，我姓林，兩位。
+@who 帶位人員
+@voice us-f
+
+G 幾個人 | 進門先講幾位，講 for 加數字就好。 | just me=只有我一個; for two=兩位; for three=三位; for four=四位
+B A table | 一張桌子 | 
+J A table for two, please. | 兩位，麻煩你。 | table 是桌子，說的是「要一張兩人的桌子」。
+X A table for four, please. | 四位，麻煩你。
+B I have a reservation | 我有訂位 | reservation 是「訂位」。
+B under Lin | 用林這個姓 | under 後面接你訂位用的姓。
+J I have a reservation under Lin. | 我有訂位，姓林。
+W hi=嗨; how many=幾位; do you have a reservation=有訂位嗎; right this way=這邊請; it'll be about twenty minutes=大概要等二十分鐘; for two=兩位; perfect=好的
+L How many? | 請問幾位？ | many 是「多少」。
+L Do you have a reservation? | 有訂位嗎？ | reservation 是「訂位」，整句就是在問你有沒有訂位。
+L Right this way. | 這邊請。 | 對方要帶你去坐了，跟著走。
+L It'll be about twenty minutes. | 大概要等二十分鐘。 | minutes 是「分鐘」，這裡是說你大概要等多久。
+H Do you have a reservation? | 有訂位嗎？ | 請問幾位？ | 這邊請。
+H It'll be about twenty minutes. | 大概要等二十分鐘。 | 這邊請。 | 請問幾位？
+D 你跟朋友走進訂好位的餐廳。
+> Hi! Do you have a reservation? | 嗨！有訂位嗎？
+< Yes, I have a reservation under Lin. | 說有，報你的姓 | 有，我有訂位，姓林。
+> Perfect. For two? | 好的。兩位嗎？
+< Yes, for two. | 對，兩位 | 對，兩位。
+> Right this way. | 這邊請。
+< Thank you. | 跟對方道謝 | 謝謝。

@@ -1,0 +1,29 @@
+@no 2
+@title 好、不用了、謝謝
+@pic shopping-bag
+@can 不用了，謝謝。
+@who 店員
+@voice us-m
+
+B Yes, please | 好，麻煩你 | 店員問你要不要，要就講這句。
++ yes no
+B No, thanks | 不用了，謝謝 | 只講 no 有點兇，後面加 thanks 就客氣了。
+B Thank you | 謝謝 | 對誰講都可以。
+B That's all | 就這些 | 點完、買完了，店員問還要什麼，就講這句。
+J That's all, thank you. | 就這些，謝謝。
+W anything else=還要別的嗎; do you want=你要…嗎; a bag=一個袋子; would you like=你想要…嗎（客氣）; a receipt=收據; have a good day=祝你有美好的一天; here you go=來，給你
+L Anything else? | 還要別的嗎？ | else 是「別的」。
+L Do you want a bag? | 要袋子嗎？ | 聽到 bag 就是袋子。
+L Would you like a receipt? | 要收據嗎？ | receipt 的 p 不發音。
+H Do you want a bag? | 要袋子嗎？ | 要收據嗎？ | 還要別的嗎？
+H Would you like a receipt? | 要收據嗎？ | 要袋子嗎？ | 還要別的嗎？
+B You too | 你也是 | 對方祝你有美好的一天，就回這句。
+D 你在美國的雜貨店，把東西放到收銀台上。
+> Hi! Anything else? | 嗨！還要別的嗎？
+< That's all, thank you. | 跟對方說就這些
+> Do you want a bag? | 要袋子嗎？
+< No, thanks. | 你自己有帶袋子 | 不用了，謝謝。
+> Would you like a receipt? | 要收據嗎？
+< Yes, please. | 你要收據 | 好，麻煩你。
+> Here you go. Have a good day! | 來，給你。祝你有美好的一天！
+< Thank you. You too. | 道謝，也祝對方有美好的一天 | 謝謝，你也是。

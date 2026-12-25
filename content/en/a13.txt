@@ -1,0 +1,28 @@
+@no 13
+@title 聊喜歡什麼
+@pic heart
+@can 我喜歡音樂。你喜歡什麼音樂？
+@who 艾瑪
+@voice us-f
+
+B I like | 我喜歡 | 
+G 換成你喜歡的 | 先認得這幾個。 | music=音樂; movies=電影; games=遊戲; coffee=咖啡; cats=貓; dogs=狗
+J I like music. | 我喜歡音樂。
+X I like movies. | 我喜歡電影。
+X I like cats. | 我喜歡貓。
+B I love | 我超喜歡 | love 比 like 更喜歡，對東西也能用。
+X I love coffee. | 我超喜歡咖啡。
+B Do you like | 你喜歡 | 問別人喜不喜歡，開頭用這句。
+J Do you like music? | 你喜歡音樂嗎？
+B What kind of | 什麼樣的 | kind 是「種類」。
+J What kind of music do you like? | 你喜歡什麼樣的音樂？
+W yeah=對啊; me too=我也是; i like=我喜歡; pop=流行樂; me=我; oh=喔
+L Me too! | 我也是！ | 你說喜歡，對方也喜歡，就會講這句。
+D 你跟艾瑪一邊喝咖啡一邊聊天。
+> Do you like music? | 你喜歡音樂嗎？
+< Yes, I love music. | 你超喜歡 | 喜歡，我超喜歡音樂。
+> Me too! | 我也是！
+< What kind of music do you like? | 問對方喜歡哪一種
+> I like pop. Do you like movies? | 我喜歡流行樂。你喜歡電影嗎？
+< Yes, I like movies. | 你喜歡電影 | 喜歡，我喜歡電影。
+> Oh, nice! | 喔，不錯耶！

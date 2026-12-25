@@ -2,7 +2,7 @@
 #   python tools/zero.py lint [ja|en] [課…]      檢查
 #   python tools/zero.py show ja 1               把一課印成一步一步的樣子，念一遍用
 # 最重要的一條：要他開口講的每一塊，前面（這一課或更早）一定教過，不然就是錯。
-import glob, os, re, subprocess, sys
+import glob, os, re, subprocess, sys, unicodedata
 import course as C
 
 KAN = r'[%s0-9０-９A-Za-zＡ-Ｚａ-ｚ\-]+' % C.KANJI
@@ -11,6 +11,10 @@ HIRA = dict(zip('あいうえおかきくけこさしすせそたちつてとな
                 '安以宇衣於加幾久計己左之寸世曽太知川天止奈仁奴祢乃波比不部保末美武女毛也由与良利留礼呂和遠无'))
 KATA = dict(zip('アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン',
                 '阿伊宇江於加幾久介己散之須世曽多千川天止奈二奴祢乃八比不部保万三牟女毛也由與良利流礼呂和乎尓'))
+for c in 'つ':
+    HIRA[c] = ''
+for c in 'キケツトマユワン':
+    KATA[c] = ''        # 專家有好幾種說法的，不講（2026-12-25 對過維基百科「平仮名」「片仮名」的對照圖）
 SAY = {'こんにちは': 'こんにちわ', 'こんばんは': 'こんばんわ', 'は': 'わ', 'を': 'お', 'へ': 'え', 'では': 'でわ', 'それでは': 'それでわ', 'お名前は': 'おなまえわ'}
 
 
@@ -61,6 +65,12 @@ def beats(tok):
     return out
 
 
+def base(c):
+    """が → (か, ゛)、ぱ → (は, ゜)、か → (か, '')"""
+    n = unicodedata.normalize('NFD', c)
+    return (n[0], {'\u3099': '゛', '\u309a': '゜'}[n[1]]) if len(n) == 2 else (c, '')
+
+
 def en_key(t):
     return ' '.join(C.en_words(t))
 
@@ -109,9 +119,12 @@ def parse(path):
         elif tag == 'T':
             need(2, 4, '說明「T 標題 | 內文 | 例子 | 中文」')
             d['steps'].append({'k': 'tip', 'title': p[0], 'text': p[1], 't': p2(2), 'zh': p2(3), 'ln': ln})
-        elif tag in 'JX':
-            need(2, 3, '「%s 外語 | 中文 | 說明」' % tag)
-            d['steps'].append({'k': {'J': 'join', 'X': 'swap'}[tag], 't': p[0], 'zh': p[1], 'note': p2(2), 'ln': ln})
+        elif tag == 'J':
+            need(2, 3, '拼起來「J 外語 | 中文 | 說明」')
+            d['steps'].append({'k': 'join', 't': p[0], 'zh': p[1], 'note': p2(2), 'ln': ln})
+        elif tag == 'X':
+            need(2, 3, '換一塊「X 外語 | 中文 | 情境」')
+            d['steps'].append({'k': 'swap', 't': p[0], 'zh': p[1], 'cue': p2(2), 'ln': ln})
         elif tag == 'R':
             need(3, 3, '自己講「R 外語 | 中文 | 情境」')
             d['steps'].append({'k': 'recall', 't': p[0], 'zh': p[1], 'cue': p[2], 'ln': ln})
@@ -121,16 +134,17 @@ def parse(path):
         elif tag == 'H':
             need(4, 4, '聽聽看「H 外語 | 對的中文 | 錯的 | 錯的」')
             d['steps'].append({'k': 'quiz', 't': p[0], 'zh': p[1], 'opts': p[1:], 'ln': ln})
-        elif tag == 'G':
-            need(3, 3, '一組「G 標題 | 說明 | 外語=中文; …」')
+        elif tag in 'GF':                                                 # G 看完會考聽力，F 看看就好
+            need(3, 3, '一組「%s 標題 | 說明 | 外語=中文; …」' % tag)
             items = []
             for it in re.split(r'[;；]', p[2]):
                 if it.strip():
                     a, _, b = it.partition('=')
                     items.append({'t': a.strip(), 'zh': b.strip(), 'ln': ln})
-            d['steps'].append({'k': 'grid', 'title': p[0], 'text': p[1], 'items': items, 'ln': ln})
+            d['steps'].append({'k': 'grid', 'title': p[0], 'text': p[1], 'items': items, 'ln': ln, **({'free': 1} if tag == 'F' else {})})
         elif tag == 'K':
-            d['steps'].append({'k': 'kana', 'word': p[0], 'zh': p2(1), 'ln': ln})
+            need(1, 3, '認字「K 詞 | 中文 | 說明」')
+            d['steps'].append({'k': 'kana', 'word': p[0], 'zh': p2(1), 'note': p2(2), 'ln': ln})
         elif tag == 'D':
             talk = {'k': 'talk', 'open': p[0], 'lines': [], 'ln': ln}
             d['steps'].append(talk)
@@ -164,18 +178,27 @@ def sents(d):
                     yield x['who'], x
 
 
+def learn(lang, x, com, into):
+    """教了一塊：整塊記下來，日文裡面的每個詞也記（いくら です か → いくら、です、か）"""
+    into[key(lang, x['t'])] = x['zh']
+    ws = toks(lang, x['t']) if lang == 'ja' else []
+    for w in ws if len(ws) > 1 else []:
+        k = key(lang, w)
+        if k not in into:
+            into[k] = com.get(k) or (x['zh'] if w == ws[0] else '')
+
+
 def toks(lang, t):
     return [w for w in t.split() if C.PUNC.sub('', w)] if lang == 'ja' else C.en_words(t)
 
 
 def cover(lang, t, known):
-    """句子用已知的塊去蓋，回傳蓋不到的。英文從長的片語開始比。"""
-    if lang == 'ja':
-        return [w for w in toks(lang, t) if key(lang, w) not in known]
-    ws, i, left = toks(lang, t), 0, []
+    """句子用已知的塊去蓋，回傳蓋不到的。從長的開始比。"""
+    ja = lang == 'ja'
+    ws, i, left = [key(lang, w) for w in toks(lang, t)] if ja else toks(lang, t), 0, []
     while i < len(ws):
         for n in range(min(7, len(ws) - i), 0, -1):
-            if ' '.join(ws[i:i + n]) in known:
+            if ('' if ja else ' ').join(ws[i:i + n]) in known:
                 i += n
                 break
         else:
@@ -196,6 +219,7 @@ def lint(lang, ds=None):
     """照順序檢查整套：回傳 [(課, 錯, 提醒)]"""
     ds, out = ds or load(lang), []
     taught, gloss, com, zh_of, kana_done = {}, {}, {key(lang, k): v for k, v in C.common(lang).items()}, {}, set()
+    scene_toks = {key(lang, w) for f in glob.glob(os.path.join(C.ROOT, 'content', 'ja', '[0-9][0-9].txt')) for w in re.split(r'[\s|=;/]+', open(f, encoding='utf-8-sig').read())} if lang == 'ja' else set()      # 場合課文用過的斷詞，兩邊要一致
     for d in ds:
         err, warn = [], []
         E = lambda ln, m: err.append('第 %s 行：%s' % (ln, m) if ln else m)
@@ -208,7 +232,8 @@ def lint(lang, ds=None):
         seen_new = 0
         for s in d['steps']:
             if s['k'] == 'block':
-                taught[key(lang, s['t'])] = gloss[key(lang, s['t'])] = s['zh']
+                learn(lang, s, com, taught)
+                learn(lang, s, {**com, **gloss}, gloss)
                 seen_new += 1
             elif s['k'] == 'grid':
                 for x in s['items']:
@@ -233,12 +258,13 @@ def lint(lang, ds=None):
                     if not x['zh']:
                         E(x['ln'], '對話裡這句沒有中文，前面也沒教過整句：%s' % x['t'])
             if s['k'] == 'kana':
-                new = [c for c in dict.fromkeys(s['word']) if c in HIRA or c in KATA or c in 'がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ']
+                new = [c for c in dict.fromkeys(s['word']) if base(c)[0] in HIRA or base(c)[0] in KATA]
                 s['new'] = [c for c in new if c not in kana_done]
                 kana_done |= set(new)
                 if not s['new']:
                     W(s['ln'], '這個字裡沒有新的假名：%s' % s['word'])
-                if key(lang, s['word']) not in {C.PUNC.sub('', C.kana(k)) for k in taught} | {k for k in taught}:
+                w = re.sub('[をはがに]$', '', s['word']) if len(s['word']) > 2 else s['word']
+                if not any(w in C.PUNC.sub('', C.kana(k)) for k in {**taught, **gloss}):
                     W(s['ln'], '認字的這個詞沒教過：%s' % s['word'])
         if not any(s['k'] == 'talk' for s in d['steps']):
             E(0, '少了對話 D')
@@ -257,6 +283,10 @@ def lint(lang, ds=None):
                     W(x['ln'], '讀音跟辭典不同，再確認：%s 你寫「%s」辭典「%s」' % (C.plain(t), a, b))
             if not x.get('zh') and x.get('who') != 'me':
                 E(x['ln'], '少了中文：%s' % t)
+            if lang == 'ja' and scene_toks:
+                odd = [w for w in toks(lang, t) if key(lang, w) not in scene_toks and key(lang, w) not in com]
+                if odd:
+                    d.setdefault('odd', []).extend(odd)
             bad = C.SIMP & set(x.get('zh', '') + x.get('note', '') + x.get('cue', '') + x.get('text', ''))
             if bad:
                 W(x['ln'], '中文可能有簡體字：%s' % ''.join(sorted(bad)))
@@ -301,7 +331,7 @@ def strip(x, *more):
 def pack(lang, au, pics):
     """打包給 App：每一步加上聲音、羅馬拼音、拍子。au(句子, 聲音, 語速) → 聲音代號"""
     rs, _, _ = lint(lang)
-    out = []
+    out, com = [], {key(lang, k): v for k, v in C.common(lang).items()}
     for d, err, _ in rs:
         if err:
             print('✗ %s 有錯，跳過：%s' % (os.path.basename(d['path']), err[:3]))
@@ -309,7 +339,7 @@ def pack(lang, au, pics):
         a, b = ('f', 'm') if lang == 'ja' else ('us-f', 'us-m')
         v = d['voice']
         mine = b if v[-1:] == 'f' or v in ('of', 'us-f2') else a
-        steps, words = [], {key(lang, k): z for k, z in d['word'].items()}
+        steps, words, own = [], {}, {key(lang, k): z for k, z in d['word'].items()}
 
         def full(x, voices, rate=0):
             if lang == 'ja':
@@ -321,9 +351,9 @@ def pack(lang, au, pics):
             if k == 'ok':
                 continue
             if k == 'block':
-                words[key(lang, s['t'])] = s['zh']
+                learn(lang, s, com, words)
                 if lang == 'ja':
-                    s['m'] = [y for w in s['t'].split() for y in beats(w)]
+                    s['m'] = [beats(w) for w in s['t'].split()]
                 full(s, (a, b))
                 if s['pic']:
                     pics.add(s['pic'])
@@ -341,7 +371,7 @@ def pack(lang, au, pics):
                     full(x, (a, b))
                 strip(s)
             elif k == 'kana':
-                s['cs'] = [[c, HIRA.get(c) or KATA.get(c) or ''] for c in s.pop('new')]
+                s['cs'] = [[c, HIRA.get(c) or KATA.get(c) or '', *(base(c) if base(c)[1] else ())] for c in s.pop('new')]
                 strip(s)
             elif k == 'talk':
                 for x in s['lines']:
@@ -356,7 +386,7 @@ def pack(lang, au, pics):
                     s.pop(f)
             steps.append(s)
         pics.add(d['pic'])
-        out.append({'no': 100 + int(d['no']), 'title': d['title'], 'pic': d['pic'], 'can': d['can'], 'who': d['who'], 'steps': steps, 'word': words})
+        out.append({'no': 100 + int(d['no']), 'title': d['title'], 'pic': d['pic'], 'can': d['can'], 'who': d['who'], 'steps': steps, 'word': {**{k: v for k, v in words.items() if v}, **own}})
     return out
 
 
@@ -381,6 +411,8 @@ def main():
                     print('    ✗ ' + e)
                 for w in warn:
                     print('    ⚠ ' + w)
+                if d.get('odd') and 'odd' in args:
+                    print('    · 場合裡沒出現過的詞：' + '、'.join(dict.fromkeys(C.plain(w) for w in d['odd'])))
             print('%s：%d 課、教過 %d 塊' % (lang, len(rs), len(taught)))
             if lang == 'ja':
                 print('  還沒教到的平假名：' + ''.join(c for c in HIRA if c not in kd))

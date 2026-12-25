@@ -1,0 +1,24 @@
+@no 4
+@title 這個多少錢
+@pic tag
+@can 不好意思，這個多少錢？
+@who 店員
+@voice us-f
+
+B How much is | …多少錢 | how much 是「多少」。後面接東西。
+J How much is this? | 這個多少錢？
+B that | 那個 | 離你比較遠的，用 that。
+X How much is that? | 那個多少錢？ | 東西掛在牆上
+J Excuse me, how much is this? | 不好意思，這個多少錢？
+B OK | 好 | 
+B I'll take it | 我要這個 | 決定買了就講這句。
+J OK, I'll take it. | 好，我要這個。
+W it's=它是; twenty dollars=20 美元; great=太好了; do you want=你要…嗎; a bag=一個袋子; here you go=來，給你
+L It's twenty dollars. | 20 美元。 | dollars 是「美元」。數字下一課教。
+D 你在一家小店看到很喜歡的杯子，上面沒寫價錢。
+< Excuse me, how much is this? | 問對方這個多少錢
+> It's twenty dollars. | 20 美元。
+< OK, I'll take it. | 決定買了
+> Great! Do you want a bag? | 太好了！要袋子嗎？
+< Yes, please. | 你要袋子 | 好，麻煩你。
+> Here you go. | 來，給你。

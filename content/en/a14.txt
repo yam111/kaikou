@@ -1,0 +1,29 @@
+@no 14
+@title 想去哪裡、想吃什麼
+@pic compass
+@can 我想去海邊。我想吃披薩。
+@who 艾瑪
+@voice us-f
+
+B I want to | 我想 | want 是「想要」，後面接要做的事。
+B go to | 去 | 
+G 想去的地方 | 先認得這幾個。 | New York=紐約; the beach=海邊; the museum=博物館; the night market=夜市
+J I want to go to the beach. | 我想去海邊。
+X I want to go to New York. | 我想去紐約。
+B I want | 我想要 | 想要一樣東西，後面直接接就好，不用加 to。
+B pizza | 披薩 | 
+J I want pizza. | 我想吃披薩。 | 不用講「吃」，對方就懂。
+B try this | 試試這個 | 沒吃過、沒玩過的，都能用 try。
+X I want to try this. | 我想試試這個。
+T want to 會黏在一起 | 講快的時候，want to 聽起來像 wanna。自己慢慢講 want to 就好，聽得懂就行。
+W where=哪裡; do you want to=你想; go=去; what=什麼; eat=吃; tomorrow=明天; sounds good=聽起來不錯; let's go=我們走吧; let's=我們…吧; let's go together=我們一起去吧; i know=我知道; a good place=一個好地方
+L Where do you want to go? | 你想去哪裡？ | 前面是 where，就是問地方。
+L What do you want to eat? | 你想吃什麼？ | what 是「什麼」，整句就是問你想吃什麼。
+B Sounds good | 聽起來不錯 | 答應別人的提議，就講這句。
+D 晚上在旅館，艾瑪問你明天的計畫。
+> Where do you want to go tomorrow? | 你明天想去哪裡？
+< I want to go to the beach. | 你想去海邊
+> Oh, nice! What do you want to eat? | 喔，不錯耶！你想吃什麼？
+< I want pizza. | 你想吃披薩
+> I know a good place. Let's go together! | 我知道一個好地方，我們一起去吧！
+< Sounds good. | 答應對方 | 聽起來不錯。

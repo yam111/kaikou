@@ -87,7 +87,7 @@ view('part', (root, { no, p, more }) => {
   const l = C().by[no], lv = level(no), k = p === 'hear' ? -1 : +p.slice(1), sk = l.say[k], ps = partsOf(l), i = ps.findIndex(x => x.id === p), me = ps[i], nx = ps[i + 1];
   (async () => {
     root.classList.add('full', 'ls');
-    const c = { own: taught(), dict: { ...C().common, ...l.word }, who: whoOf(l) };
+    const c = { own: taught(999, l.word), dict: C().common, who: whoOf(l) };
     if (!more) {
       root.innerHTML = X + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一塊，就會講好幾句。`}</p>`, `<div class="stack"><button class="cta" data-a="go">開始</button></div>`);
       if (await choose(root) === null) return;

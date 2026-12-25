@@ -1,0 +1,27 @@
+@no 19
+@title 幾點開始、約幾點
+@pic clock
+@can 幾點開門？七點見。
+@who 櫃台
+@voice us-m
+
+G 幾點 | 時間前面加 at。整點直接講數字就好。 | at one=一點; at three=三點; at six thirty=六點半; at seven=七點; at nine=九點; at ten fifteen=十點十五分
+B What time | 幾點 | 
+B does it open | 開門 | 問一家店幾點開門，前面加 does it。
+J What time does it open? | 幾點開門？
+B does it close | 關門 | close 是「關」。
+X What time does it close? | 幾點關門？
+B does it start | 開始 | 電影、表演、比賽都用 start。
+X What time does it start? | 幾點開始？
+B See you | 到時候見 | 
+J See you at seven. | 七點見。
+X See you at nine. | 九點見。
+W it opens=它開門; it closes=它關門; it starts=它開始; in the morning=早上; at night=晚上; at eight=八點; tonight=今天晚上; the show=表演; enjoy=好好玩; from=從; to=到
+H It opens at nine in the morning. | 早上九點開門。 | 早上九點關門。 | 晚上九點開門。
+H It closes at eight tonight. | 今天晚上八點關門。 | 今天晚上八點開始。 | 今天晚上八點開門。
+D 旅館櫃台旁邊貼著今天晚上表演的海報，你想去看。
+< Excuse me, what time does it start? | 指著海報，問幾點開始 | 不好意思，幾點開始？
+> It starts at seven tonight. | 今天晚上七點開始。
+< Sorry, can you say that again? | 沒聽清楚，請對方再說一次 | 不好意思，可以再說一次嗎？
+> At seven. Enjoy the show! | 七點。好好看表演！
+< Got it. Thank you. | 這次懂了，跟對方道謝 | 知道了，謝謝。
