@@ -45,7 +45,7 @@ view('home', root => {
     <div class="earbar"${earBar() ? '' : ' hidden'}>${earBar()}</div>
     ${hero}
     ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>先複習 ${rv} 句</b><small>之前上過的，快忘了</small></span>${ico('next')}</button>` : ''}
-    <h2 class="sec">從零開始<i>${ends ? `上完 ${ends} 課` : ''}${can ? `，會講 ${can} 句` : `${zs.length} 課`}</i></h2>
+    <h2 class="sec">從零開始<i>${ends ? `上完 ${ends} 課` : ''}${can ? `<span class="cn">，會講 ${can} 句</span>` : `${zs.length} 課`}</i>${zs.length - ends > 2 ? '<button class="lk" data-check>先考一考</button>' : ''}</h2>
     <div class="path">${zs.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no - 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>
     <h2 class="sec">真的會遇到的場合<i>${d.levels.length} 個</i></h2>
     <p class="secp">上完「從零開始」再來最順。急著用也可以直接挑。</p>
@@ -54,6 +54,7 @@ view('home', root => {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.z) go('lesson', { no: +b.dataset.z });
+    else if (b.hasAttribute('data-check')) go('check');
     else if (b.dataset.no) go('level', { no: +b.dataset.no });
     else if (b.dataset.g) go('group', { i: +b.dataset.g });
     else if (b.dataset.tab) go(b.dataset.tab);

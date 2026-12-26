@@ -227,6 +227,8 @@ details summary::-webkit-details-marker{display:none}
 .row1 .pi{font-size:30px;color:var(--lamp)}.row1 span{flex:1}.row1 b{display:block;font-size:16.5px}.row1 small{color:var(--dim);font-size:14px}.row1>svg:last-child{color:var(--dim)}
 h2.sec{display:flex;align-items:baseline;gap:10px;font-size:18px;font-weight:700;margin:34px 0 8px}
 h2.sec i{font-style:normal;font-size:14px;font-weight:500;color:var(--dim)}
+h2.sec .lk{margin:-12px -14px -12px auto;color:var(--lamp);font-weight:600;flex:none;white-space:nowrap}
+@media (max-width:389px){h2.sec .cn{display:none}}
 .secp{color:var(--dim);font-size:15px;margin:-2px 0 14px}
 .path button{display:flex;align-items:center;gap:15px;width:100%;min-height:68px;padding:10px 0;border-bottom:1px solid var(--line)}
 .path button:last-child{border:0}
@@ -432,6 +434,9 @@ u{text-decoration:none}
 .gd.im .gc{padding:10px 6px 9px;align-content:end}
 .gd.im .ill{height:78px;gap:2px}.gd.im.n2 .ill{height:clamp(74px,12vh,104px)}
 .gd.im.pick .gc{min-height:0;padding:11px 8px 10px}.gd.im.pick .ill{height:clamp(66px,11.5vh,98px);margin-bottom:3px}.gd.im.pick .gc em{font-size:17px}
+/* 停一下：剛剛學的一列一列 */
+.list .rows{width:100%}.list .it{padding:9px 0}.list .it:last-child{border:0}.list .ln{text-align:left}.list .it .ln .fo{line-height:1.5}.list .slow{display:none}.list .ill.tiny{width:92px;height:74px}
+.path.rd div{display:flex;align-items:center;gap:15px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line)}.path.rd div:not(.ok) b{color:var(--dim);font-weight:500}.path.rd .now b{color:var(--text)!important;font-weight:600!important}
 @media (max-height:700px){.rated .mid .ill{height:84px}.gd.im .ill{height:60px}}
 @media (max-height:600px){.rated .mid .ill{display:none}}
 @media (prefers-reduced-motion:reduce){.ill *{animation:none!important}}

@@ -40,7 +40,7 @@ export const groupOf = name => GROUP[name];
 
 // 聲音開始放：同一個畫面的圖跟著動（動作的演一次、東西的晃一晃），放完停住。回傳「停」
 export function move(box) {
-  const el = (box.closest('.scr') || box).querySelector('.mid .ill');
+  const el = box.querySelector('.ill') || (box.closest('.scr') || box).querySelector('.mid .ill');
   if (!el) return () => {};
   el.classList.remove('go');
   void el.offsetWidth;

@@ -2,7 +2,7 @@
 import { st, my, star, addTalk } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, EAR, onEar } from './ear.js';
-import { esc, line, gloss, words, chips } from './text.js';
+import { esc, line, gloss, words, chips, chipsHtml } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
@@ -134,6 +134,8 @@ export function btns(x, id, more = '') {
   const r = reg(x), on = id && my().mine.includes(id);
   return `<span class="pb"><button data-play="${r}" aria-label="放聲音">${ico('play')}</button><button class="slow" data-slow="${r}" aria-label="放慢">慢</button>${id ? `<button class="st" data-star="${id}" aria-pressed="${on}" aria-label="收藏">${ico('star')}</button>` : ''}${more}</span>`;
 }
+// 一句一列：外語、圖、中文、放聲音
+export const item = (x, cs, art, more = '', id) => `<div class="it hl">${chipsHtml(cs)}<div class="itb">${art}<p>${esc(x.zh)}${more}</p>${btns(x, id)}</div></div>`;
 // 上課用的大按鈕：有寫字，看得懂是做什麼的
 export function hearBtns(x) { const r = reg(x); return `<div class="hb"><button data-play="${r}">${ico('play')}再聽一次</button><button data-slow="${r}">${ico('slow')}放慢聽</button></div>`; }
 export const lineOf = (x, o) => line(st().lang, x, o);

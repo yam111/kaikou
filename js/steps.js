@@ -1,5 +1,5 @@
 // 把課文變成一步一步：從零開始的課、每個場合的句型、聽懂對方、複習。走法在 lesson.js。
-import { C, sid, shuffle, taught } from './ui.js';
+import { C, sid, shuffle, taught, esc } from './ui.js';
 import { st, my } from './store.js';
 import { chips } from './text.js';
 import { plain } from './match.js';
@@ -32,7 +32,23 @@ export function zeroSteps(l) {
     }
     out.push(x);
   }
-  return out;
+  return half(out);
+}
+// 上到一半停一下：找最中間、剛好講完一句的地方，把前面學的列出來看一看、聽一聽
+const LONG = { block: 2, join: 4, swap: 2, recall: 2, listen: 1, quiz: 2, grid: 8, kana: 4, tip: 1, talk: 8 };
+function half(S) {
+  const len = s => s.free ? 1 : LONG[s.k], all = S.reduce((a, s) => a + len(s), 0);
+  let at = 0, best = 1, sum = 0;
+  S.forEach((s, i) => {
+    const off = Math.abs(sum / all - .5) + (s.k === 'tip' ? .1 : 0);
+    if (i && i < S.length - 2 && ['join', 'swap', 'recall'].includes(S[i - 1].k) && ['block', 'grid', 'listen', 'quiz', 'kana', 'tip'].includes(s.k) && off < best) { best = off; at = i; }
+    sum += len(s);
+  });
+  if (!at) return S;
+  const was = S.slice(0, at), say = was.filter(s => ['join', 'swap', 'recall'].includes(s.k)), one = was.filter(s => s.k === 'block');
+  const top = say.reduce((a, b) => b.t.length > a.t.length ? b : a);                       // 詞最多列四個，最後放目前最完整的那一句
+  const items = one.length ? [...one.slice(-4), ...(one.some(s => plain(lang(), s.t) === plain(lang(), top.t)) ? [] : [top])] : say.slice(-4);
+  return [...was, { k: 'pause', items }, ...S.slice(at)];
 }
 // 這一課他會講的句子（順序跟 z:課:第幾句 對得起來）：一句一句練過的，後面加上對話裡用到新東西的
 export function zeroSents(l) {
@@ -88,6 +104,38 @@ export function hearSteps(l) {
   }
   return out;
 }
+
+// ---- 先講舊的 ----
+// 每課開頭先講幾句之前學的（隔幾課再想一次，比當下多念幾次更記得住）：到期的先，再從前 1、2、4、8 課各挑一句，一共四句。
+// 挑哪一句：裡面有「教完之後就沒再講過」的那塊的先，再來是講過最少次的、最不準的、最長的
+export function oldZero(no, due) {
+  const d = C(), it = id => my().item[id] || {}, ks = (l, s) => chips(lang(), s, taught(l.no), d.dict).map(c => c.k), done = d.zero.filter(l => l.no !== no && my().lv[l.no]?.end), back = new Set(), got = [], said = new Set();
+  const take = (id, l, s) => { got.push(id); said.add(plain(lang(), s.t)); ks(l, s).forEach(k => back.add(k)); };
+  for (const l of done) zeroSents(l).forEach((s, i) => ks(l, s).forEach(k => { if (it(`z:${l.no}:${i}`).n || !(k in l.word)) back.add(k); }));
+  for (const id of due.filter(x => x[0] === 'z')) { const [, n, i] = id.split(':'), l = d.zby[n], s = l && zeroSents(l)[+i]; if (s && got.length < 3 && +n !== no && !said.has(plain(lang(), s.t))) take(id, l, s); }
+  for (const far of [1, 2, 4, 8, 1, 2, 4, 8]) {
+    const l = done.find(x => x.no === no - far);
+    if (got.length >= 4 || !l) continue;
+    const x = zeroSents(l).map((s, i) => ({ s, id: `z:${l.no}:${i}` })).filter(x => !said.has(plain(lang(), x.s.t))).map(x => ({ ...x, nu: ks(l, x.s).filter(k => !back.has(k)).length }))
+      .sort((a, b) => b.nu - a.nu || (it(a.id).n || 0) - (it(b.id).n || 0) || (it(a.id).p ?? 100) - (it(b.id).p ?? 100) || b.s.t.length - a.s.t.length)[0];
+    if (x) take(x.id, l, x.s);
+  }
+  return old(got);
+}
+// 場合也一樣：到期的先，再挑之前別的場合學的句型（剛學的、隔一個、隔三個），一共三句。複習句型本來就會換一個詞
+export function oldSay(no, due) {
+  const mine = id => { const [t, n] = id.split(':'); return t === 's' && +n !== no && C().by[n]; }, got = due.filter(mine).slice(0, 2);
+  const seen = Object.keys(my().item).filter(id => mine(id) && !got.includes(id)).reverse();
+  for (const i of [0, 1, 3]) if (got.length < 3 && seen[i]) got.push(seen[i]);
+  return old(got);
+}
+const old = ids => ids.map(reviewStep).filter(Boolean).map((s, i, all) => ({ ...s, old: true, tag: `先講之前學的　${i + 1}／${all.length}`, ...(i === all.length - 1 ? { go: '開始上新的' } : {}) }));
+
+// ---- 考一考：一課一句，會的那課就打勾 ----
+export const checkSteps = () => C().zero.filter(l => !my().lv[l.no]?.end).map(l => {
+  const S = zeroSents(l), i = S.reduce((a, s, j) => s.t.length > S[a].t.length ? j : a, 0);
+  return { ...S[i], k: 'check', cue: '', rid: `z:${l.no}:${i}`, own: taught(l.no), no: l.no, tag: `第 ${l.no - 100} 課：${esc(l.title)}` };
+});
 
 // ---- 複習 ----
 // 代號 → 一步。z:課:第幾句、s:場合:句型、t:場合:對方的哪一句
