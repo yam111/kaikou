@@ -359,6 +359,7 @@ h1.big{font-size:31px;line-height:1.35;text-wrap:balance}
 .todo .skip{color:var(--faint);font-weight:500;text-decoration:line-through}
 .tellbox .mn{gap:6px;flex-wrap:wrap}.tellbox .mn button{padding:0 10px}.tellbox .mn b{margin-right:2px}.tellbox .chat>.bub:last-child .mn b{display:inline}
 .tellbox .heard{padding-bottom:0}
+@media (max-height:600px){.todo{padding:8px 14px 9px}.todo small{margin-bottom:1px}.todo p{min-height:27px;font-size:16.5px}.todo i{width:22px;height:22px}.tellbox .heard:empty{display:none}.tellbox .foot{gap:8px}}
 /* 答案很長、螢幕很小的時候：答案自己捲，麥克風永遠看得到 */
 .talkbox .foot{flex:0 1 auto;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .talkbox .foot>*{flex:none}.talkbox .foot>.hintbox{flex:0 1 auto;min-height:74px;overflow-y:auto;overscroll-behavior:contain}
