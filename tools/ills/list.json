@@ -1,0 +1,1798 @@
+{
+ "allergyq": {
+  "k": "thing",
+  "d": "an order pad with a pen in the middle and, lying around it with clear gaps, one shrimp, one egg, two peanuts in the shell and one small milk bottle",
+  "r": []
+ },
+ "anime": {
+  "k": "thing",
+  "d": "an old television set on which a cartoon robot hero stretches one fist towards us",
+  "r": []
+ },
+ "askfavor": {
+  "k": "person",
+  "d": "YOU speak to a passer-by with one hand slightly raised, asking a small favour, polite and a little shy",
+  "r": [
+   "you"
+  ]
+ },
+ "askfrom": {
+  "k": "person",
+  "d": "SATO points at a globe on the table and looks at YOU with a question on her face",
+  "r": [
+   "you",
+   "sato"
+  ]
+ },
+ "askfrom_en": {
+  "k": "person",
+  "d": "EMMA points at a globe on the table and looks at YOU with a question on her face",
+  "r": [
+   "you",
+   "emma"
+  ]
+ },
+ "asktime": {
+  "k": "person",
+  "d": "YOU tap on your bare left wrist with the right index finger and look at someone questioningly",
+  "r": [
+   "you"
+  ]
+ },
+ "ate": {
+  "k": "person",
+  "d": "YOU lean back on a chair and pat your belly, in front of YOU a stack of empty plates",
+  "r": [
+   "you"
+  ]
+ },
+ "atm": {
+  "k": "thing",
+  "d": "close view of the front of a cash machine: a blank screen, a keypad of plain squares, and one hand pulling two banknotes out of the slot; only the hand, no person",
+  "r": []
+ },
+ "bagq": {
+  "k": "thing",
+  "d": "two hands of a shop clerk hold one empty plain plastic shopping bag open by its two handles towards us, ready to put something in; only the two hands and forearms, no face",
+  "r": []
+ },
+ "beach": {
+  "k": "thing",
+  "d": "a beach with a red parasol, a towel and blue waves",
+  "r": []
+ },
+ "beer": {
+  "k": "thing",
+  "d": "a big glass mug of draft beer: mustard beer, uncoloured foam running over the rim",
+  "r": []
+ },
+ "bento": {
+  "k": "thing",
+  "d": "a Japanese lunch box seen from above with the lid beside it: rice with a red pickled plum, a piece of grilled fish, rolled omelette in mustard, a few vegetables",
+  "r": []
+ },
+ "bento_bag": {
+  "k": "person",
+  "d": "the shop clerk from the reference picture (the same young man: same black hair, no cap, blue and white striped shirt, red apron) holds out a plastic bag with a warm, steaming lunch box in it to us with one hand, a friendly look",
+  "r": [
+   "s_konbini"
+  ]
+ },
+ "bookq": {
+  "k": "thing",
+  "d": "a thick open reservation book lying on a counter, its pages covered with plain scribbled lines, a hand with a pen running down the page looking for a name, a small desk bell next to it; only the hand, no face",
+  "r": []
+ },
+ "bothbow": {
+  "k": "act",
+  "d": "YOU (on the far left side of the panel) and SATO (on the far right side of the panel) greet each other for the first time. There is a wide empty gap between them, wide enough that their heads never come close to each other, not even when they bow; both are drawn small enough to leave that gap. 1: both stand upright and look at each other. 2: both start to bend forward a little. 3: both bow politely, only slightly from the hips, looking down, the gap between the heads is still clearly visible. 4: both upright again, smiling.",
+  "r": [
+   "you",
+   "sato"
+  ]
+ },
+ "bought": {
+  "k": "person",
+  "d": "YOU lift up two full shopping bags, one in each hand, pleased",
+  "r": [
+   "you"
+  ]
+ },
+ "bow": {
+  "k": "act",
+  "d": "YOU have just received a paper bag and thank with a bow. 1: standing upright holding the bag with both hands. 2: starting to bow. 3: a proper bow from the hips, face down. 4: coming up again, smiling.",
+  "r": [
+   "you"
+  ]
+ },
+ "bowl1": {
+  "k": "thing",
+  "d": "one small rice bowl in red with chopsticks lying across it, seen from the front",
+  "r": []
+ },
+ "burger": {
+  "k": "thing",
+  "d": "a hamburger standing slightly crooked: mustard bun, lettuce, a slice of tomato in red, the meat patty in solid black ink",
+  "r": []
+ },
+ "busstop": {
+  "k": "thing",
+  "d": "a bus stop with a round blank sign on a pole and a bench, a bus just arriving",
+  "r": []
+ },
+ "bye": {
+  "k": "person",
+  "d": "YOU and EMMA walk away from each other at a street corner and wave back",
+  "r": [
+   "you",
+   "emma"
+  ]
+ },
+ "cal_today": {
+  "k": "thing",
+  "d": "a small tear-off calendar block on a stand, the top page has one big red circle in the middle, a hand pointing at it",
+  "r": []
+ },
+ "cal_tomorrow": {
+  "k": "thing",
+  "d": "a small tear-off calendar block on a stand, two fingers lift the top page to peek at the next page underneath, which shows a small red circle",
+  "r": []
+ },
+ "cal_yesterday": {
+  "k": "thing",
+  "d": "a small tear-off calendar block on a stand, the page that was on top has just been torn off and is flying away to the left, crumpled",
+  "r": []
+ },
+ "cardpay": {
+  "k": "person",
+  "d": "a hand holds a mustard bank card over a small payment terminal that a shop clerk's hand holds out",
+  "r": []
+ },
+ "cast": {
+  "k": "scene",
+  "d": "a cast sheet: three people standing side by side with space between them, seen from the knees up, relaxed, each looking a slightly different way. LEFT = YOU: about 28, East Asian, short messy black hair, tomato red sweatshirt, a small backpack on one shoulder. MIDDLE = SATO: Japanese woman, 28, straight chin-length black bob, mustard cardigan over a white T-shirt, long skirt. RIGHT = EMMA: American woman, 27, long wavy hair drawn only as outline (light hair, not black) tied in a low ponytail, dusty blue denim shirt, jeans. For this picture all three colours may be used",
+  "r": []
+ },
+ "cat": {
+  "k": "thing",
+  "d": "a black cat sitting with its back to us and looking back over its shoulder",
+  "r": []
+ },
+ "charger": {
+  "k": "thing",
+  "d": "a smartphone lying on a table with an almost empty battery drawn on its screen (one small red bar left), next to it a loose charging cable with its plug",
+  "r": []
+ },
+ "chat": {
+  "k": "person",
+  "d": "YOU and a woman of about 35 at the next cafe table have turned their chairs to each other and talk, both laughing",
+  "r": [
+   "you"
+  ]
+ },
+ "check": {
+  "k": "thing",
+  "d": "a restaurant bill on a small black tray with a pen and a wrapped mint",
+  "r": []
+ },
+ "cheese": {
+  "k": "thing",
+  "d": "a wedge of yellow cheese with holes and two thin slices cut from it",
+  "r": []
+ },
+ "chef": {
+  "k": "person",
+  "d": "a cook in a white jacket tosses vegetables in a frying pan",
+  "r": []
+ },
+ "chili": {
+  "k": "thing",
+  "d": "two shiny red chili peppers with green stalks, one of them cut open showing the seeds",
+  "r": []
+ },
+ "clock": {
+  "k": "thing",
+  "d": "a round wall clock seen exactly from the front, a perfect circle, with twelve short strokes for the hours and NO hands and NO numbers, a small red dot in the exact centre",
+  "r": []
+ },
+ "closing": {
+  "k": "person",
+  "d": "a shopkeeper pulls the metal shutter of the shop down, already more than half closed, moon in the sky",
+  "r": []
+ },
+ "coffee": {
+  "k": "thing",
+  "d": "one white mug of black coffee (the coffee itself is solid black ink) on a mustard saucer, two thin steam lines",
+  "r": []
+ },
+ "coin": {
+  "k": "thing",
+  "d": "one single large coin seen exactly from the front, a perfect circle with a second thin circle just inside the rim, the middle is a completely EMPTY cream area, a thin mustard ring at the edge",
+  "r": []
+ },
+ "coke": {
+  "k": "thing",
+  "d": "a tall glass of cola with ice cubes and a straw: the cola is solid black ink, the ice cubes are left uncoloured, the straw is red",
+  "r": []
+ },
+ "cold": {
+  "k": "person",
+  "d": "YOU wrapped in a thick mustard scarf up to the nose, shoulders pulled up, shivering, a small cloud of breath, snowflakes",
+  "r": [
+   "you"
+  ]
+ },
+ "cup1": {
+  "k": "thing",
+  "d": "one white cup with a blue stripe, seen from the front",
+  "r": []
+ },
+ "curry": {
+  "k": "thing",
+  "d": "a plate of Japanese curry rice: white rice on one side, mustard-brown curry with pieces of carrot and potato on the other, a spoon beside it",
+  "r": []
+ },
+ "cute": {
+  "k": "person",
+  "d": "two hands hold a tiny puppy with a big head, which looks up at us",
+  "r": []
+ },
+ "decline": {
+  "k": "person",
+  "d": "a cafe waitress of about 25 in an apron has to refuse something politely: shoulders pulled up a little, head tilted, an embarrassed smile with one eye closed, one hand at the back of her neck, the other hand held up flat in front of her chest",
+  "r": []
+ },
+ "designer": {
+  "k": "person",
+  "d": "a woman with a pencil in her bun draws on a tablet, colour cards in red and mustard are spread on the desk",
+  "r": []
+ },
+ "dog": {
+  "k": "thing",
+  "d": "a mustard-coloured shiba dog sitting, head tilted, tongue out",
+  "r": []
+ },
+ "dontget": {
+  "k": "act",
+  "d": "YOU do not understand. 1: looking straight ahead, a small scribble appears above the head. 2: the head tilts to the left, the scribble gets bigger. 3: the head tilts to the right, one hand scratches the back of the head. 4: both palms open to the sides, apologetic smile, big scribble above the head.",
+  "r": [
+   "you"
+  ]
+ },
+ "downstairs": {
+  "k": "person",
+  "d": "YOU walk down a staircase into an underground floor, a red arrow beside the stairs points down",
+  "r": [
+   "you"
+  ]
+ },
+ "doyouhave": {
+  "k": "person",
+  "d": "a shop clerk (a woman in an apron) bends down and searches in a low drawer behind the counter while YOU wait leaning on the counter",
+  "r": [
+   "you"
+  ]
+ },
+ "drink": {
+  "k": "thing",
+  "d": "a wine glass and a beer bottle standing side by side, the glass half full with red wine",
+  "r": []
+ },
+ "drinkq": {
+  "k": "person",
+  "d": "SATO holds a small sake bottle over the table, ready to pour, and looks at us with raised eyebrows as if she were asking; one small empty cup stands in front of us",
+  "r": [
+   "sato"
+  ]
+ },
+ "driver": {
+  "k": "person",
+  "d": "a taxi driver at the steering wheel seen through the open side window, elbow on the window frame, cap on",
+  "r": []
+ },
+ "eating": {
+  "k": "person",
+  "d": "YOU eat noodles from a bowl with chopsticks, cheeks full",
+  "r": [
+   "you"
+  ]
+ },
+ "elevator": {
+  "k": "thing",
+  "d": "a lift with its doors half open, a finger pressing the button beside it",
+  "r": []
+ },
+ "en1": {
+  "k": "scene",
+  "d": "a very busy burger restaurant: a man of about 21 with a paper cap behind the counter talks very fast (a few scribbled lines come out of his mouth) while he pushes a burger towards us; people queuing at the edge, a drinks machine",
+  "r": []
+ },
+ "en10": {
+  "k": "scene",
+  "d": "an American restaurant: a lively waitress of about 25 with a ponytail puts two glasses of water on our table and holds a notepad under her arm; two closed menus, a basket of bread",
+  "r": []
+ },
+ "en101": {
+  "k": "scene",
+  "d": "an American diner: a waitress of about 40 in an apron with a coffee pot in her hand walks up to our seat at the counter; two round stools, a pie under a glass cover",
+  "r": []
+ },
+ "en102": {
+  "k": "scene",
+  "d": "the checkout of an American grocery store: a big man of about 35 with a beard and an apron pulls a carton of milk over the scanner; a paper bag with a loaf of bread, a conveyor belt with apples",
+  "r": []
+ },
+ "en103": {
+  "k": "scene",
+  "d": "a hotel front desk in America: a woman of about 30 with curly light hair and a blazer holds out a key card and points towards the lifts with the other hand, talking fast (a few scribbled lines come out of her mouth); a computer screen, a bowl of sweets",
+  "r": []
+ },
+ "en104": {
+  "k": "scene",
+  "d": "a small gift shop: a woman of about 50 with glasses on a chain unpacks a mug from a cardboard box and looks up at us; shelves with mugs, a snow globe",
+  "r": []
+ },
+ "en105": {
+  "k": "scene",
+  "d": "the till of an American convenience store: a man of about 25 with a baseball cap leans on the counter next to the till; a hot dog roller, a coffee machine, a wrapped sandwich on the counter",
+  "r": []
+ },
+ "en106": {
+  "k": "scene",
+  "d": "a shopping mall: a man of about 45 with a child's pushchair has stopped and points towards an escalator; a bench, a big plant",
+  "r": []
+ },
+ "en107": {
+  "k": "scene",
+  "d": "a coffee shop: a young barista, a woman with light hair in a bun, dries a cup behind the counter and leans over to hear us; an espresso machine, a glass cover with muffins",
+  "r": []
+ },
+ "en108": {
+  "k": "scene",
+  "d": "the common room of a hostel in America: EMMA sits cross-legged on a sofa and waves hello; a backpack on the floor, a guitar leaning on the wall",
+  "r": [
+   "emma"
+  ]
+ },
+ "en109": {
+  "k": "scene",
+  "d": "EMMA sits on a sofa, leans forward with her elbows on her knees and asks something, a mug in her hands; a low table, a floor lamp",
+  "r": [
+   "emma"
+  ]
+ },
+ "en11": {
+  "k": "scene",
+  "d": "the checkout of an American drugstore: a woman of about 35 with long earrings scans a bag of crisps with a hand scanner and chats with us; a bottle of water, a card terminal, a shelf with bottles behind her. She is the only person in the picture; no customer, no other head or hand is visible",
+  "r": []
+ },
+ "en110": {
+  "k": "scene",
+  "d": "a fast food counter: a man of about 20 with a visor cap and a headset pushes a tray with fries towards us and asks something; a till, paper cups, blank picture boards above",
+  "r": []
+ },
+ "en111": {
+  "k": "scene",
+  "d": "the entrance of an American restaurant: a woman of about 28 in a black shirt stands at a host stand, menus under her arm, and runs a pen down a list; a table with a candle in the back",
+  "r": []
+ },
+ "en112": {
+  "k": "scene",
+  "d": "a small cafe: a man of about 30 with rolled-up sleeves and light hair pulls a chair back at a window table; a plant, a cat asleep on the window sill",
+  "r": []
+ },
+ "en113": {
+  "k": "scene",
+  "d": "EMMA sits opposite us at a cafe table, chin on one hand, listening, one earphone in her ear; two coffee cups, a cinnamon roll",
+  "r": [
+   "emma"
+  ]
+ },
+ "en114": {
+  "k": "scene",
+  "d": "a hostel dormitory in the evening: EMMA sits on the floor leaning against a bunk bed, a city map across her knees, and looks up at us; a small lamp, hiking boots",
+  "r": [
+   "emma"
+  ]
+ },
+ "en115": {
+  "k": "scene",
+  "d": "a hostel kitchen in the morning: EMMA eats cereal from a bowl standing at the counter and looks over at us; a toaster, a coffee pot",
+  "r": [
+   "emma"
+  ]
+ },
+ "en116": {
+  "k": "scene",
+  "d": "an American restaurant: a waiter of about 28 with a black apron leans down to our table with a notepad and listens; a ketchup bottle, a glass of water with ice",
+  "r": []
+ },
+ "en117": {
+  "k": "scene",
+  "d": "an American subway station: a man of about 35 with a bicycle helmet and a backpack stands at a big wall map made only of coloured lines, one finger on it, and turns to us; a bench",
+  "r": []
+ },
+ "en118": {
+  "k": "scene",
+  "d": "an American restaurant: a waitress of about 30 with light hair in a braid clears our table, three plates on one arm, and asks something; a candle, a glass",
+  "r": []
+ },
+ "en119": {
+  "k": "scene",
+  "d": "a hotel lobby: a man of about 40 with a moustache and a waistcoat leans over the front desk and points at a poster with a picture of a singer with a guitar (no writing); a bell",
+  "r": []
+ },
+ "en12": {
+  "k": "scene",
+  "d": "a corner coffee shop in the morning: a barista, a man of about 27 with a beanie and a beard, steams milk in a small jug and looks over to us; an espresso machine, paper cups",
+  "r": []
+ },
+ "en120": {
+  "k": "scene",
+  "d": "a street cafe in Los Angeles: a woman of about 35 with sunglasses pushed up into her light hair lowers her book at the next table and talks to us; a parasol, two palm trees",
+  "r": []
+ },
+ "en13": {
+  "k": "scene",
+  "d": "an American restaurant at night: a lively waitress of about 25 with a ponytail lays a small tray with a bill on our table; two empty plates, a candle",
+  "r": []
+ },
+ "en14": {
+  "k": "scene",
+  "d": "a huge American supermarket: a man of about 55 with a shop vest on a small ladder puts cans on a shelf and turns around to us; a shopping cart",
+  "r": []
+ },
+ "en15": {
+  "k": "scene",
+  "d": "a gift shop at the seaside: a friendly woman of about 55 with grey hair in a bun holds a handmade mug by its handle and shows it to us; shelves with mugs, a small wooden sailing boat",
+  "r": []
+ },
+ "en16": {
+  "k": "scene",
+  "d": "a clothes shop: a woman of about 25 with an armful of clothes hangers nods towards a fitting room; a clothes rail, a mirror",
+  "r": []
+ },
+ "en17": {
+  "k": "scene",
+  "d": "a street crossing in an American city: a man of about 45 with a dog on a lead waits at a traffic light and points down the street; a fire hydrant",
+  "r": []
+ },
+ "en18": {
+  "k": "scene",
+  "d": "outside an airport: a taxi driver, a man of about 55 with a flat cap, leans out of the window of his mustard taxi and calls to us; our big suitcase, a street lamp",
+  "r": []
+ },
+ "en19": {
+  "k": "scene",
+  "d": "a subway platform: a woman of about 35 with a coat, a bag and a paper cup looks up from her smartphone and nods towards the arriving train; a pillar, a bench",
+  "r": []
+ },
+ "en2": {
+  "k": "scene",
+  "d": "a housewares store: a woman of about 45 in a shop vest looks at the picture on a smartphone that a hand holds out to her and scratches her head; shelves with bowls, a broom, a lamp",
+  "r": []
+ },
+ "en20": {
+  "k": "scene",
+  "d": "a railway ticket window in America: a woman of about 55 with glasses behind the glass pushes two blank tickets through the slot; a rope for the queue, a clock",
+  "r": []
+ },
+ "en21": {
+  "k": "scene",
+  "d": "the lobby of an American hotel at night: a man of about 30 in a blazer types on a computer behind the counter and smiles at us sideways; two suitcases in front of the counter, a lamp",
+  "r": []
+ },
+ "en22": {
+  "k": "scene",
+  "d": "a hotel front desk in the morning: a woman of about 45 with dark curly hair puts a numbered-less tag on our suitcase and writes something down; a bell, a luggage trolley",
+  "r": []
+ },
+ "en23": {
+  "k": "scene",
+  "d": "a hotel room at night: the telephone receiver is lifted from the bedside table; in a bubble above it a lively woman of about 25 with a headset sits at a desk with a notepad; a bed, a small lamp",
+  "r": []
+ },
+ "en24": {
+  "k": "scene",
+  "d": "an airport passport counter in America: a stern man of about 45 in a dark uniform with short sleeves holds our passport and looks straight at us; a fingerprint scanner, a glass pane",
+  "r": []
+ },
+ "en25": {
+  "k": "scene",
+  "d": "the front desk of a walk-in clinic: a nurse, a woman of about 55 in blue scrubs, hands us a clipboard with a pen and looks kind; two chairs, a plant",
+  "r": []
+ },
+ "en26": {
+  "k": "scene",
+  "d": "a pharmacy in America: a pharmacist, a man of about 45 in a white coat, holds up a small pill bottle and counts something on his fingers; shelves with bottles, a counter",
+  "r": []
+ },
+ "en27": {
+  "k": "scene",
+  "d": "a living room: a man of about 35 with a dish towel over his shoulder holds a smartphone with a flower case to his ear, looks around for someone; a sofa, a door",
+  "r": []
+ },
+ "en28": {
+  "k": "scene",
+  "d": "a pavement in front of a cafe: a lively woman of about 25 with a big scarf and light hair has already taken two steps, turns back to us and waves to come along; a cafe parasol, a bicycle",
+  "r": []
+ },
+ "en29": {
+  "k": "scene",
+  "d": "a house party: a woman of about 26 with long dark curly hair sits on the armrest of a sofa and leans towards us, curious, a cup in her hand; a record player, a plant",
+  "r": []
+ },
+ "en3": {
+  "k": "scene",
+  "d": "a full cafe: a woman of about 35 with short curly hair and a laptop takes her bag off the empty chair next to her and looks up at us; a coffee cup, a window",
+  "r": []
+ },
+ "en30": {
+  "k": "scene",
+  "d": "an office kitchen: a man of about 35 with a lanyard and an empty mug stands in the doorway, mouth wide open in surprise; a coffee machine, a fridge",
+  "r": []
+ },
+ "en4": {
+  "k": "scene",
+  "d": "a barbecue party in a garden: a man of about 30 with a beard in a checked shirt turns a burger on the grill and reaches out his other hand to us; smoke, a string of lamps, a cooler box",
+  "r": []
+ },
+ "en5": {
+  "k": "scene",
+  "d": "a hotel breakfast room: a cheerful woman of about 55 with short grey hair, a plate in her hand, waits at a waffle maker and turns around to us; a jug of juice, a bowl of fruit",
+  "r": []
+ },
+ "en6": {
+  "k": "scene",
+  "d": "a bus stop in summer: an old man of about 68 with a straw hat sits on the bench, folds up his newspaper and points at a dark cloud; a bus stop pole",
+  "r": []
+ },
+ "en7": {
+  "k": "scene",
+  "d": "the lounge of a hostel: a woman of about 30 with light short hair sits next to us on a sofa and looks with big eyes at a smartphone we hold out; a cushion, a bowl of crisps",
+  "r": []
+ },
+ "en8": {
+  "k": "scene",
+  "d": "the front door of an American house in the evening: a man of about 40 with an oven glove on one hand opens the door wide and invites us in; a porch lamp, a pumpkin on the step",
+  "r": []
+ },
+ "en9": {
+  "k": "scene",
+  "d": "the entrance of a crowded restaurant: a man of about 25 in a black shirt holds a tablet and counts people with his pen; a few waiting people, a small bench",
+  "r": []
+ },
+ "engineer": {
+  "k": "person",
+  "d": "a person with glasses at a desk with two screens full of short plain lines, one hand on the keyboard, the other holding a mug",
+  "r": []
+ },
+ "evening": {
+  "k": "thing",
+  "d": "a big low red sun between two houses, long shadows, two crows flying home",
+  "r": []
+ },
+ "excuse": {
+  "k": "act",
+  "d": "YOU sit at a restaurant table (only the table edge is visible) and call the waiter. 1: both hands on the table, looking to the side. 2: the right hand half raised. 3: the right hand is up beside the head, palm forward, mouth open. 4: hand still up, a small polite nod.",
+  "r": [
+   "you"
+  ]
+ },
+ "exit": {
+  "k": "thing",
+  "d": "the end of an underground passage with stairs going up into daylight, one person walking up and out; above the stairs a blank mustard sign with only a black arrow pointing up",
+  "r": []
+ },
+ "firework": {
+  "k": "act",
+  "d": "fireworks above a river, seen past the backs of two heads at the bottom of the panel. 1: a single thin line rises into the empty sky. 2: a small burst of lines. 3: a very big round burst of red and mustard lines. 4: the lines fall and break up into dots.",
+  "r": []
+ },
+ "forhere": {
+  "k": "thing",
+  "d": "a tray on a table with a burger, fries and a glass, a chair pulled out in front of it",
+  "r": []
+ },
+ "from_start": {
+  "k": "person",
+  "d": "a long straight path drawn as a bar from left to right with a small red flag planted at its LEFT end; YOU, seen small and full body, take the first step at the left end",
+  "r": [
+   "you"
+  ]
+ },
+ "frontdesk": {
+  "k": "thing",
+  "d": "a hotel front desk seen from the side: a counter with a small bell, a key card on a leaflet and a computer screen",
+  "r": []
+ },
+ "fujisan": {
+  "k": "thing",
+  "d": "Mount Fuji with a snowy top, a lake in front of it and one cherry branch in the corner",
+  "r": []
+ },
+ "fun": {
+  "k": "person",
+  "d": "YOU and SATO sit in the front seat of a roller coaster, arms up, hair flying, mouths open",
+  "r": [
+   "you",
+   "sato"
+  ]
+ },
+ "games": {
+  "k": "thing",
+  "d": "two hands holding a game controller, thumbs on the buttons",
+  "r": []
+ },
+ "giveme": {
+  "k": "person",
+  "d": "YOU hold out both open palms and a shop clerk's hands put a small box into them",
+  "r": [
+   "you"
+  ]
+ },
+ "goodbye_bow": {
+  "k": "person",
+  "d": "YOU stand at an open sliding door, one hand on the door, and bow goodbye",
+  "r": [
+   "you"
+  ]
+ },
+ "gotit": {
+  "k": "act",
+  "d": "YOU have understood. 1: listening. 2: eyebrows go up, mouth opens a little. 3: one hand makes the ring sign with thumb and index finger. 4: the same sign, a big nod, smile.",
+  "r": [
+   "you"
+  ]
+ },
+ "handmap": {
+  "k": "person",
+  "d": "a hand holds out a small piece of paper with a hand-drawn map on it: two streets, an arrow, a cross",
+  "r": []
+ },
+ "help": {
+  "k": "person",
+  "d": "YOU struggle with a big heavy suitcase on a staircase and a man grabs the other end to help",
+  "r": [
+   "you"
+  ]
+ },
+ "here": {
+  "k": "person",
+  "d": "YOU stand beside an empty chair at a window table and point down at the seat",
+  "r": [
+   "you"
+  ]
+ },
+ "hereto": {
+  "k": "thing",
+  "d": "two hands hold up two things next to each other to choose from: on the left a tray with a burger and a drink, on the right a closed paper bag with a handle; only the hands and forearms, no face",
+  "r": []
+ },
+ "hi": {
+  "k": "person",
+  "d": "EMMA sits on a sofa with one leg tucked under and waves hello",
+  "r": [
+   "emma"
+  ]
+ },
+ "hokkaido": {
+  "k": "thing",
+  "d": "a wide snowy field with one bare tree, a small red-roofed house and a cow in a scarf",
+  "r": []
+ },
+ "hold": {
+  "k": "act",
+  "d": "YOU ask someone to wait a moment. 1: one hand searches in the shoulder bag. 2: the other hand comes up. 3: the palm is held up towards us, the other hand still in the bag. 4: palm up, now looking into the bag.",
+  "r": [
+   "you"
+  ]
+ },
+ "hot": {
+  "k": "person",
+  "d": "YOU stand in the blazing sun, sleeves rolled up, sweat drops, fanning yourself with a round paper fan",
+  "r": [
+   "you"
+  ]
+ },
+ "hotel": {
+  "k": "thing",
+  "d": "a medium-sized hotel building with an entrance canopy, a revolving door and a suitcase standing in front",
+  "r": []
+ },
+ "howabout": {
+  "k": "person",
+  "d": "YOU sit opposite EMMA and hold one open palm towards her, giving her the turn to talk",
+  "r": [
+   "you",
+   "emma"
+  ]
+ },
+ "howmanyq": {
+  "k": "person",
+  "d": "seen over the shoulder of a restaurant host whose raised hand with one pointing finger counts the guests: three guests (a man, a woman and YOU) have just come in through the door and look at us; of the host only the hand and forearm are visible",
+  "r": [
+   "you"
+  ]
+ },
+ "iam": {
+  "k": "person",
+  "d": "YOU put one hand flat on your own chest and introduce yourself, friendly",
+  "r": [
+   "you"
+  ]
+ },
+ "ice": {
+  "k": "thing",
+  "d": "a glass filled with big ice cubes, one ice cube lying next to it",
+  "r": []
+ },
+ "ihave_res": {
+  "k": "person",
+  "d": "a restaurant hostess with a thick reservation book runs her finger down the page while YOU stand in front of her desk",
+  "r": [
+   "you"
+  ]
+ },
+ "ikura": {
+  "k": "person",
+  "d": "YOU hold up a pottery cup and turn over its blank price tag, looking questioningly at a shop clerk half visible at the edge",
+  "r": [
+   "you"
+  ]
+ },
+ "isee": {
+  "k": "person",
+  "d": "YOU listen to someone, chin resting on one hand, nodding, a small open mouth",
+  "r": [
+   "you"
+  ]
+ },
+ "ja1": {
+  "k": "scene",
+  "d": "a crowded Japanese pub: a waitress of about 23 in a dark apron hurries towards us with three beer mugs in one hand, mouth open, calling out; two guests seen from behind, a paper lantern",
+  "r": []
+ },
+ "ja10": {
+  "k": "scene",
+  "d": "a Japanese pub: the landlady, about 55, sleeves tied up, leans on the counter with an order pad and laughs loudly; big plates with food on the counter, a sake bottle",
+  "r": []
+ },
+ "ja101": {
+  "k": "scene",
+  "d": "a small ramen shop seen from a seat at the counter: a woman of about 25 in a headscarf and an apron turns away from a steaming pot towards us, order pad in one hand, pen in the air, as if she has just heard us call; a stack of bowls, half of a short door curtain",
+  "r": []
+ },
+ "ja103": {
+  "k": "scene",
+  "d": "a hotel front desk in Japan: a woman of about 30 in a uniform jacket with a small neck scarf holds out a room key with one hand, with the other she points at a leaflet on the counter, talking fast (a few scribbled lines come out of her mouth); a small bell, a desk lamp",
+  "r": []
+ },
+ "ja104": {
+  "k": "scene",
+  "d": "a tiny pottery shop: a woman of about 40 in a canvas apron wipes a cup with a cloth and looks up; behind her two shelves with cups, bowls and a teapot",
+  "r": []
+ },
+ "ja105": {
+  "k": "scene",
+  "d": "the till of a souvenir shop in Japan: a man of about 45 in a short festival coat puts three flat boxes into a paper bag; a till, a lucky cat figure, a few hanging fans",
+  "r": []
+ },
+ "ja106": {
+  "k": "scene",
+  "d": "inside a Japanese railway station: a station attendant, a man of about 40 with cap and uniform, leans out beside the ticket gates and points to the side; two ticket gates, a clock on a pole",
+  "r": []
+ },
+ "ja107": {
+  "k": "scene",
+  "d": "a small family restaurant in Japan: a woman of about 50 in an apron and a headscarf puts a glass of water on our table; a row of blank paper strips on the wall, a chair, a soy sauce bottle",
+  "r": []
+ },
+ "ja108": {
+  "k": "scene",
+  "d": "the common room of a hostel at night: SATO is just sitting down on the other end of the sofa with a mug, turning towards us and nodding hello; a floor lamp, a low table with a guidebook",
+  "r": [
+   "sato"
+  ]
+ },
+ "ja109": {
+  "k": "scene",
+  "d": "SATO sits sideways on a sofa, legs tucked under, elbow on the backrest, telling something with one hand in the air; a floor lamp, a mug on a low table",
+  "r": [
+   "sato"
+  ]
+ },
+ "ja11": {
+  "k": "scene",
+  "d": "a convenience store till at night: a man of about 23 in a striped uniform scans a bottle of tea with a hand scanner; a queue of three people behind us is hinted at the edge, a bento on the counter",
+  "r": []
+ },
+ "ja110": {
+  "k": "scene",
+  "d": "a ramen shop: a man of about 30 with a towel tied around his head and a dark T-shirt stands at our table and writes on an order slip; two glasses of water, a chopstick box, a steaming pot in the back",
+  "r": []
+ },
+ "ja111": {
+  "k": "scene",
+  "d": "the entrance of a Japanese restaurant: a woman of about 35 in a simple kimono lifts the door curtain with one hand and looks at us, a reservation book under her arm; a sliding door, a round paper lantern, an umbrella stand",
+  "r": []
+ },
+ "ja112": {
+  "k": "scene",
+  "d": "a small cafe in Japan: a woman of about 25 in an apron carries a tray with a cup past a window table with one empty chair; a plant, a hanging lamp",
+  "r": []
+ },
+ "ja113": {
+  "k": "scene",
+  "d": "SATO sits opposite us at a small restaurant table, a dumpling between her chopsticks half way to the mouth, laughing; a plate of dumplings, two glasses, a small lamp above",
+  "r": [
+   "sato"
+  ]
+ },
+ "ja114": {
+  "k": "scene",
+  "d": "a tatami room at night: SATO, the woman from the reference picture with the straight chin-length black bob and fringe, wears a light striped cotton robe, kneels on a cushion at a low table with an unfolded map, one finger on it, and looks up at us with a smile; two tea cups, a round window with the moon",
+  "r": [
+   "sato"
+  ]
+ },
+ "ja115": {
+  "k": "scene",
+  "d": "the kitchen corner of a hostel in the evening: SATO pours hot water from a kettle into a mug and looks back over her shoulder at us; a small fridge, a shelf with cups",
+  "r": [
+   "sato"
+  ]
+ },
+ "ja116": {
+  "k": "scene",
+  "d": "a table in a Japanese pub: SATO holds a menu and raises one hand to order, next to her a man of about 30 with glasses lifts a beer mug; a plate of grilled skewers, a paper lantern",
+  "r": [
+   "sato"
+  ]
+ },
+ "ja117": {
+  "k": "scene",
+  "d": "a street corner in Japan: a man of about 50 with a shopping bag points down the street with his whole arm while he explains something; a bicycle, a round traffic mirror",
+  "r": []
+ },
+ "ja118": {
+  "k": "scene",
+  "d": "a small counter restaurant: the owner, a man of about 60 with a white cotton cap, leans on the counter with both forearms and chats, a grilled fish on a plate in front of him; a few bottles on a shelf",
+  "r": []
+ },
+ "ja119": {
+  "k": "scene",
+  "d": "the front desk of an old Japanese inn: a woman of about 50 in a kimono shows us a flyer with a picture of fireworks on it (no writing); a small bell, a vase with one branch",
+  "r": []
+ },
+ "ja12": {
+  "k": "scene",
+  "d": "the counter of a chain coffee shop: a man of about 21 with a green apron and a pen behind his ear holds up an empty paper cup and asks something; a coffee machine, a glass case with cakes",
+  "r": []
+ },
+ "ja120": {
+  "k": "scene",
+  "d": "a cafe in an old wooden house in Kyoto: a woman of about 35 at the next table, holding a tea bowl with both hands, has turned to us and says something; a lattice window with a maple branch outside",
+  "r": []
+ },
+ "ja13": {
+  "k": "scene",
+  "d": "the till of a Japanese pub: a woman of about 45 in a dark apron holds out a small money tray with both hands; a till, a jar of sweets, a door curtain",
+  "r": []
+ },
+ "ja14": {
+  "k": "scene",
+  "d": "an electronics store: a man of about 35 in a shop vest carries a big cardboard box and points up with one finger; high shelves full of boxes, an escalator",
+  "r": []
+ },
+ "ja15": {
+  "k": "scene",
+  "d": "a small shop on a slope: a slim man of about 62 with glasses and a knitted vest holds a tea cup in both hands and shows it to us; a shelf with cups, plates and chopsticks",
+  "r": []
+ },
+ "ja16": {
+  "k": "scene",
+  "d": "a clothes shop: a woman of about 30 with a measuring tape around her neck holds up a jacket on a hanger and compares it with us; a clothes rail, the curtain of a fitting room",
+  "r": []
+ },
+ "ja17": {
+  "k": "scene",
+  "d": "a shopping street at dusk: a woman of about 60 with a shopping trolley points around the corner and talks; a street lamp, a small shop front",
+  "r": []
+ },
+ "ja18": {
+  "k": "scene",
+  "d": "a Japanese taxi stand: the driver, a man of about 60 with a cap, white gloves and a dark waistcoat, lifts our big red suitcase into the open boot of a low black four-door sedan (body filled in solid black, clearly an ordinary taxi car, not a van); on the roof of the car a small blank oval lamp in mustard; a lamp post, a bit of hedge",
+  "r": []
+ },
+ "ja19": {
+  "k": "scene",
+  "d": "a platform in a Japanese station: a station attendant, a man of about 33 in uniform with a small flag, turns to us in front of a train with open doors; a platform clock",
+  "r": []
+ },
+ "ja2": {
+  "k": "scene",
+  "d": "a small shop for Japanese sweets: an old woman of about 65 in an apron holds out one sweet on a little plate over the counter; a glass case with round sweets, a wooden stool",
+  "r": []
+ },
+ "ja20": {
+  "k": "scene",
+  "d": "a ticket counter in a Japanese station: a woman of about 30 in uniform behind a glass window types on a screen and holds out two blank tickets; a rope for the queue",
+  "r": []
+ },
+ "ja21": {
+  "k": "scene",
+  "d": "the lobby of a business hotel in Japan: a woman of about 35 in a jacket behind the counter turns a registration card towards us and offers a pen; a suitcase in front of the counter, a potted plant",
+  "r": []
+ },
+ "ja22": {
+  "k": "scene",
+  "d": "a hotel front desk: a man of about 25 in a waistcoat ties a luggage tag onto a suitcase; two more suitcases, a wall clock",
+  "r": []
+ },
+ "ja23": {
+  "k": "scene",
+  "d": "a hotel room at night: the telephone receiver is lifted from the bedside table; in a bubble above it a friendly woman of about 35 with a headset sits at a desk and writes something down; a bed, a small lamp",
+  "r": []
+ },
+ "ja24": {
+  "k": "scene",
+  "d": "an airport passport counter: a stern man of about 55 in uniform with a stamp in his hand looks at an open passport and then at us; a glass pane, a small camera",
+  "r": []
+ },
+ "ja25": {
+  "k": "scene",
+  "d": "the consulting room of a small doctor's practice: a woman doctor of about 55 with a white coat and a stethoscope around her neck leans forward and listens; a stool, an examination couch",
+  "r": []
+ },
+ "ja26": {
+  "k": "scene",
+  "d": "a drugstore: a pharmacist, a man of about 45 in a white coat, holds two small medicine boxes next to each other and explains; shelves with little boxes and bottles",
+  "r": []
+ },
+ "ja27": {
+  "k": "scene",
+  "d": "a musical instrument shop: a lively woman of 28 with a high ponytail, telephone receiver between ear and shoulder, holds an acoustic guitar by its neck; two more guitars on the wall",
+  "r": []
+ },
+ "ja28": {
+  "k": "scene",
+  "d": "a man of 30 with a round face and a cap sits on a park bench, smartphone at his ear, laughing, a half-eaten bun in his other hand; a street lamp",
+  "r": []
+ },
+ "ja29": {
+  "k": "scene",
+  "d": "a party at a friend's flat: a woman of 27 with wavy black shoulder-length hair on a cushion on the floor turns to us with a glass in her hand and laughs; a low table with snacks, a string of paper flags",
+  "r": []
+ },
+ "ja3": {
+  "k": "scene",
+  "d": "inside a bullet train: an office worker of about 45, tie loosened, in the aisle seat next to us folds up his little table to let us pass; a window with Mount Fuji, a lunch box",
+  "r": []
+ },
+ "ja30": {
+  "k": "scene",
+  "d": "a cafe: a man of 30 with a round face and a cap leans far over the table towards us, eyes wide, both hands flat on the table; two iced coffees",
+  "r": []
+ },
+ "ja4": {
+  "k": "scene",
+  "d": "a hostel common room in the evening: SATO sits down next to us with a cup of tea and waves a little; a low table with cards, a floor lamp",
+  "r": [
+   "sato"
+  ]
+ },
+ "ja5": {
+  "k": "scene",
+  "d": "a free foot bath in a hot spring town: a man of about 55 with a towel around his neck and rolled-up trousers sits with both feet in the steaming water and turns to us; a wooden roof post, a pair of sandals",
+  "r": []
+ },
+ "ja6": {
+  "k": "scene",
+  "d": "in front of a shaved ice shop in summer: a sunburnt man of about 45 in a tank top pours water on the street from a bucket with a ladle and laughs; a bench, a glass bowl of shaved ice, a wind chime",
+  "r": []
+ },
+ "ja7": {
+  "k": "scene",
+  "d": "a cafe table: a lively woman of 28 with a high ponytail leans over to look at a smartphone lying on the table and points at it; two iced drinks, a cake",
+  "r": []
+ },
+ "ja8": {
+  "k": "scene",
+  "d": "the front door of a Japanese house: a woman of about 60 in an apron opens the door wide and invites us in with one hand; slippers put ready on the step, an umbrella stand",
+  "r": []
+ },
+ "ja9": {
+  "k": "scene",
+  "d": "the entrance of a full Japanese restaurant: a waitress of about 25 with a clipboard holds up two fingers and asks; three people waiting on chairs, a door curtain",
+  "r": []
+ },
+ "konbini": {
+  "k": "thing",
+  "d": "the front of a Japanese convenience store on a street corner at night with a striped band above the windows, one person walking out with a small bag",
+  "r": []
+ },
+ "kyoto": {
+  "k": "thing",
+  "d": "a stone path with a row of red shrine gates, one behind the other, going up some steps",
+  "r": []
+ },
+ "lastnight": {
+  "k": "thing",
+  "d": "a bed with a night lamp, the moon in the window",
+  "r": []
+ },
+ "letsgo": {
+  "k": "person",
+  "d": "SATO walks ahead with a tote bag, looks back over her shoulder and waves to come along",
+  "r": [
+   "sato"
+  ]
+ },
+ "like": {
+  "k": "person",
+  "d": "YOU crouch and scratch a black cat under the chin, both look content",
+  "r": [
+   "you"
+  ]
+ },
+ "lookfor": {
+  "k": "person",
+  "d": "YOU turn around in a station hall with a small backpack, one hand shading the eyes, looking for something; two dotted lines show the look going left and right",
+  "r": [
+   "you"
+  ]
+ },
+ "love": {
+  "k": "person",
+  "d": "YOU hug a very big fluffy dog with both arms, eyes closed, face pressed into its fur",
+  "r": [
+   "you"
+  ]
+ },
+ "mayi": {
+  "k": "person",
+  "d": "YOU hold one open palm towards an empty chair and look questioningly at a person sitting at the same table",
+  "r": [
+   "you"
+  ]
+ },
+ "meat": {
+  "k": "thing",
+  "d": "a thick raw steak with a bone on a board, red with white marbling",
+  "r": []
+ },
+ "meetup": {
+  "k": "person",
+  "d": "YOU and SATO meet under a street lamp, still a few steps apart, both raise a hand",
+  "r": [
+   "you",
+   "sato"
+  ]
+ },
+ "menu": {
+  "k": "thing",
+  "d": "an open restaurant menu held open on a table: three small drawings of dishes, a few plain lines beside each of them",
+  "r": []
+ },
+ "menubook": {
+  "k": "thing",
+  "d": "a closed restaurant menu booklet standing upright and slightly open, its front cover facing us; the cover is a large EMPTY cream area with only a thin red border line",
+  "r": []
+ },
+ "metoo": {
+  "k": "person",
+  "d": "YOU and SATO sit side by side, both raise one hand at the same time and laugh",
+  "r": [
+   "you",
+   "sato"
+  ]
+ },
+ "metoo_en": {
+  "k": "person",
+  "d": "YOU and EMMA both raise one hand at the same moment and laugh at each other",
+  "r": [
+   "you",
+   "emma"
+  ]
+ },
+ "morning": {
+  "k": "thing",
+  "d": "the sun coming up behind a row of house roofs, a rooster on one roof",
+  "r": []
+ },
+ "movie": {
+  "k": "thing",
+  "d": "a big box of popcorn and two blank cinema tickets, behind them the beam of a film projector",
+  "r": []
+ },
+ "museum": {
+  "k": "person",
+  "d": "a visitor with a bag looks up at a huge dinosaur skeleton in a museum",
+  "r": []
+ },
+ "music": {
+  "k": "thing",
+  "d": "a pair of large headphones and two music notes",
+  "r": []
+ },
+ "nameq": {
+  "k": "person",
+  "d": "EMMA has one hand on her own chest and holds the other open palm out towards us, eyebrows raised, waiting for an answer",
+  "r": [
+   "emma"
+  ]
+ },
+ "nearhere": {
+  "k": "person",
+  "d": "YOU stand on a street corner with a smartphone that shows a map pin and look around",
+  "r": [
+   "you"
+  ]
+ },
+ "newyork": {
+  "k": "thing",
+  "d": "the Statue of Liberty in front of a few skyscrapers",
+  "r": []
+ },
+ "nice": {
+  "k": "person",
+  "d": "SATO claps her hands softly in front of her chest, eyes closed in a smile",
+  "r": [
+   "sato"
+  ]
+ },
+ "night": {
+  "k": "thing",
+  "d": "the moon and a few stars above a row of house roofs with two lit windows",
+  "r": []
+ },
+ "nightmarket": {
+  "k": "person",
+  "d": "a night market stall under a string of round lamps, the stall owner hands over a grilled skewer",
+  "r": []
+ },
+ "nod": {
+  "k": "act",
+  "d": "YOU agree and nod. 1: head upright, listening. 2: head tilted down a little. 3: head down, eyes closed. 4: head up again, small smile.",
+  "r": [
+   "you"
+  ]
+ },
+ "nodrink": {
+  "k": "person",
+  "d": "YOU cover your glass with one flat hand while someone's hand wants to pour beer from a bottle",
+  "r": [
+   "you"
+  ]
+ },
+ "noeat": {
+  "k": "person",
+  "d": "YOU push a plate with a steak gently away with one hand, the other hand raised, a small apologetic smile",
+  "r": [
+   "you"
+  ]
+ },
+ "nohave": {
+  "k": "thing",
+  "d": "a shelf board that is completely EMPTY, and in front of it two open hands with the palms turned up, showing that there is nothing left; only the hands and forearms, no face",
+  "r": []
+ },
+ "nophoto": {
+  "k": "person",
+  "d": "YOU hold up a smartphone to take a picture; a flat open hand comes in from the side and politely covers the lens; YOU look surprised over the edge of the phone",
+  "r": [
+   "you"
+  ]
+ },
+ "note": {
+  "k": "thing",
+  "d": "one single banknote lying flat, seen straight from above, slightly wavy edges, a thin blue border line inside, the middle is one big completely EMPTY cream area, no portrait, no ornaments",
+  "r": []
+ },
+ "nothanks": {
+  "k": "act",
+  "d": "YOU politely turn something down the Japanese way. 1: listening, both arms down. 2: one hand comes up in front of the chest, palm turned sideways. 3: the raised hand is a little to the left. 4: the raised hand is a little to the right, head tilted slightly, small apologetic smile.",
+  "r": [
+   "you"
+  ]
+ },
+ "notyet": {
+  "k": "thing",
+  "d": "a full, completely untouched meal on a table: a plate with fried cutlet and cabbage and a bowl of rice, both still covered with cling film, chopsticks still in their closed paper sleeve; behind the table an empty chair pushed in; no person",
+  "r": []
+ },
+ "nurse": {
+  "k": "person",
+  "d": "a nurse, a woman in plain blue scrubs, wrapping a blood pressure cuff around a patient's arm",
+  "r": []
+ },
+ "officeworker": {
+  "k": "person",
+  "d": "a man in a suit with a tie blown over his shoulder and a briefcase, running to catch a train",
+  "r": []
+ },
+ "okinawa": {
+  "k": "thing",
+  "d": "a clay shisa lion on a stone wall, behind it the blue sea and one palm tree",
+  "r": []
+ },
+ "okonomiyaki": {
+  "k": "thing",
+  "d": "a round okonomiyaki pancake on an iron plate with zigzag lines of sauce and thin fish flakes on top, two small metal spatulas",
+  "r": []
+ },
+ "omiyage": {
+  "k": "thing",
+  "d": "a box of Japanese souvenir sweets, half unwrapped from its patterned paper, next to a paper carrier bag",
+  "r": []
+ },
+ "onemore": {
+  "k": "act",
+  "d": "YOU ask someone to say it once more. 1: listening, puzzled. 2: one hand goes up behind the ear. 3: hand cupped behind the ear, the index finger of the other hand raised. 4: the same, leaning in a little more, mouth open.",
+  "r": [
+   "you"
+  ]
+ },
+ "onion": {
+  "k": "thing",
+  "d": "a whole onion and half an onion with its rings",
+  "r": []
+ },
+ "onright": {
+  "k": "person",
+  "d": "seen from behind: YOU walk along a corridor; there is a door on the RIGHT side of the corridor and a big red arrow points at that door",
+  "r": [
+   "you"
+  ]
+ },
+ "onsen": {
+  "k": "thing",
+  "d": "an outdoor hot spring bath with rocks and steam, a person sitting in the water up to the shoulders with a folded towel on the head",
+  "r": []
+ },
+ "opening": {
+  "k": "person",
+  "d": "a shopkeeper pushes the metal shutter of the shop up over the head, morning sun behind",
+  "r": []
+ },
+ "order_en": {
+  "k": "person",
+  "d": "YOU lean on the counter of a coffee stand and order, one open hand pointing to the coffee machine; the barista listens",
+  "r": [
+   "you"
+  ]
+ },
+ "orderq": {
+  "k": "thing",
+  "d": "close view: a waiter's two hands, one holding a small completely EMPTY order pad, the other holding a pen in the air just above it, waiting; below them an open menu with three small drawings of dishes; no face",
+  "r": []
+ },
+ "osaka": {
+  "k": "thing",
+  "d": "Osaka Castle on its stone base with one pine tree",
+  "r": []
+ },
+ "overthere": {
+  "k": "person",
+  "d": "a man stretches out his whole arm and points at a small building far away on the horizon; YOU stand next to him and look there",
+  "r": [
+   "you"
+  ]
+ },
+ "palms": {
+  "k": "act",
+  "d": "YOU have finished eating, an empty bowl on the table. 1: hands on the table. 2: hands come together. 3: palms together in front of the chest, eyes closed. 4: the same with a small bow of the head.",
+  "r": [
+   "you"
+  ]
+ },
+ "pardon": {
+  "k": "person",
+  "d": "YOU lean forward with one hand cupped behind the ear, eyebrows raised, mouth slightly open",
+  "r": [
+   "you"
+  ]
+ },
+ "paytray": {
+  "k": "person",
+  "d": "a hand puts three plain banknotes (no numbers, no portraits) onto a small blue money tray on a counter",
+  "r": []
+ },
+ "people6": {
+  "k": "person",
+  "d": "six different people standing in one row, full body, all about the same height, wide clear gaps between them, nobody touches or overlaps another: a man with glasses, a woman with a bun, YOU, a tall man with a beard, a woman with a long skirt, an older man with a cap",
+  "r": [
+   "you"
+  ]
+ },
+ "phonepay": {
+  "k": "person",
+  "d": "a hand holds a smartphone over a small payment terminal on a counter, two small curved signal lines between them",
+  "r": []
+ },
+ "photo_us": {
+  "k": "person",
+  "d": "a passer-by holds up a smartphone and takes a picture of YOU and EMMA, who stand close together and smile",
+  "r": [
+   "you",
+   "emma"
+  ]
+ },
+ "pizza": {
+  "k": "thing",
+  "d": "a pizza seen from above with one slice being pulled out by a hand, long strings of cheese",
+  "r": []
+ },
+ "please": {
+  "k": "act",
+  "d": "YOU sit at a table and ask for something politely. 1: sitting upright, hands on the table. 2: head starts to go down. 3: a small bow, eyes closed. 4: head coming up again with a small smile.",
+  "r": [
+   "you"
+  ]
+ },
+ "point": {
+  "k": "act",
+  "d": "close view of a menu lying on a table with three small drawings of dishes in a row, and one hand. 1: the hand rests beside the menu. 2: the hand moves over the menu. 3: the index finger points at the middle dish. 4: the fingertip taps the middle dish.",
+  "r": []
+ },
+ "pretty": {
+  "k": "person",
+  "d": "SATO stands under a cherry tree in full bloom and looks up, petals falling",
+  "r": [
+   "sato"
+  ]
+ },
+ "ramen": {
+  "k": "thing",
+  "d": "one bowl of Japanese ramen seen from slightly above: noodles as a few flowing lines, mustard broth, two slices of pork, half a boiled egg, a few green onion rings, one sheet of nori in solid black, red bowl",
+  "r": []
+ },
+ "really": {
+  "k": "person",
+  "d": "EMMA is surprised: eyebrows up, both hands on her cheeks, mouth a small o",
+  "r": [
+   "emma"
+  ]
+ },
+ "receiptq": {
+  "k": "thing",
+  "d": "a hand holds a long blank strip of till receipt out to us that is still curling out of a small printer; only the hand and forearm, no face",
+  "r": []
+ },
+ "reserved": {
+  "k": "thing",
+  "d": "a restaurant table with a small blank folded card standing on it and two empty chairs, a hand just putting the card down",
+  "r": []
+ },
+ "s_konbini": {
+  "k": "scene",
+  "d": "the till of a Japanese convenience store at night: a young man of about 23 in a striped shop uniform is putting a bento box into the microwave behind the counter while looking back over his shoulder at us; on the counter a bottle of tea and a plastic bag, beside it a small glass case with fried snacks",
+  "r": []
+ },
+ "sake": {
+  "k": "thing",
+  "d": "a small white sake bottle and a little cup being filled from it",
+  "r": []
+ },
+ "sato": {
+  "k": "person",
+  "d": "SATO sits with a mug in both hands and smiles a little",
+  "r": [
+   "sato"
+  ]
+ },
+ "served_coffee": {
+  "k": "person",
+  "d": "the waitress from the reference picture (the same woman: same hair, same striped dress, same apron) puts a mug of black coffee down on the counter in front of us and smiles at us",
+  "r": [
+   "en101"
+  ]
+ },
+ "served_ramen": {
+  "k": "person",
+  "d": "the cook from the reference picture (a woman of about 25 with a blue headscarf and a red apron) leans over the counter and puts a steaming bowl of ramen down in front of us with both hands, looking at us with a small smile",
+  "r": [
+   "ja101"
+  ]
+ },
+ "shake": {
+  "k": "person",
+  "d": "YOU and EMMA shake hands, both leaning in a little",
+  "r": [
+   "you",
+   "emma"
+  ]
+ },
+ "shakehead": {
+  "k": "act",
+  "d": "YOU say no. 1: looking straight ahead. 2: the head is turned to the left. 3: the head is turned to the right. 4: looking straight ahead, one hand raised flat in front of the chest.",
+  "r": [
+   "you"
+  ]
+ },
+ "showme": {
+  "k": "person",
+  "d": "YOU point at a wristwatch inside a glass showcase, a shop clerk's hand reaches in from behind to take it out",
+  "r": [
+   "you"
+  ]
+ },
+ "sit": {
+  "k": "person",
+  "d": "YOU sit down on an empty chair at a window table, one hand on the backrest",
+  "r": [
+   "you"
+  ]
+ },
+ "slower": {
+  "k": "act",
+  "d": "YOU ask someone to speak slower. 1: listening, both hands in front of the chest, palms down. 2: both hands pat the air downwards. 3: hands up again a little. 4: hands down again, eyebrows raised, small smile.",
+  "r": [
+   "you"
+  ]
+ },
+ "slowly": {
+  "k": "person",
+  "d": "YOU ask someone to slow down: both hands in front of the chest, palms down, patting the air downwards, eyebrows raised, leaning in to listen; from the right edge a big tangled scribble (fast talk) comes towards the ear",
+  "r": []
+ },
+ "snap": {
+  "k": "act",
+  "d": "YOU take a picture of a piece of cake on a table with a smartphone. 1: phone held low. 2: phone raised in front of the face. 3: one finger taps the phone, a few short lines around the lens. 4: looking at the result, pleased.",
+  "r": [
+   "you"
+  ]
+ },
+ "soup_empty": {
+  "k": "thing",
+  "d": "an empty ramen bowl tilted so that we see the clean bottom, chopsticks laid across the rim, one last drop",
+  "r": []
+ },
+ "starting": {
+  "k": "person",
+  "d": "a theatre stage whose red curtain is just opening, in front of it the backs of a few heads",
+  "r": []
+ },
+ "station": {
+  "k": "thing",
+  "d": "a Japanese commuter train standing at a platform, front three-quarter view, one person with a bag waiting beside it",
+  "r": []
+ },
+ "straight": {
+  "k": "person",
+  "d": "seen from behind: YOU walk along a street between houses; a big red arrow lies on the ground in front of YOU and points straight ahead",
+  "r": [
+   "you"
+  ]
+ },
+ "student": {
+  "k": "person",
+  "d": "a young woman with a backpack and books under her arm, a pencil behind her ear",
+  "r": []
+ },
+ "subway_en": {
+  "k": "thing",
+  "d": "the entrance of an American subway station: stairs going down from the pavement, green railings and two round lamps",
+  "r": []
+ },
+ "sugar": {
+  "k": "thing",
+  "d": "a small open sugar jar with a spoon full of sugar, three sugar cubes next to it",
+  "r": []
+ },
+ "sureok": {
+  "k": "thing",
+  "d": "a small cafe table with one empty chair pulled out a little, and an open hand coming in from the side that offers us the chair, palm up; only the hand and forearm, no face",
+  "r": []
+ },
+ "sushi": {
+  "k": "thing",
+  "d": "two pieces of nigiri sushi on a small wooden board, one with red tuna and one with mustard-yellow omelette tied with a strip of solid black nori",
+  "r": []
+ },
+ "table": {
+  "k": "thing",
+  "d": "a small restaurant table set for two with two chairs, plates and folded napkins",
+  "r": []
+ },
+ "taipei": {
+  "k": "thing",
+  "d": "the Taipei 101 skyscraper above low houses, a small aeroplane flying away from it to the upper right",
+  "r": []
+ },
+ "taiwan_me": {
+  "k": "person",
+  "d": "YOU point at yourself with a thumb, with the other hand YOU hold up a luggage tag; behind YOU a suitcase",
+  "r": [
+   "you"
+  ]
+ },
+ "takeit": {
+  "k": "person",
+  "d": "YOU hand a cup over the counter to the shop clerk and nod, the wallet already in the other hand",
+  "r": [
+   "you"
+  ]
+ },
+ "tasteq": {
+  "k": "person",
+  "d": "the owner of a small counter restaurant, a man of about 60 with a white cotton cap, leans forward over the counter and watches hopefully, eyebrows raised, how YOU chew the first bite, chopsticks still in your hand",
+  "r": [
+   "you"
+  ]
+ },
+ "tasteq_en": {
+  "k": "person",
+  "d": "an American waitress of about 30 with light hair in a braid and an apron bends down to our table with her hands on her knees and asks with raised eyebrows; YOU sit with a full mouth in front of a half-eaten burger",
+  "r": [
+   "you"
+  ]
+ },
+ "teacher": {
+  "k": "person",
+  "d": "a teacher, a man of about 45, at a blackboard with a drawing of a triangle, pointing at it with a piece of chalk",
+  "r": []
+ },
+ "tellme": {
+  "k": "person",
+  "d": "YOU hold an unfolded map and look at an older man, who leans over it and points at a spot",
+  "r": [
+   "you"
+  ]
+ },
+ "tempura": {
+  "k": "thing",
+  "d": "two prawn tempura and a slice of pumpkin tempura leaning against each other on a small basket, a dish of dipping sauce",
+  "r": []
+ },
+ "thanks_en": {
+  "k": "person",
+  "d": "YOU take a paper bag over a counter and put the free hand on your chest, smiling",
+  "r": [
+   "you"
+  ]
+ },
+ "that_far": {
+  "k": "person",
+  "d": "YOU stand next to a shop clerk (a woman in an apron) and both look up at a cup standing far away on the highest shelf; YOU point up at it with a stretched arm",
+  "r": [
+   "you"
+  ]
+ },
+ "that_near": {
+  "k": "person",
+  "d": "YOU stand at a shop counter and point across it at a cup that the shop clerk (a woman in an apron) is holding in her own hands",
+  "r": [
+   "you"
+  ]
+ },
+ "thatallq": {
+  "k": "thing",
+  "d": "close view: a waiter's two hands, one holding a small order pad with five plain scribbled lines on it, the other pointing with a pen at the end of the last line; no face",
+  "r": []
+ },
+ "thatsall": {
+  "k": "person",
+  "d": "YOU close the menu and hand it back to a waiter whose arm reaches in from the edge",
+  "r": [
+   "you"
+  ]
+ },
+ "this_near": {
+  "k": "person",
+  "d": "YOU hold a cup in the left hand close to the body and point at it with the right index finger, looking at us",
+  "r": [
+   "you"
+  ]
+ },
+ "thisway": {
+  "k": "person",
+  "d": "a restaurant employee in an apron, seen from behind, two menus under one arm, walks ahead of us and shows with the other open hand the way to a free table by the window; the face is not visible",
+  "r": []
+ },
+ "thumbs": {
+  "k": "person",
+  "d": "EMMA gives a thumbs-up with a pleased nod",
+  "r": [
+   "emma"
+  ]
+ },
+ "together": {
+  "k": "person",
+  "d": "three wrapped things standing on a shop counter, a shop clerk's two hands frame all of them together with one big red loop drawn around the three things",
+  "r": []
+ },
+ "togo": {
+  "k": "thing",
+  "d": "a paper takeaway bag with folded top and a lidded paper cup",
+  "r": []
+ },
+ "toilet": {
+  "k": "thing",
+  "d": "a public washroom door in a tiled wall with the simple standing figures of a man and a woman on it",
+  "r": []
+ },
+ "tokyo": {
+  "k": "thing",
+  "d": "Tokyo Tower in red rising above a few plain office buildings",
+  "r": []
+ },
+ "toospicy": {
+  "k": "person",
+  "d": "YOU have bitten into a red chili pepper: tongue out, one hand fanning the open mouth, sweat drops",
+  "r": [
+   "you"
+  ]
+ },
+ "total": {
+  "k": "thing",
+  "d": "a hand turns a small card reader with a blank screen towards us on a shop counter, a full paper bag stands next to it; only the hand and forearm, no face",
+  "r": []
+ },
+ "travel": {
+  "k": "thing",
+  "d": "a well-used suitcase with a sun hat on top and a folded map sticking out of its side pocket",
+  "r": []
+ },
+ "tryfood": {
+  "k": "person",
+  "d": "YOU bring a spoon with something unknown to your mouth, one eye closed, curious",
+  "r": [
+   "you"
+  ]
+ },
+ "tryon": {
+  "k": "person",
+  "d": "YOU try on a blue jacket in front of a tall mirror, turning half around to see the back",
+  "r": [
+   "you"
+  ]
+ },
+ "tshirt": {
+  "k": "thing",
+  "d": "a red T-shirt on a clothes hanger",
+  "r": []
+ },
+ "turnright": {
+  "k": "person",
+  "d": "seen from behind: YOU come to a street corner; a big red arrow lies on the ground, goes a little ahead and then bends sharply to the RIGHT side of the picture",
+  "r": [
+   "you"
+  ]
+ },
+ "udon": {
+  "k": "thing",
+  "d": "a wide bowl of udon: very thick white noodles being lifted out of the bowl by chopsticks, clear broth, a slice of fish cake, a few green onion rings, blue bowl",
+  "r": []
+ },
+ "until_end": {
+  "k": "person",
+  "d": "a long straight path drawn as a bar from left to right with a small red flag planted at its RIGHT end; YOU, seen small and full body, arrive at the right end",
+  "r": [
+   "you"
+  ]
+ },
+ "upstairs": {
+  "k": "person",
+  "d": "YOU walk up a staircase to the floor above, a red arrow beside the stairs points up",
+  "r": [
+   "you"
+  ]
+ },
+ "waitq": {
+  "k": "person",
+  "d": "in front a hand taps on the wristwatch on the other forearm; behind it three people sit on a bench outside a restaurant and wait, one of them yawns",
+  "r": []
+ },
+ "wanteat": {
+  "k": "person",
+  "d": "YOU press both hands and your nose against a shop window behind which grilled skewers are turning, mouth slightly open",
+  "r": [
+   "you"
+  ]
+ },
+ "wantgo": {
+  "k": "person",
+  "d": "YOU lie on your stomach on a bed over an open guidebook with a picture of a mountain, one finger on the page, feet in the air, dreamy look",
+  "r": [
+   "you"
+  ]
+ },
+ "warmq": {
+  "k": "thing",
+  "d": "a hand holds a Japanese lunch box (rice with one red plum, grilled fish) right in front of an open microwave oven, about to put it in; only the hand and forearm, no face",
+  "r": []
+ },
+ "wasabi": {
+  "k": "thing",
+  "d": "a fresh wasabi root lying next to a small dish with a little heap of green wasabi paste on it, chopsticks picking up a bit of the paste",
+  "r": []
+ },
+ "went": {
+  "k": "person",
+  "d": "YOU hold out a smartphone and show SATO a photo of a temple on it",
+  "r": [
+   "you",
+   "sato"
+  ]
+ },
+ "went_en": {
+  "k": "person",
+  "d": "YOU hold out a smartphone and show EMMA a photo of a beach with waves on it",
+  "r": [
+   "you",
+   "emma"
+  ]
+ },
+ "whatisit": {
+  "k": "person",
+  "d": "YOU bend forward and point at a strange lumpy snack on a stick at a street stall, very curious, the seller's hands hold it out",
+  "r": [
+   "you"
+  ]
+ },
+ "whatjob": {
+  "k": "person",
+  "d": "SATO tilts her head and asks something; above her a thought bubble with a cook's hat, a stethoscope and a laptop in it",
+  "r": [
+   "sato"
+  ]
+ },
+ "whatjob_en": {
+  "k": "person",
+  "d": "EMMA tilts her head and asks something; above her a thought bubble with a cook's hat, a stethoscope and a laptop in it",
+  "r": [
+   "emma"
+  ]
+ },
+ "wifi": {
+  "k": "thing",
+  "d": "close view of one hand holding up a smartphone; above the phone the three curved lines of a wireless signal in red; only the hand and the phone, no person",
+  "r": []
+ },
+ "wrapcup": {
+  "k": "person",
+  "d": "the shop owner from the reference picture (the same woman: same hair, same clothes, same apron) wraps a cup in paper on the counter with both hands",
+  "r": [
+   "ja104"
+  ]
+ },
+ "write": {
+  "k": "person",
+  "d": "a hand with a pen writes a few plain wavy lines on a small notepad that another hand holds",
+  "r": []
+ },
+ "yakiniku": {
+  "k": "thing",
+  "d": "slices of meat on a small round Japanese table grill, tongs turning over one slice, a little smoke",
+  "r": []
+ },
+ "yeshave": {
+  "k": "thing",
+  "d": "a clerk's hand takes one small box out of a shelf on which three more boxes of the same kind stand, and holds it out to us; only the hand and forearm, no face",
+  "r": []
+ },
+ "yoroshiku": {
+  "k": "person",
+  "d": "YOU and SATO sit across a small low table; YOU bow a little with both hands on the thighs, SATO bows a little at the same moment, both with friendly faces",
+  "r": [
+   "you",
+   "sato"
+  ]
+ },
+ "youtoo": {
+  "k": "person",
+  "d": "YOU walk out of a shop door with a paper bag and wave back; the cashier behind the counter waves too",
+  "r": [
+   "you"
+  ]
+ },
+ "yum": {
+  "k": "person",
+  "d": "YOU with a spoon still in the mouth, eyes closed, the free hand on the cheek, delighted",
+  "r": [
+   "you"
+  ]
+ }
+}

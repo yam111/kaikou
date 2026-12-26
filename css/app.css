@@ -403,3 +403,35 @@ u{text-decoration:none}
 #sheet .mc{margin:0 auto 6px}
 .chk{min-height:132px;margin:10px 0 16px;display:grid;gap:9px;align-content:start}
 .chk p{display:flex;gap:10px;font-size:16px;line-height:1.55}.chk svg{width:21px;height:21px;flex:none;margin-top:2px;color:var(--dim)}.chk .y svg{color:var(--lamp)}.chk b{font:600 17px/1.5 var(--fo)}
+
+/* 插圖：沿著外形剪下來，直接放在深色底上。聲音一放就動，放完停在最看得懂的那一格 */
+.ill{display:flex;justify-content:center;align-items:center;gap:8px;flex:none;width:100%;height:clamp(104px,24vh,206px)}
+.ill img,.ill .fr,.ill .x{display:block;flex:0 1 auto;min-width:0;height:100%;width:auto;max-width:calc(100%/var(--c) - 6px);object-fit:contain;font-style:normal}
+.ill .fr{background-size:400% 100%;background-position:66.667% 0;background-repeat:no-repeat}
+.ill .x{position:relative}.ill .x img{max-width:100%}
+.ill .no{position:absolute;inset:9% 6%;width:88%;height:82%;stroke:#d9583d;stroke-width:8;stroke-linecap:round;fill:none}
+.ill.go .fr,.gc.on .ill .fr{animation:fr 1.7s step-end forwards}
+@keyframes fr{0%{background-position-x:0}15%{background-position-x:33.333%}29%{background-position-x:66.667%}50%{background-position-x:100%}67%{background-position-x:66.667%}83%{background-position-x:100%}100%{background-position-x:66.667%}}
+.ill.go img,.gc.on .ill img{animation:wig .44s step-end infinite}
+@keyframes wig{0%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg) translateY(-1px)}}
+.ill.sm{height:clamp(84px,15vh,124px)}
+.ill.pl{height:auto;aspect-ratio:var(--r);max-height:31vh}.ill.pl img{width:100%;max-width:100%}
+.scr .mid>.ill{flex:0 1 auto;min-height:54px}.scr .mid>.ill.pl{min-height:96px}
+.ill.ev{height:min(20vh,150px);margin-bottom:8px}
+.chat>.ill.pl{max-height:23vh}
+.ill.tiny{width:54px;height:48px;gap:0}
+.scn2 .ill.tiny{width:94px;height:66px;order:-1}.scn2 i{order:1}.scn2 span{order:0}.scn2 .kou{order:2}
+.pick2 .ill.tiny{width:62px;height:56px}
+.itb .ill+p{flex:1}
+.rated .ill{height:clamp(76px,14.5vh,126px)}
+.solo .ill{margin-bottom:4px}
+.hero>.ill.pl{margin:-8px 0 12px;max-height:min(27vh,216px)}
+.top .ill.pl{margin:-4px 0 14px;max-height:26vh}
+.grp .ill{height:62px;margin-bottom:7px}
+.none .ill{height:178px;margin-bottom:14px}
+.gd.im .gc{padding:10px 6px 9px;align-content:end}
+.gd.im .ill{height:78px;gap:2px}.gd.im.n2 .ill{height:clamp(74px,12vh,104px)}
+.gd.im.pick .gc{min-height:0;padding:11px 8px 10px}.gd.im.pick .ill{height:clamp(66px,11.5vh,98px);margin-bottom:3px}.gd.im.pick .gc em{font-size:17px}
+@media (max-height:700px){.rated .mid .ill{height:84px}.gd.im .ill{height:60px}}
+@media (max-height:600px){.rated .mid .ill{display:none}}
+@media (prefers-reduced-motion:reduce){.ill *{animation:none!important}}

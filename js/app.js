@@ -3,6 +3,7 @@ import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, can
 import { warm, EAR, log } from './ear.js';
 import { romaOf } from './match.js';
 import { points } from './rate.js';
+import { ill, sceneOf, groupOf } from './ill.js';
 import { st, my, save, flush, today, backup, restore } from './store.js';
 import { view, go, back, cur, whenShown, redraw, TABS } from './nav.js';
 import { dueItems } from './path.js';
@@ -10,12 +11,12 @@ import './stage.js';
 import './pocket.js';
 
 // ---------- 第一次打開：只問一件事 ----------
-const FIRST = { ja: '不好意思，拉麵，麻煩你', en: '不好意思，可以給我一杯咖啡嗎' };
+const FIRST = { ja: ['不好意思，拉麵，麻煩你', 'ramen'], en: ['不好意思，可以給我一杯咖啡嗎', 'coffee'] };
 view('hello', root => {
   root.classList.add('full', 'hello');
   root.innerHTML = `<div class="hi"><div class="kou"></div><h1>開口</h1><p>一句都不會也沒關係。<br>從第一句開始，學到能跟外國人講話。</p></div>
     <div class="pick2"><p class="q">先學哪一個？</p>
-      ${[['ja', '日文'], ['en', '英文']].map(([k, t]) => `<button data-l="${k}"><span><b>${t}</b><small>第一課就會講「${FIRST[k]}」</small></span>${ico('next')}</button>`).join('')}
+      ${[['ja', '日文'], ['en', '英文']].map(([k, t]) => `<button data-l="${k}">${ill(FIRST[k][1], 'tiny')}<span><b>${t}</b><small>第一課就會講「${FIRST[k][0]}」</small></span>${ico('next')}</button>`).join('')}
       <p class="fine">兩個都能學，之後隨時可以換。</p></div>`;
   root.onclick = async e => {
     const b = e.target.closest('[data-l]');
@@ -36,8 +37,8 @@ const GPIC = { 聽不懂怎麼辦: 'lifebuoy', 認識人: 'hand-waving', 吃喝:
 view('home', root => {
   const d = C(), z = nextZero(), zs = d.zero, ends = zs.filter(l => my().lv[l.no]?.end).length, nx = z ? null : d.by[nextNo()], rv = Math.min(dueItems().length, 12), can = Object.keys(my().item).filter(i => i[0] === 'z').length;
   const mid = z && my().lv[z.no]?.at > 1;
-  const hero = z ? `<section class="hero"><div class="pic">${pic(z.pic)}</div><small>${ends ? '接著上' : '從這裡開始'}　第 ${z.no - 100} 課</small><h2>${esc(z.title)}</h2><p>學會講「${esc(z.can)}」</p><button class="cta" data-z="${z.no}">${mid ? '接著上次上' : '開始上課'}</button></section>`
-    : nx ? `<section class="hero"><div class="pic">${pic('storefront')}</div><small>下一個場合</small><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p><button class="cta" data-no="${nx.no}">開始</button></section>` : '';
+  const hero = z ? `<section class="hero">${ill(sceneOf(st().lang, z.no), 'pl')}<small>${ends ? '接著上' : '從這裡開始'}　第 ${z.no - 100} 課</small><h2>${esc(z.title)}</h2><p>學會講「${esc(z.can)}」</p><button class="cta" data-z="${z.no}">${mid ? '接著上次上' : '開始上課'}</button></section>`
+    : nx ? `<section class="hero">${ill(sceneOf(st().lang, nx.no), 'pl')}<small>下一個場合</small><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p><button class="cta" data-no="${nx.no}">開始</button></section>` : '';
   root.innerHTML = `<header class="hd"><h1 class="logo">開<i class="kou" role="img" aria-label="口"></i></h1>
       <div class="seg"><button data-lang="ja" aria-pressed="${st().lang === 'ja'}">日文</button><button data-lang="en" aria-pressed="${st().lang === 'en'}">英文</button></div>
       <button class="ic" data-set-open aria-label="設定">${ico('gear')}</button></header>
@@ -48,7 +49,7 @@ view('home', root => {
     <div class="path">${zs.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no - 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>
     <h2 class="sec">真的會遇到的場合<i>${d.levels.length} 個</i></h2>
     <p class="secp">上完「從零開始」再來最順。急著用也可以直接挑。</p>
-    <div class="grp">${d.groups.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}">${pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
+    <div class="grp">${d.groups.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
   root.onclick = async e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -62,7 +63,7 @@ view('home', root => {
 view('group', (root, { i }) => {
   const g = C().groups[i];
   root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>${esc(g.name)}</h1><span class="ic"></span></div>
-    <div class="path scn2">${g.nos.map(n => C().by[n]).filter(Boolean).map(l => `<button data-no="${l.no}" class="${state(l.no) === 'on' ? 'ok' : state(l.no) === 'half' ? 'now' : ''}"><i>${state(l.no) === 'on' ? ico('ok') : ''}</i><span><b>${esc(l.title)}</b><small>${esc(l.goal)}</small></span>${lit(l.no) ? '<em class="kou on"></em>' : ''}</button>`).join('')}</div>`;
+    <div class="path scn2">${g.nos.map(n => C().by[n]).filter(Boolean).map(l => `<button data-no="${l.no}" class="${state(l.no) === 'on' ? 'ok' : state(l.no) === 'half' ? 'now' : ''}"><i>${state(l.no) === 'on' ? ico('ok') : ''}</i><span><b>${esc(l.title)}</b><small>${esc(l.goal)}</small></span>${ill(sceneOf(st().lang, l.no), 'tiny')}${lit(l.no) ? '<em class="kou on"></em>' : ''}</button>`).join('')}</div>`;
   root.onclick = e => { const b = e.target.closest('[data-no]'); if (b) go('level', { no: +b.dataset.no }); };
 });
 

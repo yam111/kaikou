@@ -8,6 +8,7 @@ import { plan, run, three } from './sim.js';
 import { whoOf } from './steps.js';
 import { romaOf, plain, hasName, NEAR } from './match.js';
 import { mini } from './rate.js';
+import { ill, sceneOf } from './ill.js';
 
 view('sim', (root, { no }) => {
   const l = C().by[no], lang = st().lang, lv = level(no), who = whoOf(l), own = taught(999, l.word), dict = C().common;
@@ -18,7 +19,7 @@ view('sim', (root, { no }) => {
   root.classList.add('full', 'ls');
   const hidden = !st().set.sub;                                            // 挑戰：看不到對方說的字
   root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><div class="bar"><i></i></div><button class="eye" aria-pressed="${hidden}">${hidden ? '顯示字' : '藏起字'}</button></div>
-    <div class="box"><div class="scr in talkbox"><div class="tag">跟${esc(who)}真的講一次</div><div class="chat">${para('scene', l.sim.open)}</div><div class="foot"></div></div></div>`;
+    <div class="box"><div class="scr in talkbox"><div class="tag">跟${esc(who)}真的講一次</div><div class="chat">${ill(sceneOf(lang, no), 'pl')}${para('scene', l.sim.open)}</div><div class="foot"></div></div></div>`;
   const d = $('.talkbox', root), chat = $('.chat', d), foot = $('.foot', d), bar = $('.bar i', root), eye = $('.eye', root);
   root.classList.toggle('hide', hidden);
   eye.onclick = () => { st().set.sub = !st().set.sub; save(); const h = !st().set.sub; root.classList.toggle('hide', h); eye.setAttribute('aria-pressed', h); eye.textContent = h ? '顯示字' : '藏起字'; if (!h) peeked = true; };

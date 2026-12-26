@@ -18,7 +18,7 @@
 ```
 @no 1                         ← 第幾課
 @title 跟店員點東西             ← 上完能做什麼事
-@pic bowl-food                ← 圖（tools/pics.py 裡有的名字）
+@pic bowl-food                ← 沒有插圖時才用的小圖示（tools/pics.py 裡有的名字）
 @can 不好意思，拉麵，麻煩你。    ← 這課學會的那句，中文
 @win 成功！拉麵點到了            ← 對話講完那一刻出現的字
 @who 店員                      ← 對方是誰
@@ -49,6 +49,10 @@ W 外語=中文; …                      對方的話裡沒教過的詞，補�
 
 日文漢字後面都要標讀音：`お願[ねが]いします`，詞和詞中間空一格，羅馬拼音是程式照讀音轉的。
 
+## 圖
+
+寫在 `content/ILL.txt`，不寫在課文裡。每一課要有一張現場（`== scene`），每個看得到的詞、每句對方的問話要有一張圖。沒有圖比放不相干的圖好，但不能是忘了放：`node test/ills.mjs ja` 會列出哪幾句沒有。怎麼加新圖看 `README.md` 的「插圖」。
+
 ## 改完要跑
 
 ```
@@ -58,6 +62,7 @@ python tools/check.py show zero           要是「有人說錯 0 句，還沒�
 python tools/course.py build              打包
 python tools/tts.py                       補聲音
 python tools/tts_check.py ja              聽一次有沒有念錯
+node test/ills.mjs ja                     看每一句配到哪張圖
 python tools/asr_check.py ja zero         真的聲音丟給語音辨識，再用 test/asr_zero.mjs 看判斷準不準
 python test/walk.py ja 101                扮成第一次用的人把那一課走完，看總覽圖
 ```

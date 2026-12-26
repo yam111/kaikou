@@ -5,6 +5,7 @@ import { view, go, back } from './nav.js';
 import { chips, chipsHtml, zh } from './text.js';
 import { runSteps } from './lesson.js';
 import { tone } from './rate.js';
+import { ill, illOf, sceneOf } from './ill.js';
 import { zeroSteps, zeroSents, frameSteps, hearSteps, reviewStep, partsOf, whoOf, hearOf } from './steps.js';
 
 const L = () => st().lang, NAME = () => L() === 'ja' ? '日文' : '英文';
@@ -19,11 +20,11 @@ export function dueItems() { return due().filter(id => { const [t, no] = id.spli
 view('lesson', (root, { no }) => {
   const l = C().zby[no], lv = level(no), n = no - 100, own = taught(no);
   let pts = new Map();                                                   // 這次每一句念得多準
-  const sayBtn = x => `<div class="it hl">${chipsHtml(chips(L(), x, own, C().dict))}<div class="itb"><p>${esc(x.zh)}${pt(pts.get(x.t))}</p>${btns(x)}</div></div>`;
+  const sayBtn = x => { const cs = chips(L(), x, own, C().dict); return `<div class="it hl">${chipsHtml(cs)}<div class="itb">${ill(illOf(L(), cs, { t: x.t, no }), 'tiny')}<p>${esc(x.zh)}${pt(pts.get(x.t))}</p>${btns(x)}</div></div>`; };
   (async () => {
     root.classList.add('full', 'ls');
     const mid = lv.at > 1 && !lv.end;
-    root.innerHTML = X + page(`第 ${n} 課`, `<div class="pic big">${pic(l.pic)}</div><h1 class="big">${esc(l.title)}</h1><p class="can"><small>上完這課，你會用${NAME()}講</small>${zh(`「${l.can}」`)}</p>`,
+    root.innerHTML = X + page(`第 ${n} 課`, `${ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(l.title)}</h1><p class="can"><small>上完這課，你會用${NAME()}講</small>${zh(`「${l.can}」`)}</p>`,
       `<div class="stack"><button class="cta" data-a="go">${mid ? '接著上次上' : lv.end ? '再上一次' : '開始'}</button>${mid ? '<button class="lk" data-a="top">從頭上</button>' : lv.end ? '' : '<button class="lk" data-a="test">這課我會了，考考我就好</button>'}</div>`);
     const a = await choose(root);
     if (a === null) return;
@@ -41,7 +42,7 @@ view('lesson', (root, { no }) => {
     const from = a === 'top' || lv.end ? 0 : lv.at || 0;
     // 開頭先複習之前的：到期的挑三句
     const warm = from ? [] : dueItems().filter(id => id[0] === 'z').slice(0, 3).map(reviewStep).filter(Boolean).map(s => ({ ...s, tag: '先複習一下' }));
-    const c = { own, dict: C().dict, who: l.who, pic: l.pic, slow: true, first: no === 101 && !lv.end, from,
+    const c = { own, dict: C().dict, who: l.who, no, slow: true, first: no === 101 && !lv.end, from,
       at: i => { if (!lv.end && i > warm.length) { lv.at = i - warm.length; save(); } },
       done: (s, r) => { if (s.rid && !s.redo && s.k === 'recall' && my().item[s.rid]) grade(s.rid, r === 'ok' ? 2 : 0); } };
     if (await runSteps(root, [...warm, ...steps], c) === null) return;
@@ -64,7 +65,7 @@ view('lesson', (root, { no }) => {
   async function test() {
     const S = zeroSents(l).slice().sort((a, b) => b.t.length - a.t.length).slice(0, 3).map(s => ({ ...s, k: 'recall', tag: '不看提示，直接講', cue: '' }));
     let bad = 0;
-    const c = { own, dict: C().dict, done: (s, r) => { if (r === 'miss') bad++; } };
+    const c = { own, dict: C().dict, no, done: (s, r) => { if (r === 'miss') bad++; } };
     if (await runSteps(root, S, c) === null) return;
     pts = c.pts;
     if (!bad) return finish(true);
@@ -79,7 +80,7 @@ view('lesson', (root, { no }) => {
 view('level', (root, { no }) => {
   const l = C().by[no], v = my().lv[no] || {}, ps = partsOf(l), done = v.p || {}, nx = ps.find(p => !done[p.id]);
   const green = !C().zero.slice(0, 5).every(z => my().lv[z.no]?.end);
-  root.innerHTML = head('') + `<div class="top">${board(l, lit(no) ? 'lit' : state(no) ? 'half' : '')}<h1 class="ttl">${esc(l.title)}</h1><p class="scn">${zh(l.scene)}</p></div>
+  root.innerHTML = head('') + `<div class="top">${ill(sceneOf(L(), no), 'pl')}${board(l, lit(no) ? 'lit' : state(no) ? 'half' : '')}<h1 class="ttl">${esc(l.title)}</h1><p class="scn">${zh(l.scene)}</p></div>
     ${green ? '<p class="warn">這裡的句子比較長。第一次學的話，先上「從零開始」會順很多。</p>' : ''}
     <button class="cta" data-p="${(nx || ps[ps.length - 1]).id}">${nx ? `${Object.keys(done).length ? '接著上' : '開始'}：${esc(nx.title)}` : '再講一次'}</button>
     <div class="path">${ps.map((p, i) => `<button data-p="${p.id}" class="${done[p.id] ? 'ok' : p === nx ? 'now' : ''}"><i>${done[p.id] ? ico('ok') : i + 1}</i><span><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span></button>`).join('')}</div>
@@ -95,9 +96,10 @@ view('part', (root, { no, p, more }) => {
   const l = C().by[no], lv = level(no), k = p === 'hear' ? -1 : +p.slice(1), sk = l.say[k], ps = partsOf(l), i = ps.findIndex(x => x.id === p), me = ps[i], nx = ps[i + 1];
   (async () => {
     root.classList.add('full', 'ls');
-    const c = { own: taught(999, l.word), dict: C().common, who: k < 0 ? hearOf(l) : whoOf(l) };
+    const c = { own: taught(999, l.word), dict: C().common, no, noun: true, who: k < 0 ? hearOf(l) : whoOf(l) };
     if (!more) {
-      root.innerHTML = X + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>`, `<div class="stack"><button class="cta" data-a="go">開始</button></div>`);
+      const x = sk?.s[0], im = x && ill(illOf(L(), chips(L(), x, c.own, c.dict), { t: x.t, noun: true }));
+      root.innerHTML = X + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `${im || ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>`, `<div class="stack"><button class="cta" data-a="go">開始</button></div>`);
       if (await choose(root) === null) return;
     }
     const steps = k < 0 ? hearSteps(l) : frameSteps(l, k, more);
@@ -107,7 +109,7 @@ view('part', (root, { no, p, more }) => {
     save();
     const S = k < 0 ? [] : [...new Map(steps.filter(s => s.rid).map(s => [s.t, s])).values()], left = k < 0 || more ? 0 : Math.max(0, sk.s.length - 5);
     root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${hearOf(l)}說的話聽得懂了` : '這幾句會講了'}</h1>${c.pts.size ? `<p>${mean(c.pts).slice(1)}</p>` : ''}</div>
-      <div class="mine">${S.map(x => `<div class="it hl">${chipsHtml(chips(L(), x, c.own, c.dict))}<div class="itb"><p>${esc(x.zh)}${pt(c.pts.get(x.t))}</p>${btns(x, x.id)}</div></div>`).join('')}</div>
+      <div class="mine">${S.map(x => { const cs = chips(L(), x, c.own, c.dict); return `<div class="it hl">${chipsHtml(cs)}<div class="itb">${ill(illOf(L(), cs, { t: x.t, noun: true }), 'tiny')}<p>${esc(x.zh)}${pt(c.pts.get(x.t))}</p>${btns(x, x.id)}</div></div>`; }).join('')}</div>
       <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">接著上：${esc(nx.title)}</button>` : ''}${left ? `<button class="sub" data-a="more">再多學 ${left} 句</button>` : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     const a = await choose(root);
     if (a === 'next') go(nx.id === 'sim' ? 'sim' : 'part', { no, p: nx.id }, { replace: true });
@@ -121,11 +123,11 @@ view('review', root => {
   const ids = dueItems(), n = Math.min(ids.length, 12);
   if (!ids.length) {
     const next = Object.values(my().item).map(x => x.due).sort((a, b) => a - b)[0], d = next ? Math.max(1, Math.ceil((next - Date.now()) / 86400000)) : 0;
-    root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${pic('calendar-dots')}<b>${next ? '今天沒有要複習的' : '還沒有東西可以複習'}</b><p>${next ? `上過的句子，${d <= 1 ? '明天' : `${d} 天後`}會回來考你。` : `上完第 1 課，隔天這裡就會考你${NAME()}怎麼講。`}</p><button class="sub" data-go>去上課</button></div>`;
+    root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${ill('cal_tomorrow')}<b>${next ? '今天沒有要複習的' : '還沒有東西可以複習'}</b><p>${next ? `上過的句子，${d <= 1 ? '明天' : `${d} 天後`}會回來考你。` : `上完第 1 課，隔天這裡就會考你${NAME()}怎麼講。`}</p><button class="sub" data-go>去上課</button></div>`;
     $('[data-go]', root).onclick = () => go('home');
     return;
   }
-  root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${pic('calendar-dots')}<b>有 ${ids.length} 句快忘了</b><p>看中文，用${NAME()}講出來。講不出來可以看提示。</p><button class="cta" data-go>${ids.length > n ? `先複習 ${n} 句` : '開始複習'}</button></div>`;
+  root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${ill('cal_today')}<b>有 ${ids.length} 句快忘了</b><p>看中文，用${NAME()}講出來。講不出來可以看提示。</p><button class="cta" data-go>${ids.length > n ? `先複習 ${n} 句` : '開始複習'}</button></div>`;
   $('[data-go]', root).onclick = () => go('exam');
 });
 view('exam', root => {

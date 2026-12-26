@@ -45,6 +45,8 @@ ok('斷網後打開，看得到 %d 課' % p.locator('.path [data-z]').count(), p
 ok('斷網後放得出聲音', p.evaluate("async()=>{const u=await import('./js/ui.js');return await u.speak(u.C().zero[0].steps.find(s=>s.k==='block'))!==false}"))
 r = p.evaluate(hear)
 ok('斷網後聽得到講話 %s' % r, r[0] is not None and r[0] <= 3)
+p.evaluate("()=>kk.go('lesson',{no:101})"); p.wait_for_timeout(500); p.locator('[data-a=go]').click(); p.wait_for_timeout(900)
+ok('斷網後上過的課看得到圖', p.evaluate("()=>[...document.querySelectorAll('.ill img')].some(i=>i.naturalWidth>0)||!!document.querySelector('.ill .fr')"))
 p.evaluate("()=>kk.go('level',{no:11})"); p.wait_for_timeout(400)
 ok('斷網後場合頁打得開', p.locator('.path [data-p]').count() == 5)
 ok('作者名單頁', p.evaluate("()=>fetch('credits.html').then(r=>r.status)") == 200)

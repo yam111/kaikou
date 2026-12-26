@@ -19,8 +19,17 @@
 - `python tools/tts_check.py ja`、`en`：真的把每個聲音檔聽一次，找念錯的字。日文念錯的跑 `python tools/tts_check.py fix`，會自動試別的寫法、聽對了才寫進 `tools/tts_fix.json`，再重跑 build、tts。重音高低查不出來。
 - 「身邊的東西」：`content/ja/things_fix.json` 改錯字，再跑 `tools/things.py`（用 C:/tmp/lang_method/venv 的 python）。
 
+## 插圖
+- 哪一句配哪張圖：`content/ILL.txt`。改完跑 `python tools/ills.py`（原圖 → `img/*.webp`、`js/ills.js`），再跑 `node test/ills.mjs ja`、`en` 看每一句配到什麼。
+- 只放跟這句話的意思緊扣的：看得到的東西、動作、對方問話時手上在做什麼、那一課的現場。「和、很、什麼」、姓氏、數字不放圖，不拿不相干的圖裝飾（研究說裝飾圖會讓人學得比較差）。
+- 畫風固定：黑色簽字筆、最多兩個顏色、沒有背景。每一點都換成固定的六個顏色之一，沿著外形剪下來直接貼在深色底上，不要方框、漸層、發光。
+- 固定的人：學的人（黑短髮、紅上衣）、佐藤（鮑伯頭、黃外套）、艾瑪（淺色長髮、藍襯衫）。同一課裡的店員要長得一樣，男女要跟那一課的 `@voice` 一樣。
+- 加新圖：在 `tools/ills/list.json` 寫一段英文說明 → `python tools/ills/draw.py 名稱`（要有 Codex）→ `python tools/ills.py`。原圖在隔壁的 `kaikou-art/raw`，不進 git。
+- 動作是 2×2 四格，聲音一放就演一次，演完停在最看得懂的那格。
+
 ## 程式
 - `js/lesson.js`：上課的每一種步驟。`js/steps.js`：把場合的句子也排成一樣的步驟。`js/path.js`：首頁、怎麼上課、上完課。
+- `js/ill.js`：這一句配哪張圖、怎麼排、聲音一放就動。
 - `js/match.js`：判斷他講的對不對、漏了哪一塊（App 和課文檢查共用）。`js/sim.js`、`js/stage.js`：場合的對話怎麼走。`js/voice.js`：放聲音。
 - 聽他講話（全部在手機裡算，聲音不會傳出去）：
   - `js/mic.js`、`js/mic-tap.js`：開麥克風收音。`js/ear.js`：畫面叫它聽、它回答聽到什麼。`js/ear-work.js`：在背景下載模型、邊聽邊看他講完了沒。`js/hear.js`：聲音 → 文字，還有「這段聲音跟該講的那句差多少」。
@@ -45,6 +54,7 @@
 ## 來源
 - 例句：Tatoeba（CC BY 2.0 FR），作者名單在 `credits.html`。
 - 招牌字型：Google Fonts（SIL OFL 1.1），只保留用到的字；原檔放 `tools/fonts/`（不進 git）。
+- 插圖：用 AI 畫，再自己重新上色、剪裁。圖示：Phosphor Icons（MIT）。
 - 英文音標：CMU Pronouncing Dictionary（BSD）。
 - 語音辨識：日文 ReazonSpeech、英文 k2-fsa icefall（GigaSpeech），都是 Apache 2.0；ONNX Runtime Web（MIT）。
 - 發音準確度：用 Common Voice 17（CC0）、LibriSpeech 和 speechocean762（CC BY 4.0）的真人錄音訓練的小模型。

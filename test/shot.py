@@ -12,7 +12,11 @@ class H(http.server.SimpleHTTPRequestHandler):
 
 
 def serve():
-    s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT))
+    while True:
+        s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT))
+        if s.server_address[1] > 10100:                                    # 瀏覽器會擋一些小號碼（像 6665），抽到就換一個
+            break
+        s.server_close()
     s.daemon_threads = True
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s, 'http://127.0.0.1:%d/?nosw' % s.server_address[1]

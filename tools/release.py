@@ -9,7 +9,7 @@ for f in files:
     b = open(f, 'rb').read()
     h.update(f.encode() + (b if f.endswith(('.png', '.mp3')) else b.replace(b'\r\n', b'\n')))
 SW = """// 這個檔由 tools/release.py 產生，不要手改。
-// 程式和課文跟著版本走；聲音檔的檔名就是內容的指紋，抓過一次就一直留著，改版不用重抓。
+// 程式和課文跟著版本走；聲音和插圖的檔名就是內容的指紋，抓過一次就一直留著，改版不用重抓。
 const V = 'kk-%s', AUDIO = 'kk-audio';
 const SHELL = %s;
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (/\\/ear\\/.+\\.bin$/.test(u.pathname)) return;                        // 語音辨識的模型很大，ear-work.js 自己存（在 ear-1 那一格）
-  if (u.pathname.includes('/audio/')) {
+  if (/\\/(audio|img)\\//.test(u.pathname)) {
     e.respondWith(caches.open(AUDIO).then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;

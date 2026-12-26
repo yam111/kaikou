@@ -10,7 +10,7 @@ REV = (sys.argv + ['origin/master'])[1]
 
 
 def tree(name, rev=None):
-    """把一個版本放到暫存資料夾；聲音和語音辨識的模型都從專案裡拿"""
+    """把一個版本放到暫存資料夾；聲音、插圖和語音辨識的模型都從專案裡拿"""
     d = TMP + name
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
@@ -32,7 +32,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.json': 'application/json'}
 
     def translate_path(self, path):
-        self.directory = ROOT if '/audio/' in path or '/ear/' in path else now['d']
+        self.directory = ROOT if '/audio/' in path or '/ear/' in path or '/img/' in path else now['d']
         return super().translate_path(path)
 
     def end_headers(self):

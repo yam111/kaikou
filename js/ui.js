@@ -6,6 +6,7 @@ import { esc, line, gloss, words, chips } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
+import { move } from './ill.js';
 
 export const $ = (q, r = document) => r.querySelector(q);
 export const $$ = (q, r = document) => [...r.querySelectorAll(q)];
@@ -116,7 +117,11 @@ function follow(box) {
   return p => els.forEach((e, i) => { const on = p >= 0 && p <= 1.02 && p * end >= at[i][0] - .1 && p * end < at[i][1] + .1; if (on && long && !e.classList.contains('on')) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); e.classList.toggle('on', on); });
 }
 // o.v：用第幾個人的聲音（沒寫就隨機）；o.box：字要跟著亮的那一塊
-export const speak = (x, o = {}) => play(o.url || (o.v === undefined ? pickA(x) : url(x.a[o.v] || x.a[0])), { rate: (o.rate || 1) * st().set.rate, onLevel: o.onLevel, onProg: o.box ? follow(o.box) : null });
+export function speak(x, o = {}) {
+  const p = play(o.url || (o.v === undefined ? pickA(x) : url(x.a[o.v] || x.a[0])), { rate: (o.rate || 1) * st().set.rate, onLevel: o.onLevel, onProg: o.box ? follow(o.box) : null });
+  if (o.box) { const end = move(o.box); p.then(end, end); }                // 圖跟著聲音動
+  return p;
+}
 export { stop };
 
 // 句子旁邊的按鈕：放、慢放、收藏
