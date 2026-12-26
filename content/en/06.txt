@@ -72,7 +72,7 @@ Q 會不會下雨？
 # home *
 N So what's the weather like where you're from? | 你家鄉那邊天氣怎麼樣？ | -
 N So how's the weather back home? | 你家鄉天氣怎麼樣？ | -
-E Is it hot back home, too? | 你們那邊也很熱嗎？
+E Is it hot back home, too? Or does it rain a lot? | 你們那邊也很熱嗎？還是常下雨？
 W hotter 他問你家鄉的天氣，跟他說台灣更熱
 W rain 他問你家鄉的天氣，跟他說台灣很常下雨
 A rain | It rains a lot in Taiwan. | 台灣很常下雨。 | rain/raining/rainy/typhoon
