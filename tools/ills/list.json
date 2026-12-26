@@ -2039,5 +2039,235 @@
   "k": "place",
   "d": "a television on a shelf that shows a weather map of plain land with three big snowflakes, a snow shovel leaning on the wall, a pair of winter boots, two bottles of water and a loaf of bread on a table",
   "r": []
+ },
+ "s301": {
+  "k": "place",
+  "d": "the entrance of a small apartment house: three rubbish bins of different shapes with a few bottles standing in one of them, a row of letterboxes with a key half inside one of them, a notice with a few plain lines on the wall",
+  "r": []
+ },
+ "s302": {
+  "k": "place",
+  "d": "a smartphone lying on a table that shows a chat with one long message bubble and one tiny one, beside it a folded travel map and a full cup of tea",
+  "r": []
+ },
+ "s303": {
+  "k": "place",
+  "d": "a dining table after a party: empty plates, a soup pot with a ladle, a coat already lying over the back of a chair, a round wall clock, a pair of shoes standing by the door",
+  "r": []
+ },
+ "s304": {
+  "k": "place",
+  "d": "a cook's hat and an apron hanging on a hook, beside them a small desk with a lamp and a laptop that shows a strip of film pictures",
+  "r": []
+ },
+ "s305": {
+  "k": "place",
+  "d": "a desk with a piggy bank, a calendar page of blank squares, a little model house and an open exercise book with a few wavy lines",
+  "r": []
+ },
+ "s306": {
+  "k": "place",
+  "d": "a small party table: three glasses, two of them pushed close together, a roll of drawing paper with a pencil, under the table a pair of hiking boots",
+  "r": []
+ },
+ "s307": {
+  "k": "place",
+  "d": "a park bench at night under a street lamp, two drink cans on it and a smartphone with a ringing bell sign on the screen, far behind a small house with one lit window",
+  "r": []
+ },
+ "s308": {
+  "k": "place",
+  "d": "a telephone with the receiver lying beside it, an open reservation book with plain lines, a card with three small drawings: a cow crossed out in red, a chicken, a fish",
+  "r": []
+ },
+ "s309": {
+  "k": "place",
+  "d": "a pan with scrambled eggs and big pieces of tomato, beside it a chopping board with half a tomato, two eggs and a small heap of chopped spring onion",
+  "r": []
+ },
+ "s310": {
+  "k": "place",
+  "d": "two small restaurants side by side in the evening: in front of the left one a long row of empty waiting stools, in the window of the right one a table with a small blank reserved stand, a few snowflakes",
+  "r": []
+ },
+ "s311": {
+  "k": "place",
+  "d": "a shop counter: a jacket with a broken zip lying open, its blank price tag still hanging on it, a receipt, an open paper bag",
+  "r": []
+ },
+ "s312": {
+  "k": "place",
+  "d": "the shelf of an electronics shop: four different pairs of headphones on stands, in front an open case with two tiny earphones and a nearly empty battery sign on it",
+  "r": []
+ },
+ "s313": {
+  "k": "place",
+  "d": "a flea market table with old things: two cups, one of them with a chip in the rim, an old clock, a small lamp, a wooden box, a cloth hanging down in front",
+  "r": []
+ },
+ "s314": {
+  "k": "place",
+  "d": "an open parcel with one very big shoe standing next to a much smaller one, behind them a laptop with an unopened letter on the screen, a calendar page with one square circled in red",
+  "r": []
+ },
+ "s315": {
+  "k": "place",
+  "d": "the counter of a mobile phone shop: a smartphone, a tiny SIM card with a pin beside it, two more phones on stands, a poster of a radio mast with three short curved lines",
+  "r": []
+ },
+ "s316": {
+  "k": "place",
+  "d": "a station ticket window with nobody behind it: two blank day passes on the ledge, an unfolded railway map with two far-away places circled in red, a few coins",
+  "r": []
+ },
+ "s317": {
+  "k": "place",
+  "d": "an airport hall: a big departure board with blank rows, one of the rows struck through in red, two suitcases in front of an empty counter, a folded blanket on a bench",
+  "r": []
+ },
+ "s318": {
+  "k": "place",
+  "d": "a street corner at a station exit: two suitcases standing at the kerb, a bank building with columns on the other side, a big blank red sign beside it, a taxi small and far down the street",
+  "r": []
+ },
+ "s319": {
+  "k": "place",
+  "d": "a small car with one flat tyre in an empty supermarket car park, a spare wheel and a jack lying next to it, a shopping cart",
+  "r": []
+ },
+ "s320": {
+  "k": "place",
+  "d": "a hotel room with only one wide bed, an ashtray with a stub on the bedside table, on the blanket a sheet of paper with a drawing of two beds",
+  "r": []
+ },
+ "s321": {
+  "k": "place",
+  "d": "a hotel room prepared for a surprise: a small cake with candles on the table, one balloon tied to a chair, a gift box on the bed, the curtain drawn",
+  "r": []
+ },
+ "s322": {
+  "k": "place",
+  "d": "the kitchen of a private guesthouse: a sink with washed cups on a rack, a round clock, a key on a hook beside the door, a pair of slippers",
+  "r": []
+ },
+ "s323": {
+  "k": "place",
+  "d": "a bedside table: a thermometer lying on a sheet of paper with a curve that goes up, down and up again, a glass of water, a few throat sweets, a crumpled tissue",
+  "r": []
+ },
+ "s324": {
+  "k": "place",
+  "d": "a staircase seen from below: a smartphone lying on a step, one sneaker on the lowest step, beside it a chair with an ice bag and a roll of bandage",
+  "r": []
+ },
+ "s325": {
+  "k": "place",
+  "d": "a doctor's desk: a stethoscope, a notepad with a drawing of an oyster in its shell, a glass of water, in front of the desk two empty chairs standing close together",
+  "r": []
+ },
+ "s326": {
+  "k": "place",
+  "d": "a restaurant after a meal: a coat over the back of a chair with its pocket turned inside out, the bill on a small tray, at the next table two chairs pushed back and two empty glasses",
+  "r": []
+ },
+ "s327": {
+  "k": "place",
+  "d": "a gym hall used as a shelter: a pile of folded blankets, a box with water bottles, a power strip with three phones charging, a crutch leaning on the wall",
+  "r": []
+ },
+ "s328": {
+  "k": "place",
+  "d": "the pieces of a broken cup swept together on a sheet of paper, a small broom, an open book, behind them a shelf with three more cups of the same kind",
+  "r": []
+ },
+ "s329": {
+  "k": "place",
+  "d": "a street in the evening: a police bicycle with a white box on its rack standing under a street lamp, on a bench an open shoulder bag with a passport looking out of it",
+  "r": []
+ },
+ "s330": {
+  "k": "place",
+  "d": "the inside of a flat door: a coat hanging on the hook with a key looking out of its pocket, a round clock, two shoes lying around, a concert ticket on the floor",
+  "r": []
+ },
+ "s331": {
+  "k": "place",
+  "d": "a small restaurant with two tables: exactly the same coat and hat on a chair at each table, one glass tipped over with a little water on the table",
+  "r": []
+ },
+ "s332": {
+  "k": "place",
+  "d": "the exit of a cinema at night: light falling out of the open door, a poster of a small house and a long road, a popcorn box and a crumpled tissue on the step",
+  "r": []
+ },
+ "s333": {
+  "k": "place",
+  "d": "a record player with a record on it, two pairs of headphones plugged in, a window behind with a train going past outside",
+  "r": []
+ },
+ "s334": {
+  "k": "place",
+  "d": "a street at night: on the left a bright food stall with a steaming pot and round lamps, on the right a shop with its shutter down and a sleeping cat in front, a street lamp between them",
+  "r": []
+ },
+ "s335": {
+  "k": "place",
+  "d": "an open travel guide with many paper markers, a hotel key card, a coin lying on a map, an unfolded paper plane",
+  "r": []
+ },
+ "s336": {
+  "k": "place",
+  "d": "a bedroom at dawn: the sun coming up in the window, an unmade bed, walking shoes standing ready beside it, a smartphone put away in a small basket on a high shelf",
+  "r": []
+ },
+ "s337": {
+  "k": "place",
+  "d": "a cafe table with an open newspaper that shows a picture of a bear walking past a school gate, a cup of coffee, a croissant with one bite missing",
+  "r": []
+ },
+ "s338": {
+  "k": "place",
+  "d": "a classroom after school: an electric guitar in a soft bag leaning on a desk, two drumsticks on an open exercise book, an empty blackboard, a clock",
+  "r": []
+ },
+ "s339": {
+  "k": "place",
+  "d": "a big map spread out on the floor with a route in red, two mugs, a slip of paper with a drawing of a mountain and a rising sun, a folded umbrella",
+  "r": []
+ },
+ "s340": {
+  "k": "place",
+  "d": "a small bar counter: two glasses of beer, a loosened necktie beside them, three thick folders pushed to the end of the counter, a postcard of a beach",
+  "r": []
+ },
+ "s341": {
+  "k": "place",
+  "d": "a desk: a laptop with an empty video call window, a stopwatch, a notepad with a row of small sketched film pictures, a bright paper lamp",
+  "r": []
+ },
+ "s342": {
+  "k": "place",
+  "d": "a desk: a sheet of paper with a few plain lines and a round red stamp, a calculator with blank keys, a strip of film, a calendar page with five squares coloured in",
+  "r": []
+ },
+ "s343": {
+  "k": "place",
+  "d": "a laptop with a frozen torn picture on the screen and a crossed-out wireless sign, next to it a smartphone standing against a cup, a headset",
+  "r": []
+ },
+ "s344": {
+  "k": "place",
+  "d": "two empty aeroplane seats beside a window with clouds and a snowy mountain, two plastic cups on the folding tables, a folded blanket, a pair of earphones",
+  "r": []
+ },
+ "s345": {
+  "k": "place",
+  "d": "a suitcase with one broken-off wheel lying on its side on a station platform, a signal lamp showing red, a round clock, a small aeroplane high in the sky",
+  "r": []
+ },
+ "wallet": {
+  "k": "thing",
+  "d": "a black wallet lying open with three plain bank cards and two banknotes looking out of it",
+  "r": []
  }
 }
