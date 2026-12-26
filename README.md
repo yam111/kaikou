@@ -31,6 +31,7 @@
 ## 程式
 - `js/lesson.js`：上課的每一種步驟。`js/steps.js`：把場合的句子也排成一樣的步驟。`js/path.js`：首頁、怎麼上課、上完課。
 - `js/ill.js`：這一句配哪張圖、怎麼排、聲音一放就動。
+- `js/fit.js`：每個畫面裝不下的時候自己縮小（圖 → 字和間距），還是不夠才讓他往下滑，底下的按鈕不會擋到字。
 - `js/match.js`：判斷他講的對不對、漏了哪一塊（App 和課文檢查共用）。`js/sim.js`、`js/stage.js`：場合的對話怎麼走。`js/voice.js`：放聲音。
 - 聽他講話（全部在手機裡算，聲音不會傳出去）：
   - `js/mic.js`、`js/mic-tap.js`：開麥克風收音。`js/ear.js`：畫面叫它聽、它回答聽到什麼。`js/ear-work.js`：在背景下載模型、邊聽邊看他講完了沒。`js/hear.js`：聲音 → 文字，還有「這段聲音跟該講的那句差多少」。
@@ -42,6 +43,9 @@
   - 設定裡的「麥克風檢查」可以把最近幾次的狀況複製出來看。
 - 測試（都用看不到的背景瀏覽器、手機尺寸；網址加 `?nosw` 不裝離線檔）：
   - `test/walk.py ja 101 [wrong|quiet|hands|weak|old|twice]`：把一課走完，每個畫面截圖拼成總覽圖；`test/walk.py all` 每一課都走。按鈕都用真的手指點：程式的 `click()` 測不出「同一下傳到下一頁、整頁被跳過」（結果頁曾經這樣不見）。
+  - `python test/still.py ja 101 [quiet]`、`ja scene 11 [quiet]`：每個結果頁放著不管都不會自己往下，按「再念一次」真的能再念。
+  - `python test/mode.py ja`：右上角換出聲／不出聲，換了留在同一步。
+  - `python test/fit.py ja:101-107`、`ja:s1-8`（s＝場合）：每個畫面用六種手機大小量一次，有沒有字被切掉、被擋住。
   - `python test/check.py ja`：開頭先講舊的、停一下、先休息再接著上、考一考。
   - `node test/plan.mjs ja show`：把 20 課一次上完，看每課開頭會挑哪幾句舊的、中間停在哪、哪幾塊教完就再也沒回來。
   - `test/flow.py ja 11 [wrong|quiet]`、`test/flow.py all`：場合從頭走到尾。

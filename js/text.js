@@ -1,7 +1,8 @@
 // 把課程裡的句子畫出來：日文有假名、羅馬拼音，每個詞都能點開看中文。
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-// 一段中文：標點黏著前一個字，不會自己掉到下一行；--n 是最長一截有幾個字，太長的字縮小一點剛好一行
-export const zh = s => esc(s).replace(/([^<>&;，。？！、：；」』）…])([，。？！、：；」』）…]+)/g, '<span class="nb">$1$2</span>');
+// 一段中文：標點黏著前一個字，不會自己掉到下一行，要換行就在標點後面換（iPhone 要 <wbr> 才知道這裡可以換，不然會把一個詞拆兩半）
+// --n 是最長一截有幾個字，太長的字縮小一點剛好一行
+export const zh = s => esc(s).replace(/([^<>&;，。？！、：；」』）…])([，。？！、：；」』）…]+)/g, '<span class="nb">$1$2</span><wbr>');
 const longest = s => Math.max(1, ...(String(s ?? '').match(/[^，。？！、：；]+[，。？！、：；」』）]*/g) || []).map(x => [...x].reduce((n, c) => n + (/[ -~]/.test(c) ? .56 : 1), 0)));
 export const para = (cls, s) => `<p${cls ? ` class="${cls}"` : ''} style="--n:${Math.ceil(longest(s) * 10) / 10}">${zh(s)}</p>`;
 const RUBY = /([一-鿿々〆ヶ〇0-9０-９A-Za-zＡ-Ｚａ-ｚ\-]+)\[([ぁ-んァ-ヶー]+)\]/g;

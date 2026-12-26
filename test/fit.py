@@ -43,14 +43,16 @@ def main():
                 for k, v in r[2] if r else ():
                     if k == '要捲':
                         roll['%dx%d' % (w, h)] += 1
-                        continue
-                    bad['%dx%d %s' % (w, h, k)] += 1
+                        if w < 390:                                        # 現在的手機要捲的才列出來看
+                            continue
+                    else:
+                        bad['%dx%d %s' % (w, h, k)] += 1
                     key = (at[0], r[0], w, h, k)
                     if key not in seen:
                         seen.add(key)
                         name = 'fit_%s_%d_%d' % (at[0], len(seen), h)
                         a.shot(name)
-                        print('✗', at[0], '%dx%d' % (w, h), k, v, '｜', r[0], r[1], name, flush=True)
+                        print('～' if k == '要捲' else '✗', at[0], '%dx%d' % (w, h), k, v, '｜', r[0], r[1], name, flush=True)
             p.set_viewport_size({'width': SIZES[0][0], 'height': SIZES[0][1]})
 
         p.set_viewport_size({'width': SIZES[0][0], 'height': SIZES[0][1]})
