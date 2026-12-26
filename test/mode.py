@@ -4,8 +4,8 @@ from shot import App
 from walk import EAR, FAST, RATE, sheet
 sys.stdout.reconfigure(encoding='utf-8')
 lang, got, bad = sys.argv[1], [], 0
-# window.__dead：麥克風開著一直聽、沒有結果；window.__fail：麥克風打不開
-MIC = "window.__ear=()=>window.__fail?Promise.reject({error:'not-allowed'}):window.__dead?new Promise(()=>{}):new Promise(r=>setTimeout(()=>r([window.__ok||'']),60));"
+# window.__dead：麥克風開著一直聽、沒有結果
+MIC = "window.__ear=()=>window.__dead?new Promise(()=>{}):new Promise(r=>setTimeout(()=>r([window.__ok||'']),60));"
 
 
 def ok(t, x):
@@ -83,15 +83,16 @@ a.tap('.mode', 400)
 ok('再念到一半按右上角：回到剛剛的結果', p.locator('.foot [data-a=next]').count() == 1 and not lamp())
 a.tap('.mode', 300)
 
-# 麥克風打不開：先不用麥克風 → 右上角也跟著變，按一下就換回來
-p.evaluate('window.__dead=0;window.__fail=1')
+# 麥克風打不開（拿掉假的收音，走真的那條路；背景瀏覽器沒有麥克風，一定打不開）：先不用麥克風 → 右上角也跟著變，按一下就換回來
+p.evaluate("window.__dead=0;window.__ear0=window.__ear;window.__ear=null;import('./js/ear.js').then(E=>E.warm(kk.st().lang))")
+p.wait_for_function("import('./js/ear.js').then(E=>E.EAR.s==='ok')", timeout=60000)
 step('block')
-a.tap('.lamp', 700)
+a.tap('.lamp', 2500)
 ok('麥克風打不開，有「先不用麥克風」', p.locator('[data-a=nomic]').count() == 1)
 a.tap('[data-a=nomic]', 400)
 ok('按了就能接著上，右上角是「%s」' % text('.mode'), said() and text('.mode') == '不出聲')
 ok('這個只管這一次，沒有存起來', saved() is False)
-p.evaluate('window.__fail=0')
+p.evaluate('window.__ear=window.__ear0')
 a.tap('.mode', 300); a.tap('.lamp', 900)
 ok('按右上角，麥克風又能用了', p.locator('.foot [data-a=again]').count() == 1)
 
@@ -109,7 +110,7 @@ ok('場合：變成點選回答（%d 句）' % p.locator('.foot .opts button').c
 shot('場合_不出聲')
 a.tap('.mode', 300)
 ok('場合：換回麥克風', lamp())
-a.tap('.mode', 300)
+a.tap('.mode', 500)                                                      # 剛換上來 0.35 秒內點的不算
 a.tap('.foot .opts button', 600)
 ok('場合：點了回答，停住等他按「%s」' % text('.foot .cta'), text('.foot .cta') == '繼續' and p.locator('.bub.me').count() == 1)
 shot('場合_點完')

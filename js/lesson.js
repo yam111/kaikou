@@ -322,7 +322,7 @@ const DO = {
   async grid(box, s, c) {
     const ja = L() === 'ja', it = s.items, im = new Map(it.map(x => [x, ill(art(x, chips(L(), x, c.own, c.dict), c))])), some = it.filter(x => im.get(x)).length > it.length / 2;      // 一半以上有圖才放，不然會缺一塊缺一塊的
     const cell = (x, i) => `<button class="gc" data-i="${i}">${ico('play')}${some ? im.get(x) : ''}<b lang="${L()}">${ja ? rubyHtml(x.t) : esc(x.t)}</b>${x.r ? `<i class="ro">${roma(x.r)}</i>` : ''}<em>${esc(x.zh)}</em></button>`;
-    const d = scr(box, s.title, `${para('say', s.text)}<div class="gd n${it.length > 6 || (some && it.length > 4) ? 3 : 2}${some ? ' im' : ''}">${it.map(cell).join('')}</div>`, next(s.free ? '下一步' : '記住了，考考我')), all = $$('.gc', d);
+    const d = scr(box, s.title, `${para('say', s.text)}<div class="gd n${it.length > 9 ? 4 : it.length > 6 || (some && it.length > 4) ? 3 : 2}${some ? ' im' : ''}">${it.map(cell).join('')}</div>`, next(s.free ? '下一步' : '記住了，考考我')), all = $$('.gc', d);
     const one = async i => { all.forEach((x, j) => x.classList.toggle('on', i === j)); const ok = await speak(it[i], { v: 0 }); all[i].classList.remove('on'); return ok; };
     let auto = true;
     d.addEventListener('click', e => { const b = e.target.closest('.gc'); if (b) { auto = false; one(+b.dataset.i); } });

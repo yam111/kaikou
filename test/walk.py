@@ -35,8 +35,8 @@ def press(p, what=''):
             print('  ✗ 點不到', what, str(e)[:160].replace('\n', ' '))
 
 
-def walk(a, name, shots=True, miss=(), limit=140):
-    """一路按最該按的那顆，直到出現結果頁。回傳 (截圖名單, 走了幾個畫面)"""
+def walk(a, name, shots=True, miss=(), limit=140, look=None):
+    """一路按最該按的那顆，直到出現結果頁。look：每換一個畫面就叫它看一次。回傳 (截圖名單, 走了幾個畫面)"""
     got, last, p = [], '', a.p
     for i in range(limit):
         p.wait_for_timeout(330)
@@ -45,6 +45,8 @@ def walk(a, name, shots=True, miss=(), limit=140):
             n = '%s_%02d' % (name, len(got))
             a.shot(n)
             got.append(n)
+        if look and html != last:
+            look()
         last = html
         if p.locator('.res').count():
             return got, i

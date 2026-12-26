@@ -9,6 +9,7 @@ import { view, go, back, cur, whenShown, redraw, TABS } from './nav.js';
 import { dueItems } from './path.js';
 import './stage.js';
 import './pocket.js';
+import { watch } from './fit.js';
 
 // ---------- 第一次打開：只問一件事 ----------
 const FIRST = { ja: ['不好意思，拉麵，麻煩你', 'ramen'], en: ['不好意思，可以給我一杯咖啡嗎', 'coffee'] };
@@ -142,6 +143,7 @@ $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.d
 // ---------- 開機 ----------
 (async () => {
   setBody();
+  watch($('#view'));
   try { await course(); } catch (e) { $('#view').innerHTML = `<div class="pg"><p class="empty">課程沒有下載下來。<br>連上網路再打開一次。</p></div>`; return; }
   go(st().seen.hi ? 'home' : 'hello', {}, { replace: true });
   if (st().seen.hi && !st().set.quiet) setTimeout(() => warm(st().lang), 500);      // 語音辨識先準備好，等一下按了就能講

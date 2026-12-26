@@ -1,0 +1,73 @@
+# 每一課、每個場合的每一個畫面，在各種手機大小都裝得下：東西不能被切掉、被底下的按鈕蓋到、掉到畫面外面。
+#   python test/fit.py ja:101-110 [ja:s1-10 …]     從零開始的課（s＝場合裡教句子和聽力的段落）；裝不下的截圖成 fit_*.png
+#   裝不下、可是有「往下滑，還有」的提示可以捲：只數有幾個，不算錯。超出 6 以內只是下緣的留白
+import collections, sys
+from shot import App, OUT
+from walk import EAR, FAST, RATE, walk
+sys.stdout.reconfigure(encoding='utf-8')
+# 他的手機（iPhone 17）加到主畫面、Safari 開；再來是小一點、舊一點的手機
+SIZES = [(402, 778), (402, 714), (402, 660), (390, 664), (375, 553), (320, 454)]
+LOOK = """() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => {
+  const d = document.querySelector('.ls .scr');
+  if (!d || d.querySelector('.stick')) return ok(null);
+  const R = e => e.getBoundingClientRect(), m = d.querySelector('.mid,.chat'), f = d.querySelector('.foot'), out = [], chat = m.classList.contains('chat');
+  const over = Math.round(m.scrollHeight - m.clientHeight), more = d.classList.contains('more');
+  if (!chat && over > 6) out.push([more ? '要捲' : '切掉', over]);
+  if (chat && m.clientHeight < 90) out.push(['對話只剩', Math.round(m.clientHeight)]);
+  if (R(f).bottom > innerHeight + 1) out.push(['底部掉出畫面', Math.round(R(f).bottom - innerHeight)]);
+  if (R(f).top < R(m).bottom - 1) out.push(['底部蓋到中間', Math.round(R(m).bottom - R(f).top)]);
+  const wide = [...d.querySelectorAll('.mid *,.foot *')].find(e => { const r = R(e); return r.width && (r.right > innerWidth + 1 || r.left < -1); });
+  if (wide) out.push(['左右超出', wide.className || wide.tagName]);
+  const cut = [...d.querySelectorAll('.gc,.kc,.cp,.cta,.sub,.opts button,.hb button')].find(e => e.offsetParent && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1));
+  if (cut) out.push(['格子裝不下字', cut.innerText.replace(/\\s+/g, ' ')]);
+  ok([d.querySelector('.tag').innerText.replace(/\\s+/g, ' '), d.className.replace('scr in', '').trim(), out]);
+})))"""
+
+
+def main():
+    n, seen, bad, roll = 0, set(), collections.Counter(), collections.Counter()
+    for arg in sys.argv[1:] or ['ja:101-120', 'en:101-120', 'ja:s1-30', 'en:s1-30']:
+        lang, _, part = arg.partition(':')
+        sc = part.startswith('s')
+        lo, _, hi = part.lstrip('s').partition('-')
+        a = App(lang, ear=FAST + EAR + RATE, state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}})
+        p, at = a.p, ['']
+        p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
+
+        def look():
+            nonlocal n
+            n += 1
+            for w, h in SIZES:
+                p.set_viewport_size({'width': w, 'height': h})
+                r = p.evaluate(LOOK)
+                for k, v in r[2] if r else ():
+                    if k == '要捲':
+                        roll['%dx%d' % (w, h)] += 1
+                        continue
+                    bad['%dx%d %s' % (w, h, k)] += 1
+                    key = (at[0], r[0], w, h, k)
+                    if key not in seen:
+                        seen.add(key)
+                        name = 'fit_%s_%d_%d' % (at[0], len(seen), h)
+                        a.shot(name)
+                        print('✗', at[0], '%dx%d' % (w, h), k, v, '｜', r[0], r[1], name, flush=True)
+            p.set_viewport_size({'width': SIZES[0][0], 'height': SIZES[0][1]})
+
+        p.set_viewport_size({'width': SIZES[0][0], 'height': SIZES[0][1]})
+        for l in p.evaluate('sc=>kk.C()[sc?"levels":"zero"].map(l=>[l.no,l.say?.length||0])', sc):
+            if not int(lo) <= l[0] <= int(hi or lo):
+                continue
+            for q in ['s%d' % i for i in range(l[1])] + ['hear'] if sc else ['']:
+                at[0] = '%s%d%s' % (lang, l[0], q)
+                p.evaluate('([no,p])=>p?kk.go("part",{no,p}):kk.go("lesson",{no})', [l[0], q])
+                walk(a, '', shots=False, limit=300, look=look)
+                p.evaluate("kk.go('home')")
+                p.wait_for_timeout(250)
+        print(lang, part, '看完', a.err[:3], flush=True)
+        a.close()
+    print('%d 個畫面 × %d 種大小' % (n, len(SIZES)), '｜要捲的：', dict(roll) or '沒有', '｜', dict(bad) or '全部裝得下')
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()
