@@ -20,7 +20,7 @@ navigator.mediaDevices.getUserMedia = async () => {
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() - .5) * .002;
   const s = c.createBufferSource(); s.buffer = n; s.loop = true; s.connect(out); s.start();
   const u = typeof window.__say === 'function' ? await window.__say() : window.__say;
-  if (u) { let b; if (u.pcm) { b = c.createBuffer(1, u.pcm.length, 16000); b.copyToChannel(u.pcm, 0); } else b = await c.decodeAudioData(await (await fetch(u)).arrayBuffer()); const g = c.createGain(), a = c.createBufferSource(); g.gain.value = window.__gain || .5; a.buffer = b; a.playbackRate.value = window.__slow || 1; a.connect(g); g.connect(out); a.start(c.currentTime + .5); window.__endAt = performance.now() + 500 + b.duration * 1000 / (window.__slow || 1); }
+  if (u) { let b = u.buf; if (b) { /* 好幾句接好的 */ } else if (u.pcm) { b = c.createBuffer(1, u.pcm.length, 16000); b.copyToChannel(u.pcm, 0); } else b = await c.decodeAudioData(await (await fetch(u)).arrayBuffer()); const g = c.createGain(), a = c.createBufferSource(); g.gain.value = window.__gain || .5; a.buffer = b; a.playbackRate.value = window.__slow || 1; a.connect(g); g.connect(out); a.start(c.currentTime + .5); window.__endAt = performance.now() + 500 + b.duration * 1000 / (window.__slow || 1); }
   return out.stream;
 };
 """
@@ -122,7 +122,11 @@ def saying(lang, d):
             for y in x:
                 dig(y)
     dig([d['zero'], d['levels']])
-    return 'window.__map=%s;window.__say=()=>window.__map[window.__ok]&&"audio/%s/"+window.__map[window.__ok]+".mp3";' % (json.dumps(m), lang)
+    # 「從頭講到完」：正確答案是好幾句接起來，把每一句的錄音接成一段
+    return """window.__map=%s;window.__say=async()=>{const m=window.__map,ok=window.__ok||'',f=k=>'audio/%s/'+m[k]+'.mp3';if(m[ok])return f(ok);
+      const ks=Object.keys(m).sort((a,b)=>b.length-a.length),l=[];let s=ok;while(s){const k=ks.find(k=>s===k||s.startsWith(k+' '));if(!k)return null;l.push(k);s=s.slice(k.length+1)}
+      if(!l.length)return null;const c=window.__mc||=new AudioContext(),bs=[];for(const k of l)bs.push(await c.decodeAudioData(await(await fetch(f(k))).arrayBuffer()));
+      const b=c.createBuffer(1,bs.reduce((n,x)=>n+x.length,0),c.sampleRate);let at=0;for(const x of bs){b.copyToChannel(x.getChannelData(0),0,at);at+=x.length}return{buf:b}};""" % (json.dumps(m), lang)
 
 
 def scenes(lang, part):
