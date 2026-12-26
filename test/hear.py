@@ -2,6 +2,7 @@
 # python test/hear.py ja|en [幾句]　　一句一句聽
 # python test/hear.py cases　　沒講話、有雜音、講到一半停下來、講錯這些狀況
 # python test/hear.py ja|en scene 1-3　　一個場合從頭到尾，每一句都用聲音講
+# python test/hear.py ja|en tell 201-245　　進階場合的「把這件事講清楚」：一口氣講完、中間停下來想、只講一點、倒著講
 # python test/hear.py ja|en lesson 101-103 [shot]　　真的從畫面上課，每一句都用聲音回答；shot＝截圖拼成總覽圖
 import base64, json, os, random, re, subprocess, sys
 from shot import App
@@ -141,6 +142,46 @@ def scenes(lang, part):
     a.close()
 
 
+def tells(lang, part):
+    """把一件事講清楚：幾點接起來的聲音當麥克風，看每一點有沒有打勾、要等多久"""
+    import numpy as np
+    from tell import END, IDLE, click, start, until
+    lo, _, hi = part.partition('-')
+    L = {l['no']: l for n in (2, 3) if os.path.exists('data/%s%d.json' % (lang, n)) for l in json.load(open('data/%s%d.json' % (lang, n), encoding='utf-8'))['levels']}
+    a = App(lang, ear=MIC, state={'v': 1, 'lang': lang, 'set': {'rate': 1.15}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}})
+    p, bad, late = a.p, 0, []
+    p.evaluate("import('./js/ui.js').then(m=>m.later())")
+    p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
+    z = lambda s: np.zeros(int(16000 * s), np.float32)
+
+    def w(h):
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/%s/%s.mp3' % (lang, h), '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout, np.float32)
+        on = np.where(np.abs(x) > .01)[0]
+        return x[on[0]:on[-1]]
+    for no in [n for n in sorted(L) if int(lo) <= n <= int(hi or lo)]:
+        S = [w(x['a'][0]) for x in L[no]['tell']['pts']]
+        glue = lambda xs, gap: np.concatenate([y for x in xs for y in (x, z(gap))])
+        for name, x, n in [('一口氣', glue(S, .45), len(S)), ('中間想 1.4 秒', glue(S, 1.4), len(S)), ('只講第一點', S[0], 1), ('倒著講', glue(S[::-1], .6), len(S))]:
+            start(a, no)
+            until(p, IDLE, '換他講', 30000)
+            p.evaluate("b=>{const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));window.__say=()=>({pcm:Float32Array.from(new Int16Array(u.buffer),v=>v/32768)});window.__gain=1;window.__shut=0;window.__miss=0}", base64.b64encode((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()).decode())
+            click(p, '.lamp')
+            p.wait_for_timeout(1500)
+            p.wait_for_function("(%s)||(%s)||!!document.querySelector('.foot .wait')" % (IDLE, END), timeout=90000)
+            ms = p.evaluate("Math.round(performance.now()-window.__endAt)")
+            until(p, '(%s)||(%s)' % (IDLE, END), '有結果', 30000)
+            got = p.evaluate("document.querySelectorAll('.tellbox .bub.me').length")
+            pts = p.evaluate("[...document.querySelectorAll('.tellbox .bub.me')].map(b=>b.querySelector('.mn b')?.textContent||'-').join(' ')")
+            log = p.evaluate("(x=>[x.alts,x.fit])(JSON.parse(localStorage.KKEAR||'[{}]')[0])")
+            ok = got == n
+            bad += not ok
+            late.append(ms)
+            print('✓' if ok else '✗', lang, no, name, '聲音 %.1f 秒' % (len(x) / 16000), '講到 %d 點（該有 %d）' % (got, n), '準確度', pts, '講完到有結果 %.1f 秒' % (ms / 1000), '' if ok and '-' not in pts else log, a.err[:2] or '', flush=True)
+            a.err.clear()
+    print('全部照預期' if not bad else '有 %d 個不對' % bad, '｜等最久 %.1f 秒' % (max(late) / 1000))
+    a.close()
+
+
 def lesson(lang, part, shot):
     from walk import FAST, sheet, walk
     d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
@@ -167,6 +208,9 @@ if __name__ == '__main__' and sys.argv[1] == 'cases':
 elif __name__ == '__main__' and sys.argv[2:3] == ['scene']:
     sys.stdout.reconfigure(encoding='utf-8')
     scenes(sys.argv[1], sys.argv[3])
+elif __name__ == '__main__' and sys.argv[2:3] == ['tell']:
+    sys.stdout.reconfigure(encoding='utf-8')
+    tells(sys.argv[1], sys.argv[3])
 elif __name__ == '__main__' and sys.argv[2:3] == ['lesson']:
     sys.stdout.reconfigure(encoding='utf-8')
     lesson(sys.argv[1], sys.argv[3], 'shot' in sys.argv)

@@ -9,9 +9,11 @@ import { whoOf } from './steps.js';
 import { romaOf, plain, hasName, pick, verdict, NEAR } from './match.js';
 import { points, whole } from './rate.js';
 import { stay } from './lesson.js';
+import { fetching } from './path.js';
 import { ill, sceneOf } from './ill.js';
 
 view('sim', (root, { no }) => {
+  if (!C().by[no]) return fetching(root);
   const l = C().by[no], lang = st().lang, lv = level(no), who = whoOf(l), own = taught(999, l.word), dict = C().common;
   const cs = x => chips(lang, x, own, dict);
   const steps = plan(l.sim, lv.sup);
@@ -186,7 +188,7 @@ view('result', (root, { no, out, words, taps, newly, clean }) => {
     <p>${clean ? '不看字、不看答案，整件事自己講完。' : bad.length ? `有 ${bad.length} 件跟任務不一樣，看一下下面。` : taps ? '這次是用點的。開口講、不看對方的字，招牌才會亮。' : words ? `你開口講了 ${words} 次。` : ''}</p></div>
     ${bad.length ? `<div class="card">${bad.map(r => `<p class="badl"><small>${esc(r.want || r.cue || '')}</small>${r.quiz && r.info && r.quiz !== r.info.o ? `${esc(who)}說的是「${esc(r.info.o)}」，你選了「${esc(r.quiz)}」。` : `${esc(who)}聽成「${esc(r.a?.zh?.replace(/。$/, '') || '')}」。`}</p>`).join('')}</div>` : ''}
     ${t3.length ? `<h2 class="sec">剛剛比較卡的</h2><div class="mine">${t3.map(r => row(r.right)).join('')}</div>` : ''}
-    <div class="stack" style="margin-top:24px">${clean || bad.length || taps ? '' : `<button class="cta" data-a="hard">挑戰：把字藏起來再講一次</button>`}${bad.length ? '<button class="cta" data-a="more">再講一次</button>' : ''}${nx ? `<button class="${clean || (taps && !bad.length) ? 'cta' : 'sub'}" data-a="next">下一個場合：${esc(C().by[nx].title)}</button>` : ''}<button class="lk" data-a="home">今天先到這裡</button></div>
+    <div class="stack" style="margin-top:24px">${clean || bad.length || taps ? '' : `<button class="cta" data-a="hard">挑戰：把字藏起來再講一次</button>`}${bad.length ? '<button class="cta" data-a="more">再講一次</button>' : ''}${nx ? `<button class="${clean || (taps && !bad.length) ? 'cta' : 'sub'}" data-a="next">下一個場合${C().by[nx] ? `：${esc(C().by[nx].title)}` : ''}</button>` : ''}<button class="lk" data-a="home">今天先到這裡</button></div>
     <details style="margin-top:14px"><summary>剛剛講了什麼</summary><div class="chat flat">${out.log.map(r => [r.npc && ['npc', r.npc], ['me', r.a], r.reply && ['npc', r.reply], r.info && ['npc', r.info]].filter(Boolean).map(([w, x]) => `<div class="bub ${w} hl">${chipsHtml(chips(st().lang, x, own, dict))}${para('mean sm', x.zh)}${btns(x)}</div>`).join('')).join('')}</div></details>`;
   if (newly) play('sfx/on.mp3').catch(() => {});
   (async () => {

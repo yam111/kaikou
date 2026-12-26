@@ -257,7 +257,7 @@ export async function understand(ear, x, wants = [], { B = 8, live = false, way 
     heard.push({ l: alts.map(a => a.t), s: best() < was && best() <= 6 ? best() - 100 : -(alts[0]?.t.length || 0) + (lead ? .5 : 0) });
   };
   if (live) await once(...WAYS[way]);
-  else for (let i = 0; i < WAYS.length && !(best() <= 3); i++) {
+  else for (let i = 0; i < WAYS.length && !(best() <= 3) && !(i && k > 600 && heard.some(h => h.l.length)); i++) {      // 講超過六秒、已經聽到字了：不用再換一種聽，不然要等很久
     await once(...WAYS[i]);
     if (!i && ear.lead && ear.ja && k < 260 && fit.length && !(fit[0] <= 1)) await once(...WAYS[0], ear.lead);
   }

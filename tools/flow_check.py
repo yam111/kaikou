@@ -3,6 +3,7 @@
 #   python tools/flow_check.py show [ja|en]
 import concurrent.futures as cf, json, os, re, subprocess, sys
 import check
+import course as C
 ROOT, W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'C:/tmp/kaikou/flow/'
 MODELS = ['sonnet', 'gpt']
 HEAD = '''下面是學語言 App 裡同一個場景隨機排出來的幾場對話。學習者（台灣人）照任務講話，對方由程式照劇本演，回合順序會打亂，標「突發」的會隨機插在任何位置。
@@ -36,7 +37,7 @@ if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     os.makedirs(W, exist_ok=True)
     langs = [a for a in sys.argv[2:] if a in ('ja', 'en')] or ['ja', 'en']
-    nos = [int(a) for a in sys.argv[2:] if a.isdigit()] or list(range(1, 31))
+    nos = [n for n in map(C.no_of, sys.argv[2:]) if n] or [n for n, _ in C.scenes('ja')]
     if sys.argv[1] == 'run':
         ex = {m: cf.ThreadPoolExecutor(4 if m != 'gpt' else 3) for m in MODELS}
         list(cf.as_completed([ex[m].submit(ask, (l, n, m)) for l in langs for n in nos for m in MODELS]))

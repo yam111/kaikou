@@ -229,8 +229,8 @@ details summary::-webkit-details-marker{display:none}
 .road i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;border:2px solid var(--edge);font:600 14px var(--fo);color:var(--dim)}
 .road b{font-size:15.5px;font-weight:600;line-height:1.4;margin-top:6px}.road small{font-size:13.5px;line-height:1.4;color:var(--dim)}
 .road .now i{border-color:var(--lamp);color:var(--lamp);box-shadow:0 0 14px #ffcf7a40}.road .ok i{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}.road .ok i svg{width:17px;height:17px;stroke-width:2.8}
-#zero,#scene{scroll-margin-top:calc(14px + var(--t))}.road .off i{border-style:dashed}.road .off b{color:var(--dim)}
-.plan{display:grid;gap:14px;margin:10px 0 22px;font-size:16.5px;line-height:1.65;color:#c3cad6}.plan b{display:block;color:var(--text);font-size:17px}
+#zero,#scene,#more{scroll-margin-top:calc(14px + var(--t))}
+.sec3{font-size:16.5px;font-weight:600;margin:22px 0 4px}.sec3+.secp{margin:0 0 12px}.secp.end{margin:16px 0 0}
 h2.sec{display:flex;align-items:baseline;gap:10px;font-size:18px;font-weight:700;margin:34px 0 8px}
 h2.sec i{font-style:normal;font-size:14px;font-weight:500;color:var(--dim)}
 h2.sec .lk{margin:-12px -14px -12px auto;color:var(--lamp);font-weight:600;flex:none;white-space:nowrap}
@@ -348,6 +348,17 @@ h1.big{font-size:31px;line-height:1.35;text-wrap:balance}
 .turn p{font-size:clamp(17px,calc((100vw - 78px)/var(--n,1)),21px);font-weight:700;line-height:1.45}
 .hintbox{width:100%}.hintbox .cp{padding:4px 9px 6px;border-radius:11px}.hintbox .cp .fo{font-size:17px}
 .wait{color:var(--dim);font-size:16px;padding:14px 0 20px}
+/* 把一件事講清楚：要講的幾點，講到的打勾，正在講的亮 */
+.todo{width:100%;padding:11px 16px 12px;border-radius:17px;background:var(--plate);border-left:4px solid var(--lamp)}
+.todo small{display:block;color:var(--lamp);font-size:15px;font-weight:600;margin-bottom:4px}
+.todo.bad{border-left-color:#ff9f85;background:#33241f}.todo.bad small{color:#ffb39e}
+.todo p{display:flex;align-items:center;gap:11px;min-height:32px;font-size:17px;font-weight:600;line-height:1.35}
+.todo i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--edge);font:600 12.5px/1 var(--fo);color:var(--dim)}
+.todo .at i{border-color:var(--lamp);color:var(--lamp);box-shadow:0 0 12px #ffcf7a40}
+.todo .ok{color:var(--dim);font-weight:500}.todo .ok i{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}.todo .ok i svg{width:14px;height:14px;stroke-width:3}
+.todo .skip{color:var(--faint);font-weight:500;text-decoration:line-through}
+.tellbox .mn{gap:6px;flex-wrap:wrap}.tellbox .mn button{padding:0 10px}.tellbox .mn b{margin-right:2px}.tellbox .chat>.bub:last-child .mn b{display:inline}
+.tellbox .heard{padding-bottom:0}
 /* 答案很長、螢幕很小的時候：答案自己捲，麥克風永遠看得到 */
 .talkbox .foot{flex:0 1 auto;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .talkbox .foot>*{flex:none}.talkbox .foot>.hintbox{flex:0 1 auto;min-height:74px;overflow-y:auto;overscroll-behavior:contain}

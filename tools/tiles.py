@@ -7,7 +7,7 @@
 #   python tools/tiles.py show [ja|en] [zero|scene]    印出來看
 #   python tools/tiles.py gate                         上線前：每一句都要兩邊問完
 # 結果在 tools/tiles.json（進 git），course.py build 會放進 data/*.json。
-import concurrent.futures as cf, glob, hashlib, json, os, re, subprocess, sys, threading, time
+import concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, threading, time
 import course as C
 
 W = 'C:/tmp/kaikou/check/'
@@ -82,7 +82,7 @@ def rows(lang, what):
                     bag.setdefault(norm(lang, w), w)
             yield 'zero-%s-%02d' % (lang, int(d['no'])), ls, list(bag.values())
     if what != 'zero':
-        for f in sorted(glob.glob(os.path.join(C.ROOT, 'content', lang, '[0-9][0-9].txt'))):
+        for no, f in C.scenes(lang):
             d, ls, bag = C.parse(f), [], {}
             for sk in d['say']:
                 for s in sk['s']:
@@ -90,10 +90,12 @@ def rows(lang, what):
             for t in d['sim']['turns']:
                 for a in t['ans']:
                     one(ls, a['t'], a['zh'])
+            for x in d['tell']['pts'] if d['tell'] else []:
+                one(ls, x['t'], x['zh'])
             for _, _, b in ls:
                 for w in b:
                     bag.setdefault(norm(lang, w), w)
-            yield 'scene-%s-%02d' % (lang, int(d['no'])), ls, list(bag.values())
+            yield '%s-%s-%02d' % ('adv' if no > 200 else 'scene', lang, no), ls, list(bag.values())
 
 
 NAME = {'ja': '日文', 'en': '英文'}

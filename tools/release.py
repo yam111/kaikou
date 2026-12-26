@@ -1,9 +1,10 @@
 # 產生 sw.js：版本號＝所有要離線用的檔案算出來的指紋，內容有變手機才會換新版。commit 前由 pre-commit 自動跑。
-import glob, hashlib, json, os
+import glob, hashlib, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 files = ['index.html', 'manifest.webmanifest', 'credits.html', 'ear/ort.js', 'ear/ja.json', 'ear/en.json'] + sorted(f.replace('\\', '/') for p in ('css/*.css', 'js/*.js', 'data/*.json', 'icons/*.png', 'sfx/*.mp3') for f in glob.glob(p))
 files = [f for f in files if os.path.exists(f)]
+later = [f for f in files if re.search(r'data/(ja|en)\d\.json$|css/signs2\.css$', f)]      # 進階的場合：不跟著一起裝，用到才抓，抓過就留著
 h = hashlib.sha1()
 for f in files:
     b = open(f, 'rb').read()
@@ -12,6 +13,7 @@ SW = """// 這個檔由 tools/release.py 產生，不要手改。
 // 程式和課文跟著版本走；聲音和插圖的檔名就是內容的指紋，抓過一次就一直留著，改版不用重抓。
 const V = 'kk-%s', AUDIO = 'kk-audio';
 const SHELL = %s;
+const LATER = %s;
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 // 換上新版：開著的畫面先問一聲。會回話的自己找時機換（上課上到一半不打斷），不會回話的是很舊的版本，直接幫它換。
 self.addEventListener('activate', e => e.waitUntil((async () => {
@@ -38,9 +40,16 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  e.respondWith(caches.open(V).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
+  e.respondWith(caches.open(V).then(async c => {
+    const hit = await c.match(e.request, { ignoreSearch: true });
+    if (hit) return hit;
+    if (!LATER.some(f => u.pathname.endsWith('/' + f))) return fetch(e.request);
+    const r = await fetch(e.request, { cache: 'no-cache' });               // 進階的場合：第一次用到才抓，抓過就留著，沒網路也能上
+    if (r.status === 200) c.put(e.request, r.clone()).catch(() => {});
+    return r;
+  }));
 });
-""" % (h.hexdigest()[:10], json.dumps(['./'] + files, ensure_ascii=False))
+""" % (h.hexdigest()[:10], json.dumps(['./'] + [f for f in files if f not in later], ensure_ascii=False), json.dumps(later, ensure_ascii=False))
 old = open('sw.js', encoding='utf-8').read() if os.path.exists('sw.js') else ''
 if old != SW:
     open('sw.js', 'w', encoding='utf-8', newline='\n').write(SW)

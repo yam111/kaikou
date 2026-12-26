@@ -10,7 +10,7 @@ def main():
     use = {}
     for lang in ('ja', 'en'):
         use[lang] = {}
-        for f in glob.glob(os.path.join(ROOT, 'content', lang, '[0-9][0-9].txt')):
+        for f in glob.glob(os.path.join(ROOT, 'content', lang, '[0-9bc]*.txt')):
             for m in re.finditer(r'\|\s*(~?)T(\d+)\s*$', open(f, encoding='utf-8').read(), re.M):
                 use[lang][m.group(2)] = use[lang].get(m.group(2), True) and bool(m.group(1))   # True＝只有改寫過
         need = {i for i in use[lang] if i not in db}

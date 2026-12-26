@@ -1,7 +1,7 @@
 # 手機常把課文裡寫假名的詞聽寫成漢字（素敵、綺麗、頃），或寫成同音的別的字（二泊→二拍）。
 # 這支把「跟課文裡某個詞念起來一樣」的漢字寫法都找出來，做成 漢字→讀音 表，打包時併進 data/ja.json。
 #   python tools/kana_lex.py      課文改很多時再跑（用 C:/tmp/lang_method/venv 的 python，會自己換過去）
-import collections, glob, json, os, re, subprocess, sys
+import collections, json, os, re, subprocess, sys
 import course as C
 OUT = os.path.join(C.ROOT, 'tools', 'kana_lex.json')
 KANJI = re.compile(r'[一-鿿々〆ヶ]')
@@ -22,9 +22,9 @@ def main():
             k = getattr(w.feature, 'kana', None)
             yield C.norm_ja(w.surface), C.hira(k) if k and k != '*' else C.norm_ja(w.surface)
     want = set()
-    for f in sorted(glob.glob(os.path.join(C.ROOT, 'content', 'ja', '[0-9][0-9].txt'))) + [os.path.join(C.ROOT, 'content', 'ja', '_common.txt')]:
+    for f in [f for _, f in C.scenes('ja')] + [os.path.join(C.ROOT, 'content', 'ja', '_common.txt')]:
         for ln in open(f, encoding='utf-8'):
-            m = re.match(r'(?:S|A \S+ \|)\s+(.+?)\s*\|', ln)
+            m = re.match(r'(?:S|P|A \S+ \|)\s+(.+?)\s*\|', ln)
             if m:
                 want |= {r for s, r in toks(C.plain(m.group(1))) if len(r) > 1 or KANJI.search(s)}
                 want |= {C.norm_ja(x.group(2)) for x in C.RUBY.finditer(m.group(1))}

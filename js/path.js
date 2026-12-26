@@ -1,13 +1,13 @@
 // 上課的頁面：從零開始的一課、一個場合、複習。
-import { $, C, ico, pic, board, item, esc, choose, head, state, lit, nextZero, taught, setBody, setQuiet, modeBtn, canHear } from './ui.js';
+import { $, C, ico, pic, board, item, esc, choose, head, state, lit, nextZero, taught, setBody, setQuiet, modeBtn, canHear, later, stageOf } from './ui.js';
 import { st, my, level, save, plant, grade, due } from './store.js';
-import { view, go, back } from './nav.js';
+import { view, go, back, redraw } from './nav.js';
 import { chips, zh } from './text.js';
 import { runSteps } from './lesson.js';
 import { tone } from './rate.js';
 import { mark, sum } from './tiles.js';
 import { ill, illOf, sceneOf } from './ill.js';
-import { zeroSteps, zeroSents, frameSteps, hearSteps, reviewStep, oldZero, oldSay, checkSteps, partsOf, whoOf, hearOf } from './steps.js';
+import { zeroSteps, zeroSents, frameSteps, hearSteps, tellSteps, reviewStep, oldZero, oldSay, checkSteps, partsOf, whoOf, hearOf } from './steps.js';
 
 const L = () => st().lang, NAME = () => L() === 'ja' ? '日文' : '英文';
 const page = (tag, mid, foot) => `<div class="scr in"><div class="tag">${tag}</div><div class="mid">${mid}</div><div class="foot">${foot}</div></div>`;
@@ -16,6 +16,21 @@ const X = top('<span class="ic"></span>'), X0 = () => top(modeBtn());      // X0
 // 每一句念得多準（不出聲的：排得怎樣）、整課的總結。c：runSteps 記的 pts、tl
 const pt = (c, x) => { const n = c.pts?.get(x.t); return n === undefined ? mark(c.tl?.get(x.t)) : `<small class="pt ${tone(n)}">準確度 ${n}%</small>`; };
 const total = (c, S) => c.pts?.size ? `平均準確度 ${Math.round([...c.pts.values()].reduce((a, b) => a + b, 0) / c.pts.size)}%` : c.tl ? sum(c.tl, S) : '', mean = (c, S) => total(c, S) && `，${total(c, S)}`;
+// 進階的場合還沒抓下來：先抓，抓好重畫這一頁。抓不到就說要連網路，可以再試
+export function fetching(root) {
+  const say = (t, p, b = '') => { root.innerHTML = head('') + `<div class="none"><b>${t}</b><p>${p}</p>${b}</div>`; };
+  say('正在下載進階場合', '只要下載這一次，很快就好。');
+  later().then(() => { if (root.isConnected) redraw(); }, () => {
+    if (!root.isConnected) return;
+    say('還沒下載下來', '連上網路，再按一次。', '<button class="cta" data-again>再試一次</button>');
+    $('[data-again]', root).onclick = () => fetching(root);
+  });
+}
+// 這個場合對他來說會不會太早。不擋，只說一聲
+function early(no) {
+  const n = C().first.filter(l => my().lv[l.no]?.end).length;
+  return !C().zero.slice(0, 5).every(z => my().lv[z.no]?.end) ? '這裡的句子比較長。第一次學的話，先上「從零開始」會順很多。' : stageOf(no) && n < 5 ? `這裡比前面的 ${C().first.length} 個場合難。前面先上過幾個，會順很多。` : '';
+}
 // 到期該複習的（課文改過、找不到的跳過）
 export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : d.by[no]; }); }
 
@@ -119,10 +134,11 @@ view('check', root => {
 
 // ---------- 一個場合 ----------
 view('level', (root, { no }) => {
+  if (!C().by[no]) return fetching(root);
   const l = C().by[no], v = my().lv[no] || {}, ps = partsOf(l), done = v.p || {}, nx = ps.find(p => !done[p.id]);
-  const green = !C().zero.slice(0, 5).every(z => my().lv[z.no]?.end);
+  const green = early(no);
   root.innerHTML = head('') + `<div class="top">${ill(sceneOf(L(), no), 'pl')}${board(l, lit(no) ? 'lit' : state(no) ? 'half' : '')}<h1 class="ttl">${esc(l.title)}</h1><p class="scn">${zh(l.scene)}</p></div>
-    ${green ? '<p class="warn">這裡的句子比較長。第一次學的話，先上「從零開始」會順很多。</p>' : ''}
+    ${green ? `<p class="warn">${green}</p>` : ''}
     <button class="cta" data-p="${(nx || ps[ps.length - 1]).id}">${nx ? `${Object.keys(done).length ? '接著上' : '開始'}：${esc(nx.title)}` : '再講一次'}</button>
     <div class="path">${ps.map((p, i) => `<button data-p="${p.id}" class="${done[p.id] ? 'ok' : p === nx ? 'now' : ''}"><i>${done[p.id] ? ico('ok') : i + 1}</i><span><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span></button>`).join('')}</div>
     ${v.end && !lit(no) ? `<button class="sub" data-hard style="margin-top:18px">挑戰：把字藏起來，再跟${esc(whoOf(l))}講一次</button>` : ''}`;
@@ -134,25 +150,27 @@ view('level', (root, { no }) => {
 });
 
 view('part', (root, { no, p, more }) => {
-  const l = C().by[no], lv = level(no), k = p === 'hear' ? -1 : +p.slice(1), sk = l.say[k], ps = partsOf(l), i = ps.findIndex(x => x.id === p), me = ps[i], nx = ps[i + 1];
+  if (!C().by[no]) return fetching(root);
+  const l = C().by[no], lv = level(no), k = p[0] === 's' ? +p.slice(1) : -1, tell = p === 'tell', sk = l.say[k], ps = partsOf(l), i = ps.findIndex(x => x.id === p), me = ps[i], nx = ps[i + 1];
   (async () => {
     root.classList.add('full', 'ls');
-    const c = { own: taught(999, l.word), dict: C().common, no, noun: true, who: k < 0 ? hearOf(l) : whoOf(l), done: (s, r) => { if (s.old) used(s, r); } };
+    let full = true;                                                       // 講清楚那一段：每一點都是自己講到的
+    const c = { own: taught(999, l.word), dict: C().common, no, noun: true, who: k < 0 && !tell ? hearOf(l) : whoOf(l), done: (s, r) => { if (s.old) used(s, r); if (s.k === 'tell') full = r === 'ok'; } };
     let warm = k === 0 && !more ? oldSay(no, dueItems()) : [];
     if (!more) {
       const x = sk?.s[0], im = x && ill(illOf(L(), chips(L(), x, c.own, c.dict), { t: x.t, noun: true }));
-      root.innerHTML = X0() + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `${im || ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>${warm.length ? `<p class="note">開頭先複習 ${warm.length} 句別的場合學的，比較不會忘。</p>` : ''}`, `<div class="stack"><button class="cta" data-a="go">開始</button>${warm.length ? '<button class="lk" data-a="new">不複習，直接上新的</button>' : ''}</div>`);
+      root.innerHTML = X0() + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `${im || ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(me.title)}</h1><p class="say">${tell ? zh(l.tell.open) : k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>${tell ? `<p class="note">先一點一點練，再自己從頭講到完。<br>漏掉的，對方會再問你。</p>` : ''}${warm.length ? `<p class="note">開頭先複習 ${warm.length} 句別的場合學的，比較不會忘。</p>` : ''}`, `<div class="stack"><button class="cta" data-a="go">開始</button>${warm.length ? '<button class="lk" data-a="new">不複習，直接上新的</button>' : ''}</div>`);
       const a = await choose(root);
       if (a === null) return;
       if (a === 'new') warm = [];
     }
-    const steps = k < 0 ? hearSteps(l) : frameSteps(l, k, more);
+    const steps = tell ? tellSteps(l) : k < 0 ? hearSteps(l) : frameSteps(l, k, more);
     if (await runSteps(root, [...warm, ...steps], c) === null) return;
     (lv.p ||= {})[p] = Date.now();
-    if (k >= 0) plant(`s:${no}:${k}`);
+    if (k >= 0) plant(`s:${no}:${k}`); else if (tell) plant(`v:${no}`);
     save();
-    const S = k < 0 ? [] : [...new Map(steps.filter(s => s.rid).map(s => [s.t, s])).values()], left = k < 0 || more ? 0 : Math.max(0, sk.s.length - 5);
-    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${hearOf(l)}說的話聽得懂了` : c.tl?.size && !c.pts?.size ? '這幾句排得出來了' : '這幾句會講了'}</h1>${total(c, S) ? `<p>${total(c, S)}</p>` : ''}</div>
+    const S = tell ? l.tell.pts : k < 0 ? [] : [...new Map(steps.filter(s => s.rid).map(s => [s.t, s])).values()], left = k < 0 || more ? 0 : Math.max(0, sk.s.length - 5);
+    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${tell ? full ? `這件事你${c.tl?.size && !c.pts?.size ? '排得出來' : '講得清楚'}了` : '這件事從頭講過一遍了' : k < 0 ? `${hearOf(l)}說的話聽得懂了` : c.tl?.size && !c.pts?.size ? '這幾句排得出來了' : '這幾句會講了'}</h1>${total(c, S) ? `<p>${total(c, S)}</p>` : ''}</div>
       <div class="mine">${S.map(x => { const cs = chips(L(), x, c.own, c.dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, noun: true }), 'tiny'), pt(c, x), x.id); }).join('')}</div>
       <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">接著上：${esc(nx.title)}</button>` : ''}${left ? `<button class="sub" data-a="more">再多學 ${left} 句</button>` : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     const a = await choose(root);

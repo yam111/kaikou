@@ -22,13 +22,15 @@ document.addEventListener('click', e => {                                    // 
 // 全部他可以講的句子（骨架＋上場的示範回答），拿來查
 let IDX = {};
 function index() {
-  const L = st().lang;
-  if (IDX[L]) return IDX[L];
+  const L = st().lang, all = C().levels.length;
+  if (IDX[L]?.all === all) return IDX[L];                                  // 進階的場合載進來之後重算一次
   const seen = new Set(), out = [];
   const add = (x, id, l, more = '') => { const k = bare(L, x.t); if (seen.has(k)) return; seen.add(k); out.push({ x, id, s: `${x.zh} ${x.cue || ''} ${l.title} ${more} ${k} ${L === 'ja' ? kanaOf(x.t) + ' ' + (x.r || '') : ''}`.toLowerCase() }); };
   C().zero.forEach(l => l.steps.filter(x => ['join', 'swap', 'recall'].includes(x.k)).forEach(x => add(x, '', l)));
   C().levels.forEach(l => l.say.forEach((k, i) => k.s.forEach((s, j) => add(s, sid(l, i, j), l, k.use))));
+  C().levels.forEach(l => l.tell?.pts.forEach(p => add(p, '', l, p.o)));
   C().levels.forEach(l => l.sim.turns.forEach(t => t.ans.forEach(a => add(a, '', l))));
+  out.all = all;
   return IDX[L] = out;
 }
 function search(q) {

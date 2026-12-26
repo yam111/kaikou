@@ -82,6 +82,8 @@ class Job {
   more(i) { const n = this.names ||= this.wants.map(w => w.map(l => l[0] || '').join('').replace(/ /g, '')), on = n.map(x => x.length > n[i].length && x.startsWith(n[i])); return on[0] ? 2 : +on.some(Boolean); }
   slight(text, fit) { return fit > 6 && (!text || UM.test(text) || len(text) * 4 <= this.full); }      // 只有「呃」一聲、或比該講的短很多：當作還沒開口
   get x() { return this.in.out.subarray(this.from * 160, this.in.n); }
+  // 他講的是哪一句：最像的那句。near（好幾件事接起來講）：句子從長排到短，最長的那種夠像就是它，不然只會認到中間最清楚的一小段
+  which(f) { const i = this.near ? f.findIndex((v, i) => v <= this.near[i]) : -1; return i >= 0 ? i : f.indexOf(Math.min(...f)); }
   // 該不該先聽一下、是不是講完了
   async turn() {
     if (this.busy || this.done || !ear) return;
@@ -111,9 +113,9 @@ class Job {
   // 先聽到目前為止的，寫給他看。calm：他停下來了，這次聽的可以直接當答案
   async peek(now, end, talk, calm) {
     if (this.live && !this.live.text && talk > 40) this.way = (this.way + 1) % 3;      // 講了好一會兒卻一個字都沒聽到：換一種聽法
-    const t = performance.now(), r = await understand(ear, this.x.slice(), this.wants, { B: calm ? 8 : 5, live: !calm, way: this.way, memo: this.memo }), fit = Math.min(...r.fit, 99), text = (fit <= 3 && r.as[r.fit.indexOf(fit)]) || r.alts[0] || '';
+    const t = performance.now(), r = await understand(ear, this.x.slice(), this.wants, { B: calm ? 8 : 5, live: !calm, way: this.way, memo: this.memo }), k = this.which(r.fit), fit = Math.min(r.fit[k] ?? 99, 99), text = (fit <= 3 && r.as[k]) || r.alts[0] || '';
     if (this.done) return;
-    this.live = { r, fit, text, end, calm, at: now, last: text && text !== this.live?.text ? now : this.live?.last ?? now, part: !!text && fit > 3 && len(text) < this.full * .9, more: fit <= 3 ? this.more(r.fit.indexOf(fit)) : 0, ms: performance.now() - t };
+    this.live = { r, fit, text, end, calm, at: now, last: text && text !== this.live?.text ? now : this.live?.last ?? now, part: !!text && fit > 3 && len(text) < this.full * .9, more: fit <= 3 ? this.more(k) : 0, ms: performance.now() - t };
     if (text && (talk > 45 && !this.slight(text, fit) || fit <= 3)) say({ id: this.id, text });      // 才剛開口時聽到的常常是亂猜的，先不寫出來
   }
   // 講完了：好好聽一次。回傳 false＝只是雜音，還沒開口
@@ -132,13 +134,16 @@ class Job {
     }
     this.done = true;
     // 念得多準：跟最像的那句比，一個音一個音打分數。span：有講話的那一段，放給他自己聽
-    const from = none && r && r === this.was ? this.at0 : this.from, vs = none ? voiced(this.db.slice(from)) : rs, span = heard && vs.length ? [vs[0][0] + from, vs[vs.length - 1][1] + from] : null, i = best <= 6 ? Math.max(0, r.fit.indexOf(best)) : 0;
+    const from = none && r && r === this.was ? this.at0 : this.from, vs = none ? voiced(this.db.slice(from)) : rs, span = heard && vs.length ? [vs[0][0] + from, vs[vs.length - 1][1] + from] : null, i = best <= 6 ? Math.max(0, this.which(r.fit)) : 0;
     let pro = null;
-    if (span && this.ph?.[i]) try { const q = await ear.say.rate(this.in.out.slice(from * 160, this.in.n), this.ph[i]); if (q) pro = { i, u: q.u, all: q.all }; } catch (e) { /* 打不出分數就不打，照樣上課 */ }
+    this.cut = from;
+    if (span && !this.near && this.ph?.[i]) try { const q = await ear.say.rate(this.in.out.slice(from * 160, this.in.n), this.ph[i]); if (q) pro = { i, u: q.u, all: q.all }; } catch (e) { /* 打不出分數就不打，照樣上課 */ }
     const top = Math.max(-99, ...this.db);
     say({ id: this.id, done: 1, alts: r?.alts || [], fit: r?.fit || [], as: r?.as || [], silent: !heard, some: this.some, pro, span, ms: heard ? Math.round(r.sec * 1000) : 0, info: { sec: +(this.db.length / 100).toFixed(1), top: Math.round(top), low: Math.round([...this.db].sort((a, b) => a - b)[Math.floor(this.db.length * .1)] ?? -99), took: Math.round(performance.now() - t), peek: Math.round(this.live?.ms || 0) } });
     return true;
   }
+  // 一次講好幾件事的：畫面那邊先看他講到了哪幾點、照什麼順序，再叫這裡照那幾點打分數
+  async score(ph) { let q = null; try { q = await ear.say.rate(this.in.out.slice((this.cut || 0) * 160, this.in.n), ph); } catch (e) { /* 打不出分數就不打 */ } say({ id: this.id, rated: q && { u: q.u, all: q.all } }); }
   async finish() { this.stop = true; while (this.busy) await new Promise(r => setTimeout(r, 20)); if (!this.done) try { await this.end(this.live); } catch (e) { this.fail(e); } }
   fail(e) { if (this.done) return; this.done = true; say({ id: this.id, done: 1, err: 'broken', why: String(e?.message || e).slice(0, 200), alts: [], fit: [], as: [] }); }
 }
@@ -150,5 +155,6 @@ onmessage = async ({ data: m }) => {
   else if (!job || m.id !== job.id) { /* 上一次的聲音，不用理 */ }
   else if (m.do === 'pcm') job.pcm(m.d);
   else if (m.do === 'finish') job.finish();
+  else if (m.do === 'rate') job.score(m.ph);
   else if (m.do === 'drop') { job.done = true; job = null; }
 };

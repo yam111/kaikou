@@ -16,9 +16,10 @@ const norm = w => L() === 'en' ? w.toLowerCase().replace(/’/g, "'") : w, real 
 const bits = t => t.split(/\s+/).map(cut).filter(real);
 
 // 英文句首的大寫拿掉，不然看大寫就知道誰排第一個。I 和名字（Taiwan、Coke）本來就大寫的留著
-let CAP = null;
+let CAP = null, capN = 0;
 function caps() {
-  if (CAP) return CAP;
+  if (CAP && capN === C().levels.length) return CAP;                       // 進階的場合載進來之後再算一次
+  capN = C().levels.length;
   CAP = new Set();
   const walk = o => {
     if (Array.isArray(o)) return o.forEach(walk);

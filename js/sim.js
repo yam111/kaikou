@@ -1,5 +1,5 @@
 // 上場：照劇本演對方。他講什麼，對方就照那個意思做；順序、任務、講法每次隨機。
-import { pick, repair } from './match.js';
+import { pick, plain, repair } from './match.js';
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -28,11 +28,12 @@ export function plan(sim, prev) {
 // ui：npc(句, {rate})、listen(這一回合)、result(這一回合, 紀錄)、quiz(問題, 選項, 句)、turn(…)、generic(種類)
 // listen 回傳 {type:'say', alts} {type:'key', k} {type:'stuck'} {type:'silent'} {type:'quit'}
 export async function run(level, lang, ui, steps) {
-  const log = [], queue = [...steps];
+  const log = [], queue = [...steps], spoke = [];                         // spoke：這場他講過的話
   let helps = 0, repairs = 0;
   const end = level.sim.end.length ? rnd(level.sim.end) : null;
   while (queue.length) {
     const step = queue.shift(), { t, want } = step;
+    if (t.flag.includes('s') && spoke.some(h => { const m = pick(lang, t, h); return m && (!want || m.a.k === want.k); })) continue;      // s：這一點他前面已經一起講了，對方就不再問
     let line = step.line, tries = 0, help = 0, got = null, heard = '', said = [];
     const rec = { id: t.id, cue: t.cue, want: want?.zh || '', npc: line, tries: 0, help: 0, repair: 0, heard: '', a: null, ok: true };
     ui.turn(step);
@@ -40,7 +41,7 @@ export async function run(level, lang, ui, steps) {
     while (!got) {
       const r = await ui.listen(step, { tries, help });
       if (r.type === 'quit') return null;
-      if (r.type === 'key') { got = t.ans.find(a => a.k === r.k); heard = ''; break; }
+      if (r.type === 'key') { got = t.ans.find(a => a.k === r.k); heard = ''; spoke.push([plain(lang, got.t)]); break; }
       if (r.type === 'stuck') {                                          // 「不會講」：先給對方那句的意思，再給答案
         help = Math.min(help + 1, 2); helps++;
         await ui.help(step, help, best(t, want));
@@ -56,7 +57,7 @@ export async function run(level, lang, ui, steps) {
         if (await ui.npc(next, { rate: rep === 'slow' ? .78 : 1 }) === false) return null;
         continue;
       }
-      if (m) { got = m.a; heard = m.heard; break; }
+      if (m) { got = m.a; heard = m.heard; spoke.push(said); break; }
       tries++; rec.tries++;
       ui.heard(heard, 'no');
       if (help >= 2) { got = best(t, want); rec.forced = true; break; }   // 看著答案念，手機還是聽不出來就放行，不卡住

@@ -1,0 +1,120 @@
+@no 231
+@title 東西掉了
+@sign Lost & Found
+@goal 把掉的東西找回來：講清楚掉了什麼、什麼時候掉的、長什麼樣子
+@npc 站員，在火車站的失物招領處，五十幾歲女生，親切、一項一項慢慢問
+@voice us-f
+@scene 下午的火車站，你走到一樓的失物招領櫃台
+@persona 你是火車站失物招領處的職員，五十三歲，親切、有耐心。會一項一項問：掉了什麼、哪一班車、長什麼樣子、裡面有什麼，再請對方留名字和電話。找到了會先確認是不是本人的，沒找到會說找到再打電話，不會隨便保證一定找得到。
+
+[骨架]
+= I left my 〇〇. / I lost my 〇〇. | 說東西忘在哪裡、不見了 | left my/lost my/can't find my
+S I left my <umbrella on the train>. | 我把傘忘在火車上了。 | 下車走到出口，才想起雨具還掛在座位旁邊。 | T279187
+S I left my <bag on the bus>. | 我把包包忘在公車上了。 | 公車開走了，你才發現背後空空的。 | T8891383
+S I left my <phone in the taxi>. | 我把手機忘在計程車上了。 | 回到飯店，發現手機留在剛剛那台車的後座，跟櫃台說。 | ~T9649520
+S I lost my <passport>. | 我的護照不見了。 | 明天要回台灣，出國的證件怎麼找都沒有，跟飯店說。 | T6091215
+S I lost my <room key>. | 我把房間鑰匙弄丟了。 | 逛完街回到飯店，要開門才發現鑰匙沒了。 | ~T2760952
+S I can't find my <wallet>. | 我找不到我的錢包。 | 要付錢了，口袋、包包翻遍了都沒有。 | T2301963
+= Did you find 〇〇? / Have you seen 〇〇? | 問有沒有看到、找到了沒 | did you find/have you seen/has anyone/did anyone
+S Did you find <my key>? | 你們有找到我的鑰匙嗎？ | 飯店幫你找鑰匙，過了一小時你去問結果。 | ~T3333986
+S Did you find <a black umbrella>? | 你們有撿到一把黑色的傘嗎？ | 昨天把雨具忘在餐廳，今天走回去問店員。 | ~T11732220
+S Have you seen <my bag>? | 你有看到我的包包嗎？ | 上完廁所回來，椅子上的包包不在了，問隔壁桌。 | T10674473
+S Have you seen <a blue hat>? | 你有看到一頂藍色的帽子嗎？ | 你把帽子忘在店裡的椅子上，走回去問店員。 | ~T10674473
+S Has anyone found <a wallet>? | 有人撿到錢包嗎？ | 錢包不見了，你到服務台問有沒有人交過來。 | T3818755
+S Has anyone found <a phone>? | 有人撿到手機嗎？ | 手機掉在電影院，散場後你去問工作人員。 | ~T3818755
+
+[聽]
+L When did you last have it? | 它最後一次還在你身上是什麼時候？ | When did you last | -
+L What does it look like? | 它長什麼樣子？ | look like | -
+L What's in it? | 裡面有什麼？ | What's in it | -
+L Let me check for you. | 我幫你查一下。 | Let me check | -
+L Nobody's turned it in yet. | 還沒有人送來。 | Nobody's turned it in | -
+L We'll call you if we find it. | 找到的話會打電話給你。 | We'll call you | -
+
+[講清楚]
+O 今天早上九點左右，你把錢包忘在火車上了。錢包是黑色的，裡面有你的卡。你去失物招領處，把事情講給職員聽。
+N Hi there. What happened? | 你好，怎麼了嗎？ | -
+P I left my wallet on the train. | 我把錢包忘在火車上了。 | 錢包忘在火車上 | wallet + left/lost/find/forgot | ~T279187
+? What did you lose? | 你掉了什麼？
+P I was on the train around nine this morning. | 今天早上九點左右，我在那班火車上。 | 今天早上九點左右的車 | nine/9/morning | -
+? And when was this? | 是什麼時候的事？
+P It's black, and my cards are in it. | 是黑色的，我的卡在裡面。 | 黑色，裡面有卡 | black/card/cards | -
+? What does it look like? | 它長什麼樣子？
+Z Okay, got it. Let me check for you. | 好，知道了。我幫你查一下。
+
+[上場]
+O 下午，你走到火車站的失物招領櫃台。今天早上九點左右，你把錢包忘在火車上了，黑色的，裡面有你的卡。
+# lost
+N Hi, how can I help you? | 你好，需要幫忙嗎？ | -
+N Hi there. Did you lose something? | 你好，掉了東西嗎？ | -
+E What did you lose? | 你掉了什麼？
+W wallet 錢包忘在火車上了
+A wallet | I left my wallet on the train. | 我把錢包忘在火車上了。 | wallet
+A other | Yes, I lost something. | 對，我掉了東西。 | lost/left/forgot/find/^yes/^yeah
+R wallet | Oh no, your wallet. Okay. | 糟糕，是錢包啊。好。
+G other > what
+# what ?
+N Okay, what did you lose? | 好，你掉了什麼？ | -
+E A bag? A phone? | 包包？還是手機？
+W wallet 錢包，忘在火車上
+A wallet | My wallet. I left it on the train. | 我的錢包，我忘在火車上了。 | wallet
+R wallet | Oh no, your wallet. Okay. | 糟糕，是錢包啊。好。
+# when s
+N What time was your train? | 你的車是幾點的？ | -
+N And when was this? | 是什麼時候的事？ | -
+E What time was it? | 是幾點？
+W nine 今天早上九點左右的車
+A nine | It was around nine this morning. | 大概是今天早上九點。 | nine/9/morning
+R nine | Around nine, okay. | 九點左右，好。
+# look s
+N What does it look like? | 它長什麼樣子？ | -
+N Can you describe it for me? | 可以跟我形容一下嗎？ | -
+E What color is it? | 是什麼顏色？
+W black 黑色的，裡面有你的卡
+A black | It's black, and my cards are in it. | 是黑色的，我的卡在裡面。 | black
+R black | Black, with cards inside. Got it. | 黑色，裡面有卡。知道了。
+# name
+N Can you write down your name and number for me? | 可以幫我寫下你的名字和電話嗎？ | -
+E Could you write your name here? | 可以把你的名字寫在這裡嗎？
+W pen 你手邊沒有筆，跟她借
+W ok 答應她，馬上寫
+A pen | Sorry, can I borrow a pen? | 不好意思，可以借我筆嗎？ | pen
+A ok | Sure, no problem. | 好，沒問題。 | ^sure/^yes/^yeah/^ok/problem/course
+R pen | Of course. Here you go. | 當然，給你。
+R ok | Thank you. | 謝謝。
+# found
+C 名字寫好了。問她錢包找到了沒。
+A found | Did you find my wallet? | 你們有找到我的錢包嗎？ | find/found/have/there/any
+I Good news! Someone just turned it in. | 好消息！剛剛有人送來了。 | 剛剛有人送來了
+I Not yet, sorry. We'll call you if we find it. | 還沒有，抱歉。找到的話會打電話給你。 | 還沒有，找到會打電話
+I It's at our downtown station. You can pick it up there. | 在我們市中心那一站，你可以去那邊拿。 | 在市中心那一站
+Q 她說錢包怎麼了？
+# id ! >look
+N Do you have any ID on you? | 你身上有證件嗎？ | -
+E Do you have your passport with you? | 你有帶護照嗎？
+W yes 有，帶了護照
+W no 護照放在飯店，沒帶
+A no | Sorry, it's at my hotel. | 不好意思，在我的飯店。 | hotel/^no/don't/not
+A yes | Yes, I have my passport. | 有，我有護照。 | ^yes/^yeah/have/passport/here
+R yes | Perfect, thank you. | 太好了，謝謝。
+R no | That's okay. Your name is fine for now. | 沒關係，先給我名字就可以了。
+# wait ! >look <found
+N This might take a few minutes. Is that okay? | 可能要花幾分鐘，可以嗎？ | -
+E Can you wait a little? | 可以等一下嗎？
+W yes 沒關係，你可以等
+W long 先問她大概要等多久
+A long | How long will it take? | 要花多久？ | how long/how many
+A yes | That's fine. I can wait. | 沒關係，我可以等。 | fine/wait/okay/^yes/^sure/problem
+R yes | Thanks for your patience. | 謝謝你耐心等。
+R long | About ten minutes. | 大概十分鐘。
+Z Take care now! | 保重喔！
+
+[地雷]
+! I left my wallet on the train. | 「忘在哪裡」用 left，不用 forgot：I left it on the train。講 I forgot my wallet 通常是「忘了帶出門」，聽起來不像掉在車上。
+! Has anyone turned in a wallet? | 「有人撿到交過來」是 turn in。聽到 Nobody's turned it in，意思是還沒有人送來，不是轉彎。
+
+[字]
+left=忘在、留在; lost=弄丟了; can't find=找不到; umbrella=傘; train=火車; bag=包包; bus=公車; phone=手機; taxi=計程車; passport=護照; room key=房間鑰匙; key=鑰匙; wallet=錢包; find=找到; found=撿到、找到; seen=看到; black=黑色的; blue=藍色的; hat=帽子
+last=最後一次; look like=看起來像、長得; let me=讓我; check=查一下; for you=幫你; nobody's=沒有人; turned it in=送來了、交過來; turned in=送來、交過來; yet=還（沒）; call=打電話給; hi there=你好; happened=發生; lose=弄丟; around=大約; this morning=今天早上; cards=卡; got it=知道了
+help=幫忙; time=時間; oh no=糟糕; forgot=忘了; color=顏色; describe=形容; inside=裡面; write down=寫下來; write=寫; name=名字; number=電話號碼; borrow=借; pen=筆; of course=當然; here you go=給你; no problem=沒問題
+good news=好消息; downtown=市中心; station=車站; pick it up=去拿; id=身分證件; on you=在你身上; with you=帶在身上; hotel=飯店; perfect=太好了; that's okay=沒關係; fine=可以; for now=先、暫時; few=幾個; minutes=分鐘; wait=等; little=一下; long=久; patience=耐心; take care=保重

@@ -29,14 +29,14 @@ view('talk', root => {
     root.innerHTML = `${hd}<div class="none">${ill(sceneOf(L(), z.no), 'pl')}<b>上完第 1 課就能練</b><p>這裡會拿你學過的句子，<br>跟你演店員、演路人，一句一句來。</p><button class="cta" data-z="${z.no}">去上第 ${z.no - 100} 課</button></div>`;
     return;
   }
-  const nu = all.filter(x => !x.n).reverse(), old = all.filter(x => x.n).reverse(), on = C().levels.filter(l => state(l.no) === 'on').length;
+  const nu = all.filter(x => !x.n).reverse(), old = all.filter(x => x.n).reverse(), on = C().first.filter(l => state(l.no) === 'on').length;
   root.innerHTML = `${hd}
     <section class="hero">${ill('howabout', 'pl')}${n ? `<small>今天開口 ${n} 次</small>` : '<small>大約五分鐘</small>'}<h2>練一輪</h2><p>先快問快答：對方問，你馬上回。<br>再演兩段情境，都是你上過的課。</p><button class="cta" data-go>開始</button></section>
     ${un ? `<button class="row1" data-read>${pic('microphone')}<span><b>補念 ${un} 句</b><small>不出聲的時候排過，還沒念出來。念了才知道準不準</small></span>${ico('next')}</button>` : ''}
     <h2 class="sec">自己挑情境<i>${old.length ? `練過 ${old.length}／${all.length} 段` : `${all.length} 段`}</i></h2>
     ${rest ? `<p class="secp">上完第 ${rest.no - 100} 課，會再多 ${rest.more.length} 段。</p>` : ''}
     <div class="path scn2">${[...nu, ...old].map(row).join('')}</div>
-    <button class="row1" data-scene>${ill(sceneOf(L(), C().levels[0].no), 'tiny')}<span><b>想要更長的：${C().levels.length} 個場合</b><small>${on ? `上完 ${on} 個。` : ''}每次順序不一樣，還會突然出狀況</small></span>${ico('next')}</button>`;
+    <button class="row1" data-scene>${ill(sceneOf(L(), C().first[0].no), 'tiny')}<span><b>想要更長的：${C().first.length} 個場合</b><small>${on ? `上完 ${on} 個。` : ''}每次順序不一樣，還會突然出狀況</small></span>${ico('next')}</button>`;
 });
 
 // 練完：講了幾次、哪幾句最需要再練

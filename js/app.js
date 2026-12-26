@@ -1,12 +1,12 @@
 // 開口：第一次打開、首頁、設定、分頁。
-import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet } from './ui.js';
+import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet, later } from './ui.js';
 import { warm, EAR, log } from './ear.js';
 import { romaOf } from './match.js';
 import { points } from './rate.js';
 import { ill, sceneOf, groupOf } from './ill.js';
 import { st, my, save, flush, today, backup, restore, saidToday } from './store.js';
 import { view, go, back, cur, whenShown, redraw, TABS } from './nav.js';
-import { dueItems } from './path.js';
+import { dueItems, fetching } from './path.js';
 import './talk.js';
 import './stage.js';
 import './pocket.js';
@@ -35,22 +35,22 @@ view('hello', root => {
 });
 
 // ---------- 首頁：現在該上的那一課，再來是全部的課 ----------
-const GPIC = { 聽不懂怎麼辦: 'lifebuoy', 認識人: 'hand-waving', 吃喝: 'bowl-food', 買東西: 'shopping-bag', 移動: 'train', 住宿和機場: 'bed', 身體: 'first-aid', 約人: 'phone', 聊天: 'chats-circle' };
+const GPIC = { 出事了: 'lifebuoy', 住宿: 'bed', 工作: 'users-three', 全部用上: 'flag-checkered', 聽不懂怎麼辦: 'lifebuoy', 認識人: 'hand-waving', 吃喝: 'bowl-food', 買東西: 'shopping-bag', 移動: 'train', 住宿和機場: 'bed', 身體: 'first-aid', 約人: 'phone', 聊天: 'chats-circle' };
 // 整個課程有幾段、現在在哪一段：一打開就看得到，不用滑到最下面才知道後面還有什麼
 function road(ends) {
-  const d = C(), n = d.levels.filter(l => state(l.no) === 'on').length, a = ends >= d.zero.length, b = n >= d.levels.length;
+  const d = C(), on = nos => nos.filter(x => state(x) === 'on').length, n = on(d.first.map(l => l.no)), a = ends >= d.zero.length, b = n >= d.first.length, more = moreNos(), m = on(more);
   const stop = (k, i, t, sub, cls) => `<button data-to="${k}" class="${cls}"><i>${cls === 'ok' ? ico('ok') : i}</i><b>${t}</b><small>${sub}</small></button>`;
-  return `<div class="road">${stop('zero', 1, '從零開始', `${ends}／${d.zero.length} 課`, a ? 'ok' : 'now')}${stop('scene', 2, `${d.levels.length} 個場合`, n ? `初階，上完 ${n} 個` : '初階', b ? 'ok' : a ? 'now' : '')}${stop('more', 3, '進階場合', '還沒做', 'off')}</div>`;
+  return `<div class="road">${stop('zero', 1, '從零開始', `${ends}／${d.zero.length} 課`, a ? 'ok' : 'now')}${stop('scene', 2, `${d.first.length} 個場合`, n ? `初階，上完 ${n} 個` : '初階', b ? 'ok' : a ? 'now' : '')}${more.length ? stop('more', 3, '進階場合', m ? `上完 ${m}／${more.length} 個` : `${more.length} 個`, m >= more.length ? 'ok' : a && b ? 'now' : '') : ''}</div>`;
 }
-const MORE = `<h2>進階場合</h2><div class="plan"><p>還沒做，現在只有前面兩段。打算再加 90 個場合：</p>
-  <p><b>先加 45 個</b>簡短聊自己、處理小問題。像訂位、房間有問題、東西掉了、聊工作和週末。</p>
-  <p><b>再加 45 個</b>把事情講清楚、講理由。像退換貨、改班機、跟醫生講清楚症狀、聊電影心得。</p></div>
-  <button class="cta" data-close>知道了</button>`;
+const moreNos = () => C().more.flatMap(s => s.groups.flatMap(g => g.nos));
+// 一段場合照主題分組，一組一格。s：第幾段（0 初階）
+const tiles = (gs, s) => `<div class="grp">${gs.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}" data-s="${s}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
 view('home', (root, { to }) => {
-  const d = C(), z = nextZero(), zs = d.zero, ends = zs.filter(l => my().lv[l.no]?.end).length, nx = z ? null : d.by[nextNo()], rv = Math.min(dueItems().length, 12), can = Object.keys(my().item).filter(i => i[0] === 'z').length;
-  const mid = z && my().lv[z.no]?.at > 1, dark = z || nx ? null : d.levels.find(l => !lit(l.no));      // 場合全部走過了：還沒亮的招牌再挑戰一次
+  const d = C(), z = nextZero(), zs = d.zero, ends = zs.filter(l => my().lv[l.no]?.end).length, no = z ? 0 : nextNo(), nx = d.by[no], rv = Math.min(dueItems().length, 12), can = Object.keys(my().item).filter(i => i[0] === 'z').length;
+  if (no && !nx) later().then(() => { if (root.isConnected) redraw(); }, () => {});      // 前面都上完了，接下來是進階的：還沒抓下來就先抓
+  const mid = z && my().lv[z.no]?.at > 1, dark = z || no ? null : d.levels.find(l => !lit(l.no));      // 場合全部走過了：還沒亮的招牌再挑戰一次
   const hero = z ? `<section class="hero">${ill(sceneOf(st().lang, z.no), 'pl')}<small>${ends ? '接著上' : '從這裡開始'}　第 ${z.no - 100} 課</small><h2>${esc(z.title)}</h2><p>學會講「${esc(z.can)}」</p><button class="cta" data-z="${z.no}">${mid ? '接著上次上' : '開始上課'}</button></section>`
-    : nx ? `<section class="hero">${ill(sceneOf(st().lang, nx.no), 'pl')}<small>下一個場合</small><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p><button class="cta" data-no="${nx.no}">開始</button></section>` : dark ? `<section class="hero">${ill(sceneOf(st().lang, dark.no), 'pl')}<small>${d.levels.length} 個場合都走過了，招牌亮了 ${d.levels.filter(l => lit(l.no)).length} 塊</small><h2>${esc(dark.title)}</h2><p>再來一次，這次不看字。講得完，招牌就亮。</p><button class="cta" data-no="${dark.no}">挑戰</button></section>` : `<section class="hero"><h2>招牌全亮了</h2><p>現在有的都學完了。快忘的句子會出現在「複習」，記得回來看看。</p></section>`;
+    : nx ? `<section class="hero">${ill(sceneOf(st().lang, nx.no), 'pl')}<small>下一個場合</small><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p><button class="cta" data-no="${nx.no}">開始</button></section>` : no ? '<section class="hero"><small>前面的都上完了</small><h2>接下來是進階場合</h2><p>正在下載，連著網路等一下就好。</p></section>' : dark ? `<section class="hero">${ill(sceneOf(st().lang, dark.no), 'pl')}<small>${d.levels.length} 個場合都走過了，招牌亮了 ${d.levels.filter(l => lit(l.no)).length} 塊</small><h2>${esc(dark.title)}</h2><p>再來一次，這次不看字。講得完，招牌就亮。</p><button class="cta" data-no="${dark.no}">挑戰</button></section>` : `<section class="hero"><h2>招牌全亮了</h2><p>現在有的都學完了。快忘的句子會出現在「複習」，記得回來看看。</p></section>`;
   root.innerHTML = `<header class="hd"><h1 class="logo">開<i class="kou" role="img" aria-label="口"></i></h1>
       <div class="seg"><button data-lang="ja" aria-pressed="${st().lang === 'ja'}">日文</button><button data-lang="en" aria-pressed="${st().lang === 'en'}">英文</button></div>
       <button class="ic" data-set-open aria-label="設定">${ico('gear')}</button></header>
@@ -61,25 +61,29 @@ view('home', (root, { to }) => {
     ${road(ends)}
     <h2 class="sec" id="zero">從零開始<i>${can ? `會講 ${can} 句` : `${zs.length} 課`}</i>${zs.length - ends > 2 ? '<button class="lk" data-check>先考一考</button>' : ''}</h2>
     <div class="path">${zs.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no - 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>
-    <h2 class="sec" id="scene">真的會遇到的場合<i>${d.levels.length} 個，初階</i></h2>
+    <h2 class="sec" id="scene">真的會遇到的場合<i>${d.first.length} 個，初階</i></h2>
     <p class="secp">上完「從零開始」再來最順。急著用也可以直接挑。</p>
-    <div class="grp">${d.groups.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
+    ${tiles(d.groups, 0)}
+    ${d.more.length ? `<h2 class="sec" id="more">進階場合<i>${moreNos().length} 個</i></h2>
+    <p class="secp">比前面長。每個場合多一段練習：把一件事從頭講清楚，漏掉的對方會問你。</p>
+    ${d.more.map(x => `<h3 class="sec3">${esc(x.title)}</h3><p class="secp">${esc(x.sub)}</p>${tiles(x.groups, x.id)}`).join('')}
+    ${d.more.length < 2 ? '<p class="secp end">再難一點的 45 個（把事情講清楚、講理由，像退換貨、改班機、聊電影心得）還在做。</p>' : ''}` : ''}`;
   if (to) setTimeout(() => $('#' + to, root)?.scrollIntoView());               // 從「練口說」過來：直接停在那一段
   root.onclick = async e => {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.z) go('lesson', { no: +b.dataset.z });
-    else if (b.dataset.to === 'more') sheet(MORE);
     else if (b.dataset.to) $('#' + b.dataset.to, root).scrollIntoView({ behavior: 'smooth' });
     else if (b.hasAttribute('data-check')) go('check');
     else if (b.dataset.no) go('level', { no: +b.dataset.no });
-    else if (b.dataset.g) go('group', { i: +b.dataset.g });
+    else if (b.dataset.g) go('group', { i: +b.dataset.g, s: +b.dataset.s });
     else if (b.dataset.tab) go(b.dataset.tab);
-    else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); if (!st().set.quiet) warm(st().lang); redraw(); $('#view').scrollTop = 0; } else if (b.hasAttribute('data-set-open')) settings();
+    else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); if (!st().set.quiet) warm(st().lang); redraw(); $('#view').scrollTop = 0; idle(); } else if (b.hasAttribute('data-set-open')) settings();
   };
 });
-view('group', (root, { i }) => {
-  const g = C().groups[i];
+view('group', (root, { i, s }) => {
+  const d = C(), g = (s ? d.more.find(x => x.id === s).groups : d.groups)[i];
+  if (s && !d.all) return fetching(root);
   root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>${esc(g.name)}</h1><span class="ic"></span></div>
     <div class="path scn2">${g.nos.map(n => C().by[n]).filter(Boolean).map(l => `<button data-no="${l.no}" class="${state(l.no) === 'on' ? 'ok' : state(l.no) === 'half' ? 'now' : ''}"><i>${state(l.no) === 'on' ? ico('ok') : ''}</i><span><b>${esc(l.title)}</b><small>${esc(l.goal)}</small></span>${ill(sceneOf(st().lang, l.no), 'tiny')}${lit(l.no) ? '<em class="kou on"></em>' : ''}</button>`).join('')}</div>`;
   root.onclick = e => { const b = e.target.closest('[data-no]'); if (b) go('level', { no: +b.dataset.no }); };
@@ -157,12 +161,15 @@ whenShown(n => {
 $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.dataset.n); };
 
 // ---------- 開機 ----------
+// 進階的場合：畫面都好了、閒著的時候先抓下來，之後沒網路也能上
+const idle = () => setTimeout(() => later().catch(() => {}), 3000);
 (async () => {
   setBody();
   watch($('#view'));
   try { await course(); } catch (e) { $('#view').innerHTML = `<div class="pg"><p class="empty">課程沒有下載下來。<br>連上網路再打開一次。</p></div>`; return; }
   go(st().seen.hi ? 'home' : 'hello', {}, { replace: true });
   if (st().seen.hi && !st().set.quiet) setTimeout(() => warm(st().lang), 500);      // 語音辨識先準備好，等一下按了就能講
+  idle();
   if ('serviceWorker' in navigator && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
 })();
 window.kk = { go, back, st, my, C };                                       // 自動測試用

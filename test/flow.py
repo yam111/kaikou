@@ -1,7 +1,7 @@
-# 一個場合從頭到尾：三個句型 → 聽懂對方 → 真的講一次 → 結果，再看複習、查句子。
+# 一個場合從頭到尾：幾個句型 → 聽懂對方 → （進階的）把一件事講清楚 → 真的講一次 → 結果，再看複習、查句子。
 #   python test/flow.py ja 11 [quiet|wrong]     每個畫面截圖，拼成總覽圖
-#   python test/flow.py all [quiet] ja:1-10     只看會不會卡住、有沒有錯（聲音六倍快）
-import json, sys
+#   python test/flow.py all [quiet] ja:1-10     只看會不會卡住、有沒有錯（聲音六倍快）。進階的場合是 ja:201-245、ja:301-345
+import json, os, sys
 from shot import App
 from walk import EAR, FAST, RATE, press, sheet, walk
 sys.stdout.reconfigure(encoding='utf-8')
@@ -57,7 +57,7 @@ def scene(a, no, name='', shots=True, mode=''):
     """一個場合：每一段都上完。回傳 (截圖, 有沒有走到結果頁)"""
     p, got = a.p, []
     L = next(l for l in a.data['levels'] if l['no'] == no)
-    for part in [*('s%d' % i for i in range(len(L['say']))), 'hear']:
+    for part in [*('s%d' % i for i in range(len(L['say']))), 'hear'] + (['tell'] if L.get('tell') else []):
         p.evaluate("([no,p])=>kk.go('part',{no,p})", [no, part])
         g, n = walk(a, '%s%s' % (name, part), shots=shots, limit=260, miss=(3, 4, 8, 9, 10) if mode == 'wrong' else ())
         got += g
@@ -71,6 +71,10 @@ def scene(a, no, name='', shots=True, mode=''):
 def app(lang, mode='', fast=False):
     a = App(lang, ear=(FAST if fast else '') + EAR + RATE, state={'v': 1, 'lang': lang, 'set': {'quiet': mode == 'quiet'}, 'seen': {'hi': 1, 'how': 1}})
     a.lang, a.data = lang, json.load(open('data/%s.json' % lang, encoding='utf-8'))
+    for n in (2, 3):                                                       # 進階的場合另外打包，App 要用到才抓：測的時候先抓好
+        if os.path.exists('data/%s%d.json' % (lang, n)):
+            a.data['levels'] += json.load(open('data/%s%d.json' % (lang, n), encoding='utf-8'))['levels']
+    a.p.evaluate("import('./js/ui.js').then(m=>m.later())")
     if fast:
         a.p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
     return a
@@ -81,7 +85,7 @@ def main():
         mode = 'quiet' if 'quiet' in sys.argv else ''
         for arg in [x for x in sys.argv[2:] if x != 'quiet'] or ['ja', 'en']:
             lang, _, part = arg.partition(':')
-            lo, _, hi = (part or '0-99').partition('-')
+            lo, _, hi = (part or '0-999').partition('-')
             a = app(lang, mode, fast=True)
             for l in a.data['levels']:
                 if int(lo) <= l['no'] <= int(hi):

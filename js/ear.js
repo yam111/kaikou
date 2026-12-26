@@ -69,7 +69,7 @@ export function listen(o) {
   if (window.__ear) {                                                    // 自動測試用：直接給文字
     const t0 = Date.now();
     o.onLive?.(true);
-    Promise.resolve(window.__ear(o.lang)).then(t => { if (done) return; const alts = (Array.isArray(t) ? t : [t]).filter(Boolean); o.onText?.(alts[0] || ''); self.end({ alts, ms: Date.now() - t0 + 1200, ...window.__rate?.(o, alts) }); });
+    Promise.resolve(window.__ear(o.lang)).then(t => { if (done) return; const alts = (Array.isArray(t) ? t : [t]).filter(Boolean); o.onText?.(alts[0] || ''); const x = { alts, ms: Date.now() - t0 + 1200, ...window.__rate?.(o, alts) }; if (!o.many || !alts.length) return self.end(x); o.many.after(x, async ph => window.__rate?.({ ...o, phs: [ph] }, alts)?.pro || null).then(y => self.end({ ...x, ...y })); });
   } else if (own) mine(self, o);
   else if (SR) phone(self, o);
   else setTimeout(() => self.end({ err: 'none' }));
@@ -77,13 +77,20 @@ export function listen(o) {
 }
 
 // ---- 自己聽 ----
-function mine(self, { lang, wants = [], phs = [], onText, onLive, onVol, onWait, sil = 1300, wait = 9000, max = 25000 }) {
+// many：一次講好幾件事。wants 是各種接法（長的在前面），他可能只講其中一件；太短的算不算開口，要拿最短的那句來比。
+//   near：每一種接法差多少以內算講到；after(聽到的, 打分數)：先看講到哪幾句，再照那幾句打分數，回傳加上去的東西
+function mine(self, { lang, wants = [], phs = [], onText, onLive, onVol, onWait, many = null, sil = 1300, wait = 9000, max = 25000 }) {
   const id = ++seq, at = Date.now();
   let m = null, sent = 0, live = false, dog = 0, rate = 0, peak = 0, un = null, asked = false, tape = [];
   const mem = { t: at, lang, want: wants[0] || '' };
   const send = (d, t) => wk?.postMessage({ id, ...d }, t || []);
   self.off = () => { clearTimeout(dog); un?.(); m?.close(); if (hook === got) hook = null; if (sent) send({ do: 'drop' }); return {}; };
-  const over = ({ span, ...x }) => { note({ ...mem, ...x, pro: x.pro ? Math.round(x.pro.all * 100) : undefined, rate, peak: +peak.toFixed(3), n: sent, sec: +((Date.now() - at) / 1000).toFixed(1), alts: x.alts?.slice(0, 3), fit: x.fit?.map(v => Number.isFinite(v) ? +v.toFixed(1) : 99), as: x.as?.slice(0, 1) }); self.end({ ...x, clip: span ? clip(tape, rate, span) : '' }); };
+  const rated = ph => new Promise(r => { const t = setTimeout(() => r(null), 8000); hook = d => { if (!('rated' in d)) return; clearTimeout(t); hook = got; r(d.rated); }; send({ do: 'rate', ph }); });
+  const over = async ({ span, ...x }) => {
+    if (many && !x.err && !x.silent) { x = { ...x, ...await many.after(x, rated) }; if (self.done) return; }
+    note({ ...mem, ...x, got: x.got?.length, pro: x.pro ? Math.round(x.pro.all * 100) : undefined, rate, peak: +peak.toFixed(3), n: sent, sec: +((Date.now() - at) / 1000).toFixed(1), alts: x.alts?.slice(0, 3), fit: x.fit?.map(v => Number.isFinite(v) ? +v.toFixed(1) : 99), as: x.as?.slice(0, 1) });
+    self.end({ ...x, clip: span ? clip(tape, rate, span) : '' });
+  };
   const got = d => {
     if (self.done) return;
     if (d.text !== undefined) { onText?.(d.text); return; }
@@ -94,7 +101,7 @@ function mine(self, { lang, wants = [], phs = [], onText, onLive, onVol, onWait,
     hook = got;
     m = mic((x, r) => {
       if (self.done) return;
-      if (!sent) { rate = r; send({ do: 'start', rate, wants: wants.map(w => slots(lang, w)), ph: phs, sil: sil / 10, wait: wait / 10, max: max / 10 }); }
+      if (!sent) { rate = r; const W = wants.map(w => slots(lang, w)); send({ do: 'start', rate, wants: W, ph: phs, sil: sil / 10, wait: wait / 10, max: max / 10, ...(many ? { near: many.near, long: Math.max(1, Math.min(...W.map(w => w.reduce((n, l) => n + (l[0] || '').replace(/ /g, '').length, 0)))) } : {}) }); }
       sent++;
       let s = 0;
       for (let i = 0; i < x.length; i += 4) s += x[i] * x[i];

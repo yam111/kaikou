@@ -65,11 +65,12 @@ export function zeroSents(l) {
   return l.sents = S;
 }
 
-// ---- 一個場合：三個句型、聽懂對方、真的講一次 ----
+// ---- 一個場合：幾個句型、聽懂對方、（進階的）把一件事講清楚、真的講一次 ----
 export const whoOf = l => l.npc.split(/[，,、]/)[0], hearOf = l => l.hear_who || whoOf(l);      // hearOf：聽力那一段講話的人（多半就是對方）
 export function partsOf(l) {
   return [...l.say.map((k, i) => ({ id: 's' + i, title: k.use, sub: `教你講 ${Math.min(5, k.s.length)} 句` })),
     { id: 'hear', title: `聽懂${hearOf(l)}會說的話`, sub: `${l.hear.length} 句，聽得懂就好` },
+    ...(l.tell ? [{ id: 'tell', title: '把這件事講清楚', sub: `${l.tell.pts.length} 個重點，自己從頭講到完` }] : []),
     { id: 'sim', title: `跟${whoOf(l)}真的講一次`, sub: '用剛剛學的句子把事情辦完' }];
 }
 export function frameSteps(l, k, more = false) {
@@ -95,6 +96,8 @@ function catchWord(h) {
   const r = i < 0 ? '' : rs.slice(i, i + ks.length).join(' ').replace(/[,.?!]/g, '');
   return `聽到 ${r || plain('ja', h.key)}，就知道對方在說什麼。`;
 }
+// 把一件事講清楚：先一點一點練熟（聽 → 念 → 蓋起來講），再自己從頭講到完
+export const tellSteps = l => [...l.tell.pts.map((x, i, all) => ({ ...x, k: 'join', cue: '', note: `第 ${i + 1} 點，共 ${all.length} 點` })), { k: 'tell', ...l.tell }];
 export function hearSteps(l) {
   const out = [];
   for (let i = 0; i < l.hear.length; i += 3) {
@@ -176,7 +179,7 @@ export const checkSteps = () => C().zero.filter(l => !my().lv[l.no]?.end).map(l 
 });
 
 // ---- 複習 ----
-// 代號 → 一步。z:課:第幾句、s:場合:句型、t:場合:對方的哪一句
+// 代號 → 一步。z:課:第幾句、s:場合:句型、t:場合:對方的哪一句、v:場合（把那件事從頭講一次）
 export function reviewStep(id) {
   const [type, no, key] = id.split(':'), d = C();
   if (type === 'z') {
@@ -186,6 +189,7 @@ export function reviewStep(id) {
   const l = d.by[no];
   if (!l) return null;
   const own = taught(999, l.word), dict = d.common;
+  if (type === 'v') return l.tell ? { k: 'tell', ...l.tell, rid: id, own, dict, no: l.no, who: whoOf(l), tag: `講清楚：${esc(l.title)}` } : null;
   if (type === 's') {
     const sk = l.say[key];
     if (!sk) return null;

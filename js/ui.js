@@ -80,28 +80,53 @@ export function closeSheet() {
 }
 
 // ---- 課程資料 ----
-const DATA = {};
+// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合
+const DATA = {}, LATER = {};
+export const isZero = no => no > 100 && no < 200, stageOf = no => no > 200 ? Math.floor(no / 100) : 0;
 // 一個場合裡所有的句子
-const linesOf = l => [l.say.map(k => k.s), l.hear, l.trap, l.generic, l.sim.end, l.sim.turns.map(t => [t.npc, t.ans, t.info, Object.values(t.react).flat(), t.easy || []].flat())].flat(2);
+const linesOf = l => [l.say.map(k => k.s), l.hear, l.trap, l.generic, l.sim.end, l.tell ? [l.tell.ask, l.tell.end, ...l.tell.pts, ...l.tell.pts.map(p => p.q)] : [], l.sim.turns.map(t => [t.npc, t.ans, t.info, Object.values(t.react).flat(), t.easy || []].flat())].flat(2);
+function put(d, levels) {
+  for (const l of levels) {
+    d.by[l.no] = l;
+    for (const k in l.word) d.dict[k] ??= l.word[k];
+    for (const x of linesOf(l)) x.no = l.no;                             // 點字時先查這個場合自己的意思（free 在這裡是「有空」還是「免費」）
+  }
+}
+const read = async f => { const r = await fetch(`data/${f}.json`); if (!r.ok) throw new Error('課程讀不到'); return r.json(); };
+// 進階的場合另外打包（data/ja2.json、ja3.json），一打開不用等它，用到或閒著的時候才抓，抓來併進同一份課程。抓不到（沒網路）會丟錯誤，下次再試
+export function later(lang = st().lang) {
+  const d = DATA[lang];
+  if (d.more.length && !$('#signs2')) document.head.insertAdjacentHTML('beforeend', '<link id="signs2" rel="stylesheet" href="css/signs2.css">');      // 招牌的字型也是用到才抓
+  return LATER[lang] ||= Promise.all(d.more.map(s => read(lang + s.id))).then(ps => {
+    for (const p of ps) {
+      put(d, p.levels);
+      d.levels.push(...p.levels);
+      Object.assign(d.tiles, p.tiles);
+      for (const k in p.lex) d.lex[k] = d.lex[k] ? `${d.lex[k]}|${p.lex[k]}` : p.lex[k];
+    }
+    d.all = true;
+    if (st().lang === lang) learn(lang);
+  }).catch(e => { LATER[lang] = null; throw e; });
+}
+const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, d.zero.flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
+const usedLater = lang => Object.keys(st()[lang].lv).some(n => n > 200);
 export async function course(lang = st().lang) {
   if (!DATA[lang]) {
-    const r = await fetch(`data/${lang}.json`);
-    if (!r.ok) throw new Error('課程讀不到');
-    const d = await r.json();
-    d.by = Object.fromEntries(d.levels.map(l => [l.no, l]));
+    const d = await read(lang);
+    d.by = {};
     d.dict = { ...d.common };
-    for (const l of d.levels) {
-      for (const k in l.word) d.dict[k] ??= l.word[k];
-      for (const x of linesOf(l)) x.no = l.no;                           // 點字時先查這個場合自己的意思（free 在這裡是「有空」還是「免費」）
-    }
-    if (d.lex) setLexicon(d.lex);
+    put(d, d.levels);
+    d.first = [...d.levels];                                             // 初階那 30 個
+    d.more ||= [];
+    d.all = !d.more.length;
     d.zero ||= [];                                                       // 從零開始的課
     d.zby = Object.fromEntries(d.zero.map(l => [l.no, l]));
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
     for (const l of d.zero) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
     DATA[lang] = d;
-    setWords(lang, d.zero.flatMap(l => Object.keys(l.word)), Object.keys(d.dict));
-  } else setWords(lang, DATA[lang].zero.flatMap(l => Object.keys(l.word)), Object.keys(DATA[lang].dict));
+  }
+  learn(lang);
+  if (!DATA[lang].all && usedLater(lang)) await later(lang).catch(() => {});      // 上過進階的：複習、查句子都用得到，先抓好
   return DATA[lang];
 }
 export const C = () => DATA[st().lang];
@@ -186,9 +211,14 @@ export function kkOf(t) {
 // 場合上到哪：on 整個上完、half 上到一半、空的還沒碰。lit：不看字也辦成過，招牌才亮
 export const state = no => { const v = my().lv[no]; return v?.end ? 'on' : v && (v.p || v.done?.length || v.tries) ? 'half' : ''; };
 export const lit = no => !!my().lv[no]?.pass;
-export function nextNo(skip) {
-  const nos = C().groups.flatMap(g => g.nos).filter(n => C().by[n] && n !== skip);
-  return nos.find(n => state(n) === 'half') || nos.find(n => !state(n)) || 0;
+// 下一個場合：先找同一段裡上到一半的、還沒上的，這一段都上完了就換後面那一段。skip：剛上完的這個
+export function nextNo(skip = 0) {
+  const d = C(), all = [[0, d.groups], ...d.more.map(s => [s.id, s.groups])], from = Math.max(0, all.findIndex(s => s[0] === stageOf(skip)));
+  for (const [, gs] of [...all.slice(from), ...all.slice(0, from)]) {
+    const nos = gs.flatMap(g => g.nos).filter(n => n !== skip), n = nos.find(n => state(n) === 'half') || nos.find(n => !state(n));
+    if (n) return n;
+  }
+  return 0;
 }
 // 從零開始：下一課是哪一課（全部上完是 undefined）
 export const nextZero = () => C().zero.find(l => !my().lv[l.no]?.end);
@@ -246,9 +276,9 @@ const NOMIC = '<button class="lk in" data-a="nomic">先不用麥克風，繼續�
 export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.some ? '有聽到聲音，可是聽不出來是什麼，靠近一點再講一次' : '沒聽到聲音，靠近一點再講一次';
 let L = null, waiting = null;
 // 開始聽。xs：可能要講的句子，最該講的放第一個。ready：示範放完沒（設成自動打開的，放完才開始聽）
-// now：他剛剛按的就是「再念一次」，不用再按一次燈
+// now：他剛剛按的就是「再念一次」，不用再按一次燈。o：{ sil, max, long } 一次講好幾句的時候，停多久才算講完、最長聽多久（ear.js）
 // 回傳 { alts, fit, as, pro, clip, ms }；沒聲音是 { silent:true }；中途離開是 { gone:true }
-export async function hear(root, ready, xs = [], now = false) {
+export async function hear(root, ready, xs = [], now = false, o = {}) {
   const b = $('.lamp', root), h = $('.heard', root), t = $('.lamphint', root);
   const hint = x => { if (t) t.textContent = x || (b.classList.contains('rest') ? '先聽完' : t.dataset.t); };
   if (!b) return { gone: true };
@@ -269,7 +299,7 @@ export async function hear(root, ready, xs = [], now = false) {
   let me = null;
   L = null;
   me = L = listen({
-    lang: st().lang, wants: xs.map(x => x.t), phs: xs.map(x => phones(st().lang, x, chips(st().lang, x, {}, C().common))?.ph || null),
+    ...o, lang: st().lang, wants: xs.map(x => x.t), phs: o.many ? [] : xs.map(x => phones(st().lang, x, chips(st().lang, x, {}, C().common))?.ph || null),
     onLive: (on, think) => { if (b.isConnected && L === me) { b.dataset.s = on ? 'live' : think ? 'busy' : 'idle'; hint(on ? '在聽了，講完會自己停' : think ? '聽聽看…' : ''); } },
     onText: x => { if (h) h.textContent = x; },
     onVol: v => b.style.setProperty('--v', v.toFixed(2)),

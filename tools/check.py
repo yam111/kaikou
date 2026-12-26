@@ -5,7 +5,7 @@
 #   python tools/check.py run|show zero [ja|en] [課…]   「從零開始」的課（外語、中文、說明都看）
 #   python tools/check.py run new                 只問剛改過的句子，不分關卡一次問完（改很多關、每關只改一兩句的時候用，省很多次）
 #   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
-import concurrent.futures as cf, glob, hashlib, json, os, re, subprocess, sys, threading, time
+import concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, threading, time
 import course as C
 
 W = 'C:/tmp/kaikou/check/'
@@ -97,6 +97,13 @@ def told(d):
             yield '學習者講', s, s['cue']
     for h in d['hear']:
         yield '對方講' + ('（這時候的對方是%s）' % d['hear_who'] if d.get('hear_who') else ''), h, ''
+    if d['tell']:                                                          # 一件事分幾點，自己從頭講到完
+        tl, zi = d['tell'], lambda t: show_t(L, re.sub(r'\[[^\]]+\]', '', t))
+        yield '對方先問。這時候的情境：%s' % tl['open'], tl['ask'], ''
+        for i, x in enumerate(tl['pts']):
+            yield '學習者把一件事講給對方聽，情境：%s%s' % (tl['open'], '　前一句講「%s」，接著講' % zi(tl['pts'][i - 1]['t']) if i else '　第一句'), x, ''
+            yield '學習者漏講了「%s」這一點，對方追問' % zi(x['t']), x['q'], ''
+        yield '學習者全部講完之後，對方講', tl['end'], ''
     for t in d['sim']['turns']:
         q = show_t(L, re.sub(r'\[[^\]]+\]', '', t['npc'][0]['t'])) if t['npc'] else ''
         by = {a['k']: show_t(L, re.sub(r'\[[^\]]+\]', '', a['t'])) for a in t['ans']}
@@ -171,11 +178,10 @@ def save(db):
 
 def files(args):
     langs = [a for a in args if a in ('ja', 'en')] or ['ja', 'en']
-    nos = ['%02d' % int(a) for a in args if a.isdigit()]
+    nos = [n for n in map(C.no_of, args) if n]                              # 11、b01、201 都可以
     for l in langs:
-        for f in sorted(glob.glob(os.path.join(C.ROOT, 'content', l, '[0-9][0-9].txt'))):
-            if not nos or os.path.basename(f)[:2] in nos:
-                yield l, f
+        for _, f in C.scenes(l, nos):
+            yield l, f
 
 
 def key(s):
@@ -322,7 +328,7 @@ def run(args):
         for m in MODELS:
             todo = [x for x in ls if m not in db.get(x[0], {})]
             for i in range(0, len(todo), 110):
-                jobs.append((lang, os.path.basename(f)[:2], m, d, todo[i:i + 110]))
+                jobs.append((lang, os.path.basename(f)[:-4], m, d, todo[i:i + 110]))
     print('要問 %d 次' % len(jobs), flush=True)
     ex = {m: cf.ThreadPoolExecutor(3 if m == 'gpt' else 4) for m in MODELS}
     list(cf.as_completed([ex[j[2]].submit(ask, j) for j in jobs]))

@@ -14,6 +14,14 @@ for (const sk of d.say) {
     for (const o of sk.s) if (o.ln > s.ln && judge(L, s.t, sk.corep, plain(L, o.t)).level > 0 && judge(L, o.t, sk.corep, text).level > 0) err.push(`第 ${s.ln}、${o.ln} 行：「${text}」和「${plain(L, o.t)}」互相分不出來，換字的 <> 要標在真正不同的地方`);
   }
 }
+// 講清楚：每一點只能對到自己，不然講了這一點，別點也跟著打勾
+for (const x of d.tell?.pts || []) {
+  for (const text of L === 'ja' ? [plain(L, x.t), kanaOf(x.t)] : [plain(L, x.t)]) {
+    if (!hit(L, x.p, text)) err.push(`第 ${x.ln} 行：判斷「${x.pat}」對不到自己這句：${text}`);
+    for (const o of d.tell.pts) if (o !== x && hit(L, o.p, text)) err.push(`第 ${x.ln} 行：講「${text}」會把「${o.o}」也打勾，把第 ${o.ln} 行的判斷寫得更清楚`);
+  }
+  if (repair(L, plain(L, x.t))) err.push(`第 ${x.ln} 行：「${plain(L, x.t)}」會被當成聽不懂的求救句，換一句`);
+}
 for (const t of d.sim.turns) {
   for (const a of t.ans) {
     const text = plain(L, a.t), r = pick(L, t, text);
