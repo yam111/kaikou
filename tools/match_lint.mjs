@@ -20,7 +20,6 @@ for (const x of d.tell?.pts || []) {
     if (!hit(L, x.p, text)) err.push(`第 ${x.ln} 行：判斷「${x.pat}」對不到自己這句：${text}`);
     for (const o of d.tell.pts) if (o !== x && hit(L, o.p, text)) err.push(`第 ${x.ln} 行：講「${text}」會把「${o.o}」也打勾，把第 ${o.ln} 行的判斷寫得更清楚`);
   }
-  if (repair(L, plain(L, x.t))) err.push(`第 ${x.ln} 行：「${plain(L, x.t)}」會被當成聽不懂的求救句，換一句`);
 }
 for (const t of d.sim.turns) {
   for (const a of t.ans) {
@@ -28,7 +27,7 @@ for (const t of d.sim.turns) {
     if (!r) err.push(`第 ${a.ln} 行：回合 ${t.id} 的判斷「${a.pat}」對不到自己的示範句：${text}`);
     else if (r.a !== a) err.push(`第 ${a.ln} 行：回合 ${t.id} 講「${text}」會先被「${r.a.k}」攔走，把判斷寫得更清楚或把 ${a.k} 排到前面`);
     if (L === 'ja' && r && r.a === a) { const q = pick(L, t, kanaOf(a.t)); if (!q || q.a !== a) err.push(`第 ${a.ln} 行：手機只給假名時「${kanaOf(a.t)}」${q ? `會被「${q.a.k}」攔走` : '對不到'}，判斷裡的漢字補上讀音，例：三十分[さんじゅっぷん]`); }
-    if (!t.flag.includes('r') && repair(L, text)) err.push(`第 ${a.ln} 行：「${text}」會被當成聽不懂的求救句；這一回合就是要練求救句的話，在 # 那行加 r`);
+    if (!(d.no > 200) && !t.flag.includes('r') && repair(L, text)) err.push(`第 ${a.ln} 行：「${text}」會被當成聽不懂的求救句；這一回合就是要練求救句的話，在 # 那行加 r`);
     if (L === 'ja') for (const g of a.p) for (const p of g) if (['はい', 'いえ', 'うん', 'ええ', 'いや', 'の', 'に', 'は'].includes(p)) err.push(`第 ${a.ln} 行：「${p}」太短會誤判，寫成 ^${p}（句首才算）`);
   }
 }

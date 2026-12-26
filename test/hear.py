@@ -5,7 +5,7 @@
 # python test/hear.py ja|en tell 201-245　　進階場合的「把這件事講清楚」：一口氣講完、中間停下來想、只講一點、倒著講
 # python test/hear.py ja|en lesson 101-103 [shot]　　真的從畫面上課，每一句都用聲音回答；shot＝截圖拼成總覽圖
 import base64, json, os, random, re, subprocess, sys
-from shot import App
+from shot import App, data
 
 # 假麥克風：getUserMedia 給一條聲音線，過 0.5 秒開始放 window.__say 那個聲音檔（後面都是很小的沙沙聲）
 MIC = """
@@ -147,7 +147,7 @@ def tells(lang, part):
     import numpy as np
     from tell import END, IDLE, click, start, until
     lo, _, hi = part.partition('-')
-    L = {l['no']: l for n in (2, 3) if os.path.exists('data/%s%d.json' % (lang, n)) for l in json.load(open('data/%s%d.json' % (lang, n), encoding='utf-8'))['levels']}
+    L = {l['no']: l for l in data(lang)['levels'] if l['no'] > 200}
     a = App(lang, ear=MIC, state={'v': 1, 'lang': lang, 'set': {'rate': 1.15}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}})
     p, bad, late = a.p, 0, []
     p.evaluate("import('./js/ui.js').then(m=>m.later())")

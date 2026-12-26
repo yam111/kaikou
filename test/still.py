@@ -2,8 +2,8 @@
 #   python test/still.py ja 101 [quiet]        一課
 #   python test/still.py ja scene 11 [quiet]   一個場合
 # 存檔用第一版留下來的樣子（那時候「自動」預設是開的，手機裡會一直留著）
-import json, sys
-from shot import App
+import sys
+from shot import App, data
 from walk import EAR, FAST, RATE, lay, press, sheet
 sys.stdout.reconfigure(encoding='utf-8')
 WAIT = 3200                                                                # 放著多久（聲音六倍快，以前最久 1.6 秒就跳）
@@ -101,7 +101,8 @@ if __name__ == '__main__':
     a.lang = lang
     L = None
     if scene:
-        L = next(l for l in json.load(open('data/%s.json' % lang, encoding='utf-8'))['levels'] if l['no'] == no)
+        L = next(l for l in data(lang)['levels'] if l['no'] == no)
+        a.p.evaluate("import('./js/ui.js').then(m=>m.later())")
         a.p.evaluate("no=>kk.go('sim',{no})", no)
     else:
         a.p.evaluate("no=>kk.go('lesson',{no})", no)

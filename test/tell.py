@@ -1,8 +1,8 @@
 # 進階場合的「把這件事講清楚」：各種講法都走一遍。
 #   python test/tell.py ja 231 [shot]      截圖拼成總覽圖
 #   python test/tell.py all [ja|en]        每個進階場合都走，只看有沒有錯
-import json, os, sys
-from shot import App
+import sys
+from shot import App, data
 from walk import FAST, RATE, lay, press, sheet, walk
 sys.stdout.reconfigure(encoding='utf-8')
 EAR = "window.__say=[];window.__ear=()=>new Promise(r=>setTimeout(()=>r(window.__say.length?[window.__say.shift()]:[window.__ok||'']),60));"
@@ -13,7 +13,7 @@ RATE2 = "window.__rate=(o,al)=>{const ph=o.phs?.[0],N=s=>s.replace(/\\[[^\\]]*\\
 def app(lang, quiet=False, fast=False):
     a = App(lang, ear=(FAST if fast else '') + EAR + RATE2, state={'v': 1, 'lang': lang, 'set': {'quiet': quiet}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}})
     a.lang = lang
-    a.L = {l['no']: l for n in (2, 3) if os.path.exists('data/%s%d.json' % (lang, n)) for l in json.load(open('data/%s%d.json' % (lang, n), encoding='utf-8'))['levels']}
+    a.L = {l['no']: l for l in data(lang)['levels'] if l['no'] > 200}
     if fast:
         a.p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
     return a

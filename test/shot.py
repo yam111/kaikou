@@ -1,5 +1,5 @@
 # 在背景瀏覽器（看不到視窗）用手機尺寸打開 App，照步驟點、截圖。用法：python test/shot.py [ja|en]
-import http.server, os, socketserver, sys, threading, functools
+import http.server, json, os, socketserver, sys, threading, functools
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = 'C:/tmp/kaikou/shots/'
@@ -20,6 +20,15 @@ def serve():
     s.daemon_threads = True
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s, 'http://127.0.0.1:%d/?nosw' % s.server_address[1]
+
+
+def data(lang):
+    """課文資料：進階的場合另外打包（data/ja2.json、ja3.json），併成一份"""
+    d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
+    for n in '23':
+        f = 'data/%s%s.json' % (lang, n)
+        d['levels'] += json.load(open(f, encoding='utf-8'))['levels'] if os.path.exists(f) else []
+    return d
 
 
 class App:

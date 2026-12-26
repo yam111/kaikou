@@ -1,0 +1,115 @@
+@no 221
+@title 坐過站
+@sign Last Stop
+@goal 坐過頭了也回得去：講清楚本來要在哪下車，問到還有沒有車
+@npc 站員，終點站月台，五十幾歲男生，正要收班，講話直接但是人很好
+@voice us-m2
+@scene 晚上十一點多，你在地鐵上睡著了，醒來已經是終點站，車廂裡只剩你一個人
+@persona 你是地鐵終點站的站員，五十五歲，做了二十年，正在檢查最後幾班車有沒有人沒下車。講話直接、帶一點幽默，看到坐過站的人不會不耐煩。會先問本來要去哪，再告訴對方還有沒有車、在哪個月台，沒車就建議搭計程車。
+
+[骨架]
+= I missed 〇〇. / I got on the wrong 〇〇. | 跟站員說出了什麼差錯 | missed/wrong/asleep/lost
+S I missed <my stop>. | 我坐過站了。 | 滑手機滑到忘了下車，抬頭已經過了兩站。 | T5822896
+S I missed <the last train>. | 我沒趕上末班車。 | 跑到月台，最後一班剛開走，打電話跟飯店說。 | T411317
+S I got on <the wrong train>. | 我搭錯車了。 | 看到站名才發現，這根本不是你要搭的那條線。 | T479978
+S I got off at <the wrong stop>. | 我下錯站了。 | 出來才發現，這裡不是朋友說的那一站，打給他。 | T12171960
+S I <fell asleep on the train>. | 我在車上睡著了。 | 站員問你怎麼還坐在車上，你剛剛整路都沒醒。 | T4584967
+S I went <the wrong way>. | 我走錯方向了。 | 走了十分鐘越走越不對，折回來問路人。 | T5938314
+= How do I get back to 〇〇? | 問要怎麼回去 | get back/get to/go back
+S How do I get back to <the city>? | 我要怎麼回市區？ | 坐過頭到了郊外，想回到熱鬧的地方。 | ~T10533157
+S How do I get back to <my hotel>? | 我要怎麼回飯店？ | 半夜走一走迷路了，拿住的地方的卡片給警察看。 | ~T3374788
+S How do I get back to <the airport>? | 我要怎麼回機場？ | 出來逛了三小時，等一下要搭飛機了，問服務台。 | ~T3374788
+S How do I get back to <the main road>? | 我要怎麼回到大馬路？ | 鑽進小巷子，繞不出來，問店裡的人。 | ~T3374788
+S How do I get back to <the mall>? | 我要怎麼回到購物中心？ | 朋友還在裡面逛，你出來走走就找不到路了。 | ~T3374788
+S How do I get to <the other side>? | 我要怎麼到對面去？ | 發現方向搭反了，要到對面的月台，找不到樓梯。 | ~T3374788
+= Is there another 〇〇? | 問還有沒有別的車、別的辦法 | another/any more
+S Is there another <train tonight>? | 今晚還有車嗎？ | 剛剛那班開走了，不知道是不是最後一班。 | ~T8509285
+S Is there another <bus>? | 還有公車嗎？ | 站牌前一個人都沒有，問旁邊商店的店員。 | ~T8509285
+S Is there another <way to get there>? | 有別的方法可以去嗎？ | 地鐵今天沒開，問站員還可以怎麼去。 | T3768310
+S Is there another <exit>? | 有別的出口嗎？ | 這個門晚上關起來了，出不去。 | T3636481
+S Is there another <station near here>? | 這附近有別的車站嗎？ | 這一站關了，想走路去搭別條線。 | ~T8509285
+S Are there <any more trains>? | 還有車嗎？ | 月台的燈都關了一半，問正在掃地的站員。 | -
+
+[聽]
+L This is the last stop. | 這是最後一站。 | last stop | -
+L Everybody off, please. | 請大家都下車。 | Everybody off | -
+L Where were you trying to go? | 你本來要去哪裡？ | Where were you trying to go | -
+L The last train leaves in five minutes. | 最後一班車五分鐘後開。 | The last train leaves | -
+L You just missed it. | 你剛好沒趕上。 | just missed it | T3822494
+L We're done for the night. | 今天晚上的車都開完了。 | done for the night | -
+
+[講清楚]
+O 你在車上睡著，坐過站了。本來要在市區下車，飯店就在那一站旁邊。現在很晚了，你想知道還有沒有車可以回去。把事情講給站員聽。
+N Hey, this is the last stop. You okay? | 嘿，這是最後一站了。你還好嗎？ | -
+P Sorry, I fell asleep and missed my stop. | 不好意思，我睡著，坐過站了。 | 睡著，坐過站了 | asleep/missed | ~T8462491
+? Did you miss your stop? | 你坐過站了嗎？
+P I was supposed to get off downtown. | 我本來要在市區下車。 | 本來要在市區下車 | supposed to/get off/downtown | ~T10509187
+? Where were you trying to go? | 你本來要去哪裡？
+P My hotel is right by the station. | 我的飯店就在車站旁邊。 | 飯店在車站旁邊 | hotel | ~T13980599
+? Where are you staying? | 你住在哪裡？
+P Is there another train back tonight? | 今晚還有車可以回去嗎？ | 問今晚還有沒有車回去 | another/tonight/any more | ~T8509285
+? So how are you getting back? | 那你要怎麼回去？
+Z Okay, hang on. Let me check for you. | 好，等一下，我幫你查。
+
+[上場]
+O 晚上十一點多，你在終點站醒來，走到月台上找站員。本來要在市區下車，飯店就在那個車站旁邊。
+# trouble
+N Hey there. This is the last stop. You all right? | 嘿，這是最後一站了。你還好嗎？ | -
+N This train's done for the night. Everything okay? | 這班車今晚不開了。沒事吧？ | -
+E Are you okay? | 你還好嗎？
+W slept 你在車上睡著，坐過站了
+A slept | Sorry, I fell asleep and missed my stop. | 不好意思，我睡著，坐過站了。 | asleep/missed/slept/sleep
+R slept | Ha, you're not the first one tonight. | 哈，你不是今晚第一個。
+# where s
+N Where were you trying to go? | 你本來要去哪裡？ | -
+N What stop were you looking for? | 你要找的是哪一站？ | -
+E Where do you want to go? | 你想去哪裡？
+W downtown 本來要在市區下車
+A downtown | I was supposed to get off downtown. | 我本來要在市區下車。 | downtown/supposed to
+R downtown | Oh, you're pretty far from there. | 喔，你離那裡滿遠的。
+# back
+C 問他今晚還有沒有車可以回去。
+A ask | Is there another train back tonight? | 今晚還有車可以回去嗎？ | another/any more/train back/get back/go back/last train
+I You're in luck. The last one leaves at eleven fifty from track two. | 你運氣不錯。最後一班十一點五十分從二號月台開。 | 十一點五十分，二號月台
+I Nope, that was the last one. You'll have to take a cab. | 沒了，剛剛那是最後一班。你得搭計程車。 | 沒車了，要搭計程車
+I No more trains, but there's a night bus right outside. | 沒有地鐵了，不過外面就有夜間公車。 | 外面有夜間公車
+Q 要怎麼回去？
+# hotel s
+N You got a place to stay tonight? | 今晚有地方住嗎？ | -
+N Is your hotel near the station? | 你的飯店在車站附近嗎？ | -
+E Do you have somewhere to stay? | 你有地方住嗎？
+W near 有，飯店就在車站旁邊
+A near | Yeah, my hotel is right by the station. | 有，我的飯店就在車站旁邊。 | hotel/right by/next to/near
+R near | Good, you won't have to walk much. | 那好，你不用走什麼路。
+# thanks
+C 他幫你查了半天，跟他道謝。
+A thanks | Thank you so much. You really helped me out. | 太謝謝你了，真的幫了大忙。 | thank/thanks/helped/appreciate
+R thanks | No problem. Get home safe. | 不客氣，路上小心。
+# bag ! <back
+N Did you get all your stuff? | 你的東西都拿了嗎？ | -
+E Got your bags? | 包包拿了嗎？
+W yes 都拿了
+W hat 帽子還在車上
+A hat | Oh no, I left my hat on the train. | 糟糕，我把帽子忘在車上了。 | hat/left/^no
+A yes | Yeah, I have everything. | 有，都在。 | ^yes/^yeah/everything/got it/have
+R yes | Good. People leave all kinds of things. | 那就好，大家什麼都會忘在車上。
+R hat | Go grab it. I'll hold the door. | 快去拿，我幫你擋著門。
+# phone ! >hotel <thanks
+N Does your hotel know you'll be late? | 飯店知道你會晚到嗎？ | -
+E Did you call your hotel? | 你打給飯店了嗎？
+W yes 知道，你剛剛打過電話了
+W no 還沒說，問他可不可以在這裡打電話
+A no | Not yet. Can I make a call here? | 還沒。我可以在這裡打電話嗎？ | ^not/^no/can i/make a call/phone
+A yes | Yeah, I just called them. | 知道，我剛剛打過了。 | ^yes/^yeah/called
+R yes | Smart. | 聰明。
+R no | Go ahead. Take your time. | 請便，慢慢來。
+Z Try to stay awake this time, okay? | 這次別再睡著了，好嗎？
+
+[地雷]
+! I missed my stop. | miss 用在車站是「錯過、坐過頭」：I missed my stop 是坐過站，I missed the train 是沒趕上車。後面接什麼，意思就差很多。
+! I was supposed to get off downtown. | was supposed to 是「本來應該要、本來打算要」，聽的人會知道後來沒做到。只說 I got off downtown，會變成「我在市區下車了」。
+
+[字]
+last stop=最後一站
+missed=錯過了、沒趕上; stop=站; last=最後的; train=車、列車; got=拿到; wrong=錯的; went=去了、走了; way=方法; downtown=市中心; hotel=飯店; airport=機場; street=街; other=另外的; side=邊; another=另一個、再一個; tonight=今晚; bus=公車; exit=出口; station=車站; more=更多; trains=車、列車; everybody=大家; leaves=開走; minutes=分鐘; done=講完了、做完了; night=晚上; miss=錯過; staying=住; getting=進（貨）; hang=待著、等; let=讓; check=查一下; supposed=應該; train's=這班車（train is 縮短）; ha=哈; first=第一個; looking=看; pretty=滿、相當; far=遠; luck=運氣; eleven=十一; fifty=五十; track=月台; cab=計程車; outside=外面; place=地方; stay=停留; walk=走路; much=很多; problem=問題; home=家; stuff=東西; bags=包包; people=大家; leave=忘在; things=東西; grab=拿; hold=預授權（先圈住額度）; door=門; left=忘在; hat=帽子; late=晚到; call=打電話; smart=聰明; ahead=往前; time=時間; yet=還（沒）; called=打過電話; try=試著
+my stop=我要下的那一站; got on=上了車; got off=下了車; get off=下車; get back to=回到; get back=回去; getting back=回去; get to=到; fell asleep=睡著了; the wrong way=錯的方向; main road=大馬路; the city=市區; mall=購物中心; somewhere=某個地方; the other side=對面; any more=還有; the last stop=最後一站; everybody off=大家請下車; trying to go=想去; just missed it=剛好沒趕上; done for the night=今晚結束了; supposed to=本來應該要; right by=就在…旁邊; hang on=等一下; let me=讓我; check for you=幫你查; first one=第一個; looking for=在找; pretty far=滿遠的; in luck=運氣不錯; take a cab=搭計程車; a place to stay=住的地方; got a=有一個; no problem=不客氣; get home safe=平安到家; helped me out=幫了我大忙; all kinds of=各式各樣的; hold the door=擋著門; make a call=打電話; go ahead=請便; take your time=慢慢來; not yet=還沒; stay awake=不要睡著; this time=這次; all right=還好、沒事; train back=回去的車; not the first=不是第一個

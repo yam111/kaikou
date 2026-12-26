@@ -406,6 +406,21 @@
 "ok": [],
 "zh": "和"
 },
+"en are there any more trains": {
+"made": {
+"alt": [],
+"x": [
+"do",
+"have",
+"missed",
+"wrong"
+]
+},
+"ok": [
+"are there more trains"
+],
+"zh": "還有車嗎？"
+},
 "en are there any seats left": {
 "made": {
 "alt": [],
@@ -2872,6 +2887,19 @@
 "ok": [],
 "zh": "咖啡加牛奶，麻煩你。"
 },
+"en could i change rooms": {
+"made": {
+"alt": [],
+"x": [
+"batteries",
+"blanket",
+"turn",
+"take"
+]
+},
+"ok": [],
+"zh": "我可以換房間嗎？"
+},
 "en could i have a blanket": {
 "made": {
 "alt": [],
@@ -3066,6 +3094,36 @@
 "could we have the bill"
 ],
 "zh": "麻煩買單。"
+},
+"en could you bring me a new one": {
+"made": {
+"alt": [],
+"x": [
+"them",
+"few",
+"turn",
+"change"
+]
+},
+"ok": [
+"could you bring a new one"
+],
+"zh": "可以幫我拿新的來嗎？"
+},
+"en could you bring me another blanket": {
+"made": {
+"alt": [],
+"x": [
+"them",
+"few",
+"change",
+"rooms"
+]
+},
+"ok": [
+"could you bring another blanket"
+],
+"zh": "可以再給我一條毯子嗎？"
 },
 "en could you call me a taxi": {
 "made": {
@@ -3272,6 +3330,70 @@
 "ok": [],
 "zh": "可以再說一遍嗎？"
 },
+"en could you send someone up": {
+"g": {
+"could you send up someone": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you send up someone"
+],
+"x": [
+"talk",
+"change",
+"close",
+"turn"
+]
+},
+"ok": [],
+"zh": "可以請人上來嗎？"
+},
+"en could you send someone up first": {
+"g": {
+"could you first send someone up": {
+"gpt": 2,
+"sonnet": 1
+},
+"could you first send up someone": {
+"gpt": 1,
+"sonnet": 1
+},
+"could you send up someone first": {
+"gpt": 1,
+"sonnet": 1
+},
+"first could you send someone up": {
+"gpt": 2,
+"sonnet": 1
+},
+"first could you send up someone": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you first send someone up",
+"first could you send someone up",
+"could you send up someone first",
+"could you first send up someone",
+"first could you send up someone"
+],
+"x": [
+"next",
+"last",
+"change",
+"turn"
+]
+},
+"ok": [
+"could you first send someone up"
+],
+"zh": "可以先請人上來看嗎？"
+},
 "en could you show me": {
 "made": {
 "alt": [],
@@ -3356,6 +3478,19 @@
 "ok": [],
 "zh": "可以拼給我聽嗎？"
 },
+"en could you take a look": {
+"made": {
+"alt": [],
+"x": [
+"turn",
+"talk",
+"change",
+"bring"
+]
+},
+"ok": [],
+"zh": "可以看一下嗎？"
+},
 "en could you take one more picture": {
 "made": {
 "alt": [],
@@ -3368,6 +3503,19 @@
 },
 "ok": [],
 "zh": "可以再拍一張嗎？"
+},
+"en could you talk to them": {
+"made": {
+"alt": [],
+"x": [
+"me",
+"someone",
+"take",
+"turn"
+]
+},
+"ok": [],
+"zh": "可以幫我跟他們說一聲嗎？"
 },
 "en could you try it again": {
 "made": {
@@ -3425,6 +3573,49 @@
 "could you write that for me"
 ],
 "zh": "可以幫我寫下來嗎？"
+},
+"en did you find a black umbrella": {
+"made": {
+"alt": [],
+"x": [
+"blue",
+"hat",
+"found",
+"seen"
+]
+},
+"ok": [],
+"zh": "你們有撿到一把黑色的傘嗎？"
+},
+"en did you find my key": {
+"made": {
+"alt": [],
+"x": [
+"found",
+"seen",
+"wallet",
+"passport"
+]
+},
+"ok": [
+"you found my key"
+],
+"zh": "你們有找到我的鑰匙嗎？"
+},
+"en did you find my wallet": {
+"made": {
+"alt": [],
+"x": [
+"found",
+"seen",
+"phone",
+"passport"
+]
+},
+"ok": [
+"you found my wallet"
+],
+"zh": "你們有找到我的錢包嗎？"
 },
 "en do i take it before bed": {
 "made": {
@@ -4880,6 +5071,67 @@
 "ok": [],
 "zh": "知道了。洗手間在哪裡？"
 },
+"en has anyone found a phone": {
+"made": {
+"alt": [],
+"x": [
+"Have",
+"Did",
+"wallet",
+"umbrella"
+]
+},
+"ok": [
+"anyone found a phone"
+],
+"zh": "有人撿到手機嗎？"
+},
+"en has anyone found a wallet": {
+"made": {
+"alt": [],
+"x": [
+"Have",
+"Did",
+"phone",
+"passport"
+]
+},
+"ok": [
+"anyone found a wallet"
+],
+"zh": "有人撿到錢包嗎？"
+},
+"en have you seen a blue hat": {
+"made": {
+"alt": [],
+"x": [
+"black",
+"umbrella",
+"Has",
+"Did"
+]
+},
+"ok": [
+"you seen a blue hat"
+],
+"zh": "你有看到一頂藍色的帽子嗎？"
+},
+"en have you seen my bag": {
+"made": {
+"alt": [],
+"x": [
+"Has",
+"Did",
+"wallet",
+"umbrella"
+]
+},
+"ok": [
+"you seen my bag",
+"seen my bag"
+],
+"zh": "你有看到我的包包嗎？"
+},
 "en help me": {
 "made": {
 "alt": [],
@@ -5306,6 +5558,71 @@
 "ok": [],
 "zh": "你呢"
 },
+"en how do i get back to my hotel": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"went",
+"airport",
+"mall"
+]
+},
+"ok": [],
+"zh": "我要怎麼回飯店？"
+},
+"en how do i get back to the airport": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"went",
+"hotel",
+"mall"
+]
+},
+"ok": [],
+"zh": "我要怎麼回機場？"
+},
+"en how do i get back to the city": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"went",
+"hotel",
+"mall"
+]
+},
+"ok": [],
+"zh": "我要怎麼回市區？"
+},
+"en how do i get back to the main road": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"went",
+"last",
+"wrong"
+]
+},
+"ok": [],
+"zh": "我要怎麼回到大馬路？"
+},
+"en how do i get back to the mall": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"went",
+"hotel",
+"airport"
+]
+},
+"ok": [],
+"zh": "我要怎麼回到購物中心？"
+},
 "en how do i get to chinatown": {
 "made": {
 "alt": [],
@@ -5357,6 +5674,19 @@
 },
 "ok": [],
 "zh": "博物館怎麼走？"
+},
+"en how do i get to the other side": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"went",
+"last",
+"wrong"
+]
+},
+"ok": [],
+"zh": "我要怎麼到對面去？"
 },
 "en how do i get to the train station": {
 "made": {
@@ -5644,6 +5974,19 @@
 },
 "ok": [],
 "zh": "大概要多久？"
+},
+"en how long will it take": {
+"made": {
+"alt": [],
+"x": [
+"won't",
+"been",
+"turn",
+"bring"
+]
+},
+"ok": [],
+"zh": "要多久？"
 },
 "en how many of these should i take": {
 "g": {
@@ -6052,6 +6395,177 @@
 "ok": [],
 "zh": "你週末過得怎麼樣？"
 },
+"en i already tried a few times": {
+"g": {
+"i tried a few times already": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i tried a few times already"
+],
+"x": [
+"long",
+"last",
+"been",
+"won't"
+]
+},
+"ok": [
+"i tried a few times already",
+"i tried a few times",
+"already tried a few times"
+],
+"zh": "我已經試過好幾次了。"
+},
+"en i already tried new batteries": {
+"g": {
+"i tried new batteries already": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i tried new batteries already"
+],
+"x": [
+"turning",
+"opening",
+"rooms",
+"smells"
+]
+},
+"ok": [
+"i tried new batteries already",
+"i tried new batteries",
+"already tried new batteries"
+],
+"zh": "我已經換過電池了。"
+},
+"en i already tried opening the window": {
+"g": {
+"i tried opening the window already": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i tried opening the window already"
+],
+"x": [
+"open",
+"turning",
+"door",
+"outlet"
+]
+},
+"ok": [
+"i tried opening the window already",
+"i tried opening the window",
+"already tried opening the window"
+],
+"zh": "我已經開過窗戶了。"
+},
+"en i already tried that": {
+"g": {
+"i tried that already": {
+"gpt": 2,
+"sonnet": 2
+},
+"that i already tried": {
+"gpt": 1,
+"sonnet": 1
+},
+"that i tried already": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i tried that already",
+"that i already tried",
+"that i tried already"
+],
+"x": [
+"turn",
+"take",
+"bring",
+"send"
+]
+},
+"ok": [
+"i tried that already",
+"i tried that",
+"already tried that",
+"tried that already"
+],
+"zh": "那個我試過了。"
+},
+"en i already tried the other outlet": {
+"g": {
+"i tried the other outlet already": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i tried the other outlet already"
+],
+"x": [
+"window",
+"door",
+"blanket",
+"batteries"
+]
+},
+"ok": [
+"i tried the other outlet already",
+"i tried the other outlet",
+"already tried the other outlet"
+],
+"zh": "我已經試過另一個插座了。"
+},
+"en i already tried turning it off and on": {
+"g": {
+"i already tried turning it on and off": {
+"gpt": 0,
+"sonnet": 1
+},
+"i tried turning it off and on already": {
+"gpt": 2,
+"sonnet": 2
+},
+"i tried turning it on and off already": {
+"gpt": 0,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i tried turning it off and on already"
+],
+"x": [
+"turn",
+"opening",
+"getting",
+"up"
+]
+},
+"ok": [
+"i already tried turning it on and off",
+"i tried turning it off and on already",
+"i tried turning it on and off already",
+"i tried turning it off and on",
+"already tried turning it off and on"
+],
+"zh": "我已經關掉重開過了。"
+},
 "en i bought": {
 "made": {
 "alt": [],
@@ -6270,6 +6784,19 @@
 },
 "ok": [],
 "zh": "我找不到手機。"
+},
+"en i can't find my wallet": {
+"made": {
+"alt": [],
+"x": [
+"found",
+"seen",
+"passport",
+"phone"
+]
+},
+"ok": [],
+"zh": "我找不到我的錢包。"
 },
 "en i can't find the restaurant": {
 "made": {
@@ -7107,6 +7634,53 @@
 "ok": [],
 "zh": "我全身沒力氣。"
 },
+"en i fell asleep on the train": {
+"g": {
+"on the train i fell asleep": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"on the train i fell asleep"
+],
+"x": [
+"off",
+"at",
+"missed",
+"called"
+]
+},
+"ok": [],
+"zh": "我在車上睡著了。"
+},
+"en i got off at the wrong stop": {
+"made": {
+"alt": [],
+"x": [
+"on",
+"fell",
+"missed",
+"called"
+]
+},
+"ok": [],
+"zh": "我下錯站了。"
+},
+"en i got on the wrong train": {
+"made": {
+"alt": [],
+"x": [
+"off",
+"at",
+"fell",
+"missed"
+]
+},
+"ok": [],
+"zh": "我搭錯車了。"
+},
 "en i had": {
 "made": {
 "alt": [],
@@ -7421,6 +7995,58 @@
 "ok": [],
 "zh": "我有兩個行李箱。"
 },
+"en i left my bag on the bus": {
+"made": {
+"alt": [],
+"x": [
+"train",
+"taxi",
+"umbrella",
+"found"
+]
+},
+"ok": [],
+"zh": "我把包包忘在公車上了。"
+},
+"en i left my phone in the taxi": {
+"made": {
+"alt": [],
+"x": [
+"bus",
+"train",
+"wallet",
+"found"
+]
+},
+"ok": [],
+"zh": "我把手機忘在計程車上了。"
+},
+"en i left my umbrella on the train": {
+"made": {
+"alt": [],
+"x": [
+"bus",
+"taxi",
+"wallet",
+"found"
+]
+},
+"ok": [],
+"zh": "我把傘忘在火車上了。"
+},
+"en i left my wallet on the train": {
+"made": {
+"alt": [],
+"x": [
+"bus",
+"taxi",
+"umbrella",
+"found"
+]
+},
+"ok": [],
+"zh": "我把錢包忘在火車上了。"
+},
 "en i like": {
 "made": {
 "alt": [],
@@ -7608,6 +8234,32 @@
 },
 "ok": [],
 "zh": "我也喜歡冬天。"
+},
+"en i lost my passport": {
+"made": {
+"alt": [],
+"x": [
+"found",
+"seen",
+"wallet",
+"umbrella"
+]
+},
+"ok": [],
+"zh": "我的護照不見了。"
+},
+"en i lost my room key": {
+"made": {
+"alt": [],
+"x": [
+"found",
+"seen",
+"phone",
+"passport"
+]
+},
+"ok": [],
+"zh": "我把房間鑰匙弄丟了。"
 },
 "en i love": {
 "made": {
@@ -7822,6 +8474,32 @@
 "yesterday i met with a friend"
 ],
 "zh": "我昨天跟朋友見面。"
+},
+"en i missed my stop": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"fell",
+"went",
+"called"
+]
+},
+"ok": [],
+"zh": "我坐過站了。"
+},
+"en i missed the last train": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"fell",
+"went",
+"helped"
+]
+},
+"ok": [],
+"zh": "我沒趕上末班車。"
 },
 "en i stayed home yesterday": {
 "g": {
@@ -8191,6 +8869,60 @@
 "ok": [],
 "zh": "我想試試這個。"
 },
+"en i was on the train around nine this morning": {
+"g": {
+"around nine this morning i was on the train": {
+"gpt": 2,
+"sonnet": 2
+},
+"i was on the train this morning around nine": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning around nine i was on the train": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning i was on the train around nine": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"around nine this morning i was on the train",
+"this morning around nine i was on the train",
+"i was on the train this morning around nine",
+"this morning i was on the train around nine"
+],
+"x": [
+"bus",
+"taxi",
+"are",
+"Has"
+]
+},
+"ok": [
+"around nine this morning i was on the train",
+"this morning i was on the train around nine",
+"this morning around nine i was on the train",
+"i was on the train this morning around nine"
+],
+"zh": "今天早上九點左右，我在那班火車上。"
+},
+"en i was supposed to get off downtown": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"fell",
+"on",
+"missed"
+]
+},
+"ok": [],
+"zh": "我本來要在市區下車。"
+},
 "en i watched a movie yesterday": {
 "g": {
 "yesterday i watched a movie": {
@@ -8236,6 +8968,19 @@
 "yesterday i went shopping"
 ],
 "zh": "我昨天去逛街買東西。"
+},
+"en i went the wrong way": {
+"made": {
+"alt": [],
+"x": [
+"fell",
+"missed",
+"last",
+"stop"
+]
+},
+"ok": [],
+"zh": "我走錯方向了。"
 },
 "en i went to": {
 "made": {
@@ -8726,6 +9471,32 @@
 },
 "ok": [],
 "zh": "我想改票。"
+},
+"en i'd like to change rooms please": {
+"g": {
+"i'd like to please change rooms": {
+"gpt": 1,
+"sonnet": 1
+},
+"please i'd like to change rooms": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"please i'd like to change rooms",
+"i'd like to please change rooms"
+],
+"x": [
+"turn",
+"close",
+"batteries",
+"blanket"
+]
+},
+"ok": [],
+"zh": "我想換房間，麻煩你。"
 },
 "en i'd like to check in please": {
 "g": {
@@ -10292,6 +11063,21 @@
 ],
 "zh": "我在 412 號房。"
 },
+"en i'm in room seven oh five": {
+"made": {
+"alt": [],
+"x": [
+"one",
+"rooms",
+"night",
+"door"
+]
+},
+"ok": [
+"room seven oh five"
+],
+"zh": "我在 705 號房。"
+},
 "en i'm just browsing": {
 "made": {
 "alt": [],
@@ -10828,6 +11614,39 @@
 "ok": [],
 "zh": "我用走的。"
 },
+"en if possible i'd like to change rooms": {
+"g": {
+"i'd like if possible to change rooms": {
+"gpt": 2,
+"sonnet": 1
+},
+"i'd like to change rooms if possible": {
+"gpt": 2,
+"sonnet": 2
+},
+"i'd like to if possible change rooms": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i'd like to change rooms if possible",
+"i'd like if possible to change rooms",
+"i'd like to if possible change rooms"
+],
+"x": [
+"turn",
+"bring",
+"batteries",
+"blanket"
+]
+},
+"ok": [
+"i'd like to change rooms if possible"
+],
+"zh": "可以的話，我想換房間。"
+},
 "en is breakfast included": {
 "g": {
 "breakfast is included": {
@@ -11338,6 +12157,108 @@
 "ok": [],
 "zh": "有插座嗎？"
 },
+"en is there another bus": {
+"made": {
+"alt": [],
+"x": [
+"Are",
+"do",
+"missed",
+"wrong"
+]
+},
+"ok": [],
+"zh": "還有公車嗎？"
+},
+"en is there another exit": {
+"made": {
+"alt": [],
+"x": [
+"Are",
+"do",
+"wrong",
+"asleep"
+]
+},
+"ok": [],
+"zh": "有別的出口嗎？"
+},
+"en is there another station near here": {
+"g": {
+"near here is there another station": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"near here is there another station"
+],
+"x": [
+"Are",
+"do",
+"hotel",
+"mall"
+]
+},
+"ok": [],
+"zh": "這附近有別的車站嗎？"
+},
+"en is there another train back tonight": {
+"g": {
+"tonight is there another train back": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"tonight is there another train back"
+],
+"x": [
+"Are",
+"do",
+"missed",
+"wrong"
+]
+},
+"ok": [],
+"zh": "今晚還有車可以回去嗎？"
+},
+"en is there another train tonight": {
+"g": {
+"tonight is there another train": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"tonight is there another train"
+],
+"x": [
+"Are",
+"do",
+"missed",
+"wrong"
+]
+},
+"ok": [],
+"zh": "今晚還有車嗎？"
+},
+"en is there another way to get there": {
+"made": {
+"alt": [],
+"x": [
+"Are",
+"got",
+"went",
+"fell"
+]
+},
+"ok": [],
+"zh": "有別的方法可以去嗎？"
+},
 "en is there milk in this": {
 "made": {
 "alt": [],
@@ -11689,6 +12610,36 @@
 "ok": [],
 "zh": "超讚的。"
 },
+"en it was around nine this morning": {
+"g": {
+"it was this morning around nine": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning it was around nine": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"it was this morning around nine",
+"this morning it was around nine"
+],
+"x": [
+"are",
+"Has",
+"Did",
+"can"
+]
+},
+"ok": [
+"it was this morning around nine",
+"around nine this morning",
+"this morning around nine"
+],
+"zh": "大概是今天早上九點。"
+},
 "en it was boring": {
 "made": {
 "alt": [],
@@ -11963,6 +12914,54 @@
 "i went to the beach yesterday it's beautiful it was fun"
 ],
 "zh": "好漂亮。我昨天去了海邊，很好玩。"
+},
+"en it's been like this since last night": {
+"g": {
+"since last night it's been like this": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"since last night it's been like this"
+],
+"x": [
+"first",
+"next",
+"few",
+"will"
+]
+},
+"ok": [
+"since last night it's been like this",
+"been like this since last night"
+],
+"zh": "從昨天晚上就這樣了。"
+},
+"en it's black and my cards are in it": {
+"g": {
+"my cards are in it and it's black": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"my cards are in it and it's black"
+],
+"x": [
+"blue",
+"was",
+"Has",
+"passport"
+]
+},
+"ok": [
+"it's black my cards are in it",
+"my cards are in it and it's black"
+],
+"zh": "是黑色的，我的卡在裡面。"
 },
 "en it's cold": {
 "made": {
@@ -12320,6 +13319,31 @@
 "thanks it's really good"
 ],
 "zh": "很好吃，謝謝。"
+},
+"en it's really noisy next door": {
+"g": {
+"next door it's really noisy": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"next door it's really noisy"
+],
+"x": [
+"smells",
+"cold",
+"hot",
+"open"
+]
+},
+"ok": [
+"it's noisy next door",
+"next door it's really noisy",
+"really noisy next door"
+],
+"zh": "隔壁很吵。"
 },
 "en it's so cold in here": {
 "g": {
@@ -12953,6 +13977,21 @@
 "ok": [],
 "zh": "我頭痛。"
 },
+"en my hotel is right by the station": {
+"made": {
+"alt": [],
+"x": [
+"Are",
+"have",
+"got",
+"fell"
+]
+},
+"ok": [
+"my hotel is by the station"
+],
+"zh": "我的飯店就在車站旁邊。"
+},
 "en my key card isn't working": {
 "made": {
 "alt": [],
@@ -13024,6 +14063,19 @@
 "ok": [],
 "zh": "名單上有我的名字。"
 },
+"en my room smells like smoke": {
+"made": {
+"alt": [],
+"x": [
+"rooms",
+"toilet",
+"water",
+"blanket"
+]
+},
+"ok": [],
+"zh": "我的房間有菸味。"
+},
 "en my stomach hurts": {
 "made": {
 "alt": [],
@@ -13085,6 +14137,29 @@
 },
 "ok": [],
 "zh": "我牙齒痛。"
+},
+"en my wallet i left it on the train": {
+"g": {
+"i left it on the train my wallet": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i left it on the train my wallet"
+],
+"x": [
+"bus",
+"taxi",
+"phone",
+"found"
+]
+},
+"ok": [
+"i left my wallet on the train"
+],
+"zh": "我的錢包，我忘在火車上了。"
 },
 "en near here": {
 "made": {
@@ -14216,6 +15291,36 @@
 ],
 "zh": "不用了，謝謝，我剛吃飽。"
 },
+"en no thanks i'll just open the window": {
+"g": {
+"i'll just open the window no thanks": {
+"gpt": 2,
+"sonnet": 1
+},
+"no i'll just open the window thanks": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"no i'll just open the window thanks",
+"i'll just open the window no thanks"
+],
+"x": [
+"close",
+"opening",
+"door",
+"TV"
+]
+},
+"ok": [
+"no thanks i'll open the window",
+"i'll just open the window no thanks",
+"i'll just open the window thanks"
+],
+"zh": "不用，謝謝。我開窗戶就好。"
+},
 "en no thanks i'm good": {
 "g": {
 "i'm good no thanks": {
@@ -14665,6 +15770,19 @@
 "ok": [],
 "zh": "今天先不用，謝謝。"
 },
+"en not yet can i make a call here": {
+"made": {
+"alt": [],
+"x": [
+"called",
+"got",
+"went",
+"fell"
+]
+},
+"ok": [],
+"zh": "還沒。我可以在這裡打電話嗎？"
+},
 "en oat milk please": {
 "made": {
 "alt": [],
@@ -14807,6 +15925,27 @@
 "nice where you from"
 ],
 "zh": "喔，不錯耶。你從哪裡來？"
+},
+"en oh no i left my hat on the train": {
+"g": {
+"i left my hat on the train oh no": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i left my hat on the train oh no"
+],
+"x": [
+"off",
+"at",
+"called",
+"missed"
+]
+},
+"ok": [],
+"zh": "糟糕，我把帽子忘在車上了。"
 },
 "en oh sorry about that": {
 "made": {
@@ -15706,6 +16845,27 @@
 "ok": [],
 "zh": "抱歉，這裡很亂。"
 },
+"en sorry can i borrow a pen": {
+"g": {
+"can i borrow a pen sorry": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"can i borrow a pen sorry"
+],
+"x": [
+"Did",
+"Has",
+"find",
+"key"
+]
+},
+"ok": [],
+"zh": "不好意思，可以借我筆嗎？"
+},
 "en sorry can you say that again": {
 "g": {
 "can you say that again sorry": {
@@ -16237,6 +17397,27 @@
 "i don't understand this word sorry"
 ],
 "zh": "不好意思，這個字我看不懂。"
+},
+"en sorry i fell asleep and missed my stop": {
+"g": {
+"i fell asleep and missed my stop sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i fell asleep and missed my stop sorry"
+],
+"x": [
+"got",
+"went",
+"called",
+"helped"
+]
+},
+"ok": [],
+"zh": "不好意思，我睡著，坐過站了。"
 },
 "en sorry i forgot": {
 "g": {
@@ -17459,6 +18640,86 @@
 "ok": [],
 "zh": "謝謝你！"
 },
+"en thank you so much you really helped me out": {
+"g": {
+"really thank you so much you helped me out": {
+"gpt": 0,
+"sonnet": 2
+},
+"really you helped me out thank you so much": {
+"gpt": 2,
+"sonnet": 2
+},
+"thank you really you helped me out so much": {
+"gpt": 0,
+"sonnet": 2
+},
+"thank you so much really you helped me out": {
+"gpt": 2,
+"sonnet": 1
+},
+"thank you so much you helped me out really": {
+"gpt": 1,
+"sonnet": 1
+},
+"thank you you really helped me out so much": {
+"gpt": 0,
+"sonnet": 2
+},
+"you helped me out really thank you so much": {
+"gpt": 1,
+"sonnet": 2
+},
+"you helped me out so much really thank you": {
+"gpt": 0,
+"sonnet": 1
+},
+"you helped me out so much thank you really": {
+"gpt": 0,
+"sonnet": 2
+},
+"you helped me out thank you so much really": {
+"gpt": 0,
+"sonnet": 2
+},
+"you really helped me out so much thank you": {
+"gpt": 0,
+"sonnet": 2
+},
+"you really helped me out thank you so much": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"you really helped me out thank you so much",
+"thank you so much really you helped me out",
+"thank you so much you helped me out really",
+"really thank you so much you helped me out",
+"you helped me out really thank you so much",
+"you helped me out thank you so much really",
+"really you helped me out thank you so much",
+"thank you really you helped me out so much",
+"you helped me out so much thank you really",
+"you helped me out so much really thank you",
+"thank you you really helped me out so much",
+"you really helped me out so much thank you"
+],
+"x": [
+"called",
+"missed",
+"fell",
+"went"
+]
+},
+"ok": [
+"you really helped me out thank you so much",
+"thank you so much you helped me out",
+"thank you so much you really helped me"
+],
+"zh": "太謝謝你了，真的幫了大忙。"
+},
 "en thank you you too": {
 "g": {
 "you too thank you": {
@@ -17762,6 +19023,29 @@
 "ok": [],
 "zh": "沒關係。"
 },
+"en that's fine i can wait": {
+"g": {
+"i can wait that's fine": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i can wait that's fine"
+],
+"x": [
+"can't",
+"was",
+"are",
+"borrow"
+]
+},
+"ok": [
+"i can wait that's fine"
+],
+"zh": "沒關係，我可以等。"
+},
 "en that's okay": {
 "made": {
 "alt": [],
@@ -17814,6 +19098,30 @@
 "thanks i can find it that's okay"
 ],
 "zh": "沒關係，我找得到，謝謝！"
+},
+"en the ac is on but it's not getting cold": {
+"g": {
+"it's not getting cold but the ac is on": {
+"gpt": 0,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [],
+"x": [
+"off",
+"hot",
+"noisy",
+"TV"
+]
+},
+"ok": [
+"ac is on but it's not getting cold",
+"the ac is on but it's not cold",
+"the ac is on but not getting cold",
+"it's not getting cold but the ac is on"
+],
+"zh": "冷氣有開，可是不會冷。"
 },
 "en the air conditioner isn't working": {
 "made": {
@@ -17897,6 +19205,19 @@
 "ok": [],
 "zh": "淋浴壞了。"
 },
+"en the toilet won't flush": {
+"made": {
+"alt": [],
+"x": [
+"window",
+"TV",
+"close",
+"turn"
+]
+},
+"ok": [],
+"zh": "馬桶沖不下去。"
+},
 "en the tv isn't working": {
 "made": {
 "alt": [],
@@ -17909,6 +19230,19 @@
 },
 "ok": [],
 "zh": "電視壞了。"
+},
+"en the tv won't turn on": {
+"made": {
+"alt": [],
+"x": [
+"AC",
+"window",
+"off",
+"flush"
+]
+},
+"ok": [],
+"zh": "電視打不開。"
 },
 "en the wi-fi isn't working": {
 "made": {
@@ -17924,6 +19258,19 @@
 "wi-fi isn't working"
 ],
 "zh": "無線網路不能用。"
+},
+"en the window won't close": {
+"made": {
+"alt": [],
+"x": [
+"door",
+"toilet",
+"open",
+"flush"
+]
+},
+"ok": [],
+"zh": "窗戶關不起來。"
 },
 "en then i'll have the burger": {
 "g": {
@@ -17962,6 +19309,21 @@
 "five of us"
 ],
 "zh": "我們有五個人。"
+},
+"en there's no hot water": {
+"made": {
+"alt": [],
+"x": [
+"cold",
+"smoke",
+"blanket",
+"batteries"
+]
+},
+"ok": [
+"no hot water"
+],
+"zh": "沒有熱水。"
 },
 "en this": {
 "made": {
@@ -20091,6 +21453,51 @@
 "ok": [],
 "zh": "有，給你。"
 },
+"en yeah i already tried turning it off and on": {
+"g": {
+"i already tried turning it off and on yeah": {
+"gpt": 2,
+"sonnet": 1
+},
+"i tried turning it off and on already yeah": {
+"gpt": 2,
+"sonnet": 1
+},
+"yeah i already tried turning it on and off": {
+"gpt": 0,
+"sonnet": 1
+},
+"yeah i tried turning it off and on already": {
+"gpt": 2,
+"sonnet": 2
+},
+"yeah i tried turning it on and off already": {
+"gpt": 0,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"yeah i tried turning it off and on already",
+"i already tried turning it off and on yeah",
+"i tried turning it off and on already yeah"
+],
+"x": [
+"turn",
+"opening",
+"getting",
+"up"
+]
+},
+"ok": [
+"yeah i already tried turning it on and off",
+"yeah i tried turning it off and on already",
+"yeah i tried turning it on and off already",
+"yeah i tried turning it off and on",
+"yeah already tried turning it off and on"
+],
+"zh": "有，我已經關掉重開過了。"
+},
 "en yeah i am": {
 "g": {
 "i am yeah": {
@@ -20216,6 +21623,27 @@
 "ok": [],
 "zh": "有，我有現金。"
 },
+"en yeah i have everything": {
+"g": {
+"i have everything yeah": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i have everything yeah"
+],
+"x": [
+"was",
+"fell",
+"called",
+"helped"
+]
+},
+"ok": [],
+"zh": "有，都在。"
+},
 "en yeah i have one": {
 "g": {
 "i have one yeah": {
@@ -20238,6 +21666,27 @@
 "i have one"
 ],
 "zh": "有，我有一把。"
+},
+"en yeah i just called them": {
+"g": {
+"i just called them yeah": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i just called them yeah"
+],
+"x": [
+"make",
+"missed",
+"helped",
+"went"
+]
+},
+"ok": [],
+"zh": "知道，我剛剛打過了。"
 },
 "en yeah i love dogs": {
 "g": {
@@ -20553,6 +22002,29 @@
 "yeah it's hot today"
 ],
 "zh": "對啊，今天好熱。"
+},
+"en yeah my hotel is right by the station": {
+"g": {
+"my hotel is right by the station yeah": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"my hotel is right by the station yeah"
+],
+"x": [
+"Are",
+"have",
+"got",
+"fell"
+]
+},
+"ok": [
+"yeah my hotel is by the station"
+],
+"zh": "有，我的飯店就在車站旁邊。"
 },
 "en yeah that's fine": {
 "g": {
@@ -20972,6 +22444,29 @@
 "ok": [],
 "zh": "有，我一直流鼻水。"
 },
+"en yes i have my passport": {
+"g": {
+"i have my passport yes": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i have my passport yes"
+],
+"x": [
+"Has",
+"seen",
+"wallet",
+"umbrella"
+]
+},
+"ok": [
+"i have my passport yes"
+],
+"zh": "有，我有護照。"
+},
 "en yes i have some pineapple cakes": {
 "g": {
 "i have some pineapple cakes yes": {
@@ -21086,6 +22581,27 @@
 "i like movies you"
 ],
 "zh": "喜歡，我喜歡電影。你呢？"
+},
+"en yes i lost something": {
+"g": {
+"i lost something yes": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i lost something yes"
+],
+"x": [
+"found",
+"seen",
+"wallet",
+"passport"
+]
+},
+"ok": [],
+"zh": "對，我掉了東西。"
 },
 "en yes i love music": {
 "g": {
@@ -21480,6 +22996,29 @@
 ],
 "zh": "好，麻煩你。我有兩個行李箱。"
 },
+"en yes please that would be great": {
+"g": {
+"that would be great yes please": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"that would be great yes please"
+],
+"x": [
+"won't",
+"been",
+"cold",
+"noisy"
+]
+},
+"ok": [
+"that would be great yes please"
+],
+"zh": "好，麻煩你，太好了。"
+},
 "en yes please that'd be great": {
 "g": {
 "please yes that'd be great": {
@@ -21862,6 +23401,31 @@
 },
 "ok": [],
 "zh": "啊，我還沒看。"
+},
+"ja あ 電車[でんしゃ] に 帽子[ぼうし] を 忘[わす]れました": {
+"g": {
+"あ 帽子[ぼうし] を 電車[でんしゃ] に 忘[わす]れました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"あ 帽子[ぼうし] を 電車[でんしゃ] に 忘[わす]れました"
+],
+"x": [
+"バス",
+"タクシー",
+"ホテル",
+"乗[の]り過[す]ごしました"
+]
+},
+"ok": [
+"あ 帽子 を 電車 に 忘れました",
+"あ 電車 に 帽子 忘れました",
+"あ 帽子 電車 に 忘れました"
+],
+"zh": "啊，我把帽子忘在電車上了。"
 },
 "ja あそこ です か": {
 "made": {
@@ -23191,6 +24755,33 @@
 ],
 "zh": "不用，沒關係，謝謝。"
 },
+"ja いえ 大丈夫[だいじょうぶ]です 窓[まど] を 開[あ]けます": {
+"g": {
+"いえ 窓[まど] を 開[あ]けます 大丈夫[だいじょうぶ]です": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"いえ 窓[まど] を 開[あ]けます 大丈夫[だいじょうぶ]です"
+],
+"x": [
+"電源[でんげん]",
+"電池[でんち]",
+"読[よ]んで",
+"入[い]れ直[なお]して"
+]
+},
+"ok": [
+"いえ 大丈夫です 窓 開けます",
+"大丈夫です 窓 を 開けます",
+"大丈夫です 窓 開けます",
+"いえ 窓 を 開けます 大丈夫です",
+"いえ 窓 開けます 大丈夫です"
+],
+"zh": "不用，沒關係，我開窗戶。"
+},
 "ja いえ 広告[こうこく] の 動画[どうが] が 多[おお]い です": {
 "made": {
 "alt": [],
@@ -23776,6 +25367,23 @@
 "お水[みず] ください"
 ],
 "zh": "請給我水。"
+},
+"ja お湯[ゆ] が 出[で]ないんです が": {
+"made": {
+"alt": [],
+"x": [
+"電気[でんき]",
+"エアコン",
+"つかないんです",
+"効[き]かないんです"
+]
+},
+"ok": [
+"お湯 が 出ないんです",
+"お湯 出ないんです が",
+"お湯 出ないんです"
+],
+"zh": "沒有熱水。"
 },
 "ja お湯[ゆ] が 出[で]ません": {
 "made": {
@@ -24594,6 +26202,31 @@
 },
 "ok": [],
 "zh": "請讓我在這裡下車。"
+},
+"ja ここ で 青[あお]い 帽子[ぼうし] を 見[み]ません でした か": {
+"g": {
+"青[あお]い 帽子[ぼうし] を ここ で 見[み]ません でした か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"青[あお]い 帽子[ぼうし] を ここ で 見[み]ません でした か"
+],
+"x": [
+"茶色[ちゃいろ]い",
+"黒[くろ]い",
+"傘[かさ]",
+"財布[さいふ]"
+]
+},
+"ok": [
+"青い 帽子 を ここ で 見ません でした か",
+"ここ で 青い 帽子 見ません でした か",
+"青い 帽子 ここ で 見ません でした か"
+],
+"zh": "你有沒有在這裡看到一頂藍色的帽子？"
 },
 "ja ここ に 座[すわ]って も いい です か": {
 "g": {
@@ -25630,6 +27263,56 @@
 "どういう 意味[いみ] です か この 言葉[ことば] は"
 ],
 "zh": "這個詞是什麼意思？"
+},
+"ja この 辺[へん] で 茶色[ちゃいろ]い 財布[さいふ] を 見[み]ません でした か": {
+"g": {
+"茶色[ちゃいろ]い 財布[さいふ] を この 辺[へん] で 見[み]ません でした か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"茶色[ちゃいろ]い 財布[さいふ] を この 辺[へん] で 見[み]ません でした か"
+],
+"x": [
+"黒[くろ]い",
+"青[あお]い",
+"かばん",
+"帽子[ぼうし]"
+]
+},
+"ok": [
+"茶色い 財布 を この 辺 で 見ません でした か",
+"この 辺 で 茶色い 財布 見ません でした か",
+"茶色い 財布 この 辺 で 見ません でした か"
+],
+"zh": "你有沒有在這附近看到一個咖啡色的錢包？"
+},
+"ja この 辺[へん] で 黒[くろ]い 傘[かさ] を 見[み]ません でした か": {
+"g": {
+"黒[くろ]い 傘[かさ] を この 辺[へん] で 見[み]ません でした か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"黒[くろ]い 傘[かさ] を この 辺[へん] で 見[み]ません でした か"
+],
+"x": [
+"茶色[ちゃいろ]い",
+"青[あお]い",
+"財布[さいふ]",
+"かばん"
+]
+},
+"ok": [
+"黒い 傘 を この 辺 で 見ません でした か",
+"この 辺 で 黒い 傘 見ません でした か",
+"黒い 傘 この 辺 で 見ません でした か"
+],
+"zh": "你有沒有在這附近看到一把黑色的傘？"
 },
 "ja この 近[ちか]く に ATM[エーティーエム] は あります か": {
 "g": {
@@ -27444,6 +29127,23 @@
 ],
 "zh": "從剛剛開始。"
 },
+"ja さっき の 駅[えき] に 戻[もど]りたいんです が": {
+"made": {
+"alt": [],
+"x": [
+"空港[くうこう]",
+"ホテル",
+"ホーム",
+"反対側[はんたいがわ]"
+]
+},
+"ok": [
+"さっき の 駅 に 戻りたいんです",
+"さっき の 駅 戻りたいんです が",
+"さっき の 駅 戻りたいんです"
+],
+"zh": "我想回剛剛那一站。"
+},
 "ja じゃあ": {
 "made": {
 "alt": [],
@@ -27715,6 +29415,19 @@
 },
 "ok": [],
 "zh": "我馬上回來。"
+},
+"ja すぐ 直[なお]して もらえます か": {
+"made": {
+"alt": [],
+"x": [
+"待[ま]って",
+"読[よ]んで",
+"持[も]って",
+"開[あ]けて"
+]
+},
+"ok": [],
+"zh": "可以馬上幫我修好嗎？"
 },
 "ja すごく 混[こ]んで いました": {
 "g": {
@@ -28821,6 +30534,52 @@
 ],
 "zh": "不好意思，公車站在哪裡？"
 },
+"ja すみません ペン を 貸[か]して もらえます か": {
+"g": {
+"ペン を 貸[か]して もらえます か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"ペン を 貸[か]して もらえます か すみません"
+],
+"x": [
+"傘[かさ]",
+"スマホ",
+"鍵[かぎ]",
+"財布[さいふ]"
+]
+},
+"ok": [
+"すみません ペン 貸して もらえます か"
+],
+"zh": "不好意思，可以借我筆嗎？"
+},
+"ja すみません ホテル に 置[お]いて きました": {
+"g": {
+"ホテル に 置[お]いて きました すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"ホテル に 置[お]いて きました すみません"
+],
+"x": [
+"駅[えき]",
+"電車[でんしゃ]",
+"タクシー",
+"貸[か]して"
+]
+},
+"ok": [
+"ホテル に 置いて きました すみません"
+],
+"zh": "不好意思，我放在飯店了。"
+},
 "ja すみません ラーメン お願[ねが]いします": {
 "g": {
 "ラーメン お願[ねが]いします すみません": {
@@ -29272,6 +31031,31 @@
 },
 "ok": [],
 "zh": "不好意思，你車票掉了。"
+},
+"ja すみません 寝[ね]て しまって 乗[の]り過[す]ごしました": {
+"g": {
+"寝[ね]て しまって 乗[の]り過[す]ごしました すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"寝[ね]て しまって 乗[の]り過[す]ごしました すみません"
+],
+"x": [
+"乗[の]り遅[おく]れて",
+"迷[まよ]って",
+"忘[わす]れました",
+"間[ま]に合[あ]います"
+]
+},
+"ok": [
+"すみません 寝て 乗り過ごしました",
+"寝て しまって 乗り過ごしました すみません",
+"寝て 乗り過ごしました すみません"
+],
+"zh": "不好意思，我睡著，坐過頭了。"
 },
 "ja すみません 忘[わす]れました": {
 "g": {
@@ -30281,6 +32065,31 @@
 ],
 "zh": "有點長。"
 },
+"ja できれば 部屋[へや] を 替[か]えて もらえます か": {
+"g": {
+"部屋[へや] を できれば 替[か]えて もらえます か": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"部屋[へや] を できれば 替[か]えて もらえます か"
+],
+"x": [
+"電池[でんち]",
+"毛布[もうふ]",
+"押[お]して",
+"読[よ]んで"
+]
+},
+"ok": [
+"できれば 部屋 替えて もらえます か",
+"部屋 を できれば 替えて もらえます か",
+"部屋 できれば 替えて もらえます か"
+],
+"zh": "可以的話，能幫我換房間嗎？"
+},
 "ja と": {
 "made": {
 "alt": [],
@@ -31000,6 +32809,29 @@
 "ok": [],
 "zh": "對，就這樣，麻煩您。"
 },
+"ja はい さっき 電話[でんわ] しました": {
+"g": {
+"はい 電話[でんわ] さっき しました": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"はい 電話[でんわ] さっき しました"
+],
+"x": [
+"あります",
+"います",
+"忘[わす]れました",
+"まだです"
+]
+},
+"ok": [
+"はい 電話 さっき しました"
+],
+"zh": "有，剛剛打過了。"
+},
 "ja はい さっき 飲[の]みました": {
 "g": {
 "さっき 飲[の]みました はい": {
@@ -31338,6 +33170,21 @@
 "ok": [],
 "zh": "對，用相機拍的。"
 },
+"ja はい パスポート が あります": {
+"made": {
+"alt": [],
+"x": [
+"財布[さいふ]",
+"鍵[かぎ]",
+"スマホ",
+"います"
+]
+},
+"ok": [
+"はい パスポート あります"
+],
+"zh": "有，我有護照。"
+},
 "ja はい ビール が 好[す]き です 一[ひと]つ お願[ねが]いします": {
 "g": {
 "はい 一[ひと]つ お願[ねが]いします ビール が 好[す]き です": {
@@ -31360,6 +33207,21 @@
 "はい ビール 好[す]き です 一[ひと]つ お願[ねが]いします"
 ],
 "zh": "會，我喜歡啤酒。一杯，麻煩你。"
+},
+"ja はい ホテル は 横浜駅[よこはまえき] の すぐ 隣[となり]です": {
+"made": {
+"alt": [],
+"x": [
+"空港[くうこう]",
+"ホーム",
+"乗[の]り場[ば]",
+"反対方向[はんたいほうこう]"
+]
+},
+"ok": [
+"はい ホテル 横浜駅 の すぐ 隣です"
+],
+"zh": "有，飯店就在橫濱站旁邊。"
 },
 "ja はい 一[ひと]つ ください": {
 "made": {
@@ -31544,6 +33406,42 @@
 },
 "ok": [],
 "zh": "對，就這些。多少錢？"
+},
+"ja はい 全部[ぜんぶ] あります": {
+"made": {
+"alt": [],
+"x": [
+"でした",
+"しました",
+"忘[わす]れました",
+"乗[の]り過[す]ごしました"
+]
+},
+"ok": [],
+"zh": "有，都在。"
+},
+"ja はい 分[わ]かりました": {
+"g": {
+"分[わ]かりました はい": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"分[わ]かりました はい"
+],
+"x": [
+"見[み]つかりました",
+"忘[わす]れました",
+"なくしました",
+"きました"
+]
+},
+"ok": [
+"分かりました"
+],
+"zh": "好，我知道了。"
 },
 "ja はい 初[はじ]めて です": {
 "made": {
@@ -32473,6 +34371,194 @@
 "ok": [],
 "zh": "我會再來。"
 },
+"ja まだ タクシー は います か": {
+"g": {
+"タクシー は まだ います か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"タクシー は まだ います か"
+],
+"x": [
+"バス",
+"電車[でんしゃ]",
+"終電[しゅうでん]",
+"ホテル"
+]
+},
+"ok": [
+"タクシー は まだ います か",
+"まだ タクシー います か",
+"タクシー まだ います か"
+],
+"zh": "還有計程車嗎？"
+},
+"ja まだ バス は あります か": {
+"g": {
+"バス は まだ あります か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"バス は まだ あります か"
+],
+"x": [
+"電車[でんしゃ]",
+"タクシー",
+"終電[しゅうでん]",
+"間[ま]に合[あ]います"
+]
+},
+"ok": [
+"バス は まだ あります か",
+"まだ バス あります か",
+"バス まだ あります か"
+],
+"zh": "還有公車嗎？"
+},
+"ja まだ 戻[もど]る 電車[でんしゃ] は あります か": {
+"g": {
+"戻[もど]る 電車[でんしゃ] は まだ あります か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"戻[もど]る 電車[でんしゃ] は まだ あります か"
+],
+"x": [
+"バス",
+"タクシー",
+"降[お]りる",
+"間[ま]に合[あ]います"
+]
+},
+"ok": [
+"戻る 電車 は まだ あります か",
+"まだ 戻る 電車 あります か",
+"戻る 電車 まだ あります か"
+],
+"zh": "還有電車可以回去嗎？"
+},
+"ja まだ 時間[じかん] は あります か": {
+"g": {
+"時間[じかん] は まだ あります か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"時間[じかん] は まだ あります か"
+],
+"x": [
+"電車[でんしゃ]",
+"バス",
+"タクシー",
+"います"
+]
+},
+"ok": [
+"時間 は まだ あります か",
+"まだ 時間 あります か",
+"時間 まだ あります か"
+],
+"zh": "還有時間嗎？"
+},
+"ja まだ 横浜[よこはま] に 行[い]く 電車[でんしゃ] は あります か": {
+"g": {
+"横浜[よこはま] に 行[い]く 電車[でんしゃ] は まだ あります か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"横浜[よこはま] に 行[い]く 電車[でんしゃ] は まだ あります か"
+],
+"x": [
+"バス",
+"タクシー",
+"空港[くうこう]",
+"ホテル"
+]
+},
+"ok": [
+"横浜 に 行く 電車 は まだ あります か",
+"まだ 横浜 に 行く 電車 あります か",
+"横浜 に 行く 電車 まだ あります か",
+"まだ 横浜 行く 電車 は あります か",
+"まだ 横浜 行く 電車 あります か",
+"横浜 行く 電車 は まだ あります か",
+"横浜 行く 電車 まだ あります か"
+],
+"zh": "還有去橫濱的電車嗎？"
+},
+"ja まだ 間[ま]に合[あ]います か": {
+"made": {
+"alt": [],
+"x": [
+"あります",
+"います",
+"しました",
+"でした"
+]
+},
+"ok": [],
+"zh": "還來得及嗎？"
+},
+"ja まだ 電車[でんしゃ] は あります か": {
+"g": {
+"電車[でんしゃ] は まだ あります か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"電車[でんしゃ] は まだ あります か"
+],
+"x": [
+"バス",
+"タクシー",
+"ホテル",
+"間[ま]に合[あ]います"
+]
+},
+"ok": [
+"電車 は まだ あります か",
+"まだ 電車 あります か",
+"電車 まだ あります か"
+],
+"zh": "還有電車嗎？"
+},
+"ja まだです ここ で 電話[でんわ] しても いいです か": {
+"g": {
+"まだです 電話[でんわ] ここ で しても いいです か": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"まだです 電話[でんわ] ここ で しても いいです か"
+],
+"x": [
+"あります",
+"います",
+"しました",
+"間[ま]に合[あ]います"
+]
+},
+"ok": [],
+"zh": "還沒。我可以在這裡打電話嗎？"
+},
 "ja まっすぐ です ね": {
 "made": {
 "alt": [],
@@ -32589,6 +34675,19 @@
 "メニュー もう 一度 お願いします"
 ],
 "zh": "麻煩再給我一次菜單。"
+},
+"ja もう 一度[いちど] 押[お]して みました が だめ でした": {
+"made": {
+"alt": [],
+"x": [
+"一枚[いちまい]",
+"十分[じゅっぷん]",
+"替[か]えて",
+"読[よ]んで"
+]
+},
+"ok": [],
+"zh": "再按一次了，還是不行。"
 },
 "ja もう 一度[いちど] 教[おし]えて ください": {
 "g": {
@@ -33513,6 +35612,23 @@
 ],
 "zh": "冷氣打不開。"
 },
+"ja エアコン が 効[き]かないんです が": {
+"made": {
+"alt": [],
+"x": [
+"電気[でんき]",
+"電池[でんち]",
+"流[なが]れないんです",
+"うるさいんです"
+]
+},
+"ok": [
+"エアコン が 効かないんです",
+"エアコン 効かないんです が",
+"エアコン 効かないんです"
+],
+"zh": "冷氣不會冷。"
+},
 "ja エアコン の 消[け]し方[かた] を 教[おし]えて ください": {
 "made": {
 "alt": [],
@@ -34173,6 +36289,31 @@
 ],
 "zh": "麻煩給我兩條毛巾。"
 },
+"ja タクシー に スマホ を 忘[わす]れました": {
+"g": {
+"スマホ を タクシー に 忘[わす]れました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"スマホ を タクシー に 忘[わす]れました"
+],
+"x": [
+"電車[でんしゃ]",
+"駅[えき]",
+"かばん",
+"財布[さいふ]"
+]
+},
+"ok": [
+"スマホ を タクシー に 忘れました",
+"タクシー に スマホ 忘れました",
+"スマホ タクシー に 忘れました"
+],
+"zh": "我把手機忘在計程車上了。"
+},
 "ja タクシー を 呼[よ]んで もらえます か": {
 "made": {
 "alt": [],
@@ -34207,6 +36348,23 @@
 ],
 "zh": "可以幫我叫計程車嗎？"
 },
+"ja タクシー 乗[の]り場[ば] に 行[い]きたいんです が": {
+"made": {
+"alt": [],
+"x": [
+"バス",
+"電車[でんしゃ]",
+"ホーム",
+"ホテル"
+]
+},
+"ok": [
+"タクシー 乗り場 に 行きたいんです",
+"タクシー 乗り場 行きたいんです が",
+"タクシー 乗り場 行きたいんです"
+],
+"zh": "我想去計程車招呼站。"
+},
 "ja タッチ で お願[ねが]いします": {
 "made": {
 "alt": [],
@@ -34219,6 +36377,23 @@
 },
 "ok": [],
 "zh": "我要用感應的。"
+},
+"ja タバコ の 匂[にお]い が するんです が": {
+"made": {
+"alt": [],
+"x": [
+"電気[でんき]",
+"お湯[ゆ]",
+"うるさいんです",
+"流[なが]れないんです"
+]
+},
+"ok": [
+"タバコ の 匂い が するんです",
+"タバコ の 匂い するんです が",
+"タバコ の 匂い するんです"
+],
+"zh": "有菸味。"
 },
 "ja ダブルルーム を 予約[よやく]して います": {
 "made": {
@@ -34434,6 +36609,23 @@
 ],
 "zh": "有甜點嗎？"
 },
+"ja トイレ が 流[なが]れないんです が": {
+"made": {
+"alt": [],
+"x": [
+"お湯[ゆ]",
+"電気[でんき]",
+"つかないんです",
+"うるさいんです"
+]
+},
+"ok": [
+"トイレ が 流れないんです",
+"トイレ 流れないんです が",
+"トイレ 流れないんです"
+],
+"zh": "馬桶沖不下去。"
+},
 "ja トイレ の 水[みず] が 流[なが]れません": {
 "made": {
 "alt": [],
@@ -34609,6 +36801,21 @@
 "ここ バス 止まります か"
 ],
 "zh": "公車會停這裡嗎？"
+},
+"ja パスポート を なくしました": {
+"made": {
+"alt": [],
+"x": [
+"財布[さいふ]",
+"鍵[かぎ]",
+"スマホ",
+"見[み]つかりました"
+]
+},
+"ok": [
+"パスポート なくしました"
+],
+"zh": "我的護照不見了。"
 },
 "ja ビール お願[ねが]いします": {
 "made": {
@@ -34864,6 +37071,23 @@
 ],
 "zh": "請給我一杯熱咖啡。"
 },
+"ja ホテル に 帰[かえ]りたいんです が": {
+"made": {
+"alt": [],
+"x": [
+"空港[くうこう]",
+"駅[えき]",
+"ホーム",
+"横浜[よこはま]"
+]
+},
+"ok": [
+"ホテル に 帰りたいんです",
+"ホテル 帰りたいんです が",
+"ホテル 帰りたいんです"
+],
+"zh": "我想回飯店。"
+},
 "ja ホテル に 戻[もど]ります": {
 "made": {
 "alt": [],
@@ -34876,6 +37100,21 @@
 },
 "ok": [],
 "zh": "我要回飯店。"
+},
+"ja ホテル は 横浜駅[よこはまえき] の すぐ 隣[となり]です": {
+"made": {
+"alt": [],
+"x": [
+"空港[くうこう]",
+"ホーム",
+"乗[の]り場[ば]",
+"反対方向[はんたいほうこう]"
+]
+},
+"ok": [
+"ホテル 横浜駅 の すぐ 隣です"
+],
+"zh": "飯店就在橫濱站旁邊。"
 },
 "ja ホテル まで の 送料[そうりょう] は いくら です か": {
 "g": {
@@ -35756,6 +37995,19 @@
 },
 "ok": [],
 "zh": "我會待一個禮拜。"
+},
+"ja 七〇五号室[ななまるごごうしつ]です": {
+"made": {
+"alt": [],
+"x": [
+"一枚[いちまい]",
+"一度[いちど]",
+"十分[じゅっぷん]",
+"でした"
+]
+},
+"ok": [],
+"zh": "705 號房。"
 },
 "ja 七時[しちじ] に 会[あ]いましょう": {
 "made": {
@@ -37498,6 +39750,19 @@
 ],
 "zh": "今天早上好涼喔。"
 },
+"ja 今朝[けさ] 九時[くじ] 頃[ごろ] の 電車[でんしゃ] です": {
+"made": {
+"alt": [],
+"x": [
+"タクシー",
+"ホテル",
+"部屋[へや]",
+"かばん"
+]
+},
+"ok": [],
+"zh": "今天早上九點左右的電車。"
+},
 "ja 今週末[こんしゅうまつ] は 空[あ]いて います か": {
 "g": {
 "空[あ]いて います か 今週末[こんしゅうまつ] は": {
@@ -38399,6 +40664,31 @@
 ],
 "zh": "「割引」是什麼意思？"
 },
+"ja 助[たす]かりました ありがとう ございました": {
+"g": {
+"ありがとう ございました 助[たす]かりました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"ありがとう ございました 助[たす]かりました"
+],
+"x": [
+"忘[わす]れました",
+"乗[の]り過[す]ごしました",
+"しまいました",
+"間[ま]に合[あ]います"
+]
+},
+"ok": [
+"ありがとう ございました 助かりました",
+"助かりました ありがとう",
+"ありがとう 助かりました"
+],
+"zh": "真是幫了大忙，謝謝你。"
+},
 "ja 動画[どうが] の 編集[へんしゅう] を して います": {
 "made": {
 "alt": [],
@@ -38467,6 +40757,19 @@
 "わかりました 十分 です ね"
 ],
 "zh": "十分鐘對吧，我知道了。"
+},
+"ja 十分[じゅっぷん] 待[ま]って みました が だめ でした": {
+"made": {
+"alt": [],
+"x": [
+"一度[いちど]",
+"一枚[いちまい]",
+"押[お]して",
+"読[よ]んで"
+]
+},
+"ok": [],
+"zh": "等了十分鐘，還是不行。"
 },
 "ja 十年前[じゅうねんまえ] の 私[わたし] です": {
 "made": {
@@ -38750,6 +41053,41 @@
 "友達 へ の プレゼント 探してる"
 ],
 "zh": "我在找要送朋友的禮物。"
+},
+"ja 反対側[はんたいがわ] の ホーム に 行[い]きたいんです が": {
+"made": {
+"alt": [],
+"x": [
+"空港[くうこう]",
+"ホテル",
+"タクシー",
+"横浜[よこはま]"
+]
+},
+"ok": [
+"反対側 の ホーム に 行きたいんです",
+"反対側 の ホーム 行きたいんです が",
+"反対側 の ホーム 行きたいんです"
+],
+"zh": "我想去對面的月台。"
+},
+"ja 反対方向[はんたいほうこう] の 電車[でんしゃ] に 乗[の]って しまいました": {
+"made": {
+"alt": [],
+"x": [
+"バス",
+"タクシー",
+"寝[ね]て",
+"乗[の]り遅[おく]れて"
+]
+},
+"ok": [
+"反対方向 の バス に 乗って しまいました",
+"反対方向 に 乗って しまいました",
+"反対方向 の 電車 乗って しまいました",
+"反対方向 の バス 乗って しまいました"
+],
+"zh": "我坐到反方向的車了。"
 },
 "ja 取[と]り皿[ざら] を 二枚[にまい] もらえます か": {
 "g": {
@@ -40197,6 +42535,21 @@
 ],
 "zh": "我身體發冷。"
 },
+"ja 寝[ね]て しまって 乗[の]り過[す]ごしました": {
+"made": {
+"alt": [],
+"x": [
+"乗[の]り遅[おく]れて",
+"迷[まよ]って",
+"忘[わす]れました",
+"間[ま]に合[あ]います"
+]
+},
+"ok": [
+"寝て 乗り過ごしました"
+],
+"zh": "我睡著，坐過頭了。"
+},
 "ja 寝[ね]る 前[まえ] に 飲[の]めば いい です か": {
 "g": {
 "飲[の]めば いい です か 寝[ね]る 前[まえ] に": {
@@ -40403,6 +42756,21 @@
 },
 "ok": [],
 "zh": "我等一下來拿。"
+},
+"ja 忘[わす]れ物[もの] を しました": {
+"made": {
+"alt": [],
+"x": [
+"見[み]つかりました",
+"見[み]ません",
+"もらえます",
+"貸[か]して"
+]
+},
+"ok": [
+"忘れ物 しました"
+],
+"zh": "我掉了東西。"
 },
 "ja 急[いそ]いで もらえます か": {
 "made": {
@@ -40641,6 +43009,21 @@
 "ありがとう ございます 教えて いただいて"
 ],
 "zh": "謝謝你告訴我。"
+},
+"ja 新[あたら]しい の を 持[も]って 来[き]て もらえます か": {
+"made": {
+"alt": [],
+"x": [
+"読[よ]んで",
+"待[ま]って",
+"押[お]して",
+"開[あ]けて"
+]
+},
+"ok": [
+"新しい の 持って 来て もらえます か"
+],
+"zh": "可以幫我拿新的來嗎？"
 },
 "ja 新大阪[しんおおさか] まで 一枚[いちまい] ください": {
 "g": {
@@ -42113,6 +44496,36 @@
 "ok": [],
 "zh": "很開心，不過有點累。"
 },
+"ja 横浜[よこはま] で 降[お]りる つもり でした": {
+"made": {
+"alt": [],
+"x": [
+"行[い]く",
+"戻[もど]る",
+"しました",
+"しまいました"
+]
+},
+"ok": [],
+"zh": "我本來要在橫濱下車。"
+},
+"ja 横浜[よこはま] に 戻[もど]りたいんです が": {
+"made": {
+"alt": [],
+"x": [
+"空港[くうこう]",
+"ホテル",
+"ホーム",
+"乗[の]り場[ば]"
+]
+},
+"ok": [
+"横浜 に 戻りたいんです",
+"横浜 戻りたいんです が",
+"横浜 戻りたいんです"
+],
+"zh": "我想回橫濱。"
+},
 "ja 次[つぎ] の バス は 何時[なんじ] です か": {
 "g": {
 "何時[なんじ] です か 次[つぎ] の バス は": {
@@ -42296,6 +44709,31 @@
 "大丈夫[だいじょうぶ] です 歩[ある]いて 十分[じゅっぷん] です ね"
 ],
 "zh": "走路十分鐘對吧，沒問題。"
+},
+"ja 毛布[もうふ] を もう 一枚[いちまい] もらえます か": {
+"g": {
+"もう 一枚[いちまい] 毛布[もうふ] を もらえます か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"もう 一枚[いちまい] 毛布[もうふ] を もらえます か"
+],
+"x": [
+"一度[いちど]",
+"十分[じゅっぷん]",
+"電池[でんち]",
+"説明書[せつめいしょ]"
+]
+},
+"ok": [
+"毛布 もう 一枚 もらえます か",
+"もう 一枚 毛布 を もらえます か",
+"もう 一枚 毛布 もらえます か"
+],
+"zh": "可以再給我一條毯子嗎？"
 },
 "ja 水族館[すいぞくかん] へ の 行[い]き方[かた] を 教[おし]えて もらえます か": {
 "made": {
@@ -42987,6 +45425,22 @@
 "ok": [],
 "zh": "是我要吃的。"
 },
+"ja 私[わたし] の 傘[かさ] は 見[み]つかりました か": {
+"made": {
+"alt": [],
+"x": [
+"帽子[ぼうし]",
+"かばん",
+"忘[わす]れました",
+"なくしました"
+]
+},
+"ok": [
+"私 の 傘 見つかりました か",
+"傘 は 見つかりました か"
+],
+"zh": "我的傘找到了嗎？"
+},
 "ja 私[わたし] の 妹[いもうと] です": {
 "made": {
 "alt": [],
@@ -43053,6 +45507,23 @@
 "空[あ]いてる 席[せき] あります か"
 ],
 "zh": "有空位嗎？"
+},
+"ja 空港[くうこう] に 行[い]きたいんです が": {
+"made": {
+"alt": [],
+"x": [
+"ホテル",
+"駅[えき]",
+"横浜[よこはま]",
+"乗[の]り場[ば]"
+]
+},
+"ok": [
+"空港 に 行きたいんです",
+"空港 行きたいんです が",
+"空港 行きたいんです"
+],
+"zh": "我想去機場。"
 },
 "ja 空港[くうこう] の 近[ちか]く の ホテル に 泊[と]まります": {
 "made": {
@@ -43188,6 +45659,21 @@
 ],
 "zh": "窗戶關不起來。"
 },
+"ja 窓[まど] を 開[あ]けて みました が だめ でした": {
+"made": {
+"alt": [],
+"x": [
+"電源[でんげん]",
+"説明書[せつめいしょ]",
+"入[い]れ直[なお]して",
+"読[よ]んで"
+]
+},
+"ok": [
+"窓 開けて みました が だめ でした"
+],
+"zh": "開過窗戶了，還是不行。"
+},
 "ja 窓[まど] を 開[あ]けて も いい です か": {
 "made": {
 "alt": [],
@@ -43303,6 +45789,21 @@
 "ちょっと 納豆 は 苦手 です"
 ],
 "zh": "納豆我有點不行。"
+},
+"ja 終電[しゅうでん] に 乗[の]り遅[おく]れて しまいました": {
+"made": {
+"alt": [],
+"x": [
+"電車[でんしゃ]",
+"バス",
+"タクシー",
+"乗[の]って"
+]
+},
+"ok": [
+"終電 乗り遅れて しまいました"
+],
+"zh": "我沒趕上末班車。"
 },
 "ja 終電[しゅうでん] は 何時[なんじ] です か": {
 "g": {
@@ -43966,6 +46467,19 @@
 "ok": [],
 "zh": "給我看"
 },
+"ja 見[み]に 来[き]て もらえます か": {
+"made": {
+"alt": [],
+"x": [
+"持[も]って",
+"読[よ]んで",
+"押[お]して",
+"替[か]えて"
+]
+},
+"ok": [],
+"zh": "可以請人來看一下嗎？"
+},
 "ja 親戚[しんせき] の 家[いえ] に 泊[と]まります": {
 "made": {
 "alt": [],
@@ -44040,6 +46554,21 @@
 ],
 "zh": "試衣間在哪裡？"
 },
+"ja 説明書[せつめいしょ] を 読[よ]んで みました が だめ でした": {
+"made": {
+"alt": [],
+"x": [
+"電池[でんち]",
+"電源[でんげん]",
+"替[か]えて",
+"押[お]して"
+]
+},
+"ok": [
+"説明書 読んで みました が だめ でした"
+],
+"zh": "看過說明書了，還是不行。"
+},
 "ja 読[よ]み方[かた] を 教[おし]えて ください": {
 "made": {
 "alt": [],
@@ -44054,6 +46583,45 @@
 "読[よ]み方[かた] 教[おし]えて ください"
 ],
 "zh": "請教我怎麼念。"
+},
+"ja 財布[さいふ] です 電車[でんしゃ] に 忘[わす]れました": {
+"g": {
+"電車[でんしゃ] に 忘[わす]れました 財布[さいふ] です": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"電車[でんしゃ] に 忘[わす]れました 財布[さいふ] です"
+],
+"x": [
+"タクシー",
+"かばん",
+"パスポート",
+"帽子[ぼうし]"
+]
+},
+"ok": [
+"電車 に 忘れました 財布 です",
+"財布 電車 に 忘れました"
+],
+"zh": "是錢包，忘在電車上了。"
+},
+"ja 財布[さいふ] は 見[み]つかりました か": {
+"made": {
+"alt": [],
+"x": [
+"鍵[かぎ]",
+"かばん",
+"忘[わす]れました",
+"なくしました"
+]
+},
+"ok": [
+"財布 見つかりました か"
+],
+"zh": "錢包找到了嗎？"
 },
 "ja 貴重品[きちょうひん] を 預[あず]かって もらえます か": {
 "made": {
@@ -44412,6 +46980,34 @@
 ],
 "zh": "週末會下雨嗎？"
 },
+"ja 道[みち] に 迷[まよ]って しまいました": {
+"made": {
+"alt": [],
+"x": [
+"寝[ね]て",
+"乗[の]って",
+"乗[の]り遅[おく]れて",
+"ホーム"
+]
+},
+"ok": [],
+"zh": "我迷路了。"
+},
+"ja 部屋[へや] の 鍵[かぎ] を なくして しまいました": {
+"made": {
+"alt": [],
+"x": [
+"かばん",
+"財布[さいふ]",
+"パスポート",
+"貸[か]して"
+]
+},
+"ok": [
+"部屋 の 鍵 なくして しまいました"
+],
+"zh": "我把房間鑰匙弄丟了。"
+},
 "ja 部屋[へや] の 鍵[かぎ] を 預[あず]かって もらえます か": {
 "made": {
 "alt": [],
@@ -44541,6 +47137,36 @@
 ],
 "zh": "我會在這裡待到星期五。"
 },
+"ja 鍵[かぎ] は 見[み]つかりました か": {
+"made": {
+"alt": [],
+"x": [
+"財布[さいふ]",
+"傘[かさ]",
+"忘[わす]れました",
+"なくしました"
+]
+},
+"ok": [
+"鍵 見つかりました か"
+],
+"zh": "鑰匙找到了嗎？"
+},
+"ja 降[お]りる 駅[えき] を 間違[まちが]えて しまいました": {
+"made": {
+"alt": [],
+"x": [
+"寝[ね]て",
+"迷[まよ]って",
+"乗[の]り遅[おく]れて",
+"忘[わす]れました"
+]
+},
+"ok": [
+"降りる 駅 間違えて しまいました"
+],
+"zh": "我下錯站了。"
+},
 "ja 階段[かいだん] で 大丈夫[だいじょうぶ] です": {
 "g": {
 "大丈夫[だいじょうぶ] です 階段[かいだん] で": {
@@ -44564,6 +47190,41 @@
 ],
 "zh": "我走樓梯就可以了。"
 },
+"ja 隣[となり] の 部屋[へや] が うるさいんです が": {
+"made": {
+"alt": [],
+"x": [
+"匂[にお]い",
+"電池[でんち]",
+"つかないんです",
+"効[き]かないんです"
+]
+},
+"ok": [
+"隣 の 部屋 が うるさいんです",
+"隣 の 部屋 うるさいんです が",
+"隣 の 部屋 うるさいんです",
+"隣 が うるさいんです が",
+"隣 が うるさいんです"
+],
+"zh": "隔壁房很吵。"
+},
+"ja 隣[となり] の 部屋[へや] の 人[ひと] に 注意[ちゅうい] して もらえます か": {
+"made": {
+"alt": [],
+"x": [
+"説明書[せつめいしょ]",
+"電池[でんち]",
+"押[お]して",
+"読[よ]んで"
+]
+},
+"ok": [
+"隣 の 人 に 注意 して もらえます か",
+"隣 の 部屋 に 注意 して もらえます か"
+],
+"zh": "可以幫我提醒一下隔壁房的人嗎？"
+},
 "ja 隣同士[となりどうし] の 席[せき] を お願[ねが]いします": {
 "made": {
 "alt": [],
@@ -44578,6 +47239,23 @@
 "隣同士[となりどうし] の 席[せき] お願[ねが]いします"
 ],
 "zh": "麻煩給我們坐在一起的位子。"
+},
+"ja 電気[でんき] が つかないんです が": {
+"made": {
+"alt": [],
+"x": [
+"電池[でんち]",
+"エアコン",
+"流[なが]れないんです",
+"効[き]かないんです"
+]
+},
+"ok": [
+"電気 が つかないんです",
+"電気 つかないんです が",
+"電気 つかないんです"
+],
+"zh": "燈不會亮。"
 },
 "ja 電気[でんき] が つきません": {
 "made": {
@@ -44617,6 +47295,36 @@
 ],
 "zh": "有賣電池嗎？"
 },
+"ja 電池[でんち] を 替[か]えて みました が だめ でした": {
+"made": {
+"alt": [],
+"x": [
+"電源[でんげん]",
+"電気[でんき]",
+"押[お]して",
+"読[よ]んで"
+]
+},
+"ok": [
+"電池 替えて みました が だめ でした"
+],
+"zh": "換過電池了，還是不行。"
+},
+"ja 電源[でんげん] を 入[い]れ直[なお]して みました が だめ でした": {
+"made": {
+"alt": [],
+"x": [
+"電池[でんち]",
+"説明書[せつめいしょ]",
+"替[か]えて",
+"開[あ]けて"
+]
+},
+"ok": [
+"電源 入れ直して みました が だめ でした"
+],
+"zh": "關掉重開過了，還是不行。"
+},
 "ja 電話番号[でんわばんごう] を もう 一度[いちど] お願[ねが]いします": {
 "g": {
 "もう 一度[いちど] 電話番号[でんわばんごう] を お願[ねが]いします": {
@@ -44641,6 +47349,109 @@
 "もう 一度 電話番号 お願いします"
 ],
 "zh": "麻煩再說一次電話號碼。"
+},
+"ja 電車[でんしゃ] で 寝[ね]て しまいました": {
+"made": {
+"alt": [],
+"x": [
+"間違[まちが]えて",
+"迷[まよ]って",
+"乗[の]って",
+"乗[の]り遅[おく]れて"
+]
+},
+"ok": [],
+"zh": "我在電車上睡著了。"
+},
+"ja 電車[でんしゃ] に かばん を 忘[わす]れました": {
+"g": {
+"かばん を 電車[でんしゃ] に 忘[わす]れました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"かばん を 電車[でんしゃ] に 忘[わす]れました"
+],
+"x": [
+"タクシー",
+"傘[かさ]",
+"財布[さいふ]",
+"帽子[ぼうし]"
+]
+},
+"ok": [
+"かばん を 電車 に 忘れました",
+"電車 に かばん 忘れました",
+"かばん 電車 に 忘れました"
+],
+"zh": "我把包包忘在電車上了。"
+},
+"ja 電車[でんしゃ] に 傘[かさ] を 忘[わす]れました": {
+"g": {
+"傘[かさ] を 電車[でんしゃ] に 忘[わす]れました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"傘[かさ] を 電車[でんしゃ] に 忘[わす]れました"
+],
+"x": [
+"タクシー",
+"かばん",
+"スマホ",
+"財布[さいふ]"
+]
+},
+"ok": [
+"傘 を 電車 に 忘れました",
+"電車 に 傘 忘れました",
+"傘 電車 に 忘れました"
+],
+"zh": "我把傘忘在電車上了。"
+},
+"ja 電車[でんしゃ] に 財布[さいふ] を 忘[わす]れて しまいました": {
+"g": {
+"財布[さいふ] を 電車[でんしゃ] に 忘[わす]れて しまいました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"財布[さいふ] を 電車[でんしゃ] に 忘[わす]れて しまいました"
+],
+"x": [
+"タクシー",
+"かばん",
+"スマホ",
+"貸[か]して"
+]
+},
+"ok": [
+"財布 を 電車 に 忘れて しまいました",
+"電車 に 財布 忘れて しまいました",
+"財布 電車 に 忘れて しまいました"
+],
+"zh": "我把錢包忘在電車上了。"
+},
+"ja 電車[でんしゃ] を 間違[まちが]えて しまいました": {
+"made": {
+"alt": [],
+"x": [
+"寝[ね]て",
+"迷[まよ]って",
+"乗[の]り遅[おく]れて",
+"忘[わす]れました"
+]
+},
+"ok": [
+"電車 間違えて しまいました"
+],
+"zh": "我搭錯車了。"
 },
 "ja 青[あお]い の に します": {
 "made": {
@@ -44981,6 +47792,31 @@
 ],
 "zh": "我從車站搭計程車來的。"
 },
+"ja 駅[えき] で 財布[さいふ] を なくしました": {
+"g": {
+"財布[さいふ] を 駅[えき] で なくしました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"財布[さいふ] を 駅[えき] で なくしました"
+],
+"x": [
+"ホテル",
+"かばん",
+"スマホ",
+"パスポート"
+]
+},
+"ok": [
+"財布 を 駅 で なくしました",
+"駅 で 財布 なくしました",
+"財布 駅 で なくしました"
+],
+"zh": "我在車站弄丟了錢包。"
+},
 "ja 駅[えき] の 隣[となり] です ね": {
 "made": {
 "alt": [],
@@ -45139,6 +47975,21 @@
 ],
 "zh": "走高速公路要多少錢？"
 },
+"ja 黒[くろ]い かばん は 届[とど]いて いません か": {
+"made": {
+"alt": [],
+"x": [
+"茶色[ちゃいろ]い",
+"青[あお]い",
+"財布[さいふ]",
+"傘[かさ]"
+]
+},
+"ok": [
+"黒い かばん 届いて いません か"
+],
+"zh": "有沒有人送來一個黑色的包包？"
+},
 "ja 黒[くろ]い 帽子[ぼうし] を 探[さが]して います": {
 "made": {
 "alt": [],
@@ -45153,6 +48004,31 @@
 "黒い 帽子 探して います"
 ],
 "zh": "我在找黑色的帽子。"
+},
+"ja 黒[くろ]い 財布[さいふ] で 中[なか] に カード が 入[はい]って います": {
+"g": {
+"黒[くろ]い 財布[さいふ] で カード が 中[なか] に 入[はい]って います": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"黒[くろ]い 財布[さいふ] で カード が 中[なか] に 入[はい]って います"
+],
+"x": [
+"茶色[ちゃいろ]い",
+"青[あお]い",
+"かばん",
+"鍵[かぎ]"
+]
+},
+"ok": [
+"黒い 財布 で カード が 中 に 入って います",
+"黒い 財布 で 中 に カード 入って います",
+"黒い 財布 で カード が 入って います"
+],
+"zh": "是黑色的錢包，裡面有卡片。"
 },
 "ja 鼻水[はなみず] が 出[で]ます": {
 "made": {

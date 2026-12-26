@@ -85,11 +85,11 @@ R ok | Thank you. | 謝謝。
 # found
 C 名字寫好了。問她錢包找到了沒。
 A found | Did you find my wallet? | 你們有找到我的錢包嗎？ | find/found/have/there/any
-I Good news! Someone just turned it in. | 好消息！剛剛有人送來了。 | 剛剛有人送來了
+I Good news! Someone just turned it in. Here you go. | 好消息！剛剛有人送來了，給你。 | 剛剛有人送來了
 I Not yet, sorry. We'll call you if we find it. | 還沒有，抱歉。找到的話會打電話給你。 | 還沒有，找到會打電話
 I It's at our downtown station. You can pick it up there. | 在我們市中心那一站，你可以去那邊拿。 | 在市中心那一站
 Q 她說錢包怎麼了？
-# id ! >look
+# id ! >look <found
 N Do you have any ID on you? | 你身上有證件嗎？ | -
 E Do you have your passport with you? | 你有帶護照嗎？
 W yes 有，帶了護照
@@ -97,7 +97,7 @@ W no 護照放在飯店，沒帶
 A no | Sorry, it's at my hotel. | 不好意思，在我的飯店。 | hotel/^no/don't/not
 A yes | Yes, I have my passport. | 有，我有護照。 | ^yes/^yeah/have/passport/here
 R yes | Perfect, thank you. | 太好了，謝謝。
-R no | That's okay. Your name is fine for now. | 沒關係，先給我名字就可以了。
+R no | That's okay. You don't need your ID right now. | 沒關係，現在還不用看證件。
 # wait ! >look <found
 N This might take a few minutes. Is that okay? | 可能要花幾分鐘，可以嗎？ | -
 E Can you wait a little? | 可以等一下嗎？

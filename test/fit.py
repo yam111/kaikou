@@ -1,5 +1,5 @@
 # 每一課、每個場合的每一個畫面，在各種手機大小都裝得下：東西不能被切掉、被底下的按鈕蓋到、掉到畫面外面。
-#   python test/fit.py ja:101-110 [ja:s1-10 ja:m101-120 ja:q …]     從零開始的課；s＝場合裡教句子和聽力的段落；m＝課後多練的情境；q＝練一輪（快問快答）
+#   python test/fit.py ja:101-110 [ja:s1-10 ja:s201-245 ja:m101-120 ja:q …]     從零開始的課；s＝場合裡教句子、聽力、講清楚的段落；m＝課後多練的情境；q＝練一輪（快問快答）
 #   最前面加 quiet＝不出聲（用點的把句子排出來）
 #   裝不下的截圖成 fit_*.png
 #   裝不下、可是有「往下滑，還有」的提示可以捲：只數有幾個，不算錯。超出 6 以內只是下緣的留白
@@ -62,10 +62,11 @@ def main():
             p.set_viewport_size({'width': SIZES[0][0], 'height': SIZES[0][1]})
 
         p.set_viewport_size({'width': SIZES[0][0], 'height': SIZES[0][1]})
-        for l in p.evaluate('sc=>kk.C()[sc?"levels":"zero"].map(l=>[l.no,l.say?.length||0])', sc):
+        p.evaluate("import('./js/ui.js').then(m=>m.later())")
+        for l in p.evaluate('sc=>kk.C()[sc?"levels":"zero"].map(l=>[l.no,l.say?.length||0,!!l.tell])', sc):
             if not int(lo) <= l[0] <= int(hi or lo):
                 continue
-            for q in ['s%d' % i for i in range(l[1])] + ['hear'] if sc else ['']:
+            for q in ['s%d' % i for i in range(l[1])] + ['hear'] + ['tell'] * l[2] if sc else ['']:
                 at[0] = '%s%d%s' % (lang, l[0], q)
                 p.evaluate('([no,p,h])=>p?kk.go("part",{no,p}):kk.go(h==="m"?"more":h==="q"?"drill":"lesson",{no})', [l[0], q, how])
                 walk(a, '', shots=False, limit=300, look=look)

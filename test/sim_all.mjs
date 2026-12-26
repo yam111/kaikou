@@ -1,17 +1,18 @@
 // 每一關的「上場」不開畫面跑很多遍：照任務回答一定要過；亂回答不能卡死；求救句要有人理。
-// 用法：node test/sim_all.mjs [次數]
-import fs from 'node:fs';
+// 進階場合再加兩種：一開口就把整件事講完（後面不可以再問同一件事）、講清楚的每一點對得到自己那一點。
+// 用法：node test/sim_all.mjs [次數] [201-245]
+import { pack } from './pack.mjs';
 import { plan, run, best } from '../js/sim.js';
 import { setLexicon, plain, kanaOf, repair, pick } from '../js/match.js';
-const N = +(process.argv[2] || 60);
+const N = +(process.argv[2] || 60), [lo, hi = lo] = (process.argv[3] || '0-999').split('-').map(Number);
 let bad = 0, runs = 0;
 const told = new Set();
 const no = (l, m) => { bad++; const s = `✗ ${l.lang}${l.no} ${l.title}：${m}`; if (!told.has(s)) { told.add(s); console.log(s); } };
 const why = r => JSON.stringify(r.log.filter(x => !x.ok || x.help >= 2).map(x => [x.id, x.want, '講了', x.last, '對到', x.a.k]));
 for (const lang of ['ja', 'en']) {
-  const d = JSON.parse(fs.readFileSync(new URL(`../data/${lang}.json`, import.meta.url)));
+  const d = pack(lang);
   if (d.lex) setLexicon(d.lex);
-  for (const l of d.levels) {
+  for (const l of d.levels.filter(l => l.no >= lo && l.no <= hi)) {
     l.lang = lang;
     const seen = new Set();
     for (let i = 0; i < N; i++) {
@@ -41,14 +42,33 @@ for (const lang of ['ja', 'en']) {
         if (l.sim.turns.some(t => t.npc.length && !t.flag.includes('r')) && !s.repairs) no(l, '求救句沒人理');
         step = 0;
         if (i < 6) { const j = await run(l, lang, ui('junk'), plan(l.sim)); if (j.pass) no(l, '亂講也過關'); }
+        if (l.tell && i < 12) {                                              // 第一次開口就把整件事講完
+          const all = l.tell.pts.map(says).join(lang === 'ja' ? '、' : '. '), left = [], u = ui('good'), said = [];
+          let first = true;
+          step = 0;
+          u.turn = s => left.push(s);
+          const real = u.listen;
+          u.listen = async s => { if (first) { first = false; said.push(all); const m = pick(lang, s.t, [all]); return m && (!s.want || m.a.k === s.want.k) ? { type: 'say', alts: [all] } : real(s); } return real(s); };
+          const t = await run(l, lang, u, plan(l.sim));
+          if (!t.pass) no(l, `一次講完之後沒過：${why(t)}`);
+          for (const s of left.slice(1)) if (s.t.flag.includes('s') && t.log[0].heard && pick(lang, s.t, [all])?.a.k === s.want?.k && t.log[0].heard.length >= all.length - 2) no(l, `已經一次講完了，還問 ${s.t.id}`);
+        }
       } catch (e) { no(l, e.message); break; }
+    }
+    for (const t of l.sim.turns) for (const k in t.jump) if (!seen.has(t.jump[k])) {      // 講成別的才會跳過去的回合：故意講那一句，要跳得過去、也走得完
+      const a = t.ans.find(x => x.k === k), u = { turn: s => seen.add(s.t.id), heard() {}, result() {}, nudge() {}, npc: async () => true, generic: async () => true, help: async () => {}, quiz: async (q, o, i) => i.o,
+        listen: async s => ({ type: 'say', alts: [plain(lang, (s.t === t ? a : s.want ? s.t.ans.find(x => x.k === s.want.k) : s.t.ans[0]).t)] }) };
+      if (!await run(l, lang, u, plan(l.sim))) no(l, `講「${plain(lang, a.t)}」之後走不完`);
     }
     const miss = l.sim.turns.filter(t => !seen.has(t.id)).map(t => t.id);
     if (miss.length) no(l, `跑了 ${N} 遍都沒出現過的回合：${miss}`);
+    if (l.tell) l.tell.pts.forEach((p, i) => {                               // 講清楚：每一點只對得到自己
+      for (const f of lang === 'ja' ? [plain(lang, p.t), kanaOf(p.t)] : [plain(lang, p.t)]) l.tell.pts.forEach((q, j) => { const hit = !!pick(lang, { ans: [q] }, [f]); if (hit !== (i === j)) no(l, `講清楚第 ${i + 1} 點${hit ? '會被當成' : '對不到自己，第'}${j + 1} 點：${f}`); });
+    });
     // 每個骨架句子拿去當回答，不該被當成聽不懂（除了求救關）
     if (l.no > 3) for (const k of l.say) for (const s of k.s) if (repair(lang, plain(lang, s.t))) console.log(`⚠ ${lang}${l.no} 骨架句會被當成求救句：${plain(lang, s.t)}`);
   }
-  console.log(`${lang}：${d.levels.length} 關`);
+  console.log(`${lang}：${d.levels.filter(l => l.no >= lo && l.no <= hi).length} 關`);
 }
 console.log(`共跑 ${runs * 2} 場，${bad ? `有 ${bad} 個問題` : '全部過得了，沒有卡住'}`);
 process.exit(bad ? 1 : 0);

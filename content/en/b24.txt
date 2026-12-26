@@ -1,0 +1,118 @@
+@no 224
+@title 房間有問題
+@sign Front Desk
+@goal 打一通電話把房間的問題解決：講清楚哪裡壞了、試過什麼、希望怎麼處理
+@npc 櫃台，市區飯店夜班，三十幾歲男生，客氣，做事快
+@voice us-m
+@scene 晚上十點，飯店房間很熱，你拿起房間的電話打給櫃台
+@persona 你是市區飯店的夜班櫃台，三十二歲，語氣輕鬆但是有禮貌。客人說房間有問題，會先道歉，再問什麼時候開始、試過什麼，然後給兩個選擇：派人上去看，或換房間。客滿的時候會老實說，並想別的辦法，例如拿電風扇上去。
+
+[骨架]
+= The 〇〇 won't 〇〇. / It 〇〇. | 跟櫃台說房間哪裡有問題 | won't/no hot water/smells/noisy
+S The <toilet won't flush>. | 馬桶沖不下去。 | 按了把手，水一直沒有動靜。 | ~T39122
+S The <TV won't turn on>. | 電視打不開。 | 遙控器按了好幾次，畫面還是黑的。 | ~T39122
+S The <window won't close>. | 窗戶關不起來。 | 外面很冷，風一直灌進來。 | ~T39122
+S <There's no hot water>. | 沒有熱水。 | 要洗澡，水放了五分鐘還是冰的。 | T2217696
+S My room <smells like smoke>. | 我的房間有菸味。 | 訂的是禁菸房，一開門味道卻很重。 | ~T13249564
+S It's <really noisy next door>. | 隔壁很吵。 | 半夜了，牆壁另一邊還在開派對。 | ~T7817613
+= Could you 〇〇? | 請櫃台幫忙處理 | could you/can you/could i/can i
+S Could you <send someone up>? | 可以請人上來嗎？ | 東西壞了你不會弄，想請人來處理。 | ~T276226
+S Could you <take a look>? | 可以看一下嗎？ | 修理的人來了，請他檢查那個一直滴水的地方。 | T2891028
+S Could I <change rooms>? | 我可以換房間嗎？ | 味道太重，這間實在住不下去。 | T319617
+S Could you <bring me a new one>? | 可以幫我拿新的來嗎？ | 吹風機壞了，想要另外一支。 | ~T8440302
+S Could you <bring me another blanket>? | 可以再給我一條毯子嗎？ | 晚上很冷，床上的被子不夠。 | ~T8440302
+S Could you <talk to them>? | 可以幫我跟他們說一聲嗎？ | 隔壁很吵，你不想自己去敲門。 | -
+= I already tried 〇〇. | 說你試過了，還是不行 | tried
+S I already tried <new batteries>. | 我已經換過電池了。 | 遙控器沒反應，櫃台問你電力夠不夠。 | -
+S I already tried <turning it off and on>. | 我已經關掉重開過了。 | 櫃台請你重新啟動機器，你早就做過了。 | ~T9167821
+S I already tried <that>. | 那個我試過了。 | 櫃台建議一個方法，你剛剛才做過，沒用。 | ~T2247430
+S I already tried <opening the window>. | 我已經開過窗戶了。 | 想讓味道散掉，等了一小時還是很臭。 | ~T9167821
+S I already tried <the other outlet>. | 我已經試過另一個插座了。 | 手機充不進去，換個地方插也一樣。 | -
+S I already tried <a few times>. | 我已經試過好幾次了。 | 房卡刷了又刷，門就是打不開。 | -
+
+[聽]
+L Front desk, how can I help you? | 這裡是櫃台，有什麼需要幫忙的嗎？ | Front desk | -
+L I'm so sorry about that. | 真的很抱歉。 | so sorry about that | T14071538
+L I'll send someone right up. | 我馬上請人上去。 | send someone right up | -
+L We're fully booked tonight. | 我們今晚客滿了。 | fully booked | -
+L I can move you to another room. | 我可以幫您換到別的房間。 | move you to another room | -
+L Are you in the room right now? | 您現在在房間裡嗎？ | in the room right now | -
+
+[講清楚]
+O 你房間的冷氣有在吹，可是不會冷，從昨天晚上就這樣。你關掉重開過了，沒有用。可以的話，你想換房間。打電話跟櫃台說。
+N Front desk, how can I help you? | 這裡是櫃台，有什麼需要幫忙的嗎？ | -
+P The AC is on, but it's not getting cold. | 冷氣有開，可是不會冷。 | 冷氣有開，不會冷 | ac/a c/air/cold | -
+? What's going on with the room? | 房間怎麼了？
+P It's been like this since last night. | 從昨天晚上就這樣了。 | 昨天晚上就這樣 | since/last night | ~T26886
+? When did it start? | 什麼時候開始的？
+P I already tried turning it off and on. | 我已經關掉重開過了。 | 已經關掉重開過了 | tried/turning/off and on | ~T9167821
+? Have you tried turning it off and on? | 您關掉重開過了嗎？
+P If possible, I'd like to change rooms. | 可以的話，我想換房間。 | 可以的話想換房間 | room/rooms | ~T319617
+? What would you like us to do? | 您希望我們怎麼做？
+Z Okay, I'm so sorry about that. Let me see what I can do. | 好的，真的很抱歉。我看看可以怎麼處理。
+
+[上場]
+O 晚上十點，你打電話給櫃台。房間的冷氣有開，可是不會冷，從昨天晚上就這樣，關掉重開過也沒用。你住 705 號房。
+# what
+N Front desk, how can I help you? | 這裡是櫃台，有什麼需要幫忙的嗎？ | -
+N Hi, front desk. What can I do for you? | 您好，這裡是櫃台。有什麼可以幫您的嗎？ | -
+E What's the problem? | 有什麼問題嗎？
+W ac 冷氣有開，可是不會冷
+A ac | The AC is on, but it's not getting cold. | 冷氣有開，可是不會冷。 | ac/a c/air/cold/hot
+R ac | Oh no, I'm so sorry. It's really hot out, too. | 糟糕，真的很抱歉，外面又這麼熱。
+# since s
+N When did it start? | 什麼時候開始的？ | -
+N How long has it been like that? | 這樣多久了？ | -
+E Since today? Or yesterday? | 今天開始的？還是昨天？
+W night 昨天晚上就這樣了
+A night | It's been like this since last night. | 從昨天晚上就這樣了。 | last night/yesterday
+R night | Since last night? I'm sorry you had to sleep like that. | 從昨晚開始？很抱歉讓您那樣睡了一晚。
+# tried s
+N Have you tried turning it off and on? | 您關掉重開過了嗎？ | T9167821
+N Have you tried anything yet? | 您有試過什麼方法了嗎？ | -
+E Did you turn it off and on? | 有關掉再打開嗎？
+W retry 關掉重開過了
+A retry | Yeah, I already tried turning it off and on. | 有，我已經關掉重開過了。 | tried/turning/off and on/turned
+R retry | Okay, then it's probably the unit. | 好，那大概是機器本身的問題。
+# how s
+N I can send someone up, or I can move you to another room. What would you prefer? | 我可以請人上去，或是幫您換房間。您比較想要哪一個？ | -
+N What would you like us to do? | 您希望我們怎麼做？ | -
+E Do you want a new room? | 您想換房間嗎？
+W change 想換房間
+W look 先請人上來看看
+A look | Could you send someone up first? | 可以先請人上來看嗎？ | send/someone/look/fix/come up
+A change | I'd like to change rooms, please. | 我想換房間，麻煩你。 | change rooms/another room/new room/different room/move
+R look | Sure, I'll send someone up. | 好，我請人上去看。
+R change | No problem. Let me find you another room. | 沒問題，我幫您找別的房間。
+# time
+C 問他大概要等多久。
+A time | How long will it take? | 要多久？ | how long/when/how soon
+I Just about five minutes. | 大概五分鐘就好。 | 大概五分鐘
+I It's a busy night, so maybe half an hour. | 今晚比較忙，可能要半小時。 | 可能要半小時
+I It's pretty late, so probably tomorrow morning. | 現在很晚了，大概要明天早上。 | 大概明天早上
+Q 要等到什麼時候？
+# fan ! >time
+N Would you like a fan while you wait? | 等的時候要不要一台電風扇？ | -
+E Want a fan? | 要電風扇嗎？
+W yes 好，麻煩他拿來
+W no 不用，你打開窗戶就好
+A no | No thanks. I'll just open the window. | 不用，謝謝。我開窗戶就好。 | ^no/window/fine/okay
+A yes | Yes, please. That would be great. | 好，麻煩你，太好了。 | ^yes/^yeah/^sure/please/great
+R yes | Great, I'll bring one right up. | 好，我馬上拿上去。
+R no | Okay, just call if you change your mind. | 好，改變主意再打給我。
+# room ! <how
+N And what room are you in? | 請問您在哪一間房？ | -
+E Your room number? | 您的房號？
+W number 你住 705 號房
+A number | I'm in room seven oh five. | 我在 705 號房。 | seven oh five/seven zero five/seven/705/7
+R number | Seven oh five. Got it. | 705，知道了。
+Z Thanks for letting us know. Have a good night. | 謝謝您告訴我們，祝您有個美好的夜晚。
+
+[地雷]
+! The toilet won't flush. | 東西「怎麼弄都不動」用 won't：won't flush、won't open、won't turn on。跟未來沒有關係，意思是「就是不肯」。
+! I'd like to change rooms. | 換房間、換車、換位子，後面通常用複數：change rooms、change trains、change seats，因為牽涉到兩個（原來的和新的）。
+
+[字]
+front desk=櫃台
+tv=電視; turn=轉; window=窗戶; close=關上; hot=熱; water=水; room=房間; noisy=吵; next=下一個; door=門; send=派、請; look=看; change=換; rooms=房間; bring=拿來; new=新的; another=另外一個、再一個; blanket=毯子; talk=講話、聊; already=已經; tried=試過; batteries=電池; other=別的; outlet=插座; few=幾個; help=幫忙; tonight=今晚; move=換、搬; going=去; start=開始; let=讓; ac=冷氣; getting=變得; cold=冷; since=從…開始; last=上一個; night=晚上; problem=問題; today=今天; yesterday=昨天; sleep=睡覺; yet=還（沒）; probably=大概; find=找; first=先; minutes=分鐘; busy=忙; maybe=可能; half=一半; hour=小時; pretty=滿、相當; late=晚; tomorrow=明天; morning=早安; fan=電風扇; while=在…的時候; wait=等; call=叫; mind=想法; open=打開; floor=樓; got=拿到; letting=讓
+toilet=馬桶; flush=沖水; won't=就是不（動）; turn on=打開（電器）; hot water=熱水; smells like=有…的味道; smoke=菸; next door=隔壁; send someone up=請人上來; send someone=請人去; take a look=看一下; change rooms=換房間; bring me=拿給我; bring one=拿一個; a new one=新的一個; talk to=跟…講; turning it off and on=關掉再打開; opening=打開; a few times=好幾次; right up=馬上上去; so sorry=很抱歉; fully booked=客滿; move you to=把你換到; getting cold=變冷; like this=這樣; like that=那樣; last night=昨天晚上; going on=怎麼了、發生; changing=換; remote=遙控器; if possible=可以的話; let me see=我看看; let me=讓我; the unit=那台機器; prefer=比較想要; busy night=很忙的晚上; half an hour=半小時; pretty late=滿晚的; tomorrow morning=明天早上; while you wait=你等的時候; just call=打電話來就好; change your mind=改變主意; open the window=開窗戶; what room=哪一間房; oh=零（房號裡的 0）; seven=七; five=五; number=號碼; got it=知道了; letting us know=告訴我們; hot out=外面很熱; anything=任何方法; how long=多久; no problem=沒問題

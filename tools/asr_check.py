@@ -7,9 +7,12 @@ if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     lang = sys.argv[1]
     d = json.load(open(os.path.join(ROOT, 'data', lang + '.json'), encoding='utf-8'))
+    for n in '23':                                                        # 進階的場合另外打包
+        g = os.path.join(ROOT, 'data', lang + n + '.json')
+        d['levels'] += json.load(open(g, encoding='utf-8'))['levels'] if os.path.exists(g) else []
     zero = 'zero' in sys.argv
     mine = [x for l in d['zero'] for s in l['steps'] + [{**m, 'k': 'talk'} for m in l.get('more', [])] for x in ([y for y in s['lines'] if y['who'] == 'me'] if s['k'] == 'talk' else [s] if s['k'] in ('block', 'join', 'swap', 'recall') else [])]
-    hs = [h for x in mine for h in x['a']] if zero else [h for l in d['levels'] for x in [s for k in l['say'] for s in k['s']] + [a for t in l['sim']['turns'] for a in t['ans']] for h in x['a']]
+    hs = [h for x in mine for h in x['a']] if zero else [h for l in d['levels'] for x in [s for k in l['say'] for s in k['s']] + [a for t in l['sim']['turns'] for a in t['ans']] + l.get('tell', {}).get('pts', []) for h in x['a']]
     f = W + 'asr_%s.json' % lang
     got = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     todo = [h for h in dict.fromkeys(hs) if h not in got]

@@ -1,9 +1,9 @@
 // 每一課每一句會配到哪張圖。改了課文或 content/ILL.txt 跑一次：node test/ills.mjs ja [101 102…]
-import fs from 'fs';
+import { pack } from './pack.mjs';
 globalThis.Image = class {};
 const { illOf, sceneOf } = await import('../js/ill.js'), { chips, bare } = await import('../js/text.js'), { ILL } = await import('../js/ills.js');
-const lang = process.argv[2] || 'ja', only = process.argv.slice(3).map(Number), root = new URL('..', import.meta.url);
-const d = JSON.parse(fs.readFileSync(new URL(`data/${lang}.json`, root), 'utf8')), own = {}, none = new Map();
+const lang = process.argv[2] || 'ja', only = process.argv.slice(3).map(Number);
+const d = pack(lang), own = {}, none = new Map();
 let n = 0, bad = 0;
 for (const z of d.zero) {
   Object.assign(own, z.word);
