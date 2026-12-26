@@ -32,4 +32,12 @@ for (const t of d.sim.turns) {
     if (L === 'ja') for (const g of a.p) for (const p of g) if (['はい', 'いえ', 'うん', 'ええ', 'いや', 'の', 'に', 'は'].includes(p)) err.push(`第 ${a.ln} 行：「${p}」太短會誤判，寫成 ^${p}（句首才算）`);
   }
 }
+// s 回合：這件事他前面自己講過就跳過不問。前面隨便一句就對得到的話，沒講也會被跳過。⚠ 開頭的只是提醒
+for (const t of d.sim.turns.filter(t => t.flag.includes('s'))) {
+  for (const a of t.ans) {
+    if (/(^|[/+\s])[\^*]/.test(a.pat)) err.push(`第 ${a.ln} 行：回合 ${t.id} 有 s 旗標，判斷「${a.pat}」不能用 ^ 和 *，前面隨便講一句就會被跳過`);
+    for (const o of d.sim.turns) if (o !== t) for (const b of o.ans) if (hit(L, a.p, plain(L, b.t))) err.push(`⚠第 ${b.ln} 行：回合 ${o.id} 講「${plain(L, b.t)}」之後，回合 ${t.id} 會當作講過了、跳過不問。真的已經講到才對`);
+  }
+  if (d.tell && !d.tell.pts.some(x => t.ans.some(a => hit(L, a.p, plain(L, x.t))))) err.push(`⚠第 ${t.ln} 行：回合 ${t.id} 有 s 旗標，可是「講清楚」裡沒有一點對得到它，永遠不會跳過`);
+}
 process.stdout.write(JSON.stringify([...new Set(err)]));

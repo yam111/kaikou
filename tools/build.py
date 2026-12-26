@@ -52,15 +52,19 @@ def main():
                 continue
             v = d['voice'] if d['voice'] in VOICE[lang] else MODEL[lang][0]
             a, b = MODEL[lang]
+            hv, tv = d.pop('hear_voice', v), d.pop('tell_voice', v)          # 廣播、轉告的朋友：跟對方不同的聲音
+            if hv not in VOICE[lang] or tv not in VOICE[lang]:
+                sys.exit('✗ %s 沒有這個聲音：%s %s' % (f, hv, tv))
             for sk in d['say']:
                 for s in sk['s']:
                     s['a'] = [au(s, a), au(s, b)]
                     s.pop('ln', None)
                 sk.pop('core', None)
             for h in d['hear']:
-                h['a'] = [au(h, v, 5)]
+                h['a'] = [au(h, hv, 5)]
                 h.pop('ln', None); h.pop('src', None)
-            mine = b if v[-1:] == 'f' or v in ('of', 'us-f2') else a    # 他的示範回答用跟對方不同的聲音，聽得出誰在講
+            other = lambda v: b if v[-1:] == 'f' or v in ('of', 'us-f2') else a      # 他的示範回答用跟對方不同的聲音，聽得出誰在講
+            mine = other(v)
             for t in d['sim']['turns']:
                 for x in t['npc'] + [r for rs in t['react'].values() for r in rs] + t['info']:
                     x['a'] = [au(x, v, 6)]
@@ -77,10 +81,10 @@ def main():
             if d['tell']:
                 tl = d['tell']
                 for x in (tl['ask'], tl['end'], *(p['q'] for p in tl['pts'])):
-                    x['a'] = [au(x, v, 6)]
+                    x['a'] = [au(x, tv, 6)]
                     x.pop('ln', None); x.pop('src', None)
                 for x in tl['pts']:
-                    x['a'] = [au(x, mine)]
+                    x['a'] = [au(x, other(tv))]
                     x.pop('ln', None); x.pop('src', None); x.pop('pat', None)
             else:
                 d.pop('tell')

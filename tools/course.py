@@ -380,6 +380,10 @@ def lint(path):
     for k in ('no', 'title', 'sign', 'goal', 'npc', 'voice', 'scene', 'persona'):
         if not d.get(k):
             E(0, '少了 @%s' % k)
+    if no > 200:
+        for k, x in (('npc', re.split('[，,、]', d.get('npc') or '')[0]), ('tell_who', d.get('tell_who') or ''), ('hear_who', d.get('hear_who') or '')):
+            if len(x) > 6:
+                E(0, '@%s 的「%s」會放在標題和按鈕上，最多 6 個字' % (k, x))
     if not 2 <= len(d['say']) <= 3:
         E(0, '骨架要 2～3 個，現在 %d 個' % len(d['say']))
     for sk in d['say']:
@@ -542,7 +546,8 @@ def lint(path):
             E(t['ln'], '回合 %s 有 I 就要有 Q' % t['id'])
         if t['npc'] and not t['easy']:
             E(t['ln'], '回合 %s 少了 E（他聽不懂時，對方換簡單的講法）' % t['id'])
-    err += matcher(d)
+    for m in matcher(d):
+        (warn if m[0] == '⚠' else err).append(m.lstrip('⚠'))
     d['_src'] = src
     return d, err, warn
 

@@ -1,6 +1,6 @@
 // 這個檔由 tools/release.py 產生，不要手改。
 // 程式和課文跟著版本走；聲音和插圖的檔名就是內容的指紋，抓過一次就一直留著，改版不用重抓。
-const V = 'kk-e9e987428b', AUDIO = 'kk-audio';
+const V = 'kk-83de8d3807', AUDIO = 'kk-audio';
 const SHELL = ["./", "index.html", "manifest.webmanifest", "credits.html", "ear/ort.js", "ear/ja.json", "ear/en.json", "css/app.css", "css/signs.css", "data/en.json", "data/ja.json", "icons/180.png", "icons/192.png", "icons/512.png", "js/app.js", "js/ear-work.js", "js/ear.js", "js/fit.js", "js/hear.js", "js/ill.js", "js/ills.js", "js/lesson.js", "js/match.js", "js/mic-tap.js", "js/mic.js", "js/nav.js", "js/path.js", "js/phones.js", "js/pics.js", "js/pocket.js", "js/rate.js", "js/say.js", "js/sim.js", "js/stage.js", "js/steps.js", "js/store.js", "js/talk.js", "js/text.js", "js/tiles.js", "js/ui.js", "js/voice.js", "sfx/on.mp3"];
 const LATER = ["css/signs2.css", "data/en2.json", "data/ja2.json"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));

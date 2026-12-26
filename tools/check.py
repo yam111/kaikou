@@ -98,12 +98,12 @@ def told(d):
     for h in d['hear']:
         yield '對方講' + ('（這時候的對方是%s）' % d['hear_who'] if d.get('hear_who') else ''), h, ''
     if d['tell']:                                                          # 一件事分幾點，自己從頭講到完
-        tl, zi = d['tell'], lambda t: show_t(L, re.sub(r'\[[^\]]+\]', '', t))
-        yield '對方先問。這時候的情境：%s' % tl['open'], tl['ask'], ''
+        tl, zi, to = d['tell'], lambda t: show_t(L, re.sub(r'\[[^\]]+\]', '', t)), '（這時候的對方是%s）' % d['tell_who'] if d.get('tell_who') else ''
+        yield '對方%s先問。這時候的情境：%s' % (to, tl['open']), tl['ask'], ''
         for i, x in enumerate(tl['pts']):
-            yield '學習者把一件事講給對方聽，情境：%s%s' % (tl['open'], '　前一句講「%s」，接著講' % zi(tl['pts'][i - 1]['t']) if i else '　第一句'), x, ''
-            yield '學習者漏講了「%s」這一點，對方追問' % zi(x['t']), x['q'], ''
-        yield '學習者全部講完之後，對方講', tl['end'], ''
+            yield '學習者把一件事講給對方%s聽，情境：%s%s' % (to, tl['open'], '　前一句講「%s」，接著講' % zi(tl['pts'][i - 1]['t']) if i else '　第一句'), x, ''
+            yield '學習者漏講了「%s」這一點，對方%s追問' % (zi(x['t']), to), x['q'], ''
+        yield '學習者全部講完之後，對方%s講' % to, tl['end'], ''
     for t in d['sim']['turns']:
         q = show_t(L, re.sub(r'\[[^\]]+\]', '', t['npc'][0]['t'])) if t['npc'] else ''
         by = {a['k']: show_t(L, re.sub(r'\[[^\]]+\]', '', a['t'])) for a in t['ans']}

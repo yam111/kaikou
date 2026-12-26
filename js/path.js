@@ -7,7 +7,7 @@ import { runSteps } from './lesson.js';
 import { tone } from './rate.js';
 import { mark, sum } from './tiles.js';
 import { ill, illOf, sceneOf } from './ill.js';
-import { zeroSteps, zeroSents, frameSteps, hearSteps, tellSteps, reviewStep, oldZero, oldSay, checkSteps, partsOf, whoOf, hearOf } from './steps.js';
+import { zeroSteps, zeroSents, frameSteps, hearSteps, tellSteps, reviewStep, oldZero, oldSay, checkSteps, partsOf, whoOf, hearOf, tellOf } from './steps.js';
 
 const L = () => st().lang, NAME = () => L() === 'ja' ? '日文' : '英文';
 const page = (tag, mid, foot) => `<div class="scr in"><div class="tag">${tag}</div><div class="mid">${mid}</div><div class="foot">${foot}</div></div>`;
@@ -155,7 +155,7 @@ view('part', (root, { no, p, more }) => {
   (async () => {
     root.classList.add('full', 'ls');
     let full = true;                                                       // 講清楚那一段：每一點都是自己講到的
-    const c = { own: taught(999, l.word), dict: C().common, no, noun: true, who: k < 0 && !tell ? hearOf(l) : whoOf(l), done: (s, r) => { if (s.old) used(s, r); if (s.k === 'tell') full = r === 'ok'; } };
+    const c = { own: taught(999, l.word), dict: C().common, no, noun: true, who: tell ? tellOf(l) : k < 0 ? hearOf(l) : whoOf(l), done: (s, r) => { if (s.old) used(s, r); if (s.k === 'tell') full = r === 'ok'; } };
     let warm = k === 0 && !more ? oldSay(no, dueItems()) : [];
     if (!more) {
       const x = sk?.s[0], im = x && ill(illOf(L(), chips(L(), x, c.own, c.dict), { t: x.t, noun: true }));
