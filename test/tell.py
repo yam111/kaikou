@@ -1,6 +1,6 @@
 # 進階場合的「把這件事講清楚」：各種講法都走一遍。
 #   python test/tell.py ja 231 [shot]      截圖拼成總覽圖
-#   python test/tell.py all [ja|en]        每個進階場合都走，只看有沒有錯
+#   python test/tell.py all [ja|en|ja:201-222]   每個進階場合都走，只看有沒有錯
 import sys
 from shot import App, data
 from walk import FAST, RATE, lay, press, sheet, walk
@@ -146,10 +146,12 @@ def one(a, no, shots):
 if __name__ == '__main__':
     if sys.argv[1] == 'all':
         n = 0
-        for lang in [x for x in sys.argv[2:] if x in ('ja', 'en')] or ['ja', 'en']:
+        for arg in sys.argv[2:] or ['ja', 'en']:
+            lang, _, part = arg.partition(':')
+            lo, _, hi = (part or '201-999').partition('-')
             a = app(lang, fast=True)
             a.p.evaluate("import('./js/ui.js').then(m=>m.later())")
-            for no in sorted(a.L):
+            for no in [n for n in sorted(a.L) if int(lo) <= n <= int(hi or lo)]:
                 _, bad = one(a, no, False)
                 n += len(bad) + len(a.err)
                 print(lang, no, a.L[no]['title'], '✗ %s' % bad if bad else 'ok', a.err[:3] or '', flush=True)

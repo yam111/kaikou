@@ -57,7 +57,7 @@
   - `python test/fit.py [quiet] ja:101-107`、`ja:s1-8`（s＝場合、m＝課後情境、q＝練一輪）：每個畫面用六種手機大小量一次，有沒有字被切掉、被擋住、按不到。
   - `python test/check.py ja`：開頭先講舊的、停一下、先休息再接著上、考一考。
   - `node test/plan.mjs ja show`：把 20 課一次上完，看每課開頭會挑哪幾句舊的、中間停在哪、哪幾塊教完就再也沒回來。
-  - `python test/tell.py ja 231 [shot]`、`all [ja|en]`：進階的「講清楚」各種走法：一次講完、只講一點、漏掉再補、講錯、看提示、跳過、不出聲。
+  - `python test/tell.py ja 231 [shot]`、`all [ja:201-222]`：進階的「講清楚」各種走法：一次講完、只講一點、漏掉再補、講錯、看提示、跳過、不出聲。
   - `test/flow.py ja 11 [wrong|quiet]`、`test/flow.py all [quiet]`：場合從頭走到尾。
   - `python test/hear.py ja 12`：用真的聲音檔當麥克風，看語音辨識整條路通不通；`ja lesson 101-120`、`ja scene 1-30`、`ja tell 201-245`：整課、整個場合每一句都用聲音回答；`cases`：沒講話、有雜音、講到一半停下來這些狀況。
   - `python test/phones.py`：打分數用的音拆得對不對、畫面的格子對不對得上。
