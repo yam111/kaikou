@@ -25,13 +25,13 @@ export function illOf(lang, cs, { t = '', no = 0, fresh = null, noun = false } =
   let not = false;
   for (const c of cs) {
     const j = key(lang, c.j), k = key(lang, c.k), n = N[k], was = got[got.length - 1];
-    if (n && was?.w >= 3 && !was.n) { was.n = n; continue; }              // 啤酒 兩杯 → 兩個啤酒
+    if (n && was?.w >= 3 && !was.n && !/^(?:ppl|t|y)\d/.test(was.k)) { was.n = n; continue; }              // 啤酒 兩杯 → 兩個啤酒；兩個人、三件行李 → 人不要變三倍
     if (k === 'no' || k === "i don't") not = true;
     const q = of(j) || of(k);
     if (!q || (noun && q[1] < 3)) continue;
     got.push({ k: q[0], w: q[1] + (q[1] >= 2 && fresh?.includes(c.k) ? .9 : 0), not: not && q[1] >= 3 });
   }
-  const top = Math.max(...got.map(g => g.w)), best = got.filter(g => g.w === top);
+  const top = Math.max(...got.map(g => g.w)), best = got.filter((g, i) => g.w === top && got.findIndex(o => o.k === g.k && o.w === top) === i);      // 同一張不放兩次
   return (top >= 3 ? best.slice(0, 2) : best.slice(-1)).map(g => g.k + (g.n > 1 ? `*${g.n}` : '') + (g.not ? '!' : ''));
 }
 export const sceneOf = (lang, no) => SCENE[lang + no];

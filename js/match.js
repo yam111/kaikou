@@ -126,13 +126,13 @@ const REPAIR = {
     ['slow', /(ゆっくり|遅く).{0,6}(話|はな|言|いって|いっても|お願|おねが|しゃべ|喋|説明|ください|下さい|もらえ|いただけ)|^(すみません|もっと|もう少し|もうすこし|ちょっと)*ゆっくりで?$/],
     ['again', /もう(一度|いちど|1度|一回|いっかい|1回)(だけ|すみません)?($|.{0,12}(お願|おねが|教え|おしえ|言っ|いって|言い|説明|話し|はなし|聞かせ|きかせ|ゆっくり|ください|下さい|もらえ|いただけ|いいですか|いい$|よろし))|なんて言|何て言|何と言い|なんと言い|聞こえません|きこえません|^(え何|えっ何|何ですか|なんですか|なに|何|なんて)$/],
     ['again', /^(え|えっ|はい|すみません|すいません|ごめんなさい)$/, 'soft'],
-    ['lost', /わかりません|分かりません|わからない|分からない|わかんない|分かんない|聞き取れ|ききとれ|どういう意味|どうゆう意味|簡単な日本語|かんたんなにほんご|日本語が(少し|あまり|わか|分か)/],
+    ['lost', /わかりません|分かりません|わからない|分からない|わかんない|分かんない|聞き取れ|ききとれ|どういう意味|どうゆう意味|簡単な日本語|かんたんなにほんご|日本語が(少し|あまり|わか|分か)(?!.*ようにな)/],
   ],
   en: [
     ['slow', /\b(speak|talk|say|saying|repeat|go|read)\b.*\b(slow|slowly|slower)\b|\b(slow down|more slowly|(little|bit) slower)\b|^((sorry|please|can you|could you|more|say it|it) )*(slow|slowly|slower)( please| sorry)*$/],
     ['again', /\b(say|saying|said|tell|repeat|explain|hear)\b.*\bagain\b|\b(one more time|once more|repeat|pardon|come again|what was that|what did you say)\b|^(sorry )?(again|what|huh)( please| sorry)?$/],
     ['again', /^(sorry|excuse me|i am sorry|hm|hmm)$/, 'soft'],
-    ['lost', /\b(understand|did not (get|catch)( that| it| what.*| the last.*)?$|did not catch|do not get (it|that|what.*)|what do you mean|what does that mean|my english)\b/],
+    ['lost', /^(?!.*\bable to\b).*\b(understand|did not (get|catch)( that| it| what.*| the last.*)?$|did not catch|do not get (it|that|what.*)|what do you mean|what does that mean|my english)\b/],
   ],
 };
 // soft：只講「はい」「Sorry」這種，可能是回答也可能是沒聽懂，對不到任何回答時才當求救

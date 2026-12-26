@@ -49,7 +49,7 @@ export async function run(level, lang, ui, steps) {
       }
       if (r.type === 'silent') { tries++; if (line && tries % 2 && await ui.npc(line, {}) === false) return null; if (!line) ui.nudge(step); continue; }
       said = r.alts; heard = rec.last = r.alts[0] || '';
-      const m = pick(lang, t, said), ask = !t.flag.includes('r') && line && !(m && repair(lang, plain(lang, m.a.t))), rep = ask && (r.alts.map(x => repair(lang, x)).find(Boolean) || (!m && repair(lang, said[0], true)));
+      const m = pick(lang, t, said), ask = !t.flag.includes('r') && line && !(m && (!want || m.a.k === want.k) && repair(lang, plain(lang, m.a.t))), rep = ask && (r.alts.map(x => repair(lang, x)).find(Boolean) || (!m && repair(lang, said[0], true)));
       if (rep) {                                                         // 他開口說聽不懂：對方再講一次、放慢、或換簡單的講
         rec.repair++; repairs++;
         ui.heard(heard, 'repair');

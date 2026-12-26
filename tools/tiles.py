@@ -4,6 +4,7 @@
 # 做法：GPT 先出題，Claude 不看它的答案、自己把「這些塊排得出來的對的句子」全部列一次。
 #   換個順序的排法（常常只有一邊想到），兩邊再各打一次分數：老師會直接打勾 2、口語倒裝 1、不會這樣講 0。兩邊都是 2 才算也對。
 #   python tools/tiles.py run  [ja|en] [zero|scene]    問還沒問過的
+#     環境變數 N＝同時幾題（預設 3）、WHO=gpt＝只先出題
 #   python tools/tiles.py show [ja|en] [zero|scene]    印出來看
 #   python tools/tiles.py gate                         上線前：每一句都要兩邊問完
 # 結果在 tools/tiles.json（進 git），course.py build 會放進 data/*.json。
@@ -187,6 +188,8 @@ def one(job):
                         'alt': [' '.join(a) for a in alt if sorted(a) == me and ' '.join(a) != k],
                         'x': [near[norm(lang, y)] for y in dict.fromkeys(r[i].get('x') or []) if norm(lang, y) in near and norm(lang, y) not in me][:4]}}
             save(db)
+    if os.environ.get('WHO') == MAKE:                                       # 只先出題（驗題那邊沒額度的時候）
+        return print('%s　出題 %d 句　%.0f 秒' % (name, len(todo), time.time() - t0), flush=True)
     todo = [x for x in ls if 'made' in db.get(lang + ' ' + x[0], {}) and 'ok' not in db[lang + ' ' + x[0]]]
     if todo:
         r = ask(TRY, name, TRY_HEAD % w, ['%s ＝ %s　另外給的：%s' % (zh, ' / '.join(b), '、'.join(db[lang + ' ' + k]['made']['x']) or '沒有') for k, zh, b in todo])
@@ -261,7 +264,8 @@ def main():
     if cmd == 'run':
         with cf.ThreadPoolExecutor(int(os.environ.get('N', 3))) as ex:
             list(ex.map(one, jobs))
-        judge(jobs)
+        if os.environ.get('WHO') != MAKE:
+            judge(jobs)
     db, wait, none, tot, alts, drop, half = load(), 0, [], 0, 0, 0, 0
     for lang, name, ls, _ in jobs:
         for k, zh, b in ls:
