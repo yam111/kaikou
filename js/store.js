@@ -1,14 +1,15 @@
 // 進度和設定，都存在這支手機裡。
 const KEY = 'KK1';
 const blank = () => ({ lv: {}, item: {}, mine: [] });
-const DEF = { v: 1, lang: 'ja', set: { kana: 'auto', roma: true, rate: 1, quiet: false, hands: false, auto: false, zi: true, sub: true }, ja: blank(), en: blank(), talk: {}, seen: { ka: 1 } };
+const DEF = { v: 1, lang: 'ja', set: { kana: 'auto', roma: true, rate: 1, quiet: false, hands: false, zi: true, sub: true }, ja: blank(), en: blank(), talk: {}, seen: { ka: 1 } };
 let S = load();
 
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
     if (d?.set?.kana === true && !d.seen?.ka) d.set.kana = 'auto';         // 舊存檔：沒動過的改成自動
-    if (d && d.v === 1) return { ...DEF, ...d, set: { ...DEF.set, ...d.set }, ja: { ...blank(), ...d.ja }, en: { ...blank(), ...d.en }, talk: d.talk || {}, seen: { ...d.seen, ka: 1 } };
+    const { auto, ...set } = d?.set || {};                                 // auto：第一版的「自動往下走」，預設是開的，會一直留在手機裡。現在每一步都等他按，不要再讀它
+    if (d && d.v === 1) return { ...DEF, ...d, set: { ...DEF.set, ...set }, ja: { ...blank(), ...d.ja }, en: { ...blank(), ...d.en }, talk: d.talk || {}, seen: { ...d.seen, ka: 1 } };
   } catch (e) { /* 壞掉就從頭 */ }
   return structuredClone(DEF);
 }

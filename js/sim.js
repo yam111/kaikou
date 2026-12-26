@@ -25,7 +25,7 @@ export function plan(sim, prev) {
   return out.map(t => ({ t, want: t.want.length ? rnd(t.want) : null, line: t.npc.length ? rnd(t.npc) : null }));
 }
 
-// ui：npc(句, {rate})、listen(這一回合)、quiz(問題, 選項, 句)、turn(…)、done(…)、generic(種類)
+// ui：npc(句, {rate})、listen(這一回合)、result(這一回合, 紀錄)、quiz(問題, 選項, 句)、turn(…)、generic(種類)
 // listen 回傳 {type:'say', alts} {type:'key', k} {type:'stuck'} {type:'silent'} {type:'quit'}
 export async function run(level, lang, ui, steps) {
   const log = [], queue = [...steps];
@@ -66,9 +66,10 @@ export async function run(level, lang, ui, steps) {
     }
     ui.heard(heard, 'ok');
     rec.a = got; rec.heard = heard; rec.help = help;
+    if (await ui.result(step, rec) === false) return null;                 // 停在他講的那句，按了對方才接著講。他重講成別的回答，rec.a 就換掉
+    got = rec.a;
     rec.ok = !want || got.k === want.k;
     rec.right = want ? t.ans.find(a => a.k === want.k) : got;
-    ui.result(step, rec);
     const re = t.react[got.k];
     if (re?.length) { rec.reply = rnd(re); if (await ui.npc(rec.reply, {}) === false) return null; }
     if (t.info.length) {                                                 // 對方給資訊，考他有沒有聽懂
@@ -79,7 +80,6 @@ export async function run(level, lang, ui, steps) {
       const q = await ui.quiz(t.q, opts, info, rec);
       if (q === null) return null;
       rec.quiz = q; rec.ok = rec.ok && q === info.o;
-      ui.result(step, rec);
     }
     log.push(rec);
     const j = t.jump[got.k];

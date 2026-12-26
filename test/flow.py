@@ -25,7 +25,7 @@ def sim(a, L, name='', shots=True, mode=''):
           const o = v('.foot .opts [data-a]');
           if (document.querySelector('.foot .opts .yes')) { const c = v('.foot .cta')[0]; window.__hit = c; return [c ? '按' : '等']; }
           if (o.length) { const k = o[0].dataset.a.startsWith('k:'); return [k ? '點回答' : '考聽力', window.__turn, o.map(b => b.dataset.a), window.__info]; }
-          const c = v('.foot .cta')[0];
+          const c = v('.foot .two [data-a=next]')[0] || v('.foot .cta')[0];      // 他講完停住：一律往下
           if (c) { window.__hit = c; return ['按', c.innerText]; }
           const l = v('.lamp')[0];
           return l && l.dataset.s === 'idle' ? ['講', window.__turn] : ['等'];

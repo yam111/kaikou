@@ -51,10 +51,10 @@ document.addEventListener('click', async e => {
   await (b.dataset.h === 'me' ? play(o.clip) : speak(o.x, { v: 0, rate: b.dataset.h === 'slow' ? .68 : 1, box: box.querySelector('.hl') || box }));
   b.classList.remove('on');
 });
-// 對話裡的小格：這一句幾分、聽自己的、聽示範
+// 對話裡的小格：這一句幾分、聽自己的、聽示範。再念一次就重畫
 export function mini(b, x, r) {
-  if (!r?.clip && !r?.pro) return;
   const n = points(r.pro);
+  $('.mn', b)?.remove();
   paint(b, r.pro);
   b.classList.add('rated');
   b.insertAdjacentHTML('beforeend', `<div class="mn">${n === null ? '' : `<b class="${tone(n)}">${n}%</b>`}${r.clip ? `<button data-h="me">${ico('play')}我念的</button>` : ''}<button data-h="ex">${ico('play')}示範</button></div>`);

@@ -1,7 +1,7 @@
 // 共用的小零件：圖示、提示、面板、放聲音、收音的燈。
-import { st, my, star, addTalk } from './store.js';
+import { st, my, save, star, addTalk } from './store.js';
 import { play, stop } from './voice.js';
-import { listen, canHear, EAR, onEar } from './ear.js';
+import { listen, canHear, warm, EAR, onEar } from './ear.js';
 import { esc, line, gloss, words, chips, chipsHtml } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { phones } from './phones.js';
@@ -23,7 +23,8 @@ const I = {
   again: '<path d="M5 12a7.500 7.500 0 1 0 2.400-5.500"/><path d="M5 4v4.500h4.500"/>',
   pocket: '<circle cx="11" cy="11" r="6.200"/><path d="m15.700 15.700 4.300 4.300"/>',
   mic: '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
-  del: '<path d="M9 5h11v14H9l-6-7z"/><path d="m12 9.500 5 5M17 9.500l-5 5"/>',
+  mute: '<path d="M15 10.500v-4a3 3 0 0 0-5.800-1.100M9 9.500v2a3 3 0 0 0 4.700 2.500M5.500 11.500a6.500 6.500 0 0 0 10.900 4.800M18.500 11.500c0 .800-.100 1.500-.400 2.200M12 18v3M4.500 4.500l15 15"/>',
+  del:'<path d="M9 5h11v14H9l-6-7z"/><path d="m12 9.500 5 5M17 9.500l-5 5"/>',
   big: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
 };
 export const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
@@ -49,9 +50,10 @@ export function choose(root) {
 }
 
 let tt = 0;
-export function toast(m) {
+export function toast(m, top = false) {                                     // top：放在上面，不擋到下面的按鈕
   const t = $('#toast');
   t.textContent = m;
+  t.classList.toggle('top', top);
   t.classList.add('on');
   clearTimeout(tt);
   tt = setTimeout(() => t.classList.remove('on'), 2800);
@@ -215,10 +217,19 @@ export function earBar() {
   return b && !st().set.quiet ? b : '';
 }
 onEar(() => { const b = $('.earbar'); if (b) { const h = earBar(); b.hidden = !h; b.innerHTML = h; } });
-// 「先不用麥克風」只管這一次：語音辨識下載好了、或下次打開「開口」，就會再用麥克風
-let mute = false;
+// ---- 出聲／不出聲 ----
+// 上課畫面右上角那顆：按一下就換，正在等他念的那一步馬上跟著換，不用跑去設定。換過就記住，下次打開還是一樣。
+// 「先不用麥克風」（mute）只管這一次：語音辨識下載好了、他自己按回「出聲」、或下次打開「開口」，就會再用麥克風
+let mute = false, flipped = null;
 onEar(e => { if (e.s === 'ok') mute = false; });
-export const noMic = (on = true) => { mute = on; };
+export const noMic = () => { mute = true; };
+export const quiet = () => st().set.quiet || mute || !canHear();
+const face = () => quiet() ? `${ico('mute')}不出聲` : `${ico('mic')}出聲`;
+export const modeBtn = () => canHear() ? `<button class="mode" data-mode aria-pressed="${quiet()}">${face()}</button>` : '<span class="ic"></span>';
+export const showMode = () => $$('[data-mode]').forEach(b => { b.innerHTML = face(); b.setAttribute('aria-pressed', quiet()); });
+export function setQuiet(q) { st().set.quiet = q; mute = false; save(); if (!q) warm(st().lang); showMode(); flipped?.('flip'); }
+export const onFlip = () => new Promise(r => { flipped = r; });            // 等他按那一顆
+document.addEventListener('click', e => { if (!e.target.closest('[data-mode]')) return; setQuiet(!quiet()); toast(quiet() ? '不出聲：在心裡念就好。要出聲再按一次' : '出聲：按麥克風，開口講', true); });
 const NOMIC = '<button class="lk in" data-a="nomic">先不用麥克風，繼續上課</button>';
 export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.some ? '有聽到聲音，可是聽不出來是什麼，靠近一點再講一次' : '沒聽到聲音，靠近一點再講一次';
 let L = null, waiting = null;
@@ -274,7 +285,6 @@ document.addEventListener('click', e => { const b = e.target.closest('.lamp'); i
 export { canHear, words, esc };
 // 漢字上面的假名：一開始東西太多會看花，上完第 10 課才自動出現（設定裡可以自己開關）
 export const kanaOn = () => st().set.kana === 'auto' ? !!st().ja.lv[110]?.end : !!st().set.kana;
-export const quiet = () => st().set.quiet || mute || !canHear();
 export function setBody() {
   const s = st().set;
   document.body.classList.toggle('nokana', !kanaOn());

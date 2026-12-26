@@ -1,5 +1,5 @@
 // 開口：第一次打開、首頁、設定、分頁。
-import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, noMic } from './ui.js';
+import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet } from './ui.js';
 import { warm, EAR, log } from './ear.js';
 import { romaOf } from './match.js';
 import { points } from './rate.js';
@@ -73,9 +73,8 @@ function settings() {
   const s = st().set, ja = st().lang === 'ja';
   const row = (k, t, sub) => `<button class="set" role="switch" aria-checked="${k === 'kana' ? kanaOn() : !!s[k]}" data-k="${k}"><span>${t}<small>${sub}</small></span><i class="tg"></i></button>`;
   sheet(`<h2>設定</h2>
-    ${row('quiet', '現在不方便出聲', canHear() ? '不用麥克風，在心裡念，自己對答案' : '這個瀏覽器不能聽你講話，只能用這個方式')}
+    ${row('quiet', '現在不方便出聲', canHear() ? '在心裡念，自己對答案。上課的時候按右上角就能換' :'這個瀏覽器不能聽你講話，只能用這個方式')}
     ${row('hands', '麥克風自動打開', '不用每次都按，示範念完就換你講')}
-    ${row('auto', '答對了自動下一步', '平常每一步都會停著等你按，想練快一點再打開')}
     ${ja ? row('zi', '上課順便認字', '每課認幾個剛剛講過的字') + row('roma', '顯示羅馬拼音', '日文下面的英文字母。會看假名之後可以關掉') + row('kana', '漢字上面標假名', s.kana === 'auto' ? '上完第 10 課會自己打開' : '關掉可以逼自己認漢字的念法') : ''}
     ${row('sub', '對話時顯示文字', '在各個場合練習時，把對方說的話寫出來')}
     <div class="set"><span>說話速度<small>示範和對方都會變</small></span><span class="seg">${[[.85, '慢'], [1, '正常'], [1.15, '快']].map(([v, t]) => `<button data-rate="${v}" aria-pressed="${s.rate === v}">${t}</button>`).join('')}</span></div>
@@ -89,7 +88,7 @@ function settings() {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.hasAttribute('data-mic')) { closeSheet(); micCheck(); return; }
-    if (b.dataset.k) { s[b.dataset.k] = b.dataset.k === 'kana' ? !kanaOn() : !s[b.dataset.k]; b.setAttribute('aria-checked', s[b.dataset.k]); save(); setBody(); if (b.dataset.k === 'quiet') { noMic(false); if (!s.quiet) warm(st().lang); } } else if (b.dataset.rate) { s.rate = +b.dataset.rate; $$('[data-rate]', sh).forEach(x => x.setAttribute('aria-pressed', x === b)); save(); } else if (b.hasAttribute('data-bk')) {
+    if (b.dataset.k === 'quiet') { setQuiet(!s.quiet); b.setAttribute('aria-checked', s.quiet); } else if (b.dataset.k) { s[b.dataset.k] = b.dataset.k === 'kana' ? !kanaOn() : !s[b.dataset.k]; b.setAttribute('aria-checked', s[b.dataset.k]); save(); setBody(); } else if (b.dataset.rate) { s.rate = +b.dataset.rate; $$('[data-rate]', sh).forEach(x => x.setAttribute('aria-pressed', x === b)); save(); } else if (b.hasAttribute('data-bk')) {
       const file = new File([backup()], `開口進度_${today()}.json`, { type: 'application/json' });
       if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (x) { /* 他取消了 */ } } else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
     } else if (b.hasAttribute('data-rs')) f.click();
