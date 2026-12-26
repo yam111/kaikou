@@ -89,7 +89,7 @@ def main():
     a = App('ja', ear=MIC + say, state=st)
     a.p.wait_for_timeout(2500)
     t = text(a, '.earbar')
-    ok('首頁看得到下載進度', '下載中' in t and '60 MB' in t, t)
+    ok('首頁看得到下載進度', '下載中' in t and '61 MB' in t, t)
     if pic:
         a.shot('get_1')
     ok('走到第一次開口的地方', to_say(a))
