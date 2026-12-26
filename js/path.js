@@ -152,7 +152,7 @@ view('part', (root, { no, p, more }) => {
     if (k >= 0) plant(`s:${no}:${k}`);
     save();
     const S = k < 0 ? [] : [...new Map(steps.filter(s => s.rid).map(s => [s.t, s])).values()], left = k < 0 || more ? 0 : Math.max(0, sk.s.length - 5);
-    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${hearOf(l)}說的話聽得懂了` : '這幾句會講了'}</h1>${total(c, S) ? `<p>${total(c, S)}</p>` : ''}</div>
+    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${hearOf(l)}說的話聽得懂了` : c.tl?.size && !c.pts?.size ? '這幾句排得出來了' : '這幾句會講了'}</h1>${total(c, S) ? `<p>${total(c, S)}</p>` : ''}</div>
       <div class="mine">${S.map(x => { const cs = chips(L(), x, c.own, c.dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, noun: true }), 'tiny'), pt(c, x), x.id); }).join('')}</div>
       <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">接著上：${esc(nx.title)}</button>` : ''}${left ? `<button class="sub" data-a="more">再多學 ${left} 句</button>` : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     const a = await choose(root);
