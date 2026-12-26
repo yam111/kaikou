@@ -28,3 +28,23 @@ D 晚上在旅館，艾瑪問你明天的計畫。
 < I want pizza. | 你想吃披薩
 > I know a good place. Let's go together! | 我知道一個好地方，我們一起去吧！
 < Sounds good. | 答應對方 | 聽起來不錯。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 請櫃台推薦去哪裡 | 早上，你走到飯店櫃台。 | en22 | 成功！今天去博物館 | 櫃台 | us-f2
+> Good morning! Any plans for today? | 早安！今天有什麼計畫嗎？
+< I want to go to the museum. | 想去博物館 | 我想去博物館。
+> Oh, it's great. You can walk there. | 喔，那裡很棒，走路就到了。
+< Where's the museum? | 問在哪裡 | 博物館在哪裡？
+> Go straight and turn left. Do you want a map? | 直走，然後左轉。要地圖嗎？
+< Yes, please. | 要 | 好，麻煩你。
+> Here you go. Have fun! | 來，給你。好好玩！
+< Thank you. | 謝謝對方 | 謝謝。
+E 朋友說肚子餓了 | 你跟朋友走在街上，朋友突然停下來。 | en28 | 成功！晚餐決定好了 | 朋友 | us-f2
+> I'm so hungry! What do you want to eat? | 我好餓！你想吃什麼？
+< I want pizza. | 想吃披薩 | 我想吃披薩。
+> I had pizza yesterday. How about tacos? | 我昨天吃過披薩了，塔可餅怎麼樣？
+< Sounds good. | 答應對方 | 聽起來不錯。
+> And after that? | 吃完呢？
+< I want to go to the night market. | 想去夜市 | 我想去夜市。
+> Great idea. Let's go! | 好主意，走吧！
+W good morning=早安; any plans for today=今天有什麼計畫嗎; it's great=很棒; you can walk there=走路就到; a map=地圖; have fun=好好玩; i'm so hungry=我好餓; i had=我吃了; yesterday=昨天; tacos=塔可餅; after that=在那之後; great idea=好主意; pizza=披薩

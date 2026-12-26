@@ -28,3 +28,22 @@ D 你在旅館客廳又碰到艾瑪。
 > Did you buy anything? | 你有買什麼嗎？
 < Yes, I bought a T-shirt. | 你買了一件 T 恤 | 有，我買了一件 T 恤。
 > Nice! | 不錯耶！
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 同事問你週末 | 星期一早上，在公司的茶水間。 | en30 | 成功！週末的事都講出來了 | 同事 | us-m
+> Hey! What did you do this weekend? | 嘿！你週末做了什麼？
+< I went to New York. | 去了紐約 | 我去了紐約。
+> No way! What did you eat? | 真的假的！你吃了什麼？
+< I had pizza. | 吃了披薩 | 我吃了披薩。
+> Of course! Did you buy anything? | 當然要吃！你有買什麼嗎？
+< Yes, I bought a T-shirt. How about you? | 買了 T 恤，再反問 | 有，我買了一件 T 恤。你呢？
+> Me? I just slept. | 我？我就只是睡覺。
+E 司機問你昨天去哪 | 你坐上計程車，司機很愛聊天。 | en18 | 成功！跟司機聊了一路 | 司機 | us-m2
+> Enjoying your trip? What did you do yesterday? | 玩得開心嗎？昨天做了什麼？
+< I went to the museum. | 去了博物館 | 我去了博物館。
+> Nice. How about last night? | 不錯耶，那昨天晚上呢？
+< I went to the night market. I had two burgers. | 去了夜市，吃了兩個漢堡 | 我去了夜市，吃了兩個漢堡。
+> Two! And today? | 兩個！那今天呢？
+< I want to go to the beach. | 想去海邊 | 我想去海邊。
+> Good idea. It's a nice day. | 好主意，今天天氣很好。
+W enjoying your trip=玩得開心嗎; this weekend=這個週末; no way=真的假的; of course=當然; i just slept=我只是在睡覺; last night=昨天晚上; good idea=好主意; a nice day=天氣很好; today=今天; me=我

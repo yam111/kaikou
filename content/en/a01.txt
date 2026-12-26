@@ -26,3 +26,23 @@ D 你在美國一家小店坐下來。
 > Sure. | 好的。
 : 等了一下，咖啡來了。
 > Here you go. | 來，給你。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 小餐館：先要菜單再點餐 | 你走進一家美式小餐館，坐了下來。 | en101 | 成功！漢堡和可樂點到了 | 服務生 | us-f
+< Excuse me, can I get a menu? | 要一份菜單 | 不好意思，可以給我一份菜單嗎？
+> Sure, here you go. Anything to drink? | 好的，來，給你。要喝什麼嗎？
+< Can I get a Coke, please? | 點一杯可樂 | 可以給我一杯可樂嗎？麻煩你。
+: 可樂來了，菜單你也看好了。
+> Ready to order? | 可以點餐了嗎？
+< Can I get a burger, please? | 點一個漢堡 | 可以給我一個漢堡嗎？麻煩你。
+> You got it! | 沒問題！
+E 不知道名字，用指的 | 咖啡店的玻璃櫃裡有很多點心，你不知道叫什麼。 | en12 | 成功！用指的也點得到 | 咖啡師 | us-m2
+< Excuse me. | 叫店員 | 不好意思。
+> Hey! What can I get for you? | 嘿！要點什麼？
+< Can I get a coffee, please? | 點一杯咖啡 | 可以給我一杯咖啡嗎？麻煩你。
+> Sure. Anything else? | 好的，還要別的嗎？
+< Can I get this? | 指著一個點心 | 可以給我這個嗎？
+> The blueberry muffin? Good choice! | 藍莓馬芬嗎？很會選！
+: 店員把咖啡和馬芬拿給你。
+> Here you go. Enjoy! | 來，給你，請慢用！
+W ready to order=可以點餐了嗎; anything to drink=要喝什麼嗎; you got it=沒問題; the blueberry muffin=藍莓馬芬; good choice=很會選; enjoy=請慢用; anything else=還要別的嗎; what can i get for you=要點什麼; hey=嘿

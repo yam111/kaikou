@@ -4,9 +4,10 @@ import { warm, EAR, log } from './ear.js';
 import { romaOf } from './match.js';
 import { points } from './rate.js';
 import { ill, sceneOf, groupOf } from './ill.js';
-import { st, my, save, flush, today, backup, restore } from './store.js';
+import { st, my, save, flush, today, backup, restore, saidToday } from './store.js';
 import { view, go, back, cur, whenShown, redraw, TABS } from './nav.js';
 import { dueItems } from './path.js';
+import './talk.js';
 import './stage.js';
 import './pocket.js';
 import { watch } from './fit.js';
@@ -45,7 +46,7 @@ const MORE = `<h2>進階場合</h2><div class="plan"><p>還沒做，現在只有
   <p><b>先加 45 個</b>簡短聊自己、處理小問題。像訂位、房間有問題、東西掉了、聊工作和週末。</p>
   <p><b>再加 45 個</b>把事情講清楚、講理由。像退換貨、改班機、跟醫生講清楚症狀、聊電影心得。</p></div>
   <button class="cta" data-close>知道了</button>`;
-view('home', root => {
+view('home', (root, { to }) => {
   const d = C(), z = nextZero(), zs = d.zero, ends = zs.filter(l => my().lv[l.no]?.end).length, nx = z ? null : d.by[nextNo()], rv = Math.min(dueItems().length, 12), can = Object.keys(my().item).filter(i => i[0] === 'z').length;
   const mid = z && my().lv[z.no]?.at > 1, dark = z || nx ? null : d.levels.find(l => !lit(l.no));      // 場合全部走過了：還沒亮的招牌再挑戰一次
   const hero = z ? `<section class="hero">${ill(sceneOf(st().lang, z.no), 'pl')}<small>${ends ? '接著上' : '從這裡開始'}　第 ${z.no - 100} 課</small><h2>${esc(z.title)}</h2><p>學會講「${esc(z.can)}」</p><button class="cta" data-z="${z.no}">${mid ? '接著上次上' : '開始上課'}</button></section>`
@@ -55,6 +56,7 @@ view('home', root => {
       <button class="ic" data-set-open aria-label="設定">${ico('gear')}</button></header>
     <div class="earbar"${earBar() ? '' : ' hidden'}>${earBar()}</div>
     ${hero}
+    ${ends ? `<button class="row1" data-tab="talk">${ill('chat', 'tiny')}<span><b>練口說</b><small>${saidToday() ? `今天開口 ${saidToday()} 次，再練一輪` : '對方問你馬上回，再演兩段情境'}</small></span>${ico('next')}</button>` : ''}
     ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>先複習 ${rv} 句</b><small>之前上過的，快忘了</small></span>${ico('next')}</button>` : ''}
     ${road(ends)}
     <h2 class="sec" id="zero">從零開始<i>${can ? `會講 ${can} 句` : `${zs.length} 課`}</i>${zs.length - ends > 2 ? '<button class="lk" data-check>先考一考</button>' : ''}</h2>
@@ -62,6 +64,7 @@ view('home', root => {
     <h2 class="sec" id="scene">真的會遇到的場合<i>${d.levels.length} 個，初階</i></h2>
     <p class="secp">上完「從零開始」再來最順。急著用也可以直接挑。</p>
     <div class="grp">${d.groups.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
+  if (to) setTimeout(() => $('#' + to, root)?.scrollIntoView());               // 從「練口說」過來：直接停在那一段
   root.onclick = async e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -149,7 +152,7 @@ whenShown(n => {
   swap(n);
   const nav = $('#nav'), on = TABS.includes(n), rv = on ? dueItems().length : 0;
   nav.hidden = !on;
-  if (on) nav.innerHTML = [['home', '上課', 'home'], ['review', '複習', 'again'], ['pocket', '查句子', 'pocket']].map(([k, t, i]) => `<button data-n="${k}"${k === n ? ' aria-current="page"' : ''}>${ico(i)}${t}${k === 'review' && rv ? `<em>${rv}</em>` : ''}</button>`).join('');
+  if (on) nav.innerHTML = [['home', '上課', 'home'], ['talk', '練口說', 'talk'], ['review', '複習', 'again'], ['pocket', '查句子', 'pocket']].map(([k, t, i]) => `<button data-n="${k}"${k === n ? ' aria-current="page"' : ''}>${ico(i)}${t}${k === 'review' && rv ? `<em>${rv}</em>` : ''}</button>`).join('');
 });
 $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.dataset.n); };
 

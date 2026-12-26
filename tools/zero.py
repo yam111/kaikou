@@ -82,7 +82,7 @@ def key(lang, t):
 
 def parse(path):
     lang = 'ja' if '/ja/' in path.replace('\\', '/') else 'en'
-    d = {'lang': lang, 'path': path, 'steps': [], 'word': {}}
+    d = {'lang': lang, 'path': path, 'steps': [], 'more': [], 'word': {}, 'xword': {}}
     talk = None
     for ln, raw in enumerate(open(path, encoding='utf-8-sig'), 1):
         l = raw.strip()
@@ -104,7 +104,7 @@ def parse(path):
             continue
         if tag in '<>':
             if talk is None:
-                raise Bad('第 %d 行：對話的句子要接在 D 後面：%s' % (ln, l))
+                raise Bad('第 %d 行：對話的句子要接在 D 或 E 後面：%s' % (ln, l))
             if tag == '>':
                 need(2, 2, '對方的話「> 外語 | 中文」')
                 talk['lines'].append({'who': 'npc', 't': p[0], 'zh': p[1], 'ln': ln})
@@ -148,13 +148,17 @@ def parse(path):
         elif tag == 'D':
             talk = {'k': 'talk', 'open': p[0], 'lines': [], 'ln': ln}
             d['steps'].append(talk)
+        elif tag == 'E':
+            need(6, 6, '多練的情境「E 標題 | 你在哪裡 | 現場圖 | 講完的字 | 對方是誰 | 聲音」')
+            talk = {'k': 'talk', 'title': p[0], 'open': p[1], 'pic': p[2], 'win': p[3], 'who': p[4], 'voice': p[5], 'lines': [], 'ln': ln}
+            d['more'].append(talk)
         elif tag == '+':
             d['steps'].append({'k': 'ok', 'toks': body.split(), 'ln': ln})
         elif tag == 'W':
             for it in re.split(r'[;；]', body):
                 if '=' in it:
                     a, _, b = it.partition('=')
-                    d['word'][a.strip()] = b.strip()
+                    d['xword' if d['more'] else 'word'][a.strip()] = b.strip()      # 多練的情境自己的詞分開放：沒練過的不能當成學過
         else:
             raise Bad('第 %d 行：看不懂的開頭「%s」：%s' % (ln, tag, l))
     return d
@@ -162,7 +166,7 @@ def parse(path):
 
 def sents(d):
     """這一課所有外語：(誰, 項目)"""
-    for s in d['steps']:
+    for s in d['steps'] + d['more']:
         if s['k'] in ('block', 'join', 'swap', 'recall'):
             yield 'me', s
         elif s['k'] in ('listen', 'quiz'):
@@ -218,7 +222,9 @@ def load(lang):
 def lint(lang, ds=None):
     """照順序檢查整套：回傳 [(課, 錯, 提醒)]"""
     ds, out = ds or load(lang), []
-    taught, gloss, com, zh_of, kana_done = {}, {}, {key(lang, k): v for k, v in C.common(lang).items()}, {}, set()
+    from build import VOICE
+    ills = set(re.findall(r'^"?(\w+)"?: ?\[', open(os.path.join(C.ROOT, 'js', 'ills.js'), encoding='utf-8').read(), re.M))
+    xgloss, taught, gloss, com, zh_of, kana_done = {}, {}, {}, {key(lang, k): v for k, v in C.common(lang).items()}, {}, set()
     scene_toks = {key(lang, w) for f in glob.glob(os.path.join(C.ROOT, 'content', 'ja', '[0-9][0-9].txt')) for w in re.split(r'[\s|=;/]+', open(f, encoding='utf-8-sig').read())} if lang == 'ja' else set()      # 場合課文用過的斷詞，兩邊要一致
     for d in ds:
         err, warn = [], []
@@ -229,8 +235,10 @@ def lint(lang, ds=None):
                 E(0, '少了 @%s' % k)
         for k, v in d['word'].items():
             gloss[key(lang, k)] = v
+        for k, v in d['xword'].items():
+            xgloss[key(lang, k)] = v
         seen_new = 0
-        for s in d['steps']:
+        for s in d['steps'] + d['more']:
             if s['k'] == 'block':
                 learn(lang, s, com, taught)
                 learn(lang, s, {**com, **gloss}, gloss)
@@ -248,7 +256,7 @@ def lint(lang, ds=None):
                     if miss:
                         E(x['ln'], '還沒教過就要他講：「%s」在 %s' % ('、'.join(miss), x['t']))
                 elif who == 'npc':
-                    miss = cover(lang, x['t'], {**gloss, **com})
+                    miss = cover(lang, x['t'], {**gloss, **com, **(xgloss if s.get('title') and s['k'] == 'talk' else {})})
                     if miss:
                         E(x['ln'], '對方的話有字沒有中文（補 W）：「%s」在 %s' % ('、'.join(miss), x['t']))
                 if s['k'] in ('join', 'swap', 'recall'):
@@ -268,6 +276,19 @@ def lint(lang, ds=None):
                     W(s['ln'], '認字的這個詞沒教過：%s' % s['word'])
         if not any(s['k'] == 'talk' for s in d['steps']):
             E(0, '少了對話 D')
+        for s in d['more']:
+            me = [x for x in s['lines'] if x['who'] == 'me']
+            if len(me) < 3:
+                E(s['ln'], '多練的情境他只講 %d 句，至少要 3 句：%s' % (len(me), s['title']))
+            if s['voice'] not in VOICE[lang]:
+                E(s['ln'], '沒有這個聲音：%s' % s['voice'])
+            if s['pic'] not in ills:
+                E(s['ln'], '沒有這張現場圖：%s' % s['pic'])
+            for i, x in enumerate(s['lines']):
+                if x['who'] == 'act' and (i + 1 == len(s['lines']) or not i):
+                    E(x['ln'], '旁白不能放在對話的開頭或最後：%s' % x['zh'])
+                if len(x.get('cue', '')) > 14:
+                    W(x['ln'], '要他做什麼寫太長（14 個字以內）：%s' % x['cue'])
         if not any(s['k'] in ('join', 'swap', 'recall') for s in d['steps']):
             E(0, '一句自己講的都沒有（J、X、R 至少一個）')
         if seen_new > 6:
@@ -388,8 +409,20 @@ def pack(lang, au, pics):
                 if s.get(f) == '':
                     s.pop(f)
             steps.append(s)
+        for s in d['more']:                                              # 多練的情境：每段有自己的對方、聲音、現場圖
+            w = s.pop('voice')
+            me = b if w[-1:] == 'f' or w in ('of', 'us-f2') else a
+            for x in s['lines']:
+                if x['who'] == 'act':
+                    x.pop('t')
+                    strip(x)
+                else:
+                    full(x, (w,) if x['who'] == 'npc' else (me,), 4 if x['who'] == 'npc' else 0)
+                    if x.get('cue') == '':
+                        x.pop('cue')
+            strip(s, 'k')
         pics.add(d['pic'])
-        out.append({'no': 100 + int(d['no']), 'title': d['title'], 'pic': d['pic'], 'can': d['can'], 'who': d['who'], 'steps': steps, 'word': {**{k: v for k, v in words.items() if v}, **own}})
+        out.append({'no': 100 + int(d['no']), 'title': d['title'], 'pic': d['pic'], 'can': d['can'], 'who': d['who'], 'steps': steps, 'more': d['more'], 'wx': {key(lang, k): z for k, z in d['xword'].items()}, 'word': {**{k: v for k, v in words.items() if v}, **own}})
     return out
 
 
@@ -409,7 +442,7 @@ def main():
                 if nos and int(d['no']) not in nos:
                     continue
                 n = {k: sum(s['k'] == k for s in d['steps']) for k in ('block', 'join', 'swap', 'recall', 'listen', 'quiz', 'talk')}
-                print('%s %s/%s 第 %s 課 %s　新塊 %d、拼 %d、換 %d、自己講 %d、聽 %d、步 %d' % ('✗' if err else '✓', lang, os.path.basename(d['path']), d.get('no'), d.get('title'), n['block'], n['join'], n['swap'], n['recall'], n['listen'], len(d['steps'])))
+                print('%s %s/%s 第 %s 課 %s　新塊 %d、拼 %d、換 %d、自己講 %d、聽 %d、步 %d、多練 %d 段' % ('✗' if err else '✓', lang, os.path.basename(d['path']), d.get('no'), d.get('title'), n['block'], n['join'], n['swap'], n['recall'], n['listen'], len(d['steps']), len(d['more'])))
                 for e in err:
                     print('    ✗ ' + e)
                 for w in warn:
@@ -428,10 +461,10 @@ def main():
             for d, _, _ in rs:
                 if int(d['no']) in nos:
                     print('== 第 %s 課 %s｜%s' % (d['no'], d['title'], d['can']))
-                    for i, s in enumerate(d['steps'], 1):
+                    for i, s in enumerate(d['steps'] + d['more'], 1):
                         t = lambda x: (C.plain(x['t']) + '（' + C.romaji(x['t']) + '）' if lang == 'ja' else x['t'])
                         if s['k'] == 'talk':
-                            print('%2d 對話：%s' % (i, s['open']))
+                            print('%2d %s：%s' % (i, '多練的情境「%s」（%s）' % (s['title'], s['who']) if s.get('title') else '對話', s['open']))
                             for x in s['lines']:
                                 if x['who'] == 'act':
                                     print('     （%s）' % x['zh'])

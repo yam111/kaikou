@@ -2,7 +2,7 @@
 import { hush, closeSheet, hideTip } from './ui.js';
 const V = {};
 export const view = (n, f) => { V[n] = f; };
-export const TABS = ['home', 'review', 'pocket'];
+export const TABS = ['home', 'talk', 'review', 'pocket'];
 let stack = [{ n: 'home', p: {} }], leave = null, onShow = null;
 export const cur = () => stack[stack.length - 1];
 export const whenShown = f => { onShow = f; };

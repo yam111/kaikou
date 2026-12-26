@@ -28,3 +28,22 @@ D 你在咖啡店，手機快沒電，也沒有現金。
 < Is there an ATM near here? | 問這附近有沒有提款機
 > Yes, there's one across the street. | 有，對面就有一台。
 < Got it. Thank you. | 跟對方道謝 | 知道了，謝謝。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 打給櫃台借充電器 | 你在飯店房間裡，打電話給櫃台。 | en23 | 成功！充電器借到了 | 櫃台 | us-f
+> Front desk. How can I help you? | 這裡是櫃台，需要什麼嗎？
+< Do you have a charger? | 問有沒有充電器 | 你們有充電器嗎？
+> Yes, we do. I'll send one up. | 有，我請人送上去。
+< Thank you. Is there an ATM near here? | 道謝，再問提款機 | 謝謝。這附近有提款機嗎？
+> Yes, there's one in the lobby. | 有，大廳就有一台。
+< Got it. Thank you. | 知道了，道謝 | 知道了，謝謝。
+> Anything else? | 還要別的嗎？
+< That's all, thank you. | 就這些 | 就這些，謝謝。
+E 附近有沒有洗手間 | 你在等公車，突然想上廁所。 | en6 | 成功！找到洗手間了 | 老先生 | us-m
+< Excuse me, is there a restroom near here? | 問附近有沒有洗手間 | 不好意思，這附近有洗手間嗎？
+> There's one in the coffee shop, across the street. | 對面的咖啡店裡有一間。
+< Sorry, can you say that again? | 沒聽清楚 | 不好意思，可以再說一次嗎？
+> The coffee shop. Across the street. | 咖啡店，在對面。
+< Got it. Thank you. | 知道了，道謝 | 知道了，謝謝。
+> You're welcome! | 不客氣！
+W front desk=櫃台; how can i help you=需要什麼嗎; i'll send one up=我送一個上去; in the lobby=在大廳; the coffee shop=咖啡店; you're welcome=不客氣

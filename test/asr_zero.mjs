@@ -8,8 +8,8 @@ if (d.lex) setLexicon(d.lex);
 setWords(lang, d.zero.flatMap(l => Object.keys(l.word)), [...Object.keys(d.common), ...d.levels.flatMap(l => Object.keys(l.word))]);
 const own = {}, n = [0, 0, 0], bad = new Map();
 for (const l of d.zero) {
-  Object.assign(own, l.word);
-  for (const s of l.steps) for (const x of s.k === 'talk' ? s.lines.filter(y => y.who === 'me') : ['block', 'join', 'swap', 'recall'].includes(s.k) ? [s] : []) for (const h of x.a) if (got[h] !== undefined) {
+  Object.assign(own, l.word, l.wx);
+  for (const s of [...l.steps, ...(l.more || []).map(m => ({ ...m, k: 'talk' }))]) for (const x of s.k === 'talk' ? s.lines.filter(y => y.who === 'me') : ['block', 'join', 'swap', 'recall'].includes(s.k) ? [s] : []) for (const h of x.a) if (got[h] !== undefined) {
     const v = verdict(lang, x, chips(lang, x, own, d.dict || d.common), [got[h] || '（沒聽到）']).level;
     n[v]++;
     if (!v) { const k = plain(lang, x.t); bad.set(k, [...(bad.get(k) || [l.no - 100, s.k]), got[h]]); }

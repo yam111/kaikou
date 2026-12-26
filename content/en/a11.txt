@@ -27,3 +27,23 @@ D 你跟朋友走進訂好位的餐廳。
 < Yes, for two. | 對，兩位 | 對，兩位。
 > Right this way. | 這邊請。
 < Thank you. | 跟對方道謝 | 謝謝。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 沒有訂位，要等 | 餐廳門口很多人在等。 | en9 | 成功！排到位子了 | 帶位人員 | us-m
+> Hi! Do you have a reservation? | 嗨！有訂位嗎？
+< No. A table for three, please. | 沒有，你們有三個人 | 沒有。三位，麻煩你。
+> It'll be about forty minutes. Is that OK? | 大概要等四十分鐘，可以嗎？
+< OK. | 可以等 | 好。
+> Can I get your name? | 可以給我你的名字嗎？
+< I'm Alex. | 講你的名字 | 我是艾力克斯。
+> Thanks, Alex. We'll call you. | 謝謝你，艾力克斯。好了會叫你。
+< Thank you. | 謝謝對方 | 謝謝。
+E 一個人吃飯 | 你一個人走進餐廳。 | en10 | 成功！一個人也吃得到 | 服務生 | us-f2
+> Hi! How many? | 嗨！請問幾位？
+< Just me. | 只有你 | 只有我一個。
+> Is the bar OK? | 坐吧台可以嗎？
+< Yes, thank you. | 可以 | 可以，謝謝。
+> Great. Right this way. | 好的，這邊請。
+< Can I get a menu, please? | 要一份菜單 | 可以給我一份菜單嗎？麻煩你。
+> Of course. Here you go. | 當然，來，給你。
+W about forty minutes=大概四十分鐘; is that ok=可以嗎; your name=你的名字; we'll call you=我們會叫你; the bar=吧台; of course=當然; can i get=可以給我

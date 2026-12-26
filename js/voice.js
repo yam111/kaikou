@@ -70,7 +70,8 @@ export async function play(url, { rate = 1, onLevel, onProg } = {}) {
   const my = ++token;
   el.pause();
   kind('playback');
-  const o = await get(url);
+  let o;
+  try { o = await get(url); } catch (e) { if (my === token) dispatchEvent(new Event('kk-silent')); return false; }      // 沒網路、抓不到：說一聲，畫面照樣往下，不要卡在「對方在說話」
   if (my !== token) return false;
   el.src = o.src;
   el.playbackRate = rate;

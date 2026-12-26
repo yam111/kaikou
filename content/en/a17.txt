@@ -24,3 +24,23 @@ D 你在車站，看不懂路線圖。
 < Sorry, can you write it down? | 記不住，請對方寫下來 | 不好意思，可以寫下來嗎？
 > Of course. Here you go. | 當然，來，給你。
 < Thank you. | 跟對方道謝 | 謝謝。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 請路人幫你們拍照 | 你跟朋友在街上，想一起拍一張。 | en28 | 成功！合照拍好了 | 路人 | us-f2
+< Excuse me, can you take a photo of us? | 請對方幫你們拍照 | 不好意思，可以幫我們拍張照嗎？
+> Sure! One, two, three! Do you want one more? | 好啊！一、二、三！要再拍一張嗎？
+< Yes, please. | 要 | 好，麻煩你。
+: 對方又拍了一張，把手機還給你。
+> Here you go. How does it look? | 來，給你。看起來怎麼樣？
+< Oh, nice. Thank you. | 拍得很好，道謝 | 喔，不錯耶，謝謝。
+> Have a great day! | 祝你有美好的一天！
+< You too. | 也祝對方 | 你也是。
+E 買車票，請對方寫下來 | 你在車站的售票口。 | en20 | 成功！車票買到了 | 售票員 | us-f
+> Hi, how can I help you? | 嗨，需要什麼嗎？
+< I want to go to New York. | 想去紐約 | 我想去紐約。
+> The next train is at ten fifteen, on track six. | 下一班車是十點十五分，在第六月台。
+< Sorry, can you write it down? | 太長了，請對方寫下來 | 不好意思，可以寫下來嗎？
+> Of course. Here you go. It's sixty-two dollars. | 當然，來，給你。一共 62 美元。
+< Thank you. Can I pay with a card? | 道謝，問能不能刷卡 | 謝謝。可以刷卡嗎？
+> Yes, go ahead. | 可以，請。
+W one more=再一張; have a great day=祝你有美好的一天; how does it look=看起來怎麼樣; how can i help you=需要什麼嗎; the next train=下一班車; at ten fifteen=十點十五分; on track six=在第六月台; sixty-two dollars=62 美元; go ahead=請便; one two three=一、二、三

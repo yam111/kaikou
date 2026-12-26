@@ -27,3 +27,22 @@ D 青年旅館的客廳，坐你旁邊的人跟你打招呼。
 > Where are you from? | 你從哪裡來？
 < I'm from Taiwan. | 說你從哪裡來
 > Oh, cool! | 喔，真棒！
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 烤肉派對認識鄰居 | 朋友家的烤肉派對，一個人走過來跟你握手。 | en4 | 成功！認識新朋友了 | 喬許 | us-m2
+> Hey! I'm Josh. I live next door. | 嘿！我是喬許，住在隔壁。
+< Hi, I'm Alex. Nice to meet you. | 打招呼，講名字 | 嗨，我是艾力克斯，很高興認識你。
+> Nice to meet you, too! Where are you from? | 我也很高興認識你！你從哪裡來？
+< I'm from Taiwan. | 說你從哪裡來 | 我從台灣來。
+> Oh, awesome! Do you want a burger? | 喔，太棒了！要漢堡嗎？
+< Yes, please. | 要 | 好，麻煩你。
+> Here you go! | 來，給你！
+E 早餐時旁邊的阿姨 | 飯店的早餐區，一個阿姨在等鬆餅機。 | en5 | 成功！吃早餐也能聊天 | 卡蘿 | ca-f
+> Good morning! I'm Carol. What's your name? | 早安！我是卡蘿。你叫什麼名字？
+< Hi, I'm Alex. | 打招呼，講名字 | 嗨，我是艾力克斯。
+> Nice to meet you, Alex! | 很高興認識你，艾力克斯！
+< Nice to meet you, too. | 回對方 | 我也很高興認識你。
+> Where are you from? | 你從哪裡來？
+< I'm from Taiwan. | 說你從哪裡來 | 我從台灣來。
+> Taiwan! I love the food there. | 台灣！我超愛那裡的食物。
+W Josh=喬許; i live next door=我住隔壁; awesome=太棒了; good morning=早安; Carol=卡蘿; i love=我超愛; the food there=那裡的食物; hey=嘿

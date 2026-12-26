@@ -1,5 +1,6 @@
 # 每一課、每個場合的每一個畫面，在各種手機大小都裝得下：東西不能被切掉、被底下的按鈕蓋到、掉到畫面外面。
-#   python test/fit.py ja:101-110 [ja:s1-10 …]     從零開始的課（s＝場合裡教句子和聽力的段落）；裝不下的截圖成 fit_*.png
+#   python test/fit.py ja:101-110 [ja:s1-10 ja:m101-120 ja:q …]     從零開始的課；s＝場合裡教句子和聽力的段落；m＝課後多練的情境；q＝練一輪（快問快答）
+#   裝不下的截圖成 fit_*.png
 #   裝不下、可是有「往下滑，還有」的提示可以捲：只數有幾個，不算錯。超出 6 以內只是下緣的留白
 import collections, sys
 from shot import App, OUT
@@ -28,9 +29,9 @@ def main():
     n, seen, bad, roll = 0, set(), collections.Counter(), collections.Counter()
     for arg in sys.argv[1:] or ['ja:101-120', 'en:101-120', 'ja:s1-30', 'en:s1-30']:
         lang, _, part = arg.partition(':')
-        sc = part.startswith('s')
-        lo, _, hi = part.lstrip('s').partition('-')
-        a = App(lang, ear=FAST + EAR + RATE, state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}})
+        sc, how = part.startswith('s'), part[0] if part[0] in 'smq' else ''
+        lo, _, hi = (part.lstrip('smq') or '101-105').partition('-')          # q 沒寫就練 5 輪
+        a = App(lang, ear=FAST + EAR + RATE, state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}, **({lang: {'lv': {str(n): {'end': 1} for n in range(101, 121)}, 'item': {}, 'mine': []}} if how in ('m', 'q') else {})})
         p, at = a.p, ['']
         p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
 
@@ -61,7 +62,7 @@ def main():
                 continue
             for q in ['s%d' % i for i in range(l[1])] + ['hear'] if sc else ['']:
                 at[0] = '%s%d%s' % (lang, l[0], q)
-                p.evaluate('([no,p])=>p?kk.go("part",{no,p}):kk.go("lesson",{no})', [l[0], q])
+                p.evaluate('([no,p,h])=>p?kk.go("part",{no,p}):kk.go(h==="m"?"more":h==="q"?"drill":"lesson",{no})', [l[0], q, how])
                 walk(a, '', shots=False, limit=300, look=look)
                 p.evaluate("kk.go('home')")
                 p.wait_for_timeout(250)

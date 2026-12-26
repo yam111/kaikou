@@ -34,3 +34,30 @@ D 你在洛杉磯的咖啡店，隔壁桌的人跟你講話。
 < Thank you. It was nice talking to you. | 道謝，說聊得很開心 | 謝謝，跟你聊天很開心。
 > You too! Take care! | 我也是！保重！
 < Bye! | 說再見 | 再見！
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 青年旅館，從頭聊到再見 | 你在客廳看手機，一個人坐到你旁邊。 | en7 | 成功！還約好去看表演 | 凱特 | us-f
+< Hi, I'm Alex. | 你先開口 | 嗨，我是艾力克斯。
+> Hey, Alex! I'm Kate. Where are you from? | 嘿，艾力克斯！我是凱特。你從哪裡來？
+< I'm from Taiwan. How about you? | 回答，再反問 | 我從台灣來，你呢？
+> Boston. What did you do today? | 波士頓。你今天做了什麼？
+< I went to the museum. It was really fun. | 去了博物館，很好玩 | 我去了博物館，真的很好玩。
+> Cool! Do you like music? There's a show tonight. | 真棒！你喜歡音樂嗎？今天晚上有表演。
+< Yes, I love music. What time does it start? | 超愛音樂，問幾點開始 | 喜歡，我超喜歡音樂。幾點開始？
+> At nine. Do you want to come? | 九點。你要來嗎？
+< Sounds good. See you at nine. | 答應，約九點 | 聽起來不錯，九點見。
+> See you, Alex! | 到時候見，艾力克斯！
+< Bye! | 說再見 | 再見！
+E 去機場，跟司機聊一路 | 旅行的最後一天，你坐計程車去機場。 | en18 | 成功！一路聊到機場 | 司機 | us-m2
+> So, where are you from? | 那你從哪裡來？
+< I'm from Taiwan. | 說你從哪裡來 | 我從台灣來。
+> Oh, nice! How was your trip? | 喔，不錯耶！旅行怎麼樣？
+< It was really fun. I went to the beach. | 很好玩，去了海邊 | 真的很好玩，我去了海邊。
+> What was your favorite food? | 最喜歡吃什麼？
+< Pizza. It was really good! | 披薩，很好吃 | 披薩，真的很好吃！
+> Good choice. Where do you want to go next? | 很會選。下次想去哪裡？
+< I want to go to New York. | 想去紐約 | 我想去紐約。
+> You'll love it. OK, here we are. | 你會喜歡的。好，到了。
+< Thank you. It was nice talking to you. | 道謝，說聊得很開心 | 謝謝，跟你聊天很開心。
+> You too! Have a safe flight! | 我也是！一路平安！
+W Kate=凱特; Boston=波士頓; what did you do=你做了什麼; there's a show=有表演; at nine=九點; do you want to come=你要來嗎; see you=到時候見; next=下次; how was your trip=旅行怎麼樣; your favorite food=你最喜歡的食物; good choice=很會選; you'll love it=你會喜歡的; here we are=到了; have a safe flight=一路平安; today=今天; tonight=今天晚上

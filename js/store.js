@@ -1,7 +1,7 @@
 // 進度和設定，都存在這支手機裡。
 const KEY = 'KK1';
-const blank = () => ({ lv: {}, item: {}, mine: [] });
-const DEF = { v: 1, lang: 'ja', set: { kana: 'auto', roma: true, rate: 1, quiet: false, hands: false, zi: true, sub: true }, ja: blank(), en: blank(), talk: {}, seen: { ka: 1 } };
+const blank = () => ({ lv: {}, item: {}, mine: [], did: {}, qa: [] });      // did：多練的情境各練過幾次；qa：最近問過的快問快答
+const DEF = { v: 1, lang: 'ja', set: { kana: 'auto', roma: true, rate: 1, quiet: false, hands: false, zi: true, sub: true }, ja: blank(), en: blank(), talk: {}, said: {}, seen: { ka: 1 } };
 let S = load();
 
 function load() {
@@ -9,7 +9,7 @@ function load() {
     const d = JSON.parse(localStorage.getItem(KEY));
     if (d?.set?.kana === true && !d.seen?.ka) d.set.kana = 'auto';         // 舊存檔：沒動過的改成自動
     const { auto, ...set } = d?.set || {};                                 // auto：第一版的「自動往下走」，預設是開的，會一直留在手機裡。現在每一步都等他按，不要再讀它
-    if (d && d.v === 1) return { ...DEF, ...d, set: { ...DEF.set, ...set }, ja: { ...blank(), ...d.ja }, en: { ...blank(), ...d.en }, talk: d.talk || {}, seen: { ...d.seen, ka: 1 } };
+    if (d && d.v === 1) return { ...DEF, ...d, set: { ...DEF.set, ...set }, ja: { ...blank(), ...d.ja }, en: { ...blank(), ...d.en }, talk: d.talk || {}, said: d.said || {}, seen: { ...d.seen, ka: 1 } };
   } catch (e) { /* 壞掉就從頭 */ }
   return structuredClone(DEF);
 }
@@ -23,6 +23,8 @@ export const st = () => S;
 export const my = () => S[S.lang];
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export function addTalk(ms) { if (ms > 0) { const k = today(); S.talk[k] = (S.talk[k] || 0) + Math.min(ms, 30000); save(); } }
+export function addSaid() { const k = today(); S.said[k] = (S.said[k] || 0) + 1; save(); }      // 今天開口幾次
+export const saidToday = () => S.said[today()] || 0;
 export const level = no => (my().lv[no] ||= {});
 
 export function backup() { flush(); return JSON.stringify(S); }

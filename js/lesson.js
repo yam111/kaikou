@@ -410,10 +410,10 @@ const DO = {
   // 來真的：跟對方一來一回。要講什麼用中文寫出來，日文、英文自己想；想不起來有提示。他每講完一句都停住，按了對方才接著講
   async talk(box, s, c) {
     const who = esc(c.who || '對方');
-    const place = ill(sceneOf(L(), c.no), 'pl');
+    const place = ill(s.pic || sceneOf(L(), c.no), 'pl'), lesson = c.no > 100 && !s.quick;      // quick：快問快答，對方直接問；s.pic：多練的情境有自己的現場圖
     let nth = 0;
-    if (c.no > 100) {                                                             // 先講清楚現在在哪裡、等一下要做什麼
-      const e = scr(box, '來真的，講一次', `${place}${para('say open', s.open)}<p class="note">要講什麼會用中文寫出來，${NAME()}自己想。<br>想不起來就按提示。</p>`, next('開始'));
+    if (lesson) {                                                          // 先講清楚現在在哪裡、等一下要做什麼
+      const e = scr(box, s.tag || '來真的，講一次', `${place}${para('say open', s.open)}<p class="note">要講什麼會用中文寫出來，${NAME()}自己想。<br>想不起來就按提示。</p>`, next('開始'));
       if (await choose(e) === null) return null;
     }
     const d = document.createElement('div');
@@ -422,12 +422,13 @@ const DO = {
     box.replaceChildren(d);
     const chat = $('.chat', d), down = () => { chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); };
     const add = (w, x, cs) => { const b = document.createElement('div'); b.className = `bub ${w} hl in`; b.innerHTML = `${chipsHtml(cs, { one: true })}${para('mean sm', x.zh)}`; chat.append(b); down(); return b; };
-    if (!(c.no > 100)) { setFoot(d, next('開始')); if (await choose(d) === null) return null; }
+    if (!lesson && !s.quick) { setFoot(d, next('開始')); if (await choose(d) === null) return null; }
+    if (s.quick) await wait(500);
     const win = esc(s.win || '講完了');
     let last = null, res = 'ok';
     for (const [i, x] of s.lines.entries()) {
       const nx = s.lines[i + 1];
-      if (x.who === 'act') { const b = document.createElement('p'); b.className = 'scene act in'; b.innerHTML = `${ill(eventOf(L(), c.no, nth++), 'ev')}${esc(x.zh)}`; chat.append(b); setFoot(d, nx.who === 'me' ? '' : next('繼續')); down(); setTimeout(down, 250); if (nx.who === 'me') await wait(700); else if (await choose(d) === null) return null; if (!d.isConnected) return null; continue; }      // 旁白：看完按了，對方才開口
+      if (x.who === 'act') { const b = document.createElement('p'); b.className = 'scene act in'; b.innerHTML = `${s.pic ? '' : ill(eventOf(L(), c.no, nth++), 'ev')}${esc(x.zh)}`; chat.append(b); setFoot(d, nx.who === 'me' ? '' : next('繼續')); down(); setTimeout(down, 250); if (nx.who === 'me') await wait(700); else if (await choose(d) === null) return null; if (!d.isConnected) return null; continue; }      // 旁白：看完按了，對方才開口
       const cs = chips(L(), x, c.own, c.dict);
       if (x.who === 'npc') {
         setFoot(d, `<p class="wait">${who}在說話…</p>`);
@@ -439,6 +440,7 @@ const DO = {
         continue;
       }
       let hint = 0, miss = 0, msg = '', show = new Set(), slow = 1, mine = null;
+      const keep = r => { if (r?.n != null) P.set(x.t, Math.max(r.n, P.get(x.t) || 0)); return r; };      // 對話裡念得多準也記下來
       for (;;) {
         const full = hint >= 2, cue = x.cue && x.cue !== x.zh && (!x.zh || x.cue.length <= 12) ? x.cue : '';      // 長的就不重複寫，中文那句已經夠清楚
         setFoot(d, `<div class="turn${miss ? ' bad' : ''}"><small>${miss ? `${who}沒聽懂，再講一次` : `換你講${cue ? `：${esc(cue)}` : ''}`}</small>${para('', x.zh || cue)}</div>${hint ? `<div class="hintbox hl">${chipsHtml(cs, { mask: full ? null : y => !show.has(y.k), one: true })}</div>` : ''}${micFoot('按一下，開口講', { help: [last && ['re', '再聽對方說'], !full && ['hint', hint ? '看答案' : '提示']], said: '講好了', msg })}`);
@@ -458,13 +460,14 @@ const DO = {
       }
       const b = add('me', x, cs);
       if (!mine) { await wait(260); if (!d.isConnected) return null; continue; }      // 他按了跳過
+      keep(mine);
       if (!nx) setTag(d, win, 'g');
       if (mine.said) speak(x, { v: 0, box: b });                           // 不出聲：念一次給他對
       const more = async () => {
         setFoot(d, `<div class="turn"><small>再念一次</small>${para('', x.zh || x.cue)}</div>${micFoot('按一下，開口講')}`);
         down();
         const m = await say(d, x, cs, null, true);
-        return m === null ? null : m.a || m.said ? undefined : { x, cs, r: m };
+        return m === null ? null : m.a || m.said ? undefined : { x, cs, r: keep(m) };
       };
       if (await stay(d, b, { x, cs, r: mine }, more, nx ? '繼續' : '下一步') === null) return null;
       if (!nx) return res;                                                 // 最後一句是他講的：按這一次就好
@@ -489,7 +492,7 @@ export async function runSteps(root, steps, c) {
   P = c.pts = new Map();
   let again = false, proud = false, at = c.from || 0;
   c.proud = () => proud ? false : (proud = true);
-  const arts = s => (s.k === 'talk' ? [sceneOf(L(), c.no), eventOf(L(), c.no, 0), eventOf(L(), c.no, 1)] : (s.items || (s.t ? [s] : [])).flatMap(x => art(x, chips(L(), x, s.own || c.own, s.dict || c.dict), c))).filter(Boolean);
+  const arts = s => (s.k === 'talk' ? s.pic ? [s.pic] : [sceneOf(L(), s.no ?? c.no), eventOf(L(), s.no ?? c.no, 0), eventOf(L(), s.no ?? c.no, 1)] : (s.items || (s.t ? [s] : [])).flatMap(x => art(x, chips(L(), x, s.own || c.own, s.dict || c.dict), c))).filter(Boolean);
   load(q.flatMap(arts));                                                   // 這一課的圖一次抓好，斷網也看得到
   const sounds = s => (s.k === 'talk' ? s.lines.filter(x => x.a) : s.k === 'grid' ? s.items : s.a ? [s] : []).flatMap(x => x.a.map(src));
   for (let i = c.from || 0; i < q.length; i++) {
@@ -497,7 +500,7 @@ export async function runSteps(root, steps, c) {
     preload(q.slice(i, i + 3).flatMap(sounds));
     // 剛剛沒講出來的，在對話之前再練一次
     if (!again && miss.length && (q[i].k === 'talk' || i === q.length - 1)) { again = true; q.splice(i, 0, ...miss.sort((a, b) => !!a.old - !!b.old).slice(0, 4).map(s => ({ ...s, k: 'recall', tag: '剛剛不太順的，再一次', cue: '', hint: 0, show: null, swap: false, redo: true, go: '' }))); }
-    const s = q[i], r = await DO[s.k](box, s, { ...c, own: s.own || c.own, dict: s.dict || c.dict, who: s.who || c.who });
+    const s = q[i], r = await DO[s.k](box, s, { ...c, no: s.no ?? c.no, own: s.own || c.own, dict: s.dict || c.dict, who: s.who || c.who });
     if (r === null || !root.isConnected) return null;
     if (s.k === 'block') c.first = false;
     if ((r === 'miss' || r === 'weak') && s.t && !again && s.k !== 'check') miss.push(s);

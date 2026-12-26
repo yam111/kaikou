@@ -1,5 +1,5 @@
 // 共用的小零件：圖示、提示、面板、放聲音、收音的燈。
-import { st, my, save, star, addTalk } from './store.js';
+import { st, my, save, star, addTalk, addSaid } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
 import { esc, line, gloss, words, chips, chipsHtml } from './text.js';
@@ -21,6 +21,7 @@ const I = {
   ok: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
   home: '<path d="M4 5.500c3-1 5.500-.700 8 1 2.500-1.700 5-2 8-1V18c-3-1-5.500-.700-8 1-2.500-1.700-5-2-8-1z"/><path d="M12 6.500V19"/>',
   again: '<path d="M5 12a7.500 7.500 0 1 0 2.400-5.500"/><path d="M5 4v4.500h4.500"/>',
+  talk: '<path d="M6.500 4.500h11a2.500 2.500 0 0 1 2.500 2.500v6.500a2.500 2.500 0 0 1-2.500 2.500H12l-4.500 4v-4h-1A2.500 2.500 0 0 1 4 13.500V7a2.500 2.500 0 0 1 2.500-2.500z"/><path d="M8.500 8.800h7M8.500 12h4.500"/>',
   pocket: '<circle cx="11" cy="11" r="6.200"/><path d="m15.700 15.700 4.300 4.300"/>',
   mic: '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
   mute: '<path d="M15 10.500v-4a3 3 0 0 0-5.800-1.100M9 9.500v2a3 3 0 0 0 4.700 2.500M5.500 11.500a6.500 6.500 0 0 0 10.900 4.800M18.500 11.500c0 .800-.100 1.500-.400 2.200M12 18v3M4.500 4.500l15 15"/>',
@@ -127,6 +128,7 @@ export function speak(x, o = {}) {
   return p;
 }
 export { stop };
+addEventListener('kk-silent', () => toast('這句的聲音抓不下來，看看有沒有網路', true));
 
 // 句子旁邊的按鈕：放、慢放、收藏
 const REG = new Map();
@@ -276,6 +278,7 @@ export async function hear(root, ready, xs = [], now = false) {
   b.style.removeProperty('--v');
   hint();
   addTalk(r.ms);
+  if (r.alts?.length) addSaid();
   if (r.err || r.silent) b.dataset.hold = 1;                             // 有狀況、沒人講話就改成等他自己按，不要一直開著麥克風
   if (ERR[r.err]) toast(ERR[r.err]);
   return r;

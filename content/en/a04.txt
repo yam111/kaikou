@@ -23,3 +23,22 @@ D 你在一家小店看到很喜歡的杯子，上面沒寫價錢。
 > Great! Do you want a bag? | 太好了！要袋子嗎？
 < Yes, please. | 你要袋子 | 好，麻煩你。
 > Here you go. | 來，給你。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 服飾店，比一比價錢 | 你看到兩件外套，想問價錢。 | en16 | 成功！挑便宜的那件 | 店員 | us-f2
+< Excuse me, how much is that? | 指著牆上那件 | 不好意思，那個多少錢？
+> That one? It's eighty dollars. | 那件嗎？80 美元。
+< How much is this? | 指著手上這件 | 這個多少錢？
+> This one's on sale. It's thirty-five dollars. | 這件在特價，35 美元。
+< OK, I'll take it. | 決定買這件 | 好，我要這個。
+> Great! Anything else? | 太好了！還要別的嗎？
+< That's all, thank you. | 就這些 | 就這些，謝謝。
+E 咖啡店的杯子好好看 | 咖啡店的架子上有一個杯子，你很喜歡。 | en12 | 成功！杯子和咖啡都買到了 | 咖啡師 | us-m2
+< Excuse me, how much is that? | 指著架子上的杯子 | 不好意思，那個多少錢？
+> The mug? It's eighteen dollars. | 那個杯子嗎？18 美元。
+< OK, I'll take it. | 決定買了 | 好，我要這個。
+> Cool. Anything to drink? | 好喔，要喝什麼嗎？
+< Can I get a coffee, please? | 再點一杯咖啡 | 可以給我一杯咖啡嗎？麻煩你。
+> Sure. Do you want a bag for the mug? | 好的，杯子要袋子嗎？
+< Yes, please. | 要 | 好，麻煩你。
+W that one=那件; eighty dollars=80 美元; this one's=這件是; on sale=特價; thirty-five dollars=35 美元; the mug=杯子; eighteen dollars=18 美元; anything to drink=要喝什麼嗎; for=給; cool=好喔

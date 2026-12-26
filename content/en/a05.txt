@@ -24,3 +24,23 @@ D 你在便利商店買了午餐，要結帳。
 < OK. | 回對方一句 | 好。
 > You're all set. | 好了，都完成了。
 < Thank you. | 跟對方道謝 | 謝謝。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 計程車到了，要付錢 | 計程車停在飯店門口。 | en18 | 成功！用手機付好了 | 司機 | us-m2
+> Here we are. That's twenty-four fifty. | 到了，24.5 美元。
+< Can I pay with a card? | 問能不能刷卡 | 可以刷卡嗎？
+> Sorry, the chip reader isn't working. | 不好意思，插卡的地方壞了。
+< Can I pay with my phone? | 改問用手機 | 可以用手機付嗎？
+> Yeah, just tap here. | 可以，在這裡感應就好。
+: 你用手機付好了。
+> Thanks! Have a good one! | 謝謝！祝你愉快！
+< Thank you. You too. | 道謝，也祝對方 | 謝謝，你也是。
+E 總共多少，沒聽清楚 | 你在藥妝店結帳，店員講了價錢。 | en11 | 成功！聽懂要付多少了 | 收銀員 | us-f
+> That'll be nineteen eighty. | 一共 19.8 美元。
+< Sorry, can you say that again? | 沒聽清楚 | 不好意思，可以再說一次嗎？
+> Nineteen dollars and eighty cents. | 19 美元 80 美分。
+< OK. Can I pay with a card? | 聽懂了，問能不能刷卡 | 好。可以刷卡嗎？
+> Sure. Do you want a bag? | 可以。要袋子嗎？
+< No, thanks. | 不用 | 不用了，謝謝。
+> All right, you're all set. | 好，都完成了。
+W here we are=到了; twenty-four fifty=24.5 美元; the chip reader=插卡的機器; isn't working=壞了; have a good one=祝你愉快; that'll be=一共是; nineteen eighty=19.8 美元; nineteen dollars=19 美元; eighty cents=80 美分; all right=好; yeah=可以

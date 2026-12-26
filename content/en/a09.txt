@@ -25,3 +25,23 @@ D 你跟艾瑪聊了起來。
 > Canada. It's really cold there! | 加拿大，那邊超冷！
 < Really? | 有點意外，回一句 | 真的喔？
 > Yeah, really cold! | 對啊，真的很冷！
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 咖啡店隔壁的人 | 你坐在咖啡店，隔壁的人在用電腦。 | en3 | 成功！換你問對方了 | 隔壁的人 | us-f2
+> Are you here on vacation? | 你是來度假的嗎？
+< Yes, I'm from Taiwan. Where are you from? | 回答，再問對方從哪裡來 | 對，我從台灣來。你從哪裡來？
+> Chicago, but I live here now. | 芝加哥，不過現在住這裡。
+< Oh, nice. What do you do? | 問對方做什麼 | 喔，不錯耶。你做什麼工作？
+> I'm a writer. How about you? | 我是作家，你呢？
+< I'm a teacher. | 你是老師 | 我是老師。
+> Oh, that's great! | 喔，真棒！
+E 派對上問對方做什麼 | 朋友家的派對，有人坐到你旁邊。 | en29 | 成功！聊得起來了 | 派對上的人 | us-f
+> So, what do you do? | 那你做什麼工作？
+< I'm a nurse. How about you? | 你是護理師，再反問 | 我是護理師，你呢？
+> I'm a cook. I work at a pizza place. | 我是廚師，在披薩店工作。
+< Oh, nice. Where are you from? | 再問對方從哪裡來 | 喔，不錯耶。你從哪裡來？
+> Texas. It's really hot there! | 德州，那邊超熱！
+< Really? | 有點驚訝 | 真的喔？
+> Yeah! How about you? Where are you from? | 對啊！你呢？你從哪裡來？
+< I'm from Taiwan. | 說你從哪裡來 | 我從台灣來。
+W on vacation=度假; Chicago=芝加哥; i live here now=我現在住這裡; a writer=作家; that's great=真棒; a cook=廚師; i work at=我在…工作; a pizza place=披薩店; Texas=德州; it's=那邊; hot=熱; there=那裡; yeah=對啊; how about you=你呢; are you here=你是來…的嗎

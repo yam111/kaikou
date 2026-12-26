@@ -7,7 +7,7 @@ from ph import moras, kata
 sys.stdout.reconfigure(encoding='utf-8')
 OUT = 'C:/tmp/kaikou/pron/ph_map.json'
 JS = """async lang => { const T = await import('./js/text.js'), P = await import('./js/phones.js'), U = await import('./js/ui.js'), d = kk.C(), el = document.createElement('div'), own = U.taught(999), all = new Map(), out = [];
-  for (const l of d.zero) for (const s of l.steps) for (const x of [s, ...(s.items || []), ...(s.lines || [])]) if (x.t && !all.has(x.t)) all.set(x.t, [x, s.k === 'block', own]);
+  for (const l of d.zero) for (const s of [...l.steps, ...(l.more || [])]) for (const x of [s, ...(s.items || []), ...(s.lines || [])]) if (x.t && !all.has(x.t)) all.set(x.t, [x, s.k === 'block', own]);
   for (const l of d.levels) { const w = U.taught(999, l.word); for (const x of [l.say.map(k => k.s), l.sim.turns.map(t => t.ans)].flat(3)) if (x.t && !all.has(x.t)) all.set(x.t, [x, false, w]); }
   for (const [t, [x, big, w]] of all) { const cs = T.chips(lang, x, w, d.common), p = P.phones(lang, x, cs); if (!p) { out.push([t]); continue; }
     el.innerHTML = T.chipsHtml(cs); const a = el.querySelectorAll(lang === 'ja' ? '.ro u' : '.fo u').length; let b = p.of.length;
@@ -22,9 +22,9 @@ def spoken(t):
     for w in re.sub('[<>]', '', t).split():
         b = re.sub(r'[、。？！?!…]', '', re.sub(r'[一-鿿々〆ヶ〇0-9０-９A-Za-z\-]+\[([ぁ-んァ-ヶー]+)\]', r'\1', w))
         if '[' not in w:                                                  # 助詞才改念法；歯[は] 還是念 ha
-            b = {'は': 'わ', 'を': 'お', 'へ': 'え', 'こんにちは': 'こんにちわ', 'こんばんは': 'こんばんわ'}.get(b, b)
+            b = {'は': 'わ', 'では': 'でわ', 'を': 'お', 'へ': 'え', 'こんにちは': 'こんにちわ', 'こんばんは': 'こんばんわ'}.get(b, b)
         o += kata(b) + ('/' if re.search(r'[、。？！?!…]$', w) else '')
-    return o.split('/')
+    return [re.sub('ッ$', '', p) for p in o.split('/')]                    # 「えっ、」句尾的小っ 沒有下一個音可以停，不算
 
 
 bad, M = 0, {}

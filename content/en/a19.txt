@@ -26,3 +26,24 @@ D 旅館櫃台旁邊貼著今天晚上表演的海報，你想去看。
 < Sorry, can you say that again? | 沒聽清楚，請對方再說一次 | 不好意思，可以再說一次嗎？
 > At seven. Enjoy the show! | 七點。好好看表演！
 < Got it. Thank you. | 這次懂了，跟對方道謝 | 知道了，謝謝。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 問博物館幾點開 | 你想去博物館，先問飯店櫃台。 | en22 | 成功！知道幾點去了 | 櫃台 | us-f2
+< Excuse me, I want to go to the museum. | 說你想去博物館 | 不好意思，我想去博物館。
+> Oh, it's great. | 喔，那裡很棒。
+< What time does it open? | 問幾點開門 | 幾點開門？
+> It opens at ten. | 十點開。
+< What time does it close? | 問幾點關門 | 幾點關門？
+> It closes at five, but it's open until nine on Fridays. | 五點關，不過星期五開到九點。
+< Sorry, can you say that again? | 太長了，沒聽清楚 | 不好意思，可以再說一次嗎？
+> It closes at five. On Fridays, at nine. | 五點關，星期五是九點。
+< Got it. Thank you. | 知道了，道謝 | 知道了，謝謝。
+E 跟朋友約看電影 | 朋友問你晚上要不要去看電影。 | en28 | 成功！電影約好了 | 朋友 | us-f2
+> Do you want to see a movie tonight? | 今天晚上要不要去看電影？
+< Sounds good. What time does it start? | 答應，問幾點開始 | 聽起來不錯。幾點開始？
+> It starts at seven thirty. | 七點半開始。
+< OK. See you at seven. | 約七點 | 好，七點見。
+> Great. Do you want to get pizza after? | 好，看完要不要去吃披薩？
+< Yes! I love pizza. | 要，你超喜歡披薩 | 要！我超喜歡披薩。
+> Perfect. See you tonight! | 太好了，晚上見！
+W it's open=它開著; until nine=到九點; on fridays=星期五; at ten=十點; at five=五點; at nine=九點; at seven thirty=七點半; see a movie=看電影; get pizza=去吃披薩; after=看完之後; perfect=太好了; see you tonight=晚上見

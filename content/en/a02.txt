@@ -28,3 +28,24 @@ D 你在美國的雜貨店，把東西放到收銀台上。
 < Yes, please. | 你要收據 | 好，麻煩你。
 > Here you go. Have a good day! | 來，給你。祝你有美好的一天！
 < Thank you. You too. | 道謝，也祝對方有美好的一天 | 謝謝，你也是。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 服務生一直來問你 | 你在餐廳吃飯，服務生走過來好幾次。 | en10 | 成功！要、不要都講清楚了 | 服務生 | us-f2
+> Would you like some water? | 要喝水嗎？
+< Yes, please. | 要 | 好，麻煩你。
+> Do you want some more bread? | 還要麵包嗎？
+< No, thanks. | 不用 | 不用了，謝謝。
+> Anything else? | 還要別的嗎？
+< That's all, thank you. | 就這些 | 就這些，謝謝。
+> Enjoy your meal! | 請慢用！
+< Thank you. | 謝謝對方 | 謝謝。
+E 藥妝店結帳 | 你在藥妝店買東西，店員一邊掃條碼一邊問。 | en11 | 成功！問什麼都答得出來 | 收銀員 | us-f
+> Would you like to sign up for a rewards card? | 要不要辦一張會員卡？
+< No, thanks. | 不用 | 不用了，謝謝。
+> Do you want a bag? | 要袋子嗎？
+< Yes, please. | 要 | 好，麻煩你。
+> Would you like your receipt? | 要收據嗎？
+< No, thank you. | 不用 | 不用，謝謝。
+> Have a great day! | 祝你有美好的一天！
+< You too. | 也祝對方 | 你也是。
+W some water=一點水; some more bread=再來一點麵包; enjoy your meal=請慢用; sign up for=申請、加入; a rewards card=會員卡; your receipt=你的收據; have a great day=祝你有美好的一天

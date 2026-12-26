@@ -27,3 +27,22 @@ D 你跟艾瑪一邊喝咖啡一邊聊天。
 > I like pop. Do you like movies? | 我喜歡流行樂。你喜歡電影嗎？
 < Yes, I like movies. | 你喜歡電影 | 喜歡，我喜歡電影。
 > Oh, nice! | 喔，不錯耶！
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 路上遇到一隻狗 | 等紅燈的時候，旁邊的狗一直看你。 | en17 | 成功！跟狗主人聊起來了 | 狗主人 | us-m
+> I think he likes you! | 牠好像喜歡你喔！
+< I love dogs! Can I take a photo? | 說你超喜歡狗，問能不能拍照 | 我超喜歡狗！我可以拍照嗎？
+> Sure! His name's Max. | 可以啊！牠叫麥克斯。
+< Thank you. | 謝謝對方 | 謝謝。
+> Do you like cats, too? | 你也喜歡貓嗎？
+< Yes, I like cats. | 也喜歡貓 | 喜歡，我喜歡貓。
+> Ha, don't tell Max! | 哈，別跟麥克斯說！
+E 派對上聊電影和遊戲 | 派對上，旁邊的人問你喜歡什麼。 | en29 | 成功！聊到一樣喜歡的了 | 派對上的人 | us-f
+> Do you like this song? | 你喜歡這首歌嗎？
+< Yes, I love music. | 喜歡，超愛音樂 | 喜歡，我超喜歡音樂。
+> Me too! Do you like movies? | 我也是！你喜歡電影嗎？
+< Yes, I like movies. How about you? | 喜歡，再反問 | 喜歡，我喜歡電影。你呢？
+> Yeah, but I like games more. | 喜歡，不過我更喜歡玩遊戲。
+< Oh, nice. What kind of games do you like? | 問喜歡什麼樣的 | 喔，不錯耶。你喜歡什麼樣的遊戲？
+> Board games, mostly. | 大部分是桌遊。
+W i think=我覺得; he likes you=牠喜歡你; his name's=牠的名字是; Max=麥克斯; do you like=你喜歡; cats=貓; ha=哈; don't tell=別告訴; this song=這首歌; movies=電影; games=遊戲; more=更; board games=桌遊; mostly=大部分是

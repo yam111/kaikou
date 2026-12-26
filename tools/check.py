@@ -223,7 +223,7 @@ def zero_rows(args=()):
                     if k not in seen:
                         seen.add(k)
                         ls.append((k, who, '（第 %s 課，%s）%s' % (d['no'], who, s)))
-                for s in d['steps']:
+                for s in d['steps'] + d['more']:
                     k = s['k']
                     if k == 'block':
                         add('教這一塊', '%s ＝ %s%s' % (f(s['t']), s['zh'], note(s)))
@@ -245,7 +245,7 @@ def zero_rows(args=()):
                                 prev = x['zh']
                                 continue
                             zh = x['zh'] or next((y['zh'] for y in d['steps'] if y.get('t') and Z.key(lang, y['t']) == Z.key(lang, x['t']) and y.get('zh')), '')
-                            add('對話，前面是「%s」，%s' % (prev, '對方講' if x['who'] == 'npc' else '學習者講'), '%s%s' % (f(x['t']), ' ＝ ' + zh if zh else ''))
+                            add('對話%s，前面是「%s」，%s' % ('「%s」（%s 對方是%s）' % (s['title'], s['open'], s['who']) if s.get('title') else '', prev, '對方講' if x['who'] == 'npc' else '學習者講'), '%s%s' % (f(x['t']), ' ＝ ' + zh if zh else ''))
                             prev = re.sub(r'\[[^\]]+\]', '', f(x['t']))
             yield 'zero-%s-%02d' % (lang, int(part[0]['no'])), lang, '%s\n這幾課是：\n%s\n' % (ZERO[lang], '\n'.join('第 %s 課：%s。對方是%s。上完要會講「%s」' % (d['no'], d['title'], d['who'], d['can']) for d in part)), ls
 

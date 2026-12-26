@@ -21,3 +21,22 @@ D 你在購物中心，急著找洗手間。
 < Sorry, can you say that again? | 沒聽清楚，請對方再說一次 | 不好意思，可以再說一次嗎？
 > Go straight, turn left. It's on your right. | 直走、左轉。在你的右手邊。
 < Got it. Thank you. | 這次懂了，跟對方道謝 | 知道了，謝謝。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 在路口問公車站 | 你在路口，找不到公車站。 | en17 | 成功！找到公車站了 | 路人 | us-m
+< Excuse me, where's the bus stop? | 問公車站在哪裡 | 不好意思，公車站在哪裡？
+> It's right over there, by the coffee shop. | 就在那邊，咖啡店旁邊。
+< Over there? | 指著那邊確認 | 那邊嗎？
+> Yep, on your left. | 對，在你的左手邊。
+< Got it. Thank you. | 知道了，道謝 | 知道了，謝謝。
+> No problem. Have a good one! | 不客氣，祝你愉快！
+< You too. | 也祝對方 | 你也是。
+E 飯店裡找電梯 | 你剛拿到房卡，找不到電梯。 | en21 | 成功！找到電梯了 | 櫃台 | us-m
+< Excuse me, where's the elevator? | 問電梯在哪裡 | 不好意思，電梯在哪裡？
+> Go straight and turn right. | 直走，然後右轉。
+< Turn right? | 確認是右轉 | 右轉嗎？
+> Yes. It's next to the stairs. | 對，在樓梯旁邊。
+< Got it. Where's the restroom? | 再問洗手間 | 知道了。洗手間在哪裡？
+> It's on your left, over there. | 在你的左手邊，那邊。
+< Thank you. | 謝謝對方 | 謝謝。
+W right over there=就在那邊; the coffee shop=咖啡店; yep=對; no problem=不客氣; have a good one=祝你愉快; next to=在…旁邊; the stairs=樓梯; on your left=在你的左手邊

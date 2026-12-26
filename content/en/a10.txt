@@ -27,3 +27,25 @@ D 你在速食店排到了，換你點。
 > That's eighteen fifty. | 一共 18.5 美元。
 < Can I pay with a card? | 問能不能刷卡 | 可以刷卡嗎？
 > Sure. | 可以。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 幫朋友買咖啡 | 你幫朋友買咖啡，還要一個點心。 | en12 | 成功！咖啡和點心都買到了 | 咖啡師 | us-m2
+> Hey! What can I get for you? | 嘿！要點什麼？
+< Can I get two coffees, please? | 兩杯咖啡 | 可以給我兩杯咖啡嗎？麻煩你。
+> Sure. For here or to go? | 好的，內用還是外帶？
+< To go, please. | 外帶 | 外帶，麻煩你。
+> Anything else? | 還要別的嗎？
+< Can I get this, please? | 指著一塊蛋糕 | 可以給我這個嗎？麻煩你。
+> Sure. That's twelve fifty. | 好的，一共 12.5 美元。
+< Can I pay with my phone? | 問能不能用手機付 | 可以用手機付嗎？
+> Yeah, go ahead. | 可以，請。
+E 店員聽錯了 | 你幫三個人點漢堡，店裡很吵。 | en1 | 成功！改過來了 | 店員 | us-m
+> What can I get for you? | 要點什麼？
+< Can I get three burgers and three Cokes? | 三個漢堡、三杯可樂 | 可以給我三個漢堡和三杯可樂嗎？
+> Two burgers and three Cokes? | 兩個漢堡和三杯可樂嗎？
+< Sorry, three burgers. | 對方聽錯了，跟對方說是三個 | 不好意思，是三個漢堡。
+> Three. Got it. For here or to go? | 三個，知道了。內用還是外帶？
+< For here, please. | 內用 | 內用，麻煩你。
+> All right. Anything else? | 好的，還要別的嗎？
+< That's all, thank you. | 就這些 | 就這些，謝謝。
+W twelve fifty=12.5 美元; go ahead=請便; all right=好的; yeah=可以; hey=嘿; got it=知道了

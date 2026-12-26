@@ -24,3 +24,21 @@ D 飯店櫃台把房卡給你，講了一長串。
 < Can you slow down a little? | 還是太快，請對方慢一點
 > Breakfast. Seven to nine. Second floor. | 早餐。七點到九點。二樓。
 < Got it. Thank you. | 這次懂了，跟對方道謝 | 知道了，謝謝。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 月台廣播聽不懂 | 月台上的廣播講了一長串，旁邊的人跟你說話。 | en19 | 成功！知道要搭下一班 | 旁邊的人 | ca-f
+> This train isn't stopping here. | 這班車不會停這站喔。
+< Sorry, I don't understand. | 完全聽不懂 | 不好意思，我聽不懂。
+> This train won't stop. Take the next one. | 這班不會停，搭下一班。
+< Sorry, can you say that again? | 請對方再說一次 | 不好意思，可以再說一次嗎？
+> The next train. Not this one. | 下一班，不是這班。
+< Got it. Thank you. | 聽懂了，道謝 | 知道了，謝謝。
+E 藥師說明怎麼吃藥 | 你在藥局買了感冒藥，藥師在說明。 | en26 | 成功！知道怎麼吃藥了 | 藥師 | us-m
+> Take two of these every six hours, with food. | 每六小時吃兩顆，跟食物一起吃。
+< Sorry, can you slow down a little? | 講太快了 | 不好意思，可以慢一點嗎？
+> Two pills. Every six hours. With food. | 兩顆，每六小時，跟食物一起。
+< Got it. | 聽懂了 | 知道了。
+> Any questions? | 有問題嗎？
+< No. Thank you. | 沒有 | 沒有，謝謝。
+> Feel better soon! | 祝你早日康復！
+W train=車; isn't stopping=不會停; won't stop=不會停; the next one=下一班; the next train=下一班車; not this one=不是這班; two of these=兩顆這個; every six hours=每六小時; with food=跟食物一起; two pills=兩顆藥; any questions=有問題嗎; feel better soon=祝你早日康復

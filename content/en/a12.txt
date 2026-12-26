@@ -27,3 +27,23 @@ D 你走進一家小咖啡店，窗邊剛好有空位。
 > Yeah, no problem. | 好啊，沒問題。
 < Thank you. Can I use the restroom? | 道謝，再問能不能借洗手間 | 謝謝。可以借一下洗手間嗎？
 > Sure. Go straight and turn right. | 可以，直走然後右轉。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 試穿外套 | 你在服飾店看到一件喜歡的外套。 | en16 | 成功！試穿完買到了 | 店員 | us-f2
+< Excuse me, can I try this on? | 問能不能試穿 | 不好意思，我可以試穿這件嗎？
+> Of course! The fitting rooms are over there. | 當然！試衣間在那邊。
+< Got it. Thank you. | 知道了，道謝 | 知道了，謝謝。
+: 你穿出來照鏡子。
+> It looks great on you! | 你穿起來很好看！
+< How much is this? | 問價錢 | 這個多少錢？
+> It's forty dollars. | 40 美元。
+< OK, I'll take it. | 決定買 | 好，我要這個。
+E 便利商店借洗手間 | 你走進便利商店，很想上廁所。 | en105 | 成功！借到洗手間了 | 店員 | us-m
+< Excuse me, can I use the restroom? | 想借洗手間 | 不好意思，可以借一下洗手間嗎？
+> Sorry, it's for customers only. | 不好意思，只給客人用。
+< OK. Can I get a coffee, please? | 那就買一杯咖啡 | 好。可以給我一杯咖啡嗎？麻煩你。
+> Sure. That's two fifty. | 好的，2.5 美元。
+< Can I pay with a card? | 問能不能刷卡 | 可以刷卡嗎？
+> Yep. And the restroom's in the back, on your right. | 可以。洗手間在後面，你的右手邊。
+< Got it. Thank you. | 知道了，道謝 | 知道了，謝謝。
+W of course=當然; the fitting rooms=試衣間; it looks great on you=你穿起來很好看; forty dollars=40 美元; two fifty=2.5 美元; yep=可以; the restroom's=洗手間在; in the back=在後面; on your right=在你的右手邊; for customers only=只給客人用

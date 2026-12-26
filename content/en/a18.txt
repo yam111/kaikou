@@ -30,3 +30,23 @@ D 你在美國的餐廳吃飯，服務生走過來。
 < It was really good. | 說真的很好吃 | 真的很好吃。
 > Great! Have a good night! | 太好了！祝你有美好的夜晚！
 < Thank you. You too. | 謝謝對方，也祝對方 | 謝謝，你也是。
+
+// 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
+E 烤肉派對，吃到辣的 | 喬許拿了一個剛烤好的漢堡給你。 | en4 | 成功！稱讚到喬許好開心 | 喬許 | us-m2
+> Careful, it's hot! | 小心，很燙！
+< OK. Thank you. | 知道了，道謝 | 好，謝謝。
+: 你咬了一大口。
+> So, how is it? | 怎麼樣？
+< It's really good! It's spicy. | 很好吃，會辣 | 真的很好吃！好辣。
+> Ha, that's my secret sauce. | 哈，那是我的祕密醬料。
+< Can I get a Coke, please? | 太辣了，要一杯可樂 | 可以給我一杯可樂嗎？麻煩你。
+> Sure, here you go! | 好，來，給你！
+E 等公車，聊天氣 | 公車站，旁邊的老先生跟你講話。 | en6 | 成功！等車也能聊天 | 老先生 | us-m
+> It's hot today! | 今天好熱！
+< Yes, it's really hot. | 你也覺得很熱 | 對啊，真的好熱。
+> Where are you from? | 你從哪裡來？
+< I'm from Taiwan. | 說你從哪裡來 | 我從台灣來。
+> How do you like it here? | 你喜歡這裡嗎？
+< It's beautiful. I went to the beach yesterday. It was fun. | 很漂亮，昨天去了海邊，很好玩 | 好漂亮。我昨天去了海邊，很好玩。
+> Oh, nice! Look, here comes the bus. | 喔，真好！你看，公車來了。
+W careful=小心; how is it=怎麼樣; ha=哈; my secret sauce=我的祕密醬料; how do you like it here=你喜歡這裡嗎; look=你看; here comes the bus=公車來了; today=今天; so=那

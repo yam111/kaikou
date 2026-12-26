@@ -17,6 +17,7 @@ for (const z of d.zero) {
     console.log(`  ${s.k.padEnd(6)} ${bare(lang, x.t)}｜${x.zh} → ${g.join('＋') || '（沒圖）'}${lost.length ? ` ✗ 沒有這張圖：${lost}` : ''}`);
   }
 }
+for (const z of d.zero) for (const m of z.more || []) if (!ILL[m.pic]) { bad++; console.log(`✗ 第 ${z.no - 100} 課情境「${m.title}」沒有這張圖：${m.pic}`); }
 for (const l of d.levels) if (!only.length && !ILL[sceneOf(lang, l.no)]) { bad++; console.log(`✗ 場合 ${l.no} 沒有現場的圖`); }
 console.log(`\n${n} 句，沒圖的 ${none.size} 句（虛詞、姓氏、數字本來就不放）：${[...none].map(([a, b]) => `${a}＝${b}`).join('；')}`);
 process.exit(bad ? 1 : 0);

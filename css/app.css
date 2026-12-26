@@ -193,7 +193,7 @@ details summary::-webkit-details-marker{display:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .empty{color:var(--dim);text-align:center;padding:40px 12px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
-@media (max-width:350px){.wall{gap:18px 10px}.bd b{font-size:22px}}
+@media (max-width:350px){.wall{gap:18px 10px}.bd b{font-size:22px}.scr .tag{font-size:17px}}
 .nb{white-space:nowrap}
 
 /* ---- 第一次打開 ---- */
@@ -243,7 +243,7 @@ h2.sec .lk{margin:-12px -14px -12px auto;color:var(--lamp);font-weight:600;flex:
 .path .ok i svg{width:19px;height:19px;stroke-width:2.8}
 .path span{flex:1;min-width:0}
 .path b{display:block;font-size:17px;font-weight:600;line-height:1.45}
-.path small{display:block;color:var(--dim);font-size:14.5px;line-height:1.5}
+.path small{display:block;color:var(--dim);font-size:14.5px;line-height:1.5;text-wrap:balance}
 .path button:active b{color:var(--lamp)}
 .scn2{margin-top:10px}.scn2 i{width:22px;height:22px;border-radius:7px}.scn2 .ok i svg{width:13px;height:13px}
 .path .kou{width:20px;height:20px;border-width:5px;border-radius:5px}
@@ -372,7 +372,7 @@ h1.big{font-size:31px;line-height:1.35;text-wrap:balance}
 @media (max-height:700px){.one{font-size:min(34px,calc((100vw - 64px)/var(--n,7)))}.pic{font-size:54px}.pic.big{font-size:78px}.mean{font-size:clamp(18px,calc((100vw - 44px)/var(--n,1)),21px)}.lamp{width:74px;height:74px;border-width:10px}.scr .mid{gap:10px}.note{font-size:16px;line-height:1.6}}
 .stack .lk{width:100%;text-align:center}
 /* 中文只在標點後面換行，不把一個詞拆兩半 */
-.scr .ask,.scr .mean,.scr .say,.scr .note,.sc p,.tag,h1.big,.can,.scene,.turn p,.hi p{word-break:keep-all;overflow-wrap:anywhere}
+.scr .ask,.scr .mean,.scr .say,.scr .note,.sc p,.tag,h1.big,.can,.scene,.turn p,.hi p,.path small,.hero p,.row1 small{word-break:keep-all;overflow-wrap:anywhere}
 .mine .cps{justify-content:flex-start}
 /* 念完的結果：畫面停在這裡。念準的那一拍亮起來，沒念準的是紅的 */
 u{text-decoration:none}

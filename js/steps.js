@@ -131,6 +131,44 @@ export function oldSay(no, due) {
 }
 const old = ids => ids.map(reviewStep).filter(Boolean).map((s, i, all) => ({ ...s, old: true, tag: `先講之前學的　${i + 1}／${all.length}`, ...(i === all.length - 1 ? { go: '開始上新的' } : {}) }));
 
+// ---- 多練的情境、練一輪 ----
+// 每課有幾段上完才練的情境（l.more），講的都是那一課以前教過的。對方的話裡的生字放在 wx，跟學過的分開：沒練過的不能算會
+export const moreId = (l, i) => `${l.no}:${i}`;
+export function moreStep(l, i, o) {
+  const own = {};
+  for (const x of C().zero) if (x.no < l.no) Object.assign(own, x.wx);
+  return { k: 'talk', ...l.more[i], no: l.no, mid: moreId(l, i), own: Object.assign(own, taught(l.no), l.wx), tag: esc(l.more[i].title), ...o };
+}
+// 可以練的情境：上完的課才有。n：練過幾次
+export const moreList = () => C().zero.filter(l => my().lv[l.no]?.end).flatMap(l => (l.more || []).map((s, i) => ({ l, i, s, n: my().did?.[moreId(l, i)] || 0 })));
+// 快問快答的題目：對方問一句、他馬上回一句。從上過的課、辦成過的場合裡挑，最近問過的先不問
+const ASK = /[?？]|か。/;
+function asks(skip) {
+  const out = [], late = my().qa || [];
+  const add = (id, s) => s.lines.forEach((x, i) => { const y = s.lines[i + 1]; if (x.who === 'npc' && y?.who === 'me' && ASK.test(x.t)) out.push({ ...s, id: `${id}:${i}`, lines: [x, y], t0: x.t }); });
+  for (const l of C().zero) {
+    if (!my().lv[l.no]?.end) continue;
+    l.steps.filter(s => s.k === 'talk').forEach(s => add(`z${l.no}`, { k: 'talk', open: s.open, who: l.who, no: l.no, own: taught(l.no), lines: s.lines }));
+    (l.more || []).forEach((s, i) => { if (!skip.has(moreId(l, i))) add(`m${moreId(l, i)}`, moreStep(l, i)); });
+  }
+  for (const l of C().levels) if (my().lv[l.no]?.end) for (const t of l.sim.turns) { const s = t.npc.length && reviewStep(`t:${l.no}:${t.id}`); if (s) out.push({ ...s, id: `s${l.no}:${t.id}`, no: l.no, t0: s.lines[0].t }); }
+  const age = x => { const i = late.indexOf(x.id); return i < 0 ? 999 : i; };      // 沒問過的先；問過的，越久以前的越先
+  return shuffle(out).sort((a, b) => age(b) - age(a));
+}
+// 標題：「情境 1／2」不要從中間斷行
+export const nth = (i, n, t) => `<span class="nb">情境 ${i + 1}／${n}</span>　${esc(t)}`;
+// 練一輪：先快問快答，再演兩段情境。情境挑練過最少次的，一樣少就挑最近上的課
+export function drillSteps(q = 5, m = 2) {
+  const all = shuffle(moreList()).sort((a, b) => a.n - b.n || b.l.no - a.l.no), two = [];
+  for (const x of all) if (two.length < m && !two.some(y => y.l === x.l && all.length > 4)) two.push(x);
+  two.sort((a, b) => a.l.no - b.l.no);
+  const said = new Set(), pick = [];
+  const take = (skip, n) => { for (const x of asks(skip)) { const k = x.lines[1].t; if (pick.length < n && !said.has(k) && !said.has(x.t0)) { said.add(k); said.add(x.t0); pick.push(x); } } };
+  take(new Set(two.map(x => moreId(x.l, x.i))), q);
+  take(new Set(), 3);                                            // 才上一兩課、別的題目不夠：等一下情境裡會被問的，先當暖身
+  return [...pick.map((x, i) => ({ ...x, quick: true, title: '', mid: '', rid: '', tag: `快問快答　${i + 1}／${pick.length}`, win: '接得上話了' })), ...two.map((x, i) => moreStep(x.l, x.i, { tag: nth(i, two.length, x.s.title) }))];
+}
+
 // ---- 考一考：一課一句，會的那課就打勾 ----
 export const checkSteps = () => C().zero.filter(l => !my().lv[l.no]?.end).map(l => {
   const S = zeroSents(l), i = S.reduce((a, s, j) => s.t.length > S[a].t.length ? j : a, 0);
