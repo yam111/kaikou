@@ -2,7 +2,7 @@
 #   alt：同樣這幾塊換個順序，哪些排法也對。沒列進來，他排對了 App 會說順序不對
 #   x  ：多出來、用不到的那幾塊。要像、可是不能真的排得出另一句也對的，不然他排對了 App 會說錯
 # 做法：GPT 先出題，Claude 不看它的答案、自己把「這些塊排得出來的對的句子」全部列一次。
-#   只有一邊列出來的順序（常常只是另一邊漏寫），再問沒列的那一邊「這樣講可不可以」，說可以才算也對。
+#   換個順序的排法（常常只有一邊想到），兩邊再各打一次分數：老師會直接打勾 2、口語倒裝 1、不會這樣講 0。兩邊都是 2 才算也對。
 #   python tools/tiles.py run  [ja|en] [zero|scene]    問還沒問過的
 #   python tools/tiles.py show [ja|en] [zero|scene]    印出來看
 #   python tools/tiles.py gate                         上線前：每一句都要兩邊問完
@@ -132,18 +132,23 @@ WORDS = {'ja': dict(n='日文', who='日本人', ruby='，方括號裡是讀音'
          'en': dict(n='英文', who='美國人', ruby='', near='「please」跟「thanks」、「want」跟「like」', tiny='「a」「the」「to」「so」「and」')}
 
 
-JUDGE_HEAD = '''你是嚴格的%(n)s母語老師。
-學%(n)s的學生在 App 裡用點的，把幾塊%(n)s排成一句話。下面每一題有一句中文、課本教的排法，還有學生排的順序：用的是同樣那幾塊，只是順序不一樣（一塊一塊用「 / 」隔開%(ruby)s）。
-請判斷學生這樣排，算不算對：
-- 1：%(who)s平常真的會這樣講，意思跟這句中文一樣，聽起來不奇怪。跟課本的語氣差一點點沒關係（例如把道歉、道謝的那句放到最後面）
+JUDGE_HEAD = '''你是嚴格的%(n)s母語老師，學生是零基礎的台灣人。
+學生在 App 裡用點的，把幾塊%(n)s排成一句話。下面每一題有一句中文、課本教的排法，還有學生排的順序：用的是同樣那幾塊，只是順序不一樣（一塊一塊用「 / 」隔開%(ruby)s）。
+請替學生排的順序打分數：
+- 2：你會直接打勾。這也是標準、完整的講法，%(who)s平常就這樣講，意思跟這句中文一樣。%(two)s
+- 1：聽得懂，隨口講話也許聽得到，可是不是標準的順序，你會請零基礎的學生先學課本那種。%(one)s
 - 0：不會這樣講，或意思變了、修飾的對象跑掉、聽起來怪怪的
-只看順序，標點不用管。拿不定主意就給 0。
+只看順序，標點不用管。中文是問句，就要是標準問句的順序才能給 2。拿不定主意就給低的那一個。
 
 只輸出 JSON 陣列，每一題都要有，不要別的字：
-{"id":編號,"ok":1}
+{"id":編號,"g":2}
 
 題目：
 '''
+TWO = {'ja': '例如「お名前を もう一度 教えて…」跟「もう一度 お名前を 教えて…」；兩句短的話對調；「すみません」放最後面',
+       'en': "例如「Sorry, I didn't catch that」跟「I didn't catch that, sorry」；時間、地點放前面放後面都通的；兩句短的話對調"}
+ONE = {'ja': '例如倒裝，把主題、受詞、地點、副詞補在句尾：「何時ですか、終電は」「お願いします、これ」',
+       'en': '例如直述句當問句用「This is the bus to the airport?」、疑問詞留在後面「The tour is what time?」、把受詞搬到最前面「This I took with my phone」'}
 
 
 def ask(model, name, head, items):
@@ -192,42 +197,44 @@ def one(job):
     print('%s　%d 句　%.0f 秒' % (name, len(ls), time.time() - t0), flush=True)
 
 
-def odd(k, v):
-    """只有一邊列出來的順序：[(排法, 該問誰)]"""
-    me, a, b = sorted(k.split()), v['made']['alt'], [o for o in dict.fromkeys(v.get('ok', [])) if o != k]
-    return [(o, TRY) for o in dict.fromkeys(a) if o not in b] + [(o, MAKE) for o in b if sorted(o.split()) == me and o not in a]
+def others(k, v):
+    """兩邊列出來的、同樣那幾塊換個順序的排法"""
+    me = sorted(k.split())
+    return [o for o in dict.fromkeys(v['made']['alt'] + v.get('ok', [])) if o != k and sorted(o.split()) == me]
 
 
 def judge(jobs):
-    """只有一邊列出來的，問另一邊可不可以"""
+    """每一種排法，兩邊都打一次分數"""
     db, todo = load(), {}
     for lang, _, ls, _ in jobs:
         for k, zh, b in ls:
             v = db.get(lang + ' ' + k, {})
-            for o, who in odd(k, v) if 'ok' in v else []:
-                if o not in v.get('say', {}):
-                    todo.setdefault((lang, who), []).append((k, zh, o, {norm(lang, w): w for w in b}))
+            for o in others(k, v) if 'ok' in v else []:
+                for who in (MAKE, TRY):
+                    if who not in v.get('g', {}).get(o, {}):
+                        todo.setdefault((lang, who), []).append((k, zh, o, {norm(lang, w): w for w in b}))
 
     def part(x):
         (lang, who), i, ls = x
         t0, face = time.time(), lambda k, m: ' / '.join(m[w] for w in k.split())
-        r = ask(who, 'judge-%s-%03d' % (lang, i), JUDGE_HEAD % WORDS[lang], ['%s ＝ 課本：%s　學生：%s' % (zh, face(k, m), face(o, m)) for k, zh, o, m in ls])
+        r = ask(who, 'judge-%s-%03d' % (lang, i), JUDGE_HEAD % {**WORDS[lang], 'two': TWO[lang], 'one': ONE[lang]}, ['%s ＝ 課本：%s　學生：%s' % (zh, face(k, m), face(o, m)) for k, zh, o, m in ls])
         with lock:
             db = load()
             for j, (k, _, o, _) in enumerate(ls):
                 if j in r:
-                    db[lang + ' ' + k].setdefault('say', {})[o] = int(bool(r[j].get('ok')))
+                    db[lang + ' ' + k].setdefault('g', {}).setdefault(o, {})[who] = int(r[j].get('g') or 0)
             save(db)
-        print('可不可以　%s 問 %s　%d 種、說可以 %d　%.0f 秒' % (lang, who, len(ls), sum(bool(y.get('ok')) for y in r.values()), time.time() - t0), flush=True)
+        n = [int(y.get('g') or 0) for y in r.values()]
+        print('打分數　%s %s　%d 種：打勾 %d、口語 %d、不行 %d　%.0f 秒' % (lang, who, len(ls), n.count(2), n.count(1), n.count(0), time.time() - t0), flush=True)
 
-    with cf.ThreadPoolExecutor(5) as ex:
+    with cf.ThreadPoolExecutor(6) as ex:
         list(ex.map(part, [(who, i, ls[i:i + 80]) for who, ls in todo.items() for i in range(0, len(ls), 80)]))
 
 
 def settle(lang, k, v):
     """兩邊的答案合起來。回傳 (也對的排法, 用不到的塊, 少了一塊也通的)"""
-    me, made, ok, say = sorted(k.split()), v['made'], v.get('ok', []), v.get('say', {})
-    alt = [a for a in dict.fromkeys(made['alt'] + [o for o in ok if o != k and sorted(o.split()) == me]) if a in made['alt'] and a in ok or say.get(a)]
+    me, made, ok, g = sorted(k.split()), v['made'], v.get('ok', []), v.get('g', {})
+    alt = [o for o in others(k, v) if min(g.get(o, {}).get(MAKE, 0), g.get(o, {}).get(TRY, 0)) == 2]
     used = {w for o in ok for w in o.split()} - set(me)
     x = [w for w in made['x'] if norm(lang, w) not in used]
     less = [o for o in ok if o != k and len(o.split()) < len(me) and not set(o.split()) - set(me)]
@@ -263,12 +270,12 @@ def main():
                 continue
             alt, x, less = settle(lang, k, v)
             alts += bool(alt)
-            half += sum(o not in v.get('say', {}) for o, _ in odd(k, v))
+            half += sum(len(v.get('g', {}).get(o, {})) < 2 for o in others(k, v))
             drop += len(v['made']['x']) - len(x)
             if len(x) < 2:
                 none.append('%s %s' % (name, k))
             if cmd == 'show':
-                one_ = [a for a in v['made']['alt'] if a not in alt] + [a for a in v['ok'] if sorted(a.split()) == sorted(k.split()) and a not in alt and a != k]
+                one_ = [a for a in others(k, v) if a not in alt]
                 print('%s　%s ＝ %s\n    多的：%s%s%s%s' % (name, k, zh, '、'.join(x), '　拿掉：' + '、'.join(w for w in v['made']['x'] if w not in x) if len(x) < len(v['made']['x']) else '',
                       '\n    也對：' + '｜'.join(alt) if alt else '', '\n    不算對：' + '｜'.join(one_) if one_ else '') + ('\n    少一塊也通：' + '｜'.join(less) if less else ''))
     print('共 %d 句，還沒問完 %d 句、%d 種順序；有別種順序也對的 %d 句；怕排出另一句也對的、拿掉 %d 塊；多的塊不到兩塊的 %d 句：%s' % (tot, wait, half, alts, drop, len(none), '、'.join(none[:12])))
