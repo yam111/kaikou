@@ -13,8 +13,15 @@ function shrink(m) {
   g.style.setProperty('--im', Math.max(MIN, Math.floor($('.ill', g).offsetHeight - ex / rows)) + 'px');
 }
 const more = d => { const m = $('.mid', d); d.classList.toggle('more', over(m) - m.scrollTop > 6); };
-function fit(d) {
-  const m = $('.mid', d), g = m && $('.gd.im', m);
+// 對話裡用點的排很長的句子、螢幕又矮：對方說的話快被擠掉了，用掉的塊就不留位子（排完這一句之前都這樣，不然會跳來跳去）
+function slim(d, c, keep) {
+  const was = d.classList.contains('slim');
+  d.classList.toggle('slim', false);
+  if ($('.bank', d) && (keep && was || c.clientHeight < 76)) d.classList.add('slim');
+}
+function fit(d, keep) {
+  const m = $('.mid', d), g = m && $('.gd.im', m), c = $('.chat', d);
+  if (c) slim(d, c, keep);
   if (!m || $('.stick', d)) return;
   const y = m.scrollTop;
   d.classList.remove('tight');
@@ -26,9 +33,9 @@ function fit(d) {
 }
 // 換頁、底下的按鈕換了、網址列收起來、手機轉向：都重新量一次
 export function watch(view) {
-  const all = () => $$('.scr', view).forEach(fit);
-  new MutationObserver(all).observe(view, { childList: true, subtree: true });
+  const all = keep => $$('.scr', view).forEach(d => fit(d, keep));
+  new MutationObserver(() => all(true)).observe(view, { childList: true, subtree: true });
   view.addEventListener('scroll', e => { const d = e.target.closest?.('.scr'); if (d && e.target.classList.contains('mid')) more(d); }, { capture: true, passive: true });
-  addEventListener('resize', all);
-  document.fonts?.ready.then(all);
+  addEventListener('resize', () => all());
+  document.fonts?.ready.then(() => all(true));
 }

@@ -17,7 +17,7 @@ def ok(t, x):
 a = App(lang, ear=FAST + EAR + RATE + MIC, state={'v': 1, 'lang': lang, 'set': {}, 'seen': {'hi': 1, 'how': 1, 'mic': 1, 'sc': 9}})
 p = a.p
 text = lambda q: p.evaluate("q=>(document.querySelector(q)?.innerText||'').replace(/\\s+/g,' ')", q)
-lamp, said = (lambda: p.locator('.foot .lamp').count() == 1), (lambda: p.locator('.foot [data-a=said]').count() == 1)
+lamp, said = (lambda: p.locator('.foot .lamp').count() == 1), (lambda: p.locator('.foot [data-a=said],.foot .bank').count() == 1)      # 不出聲：先看的那一頁是一顆大按鈕，自己講的是用點的
 saved = lambda: p.evaluate("new Promise(r=>setTimeout(()=>r(JSON.parse(localStorage.KK1).set.quiet),250))")
 
 
@@ -111,7 +111,7 @@ shot('場合_不出聲')
 a.tap('.mode', 300)
 ok('場合：換回麥克風', lamp())
 a.tap('.mode', 500)                                                      # 剛換上來 0.35 秒內點的不算
-a.tap('.foot .opts button', 600)
+a.tap('.foot .opts [data-a="k:%s"]' % (p.evaluate('window.__turn.want') or p.evaluate("document.querySelector('.foot .opts button').dataset.a.slice(2)")), 600)
 ok('場合：點了回答，停住等他按「%s」' % text('.foot .cta'), text('.foot .cta') == '繼續' and p.locator('.bub.me').count() == 1)
 shot('場合_點完')
 a.tap('.mode', 200)

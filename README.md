@@ -5,6 +5,8 @@
 - **從零開始**：日文、英文各 20 課，一句一句帶著講。
 - **場合**：各 30 個真的會遇到的情況（點餐、問路、看醫生、跟人聊天），把事情辦成，那塊招牌就亮。
 - 每句講完停在結果：念得多準、哪個音沒念好、聽自己念的跟示範。按了才往下。
+- **不方便出聲**：右上角按一下就換。改成把句子一塊一塊排出來，App 直接說對不對、哪一塊錯、為什麼。排過、還沒開口念過的句子會記著，之後在「練口說」補念，才知道準不準。
+- **練口說**：學過的句子快問快答，再加兩段換了地方的情境；每課上完多兩段情境可以練，日英各 40 段。
 - 每課開頭先講幾句之前學的（到期的、前 1、2、4、8 課的），上到一半停一下。會一些的人可以先考一考，會的那課直接打勾。
 - 不背單字表、不限制一天上幾課、不照順序也可以。
 
@@ -16,6 +18,7 @@
 - `python tools/check.py run ja 11`、`show ja 11`：四個 AI 各自檢查每一句，有人說錯就要改。紀錄在 `tools/checked.json`。
 - `python tools/check.py gate`：上線前要是 0 句沒問完、0 句有人說錯（`run more` 是「身邊的東西」、聽數字和通用句）。
 - `node test/talks.mjs ja 11`：把一關的上場印成幾場對話來念；`python tools/flow_check.py run ja 11`、`show ja 11`：請兩個 AI 找接不起來的地方。
+- `python tools/tiles.py run ja`、`show ja zero`、`gate`：不出聲用點的排句子，每一句先查好「換個順序也對的排法」和「多放幾塊用不到的」。GPT 出題、Claude 不看答案自己排一次，兩邊對得起來才用。改了課文，`build` 之前要跑，`gate` 要是 0 句沒問完。結果在 `tools/tiles.json`。
 - `python tools/course.py build`：打包成 `data/*.json`；`python tools/tts.py`：補還沒有的聲音（`--clean` 刪掉沒用到的）；`python tools/kk.py`：英文音標；`python tools/credits.py`：例句作者名單。
 - `python tools/tts_check.py ja`、`en`：真的把每個聲音檔聽一次，找念錯的字。日文念錯的跑 `python tools/tts_check.py fix`，會自動試別的寫法、聽對了才寫進 `tools/tts_fix.json`，再重跑 build、tts。重音高低查不出來。
 - 「身邊的東西」：`content/ja/things_fix.json` 改錯字，再跑 `tools/things.py`（用 C:/tmp/lang_method/venv 的 python）。
@@ -30,6 +33,7 @@
 
 ## 程式
 - `js/lesson.js`：上課的每一種步驟。`js/steps.js`：把場合的句子也排成一樣的步驟。`js/path.js`：首頁、怎麼上課、上完課。
+- `js/tiles.js`：不出聲的時候怎麼把句子拆成一塊一塊、怎麼對答案、怎麼說哪裡不對。`js/talk.js`：「練口說」那一頁、練一輪、補念。
 - `js/ill.js`：這一句配哪張圖、怎麼排、聲音一放就動。
 - `js/fit.js`：每個畫面裝不下的時候自己縮小（圖 → 字和間距），還是不夠才讓他往下滑，底下的按鈕不會擋到字。
 - `js/match.js`：判斷他講的對不對、漏了哪一塊（App 和課文檢查共用）。`js/sim.js`、`js/stage.js`：場合的對話怎麼走。`js/voice.js`：放聲音。
@@ -42,13 +46,15 @@
   - `python tools/ear.py`：把模型打包成 `ear/`（日文約 61 MB、英文約 62 MB，第一次打開時下載，存在手機的 `ear-1` 那一格，換版不會重抓）。onnxruntime-web 停在 1.18：1.19 以後一開始就要佔 4 GB 位址，iPhone 會拒絕。
   - 設定裡的「麥克風檢查」可以把最近幾次的狀況複製出來看。
 - 測試（都用看不到的背景瀏覽器、手機尺寸；網址加 `?nosw` 不裝離線檔）：
-  - `test/walk.py ja 101 [wrong|quiet|hands|weak|old|twice]`：把一課走完，每個畫面截圖拼成總覽圖；`test/walk.py all` 每一課都走。按鈕都用真的手指點：程式的 `click()` 測不出「同一下傳到下一頁、整頁被跳過」（結果頁曾經這樣不見）。
+  - `test/walk.py ja 101 [wrong|quiet|hands|weak|old|twice]`：把一課走完，每個畫面截圖拼成總覽圖；`test/walk.py all` 每一課都走，`all quiet` 用不出聲走。按鈕都用真的手指點：程式的 `click()` 測不出「同一下傳到下一頁、整頁被跳過」（結果頁曾經這樣不見）。
   - `python test/still.py ja 101 [quiet]`、`ja scene 11 [quiet]`：每個結果頁放著不管都不會自己往下，按「再念一次」真的能再念。
   - `python test/mode.py ja`：右上角換出聲／不出聲，換了留在同一步。
-  - `python test/fit.py ja:101-107`、`ja:s1-8`（s＝場合）：每個畫面用六種手機大小量一次，有沒有字被切掉、被擋住。
+  - `python test/tiles.py ja`：不出聲排句子。每一句都拆得開、拼得回來；排對、多一塊、少一塊、順序錯、換個順序也對、提示、跳過、補念，說的話都要對。
+  - `python test/talk.py ja`：練口說。分頁、每一段課後情境、練一輪，都從頭講到尾。
+  - `python test/fit.py [quiet] ja:101-107`、`ja:s1-8`（s＝場合、m＝課後情境、q＝練一輪）：每個畫面用六種手機大小量一次，有沒有字被切掉、被擋住、按不到。
   - `python test/check.py ja`：開頭先講舊的、停一下、先休息再接著上、考一考。
   - `node test/plan.mjs ja show`：把 20 課一次上完，看每課開頭會挑哪幾句舊的、中間停在哪、哪幾塊教完就再也沒回來。
-  - `test/flow.py ja 11 [wrong|quiet]`、`test/flow.py all`：場合從頭走到尾。
+  - `test/flow.py ja 11 [wrong|quiet]`、`test/flow.py all [quiet]`：場合從頭走到尾。
   - `python test/hear.py ja 12`：用真的聲音檔當麥克風，看語音辨識整條路通不通；`ja lesson 101-120`、`ja scene 1-30`：整課、整個場合每一句都用聲音回答；`cases`：沒講話、有雜音、講到一半停下來這些狀況。
   - `python test/phones.py`：打分數用的音拆得對不對、畫面的格子對不對得上。
   - `python test/get.py`：模型下載很慢、沒網路、下載到一半換語言。

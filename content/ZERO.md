@@ -42,12 +42,15 @@ D 你在哪裡、發生什麼事               對話，下面接：
   > 外語 | 中文                       對方講
   < 外語 | 要他做什麼 | 中文           他講（前面教過整句的，中文可以不寫）
   : 發生了什麼                         例如「拉麵來了」
+E 標題 | 你在哪裡、發生什麼事 | 圖 | @win | 對方是誰 | 對方的聲音      上完課多練的情境，下面一樣接 > < :
 W 外語=中文; …                      對方的話裡沒教過的詞，補中文
 + 詞 詞                            當成已經會的（人名）
 // 開頭                            註解
 ```
 
 日文漢字後面都要標讀音：`お願[ねが]いします`，詞和詞中間空一格，羅馬拼音是程式照讀音轉的。
+
+`E` 寫在整課的最後，一課兩段、一段三到四來回。換個地方、換個人，讓他用同樣幾句把別的事辦成；他要講的還是只能用這一課和更早教過的，不然 `lint` 會擋。對方講的可以比課裡難一點，但要是那種地方真的會這樣說的。出現在「練口說」和「練一輪」。
 
 ## 程式自己加的（不用寫在課文裡，在 `js/steps.js`）
 
@@ -66,10 +69,14 @@ W 外語=中文; …                      對方的話裡沒教過的詞，補�
 python tools/zero.py lint                 ✗ 要到 0
 python tools/check.py run zero            四個 AI 檢查新的句子
 python tools/check.py show zero           要是「有人說錯 0 句，還沒問完 0 句」
+python tools/tiles.py run zero            不出聲排句子：查還有哪些順序也對、多放哪幾塊
+python tools/tiles.py gate                要是 0 句沒問完
 python tools/course.py build              打包
 python tools/tts.py                       補聲音
 python tools/tts_check.py ja              聽一次有沒有念錯
 node test/ills.mjs ja                     看每一句配到哪張圖
 python tools/asr_check.py ja zero         真的聲音丟給語音辨識，再用 test/asr_zero.mjs 看判斷準不準
-python test/walk.py ja 101                扮成第一次用的人把那一課走完，看總覽圖
+python test/walk.py ja 101                扮成第一次用的人把那一課走完，看總覽圖（後面加 quiet＝不出聲）
+python test/tiles.py ja                   不出聲：每一句都排得出來、說的對錯都對
+python test/talk.py ja                    課後的情境都講得完
 ```

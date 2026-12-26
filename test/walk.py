@@ -4,7 +4,7 @@ import json, math, os, sys
 from PIL import Image
 from shot import App, OUT
 
-# 聲音放六倍快；可以只走一段：python test/walk.py all ja:101-110
+# 聲音放六倍快；可以只走一段：python test/walk.py all [quiet] ja:101-110
 FAST = "(()=>{const P=HTMLMediaElement.prototype,d=Object.getOwnPropertyDescriptor(P,'playbackRate');Object.defineProperty(P,'playbackRate',{get(){return d.get.call(this)},set(v){d.set.call(this,Math.min(16,v*6))}})})();"
 # 假的打分數：平常每個音都準；window.__pts 設成 0～1 就會有那麼準，最後一格特別差
 RATE = "window.__rate=(o,al)=>{const ph=o.phs?.[0];if(!ph||!al.length)return{};const p=window.__pts??.97,n=ph[ph.length-1][0]+1,u=Array.from({length:n},(_,k)=>{const q=ph.find(x=>x[0]===k);if(!q)return null;const v=p>.9?p:k===n-1?.1:Math.min(1,p+(k%3-1)*.15);return[v,q[1].split('|')[0],'',v]});return{pro:{i:0,u,all:p},clip:'sfx/on.mp3'}};"
@@ -35,6 +35,18 @@ def press(p, what=''):
             print('  ✗ 點不到', what, str(e)[:160].replace('\n', ' '))
 
 
+def lay(p, check=False):
+    """不出聲：照順序把一塊一塊點上去。check：接著按「對答案」"""
+    for t in p.evaluate("window.__put.filter(i=>!document.querySelector(`.tray [data-t='${i}']`))"):
+        try:
+            p.locator('.bank [data-t="%d"]' % t).tap(timeout=1500)
+        except Exception as e:
+            print('  ✗ 點不到第 %d 塊' % t, str(e)[:160].replace('\n', ' '))
+    if check:
+        p.wait_for_timeout(380)                                            # 剛換上來 0.35 秒內點的不算
+        p.locator('[data-a=check]').tap(timeout=2000)
+
+
 def walk(a, name, shots=True, miss=(), limit=140, look=None):
     """一路按最該按的那顆，直到出現結果頁。look：每換一個畫面就叫它看一次。回傳 (截圖名單, 走了幾個畫面)"""
     got, last, p = [], '', a.p
@@ -58,6 +70,11 @@ def walk(a, name, shots=True, miss=(), limit=140, look=None):
           const ok = window.__ok, o = v('.opts [data-a]').find(e => e.innerText.trim() === ok) || v('.pick [data-a]').find(e => e.dataset.a === ok || e.innerText.trim() === ok);
           if (o) { window.__hit = o; return '選 ' + ok; }
           if (v('.opts [data-a],.pick [data-a]').length) return '選項裡沒有正確答案：' + ok;
+          if (v('.bank')[0]) {                                             // 不出聲：照順序點，再按對答案
+            if (window.__put.some(i => !document.querySelector(`.tray [data-t="${i}"]`))) return '排';
+            window.__hit = v('[data-a=check]')[0];
+            return '按 對答案';
+          }
           const c = v('.foot .two [data-a=next]')[0] || v('.foot .cta')[0];      // 念完的結果：一律往下（不準的時候，亮的是「再念一次」）
           if (c) { window.__hit = c; return '按 ' + c.innerText; }
           const l = v('.lamp')[0];
@@ -66,6 +83,8 @@ def walk(a, name, shots=True, miss=(), limit=140, look=None):
         })()""")
         if '沒有正確答案' in st:
             print('  ✗', st)
+        elif st == '排':
+            lay(p)
         elif st != '等':
             press(p, st)
     print('  ✗ 走了 %d 步還沒完：%s' % (limit, last[:200]))
@@ -74,15 +93,16 @@ def walk(a, name, shots=True, miss=(), limit=140, look=None):
 
 if __name__ == '__main__' and sys.argv[1] == 'all':                       # 每一課都從頭走到尾，只看會不會卡住、有沒有錯
     sys.stdout.reconfigure(encoding='utf-8')
-    for arg in sys.argv[2:] or ['ja', 'en']:
+    quiet = 'quiet' in sys.argv
+    for arg in [x for x in sys.argv[2:] if x != 'quiet'] or ['ja', 'en']:
         lang, _, part = arg.partition(':')
         lo, _, hi = (part or '0-999').partition('-')
-        a = App(lang, ear=FAST + EAR, state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1, 'how': 1}})
+        a = App(lang, ear=FAST + EAR, state={'v': 1, 'lang': lang, 'set': {'zi': True, 'quiet': quiet}, 'seen': {'hi': 1, 'how': 1}})
         a.p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
         for no in [n for n in a.p.evaluate('kk.C().zero.map(l=>l.no)') if int(lo) <= n <= int(hi)]:
             a.p.evaluate('kk.go("lesson",{no:%d})' % no)
             _, n = walk(a, '', shots=False, limit=260)
-            print(lang, no, '畫面', n, '會講', a.p.locator('.mine .it').count(), '句', a.err[:3], flush=True)
+            print(lang, no, '不出聲' if quiet else '', '畫面', n, '會講', a.p.locator('.mine .it').count(), '句', a.err[:3], flush=True)
             a.err.clear()
         print(lang, '首頁：', a.p.evaluate("(kk.go('home'),document.querySelector('.hero h2')?.innerText)"), '｜上完', a.p.evaluate("Object.values(kk.my().lv).filter(v=>v.end).length"), '課、待複習', a.p.evaluate("Object.keys(kk.my().item).length"))
         a.close()

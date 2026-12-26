@@ -1,5 +1,5 @@
 // 場合的最後一段：跟對方真的講一次。對話怎麼走在 sim.js，這裡是畫面。他每講完一句都停住，按了對方才接著講。
-import { $, $$, C, ico, lamp, hear, speak, btns, quiet, hush, esc, urls, board, nextNo, choose, wait, taught, lineOf, noMic, micErr, modeBtn, showMode, onFlip } from './ui.js';
+import { $, $$, C, ico, lamp, hear, speak, btns, quiet, hush, esc, urls, board, nextNo, choose, wait, taught, lineOf, noMic, micErr, modeBtn, showMode, onFlip, tail } from './ui.js';
 import { st, level, save, plant, grade } from './store.js';
 import { preload, play } from './voice.js';
 import { view, go } from './nav.js';
@@ -24,8 +24,8 @@ view('sim', (root, { no }) => {
   const d = $('.talkbox', root), chat = $('.chat', d), foot = $('.foot', d), bar = $('.bar i', root), eye = $('.eye', root);
   root.classList.toggle('hide', hidden);
   eye.onclick = () => { st().set.sub = !st().set.sub; save(); const h = !st().set.sub; root.classList.toggle('hide', h); eye.setAttribute('aria-pressed', h); eye.textContent = h ? '顯示字' : '藏起字'; if (!h) peeked = true; };
-  let last = null, words = 0, turnN = 0, peeked = !hidden, cur = null;
-  const alive = () => root.isConnected, down = () => chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
+  let last = null, words = 0, taps = 0, turnN = 0, peeked = !hidden, cur = null;      // taps：用點的回了幾次
+  const alive = () => root.isConnected, down = tail(chat);
   const setFoot = h => { foot.innerHTML = h; down(); };
   const txt = x => chipsHtml(cs(x), { one: true }) + para('mean sm', x.zh);
   const add = (w, x) => {
@@ -59,6 +59,17 @@ view('sim', (root, { no }) => {
     const { alts = [], fit, as, pro, clip, may } = cur.r, c = cs(x), i = may.indexOf(x), v = verdict(lang, x, c, alts, fit && { fit: fit[i], as: as[i] }), me = pro && may[pro.i] === x ? pro : null, n = points(me), lv = v.level || +(n >= 80 && whole(x, c, me));
     return ok && !lv ? { ...v, lv: 1, n: null, clip } : { ...v, lv, n, pro: me, clip };      // 對方聽懂了，可是他講得比這一句短：不拿整句來扣他分
   };
+  // 不方便出聲：用點的選一句。回傳 { k 選了哪一種回答 }、{ a } 換成出聲；離開是 null
+  const choice = async (step, title) => {
+    setFoot(`<div class="turn"><small>${title}</small>${para('', step.want?.zh || step.t.cue || '回一句')}</div><div class="opts">${[...step.t.ans].sort(() => Math.random() - .5).map(a => `<button data-o data-a="k:${esc(a.k)}">${lineOf(a, { zh: false })}</button>`).join('')}</div>`);
+    const a = await Promise.race([choose(d), onFlip()]);
+    return a === null ? null : a === 'flip' ? { a } : { k: a.slice(2) };
+  };
+  // 選完馬上告訴他：這一句是不是他要講的
+  const told = (step, x) => {
+    const ok = !step.want || x.k === step.want.k, zh = s => esc(s.replace(/[。.]$/, ''));
+    return { q: { ok, good: ok, title: !step.want ? '這樣回可以' : ok ? '對，就是這個意思' : '意思不一樣', text: ok ? '' : `這句是「${zh(x.zh)}」，<br>要講的是「${zh(step.want.zh)}」`, again: '重選' } };
+  };
   const re = () => last ? '<button class="lk" data-a="re">再聽對方說</button>' : '', again = async () => { if (last) await speak(last[0], { v: 0, box: last[1] }); };
   const ui = {
     turn(step) { window.__turn = { id: step.t.id, want: step.want?.k }; cur = { step, hint: 0 }; bar.style.width = `${100 * turnN++ / (steps.length + 1)}%`; if (!step.line) last = null; },
@@ -79,15 +90,13 @@ view('sim', (root, { no }) => {
       showMode();
       const task = step.want?.zh || step.t.cue || '回一句', got = !cur.heard ? '' : lang === 'ja' ? romaOf(cur.heard, C().kana) : cur.heard, heard = got ? `手機聽到的是 <b>${esc(got)}</b>` : '';
       const turn = `<div class="turn${cur.heard ? ' bad' : ''}"><small>${cur.heard ? `${esc(who)}沒聽懂，再講一次` : '換你講'}</small>${para('', task)}</div>`;
-      if (quiet()) {                                                       // 不方便出聲：用點的
-        const opts = [...step.t.ans].sort(() => Math.random() - .5);
-        setFoot(`${turn}<div class="opts">${opts.map(a => `<button data-o data-a="k:${esc(a.k)}">${lineOf(a, { zh: false })}</button>`).join('')}</div>`);
-        const a = await Promise.race([choose(d), onFlip()]);
-        if (a === null) return { type: 'quit' };
-        if (a === 'flip') return ui.listen(step);
-        words++;
+      if (quiet()) {
+        const z = await choice(step, '換你，選一句');
+        if (!z) return { type: 'quit' };
+        if (z.a) return ui.listen(step);
         cur.r = null;
-        return { type: 'key', k: a.slice(2) };
+        taps++;
+        return { type: 'key', k: z.k };
       }
       const help = cur.hint ? `<div class="hintbox hl">${chipsHtml(cs(cur.ans), { mask: cur.hint >= 2 ? null : 'all' })}</div>` : '';
       setFoot(`${turn}${help}<p class="heard">${heard}</p><div class="lrow"><span>${re()}</span>${lamp('按一下，開口講')}<span>${cur.hint < 2 ? `<button class="lk" data-a="stuck">${cur.hint ? '看答案' : '提示'}</button>` : ''}</span></div>`);
@@ -107,24 +116,31 @@ view('sim', (root, { no }) => {
     heard(t, k) { cur.heard = k === 'no' ? t : ''; },
     async help(step, n, ans) { cur.hint = n; cur.ans = ans; cur.fresh = n >= 2; },
     nudge() {},
-    // 他講完：停在他那一句。再講一次，講成別的回答就換成那一句
+    // 他講完：停在他那一句。再講一次（用點的就是重選），講成別的回答就換成那一句
     async result(step, rec) {
-      const b = add('me', rec.a), o = r => ({ x: rec.a, cs: cs(rec.a), r });
+      const b = add('me', rec.a), o = r => ({ x: rec.a, cs: cs(rec.a), r }), take = a => { if (a !== rec.a) { rec.a = a; $('.txt', b).innerHTML = txt(a); } };
       if (!cur.r) speak(rec.a, { v: 0, box: b });                          // 用點的：念一次給他聽
       const more = async () => {
-        if (quiet()) { await speak(rec.a, { v: 0, box: b }); return alive() ? undefined : null; }
         for (;;) {
+          if (quiet()) {
+            const z = await choice(step, '重選一次');
+            if (!z) return null;
+            if (z.a) continue;
+            take(step.t.ans.find(a => a.k === z.k));
+            speak(rec.a, { v: 0, box: b });
+            return o(told(step, rec.a));
+          }
           setFoot(`<div class="turn"><small>再念一次</small>${para('', step.want?.zh || step.t.cue || rec.a.zh)}</div><p class="heard"></p><div class="lrow"><span>${re()}</span>${lamp('按一下，開口講')}<span><button class="lk dim" data-a="skip">跳過</button></span></div>`);
           const q = await ear(null, true);
           if (!q) return null;
           if (q.a === 're') { await again(); if (!alive()) return null; continue; }
           if (q.a) return undefined;
           const m = pick(lang, step.t, q.alts);
-          if (m && m.a !== rec.a) { rec.a = m.a; $('.txt', b).innerHTML = txt(m.a); }
+          if (m) take(m.a);
           return o(rate(rec.a, !!m));
         }
       };
-      return await stay(d, b, o(cur.r ? rate(rec.a, !rec.forced) : { said: true }), more) !== null && alive();
+      return await stay(d, b, o(cur.r ? rate(rec.a, !rec.forced) : told(step, rec.a)), more) !== null && alive();
     },
     async quiz(q, opts, info) {
       window.__info = info.o;
@@ -150,7 +166,7 @@ view('sim', (root, { no }) => {
     lv.tries = (lv.tries || 0) + 1;
     lv.end ||= Date.now();
     (lv.p ||= {}).sim = Date.now();
-    const clean = out.pass && !peeked, newly = clean && !lv.pass;           // 沒看字、沒看答案就辦成：招牌亮
+    const clean = out.pass && !peeked && !taps, newly = clean && !lv.pass;           // 沒看字、沒看答案、自己開口就辦成：招牌亮
     if (clean) lv.pass = Date.now();
     l.say.forEach((_, i) => plant(`s:${no}:${i}`));
     out.log.forEach(r => { if (r.npc) { plant(`t:${no}:${r.id}`); if (!r.ok || r.help >= 2) grade(`t:${no}:${r.id}`, 0); } });
@@ -158,19 +174,19 @@ view('sim', (root, { no }) => {
     bar.style.width = '100%';
     setFoot('<div class="stack"><button class="cta" data-a="end">講完了，看結果</button></div>');
     if (await choose(d) === null) return;
-    go('result', { no, out, words, newly, clean }, { replace: true });
+    go('result', { no, out, words, taps, newly, clean }, { replace: true });
   })();
 });
 
-view('result', (root, { no, out, words, newly, clean }) => {
+view('result', (root, { no, out, words, taps, newly, clean }) => {
   const l = C().by[no], bad = out.log.filter(r => !r.ok), t3 = three(out.log), nx = nextNo(no), who = whoOf(l), own = taught(999, l.word), dict = C().common;
   const row = x => `<div class="it hl">${chipsHtml(chips(st().lang, x, own, dict))}<div class="itb"><p>${esc(x.zh)}</p>${btns(x)}</div></div>`;
   root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('x')}</button><span></span><span class="ic"></span></div>
     <div class="res">${board(l, clean ? `lit${newly ? ' turn' : ''}` : 'half')}<h1>${clean ? '招牌亮了' : bad.length ? '講完了，有地方弄錯' : '事情辦成了'}</h1>
-    <p>${clean ? '不看字、不看答案，整件事自己講完。' : bad.length ? `有 ${bad.length} 件跟任務不一樣，看一下下面。` : words ? `你開口講了 ${words} 次。` : ''}</p></div>
+    <p>${clean ? '不看字、不看答案，整件事自己講完。' : bad.length ? `有 ${bad.length} 件跟任務不一樣，看一下下面。` : taps ? '這次是用點的。開口講、不看對方的字，招牌才會亮。' : words ? `你開口講了 ${words} 次。` : ''}</p></div>
     ${bad.length ? `<div class="card">${bad.map(r => `<p class="badl"><small>${esc(r.want || r.cue || '')}</small>${r.quiz && r.info && r.quiz !== r.info.o ? `${esc(who)}說的是「${esc(r.info.o)}」，你選了「${esc(r.quiz)}」。` : `${esc(who)}聽成「${esc(r.a?.zh?.replace(/。$/, '') || '')}」。`}</p>`).join('')}</div>` : ''}
     ${t3.length ? `<h2 class="sec">剛剛比較卡的</h2><div class="mine">${t3.map(r => row(r.right)).join('')}</div>` : ''}
-    <div class="stack" style="margin-top:24px">${clean || bad.length ? '' : `<button class="cta" data-a="hard">挑戰：把字藏起來再講一次</button>`}${bad.length ? '<button class="cta" data-a="more">再講一次</button>' : ''}${nx ? `<button class="${clean ? 'cta' : 'sub'}" data-a="next">下一個場合：${esc(C().by[nx].title)}</button>` : ''}<button class="lk" data-a="home">今天先到這裡</button></div>
+    <div class="stack" style="margin-top:24px">${clean || bad.length || taps ? '' : `<button class="cta" data-a="hard">挑戰：把字藏起來再講一次</button>`}${bad.length ? '<button class="cta" data-a="more">再講一次</button>' : ''}${nx ? `<button class="${clean || (taps && !bad.length) ? 'cta' : 'sub'}" data-a="next">下一個場合：${esc(C().by[nx].title)}</button>` : ''}<button class="lk" data-a="home">今天先到這裡</button></div>
     <details style="margin-top:14px"><summary>剛剛講了什麼</summary><div class="chat flat">${out.log.map(r => [r.npc && ['npc', r.npc], ['me', r.a], r.reply && ['npc', r.reply], r.info && ['npc', r.info]].filter(Boolean).map(([w, x]) => `<div class="bub ${w} hl">${chipsHtml(chips(st().lang, x, own, dict))}${para('mean sm', x.zh)}${btns(x)}</div>`).join('')).join('')}</div></details>`;
   if (newly) play('sfx/on.mp3').catch(() => {});
   (async () => {

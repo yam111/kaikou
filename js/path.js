@@ -1,10 +1,11 @@
 // 上課的頁面：從零開始的一課、一個場合、複習。
-import { $, C, ico, pic, board, item, esc, choose, head, state, lit, nextZero, taught, setBody, setQuiet, modeBtn } from './ui.js';
+import { $, C, ico, pic, board, item, esc, choose, head, state, lit, nextZero, taught, setBody, setQuiet, modeBtn, canHear } from './ui.js';
 import { st, my, level, save, plant, grade, due } from './store.js';
 import { view, go, back } from './nav.js';
 import { chips, zh } from './text.js';
 import { runSteps } from './lesson.js';
 import { tone } from './rate.js';
+import { mark, sum } from './tiles.js';
 import { ill, illOf, sceneOf } from './ill.js';
 import { zeroSteps, zeroSents, frameSteps, hearSteps, reviewStep, oldZero, oldSay, checkSteps, partsOf, whoOf, hearOf } from './steps.js';
 
@@ -12,21 +13,22 @@ const L = () => st().lang, NAME = () => L() === 'ja' ? '日文' : '英文';
 const page = (tag, mid, foot) => `<div class="scr in"><div class="tag">${tag}</div><div class="mid">${mid}</div><div class="foot">${foot}</div></div>`;
 const top = right => `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><span class="sp"></span>${right}</div>`;
 const X = top('<span class="ic"></span>'), X0 = () => top(modeBtn());      // X0：還沒開始上的封面，先選要不要出聲
-// 每一句念得多準、平均多準
-const pt = n => n === undefined ? '' : `<small class="pt ${tone(n)}">準確度 ${n}%</small>`, mean = m => m.size ? `，平均準確度 ${Math.round([...m.values()].reduce((a, b) => a + b, 0) / m.size)}%` : '';
+// 每一句念得多準（不出聲的：排得怎樣）、整課的總結。c：runSteps 記的 pts、tl
+const pt = (c, x) => { const n = c.pts?.get(x.t); return n === undefined ? mark(c.tl?.get(x.t)) : `<small class="pt ${tone(n)}">準確度 ${n}%</small>`; };
+const total = (c, S) => c.pts?.size ? `平均準確度 ${Math.round([...c.pts.values()].reduce((a, b) => a + b, 0) / c.pts.size)}%` : c.tl ? sum(c.tl, S) : '', mean = (c, S) => total(c, S) && `，${total(c, S)}`;
 // 到期該複習的（課文改過、找不到的跳過）
 export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : d.by[no]; }); }
 
 // ---------- 從零開始：一課 ----------
 view('lesson', (root, { no }) => {
   const l = C().zby[no], lv = level(no), n = no - 100, own = taught(no);
-  let pts = new Map();                                                   // 這次每一句念得多準
-  const sayBtn = x => { const cs = chips(L(), x, own, C().dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, no }), 'tiny'), pt(pts.get(x.t))); };
+  let res = {};                                                          // 這次每一句念得多準、排得怎樣
+  const sayBtn = x => { const cs = chips(L(), x, own, C().dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, no }), 'tiny'), pt(res, x)); };
   (async () => {
     root.classList.add('full', 'ls');
     const mid = lv.at > 1 && !lv.end, newbie = !Object.keys(my().item).length, lk = (a, t) => `<button class="lk" data-a="${a}">${t}</button>`;
     let warm = mid ? [] : oldZero(no, dueItems());                         // 開頭先講幾句之前學的
-    root.innerHTML = X0() + page(`第 ${n} 課`, `${ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(l.title)}</h1><p class="can"><small>上完這課，你會用${NAME()}講</small>${zh(`「${l.can}」`)}</p>${warm.length ? `<p class="note">開頭先講 ${warm.length} 句之前學的，比較不會忘。</p>` : ''}`,
+    root.innerHTML = X0() + page(`第 ${n} 課`, `${ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(l.title)}</h1><p class="can"><small>上完這課，你會用${NAME()}講</small>${zh(`「${l.can}」`)}</p>${warm.length ? `<p class="note">開頭先複習 ${warm.length} 句之前學的，比較不會忘。</p>` : ''}`,
       `<div class="stack"><button class="cta" data-a="go">${mid ? '接著上次上' : lv.end ? '再上一次' : '開始'}</button>${mid ? lk('top', '從頭上') : (warm.length ? lk('new', '不複習，直接上新的') : '') + (lv.end ? '' : newbie ? lk('check', '會一些了？先考一考') : lk('test', '這課我會了，考考我就好'))}</div>`);
     const a = await choose(root);
     if (a === null) return;
@@ -35,7 +37,7 @@ view('lesson', (root, { no }) => {
     if (a === 'check') return go('check', {}, { replace: true });
     if (a === 'new') warm = [];
     if (!st().seen.how) {                                                  // 第一次：先講清楚怎麼上課
-      root.innerHTML = X0() + page('怎麼上課', `<ul class="how"><li>${pic('ear')}<span><b>先聽</b>一次只教一個詞，聲音開大一點</span></li><li>${pic('microphone')}<span><b>按麥克風，跟著念</b>念完馬上看到準不準、哪個音要改</span></li><li>${pic('puzzle-piece')}<span><b>拼起來，就是一句話</b>換掉一個詞，又是新的一句</span></li></ul><p class="note">每一步都會停著等你，按了才往下。<br>不方便出聲，隨時按右上角就能換。</p>`,
+      root.innerHTML = X0() + page('怎麼上課', `<ul class="how"><li>${pic('ear')}<span><b>先聽</b>一次只教一個詞，聲音開大一點</span></li><li>${pic('microphone')}<span><b>按麥克風，跟著念</b>念完馬上看到準不準、哪個音要改</span></li><li>${pic('puzzle-piece')}<span><b>拼起來，就是一句話</b>換掉一個詞，又是新的一句</span></li></ul><p class="note">每一步都會停著等你，按了才往下。<br>不方便出聲，按右上角就換成用點的。</p>`,
         `<div class="stack"><button class="cta" data-a="ok">知道了</button><button class="lk" data-a="quiet">現在不方便出聲</button></div>`);
       const b = await choose(root);
       if (b === null) return;
@@ -48,18 +50,23 @@ view('lesson', (root, { no }) => {
       at: i => { if (!lv.end && i > warm.length) { lv.at = i - warm.length; save(); } },
       done: (s, r) => { if (s.rid && !s.redo && s.k === 'recall' && (s.old || my().item[s.rid])) grade(s.rid, r === 'ok' ? 2 : 0); } };
     if (await runSteps(root, [...warm, ...steps], c) === null) return;
-    pts = c.pts;
+    res = c;
     finish();
   })();
 
   function finish(skip) {
     lv.end ||= Date.now();
     delete lv.at;
-    zeroSents(l).forEach((x, i) => { const id = `z:${no}:${i}`; plant(id); if (pts.has(x.t)) my().item[id].p = pts.get(x.t); });
+    zeroSents(l).forEach((x, i) => {
+      const id = `z:${no}:${i}`;
+      plant(id);
+      const it = my().item[id];
+      if (res.pts?.has(x.t)) { it.p = res.pts.get(x.t); delete it.q; } else if (res.tl?.has(x.t) && it.p === undefined) it.q = 1;      // q：排過、還沒開口念過，「練口說」那邊會叫他補念
+    });
     save();
     setBody();
     const nx = nextZero(), S0 = [...new Map(zeroSents(l).map(s => [s.t, s])).values()], top = S0.reduce((a, b) => b.t.length > a.t.length ? b : a), S = [top, ...S0.filter(s => s !== top)];      // 最完整的那句放最上面
-    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${skip ? '這課過關' : `第 ${n} 課上完了`}</h1><p>你現在會講這 ${S.length} 句${NAME()}${mean(pts)}</p></div><div class="mine">${S.map(sayBtn).join('')}</div>
+    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${skip ? '這課過關' : `第 ${n} 課上完了`}</h1><p>${res.tl?.size && !res.pts.size ? `這 ${S.length} 句${NAME()}排得出來了${mean(res, S)}${canHear() ? '<br>能出聲的時候，到「練口說」補念，看準不準' : ''}` : `你現在會講這 ${S.length} 句${NAME()}${mean(res)}`}</p></div><div class="mine">${S.map(sayBtn).join('')}</div>
       <div class="foot stick"><div class="stack">${l.more?.length ? `<button class="cta" data-a="more">再練 ${l.more.length} 個情境，多開口幾次</button>` : ''}<button class="${l.more?.length ? 'sub' : 'cta'}" data-a="next">${nx ? `下一課：${esc(nx.title)}` : '去看真的會遇到的場合'}</button><button class="lk" data-a="home">今天先到這裡</button></div></div></div>`;
     choose(root).then(a => { if (a === 'more') go('more', { no }, { replace: true }); else if (a === 'next' && nx) go('lesson', { no: nx.no }, { replace: true }); else if (a) go('home'); });
   }
@@ -69,7 +76,7 @@ view('lesson', (root, { no }) => {
     let bad = 0;
     const c = { own, dict: C().dict, no, done: (s, r) => { if (r === 'miss') bad++; } };
     if (await runSteps(root, S, c) === null) return;
-    pts = c.pts;
+    res = c;
     if (!bad) return finish(true);
     root.innerHTML = X + page('考完了', `<h1 class="big">有 ${Math.min(bad, 3)} 句還不熟</h1><p class="say">從頭上一次，大概五分鐘就熟了。</p>`, `<div class="stack"><button class="cta" data-a="go">從頭上這課</button><button class="lk" data-a="skip">還是要跳過</button></div>`);
     const a = await choose(root);
@@ -85,7 +92,7 @@ view('check', root => {
   if (!S.length) { setTimeout(() => go('home')); return; }                // 全部都會了：這一頁還在畫，等畫完再換
   (async () => {
     root.classList.add('full', 'ls');
-    root.innerHTML = X0() + page('先考一考', `${ill('point')}<h1 class="big">會的就不用再上</h1><p class="say">一課考一句。看中文，用${NAME()}講出來。<br>會的那課直接打勾，不會的留著慢慢上。</p><p class="note">連續三句不會就停，隨時可以按左上角離開。</p>`, `<div class="stack"><button class="cta" data-a="go">開始</button><button class="lk" data-a="no">不考了，從第 ${S[0].no - 100} 課開始上</button></div>`);
+    root.innerHTML = X0() + page('先考一考', `${ill('point')}<h1 class="big">會的就不用再上</h1><p class="say">一課考一句。看中文，用${NAME()}講出來（不出聲就用排的）。<br>會的那課直接打勾，不會的留著慢慢上。</p><p class="note">連續三句不會就停，隨時可以按左上角離開。</p>`, `<div class="stack"><button class="cta" data-a="go">開始</button><button class="lk" data-a="no">不考了，從第 ${S[0].no - 100} 課開始上</button></div>`);
     const a = await choose(root);
     if (a === null) return;
     if (a === 'no') return go('lesson', { no: S[0].no }, { replace: true });
@@ -134,7 +141,7 @@ view('part', (root, { no, p, more }) => {
     let warm = k === 0 && !more ? oldSay(no, dueItems()) : [];
     if (!more) {
       const x = sk?.s[0], im = x && ill(illOf(L(), chips(L(), x, c.own, c.dict), { t: x.t, noun: true }));
-      root.innerHTML = X0() + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `${im || ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>${warm.length ? `<p class="note">開頭先講 ${warm.length} 句別的場合學的，比較不會忘。</p>` : ''}`, `<div class="stack"><button class="cta" data-a="go">開始</button>${warm.length ? '<button class="lk" data-a="new">不複習，直接上新的</button>' : ''}</div>`);
+      root.innerHTML = X0() + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `${im || ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>${warm.length ? `<p class="note">開頭先複習 ${warm.length} 句別的場合學的，比較不會忘。</p>` : ''}`, `<div class="stack"><button class="cta" data-a="go">開始</button>${warm.length ? '<button class="lk" data-a="new">不複習，直接上新的</button>' : ''}</div>`);
       const a = await choose(root);
       if (a === null) return;
       if (a === 'new') warm = [];
@@ -145,8 +152,8 @@ view('part', (root, { no, p, more }) => {
     if (k >= 0) plant(`s:${no}:${k}`);
     save();
     const S = k < 0 ? [] : [...new Map(steps.filter(s => s.rid).map(s => [s.t, s])).values()], left = k < 0 || more ? 0 : Math.max(0, sk.s.length - 5);
-    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${hearOf(l)}說的話聽得懂了` : '這幾句會講了'}</h1>${c.pts.size ? `<p>${mean(c.pts).slice(1)}</p>` : ''}</div>
-      <div class="mine">${S.map(x => { const cs = chips(L(), x, c.own, c.dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, noun: true }), 'tiny'), pt(c.pts.get(x.t)), x.id); }).join('')}</div>
+    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${hearOf(l)}說的話聽得懂了` : '這幾句會講了'}</h1>${total(c, S) ? `<p>${total(c, S)}</p>` : ''}</div>
+      <div class="mine">${S.map(x => { const cs = chips(L(), x, c.own, c.dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, noun: true }), 'tiny'), pt(c, x), x.id); }).join('')}</div>
       <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">接著上：${esc(nx.title)}</button>` : ''}${left ? `<button class="sub" data-a="more">再多學 ${left} 句</button>` : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     const a = await choose(root);
     if (a === 'next') go(nx.id === 'sim' ? 'sim' : 'part', { no, p: nx.id }, { replace: true });

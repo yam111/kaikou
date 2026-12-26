@@ -3,6 +3,7 @@ import glob, hashlib, json, os, re, subprocess, sys
 import course as C
 import extra
 import pics
+import tiles
 import zero
 
 # 聲音：代號 → (edge-tts 聲音, 音高, 語速)
@@ -106,6 +107,7 @@ def main():
                 x['r'], x['a'] = C.romaji(x['t']), [au(x, 'f')]
                 x['v'] = [{'t': t, 'zh': zh, 'r': C.romaji(t), 'a': [au({'t': t}, 'm')]} for t, zh in x['v']]
             out['kana'] = {x['c']: {'r': x['r'], 'a': au({'t': x['c'], **x}, 'f', -10)} for x in extra.kana()}
+        out['tiles'] = tiles.pack(lang)                                  # 不出聲排句子：每一句還有哪些排法也對、多放哪幾塊用不到的
         kk = os.path.join(C.ROOT, 'tools', 'kk.json')
         if lang == 'en' and os.path.exists(kk):
             out['kk'] = json.load(open(kk, encoding='utf-8'))

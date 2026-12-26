@@ -1,8 +1,10 @@
 # 每一課、每個場合的每一個畫面，在各種手機大小都裝得下：東西不能被切掉、被底下的按鈕蓋到、掉到畫面外面。
 #   python test/fit.py ja:101-110 [ja:s1-10 ja:m101-120 ja:q …]     從零開始的課；s＝場合裡教句子和聽力的段落；m＝課後多練的情境；q＝練一輪（快問快答）
+#   最前面加 quiet＝不出聲（用點的把句子排出來）
 #   裝不下的截圖成 fit_*.png
 #   裝不下、可是有「往下滑，還有」的提示可以捲：只數有幾個，不算錯。超出 6 以內只是下緣的留白
 import collections, sys
+QUIET = sys.argv[1:2] == ['quiet'] and sys.argv.pop(1)
 from shot import App, OUT
 from walk import EAR, FAST, RATE, walk
 sys.stdout.reconfigure(encoding='utf-8')
@@ -14,13 +16,16 @@ LOOK = """() => new Promise(ok => requestAnimationFrame(() => requestAnimationFr
   const R = e => e.getBoundingClientRect(), m = d.querySelector('.mid,.chat'), f = d.querySelector('.foot'), out = [], chat = m.classList.contains('chat');
   const over = Math.round(m.scrollHeight - m.clientHeight), more = d.classList.contains('more');
   if (!chat && over > 6) out.push([more ? '要捲' : '切掉', over]);
-  if (chat && m.clientHeight < 90) out.push(['對話只剩', Math.round(m.clientHeight)]);
+  if (chat && m.clientHeight < (!d.querySelector('.bank') ? 90 : innerHeight < 500 ? 20 : 70)) out.push(['對話只剩', Math.round(m.clientHeight)]);      // 用點的排句子：看得到對方說的那一行就好（可以捲，也有「再聽」）；很小很矮的留給可以點的
   if (R(f).bottom > innerHeight + 1) out.push(['底部掉出畫面', Math.round(R(f).bottom - innerHeight)]);
   if (R(f).top < R(m).bottom - 1) out.push(['底部蓋到中間', Math.round(R(m).bottom - R(f).top)]);
   const wide = [...d.querySelectorAll('.mid *,.foot *')].find(e => { const r = R(e); return r.width && (r.right > innerWidth + 1 || r.left < -1); });
   if (wide) out.push(['左右超出', wide.className || wide.tagName]);
-  const cut = [...d.querySelectorAll('.gc,.kc,.cp,.cta,.sub,.opts button,.hb button')].find(e => e.offsetParent && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1));
+  const cut = [...d.querySelectorAll('.gc,.kc,.cp,.cta,.sub,.opts button,.hb button,.tl')].find(e => e.offsetParent && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1));
   if (cut) out.push(['格子裝不下字', cut.innerText.replace(/\\s+/g, ' ')]);
+  const low = [...d.querySelectorAll('.foot .tl,.foot [data-a]')].find(e => e.offsetParent && (R(e).bottom > innerHeight + 1 || R(e).height < 38));
+  if (low) out.push(['按不到', low.innerText.replace(/\\s+/g, ' ')]);
+  if (d.querySelector('.tray') && !chat && m.clientHeight < 40) out.push(['中文看不到', Math.round(m.clientHeight)]);
   ok([d.querySelector('.tag').innerText.replace(/\\s+/g, ' '), d.className.replace('scr in', '').trim(), out]);
 })))"""
 
@@ -31,7 +36,7 @@ def main():
         lang, _, part = arg.partition(':')
         sc, how = part.startswith('s'), part[0] if part[0] in 'smq' else ''
         lo, _, hi = (part.lstrip('smq') or '101-105').partition('-')          # q 沒寫就練 5 輪
-        a = App(lang, ear=FAST + EAR + RATE, state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}, **({lang: {'lv': {str(n): {'end': 1} for n in range(101, 121)}, 'item': {}, 'mine': []}} if how in ('m', 'q') else {})})
+        a = App(lang, ear=FAST + EAR + RATE, state={'v': 1, 'lang': lang, 'set': {'zi': True, 'quiet': bool(QUIET)}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}, **({lang: {'lv': {str(n): {'end': 1} for n in range(101, 121)}, 'item': {}, 'mine': []}} if how in ('m', 'q') else {})})
         p, at = a.p, ['']
         p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
 

@@ -4,6 +4,7 @@ import json, os, re, sys, time
 import shot
 from shot import App
 from hear import MIC
+from walk import lay
 
 RATE = [0]                                                                # 一秒給幾 MB，0＝不限
 GOT = []                                                                  # 伺服器給過哪幾塊
@@ -60,10 +61,14 @@ def to_say(a, no=101, sel='.lamp'):
         a.p.evaluate("kk.go('lesson',{no:%d})" % no)
     for _ in range(80):
         a.p.wait_for_timeout(300)
-        if a.p.evaluate("""sel => { const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent && !e.disabled), l = v(sel)[0];
+        got = a.p.evaluate("""sel => { const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent && !e.disabled), l = v(sel)[0];
           if (l && !l.classList.contains('rest')) return true;
+          if (v('.bank')[0]) return '排';
           const o = v('.opts [data-a],.pick [data-a]').find(e => e.dataset.a === window.__ok || e.innerText.trim() === window.__ok), c = o || v('.foot .cta')[0];
-          c?.click(); return false; }""", sel):
+          c?.click(); return false; }""", sel)
+        if got == '排':
+            lay(a.p, True)
+        elif got:
             return True
     return False
 
@@ -161,7 +166,7 @@ def main():
         a.shot('get_5')
     a.p.locator('[data-a=nomic]').click()
     a.p.wait_for_timeout(1200)
-    ok('先不用麥克風：改成自己對答案', a.p.locator('[data-a=said]').count() > 0)
+    ok('先不用麥克風：改成看著念、再用點的', a.p.locator('[data-a=said]').count() > 0)
     a.c.unroute('**/ear/*.bin')
     a.p.evaluate("dispatchEvent(new Event('online'))")                     # 網路回來了
     ready(a, 60)

@@ -219,6 +219,16 @@ export function earBar() {
   return b && !st().set.quiet ? b : '';
 }
 onEar(() => { const b = $('.earbar'); if (b) { const h = earBar(); b.hidden = !h; b.innerHTML = h; } });
+// ---- 對話 ----
+// 對話停在最後一句：底下的東西變高（排句子的塊、提示），對話就變矮，要再捲一次，不然對方說的話會被切掉一截。他自己往上滑去看前面的，就不拉他回來
+export function tail(chat) {
+  let hold = false;
+  const down = () => { hold = false; chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); };
+  for (const e of ['touchmove', 'wheel']) chat.addEventListener(e, () => { hold = true; }, { passive: true });
+  new ResizeObserver(() => hold || down()).observe(chat);
+  return down;
+}
+
 // ---- 出聲／不出聲 ----
 // 上課畫面右上角那顆：按一下就換，正在等他念的那一步馬上跟著換，不用跑去設定。換過就記住，下次打開還是一樣。
 // 「先不用麥克風」（mute）只管這一次：語音辨識下載好了、他自己按回「出聲」、或下次打開「開口」，就會再用麥克風
@@ -231,7 +241,7 @@ export const modeBtn = () => canHear() ? `<button class="mode" data-mode aria-pr
 export const showMode = () => $$('[data-mode]').forEach(b => { b.innerHTML = face(); b.setAttribute('aria-pressed', quiet()); });
 export function setQuiet(q) { st().set.quiet = q; mute = false; save(); if (!q) warm(st().lang); showMode(); flipped?.('flip'); }
 export const onFlip = () => new Promise(r => { flipped = r; });            // 等他按那一顆
-document.addEventListener('click', e => { if (!e.target.closest('[data-mode]')) return; setQuiet(!quiet()); toast(quiet() ? '不出聲：在心裡念就好。要出聲再按一次' : '出聲：按麥克風，開口講', true); });
+document.addEventListener('click', e => { if (!e.target.closest('[data-mode]')) return; setQuiet(!quiet()); toast(quiet() ? '不出聲：改成用點的排句子。要出聲再按一次' : '出聲：按麥克風，開口講', true); });
 const NOMIC = '<button class="lk in" data-a="nomic">先不用麥克風，繼續上課</button>';
 export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.some ? '有聽到聲音，可是聽不出來是什麼，靠近一點再講一次' : '沒聽到聲音，靠近一點再講一次';
 let L = null, waiting = null;

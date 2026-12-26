@@ -23,7 +23,7 @@ class Bad(Exception):
 
 
 def beats(tok):
-    """一塊日文念起來一拍一拍：[[羅馬拼音, 幾拍]]。畫面上跟著聲音一拍一拍亮。"""
+    """一塊日文念起來一拍一拍：[[羅馬拼音, 幾拍, 假名]]。畫面上跟著聲音一拍一拍亮；不出聲的時候一個音一塊拿來排。"""
     core = C.PUNC.sub('', re.sub(r'[<>]', '', tok)) if '[' not in tok else re.sub(r'[<>、。，．！？!?…「」]', '', tok)
     segs, i = [], 0
     for m in C.RUBY.finditer(core):
@@ -33,34 +33,39 @@ def beats(tok):
         i = m.end()
     if i < len(core):
         segs.append(core[i:])
+    show = list(segs)                                                      # 寫出來的樣子（は），念的是 わ
     if len(segs) == 1:
         segs = [SAY.get(segs[0], segs[0])]
     elif len(segs) > 1 and segs[-1] == 'は':
         segs[-1] = 'わ'
-    out, hold = [], False
-    for s in segs:
+    out, hold = [], ''
+    for s, z in zip(segs, show):
         k, i, first = C.hira(s), 0, True
         while i < len(k):
             u = k[i:i + 2] if len(k[i:i + 2]) == 2 and k[i:i + 2] in C.ROMA else k[i]
+            w = z[i:i + len(u)]
             i += len(u)
             if u == 'っ':
-                hold = True
+                hold = w
                 continue
             if u == 'ー':
                 if out:
                     out[-1][0] = out[-1][0][:-1] + {'a': 'ā', 'i': 'ī', 'u': 'ū', 'e': 'ē', 'o': 'ō'}.get(out[-1][0][-1], out[-1][0][-1])
                     out[-1][1] += 1
+                    out[-1][2] += w
                 continue
             r = C.romaji_part(u)
             if hold and out:
                 out[-1][0] += 't' if r.startswith('ch') else r[:1]
                 out[-1][1] += 1
-            hold = False
+                out[-1][2] += hold
+            hold = ''
             if not first and out and ((u == 'う' and out[-1][0][-1] in 'ou') or (u == 'お' and out[-1][0][-1] == 'o') or (u == 'あ' and out[-1][0][-1] == 'a')):
                 out[-1][0] = out[-1][0][:-1] + {'o': 'ō', 'u': 'ū', 'a': 'ā'}[out[-1][0][-1]]
                 out[-1][1] += 1
+                out[-1][2] += w
                 continue
-            out.append([r, 1])
+            out.append([r, 1, w])
             first = False
     return out
 

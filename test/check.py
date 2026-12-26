@@ -1,7 +1,7 @@
 # 課程安排：開頭先講舊的、上到一半先休息再接著上、先考一考。用法：python test/check.py ja|en（截圖拼成 check_ja.png）
 import sys
 from shot import App
-from walk import EAR, FAST, RATE, sheet
+from walk import EAR, FAST, RATE, lay, sheet
 sys.stdout.reconfigure(encoding='utf-8')
 lang, got, bad = sys.argv[1], [], 0
 
@@ -97,9 +97,9 @@ a = app(18, quiet=True)
 p = a.p
 ok('剩兩課就不用考了', p.locator('[data-check]').count() == 0)
 p.evaluate('kk.go("check")'); p.wait_for_timeout(500)
-a.tap('.foot .cta', 500); a.tap('[data-a=said]', 600)
-shot(a, '不出聲')
-a.tap('[data-a=yes]', 600); a.tap('[data-a=said]', 600); a.tap('[data-a=yes]', 800)
+a.tap('.foot .cta', 500); shot(a, '不出聲')
+lay(p, True); p.wait_for_timeout(600); a.tap('.foot .cta', 600)
+lay(p, True); p.wait_for_timeout(600); a.tap('.foot .cta', 800)
 shot(a, '全會')
 ok('全部都會：%s' % text(p, '.res p'), len(ends(p)) == 20 and '場合' in text(p, '.foot .cta'))
 a.tap('.foot .cta', 700)

@@ -1,6 +1,6 @@
 # 一個場合從頭到尾：三個句型 → 聽懂對方 → 真的講一次 → 結果，再看複習、查句子。
 #   python test/flow.py ja 11 [quiet|wrong]     每個畫面截圖，拼成總覽圖
-#   python test/flow.py all ja:1-10             只看會不會卡住、有沒有錯（聲音六倍快）
+#   python test/flow.py all [quiet] ja:1-10     只看會不會卡住、有沒有錯（聲音六倍快）
 import json, sys
 from shot import App
 from walk import EAR, FAST, RATE, press, sheet, walk
@@ -78,14 +78,15 @@ def app(lang, mode='', fast=False):
 
 def main():
     if sys.argv[1] == 'all':
-        for arg in sys.argv[2:] or ['ja', 'en']:
+        mode = 'quiet' if 'quiet' in sys.argv else ''
+        for arg in [x for x in sys.argv[2:] if x != 'quiet'] or ['ja', 'en']:
             lang, _, part = arg.partition(':')
             lo, _, hi = (part or '0-99').partition('-')
-            a = app(lang, fast=True)
+            a = app(lang, mode, fast=True)
             for l in a.data['levels']:
                 if int(lo) <= l['no'] <= int(hi):
-                    r = scene(a, l['no'], shots=False)[1]
-                    print(lang, l['no'], l['title'], '｜', r or '✗ 沒走到結果頁', a.err[:3] or '', flush=True)
+                    r = scene(a, l['no'], shots=False, mode=mode)[1]
+                    print(lang, l['no'], '不出聲' if mode else '', l['title'], '｜', r or '✗ 沒走到結果頁', a.err[:3] or '', flush=True)
                     a.err.clear()
             a.close()
     else:

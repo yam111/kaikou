@@ -360,6 +360,40 @@ h1.big{font-size:31px;line-height:1.35;text-wrap:balance}
 .chat.flat{overflow:visible}.chat.flat>:first-child{margin-top:0}
 .badl{font-size:17px;line-height:1.6}.badl small{display:block;color:var(--dim);font-size:14.5px}.badl+.badl{margin-top:12px}
 
+/* 不出聲：把句子一塊一塊排出來（tiles.js）。上面虛線框是他排的，下面是可以點的 */
+.tray{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:8px 7px;width:100%;flex:none;min-height:70px;padding:9px 8px;border:1.5px dashed #45556f;border-radius:18px;background:#ffffff05}
+.tray p{color:var(--dim);font-size:16px}
+.bank{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 8px;width:100%}
+.tl{min-width:48px;min-height:50px;padding:6px 12px 7px;border-radius:13px;background:var(--plate);border:1.5px solid var(--edge);text-align:center;touch-action:manipulation}
+.tl .fo{display:block;font:600 19px/1.4 var(--fo);white-space:nowrap}.tl .ro{display:block;font:500 13.5px/1.25 var(--fo);font-style:normal;color:#b3bccb;white-space:nowrap}.tl rt{font-size:.52em;color:var(--dim)}
+.tl u{text-decoration:none}
+.tl:active{background:var(--edge)}
+.tl.gone{opacity:.16;pointer-events:none}.slim .bank .tl.gone{display:none}      /* 用掉的留著空位，才不會越點越跑；裝不下的時候（fit.js、小手機）才不留 */
+.tray .tl{background:#37331f;border-color:#6b5a35}
+.tray .tl.bad{background:#3a2723;border-color:#ff9f85}
+.tray .at{width:3px;height:34px;border-radius:2px;background:var(--lamp);animation:blink 1s steps(2,jump-none) infinite}      /* 下一塊會補在這裡 */
+@keyframes blink{from{opacity:1}to{opacity:.25}}
+.cta:disabled{background:var(--plate);color:var(--faint);box-shadow:none}
+.lrow>.cta{width:auto;min-width:min(44vw,190px);min-height:54px}
+.lay .foot,.talkbox .foot:has(.bank){gap:9px}
+.turn.sp{display:flex;align-items:center;gap:10px;padding-right:10px}.turn.sp>div{flex:1;min-width:0}.turn.sp~.heard{display:none}.turn.sp.bad small{font-size:15.5px;line-height:1.45}
+.turn .re{flex:none;display:grid;justify-items:center;align-content:center;gap:1px;min-width:54px;min-height:50px;border-radius:13px;background:var(--edge);font-size:13px;font-weight:600}.turn .re svg{width:20px;height:20px;color:var(--lamp)}
+@media (min-height:701px){.lay .tray{min-height:max(70px,var(--th,0px))}}@media (min-height:741px){.talkbox .tray{min-height:max(70px,var(--th,0px))}}
+@media (max-height:800px){.talkbox .tray{min-height:58px;padding:6px}.talkbox .tl{min-height:44px;padding:3px 9px 4px;border-radius:11px}.talkbox .tl .fo{font-size:17px;line-height:1.35}.talkbox .tl .ro{font-size:12.5px;line-height:1.2}.talkbox .bank{gap:7px 6px}}
+@media (max-height:600px){
+  .lay .mid .ill{display:none}.lay .mid{min-height:44px}.bank .tl.gone{display:none}
+  .tray,.talkbox .tray{min-height:48px;padding:3px 5px;gap:5px}.bank,.talkbox .bank{gap:5px}
+  .tl,.talkbox .tl{min-height:40px;min-width:40px;padding:2px 8px 3px;border-radius:10px}.tl .fo,.talkbox .tl .fo{font-size:16px;line-height:1.3}.tl .ro,.talkbox .tl .ro{font-size:12px;line-height:1.15}
+  .lay .heard:empty{display:none}.lay .foot,.talkbox .foot:has(.bank){gap:6px}.lrow>.cta{min-height:46px;font-size:17px}
+  .turn.sp{padding:6px 8px 6px 12px}.turn.sp p{font-size:16.5px;line-height:1.35}.turn .re{min-height:42px}
+}
+@media (max-height:600px){.talkbox:has(.bank)>.tag,.wave+.note:has(+.lk){display:none}.wave+.lk{margin-top:-8px}}
+@media (max-height:500px){.scr:has(.bank)>.tag,.turn.sp:not(.bad) small{display:none}.scr:has(.bank)>.foot{padding-top:3px;gap:5px}.lrow>.cta{min-height:42px}}
+.lay .heard,.talkbox .foot:has(.bank) .heard{min-height:25px;font-size:16px;padding-bottom:0}
+.lay .mid .cp{display:flex;align-items:center;gap:10px;padding:5px 13px}.lay .mid .cp .fo{font-size:19px}.lay .mid .cp em{margin:0;font-size:16px}      /* 新的那個詞，一行寫完 */
+.see{font:600 25px/1.6 var(--fo)}.see+.bt{margin-top:0;font-size:18px;color:#b3bccb}
+.wave~.lk{color:var(--text)}
+
 /* 上完了 */
 .res .kou{width:54px;height:54px;border-width:11px;border-radius:14px;margin-top:10px}
 .mine{display:grid;margin-top:12px}
@@ -457,6 +491,7 @@ u{text-decoration:none}
 .tight .gc{min-height:0;padding:6px 4px}.tight .gc b{font-size:19px;line-height:1.4}.tight .gc i{font-size:13.5px}.tight .gc em{font-size:14.5px;line-height:1.4}
 .tight .one{line-height:1.35}.tight .big .cp{padding:5px 11px 6px}.tight .big .cp .fo{font-size:21px;line-height:1.55}.tight .big .cp em{font-size:14px;line-height:1.35}
 .tight .hb button{min-height:42px}.tight h1.big{font-size:26px}
+.tight .tl{min-height:44px;min-width:44px;padding:3px 9px 4px;border-radius:11px}.tight .tl .fo{font-size:17px;line-height:1.35}.tight .tl .ro{font-size:12.5px;line-height:1.2}.tight .tray{padding:6px;gap:6px 5px;min-height:58px}.tight .bank{gap:7px 6px}.tight.lay .foot{gap:7px;padding-top:4px}
 .tight.list h1{display:none}.tight.list .it{padding:4px 0}.tight.list .it .ln .fo{font-size:17px;line-height:1.4}.tight.list .ro{font-size:13.5px;line-height:1.35}.tight.list .zh{font-size:15px;line-height:1.4;margin:0}.tight.list .ill.tiny{width:76px;height:58px}
 .more .mid{-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),#0000 calc(100% - 14px));mask-image:linear-gradient(#000 calc(100% - 64px),#0000 calc(100% - 14px))}
 .more .foot{position:relative}.more .foot::before{content:"往下滑，還有";position:absolute;left:0;right:0;bottom:calc(100% - 4px);text-align:center;font-size:14px;font-weight:600;line-height:1.4;color:var(--lamp);pointer-events:none}

@@ -90,7 +90,7 @@ function settings() {
   const s = st().set, ja = st().lang === 'ja';
   const row = (k, t, sub) => `<button class="set" role="switch" aria-checked="${k === 'kana' ? kanaOn() : !!s[k]}" data-k="${k}"><span>${t}<small>${sub}</small></span><i class="tg"></i></button>`;
   sheet(`<h2>設定</h2>
-    ${row('quiet', '現在不方便出聲', canHear() ? '在心裡念，自己對答案。上課的時候按右上角就能換' :'這個瀏覽器不能聽你講話，只能用這個方式')}
+    ${row('quiet', '現在不方便出聲', canHear() ? '用點的把句子排出來，馬上知道對不對。上課的時候按右上角就能換' :'這個瀏覽器不能聽你講話，只能用這個方式')}
     ${row('hands', '麥克風自動打開', '不用每次都按，示範念完就換你講')}
     ${ja ? row('zi', '上課順便認字', '每課認幾個剛剛講過的字') + row('roma', '顯示羅馬拼音', '日文下面的英文字母。會看假名之後可以關掉') + row('kana', '漢字上面標假名', s.kana === 'auto' ? '上完第 10 課會自己打開' : '關掉可以逼自己認漢字的念法') : ''}
     ${row('sub', '對話時顯示文字', '在各個場合練習時，把對方說的話寫出來')}
