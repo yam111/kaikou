@@ -48,6 +48,10 @@ window.AudioContext = class {
 """
 
 
+# 等語音模型載入好。載入失敗（記憶體不夠之類）就再試，三次都不行才停，並說出原因
+READY = """import('./js/ear.js').then(E => new Promise((r, no) => { let n = 0, was = ''; const f = () => { const s = E.EAR.s; if (s === 'ok') r(); else if (s === 'bad' && was !== 'bad') { if (++n > 3) no(new Error('語音模型載入失敗：' + E.EAR.why)); else setTimeout(() => E.warm(E.EAR.lang), 6000); } was = s; }; E.onEar(f); f(); }))"""
+
+
 def pcm(lang, h):
     b = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/%s/%s.mp3' % (lang, h), '-f', 's16le', '-ac', '1', '-ar', '48000', '-'], capture_output=True).stdout
     return base64.b64encode(b).decode()
@@ -128,7 +132,7 @@ def scenes(lang, part):
     d = data(lang)
     a = App(lang, ear=FAST + MIC + saying(lang, d), state={'v': 1, 'lang': lang, 'seen': {'hi': 1, 'how': 1}})
     a.lang, a.data = lang, d
-    a.p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
+    a.p.evaluate(READY)
     a.p.evaluate("()=>{const s=localStorage.setItem.bind(localStorage);window.__all=[];localStorage.setItem=(k,v)=>{if(k==='KKEAR')window.__all.push(JSON.parse(v)[0]);s(k,v)}}")
     lo, _, hi = part.partition('-')
     for no in range(int(lo), int(hi or lo) + 1):
@@ -152,7 +156,7 @@ def tells(lang, part):
     a = App(lang, ear=MIC, state={'v': 1, 'lang': lang, 'set': {'rate': 1.15}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}})
     p, bad, late = a.p, 0, []
     p.evaluate("import('./js/ui.js').then(m=>m.later())")
-    p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
+    p.evaluate(READY)
     z = lambda s: np.zeros(int(16000 * s), np.float32)
 
     def w(h):
@@ -187,7 +191,7 @@ def lesson(lang, part, shot):
     from walk import FAST, sheet, walk
     d = data(lang)
     a = App(lang, ear=FAST + MIC + saying(lang, d), state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1}})
-    a.p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
+    a.p.evaluate(READY)
     lo, _, hi = part.partition('-')
     for no in range(int(lo), int(hi or lo) + 1):
         a.p.evaluate("localStorage.removeItem('KKEAR');window.__mics=0;kk.go('lesson',{no:%d})" % no)
