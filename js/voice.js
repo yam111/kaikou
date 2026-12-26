@@ -15,6 +15,27 @@ export function unlock() {
 addEventListener('pointerup', unlock, { capture: true });
 
 const cache = new Map();                                                // 網址 → { blob 網址, 音量起伏 }
+// 他自己的錄音：剪掉前後的空白，調到跟示範差不多大聲。只放在記憶體裡，不存、不傳，留最近 24 段。
+// parts：一塊一塊的聲音；span：有講話的那一段（從第幾格到第幾格，一格 0.01 秒）
+const mine = [];
+export function clip(parts, rate, span) {
+  const n = parts.reduce((s, p) => s + p.length, 0), a = Math.max(0, Math.round((span[0] - 15) * rate / 100)), b = Math.min(n, Math.round((span[1] + 25) * rate / 100)), m = b - a;
+  if (m < rate / 10) return '';
+  const x = new Float32Array(m);
+  let at = 0;
+  for (const p of parts) { for (let i = Math.max(0, a - at); i < p.length && at + i < b; i++) x[at + i - a] = p[i]; at += p.length; }
+  const h = Math.round(rate / 50), e = [];
+  for (let i = 0; i + h <= m; i += h) { let s = 0; for (let j = i; j < i + h; j++) s += x[j] * x[j]; e.push(s / h); }
+  const top = Math.max(...e), on = e.filter(v => v > top * .01), g = Math.min(40, .15 / Math.sqrt(on.reduce((s, v) => s + v, 0) / on.length + 1e-9)), f = rate / 100;
+  const w = new DataView(new ArrayBuffer(44 + m * 2)), str = (o, s) => [...s].forEach((c, i) => w.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); w.setUint32(4, 36 + m * 2, true); str(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true); w.setUint32(24, rate, true); w.setUint32(28, rate * 2, true); w.setUint16(32, 2, true); w.setUint16(34, 16, true); str(36, 'data'); w.setUint32(40, m * 2, true);
+  for (let i = 0; i < m; i++) { let v = x[i] * g * Math.min(1, i / f, (m - 1 - i) / f); const q = Math.abs(v); if (q > .7) v = Math.sign(v) * (.7 + .28 * Math.tanh((q - .7) / .28)); w.setInt16(44 + i * 2, Math.round(v * 32767), true); }
+  const u = URL.createObjectURL(new Blob([w], { type: 'audio/wav' }));
+  cache.set(u, Promise.resolve({ src: u, env: null }));
+  mine.push(u);
+  if (mine.length > 24) { const old = mine.shift(); cache.delete(old); URL.revokeObjectURL(old); }
+  return u;
+}
 let ac;
 async function get(url) {
   if (cache.has(url)) return cache.get(url);

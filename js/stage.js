@@ -7,6 +7,7 @@ import { chips, chipsHtml, para } from './text.js';
 import { plan, run, three } from './sim.js';
 import { whoOf } from './steps.js';
 import { romaOf, plain, hasName, NEAR } from './match.js';
+import { mini } from './rate.js';
 
 view('sim', (root, { no }) => {
   const l = C().by[no], lang = st().lang, lv = level(no), who = whoOf(l), own = taught(999, l.word), dict = C().common;
@@ -24,10 +25,11 @@ view('sim', (root, { no }) => {
   let last = null, words = 0, turnN = 0, peeked = !hidden, cur = null;
   const alive = () => root.isConnected, down = () => chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
   const setFoot = h => { foot.innerHTML = h; down(); };
-  const add = (w, x) => {
+  const add = (w, x, r) => {
     const b = document.createElement('div');
     b.className = `bub ${w} hl in`;
     b.innerHTML = `${w === 'npc' ? `<button class="cover" data-un>${ico('play')}<span>聽聽看對方說什麼<small>點這裡看字</small></span></button>` : ''}<div class="txt">${chipsHtml(cs(x), { one: true })}${para('mean sm', x.zh)}</div>`;
+    mini(b, x, r);
     chat.append(b);
     down();
     return b;
@@ -37,6 +39,7 @@ view('sim', (root, { no }) => {
     turn(step) { window.__turn = { id: step.t.id, want: step.want?.k }; cur = { step, hint: 0, me: null }; bar.style.width = `${100 * turnN++ / (steps.length + 1)}%`; if (!step.line) last = null; },
     async npc(x, o) {
       if (!alive()) return false;
+      if (cur?.hold) { setFoot(''); await wait(cur.hold); cur.hold = 0; if (!alive()) return false; }      // 他剛講完：留一點時間看自己念得怎樣
       setFoot(`<p class="wait">${esc(who)}在說話…</p>`);
       const b = last?.[0] === x ? last[1] : add('npc', x);
       if (x.o) b.classList.add('cov');                                     // 等一下要考他聽懂沒，字先蓋起來
@@ -82,13 +85,14 @@ view('sim', (root, { no }) => {
         const fit = q.v.fit || [], i = fit.indexOf(Math.min(...fit)), near = fit[i] <= NEAR[lang] ? hasName(lang, may[i].t) ? q.v.as[i] : plain(lang, may[i].t) : '', alts = !near ? q.v.alts : fit[i] <= 3 ? [near] : [...q.v.alts, near];      // 聲音就是某一句回答：用那一句
         if (!alts?.length) { $('.heard', d).innerHTML = micErr(q.v); continue; }
         words++;
+        cur.r = { pro: q.v.pro, clip: q.v.clip, t: may[q.v.pro?.i]?.t };
         return { type: 'say', alts };
       }
     },
     heard(t, k) { cur.heard = k === 'no' ? t : ''; },
     async help(step, n, ans) { cur.hint = n; cur.ans = ans; cur.fresh = n >= 2; },
     nudge() {},
-    result(step, rec) { if (!cur.me) cur.me = add('me', rec.a); },
+    result(step, rec) { if (cur.me) return; const r = cur.r; cur.me = add('me', rec.a, r && (r.t === rec.a.t ? r : { clip: r.clip })); if (r?.pro) cur.hold = 900; },      // 分數是照他講的那一句算的，對到別的回答就只放錄音
     async quiz(q, opts, info) {
       window.__info = info.o;
       for (;;) {
@@ -99,8 +103,10 @@ view('sim', (root, { no }) => {
         const ok = opts[a] === info.o;
         last?.[1].classList.remove('cov');
         $$('.opts button', foot).forEach((b, i) => { if (opts[i] === info.o) b.classList.add('yes'); else if (+a === i) b.classList.add('nope'); });
-        await wait(ok ? 800 : 2000);
-        return alive() ? opts[a] : null;
+        $('.lk', foot).remove();
+        foot.insertAdjacentHTML('beforeend', '<div class="stack"><button class="cta" data-a="go">繼續</button></div>');
+        if (st().set.auto ? (await wait(ok ? 800 : 2000), !alive()) : await choose(foot) === null) return null;
+        return opts[a];
       }
     },
   };

@@ -4,18 +4,22 @@ import { st, my, level, save, plant, grade, due } from './store.js';
 import { view, go, back } from './nav.js';
 import { chips, chipsHtml, zh } from './text.js';
 import { runSteps } from './lesson.js';
+import { tone } from './rate.js';
 import { zeroSteps, zeroSents, frameSteps, hearSteps, reviewStep, partsOf, whoOf } from './steps.js';
 
 const L = () => st().lang, NAME = () => L() === 'ja' ? '日文' : '英文';
 const page = (tag, mid, foot) => `<div class="scr in"><div class="tag">${tag}</div><div class="mid">${mid}</div><div class="foot">${foot}</div></div>`;
 const X = `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><span></span><span class="ic"></span></div>`;
+// 每一句念得多準、平均多準
+const pt = n => n === undefined ? '' : `<small class="pt ${tone(n)}">準確度 ${n}%</small>`, mean = m => m.size ? `，平均準確度 ${Math.round([...m.values()].reduce((a, b) => a + b, 0) / m.size)}%` : '';
 // 到期該複習的（課文改過、找不到的跳過）
 export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : d.by[no]; }); }
 
 // ---------- 從零開始：一課 ----------
 view('lesson', (root, { no }) => {
   const l = C().zby[no], lv = level(no), n = no - 100, own = taught(no);
-  const sayBtn = x => `<div class="it hl">${chipsHtml(chips(L(), x, own, C().dict))}<div class="itb"><p>${esc(x.zh)}</p>${btns(x)}</div></div>`;
+  let pts = new Map();                                                   // 這次每一句念得多準
+  const sayBtn = x => `<div class="it hl">${chipsHtml(chips(L(), x, own, C().dict))}<div class="itb"><p>${esc(x.zh)}${pt(pts.get(x.t))}</p>${btns(x)}</div></div>`;
   (async () => {
     root.classList.add('full', 'ls');
     const mid = lv.at > 1 && !lv.end;
@@ -26,7 +30,7 @@ view('lesson', (root, { no }) => {
     const steps = zeroSteps(l);
     if (a === 'test') return test();
     if (!st().seen.how) {                                                  // 第一次：先講清楚怎麼上課
-      root.innerHTML = X + page('怎麼上課', `<ul class="how"><li>${pic('ear')}<span><b>先聽</b>一次只教一個詞，聲音開大一點</span></li><li>${pic('microphone')}<span><b>按麥克風，跟著念</b>手機會聽你念得對不對</span></li><li>${pic('puzzle-piece')}<span><b>拼起來，就是一句話</b>換掉一個詞，又是新的一句</span></li></ul>`,
+      root.innerHTML = X + page('怎麼上課', `<ul class="how"><li>${pic('ear')}<span><b>先聽</b>一次只教一個詞，聲音開大一點</span></li><li>${pic('microphone')}<span><b>按麥克風，跟著念</b>念完馬上看到準不準、哪個音要改</span></li><li>${pic('puzzle-piece')}<span><b>拼起來，就是一句話</b>換掉一個詞，又是新的一句</span></li></ul><p class="note">每一步都會停著等你，按了才往下。</p>`,
         `<div class="stack"><button class="cta" data-a="ok">知道了</button><button class="lk" data-a="quiet">現在不方便出聲</button></div>`);
       const b = await choose(root);
       if (b === null) return;
@@ -41,17 +45,18 @@ view('lesson', (root, { no }) => {
       at: i => { if (!lv.end && i > warm.length) { lv.at = i - warm.length; save(); } },
       done: (s, r) => { if (s.rid && !s.redo && s.k === 'recall' && my().item[s.rid]) grade(s.rid, r === 'ok' ? 2 : 0); } };
     if (await runSteps(root, [...warm, ...steps], c) === null) return;
+    pts = c.pts;
     finish();
   })();
 
   function finish(skip) {
     lv.end ||= Date.now();
     delete lv.at;
-    zeroSents(l).forEach((_, i) => plant(`z:${no}:${i}`));
+    zeroSents(l).forEach((x, i) => { const id = `z:${no}:${i}`; plant(id); if (pts.has(x.t)) my().item[id].p = pts.get(x.t); });
     save();
     setBody();
     const nx = nextZero(), S0 = [...new Map(zeroSents(l).map(s => [s.t, s])).values()], top = S0.reduce((a, b) => b.t.length > a.t.length ? b : a), S = [top, ...S0.filter(s => s !== top)];      // 最完整的那句放最上面
-    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${skip ? '這課過關' : `第 ${n} 課上完了`}</h1><p>你現在會講這 ${S.length} 句${NAME()}</p></div><div class="mine">${S.map(sayBtn).join('')}</div>
+    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${skip ? '這課過關' : `第 ${n} 課上完了`}</h1><p>你現在會講這 ${S.length} 句${NAME()}${mean(pts)}</p></div><div class="mine">${S.map(sayBtn).join('')}</div>
       <div class="foot stick"><div class="stack"><button class="cta" data-a="next">${nx ? `下一課：${esc(nx.title)}` : '去看真的會遇到的場合'}</button><button class="lk" data-a="home">今天先到這裡</button></div></div></div>`;
     choose(root).then(a => { if (a === 'next' && nx) go('lesson', { no: nx.no }, { replace: true }); else if (a) go('home'); });
   }
@@ -59,7 +64,9 @@ view('lesson', (root, { no }) => {
   async function test() {
     const S = zeroSents(l).slice().sort((a, b) => b.t.length - a.t.length).slice(0, 3).map(s => ({ ...s, k: 'recall', tag: '不看提示，直接講', cue: '' }));
     let bad = 0;
-    if (await runSteps(root, S, { own, dict: C().dict, done: (s, r) => { if (r === 'miss') bad++; } }) === null) return;
+    const c = { own, dict: C().dict, done: (s, r) => { if (r === 'miss') bad++; } };
+    if (await runSteps(root, S, c) === null) return;
+    pts = c.pts;
     if (!bad) return finish(true);
     root.innerHTML = X + page('考完了', `<h1 class="big">有 ${Math.min(bad, 3)} 句還不熟</h1><p class="say">從頭上一次，大概五分鐘就熟了。</p>`, `<div class="stack"><button class="cta" data-a="go">從頭上這課</button><button class="lk" data-a="skip">還是要跳過</button></div>`);
     const a = await choose(root);
@@ -99,8 +106,8 @@ view('part', (root, { no, p, more }) => {
     if (k >= 0) plant(`s:${no}:${k}`);
     save();
     const S = k < 0 ? [] : [...new Map(steps.filter(s => s.rid).map(s => [s.t, s])).values()], left = k < 0 || more ? 0 : Math.max(0, sk.s.length - 5);
-    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${whoOf(l)}說的話聽得懂了` : '這幾句會講了'}</h1></div>
-      <div class="mine">${S.map(x => `<div class="it hl">${chipsHtml(chips(L(), x, c.own, c.dict))}<div class="itb"><p>${esc(x.zh)}</p>${btns(x, x.id)}</div></div>`).join('')}</div>
+    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${whoOf(l)}說的話聽得懂了` : '這幾句會講了'}</h1>${c.pts.size ? `<p>${mean(c.pts).slice(1)}</p>` : ''}</div>
+      <div class="mine">${S.map(x => `<div class="it hl">${chipsHtml(chips(L(), x, c.own, c.dict))}<div class="itb"><p>${esc(x.zh)}${pt(c.pts.get(x.t))}</p>${btns(x, x.id)}</div></div>`).join('')}</div>
       <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">接著上：${esc(nx.title)}</button>` : ''}${left ? `<button class="sub" data-a="more">再多學 ${left} 句</button>` : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     const a = await choose(root);
     if (a === 'next') go(nx.id === 'sim' ? 'sim' : 'part', { no, p: nx.id }, { replace: true });

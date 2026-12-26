@@ -1,10 +1,12 @@
-# 用手機尺寸把一課從頭上到尾，每個畫面截一張，拼成總覽圖。用法：python test/walk.py ja 101 [wrong|quiet|hands]
+# 用手機尺寸把一課從頭上到尾，每個畫面截一張，拼成總覽圖。用法：python test/walk.py ja 101 [wrong|quiet|hands|weak]
 import json, math, os, sys
 from PIL import Image
 from shot import App, OUT
 
 # 聲音放六倍快；可以只走一段：python test/walk.py all ja:101-110
 FAST = "(()=>{const P=HTMLMediaElement.prototype,d=Object.getOwnPropertyDescriptor(P,'playbackRate');Object.defineProperty(P,'playbackRate',{get(){return d.get.call(this)},set(v){d.set.call(this,Math.min(16,v*6))}})})();"
+# 假的打分數：平常每個音都準；window.__pts 設成 0～1 就會有那麼準，最後一格特別差
+RATE = "window.__rate=(o,al)=>{const ph=o.phs?.[0];if(!ph||!al.length)return{};const p=window.__pts??.97,n=ph[ph.length-1][0]+1,u=Array.from({length:n},(_,k)=>{const q=ph.find(x=>x[0]===k);if(!q)return null;const v=p>.9?p:k===n-1?.1:Math.min(1,p+(k%3-1)*.15);return[v,q[1].split('|')[0],'',v]});return{pro:{i:0,u,all:p},clip:'sfx/on.mp3'}};"
 EAR = "window.__miss=0;window.__ear=()=>new Promise(r=>setTimeout(()=>r(window.__miss-->0?['えっと']:[window.__ok||'']),60));"
 
 
@@ -39,7 +41,7 @@ def walk(a, name, shots=True, miss=(), limit=140):
           const ok = window.__ok, o = v('.opts [data-a]').find(e => e.innerText.trim() === ok) || v('.pick [data-a]').find(e => e.dataset.a === ok || e.innerText.trim() === ok);
           if (o) { o.click(); return '選 ' + ok; }
           if (v('.opts [data-a],.pick [data-a]').length) return '選項裡沒有正確答案：' + ok;
-          const c = v('.foot .cta')[0];
+          const c = v('.foot .two [data-a=next]')[0] || v('.foot .cta')[0];      // 念完的結果：一律往下（不準的時候，亮的是「再念一次」）
           if (c) { c.click(); return '按 ' + c.innerText; }
           const l = v('.lamp')[0];
           if (l && l.dataset.s === 'idle' && !(window.__hands && !l.dataset.hold)) { l.click(); return '講 ' + ok; }
@@ -69,7 +71,7 @@ elif __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     lang, no, mode = sys.argv[1], int(sys.argv[2]), (sys.argv + [''])[3]
     st = {'v': 1, 'lang': lang, 'set': {'quiet': mode == 'quiet', 'hands': mode == 'hands'}, 'seen': {'hi': 1}}      # hands：麥克風自己打開
-    a = App(lang, ear=EAR + ('window.__hands=1;' if mode == 'hands' else ''), state=st)
+    a = App(lang, ear=EAR + RATE + ('window.__hands=1;' if mode == 'hands' else '') + ('window.__pts=.6;' if mode == 'weak' else ''), state=st)
     a.p.evaluate('kk.go("lesson",{no:%d})' % no)
     g, n = walk(a, '%s%d%s' % (lang, no, mode), miss=(4, 5, 9, 10, 11, 14) if mode == 'wrong' else ())
     print(len(g), '個畫面', a.err[:5], sheet(g, 'all_%s%d%s' % (lang, no, mode)))

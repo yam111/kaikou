@@ -82,7 +82,7 @@ export function chips(lang, x, own = {}, dict = {}) {
     i += n;
     if (n === 1 && ART.has(k) && i < ws.length) { art = part[0]; continue; }
     const t = (art ? art + ' ' : '') + part.join(' ');
-    out.push({ n: art ? n + 1 : n, keys: art ? [enKey(art), k] : [k], k, j: (art ? enKey(art) + ' ' : '') + k, h: esc(t), r: '', zh: own[k] ?? dict[k] ?? '', w: part.reduce((a, w) => a + sylls(w), art ? .6 : 0), g: gap(part[part.length - 1]) });
+    out.push({ n: art ? n + 1 : n, keys: art ? [enKey(art), k] : [k], k, j: (art ? enKey(art) + ' ' : '') + k, h: each(t), r: '', zh: own[k] ?? dict[k] ?? '', w: part.reduce((a, w) => a + sylls(w), art ? .6 : 0), g: gap(part[part.length - 1]) });
     art = null;
   }
   return out;
@@ -95,7 +95,8 @@ export const syl = w => (w.match(SYL) || [w]).reduce((o, s) => {
   if (s) o.push(s);
   return o;
 }, []);
-export const roma = r => r.replace(/[,.?!]/g, '').split(' ').filter(Boolean).map(w => `<span>${esc(syl(w).join(' '))}</span>`).join(' ');
+export const roma = r => r.replace(/[,.?!]/g, '').split(' ').filter(Boolean).map(w => `<span>${syl(w).map(x => `<u>${esc(x)}</u>`).join(' ')}</span>`).join(' ');
+const each = t => t.split(/\s+/).filter(Boolean).map(w => `<u>${esc(w)}</u>`).join(' ');      // 英文一個單字一格
 // mask：'all' 全部蓋起來（只留中文，看得出順序）、函式 → 回傳 true 的那塊才蓋。one：只有一塊時不另外寫那塊的中文（整句的中文已經寫了）
 export const chipHtml = (c, off, zh = true) => `<span class="cp${off ? ' off' : ''}" data-w="${c.w}" data-g="${c.g}" data-k="${esc(c.j)}" data-b="${esc(c.k)}">${off ? '<b class="fo">？</b>' : `<b class="fo">${c.h}</b>${c.r ? `<i class="ro">${roma(c.r)}</i>` : ''}`}${zh && c.zh ? `<em>${esc(c.zh)}</em>` : ''}</span>`;
 export function chipsHtml(cs, { mask = null, big = false, one = false } = {}) {
@@ -103,7 +104,7 @@ export function chipsHtml(cs, { mask = null, big = false, one = false } = {}) {
 }
 // 教一塊的大字：只在詞和詞中間換行，小字黏在前一個詞後面，字多就自動縮小。下面一拍一拍寫念法：su mi ma se n
 export function bigHtml(lang, s) {
-  if (lang !== 'ja') return `<p class="one" lang="${lang}">${esc(s.t)}</p>`;
+  if (lang !== 'ja') return `<p class="one" lang="${lang}">${each(s.t.replace(/[<>]/g, ''))}</p>`;
   const ws = s.t.split(/\s+/).filter(Boolean), g = [];
   ws.forEach((w, i) => { const k = clean(w); if (i && (STICK.has(k) || TAIL.has(k))) g[g.length - 1].push(i); else g.push([i]); });
   const n = Math.max(7, ...g.map(a => a.reduce((x, i) => x + [...bare('ja', ws[i])].length, 0)));

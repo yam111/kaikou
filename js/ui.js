@@ -4,6 +4,7 @@ import { play, stop } from './voice.js';
 import { listen, canHear, EAR, onEar } from './ear.js';
 import { esc, line, gloss, words, chips } from './text.js';
 import { setLexicon, setWords } from './match.js';
+import { phones } from './phones.js';
 import { PIC } from './pics.js';
 
 export const $ = (q, r = document) => r.querySelector(q);
@@ -213,13 +214,14 @@ const NOMIC = '<button class="lk in" data-a="nomic">先不用麥克風，繼續�
 export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.some ? '有聽到聲音，可是聽不出來是什麼，靠近一點再講一次' : '沒聽到聲音，靠近一點再講一次';
 let L = null, waiting = null;
 // 開始聽。xs：可能要講的句子，最該講的放第一個。ready：示範放完沒（設成自動打開的，放完才開始聽）
-// 回傳 { alts, fit, as, ms }；沒聲音是 { silent:true }；中途離開是 { gone:true }
-export async function hear(root, ready, xs = []) {
+// now：他剛剛按的就是「再念一次」，不用再按一次燈
+// 回傳 { alts, fit, as, pro, clip, ms }；沒聲音是 { silent:true }；中途離開是 { gone:true }
+export async function hear(root, ready, xs = [], now = false) {
   const b = $('.lamp', root), h = $('.heard', root), t = $('.lamphint', root);
   const hint = x => { if (t) t.textContent = x || (b.classList.contains('rest') ? '先聽完' : t.dataset.t); };
   if (!b) return { gone: true };
   const auto = st().set.hands && !b.dataset.hold;
-  if (!auto || ready) {                                                  // 要他自己按才開始（設定裡可以改成自動）
+  if (!now && (!auto || ready)) {                                                  // 要他自己按才開始（設定裡可以改成自動）
     delete b.dataset.hold;
     b.dataset.s = 'idle';
     hint();
@@ -235,7 +237,7 @@ export async function hear(root, ready, xs = []) {
   let me = null;
   L = null;
   me = L = listen({
-    lang: st().lang, wants: xs.map(x => x.t),
+    lang: st().lang, wants: xs.map(x => x.t), phs: xs.map(x => phones(st().lang, x, chips(st().lang, x, {}, C().common))?.ph || null),
     onLive: (on, think) => { if (b.isConnected && L === me) { b.dataset.s = on ? 'live' : think ? 'busy' : 'idle'; hint(on ? '在聽了，講完會自己停' : think ? '聽聽看…' : ''); } },
     onText: x => { if (h) h.textContent = x; },
     onVol: v => b.style.setProperty('--v', v.toFixed(2)),

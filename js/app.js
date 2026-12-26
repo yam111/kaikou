@@ -2,6 +2,7 @@
 import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, noMic } from './ui.js';
 import { warm, EAR, log } from './ear.js';
 import { romaOf } from './match.js';
+import { points } from './rate.js';
 import { st, my, save, flush, today, backup, restore } from './store.js';
 import { view, go, back, cur, whenShown, redraw, TABS } from './nav.js';
 import { dueItems } from './path.js';
@@ -72,13 +73,14 @@ function settings() {
   sheet(`<h2>設定</h2>
     ${row('quiet', '現在不方便出聲', canHear() ? '不用麥克風，在心裡念，自己對答案' : '這個瀏覽器不能聽你講話，只能用這個方式')}
     ${row('hands', '麥克風自動打開', '不用每次都按，示範念完就換你講')}
+    ${row('auto', '答對了自動下一步', '平常每一步都會停著等你按，想練快一點再打開')}
     ${ja ? row('zi', '上課順便認字', '每課認幾個剛剛講過的字') + row('roma', '顯示羅馬拼音', '日文下面的英文字母。會看假名之後可以關掉') + row('kana', '漢字上面標假名', s.kana === 'auto' ? '上完第 10 課會自己打開' : '關掉可以逼自己認漢字的念法') : ''}
     ${row('sub', '對話時顯示文字', '在各個場合練習時，把對方說的話寫出來')}
     <div class="set"><span>說話速度<small>示範和對方都會變</small></span><span class="seg">${[[.85, '慢'], [1, '正常'], [1.15, '快']].map(([v, t]) => `<button data-rate="${v}" aria-pressed="${s.rate === v}">${t}</button>`).join('')}</span></div>
     ${canHear() ? `<button class="set" data-mic><span>麥克風檢查<small>講了沒反應的時候，來這裡看看是哪裡的問題</small></span>${ico('next')}</button>` : ''}
     <div class="two" style="margin-top:18px"><button class="sub" data-bk>備份進度</button><button class="sub" data-rs>還原進度</button></div>
     <input type="file" accept=".json,application/json" hidden>
-    <p class="src">你講的話在這支手機裡直接辨識，不會傳出去，錄音也不會存下來。進度只存在這支手機。<br>例句選自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR），<a href="credits.html" target="_blank">作者名單</a>。語音辨識用 ReazonSpeech、GigaSpeech 訓練的開放模型。招牌字型是 Google Fonts 的開放授權字型，圖示是 Phosphor Icons。</p>
+    <p class="src">你講的話在這支手機裡直接辨識，不會傳出去，錄音也不會存下來。進度只存在這支手機。<br>準確度是把你念的每一個音，拿去跟母語者的發音比出來的，語調高低還沒有算進去。<br>例句選自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR），<a href="credits.html" target="_blank">作者名單</a>。語音辨識用 ReazonSpeech、GigaSpeech 訓練的開放模型。招牌字型是 Google Fonts 的開放授權字型，圖示是 Phosphor Icons。</p>
     <div class="stack" style="margin-top:14px"><button class="lk" style="text-align:center" data-close>關閉</button></div>`, () => { setBody(); redraw(); });
   const sh = $('#sheet'), f = $('input[type=file]', sh);
   sh.onclick = async e => {
@@ -107,14 +109,14 @@ function micCheck() {
   };
   (async () => {
     while (on && out.isConnected) {
-      const r = await hear(sh, null, [{ t: ja ? 'すみません' : 'Excuse me' }]);
+      const r = await hear(sh, null, [ja ? { t: 'すみません', r: 'sumimasen' } : { t: 'Excuse me' }]);
       if (!out.isConnected || r.gone) return;
       const g = log()[0] || {}, li = (ok, t) => `<p class="${ok ? 'y' : 'n'}">${ico(ok ? 'ok' : 'x')}<span>${t}</span></p>`, txt = r.alts?.[0] || '';
       out.innerHTML = r.err ? li(0, esc(ERR[r.err] || '剛剛沒聽成功，再按一次')) : [
         li(1, '麥克風打得開'),
         g.peak > .004 ? li(1, `有收到聲音${g.peak < .02 ? '，有點小聲，靠近一點會更準' : ''}`) : li(0, '收到的聲音幾乎是空的。看看有沒有戴著藍牙耳機、或手指擋住下面的麥克風'),
         txt ? li(1, `聽到的是「<b lang="${st().lang}">${esc(txt)}</b>」${ja && romaOf(txt, C().kana) ? `（${esc(romaOf(txt, C().kana))}）` : ''}`) : li(0, r.some ? '有聲音，可是聽不出來在講什麼' : '沒有聽到人講話'),
-        r.fit?.[0] <= 3 ? li(1, '跟要念的這句一樣，可以上課了') : txt ? li(0, '跟要念的這句不太一樣，再念一次看看') : ''].join('');
+        r.fit?.[0] <= 3 ? li(1, `跟要念的這句一樣，可以上課了${r.pro ? `。準確度 ${points(r.pro)}%` : ''}`) : txt ? li(0, '跟要念的這句不太一樣，再念一次看看') : ''].join('');
     }
   })();
 }

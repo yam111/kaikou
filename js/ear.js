@@ -2,6 +2,7 @@
 // iPhone 內建的只要放過示範聲音就會聽不到，也不報錯（iOS 26：WebKit 321436，iOS 27：326069）。
 import { mic, name } from './mic.js';
 import { slots } from './match.js';
+import { clip } from './voice.js';
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const OWN = !!(window.Worker && window.WebAssembly && window.DecompressionStream && navigator.mediaDevices?.getUserMedia && (window.AudioContext || window.webkitAudioContext));
@@ -45,7 +46,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // wants：可能要講的句子（課文的寫法），第一句是最該講的。onWait：還在下載；onVol：音量 0～1
-// 回傳 { result: Promise<{ alts, fit, as, ms, err, silent, some }>, finish, cancel }
+// phs：每一句要念哪些音（phones.js），有給就會打分數
+// 回傳 { result: Promise<{ alts, fit, as, ms, err, silent, some, pro 每個音準不準, clip 他的錄音 }>, finish, cancel }
 export function listen(o) {
   cur?.end({ err: 'replaced' });
   const own = OWN && !window.__ear && (EAR.s === 'ok' || IOS || !SR);
@@ -67,7 +69,7 @@ export function listen(o) {
   if (window.__ear) {                                                    // 自動測試用：直接給文字
     const t0 = Date.now();
     o.onLive?.(true);
-    Promise.resolve(window.__ear(o.lang)).then(t => { if (done) return; const alts = (Array.isArray(t) ? t : [t]).filter(Boolean); o.onText?.(alts[0] || ''); self.end({ alts, ms: Date.now() - t0 + 1200 }); });
+    Promise.resolve(window.__ear(o.lang)).then(t => { if (done) return; const alts = (Array.isArray(t) ? t : [t]).filter(Boolean); o.onText?.(alts[0] || ''); self.end({ alts, ms: Date.now() - t0 + 1200, ...window.__rate?.(o, alts) }); });
   } else if (own) mine(self, o);
   else if (SR) phone(self, o);
   else setTimeout(() => self.end({ err: 'none' }));
@@ -75,24 +77,24 @@ export function listen(o) {
 }
 
 // ---- 自己聽 ----
-function mine(self, { lang, wants = [], onText, onLive, onVol, onWait, sil = 1300, wait = 9000, max = 25000 }) {
+function mine(self, { lang, wants = [], phs = [], onText, onLive, onVol, onWait, sil = 1300, wait = 9000, max = 25000 }) {
   const id = ++seq, at = Date.now();
-  let m = null, sent = 0, live = false, dog = 0, rate = 0, peak = 0, un = null, asked = false;
+  let m = null, sent = 0, live = false, dog = 0, rate = 0, peak = 0, un = null, asked = false, tape = [];
   const mem = { t: at, lang, want: wants[0] || '' };
   const send = (d, t) => wk?.postMessage({ id, ...d }, t || []);
   self.off = () => { clearTimeout(dog); un?.(); m?.close(); if (hook === got) hook = null; if (sent) send({ do: 'drop' }); return {}; };
-  const over = x => { note({ ...mem, ...x, rate, peak: +peak.toFixed(3), n: sent, sec: +((Date.now() - at) / 1000).toFixed(1), alts: x.alts?.slice(0, 3), fit: x.fit?.map(v => Number.isFinite(v) ? +v.toFixed(1) : 99), as: x.as?.slice(0, 1) }); self.end(x); };
+  const over = ({ span, ...x }) => { note({ ...mem, ...x, pro: x.pro ? Math.round(x.pro.all * 100) : undefined, rate, peak: +peak.toFixed(3), n: sent, sec: +((Date.now() - at) / 1000).toFixed(1), alts: x.alts?.slice(0, 3), fit: x.fit?.map(v => Number.isFinite(v) ? +v.toFixed(1) : 99), as: x.as?.slice(0, 1) }); self.end({ ...x, clip: span ? clip(tape, rate, span) : '' }); };
   const got = d => {
     if (self.done) return;
     if (d.text !== undefined) { onText?.(d.text); return; }
     if (d.shut) { m?.close(); onLive?.(false, true); return; }             // 他講完了，先關麥克風，正在好好聽一次
-    if (d.done) over({ alts: d.alts, fit: d.fit, as: d.as, ms: d.ms, silent: d.silent, some: d.some, info: d.info, ...(d.err ? { err: d.err, why: d.why } : {}) });
+    if (d.done) over({ alts: d.alts, fit: d.fit, as: d.as, ms: d.ms, silent: d.silent, some: d.some, pro: d.pro, span: d.span, info: d.info, ...(d.err ? { err: d.err, why: d.why } : {}) });
   };
   const open = () => {
     hook = got;
     m = mic((x, r) => {
       if (self.done) return;
-      if (!sent) { rate = r; send({ do: 'start', rate, wants: wants.map(w => slots(lang, w)), sil: sil / 10, wait: wait / 10, max: max / 10 }); }
+      if (!sent) { rate = r; send({ do: 'start', rate, wants: wants.map(w => slots(lang, w)), ph: phs, sil: sil / 10, wait: wait / 10, max: max / 10 }); }
       sent++;
       let s = 0;
       for (let i = 0; i < x.length; i += 4) s += x[i] * x[i];
@@ -100,6 +102,7 @@ function mine(self, { lang, wants = [], onText, onLive, onVol, onWait, sil = 130
       if (v > peak) peak = v;
       onVol?.(Math.min(1, Math.max(0, (20 * Math.log10(v + 1e-6) + 52) / 36)));
       if (!live && (v > 0 || sent > 8)) { live = true; onLive?.(true); }
+      tape.push(x.slice());                                               // 留一份，等一下放給他自己聽
       send({ do: 'pcm', d: x }, [x.buffer]);
     }, why => over({ err: why }));
     m.open.catch(e => over({ err: name(e), why: `${e?.name || ''} ${e?.message || ''}`.trim() }));

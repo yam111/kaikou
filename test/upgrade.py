@@ -118,7 +118,7 @@ with sync_playwright() as pw:
         pg.wait_for_function("!window.__same && document.querySelector('.hero') && getComputedStyle(document.body).getPropertyValue('--newer')", timeout=15000)
         ok('回到首頁就換好了', True)
         m = pg.evaluate("caches.open('ear-1').then(c=>c.keys()).then(k=>k.length)")
-        ok('語音辨識的模型留著，不用重抓（%d 塊）' % m, m == n == 6)
+        ok('語音辨識的模型留著，不用重抓（%d 塊）' % m, m == n == 7)
         n = pg.evaluate("performance.now()")
         pg.wait_for_timeout(2500)
         ok('不會一直重新整理', pg.evaluate("performance.now()") > n + 2000)
