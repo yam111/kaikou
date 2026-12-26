@@ -124,7 +124,7 @@ W week 待一個星期
 A two | Just two days. | 只待兩天。 | two days/couple/tomorrow/one day/weekend/short/not long/^no
 A week | I'm here for a week. | 我待一個星期。 | week/seven days
 A other | I'm here for five days. | 我待五天。 | day/days/month/night/long/^yes
-R two | Oh, that's so short! You'll have to come back. | 喔，好短喔！一定要再來。
+R two | Oh, that's not very long! You'll have to come back. | 喔，好短喔！一定要再來。
 R week | Nice! You gotta see the lighthouse. | 真好！燈塔一定要去看。
 R other | Nice! Enjoy your stay! | 真好！在這裡玩得開心！
 # fudge !
@@ -162,3 +162,4 @@ decide=決定; which one you want=你要哪一個; which one do you want=你要�
 in town=待在這裡（這個鎮上）; for long=很久; days=天; two days=兩天; short=短; have to=一定要; come back=再來、回來; you gotta see=一定要看; lighthouse=燈塔; enjoy=好好享受; stay=停留; for a week=一個星期
 our own=我們自己的; fudge=奶油軟糖（像很濃的牛奶糖）; try some=吃吃看; you want to try some=你要吃吃看嗎; just ate=剛吃過; no worries=沒關係; sea salt caramel=海鹽焦糖; just so you know=跟你說一聲; magnets=磁鐵; three for ten=三個十塊; for ten dollars=十塊錢; i'm okay thanks=不用了，謝謝; thought i'd let you know=想說跟你講一聲; perfect=好的; pick=挑; any three you like=你喜歡的任何三個; stopping by=順路進來; enjoy the beach=去海邊玩得開心; coming in=光臨; have a great day=祝你有美好的一天
 maybe=大概;dollars=美元、塊
+very long=很久; long=久、長

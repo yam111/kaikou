@@ -79,7 +79,7 @@ W alone 跟她說你自己一個人來
 A friend | I'm here with a friend. | 我跟朋友一起來的。 | friend/^yes/^yeah
 A alone | No, I'm here by myself. | 沒有，我自己來的。 | myself/alone/my own/just me/^no
 R friend | Oh, nice. Well, save them a waffle! | 喔，真好。記得幫他留一片鬆餅！
-R alone | Oh, so it's just you this time. | 喔，所以這次就你一個人。
+R alone | Oh, so it's just you, then. | 喔，那就你一個人囉。
 # her
 C 換你問她是不是來玩的。
 A her | Are you here on vacation? | 你是來玩的嗎？ | vacation/here/you/trip/work/business
@@ -107,7 +107,7 @@ W yes 跟她說對，就是剪 YouTube 的影片
 W ads 跟她說你大部分是剪廣告
 A ads | Mostly ads. | 大部分是廣告。 | ads/ad/adds/add/commercial/commercials/client/clients/^no
 A yes | Yeah, for YouTube. | 對，YouTube 用的。 | yes/yeah/youtube/sometimes
-R ads | Oh, so you make me buy things! | 喔，原來就是你害我一直買東西！
+R ads | Oh, so you're the reason I buy so much stuff! | 喔，原來就是你害我一直買東西！
 R yes | My grandson watches that stuff all day. | 我孫子整天都在看那些。
 # hers
 C 換你問她是做什麼工作的。
@@ -149,3 +149,4 @@ on vacation=來度假; vacation=假期; on business=來出差; business=公事�
 for a living=靠什麼賺錢; living=生活; staying=待、住; first time=第一次; first=第一個; second time=第二次; second=第二; plenty of time=很多時間; time=次、時間; plenty=很多; pleasure=玩樂; are you up to=你在忙什麼、有什麼打算; today=今天; in sales=做業務; sales=業務、銷售; love=很喜歡; good morning=早安; morning=早安; what brings you here=你怎麼會來這裡; brings=帶來; at least=至少; least=最少; breakfast=早餐; free=免費; aw=喔（覺得溫馨）; nice=真好; jealous=羨慕; leaving=離開; somebody=某個人; save=留; waffle=鬆餅; good for you=真不錯; brave=勇敢; daughter=女兒; lives=住; short=短; trip=行程、旅行; anniversary=結婚紀念日;
 wow=哇; cool=酷; enjoy it while it lasts=趁現在好好享受; enjoy=享受; while=在…的時候; lasts=持續; lucky you=你真好命; lucky=幸運; traffic=塞車、車流; youtube=YouTube（影片網站）; mostly=大部分; ads=廣告; buy=買; things=東西; grandson=孫子; watches=看; that stuff=那些東西; stuff=東西; all day=整天; nurse=護理師; teacher=老師; teach=教; kids=小孩; drive=開車; school bus=校車; school=學校; bus=公車; spots=地點; by the way=對了、順便說; way=路; carol=Carol（名字）; leo=Leo（名字）; name's=名字是; name=名字; nice to meet you=很高興認識你; meet=認識; hand me=遞給我; hand=遞; plate=盤子; here you go=給你; dear=親愛的（長輩對人的親切叫法）; talking=聊天;
 sales=業務、銷售
+the reason=原因; reason=原因; so much=這麼多; much=多

@@ -49,7 +49,7 @@ L Let me call you right back. | 我馬上回電給你。 | call you right back |
 O 你打給美國朋友 Emma，電話接通了，可是接起來的是一個男生的聲音。
 # ask
 N Hello, Emma's phone! | 喂，這是 Emma 的手機！ | -
-N Hello? This is Emma's phone. | 喂？這是 Emma 的手機。 | -
+N Hello? Emma's phone. | 喂？這是 Emma 的手機。 | -
 E Hi! Are you calling for Emma? | 嗨！你是要找 Emma 嗎？
 W emma 跟他說你要找 Emma
 A emma | Hi, can I talk to Emma? | 嗨，可以請 Emma 聽電話嗎？ | emma/talk to/speak to/speak with/talk with/is she there/^yes/^yeah

@@ -72,7 +72,7 @@ R high | Eighteen oh seven. Got it. | 1807，了解。
 # fix
 N I'll send someone right up. Is now a good time? | 我馬上派人上去，現在方便嗎？ | -
 N Someone can be there in five minutes. Is that okay? | 五分鐘後就有人到，可以嗎？ | -
-E Can someone come to your room now? | 現在可以派人去你房間嗎？
+E Can I send someone up now? | 現在可以派人上去嗎？
 W yes 現在就可以來
 W later 你現在不方便，請他半小時後再來
 A later | Could you give me thirty minutes? | 可以給我半小時嗎？ | thirty/half/later/not now/^no/wait/shower
@@ -103,7 +103,7 @@ A no | No, that's all. Thank you. | 沒有，就這樣，謝謝。 | ^no/nothing
 R towels | Sure. | 好。
 R pillow | Of course. I'll send one up. | 當然，我送一個上去。
 R tooth | Sure. I'll send one up. | 好，我送一支上去。
-R paper | Oh no! I'll send some right up. | 哎呀！我馬上送上去。
+R paper | Sure! I'll send some right up. | 好！我馬上送上去。
 R no | Okay. | 好的。
 G towels > count
 # count ?

@@ -63,7 +63,7 @@ R two | Just the two of you? Great. | 就兩位嗎？好的。
 # booking
 N Do you have a reservation? | 有訂位嗎？ | T54308
 N Do you guys have a reservation tonight? | 你們今晚有訂位嗎？ | -
-E Did you book a table? | 你們有先訂位嗎？
+E Did you make a reservation? | 你們有先訂位嗎？
 W no 你們沒有訂位，直接走進來的
 A no | No, we don't have a reservation. | 沒有，我們沒訂位。 | ^no/don't/didn't/not/without/walk in
 A yes | Yes, it's under Kevin. | 有，用 Kevin 訂的。 | yes/yeah/yep/under/we do/i do/we have/i have
@@ -121,7 +121,7 @@ R yes | Perfect. | 好的。
 # booth ! >seat
 N A booth might be a little faster. Is that okay? | 沙發座可能會快一點，可以嗎？ | -
 N I can get you a booth sooner. Is that okay? | 沙發座可以比較快安排，可以嗎？ | -
-E The seats are like sofas. Is that okay? | 座位像沙發那樣，可以嗎？
+E It's like a couch. Is that okay? | 像沙發那種座位，可以嗎？
 W yes 坐沙發座可以
 W no 不要沙發座，寧願照原本的等
 A no | No thanks, we'll wait. | 不用了，我們等就好。 | ^no/table/not/prefer/rather/wait/don't
@@ -150,3 +150,4 @@ welcome in=歡迎光臨; how's it going=你好（打招呼）; tonight=今晚; p
 let me check=我看一下; twenty=二十; minutes=分鐘; probably=大概; forty=四十; forty-five=四十五; not too long=不會太久; maybe=可能、大概; fifteen=十五; an hour and a half=一個半小時; thirty=三十; a little=有一點; a little less=再少一點; perfect=好的、太好了; kevin=Kevin（人名）
 phone number=電話號碼; us phone number=美國的電話號碼; good number=（聯絡得到的）號碼; number=號碼; stay close=不要走遠; call your name=叫你的名字; you're all set=都好了; everybody=大家; everyone=大家; all here=都到了; let me know=跟我說; get here=到這裡; might be=可能會; faster=快一點; sooner=早一點; get you in=讓你們進去坐; seats=座位; like sofas=像沙發; fine=可以、沒問題
 just so you know=先跟你說一下; kitchen=廚房; closes=收、關; nine-thirty=九點半; stop cooking=不做菜了; wanted to=想要; let you know=跟你說; early=早; try to=盡量; follow me=跟我來; thanks for waiting=久等了
+couch=沙發

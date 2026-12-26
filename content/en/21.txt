@@ -122,7 +122,7 @@ W no 行李你自己搬就可以
 A no | No, I'm good, thanks. | 不用，我可以，謝謝。 | ^no/i'm good/i'm okay/i'm fine/i got it/i've got it/myself
 A yes | Yes, please. I have two suitcases. | 好，麻煩你。我有兩個行李箱。 | yes/yeah/please/sure/suitcase/help/heavy
 R no | All right. | 好的。
-R yes | Sure, I'll get someone for you. | 好，我幫你叫人來。
+R yes | Sure, let me get someone for you. | 好，我幫你叫人來。
 # keys !
 N How many keys would you like? | 房卡要幾張？ | -
 E One key or two? | 一張還是兩張？

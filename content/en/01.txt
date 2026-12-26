@@ -39,7 +39,7 @@ L Let me say that again. | 我再說一次。 | say that again | T4969828
 L Does that make sense? | 這樣講你懂嗎？ | make sense | T2871635
 L You want me to write it down? | 要我寫下來嗎？ | write it down | -
 L Hang on, gimme one sec. | 等我一下。 | one sec | -
-L Which part didn't you get? | 你是哪裡沒聽懂？ | which part | -
+L Which part did you miss? | 你是哪裡沒聽到？ | which part | -
 L Never mind. | 沒事，算了。 | never mind | T20392
 
 [上場]
@@ -162,3 +162,4 @@ heads up=先跟你說一聲; heads=頭（heads up 是「先提醒你」）; frye
 something to drink=喝的東西; drink=飲料; bucks=塊錢（美金）; free refills=免費續杯; free=免費; refills=續杯; add=加; only=只、才; loud=大聲、吵; no problem=沒問題; problem=問題; cup=杯子; sauce=醬; garlic=大蒜; hot sauce=辣醬; hot=辣; super=超級; spicy=辣; honey mustard=蜂蜜芥末醬; honey=蜂蜜; mustard=芥末醬; kind of=有點; kind=種類; sweet=甜; try=試; ketchup=番茄醬; cool=好啊; put=放;
 all set=都好了; set=好了; number's=號碼在; receipt=收據; listen for=注意聽; listen=聽; take too long=花太久; shouldn't=應該不會; long=久; they'll=他們會; call=叫; ready=準備好; wait=等; over there=那邊; fifteen=十五; thirty-two=三十二; sixty=六十;
 for here=內用; to go=外帶; eating=吃; bag=袋子; anywhere you like=你喜歡哪裡都行; anywhere=任何地方; sit=坐; real quick=很快問一下; real=很; quick=快; app=手機程式; phone=手機; no worries=沒關係; worries=擔心; scan=掃描; right there=就在那邊; anything else=還要別的; something else=別的; else=別的; that's it=就這些; water=水; here you go=給你; enjoy=享用; burger=漢堡; patience=耐心; tray=托盤
+miss=漏聽、錯過

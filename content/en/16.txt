@@ -64,7 +64,7 @@ Q 試衣間在哪裡？
 # fit
 N So, how does it fit? | 怎麼樣，合身嗎？ | -
 N How's everything working out in there? | 裡面試得怎麼樣？ | -
-E Is the size okay? | 尺寸可以嗎？
+E Does it fit okay? | 合身嗎？
 W tight 肩膀的地方太緊了
 W short 袖子太短了
 A short | It's too short. | 太短了。 | short

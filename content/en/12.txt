@@ -130,7 +130,7 @@ C 你想上廁所。問他這裡有沒有洗手間。
 A ask | Is there a restroom here? | 這裡有洗手間嗎？ | restroom/bathroom/toilet/washroom/men's room
 I Yeah, it's in the back, on the left. | 有，在最裡面，左手邊。 | 最裡面的左手邊
 I Yep, down the hall, on your right. | 有，沿著走廊走，在你右手邊。 | 走廊的右手邊
-I Sure, it's right behind you. | 有，就在你後面。 | 就在你後面
+I Yep, it's right behind you. | 有，就在你後面。 | 就在你後面
 I It's upstairs, first door on the left. | 在樓上，左邊第一個門。 | 樓上，左邊第一個門
 I Sorry, we don't have one, but there's one next door. | 不好意思，我們沒有，不過隔壁有。 | 店裡沒有，隔壁有
 Q 洗手間在哪裡？

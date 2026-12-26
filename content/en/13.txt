@@ -131,7 +131,7 @@ R other | That one worked. Thank you! | 這張過了，謝謝你！
 # change ?
 N Thank you! Do you need change? | 謝謝！要找錢嗎？ | -
 N Thanks! Do you want change back? | 謝謝！要找錢給你嗎？ | -
-E Do you want your change? | 要找錢給你嗎？
+E Need any change? | 要找錢嗎？
 W yes 要找錢，請她找給你
 W keep 不用找了，剩的給她當小費
 A keep | No, keep the change. | 不用，零錢不用找了。 | keep/^no/all yours/for you/that's okay/we're good/i'm good
@@ -141,7 +141,7 @@ R yes | Sure. Here you go. | 好，找你的。
 # wrong ! <split
 N And here's your cheesecake! Enjoy! | 你們的起司蛋糕來了！慢慢享用！ | -
 N Okay, one cheesecake for you guys! | 好，你們的起司蛋糕！ | -
-E This is your cheesecake. | 這是你們的起司蛋糕。
+E Here's your cheesecake. | 這是你們的起司蛋糕。
 W wrong 你們沒點這個，跟她說
 A wrong | Sorry, we didn't order this. | 不好意思，我們沒點這個。 | didn't order/didn't ask/not ours/not mine/not our/not my/wrong/^no/not
 R wrong | Oh, my mistake! That's for the next table. | 喔，我搞錯了！那是隔壁桌的。
@@ -184,3 +184,4 @@ all set=都好了; pay=付錢; ready to pay=可以付錢了; perfect=好的; tak
 cheesecake=起司蛋糕; enjoy=好好享用; didn't order=沒有點; my mistake=我搞錯了; next table=隔壁桌; can i get these plates=這些盤子我可以拿走嗎; clear these plates=收走這些盤子; out of your way=從你面前拿開; fries=薯條; fun=好玩的; have fun=玩得開心; plans=計畫; up to=在忙、打算做; doing=做; see a movie=看電影; enjoy the movie=電影看得開心; going back=回去; hotel=飯店; walk around=到處走走; get some rest=好好休息; nice=不錯; have a great night=祝你們有個愉快的夜晚; coming in=光臨; get home safe=平安到家
 totally=完全;love=超愛;movies=電影;sounds=聽起來;relaxing=放鬆
 evening=晚上、傍晚
+change=找的零錢; need any change=要不要找錢

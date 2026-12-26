@@ -114,7 +114,7 @@ R print | Of course. Just email it to me. Got it. Here you go. | 當然可以，
 R eat | Sure. There's a great pizza place across the street. | 好，對面有一家很好吃的披薩店。
 # minibar ! <bags
 N Did you have anything from the minibar? | 有拿迷你吧的東西嗎？ | -
-E Did you eat or drink anything from the small fridge? | 小冰箱裡的東西，你有吃或喝嗎？
+E Did you have anything from the little fridge? | 小冰箱裡的東西，你有拿嗎？
 W no 小冰箱的東西你都沒動
 W coke 你喝了小冰箱裡的一罐可樂
 A no | No, nothing. | 沒有，都沒有。 | ^no/nothing/didn't
@@ -151,3 +151,4 @@ leave=寄放、留下; my bags=我的行李; bags=行李、包包; bag=包包; s
 check out=退房; checking out=退房; today=今天; stay=住（這幾天）; minibar=迷你吧（房間裡要付錢的小冰箱）; a copy of=一份; receipt=收據; what time=幾點; claim ticket=行李領取單; cab=計程車; minutes=分鐘; good morning=早安; morning=早安; leaving=離開; enjoy=喜歡、開心; everything okay=都順利; a little=有點; noisy=吵; at night=晚上; manager=主管; so glad to hear that=很高興聽到這個; email=用電子郵件寄; no problem=沒問題; got it=懂了; you got it=好的; of course=當然; all day=一整天; pick them up=來拿; tonight=今晚; only=只; perfect=很好
 anything else=還有別的; good place to eat=好吃的地方; that's all=就這樣; pizza place=披薩店; across the street=馬路對面; eat=吃; drink=喝; small=小的; fridge=冰箱; dollars=美元; coke=可樂; headed=要去、前往; next=接下來; going=去; flying back=飛回去; taiwan=台灣; downtown=市中心; safe flight=一路平安（搭飛機）; nice=不錯; beautiful day=好天氣; both of=兩張都; here you go=給你、拿去; still=還; room=房間; that's okay=沒關係; you're all set=都好了; have a great day=祝你有美好的一天; staying with us=住我們這裡
 o'clock=點鐘
+little fridge=小冰箱; little=小的

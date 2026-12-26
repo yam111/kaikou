@@ -87,7 +87,7 @@ A yes | I'll take it, thanks. | 給我吧，謝謝。 | yes/yeah/please/need/wan
 R no | You got it. | 好的。
 R yes | Here you go. | 給你。
 # charity ! >pay
-N Oh, would you like to help a kids' charity today? The jar's right here. | 喔，今天要不要幫助兒童慈善機構？捐款罐在這裡。 | -
+N Oh, would you like to donate to a children's charity today? The jar's right here. | 喔，今天要不要捐款給兒童慈善機構？捐款罐在這裡。 | -
 E Do you want to give fifty cents to help kids? | 要捐五十分錢幫助小孩嗎？
 W no 這次不捐
 W yes 可以，捐一點
@@ -108,3 +108,4 @@ find=找到; everything okay=都順利; rewards card=會員集點卡; rewards=�
 today=今天; don't need=不需要; no problem=沒問題; sure thing=沒問題; member=會員; your phone number=你的電話號碼; here you go=給你、拿去; that's okay=沒關係; perfect=很好; total=總共; insert=插入; twenty=二十; out of=從…裡面; throw=丟; throw it away=丟掉; away=掉; you got it=好的
 round up=湊成整數; charity=慈善; give=給; help=幫助; kids=小孩; not today=今天不要; why not=有何不可; no worries=沒關係; aw=噢; so much=非常; you're all set=都好了; have a good one=祝你有美好的一天; have a great night=晚安; i'm good=我不用了; i did=我有
 jar's=罐子是; jar=罐子
+donate=捐錢; children's charity=兒童慈善機構; children's=小孩的

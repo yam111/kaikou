@@ -50,10 +50,10 @@ export function zeroSents(l) {
 }
 
 // ---- 一個場合：三個句型、聽懂對方、真的講一次 ----
-export const whoOf = l => l.npc.split(/[，,、]/)[0];
+export const whoOf = l => l.npc.split(/[，,、]/)[0], hearOf = l => l.hear_who || whoOf(l);      // hearOf：聽力那一段講話的人（多半就是對方）
 export function partsOf(l) {
   return [...l.say.map((k, i) => ({ id: 's' + i, title: k.use, sub: `教你講 ${Math.min(5, k.s.length)} 句` })),
-    { id: 'hear', title: `聽懂${whoOf(l)}會說的話`, sub: `${l.hear.length} 句，聽得懂就好` },
+    { id: 'hear', title: `聽懂${hearOf(l)}會說的話`, sub: `${l.hear.length} 句，聽得懂就好` },
     { id: 'sim', title: `跟${whoOf(l)}真的講一次`, sub: '用剛剛學的句子把事情辦完' }];
 }
 export function frameSteps(l, k, more = false) {

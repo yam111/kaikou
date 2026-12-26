@@ -3,6 +3,7 @@
 #   python tools/check.py show [ja|en] [關…]     列出有人說 bad 的，和學習者的句子有三個以上說 note 的
 #   python tools/check.py run|show more          關卡以外的：身邊的東西、聽數字、對方沒聽懂時的反應
 #   python tools/check.py run|show zero [ja|en] [課…]   「從零開始」的課（外語、中文、說明都看）
+#   python tools/check.py run new                 只問剛改過的句子，不分關卡一次問完（改很多關、每關只改一兩句的時候用，省很多次）
 #   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
 import concurrent.futures as cf, glob, hashlib, json, os, re, subprocess, sys, threading, time
 import course as C
@@ -95,7 +96,7 @@ def told(d):
         for s in sk['s']:
             yield '學習者講', s, s['cue']
     for h in d['hear']:
-        yield '對方講', h, ''
+        yield '對方講' + ('（這時候的對方是%s）' % d['hear_who'] if d.get('hear_who') else ''), h, ''
     for t in d['sim']['turns']:
         q = show_t(L, re.sub(r'\[[^\]]+\]', '', t['npc'][0]['t'])) if t['npc'] else ''
         by = {a['k']: show_t(L, re.sub(r'\[[^\]]+\]', '', a['t'])) for a in t['ans']}
@@ -279,10 +280,35 @@ def ask(job):
     return True
 
 
+def fresh_rows():
+    """剛改過、還沒四個問完的句子，全部放在一起：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
+    db = load()
+    for lang in ('ja', 'en'):
+        ls = []
+        for _, f in files([lang]):
+            d = C.parse(f)
+            ls += [(k, who, '【場合：%s。%s 對方是%s】%s' % (d['title'], d['scene'], d['npc'], s)) for k, who, s in lines(d) if len(db.get(k, {})) < 4]
+        for _, l2, _, rows in zero_rows():
+            if l2 == lang:
+                ls += [x for x in rows if len(db.get(x[0], {})) < 4]
+        if ls:
+            yield 'new-' + lang, lang, HEAD[lang] + '\n下面的句子來自好幾關不同的場合，每一句前面【】裡寫了是什麼場合、對方是誰，各看各的。\n', ls
+
+
 def run(args):
     db, jobs = load(), []
+    if 'new' in args:
+        for name, lang, head, ls in fresh_rows():
+            for m in MODELS:
+                todo = [x for x in ls if m not in db.get(x[0], {})]
+                for i in range(0, len(todo), 110):
+                    jobs.append((lang, name, m, head, todo[i:i + 110]))
+        args = ['more']
+        more_ = []
+    else:
+        more_ = None
     if 'more' in args or 'zero' in args:
-        for name, lang, head, ls in (more() if 'more' in args else zero_rows(args)):
+        for name, lang, head, ls in (more_ if more_ is not None else more() if 'more' in args else zero_rows(args)):
             for m in MODELS:
                 todo = [x for x in ls if m not in db.get(x[0], {})]
                 for i in range(0, len(todo), 110):

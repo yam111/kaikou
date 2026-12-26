@@ -66,13 +66,13 @@ Q 這裡平常也這麼熱嗎？
 C 天上開始有烏雲。問他會不會下雨。
 A rain | Is it going to rain? | 會下雨嗎？ | rain/storm
 I Yeah, probably around five. | 會，大概五點左右。 | 五點左右會下
-I Nah, those clouds always go away. | 不會啦，那種雲每次都會散掉。 | 不會下
+I Nah, those clouds always blow over. | 不會啦，那種雲每次都會散掉。 | 不會下
 I Not today, but it's supposed to rain tomorrow. | 今天不會，不過聽說明天會下。 | 明天才會下
 Q 會不會下雨？
 # home *
 N So what's the weather like where you're from? | 你家鄉那邊天氣怎麼樣？ | -
 N So how's the weather back home? | 你家鄉天氣怎麼樣？ | -
-E Is your country hot, too? | 你的國家也很熱嗎？
+E Is it hot back home, too? | 你們那邊也很熱嗎？
 W hotter 他問你家鄉的天氣，跟他說台灣更熱
 W rain 他問你家鄉的天氣，跟他說台灣很常下雨
 A rain | It rains a lot in Taiwan. | 台灣很常下雨。 | rain/raining/rainy/typhoon
@@ -112,7 +112,7 @@ R yes | There you go. | 來，請坐。
 R no | Alright, no problem. | 好，沒關係。
 # bus !
 N You waiting for the twelve? | 你在等十二號公車嗎？ | -
-E Are you waiting for bus twelve? | 你在等十二號公車嗎？
+E Are you waiting for the number twelve? | 你在等十二號公車嗎？
 W yes 他問你等幾號公車，你也在等十二號
 W no 他問你等幾號公車，你等的是五號
 A no | No, I'm waiting for the number five. | 不是，我在等五號公車。 | five/^no
@@ -131,3 +131,4 @@ hotter=更熱; hottest=最熱的; hot=熱; colder=更冷; cold=冷; windy=風很
 enough=夠; man=天啊; a hot one=很熱的一天; huh=對吧; shirt's=衣服是; wet=濕的; week=禮拜; year=年; every single=每一個都; every=每一個; single=單一個; summer=夏天; just got hot=才剛變熱; got=變得、有; yesterday=昨天; probably=大概; around=大約; nah=不會啦; clouds=雲; go away=散掉、走開; away=離開; back home=你家鄉; home=家; country=國家; a lot=很常、很多; lot=很多; taiwan=台灣; even=甚至、更; no way=不會吧; way=路; lucky you=你真好命; lucky=幸運; could use=正需要; use=用; winter=冬天; better=比較、更好; smart=聰明; put on=穿上; put=放; more=更多; clothes=衣服; came=來（過去）; right place=對的地方; place=地方;
 bus=公車; late=晚、遲到; on a good day=運氣好的時候; only=只; minutes=分鐘; umbrella=雨傘; just in case=以防萬一; case=情況; share=一起用; sit down=坐下; sit=坐; plenty of room=很多位子; plenty=很多; room=空位; there you go=來、請（招呼人）; alright=好; no problem=沒關係; problem=問題; waiting for=在等; waiting=等; twelve=十二; number=號碼; comes first=先來; comes=來; first=先、第一; talking=聊天;
 finally=總算、終於
+blow over=（雲、風暴）過去、散掉; blow=吹; back home=你老家那邊

@@ -125,7 +125,7 @@ R no | Okay, good. | 好的。
 R yes | Okay, I'll let the doctor know. | 好，我會跟醫生說。
 # insurance !
 N Do you have insurance? | 你有保險嗎？ | T4497961
-E Do you have insurance? Or will you pay yourself? | 有保險嗎？還是自己付？
+E Do you have insurance? Or are you self-pay? | 有保險嗎？還是自己付？
 W travel 你有買旅遊險
 W no 你沒有保險，要自己付
 A no | No, I'll pay for it myself. | 沒有，我自己付。 | ^no/don't/pay/myself/cash
@@ -158,3 +158,4 @@ other=別的; symptoms=症狀; anything else=還有別的嗎; that's all=就這�
 wait=等、等待的時間; twenty minutes=二十分鐘; twenty=二十; minutes=分鐘; five minutes or so=五分鐘左右; pretty busy=滿忙的; an hour=一小時; hour=小時; not long=不會很久; person=人; ahead of you=在你前面
 let the doctor know=跟醫生說; let=讓; insurance=保險; travel insurance=旅遊險; pay=付錢; pay for it=付這筆錢; myself=我自己; yourself=你自己; no problem=沒問題; write=寫; name=名字; pen=筆; here you go=給你、拿去; call your name=叫你的名字; all right=好; hope=希望; soon=很快
 doctor's=醫生已經（doctor is）;ready=準備好;call=叫
+self-pay=自己付錢（沒有用保險）

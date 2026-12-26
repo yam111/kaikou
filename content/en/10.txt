@@ -91,8 +91,8 @@ I Honestly, I'd get the steak. | 老實說，是我的話會點牛排。 | 牛�
 I The pasta's really good. It's my favorite. | 義大利麵很好吃，是我的最愛。 | 義大利麵
 Q 服務生推薦什麼？
 # order
-N Okay, one burger for your friend. And what can I get for you? | 好，你朋友一個漢堡。那你要點什麼？ | -
-N All right, your friend's having the burger. How about you? | 好，你朋友點漢堡。那你呢？ | -
+N Okay, one burger. And what can I get for you? | （你朋友點完了）好，一個漢堡。那你要點什麼？ | -
+N All right, one burger. And for you? | （你朋友點完了）好，一個漢堡。那你呢？ | -
 E What would you like to eat? | 你想吃什麼？
 W same 朋友點了漢堡，你也要一樣的
 W chicken 主餐點雞肉

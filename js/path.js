@@ -5,7 +5,7 @@ import { view, go, back } from './nav.js';
 import { chips, chipsHtml, zh } from './text.js';
 import { runSteps } from './lesson.js';
 import { tone } from './rate.js';
-import { zeroSteps, zeroSents, frameSteps, hearSteps, reviewStep, partsOf, whoOf } from './steps.js';
+import { zeroSteps, zeroSents, frameSteps, hearSteps, reviewStep, partsOf, whoOf, hearOf } from './steps.js';
 
 const L = () => st().lang, NAME = () => L() === 'ja' ? '日文' : '英文';
 const page = (tag, mid, foot) => `<div class="scr in"><div class="tag">${tag}</div><div class="mid">${mid}</div><div class="foot">${foot}</div></div>`;
@@ -95,7 +95,7 @@ view('part', (root, { no, p, more }) => {
   const l = C().by[no], lv = level(no), k = p === 'hear' ? -1 : +p.slice(1), sk = l.say[k], ps = partsOf(l), i = ps.findIndex(x => x.id === p), me = ps[i], nx = ps[i + 1];
   (async () => {
     root.classList.add('full', 'ls');
-    const c = { own: taught(999, l.word), dict: C().common, who: whoOf(l) };
+    const c = { own: taught(999, l.word), dict: C().common, who: k < 0 ? hearOf(l) : whoOf(l) };
     if (!more) {
       root.innerHTML = X + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `<h1 class="big">${esc(me.title)}</h1><p class="say">${k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>`, `<div class="stack"><button class="cta" data-a="go">開始</button></div>`);
       if (await choose(root) === null) return;
@@ -106,7 +106,7 @@ view('part', (root, { no, p, more }) => {
     if (k >= 0) plant(`s:${no}:${k}`);
     save();
     const S = k < 0 ? [] : [...new Map(steps.filter(s => s.rid).map(s => [s.t, s])).values()], left = k < 0 || more ? 0 : Math.max(0, sk.s.length - 5);
-    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${whoOf(l)}說的話聽得懂了` : '這幾句會講了'}</h1>${c.pts.size ? `<p>${mean(c.pts).slice(1)}</p>` : ''}</div>
+    root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${k < 0 ? `${hearOf(l)}說的話聽得懂了` : '這幾句會講了'}</h1>${c.pts.size ? `<p>${mean(c.pts).slice(1)}</p>` : ''}</div>
       <div class="mine">${S.map(x => `<div class="it hl">${chipsHtml(chips(L(), x, c.own, c.dict))}<div class="itb"><p>${esc(x.zh)}${pt(c.pts.get(x.t))}</p>${btns(x, x.id)}</div></div>`).join('')}</div>
       <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">接著上：${esc(nx.title)}</button>` : ''}${left ? `<button class="sub" data-a="more">再多學 ${left} 句</button>` : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     const a = await choose(root);
