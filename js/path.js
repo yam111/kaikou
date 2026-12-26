@@ -158,7 +158,7 @@ view('part', (root, { no, p, more }) => {
     const c = { own: taught(999, l.word), dict: C().common, no, noun: true, who: tell ? tellOf(l) : k < 0 ? hearOf(l) : whoOf(l), done: (s, r) => { if (s.old) used(s, r); if (s.k === 'tell') full = r === 'ok'; } };
     let warm = k === 0 && !more ? oldSay(no, dueItems()) : [];
     if (!more) {
-      const x = sk?.s[0], im = x && ill(illOf(L(), chips(L(), x, c.own, c.dict), { t: x.t, noun: true }));
+      const x = sk?.s[0], im = x && ill(illOf(L(), chips(L(), x, c.own, c.dict), { t: x.t, no, noun: true }));
       root.innerHTML = X0() + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `${im || ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(me.title)}</h1><p class="say">${tell ? zh(l.tell.open) : k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>${tell ? `<p class="note">先一點一點練，再自己從頭講到完。<br>漏掉的，對方會再問你。</p>` : ''}${warm.length ? `<p class="note">開頭先複習 ${warm.length} 句別的場合學的，比較不會忘。</p>` : ''}`, `<div class="stack"><button class="cta" data-a="go">開始</button>${warm.length ? '<button class="lk" data-a="new">不複習，直接上新的</button>' : ''}</div>`);
       const a = await choose(root);
       if (a === null) return;
@@ -171,7 +171,7 @@ view('part', (root, { no, p, more }) => {
     save();
     const S = tell ? l.tell.pts : k < 0 ? [] : [...new Map(steps.filter(s => s.rid).map(s => [s.t, s])).values()], left = k < 0 || more ? 0 : Math.max(0, sk.s.length - 5);
     root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${tell ? full ? `這件事你${c.tl?.size && !c.pts?.size ? '排得出來' : '講得清楚'}了` : '這件事從頭講過一遍了' : k < 0 ? `${hearOf(l)}說的話聽得懂了` : c.tl?.size && !c.pts?.size ? '這幾句排得出來了' : '這幾句會講了'}</h1>${total(c, S) ? `<p>${total(c, S)}</p>` : ''}</div>
-      <div class="mine">${S.map(x => { const cs = chips(L(), x, c.own, c.dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, noun: true }), 'tiny'), pt(c, x), x.id); }).join('')}</div>
+      <div class="mine">${S.map(x => { const cs = chips(L(), x, c.own, c.dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, no, noun: true }), 'tiny'), pt(c, x), x.id); }).join('')}</div>
       <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">接著上：${esc(nx.title)}</button>` : ''}${left ? `<button class="sub" data-a="more">再多學 ${left} 句</button>` : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     const a = await choose(root);
     if (a === 'next') go(nx.id === 'sim' ? 'sim' : 'part', { no, p: nx.id }, { replace: true });

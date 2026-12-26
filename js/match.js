@@ -322,6 +322,13 @@ export function romaOf(text, K) {
 // 一格一個詞，每格列出同一個音的各種寫法（分かりました／わかりました），聽成哪一種都算。'*'：名字，講什麼都行。
 const ALIKE = [['分か', 'わか'], ['初め', 'はじめ'], ['下さい', 'ください'], ['美味し', 'おいし'], ['良', 'よ'], ['出来', 'でき'], ['頂', 'いただ'], ['有難う', 'ありがと'], ['有り難う', 'ありがとう'], ['宜しく', 'よろしく'], ['御', 'ご'], ['何処', 'どこ'], ['致し', 'いたし'], ['欲し', 'ほし'], ['居', 'い'], ['事', 'こと'], ['時', 'とき'], ['物', 'もの'], ['所', 'ところ'], ['方', 'ほう'], ['一人', 'ひとり'], ['二人', 'ふたり'], ['一つ', 'ひとつ'], ['二つ', 'ふたつ'], ['三つ', 'みっつ'], ['四つ', 'よっつ'], ['五つ', 'いつつ'], ['ひと口', 'ひとくち'], ['大丈夫', 'だいじょうぶ'], ['綺麗', 'きれい'], ['沢山', 'たくさん'], ['本当', 'ほんと'], ['辛', 'から'], ['一寸', 'ちょっと'], ['済みません', 'すみません'], ['すいません', 'すみません'], ['ラーメン', 'らーめん'], ['ございます', '御座います'], ['オッケー', 'オーケー'], ['チェックイン', 'チェック・イン'], ['玉子', '卵'], ['珈琲', 'コーヒー'], ['煙草', 'タバコ'], ['タバコ', 'たばこ'], ['トイレ', 'といれ']];
 const SPELL = { ワイファイ: ['WI−FI', 'WI‐FI', 'WIFI'], ok: ['OKAY'], okay: ['OK'], 'wi-fi': ['WIFI', 'WI FI', 'WIFI', 'WHY FI'], 't-shirt': ['T SHIRT', 'TEE SHIRT', 'TSHIRT'], atm: ['A T M'], 'mr': ['MISTER'], 'mrs': ['MISSUS'], 'u.s': ['U S'], check: ['CHEQUE'], takeout: ['TAKE OUT'], takeaway: ['TAKE AWAY'], checkout: ['CHECK OUT'], iced: ['ICE'], decaf: ['DECALF', 'DECAFF', 'DECAPH'], 'non-smoking': ['NONSMOKING', 'NON-MOKING'], knee: ['NEE', 'NE'], hurts: ['HERTZ'], checked: ['CHECK'], restroom: ['REST ROOM'], 'half-price': ['HALF PRICE'] };
+// 房號一個字一個字念（七〇五＝ななまるご），手機會聽成「七百五」或「705」：這幾種寫法都算
+function roomNo(w) {
+  const m = /[〇一二三四五六七八九]*〇[〇一二三四五六七八九]*/.exec(w)?.[0];
+  if (!m || m.length < 2) return [];
+  const D = '〇一二三四五六七八九', n = [...m].map(c => D.indexOf(c)), big = n.map((x, i) => x ? (x === 1 && i < n.length - 1 ? '' : D[x]) + ['', '十', '百', '千'][n.length - 1 - i] : '').join('');
+  return [big, n.join(''), m.replace(/〇/g, '零')].map(x => w.replace(m, x));
+}
 export const hasName = (lang, t) => slots(lang, t).some(s => s[0] === '*');
 export function slots(lang, t) {
   const out = [];
@@ -332,7 +339,7 @@ export function slots(lang, t) {
       const a = w.replace(RUBY, '$1'), b = w.replace(RUBY, '$2'), all = new Set([a, b]);
       if (NAMES.has(a)) { out.push(['*']); continue; }
       for (const x of [...all]) for (const [p, q] of ALIKE) { if (x.includes(p)) all.add(x.replace(p, q)); if (x.includes(q)) all.add(x.replace(q, p)); }
-      for (const x of SPELL[b] || []) all.add(x);
+      for (const x of [...SPELL[b] || [], ...roomNo(a)]) all.add(x);
       out.push([...all].slice(0, 10));
     } else {
       const w = raw.replace(/[’‘`]/g, "'").replace(/^[^A-Za-z0-9$]+|[^A-Za-z0-9]+$/g, '');

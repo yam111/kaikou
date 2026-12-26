@@ -1,5 +1,6 @@
 # 用真的聲音檔當麥克風，看手機裡的語音辨識整條路通不通。
 # python test/hear.py ja|en [幾句]　　一句一句聽
+# python test/hear.py ja|en say 201-245 [幾句]　　場合裡他要講的句子（骨架、回答、講清楚），抽幾句來聽
 # python test/hear.py cases　　沒講話、有雜音、講到一半停下來、講錯這些狀況
 # python test/hear.py ja|en scene 1-3　　一個場合從頭到尾，每一句都用聲音講
 # python test/hear.py ja|en tell 201-245　　進階場合的「把這件事講清楚」：一口氣講完、中間停下來想、只講一點、倒著講
@@ -124,7 +125,7 @@ def scenes(lang, part):
     """一個場合從頭到尾，每一句都用聲音講"""
     from flow import scene
     from walk import FAST
-    d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
+    d = data(lang)
     a = App(lang, ear=FAST + MIC + saying(lang, d), state={'v': 1, 'lang': lang, 'seen': {'hi': 1, 'how': 1}})
     a.lang, a.data = lang, d
     a.p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
@@ -184,7 +185,7 @@ def tells(lang, part):
 
 def lesson(lang, part, shot):
     from walk import FAST, sheet, walk
-    d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
+    d = data(lang)
     a = App(lang, ear=FAST + MIC + saying(lang, d), state={'v': 1, 'lang': lang, 'set': {'zi': True}, 'seen': {'hi': 1}})
     a.p.evaluate("import('./js/ear.js').then(E => new Promise(r => { const f = () => { if (E.EAR.s === 'ok') r(); }; E.onEar(f); f(); }))")
     lo, _, hi = part.partition('-')
@@ -216,13 +217,14 @@ elif __name__ == '__main__' and sys.argv[2:3] == ['lesson']:
     lesson(sys.argv[1], sys.argv[3], 'shot' in sys.argv)
 elif __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    lang, n = sys.argv[1], int((sys.argv + ['12'])[2])
+    say = sys.argv.pop(2) and sys.argv.pop(2).split('-') if sys.argv[2:3] == ['say'] else None
+    lang, n = sys.argv[1], int((sys.argv + ['60' if say else '12'])[2])
     wk = bool(os.environ.get('KK_WEBKIT'))
     a = App(lang, ear=RAW if wk else MIC, state={'v': 1, 'lang': lang, 'seen': {'hi': 1}})
     a.p.set_default_timeout(120000)
     print(a.p.evaluate("""async l => { const E = await import('./js/ear.js'), t = performance.now(); E.warm(l); await new Promise(r => { const f = () => { if (['ok', 'bad'].includes(E.EAR.s)) r(); }; E.onEar(f); f(); }); window.E = E; return { ...E.EAR, 花了: Math.round(performance.now() - t) }; }""", lang))
-    d = json.load(open('data/%s.json' % lang, encoding='utf-8'))
-    L = list({s['t']: s for l in d['zero'] for s in l['steps'] if s['k'] in ('block', 'join', 'swap')}.values())
+    d = data(lang)
+    L = list({s['t']: s for l in d['levels'] if int(say[0]) <= l['no'] <= int(say[-1]) for s in [x for k in l['say'] for x in k['s']] + [x for t in l['sim']['turns'] for x in t['ans']] + l.get('tell', {}).get('pts', [])}.values()) if say else list({s['t']: s for l in d['zero'] for s in l['steps'] if s['k'] in ('block', 'join', 'swap')}.values())
     random.seed(4)
     ok = 0
     for s in (L[:4] + random.sample(L[4:], n - 4)) if n < len(L) else L:
