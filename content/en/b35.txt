@@ -1,0 +1,127 @@
+@no 235
+@title 唱歌、彈吉他
+@sign Live Music
+@goal 聊到音樂不會只說「喜歡」：講清楚你在玩什麼、怎麼學的、喜歡哪種歌，再問對方
+@npc 隔壁桌的人，四十歲左右男生，愛爾蘭人，每個星期都來聽現場，愛開玩笑
+@voice ie-m
+@scene 晚上的音樂酒吧，樂團中場休息，隔壁桌的人跟你聊起來
+@persona 你是坐在隔壁桌的客人，四十一歲，愛爾蘭人，在這個城市住了十年，每個星期五都來這間音樂酒吧。個性爽朗、愛開玩笑，聽到別人會樂器就很有興趣，會一直追問：學多久、怎麼學的、都彈什麼歌，還會鼓勵對方上台。自己唱歌會走音，可是很愛跟著唱。
+
+[骨架]
+= I've been learning 〇〇. / I've been playing 〇〇. | 說你在學什麼、玩了多久、怎麼練 | been learning/been practicing/been playing
+S I've been playing <the guitar for years>. | 我彈吉他好幾年了。 | 手指頭都長繭了，對方問你是不是剛學。 | ~T6244490
+S I've been learning <to sing>. | 我最近在學唱歌。 | 想把聲音練好，找了老師教，朋友問你最近在忙什麼。 | ~T265505
+S I've been learning <the drums>. | 我最近在學打鼓。 | 包包裡插著兩根棒子，隔壁的人問你那是什麼。 | ~T265505
+S I've been learning <this song>. | 我最近在學這首歌。 | 店裡剛好放到你這禮拜一直在練的那一首。 | ~T265505
+S I've been practicing <every night>. | 我最近每天晚上都在練。 | 朋友說你進步好多，問你怎麼練的。 | ~T5498826
+S I've been practicing <for a show>. | 我最近在為了一場表演練習。 | 下個月要上台，你最近都沒空出來玩。 | ~T5498826
+= I'm into 〇〇. | 說你喜歡哪一種音樂 | into
+S I'm into <slow songs>. | 我喜歡慢歌。 | 太快的你手跟不上，聽的、彈的都是這一種。 | ~T8896445
+S I'm into <classic rock>. | 我喜歡經典老搖滾。 | 你的歌單都是爸媽年輕時候的樂團，吉他很大聲。 | ~T13646786
+S I'm into <sad songs>. | 我喜歡悲傷的歌。 | 下雨天一個人聽，會有點想哭的那一種。 | ~T8896445
+S I'm into <live music>. | 我喜歡聽現場音樂。 | 比起在家用耳機聽，你更愛去店裡看人家唱。 | ~T8896445
+S I'm into <anything with a guitar>. | 只要有吉他的我都喜歡。 | 哪一種風格都好，裡面有那個六條弦的聲音就行。 | ~T8896445
+S I'm into <songs I can sing along to>. | 我喜歡可以跟著唱的歌。 | 副歌很好記，全場都會一起開口的那一種。 | ~T8896445
+= Can you 〇〇? | 請對方唱、彈，或問他會不會 | can you
+S Can you <play this one>? | 你會彈這首嗎？ | 對方坐在鋼琴前面，你把手機裡的歌放給他聽。 | ~T34911
+S Can you <sing it a little lower>? | 你可以唱低一點嗎？ | 兩個人一起練，他的聲音太高，你跟不上。 | ~T60099
+S Can you <play and sing at the same time>? | 你可以邊彈邊唱嗎？ | 對方手指很靈活，你好奇他能不能同時開口。 | ~T755015
+S Can you <teach me that>? | 你可以教我那個嗎？ | 他剛剛彈了一段很厲害的，你也想學。 | ~T10055184
+S Can you <play something slower>? | 你可以彈慢一點的歌嗎？ | 對方彈的都太快太吵了，你想聽抒情的。 | ~T34911
+S Can you <play the drums>? | 你會打鼓嗎？ | 樂團少一個人，你問隔壁桌的會不會。 | T4087658
+
+[聽]
+L You come here a lot? | 你常來這裡嗎？ | come here a lot | -
+L What kind of music are you into? | 你喜歡哪種音樂？ | are you into | -
+L Do you know this song? | 你知道這首歌嗎？ | know this song | -
+L You've gotta hear the next band. | 下一個樂團你一定要聽。 | the next band | -
+L It sounds way better live. | 現場聽好聽太多了。 | better live | -
+L Wanna go up front? | 要不要到前面去？ | up front | -
+
+[講清楚]
+O 你吉他彈了三年，是自己看影片學的。你喜歡慢歌，都邊彈邊唱。下個月，你要第一次上台唱歌。隔壁桌的人問起，你講給他聽。
+N So, do you play anything? | 那你有在玩什麼樂器嗎？ | -
+P I've been playing the guitar for three years. | 我吉他彈了三年。 | 吉他彈了三年 | guitar/three years | ~T6244490
+? What do you play? | 你玩什麼樂器？
+P I taught myself by watching videos. | 我自己看影片學的。 | 自己看影片學的 | taught/videos/video/myself | ~T2641030
+? Do you have a teacher? | 你有老師教嗎？
+P I'm into slow songs. I sing while I play. | 我喜歡慢歌，都邊彈邊唱。 | 喜歡慢歌，邊彈邊唱 | slow/while/ballad | ~T8896445
+? What kind of music do you like? | 你喜歡哪種音樂？
+P I'm singing on stage for the first time next month. | 下個月，我要第一次上台唱歌。 | 下個月第一次上台唱歌 | stage/first time/next month | -
+? Have you ever been on stage? | 你上過台嗎？
+Z That's awesome. I'd love to hear you sometime. | 太棒了，改天真想聽你唱。
+
+[上場]
+O 音樂酒吧，樂團休息的時候，隔壁桌的人跟你聊起來。你吉他彈了三年，自己看影片學的，喜歡慢歌，下個月要第一次上台唱。
+# play
+N Great band, right? Do you play anything yourself? | 這個團很棒吧？你自己有玩樂器嗎？ | -
+N I saw you watching the guitar player. Do you play, too? | 我看到你一直在看吉他手。你也有在彈嗎？ | -
+E Do you play music? | 你有在玩音樂嗎？
+W guitar 有，吉他彈了三年
+A guitar | Yeah, I've been playing the guitar for three years. | 有，我吉他彈了三年。 | guitar/three years
+R guitar | Three years? You must be pretty good, then. | 三年了？那你應該滿厲害的。
+# learn s
+N Did someone teach you? | 有人教你嗎？ | -
+N How did you learn? | 你是怎麼學的？ | -
+E Do you have a teacher? | 你有老師嗎？
+W video 自己看影片學的
+A video | I taught myself by watching videos. | 我自己看影片學的。 | taught/videos/video/myself
+R video | No way. All by yourself? That's impressive. | 真的假的，全靠自己？太厲害了。
+# style s
+N What kind of stuff do you play? | 你都彈哪一種歌？ | -
+N So what are you into? | 那你喜歡哪一種？ | -
+E What kind of music do you like? | 你喜歡哪種音樂？
+W slow 喜歡慢歌，都邊彈邊唱
+A slow | I'm into slow songs. I sing while I play. | 我喜歡慢歌，都邊彈邊唱。 | slow/while/ballad
+R slow | Nice. A good slow song gets me every time. | 不錯喔，好聽的慢歌每次都會打動我。
+# stage s
+N You should get up there sometime. | 你哪天也該上去唱唱看。 | -
+N Have you ever been on stage? | 你上過台嗎？ | -
+E Do you ever sing on stage? | 你會上台唱嗎？
+W first 下個月要第一次上台唱
+A first | I'm singing on stage for the first time next month. | 下個月，我要第一次上台唱歌。 | stage/first time/next month
+R first | Next month? I'm coming. Save me a seat. | 下個月？我一定去，幫我留個位子。
+# you
+C 牆邊有一台鋼琴。換你問他會不會彈。
+A you | How about you? Can you play the piano? | 那你呢？你會彈鋼琴嗎？ | piano/you play/about you
+I No, but I play the fiddle. My dad taught me. | 不會，不過我會拉小提琴，我爸教的。 | 不會鋼琴，會拉小提琴
+I A little. My parents made me take lessons as a kid. | 會一點，小時候爸媽逼我去上課。 | 會一點鋼琴
+I Nope. I just come here to listen. | 不會，我只是來這裡聽的。 | 不會，只是來聽
+Q 他會什麼樂器？
+# together
+C 樂團又開始了，是你最喜歡的歌，全場都在唱。找他跟你一起唱。
+A sing | I love this one! Come on, sing with me! | 我超愛這首！來嘛，跟我一起唱！ | sing/with me/together
+R sing | I thought you'd never ask! | 就等你這句話！
+# now ! >style <together
+N Come on, sing me a line or two. | 來嘛，唱一兩句給我聽。 | -
+E Can you sing a little for me? | 可以唱一點給我聽嗎？
+W shy 說現在不好意思
+W later 說等一下，你最近在學一首新歌
+A shy | Not here. I'm too shy. | 不要在這裡啦，我太害羞了。 | shy/not here/not now/^no/embarrassed
+A later | Maybe later. I've been learning a new song. | 等一下好了，我最近在學一首新歌。 | later/learning/new song/okay/^sure/^yes/^yeah
+R shy | Fair enough. Maybe after another drink. | 好吧，也許再喝一杯之後。
+R later | I'll hold you to that. | 說到要做到喔。
+# offkey ! <together
+N I love singing, but I can't carry a tune. | 我很愛唱歌，可是我五音不全。 | ~T1951385
+E I'm a terrible singer. | 我唱歌很難聽。
+W fun 安慰他，唱得開心就好
+W same 說你也是，所以才一直練
+A same | Same here. That's why I've been practicing. | 我也是，所以我最近一直在練。 | same here/me too/practicing/that's why
+A fun | That's okay. It's all about having fun. | 沒關係，唱得開心最重要。 | okay/fun/worry/matter
+R same | Ha! Then maybe there's still hope for me. | 哈！那我說不定還有救。
+R fun | That's what I tell my neighbors. | 我也是這樣跟我鄰居說的。
+Z This is why I come here every week! | 我每個星期都來，就是為了這個！
+
+[地雷]
+! I taught myself. | 「自學」常說 I taught myself 或 I'm self-taught。說 I study by myself，容易被聽成「我一個人讀書」，不是在講學樂器。
+! I play the guitar. | 彈吉他、彈鋼琴、打鼓、拉小提琴，英文都用 play：play the guitar、play the drums。不用另外找「彈、打、拉」是哪個字。
+
+[字]
+the guitar=吉他; guitar=吉他; guitar player=吉他手; learning=學; to sing=唱歌; sing=唱; singing=唱歌; singer=唱歌的人; the drums=鼓; songs=歌; practicing=練習; every night=每天晚上; show=表演; into=喜歡、著迷; slow songs=慢歌; slow song=慢歌; classic rock=經典老搖滾; sad=悲傷的; live music=現場音樂; anything with=只要有…的都; sing along to=跟著唱; play=彈、玩（樂器）; play this one=彈這首; play anything=玩什麼樂器; a little lower=低一點; at the same time=同時; teach me=教我; slower=慢一點的
+come here a lot=常來這裡; what kind of=哪一種; what kind of music=哪種音樂; music=音樂; this song=這首歌; you've gotta=你一定要; hear=聽; the next band=下一個樂團; band=樂團; sounds=聽起來; way better=好太多了; live=現場的; go up front=到前面去
+taught myself=自學; by watching videos=靠看影片; watching=看; on stage=在台上; for the first time=第一次; next month=下個月; teacher=老師; ever=曾經; awesome=太棒了; i'd love to=我很想; sometime=改天; yourself=你自己; saw=看到; pretty good=滿厲害的; teach you=教你; learn=學; no way=真的假的; all by yourself=全靠你自己; impressive=厲害; stuff=東西; gets me every time=每次都會打動我; get up there=上台去; i'm coming=我會去; save me a seat=幫我留位子
+fiddle=小提琴（民謠常用的叫法）; my dad=我爸; taught me=教我; come on=來嘛; a line or two=一兩句; a little=一點點; for me=給我聽; shy=害羞; fair enough=好吧、有道理; another drink=再一杯; can't carry a tune=五音不全; terrible=很糟; that's okay=沒關係; it's all about=最重要的是; having fun=開心; tell my neighbors=跟我鄰居說
+three years=三年; nice=不錯; love=很愛、超愛; maybe=也許
+playing=彈、玩（樂器）; for years=好幾年了; while i play=一邊彈的時候; piano=鋼琴; my parents made me=爸媽逼我; same here=我也是; take lessons=去上課; as a kid=小時候; come here to listen=來這裡聽; with me=跟我一起; i thought you'd never ask=就等你這句話; that's why=所以、這就是為什麼; ha=哈; there's still hope for me=我還有救
+every week=每個星期
+later=等一下; a new song=一首新歌; i'll hold you to that=說到要做到喔

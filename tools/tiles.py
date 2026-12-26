@@ -259,7 +259,7 @@ def main():
     langs, what = [a for a in args if a in ('ja', 'en')] or ['ja', 'en'], 'zero' if 'zero' in args else 'scene' if 'scene' in args else ''
     jobs = [(l, *r) for l in langs for r in rows(l, what)]
     if cmd == 'run':
-        with cf.ThreadPoolExecutor(3) as ex:
+        with cf.ThreadPoolExecutor(int(os.environ.get('N', 3))) as ex:
             list(ex.map(one, jobs))
         judge(jobs)
     db, wait, none, tot, alts, drop, half = load(), 0, [], 0, 0, 0, 0

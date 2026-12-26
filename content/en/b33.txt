@@ -1,0 +1,150 @@
+@no 233
+@title 叫救護車
+@sign 911
+@goal 打 911，聽懂對方一題一題在問什麼，把地點、誰怎麼了、有沒有呼吸講清楚
+@npc 911接線員，四十歲左右男生，聲音冷靜，講話快，問題都很短
+@voice us-m
+@scene 聯合車站（Union Station）的北邊入口前面，你朋友突然昏倒，你用手機打 911
+@persona 你是美國 911 的接線員，四十一歲男生，聲音冷靜，講話快，問題都很短。照順序問：地點、要警察還是救護車、發生什麼事、有沒有醒著和呼吸、對方的電話，再說救護車來之前該做什麼。不判斷是什麼病。對方很慌就請他先冷靜，聽不懂就換短一點的講法。
+
+[骨架]
+= My friend 〇〇. | 用一句話講誰怎麼了 | passed out/fell/hit by/breathe/bleeding
+S My friend <passed out>. | 我朋友昏倒了。 | 你們走在路上，旁邊的人突然沒力，躺在地上。 | ~T1867998
+S An older man <fell down the stairs>. | 有位老先生從樓梯上跌下來了。 | 你看到一位年紀很大的人踩空。 | ~T5927056
+S Someone <got hit by a car>. | 有人被車撞了。 | 你在路口，親眼看到一台車撞到走斑馬線的人。 | ~T3422137
+S A man <fell into the river>. | 有個男的掉進河裡了。 | 你在橋上，看到有人沒站穩，整個人摔下去。 | ~T300674
+S My friend <can't breathe>. | 我朋友沒辦法呼吸。 | 他坐在地上，嘴巴張得很大，一直吸不到氣。 | ~T8105314
+S Her hand <won't stop bleeding>. | 她的手血止不住。 | 朋友切水果切到自己，壓了很久還是一直流。 | ~T12656122
+= We're 〇〇. | 講你們現在在哪裡 | we're
+S We're <in front of the station>. | 我們在車站前面。 | 你旁邊人來人往，大家都要去搭火車。 | ~T13216014
+S We're <on the third floor>. | 我們在三樓。 | 你從飯店房間走出來，走廊上寫著 3F。 | T7722416
+S We're <in the parking lot>. | 我們在停車場。 | 你旁邊停了一整排車，你們的車也在這裡。 | ~T12888684
+S We're <across from the bank>. | 我們在銀行對面。 | 馬路另一邊那棟，門口有提款機。 | ~T13216014
+S We're <next to a gas station>. | 我們在加油站旁邊。 | 旁邊有好幾台車在排隊加油。 | ~T13216014
+S We're <at the north entrance>. | 我們在北邊入口。 | 大樓有好幾個門，你抬頭看牌子上的方向。 | ~T14013040
+= Should I 〇〇? | 不知道該不該做，先問他 | should i
+S Should I <move him>? | 我要移動他嗎？ | 朋友躺在人行道上，你想扶他到旁邊，又怕不行。 | ~T2249948
+S Should I <give him water>? | 我要給他喝水嗎？ | 你手上剛好有一瓶還沒開的。 | ~T2249948
+S Should I <cover him with my jacket>? | 我要用外套幫他蓋著嗎？ | 外面很冷，他躺在地上。 | ~T2249948
+S Should I <try to wake him up>? | 我要試著叫醒他嗎？ | 他閉著眼睛，看起來像睡著了。 | ~T6662608
+S Should I <wait outside>? | 我要去外面等嗎？ | 你們在飯店房間，怕救護人員找不到。 | ~T2249948
+S Should I <stay on the line>? | 我要先別掛電話嗎？ | 你們講完了，你不知道可不可以掛斷。 | ~T2249948
+
+[聽]
+L What's the address of your emergency? | 出事的地點在哪裡？ | address | W:nyc.gov
+L Tell me exactly what happened. | 跟我說清楚發生什麼事。 | what happened | ~T2444
+L Do you need police, fire, or medical? | 你要警察、消防，還是醫療救護？ | medical | -
+L Is he awake? | 他醒著嗎？ | awake | ~T11338257
+L Is he breathing? | 他有在呼吸嗎？ | breathing | T239892
+L What's the number you're calling from? | 你現在用的電話是幾號？ | calling from | -
+L Help is on the way. | 救護人員已經在路上了。 | on the way | T2648134
+L Don't hang up. | 不要掛電話。 | hang up | T2245348
+
+[講清楚]
+O 你和朋友在聯合車站（Union Station）的北邊入口前面。朋友突然昏倒了。你叫他，他沒有反應，可是有在呼吸。你打 911，要叫救護車。
+N 911, what's the address of your emergency? | 911，出事的地點在哪裡？ | W:nyc.gov
+P We're in front of Union Station, at the north entrance. | 我們在聯合車站前面，北邊入口。 | 在聯合車站北邊入口前面 | station/entrance | ~T13216014
+? Where are you right now? | 你現在在哪裡？
+P I need an ambulance. | 我需要救護車。 | 要叫救護車 | ambulance | T2387475
+? Do you need police, fire, or medical? | 你要警察、消防，還是醫療救護？
+P My friend suddenly passed out. | 我朋友突然昏倒了。 | 朋友突然昏倒 | passed out/fainted/collapsed/pass out | ~T1867998
+? What happened? | 發生什麼事？
+P He won't wake up, but he's breathing. | 他叫不醒，可是有在呼吸。 | 叫不醒，可是有呼吸 | breathing/wake up/responding | ~T1713905
+? Is he awake? Is he breathing? | 他醒著嗎？有在呼吸嗎？
+Z Okay, I'm sending an ambulance now. Don't hang up. | 好，我現在就派救護車過去，不要掛電話。
+
+[上場]
+O 你和朋友在聯合車站（Union Station）的北邊入口前面。朋友突然昏倒了，叫不醒，可是有在呼吸。你打了 911，電話接通了。
+# where
+N 911, what's the address of your emergency? | 911，出事的地點在哪裡？ | W:nyc.gov
+N 911, where is your emergency? | 911，哪裡出事了？ | W:nyc.gov
+E Where are you? | 你在哪裡？
+W station 你們在聯合車站（Union Station）前面，北邊入口
+A station | We're in front of Union Station, at the north entrance. | 我們在聯合車站前面，北邊入口。 | station/entrance
+A other | I need an ambulance! | 我需要救護車！ | ambulance/help/passed out/hurry
+R station | Union Station, north entrance. Got it. | 聯合車站，北邊入口，知道了。
+G other > addr
+# addr ?
+N Okay, I'm going to help you. Where are you? | 好，我會幫你。你在哪裡？ | ~T2168
+E Where are you right now? | 你現在在哪裡？
+W station 你們在聯合車站（Union Station）前面，北邊入口
+A station | We're in front of Union Station, at the north entrance. | 我們在聯合車站前面，北邊入口。 | station/entrance
+R station | Union Station, north entrance. Got it. | 聯合車站，北邊入口，知道了。
+# service s
+N Do you need police, fire, or medical? | 你要警察、消防，還是醫療救護？ | -
+N Do you need police, fire, or an ambulance? | 你要警察、消防，還是救護車？ | -
+E Do you need an ambulance? | 你需要救護車嗎？
+W ambulance 你要叫救護車
+A ambulance | I need an ambulance. | 我需要救護車。 | ambulance
+R ambulance | Okay, I'm sending one now. | 好，我現在就派過去。
+# what s
+N Okay, tell me exactly what happened. | 好，跟我說清楚發生什麼事。 | ~T2444
+N What's going on there? | 那邊怎麼了？ | -
+E What happened? | 發生什麼事？
+W friend 你朋友突然昏倒了
+A friend | My friend suddenly passed out. | 我朋友突然昏倒了。 | passed out/fainted/collapsed/pass out
+R friend | Okay. I'm going to ask you a few questions. | 好，我要問你幾個問題。
+# awake s
+N Is he awake, and is he breathing? | 他醒著嗎？有在呼吸嗎？ | ~T239892
+N Is he conscious? Is he breathing? | 他有意識嗎？有在呼吸嗎？ | ~T239892
+E Is he awake? Is he breathing? | 他醒著嗎？有在呼吸嗎？
+W breathing 他叫不醒，可是有在呼吸
+A breathing | He won't wake up, but he's breathing. | 他叫不醒，可是有在呼吸。 | breathing/wake up/responding
+R breathing | Okay, he's breathing. You're doing great. | 好，他有在呼吸。你做得很好。
+# phone
+N What's the number you're calling from? | 你現在用的電話是幾號？ | -
+N What's your phone number, in case we get cut off? | 你的電話幾號？萬一斷線，我們可以打回去。 | -
+E What's your phone number? | 你的電話幾號？
+W number 你的電話是 212-555-0142，講給他聽
+A number | It's two one two, five five five, oh one four two. | 是 212-555-0142。 | five/zero/oh one/number/212/555/0142/2125550142
+R number | Got it. If we get cut off, I'll call you back. | 知道了。斷線的話，我會打回去。
+# now
+C 電話還沒掛。你想把朋友扶到旁邊，又怕不能動他。問他。
+A move | Should I move him? | 我要移動他嗎？ | move/should
+I No, don't move him. Just stay with him. | 不要，不要動他，陪著他就好。 | 不要動他，待在旁邊
+I No. When you see the ambulance, wave them down. | 不要。看到救護車，就揮手叫他們過來。 | 看到救護車就揮手
+I No. Watch his breathing until they get there. | 不要。在他們到之前，一直看他有沒有呼吸。 | 一直看他有沒有呼吸
+Q 他要你做什麼？
+# landmark ! >where <phone
+N Is there anything near you that's easy to see? | 你們附近有什麼明顯的東西嗎？ | -
+N Are there any landmarks near you? | 你們附近有什麼明顯的地標嗎？ | ~T25025
+E What's near you? | 你們附近有什麼？
+W cafe 你們在咖啡店旁邊
+W bus 你們在公車站對面
+A cafe | We're next to a coffee shop. | 我們在咖啡店旁邊。 | coffee/cafe
+A bus | We're across from the bus stop. | 我們在公車站對面。 | bus
+R cafe | Next to a coffee shop. I'll tell the crew. | 咖啡店旁邊，我會跟救護人員說。
+R bus | Across from the bus stop. I'll tell the crew. | 公車站對面，我會跟救護人員說。
+# age ! >what <phone
+N How old is he? | 他幾歲？ | T288982
+E About how old? | 大概幾歲？
+W thirty 他三十歲
+W about 你不確定，大概二十五歲左右
+A thirty | He's thirty. | 他三十歲。 | thirty/30
+A about | He's about twenty-five. | 他大概二十五歲。 | twenty/25/about
+R thirty | Thirty. Okay. | 三十歲，好。
+R about | About twenty-five. Okay. | 二十五歲左右，好。
+# illness ! >awake <phone
+N Does he have any medical problems? | 他有什麼病嗎？ | ~T2663152
+E Any health problems? | 有什麼健康上的問題嗎？
+W unsure 你不知道
+W none 沒有，他平常很健康
+A unsure | I'm not sure. Sorry. | 我不確定，抱歉。 | not sure/don't know/no idea
+A none | No, he's usually healthy. | 沒有，他平常很健康。 | ^no/healthy
+R unsure | That's okay. | 沒關係。
+R none | Okay, good to know. | 好，知道了。
+Z They're almost there. Stay on the line until you see them. | 他們快到了。看到他們之前，先別掛電話。
+Z Help is almost there. Don't hang up until you see them. | 救護人員快到了，看到他們之前，不要掛電話。
+
+[地雷]
+! My friend suddenly passed out. | pass out 是昏倒，pass away 是過世，只差一個字，千萬不要講錯。
+! I need an ambulance. | 在美國，警察、火災、救護車都打 911。接起來，通常一開始就會確認地點，所以先講你在哪裡。萬一斷線，他們比較有機會找到你。
+
+[字]
+friend=朋友; passed out=昏倒了; a man=一個男的; someone=有人; fell down the stairs=從樓梯上跌下來; got hit by a car=被車撞了; can't breathe=沒辦法呼吸; breathing=在呼吸; her hand=她的手; won't stop bleeding=血止不住; suddenly=突然; won't wake up=叫不醒
+station=車站; union station=聯合車站（美國很多城市都有）; on the third floor=在三樓; parking lot=停車場; across from=在…對面; bank=銀行; next to=在…旁邊; gas station=加油站; north entrance=北邊入口; coffee shop=咖啡店; bus stop=公車站; in front of=在…前面
+move=移動; give him water=給他喝水; cover him=幫他蓋著; my jacket=我的外套; wait outside=在外面等; stay on the line=先別掛電話、繼續講電話; stay with him=陪著他
+address=地址、地點; emergency=緊急狀況; exactly=仔細地、確切地; happened=發生; awake=醒著; number=號碼; phone number=電話號碼; calling from=從…打來; on the way=在路上; hang up=掛電話; 911=美國的報案電話; police=警察; fire=火災、消防; ambulance=救護車; sending=派…過去
+help=幫忙、救援; help you=幫你; going on=發生、怎麼了; ask you a few questions=問你幾個問題; you're doing great=你做得很好; get cut off=斷線; in case=萬一、以防; call you back=打回去給你; watch his breathing=看著他有沒有在呼吸; until they get there=到他們到那裡為止
+easy to see=容易看到; near you=在你附近; anything=任何東西; the crew=救護人員; thirty=三十; twenty-five=二十五; about=大概; how old=幾歲; medical problems=身體上的毛病、病; usually=平常; healthy=健康; not sure=不確定; sorry=抱歉; good to know=知道這件事很好; that's okay=沒關係; almost there=快到了; got it=知道了; sending one=派一台過去; right now=現在
+older man=老先生; fell into the river=掉進河裡; try to wake him up=試著叫醒他; medical=醫療; conscious=有意識; wave them down=揮手叫他們過來; landmarks=明顯的地標; health problems=健康上的問題

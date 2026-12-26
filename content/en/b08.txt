@@ -1,0 +1,127 @@
+@no 208
+@title 最近怎麼樣
+@sign Main Street
+@goal 在街上遇到好久不見的朋友，把搬家、跑步、工作講給對方聽，再問問對方最近怎麼樣
+@npc 老同學，三十幾歲男生，以前跟你一起上攝影課，熱情、愛開玩笑
+@voice us-m
+@scene 星期六下午的大街上，你剛從店裡走出來，有個人一直看你，走過來才發現是好久不見的老同學
+@persona 你是三十幾歲的美國男生，以前跟對方一起上攝影課，已經兩年沒見了。在街上認出對方，超級開心。講話熱情、很口語，愛開點小玩笑，會誇對方。你最近也有新的變化，對方問你，你會很開心地講。
+
+[骨架]
+= I've been 〇〇 lately. | 別人問你近況，講這陣子一直怎麼樣 | been + lately
+S I've been <really busy> lately. | 我最近很忙。 | 好幾個禮拜沒休假了，朋友問你過得怎麼樣。 | T9772395
+S I haven't been <sleeping well> lately. | 我最近都睡不好。 | 你半夜一直醒，黑眼圈很重，同事問你怎麼了。 | T6296970
+S I've been <cooking a lot> lately. | 我最近很常自己做菜。 | 以前都叫外送，現在下班會先繞去超市。 | ~T4460874
+S I've been <running a lot> lately. | 我最近很常跑步。 | 朋友看你瘦了一圈，問你做了什麼。 | ~T4460874
+S I've been <eating out a lot> lately. | 我最近很常吃外面。 | 冰箱空空的，這禮拜你一次飯都沒煮。 | ~T1830590
+S I've been <really tired> lately. | 我最近很累。 | 朋友約你晚上出去，你一下班就想躺平。 | ~T9772395
+= I just 〇〇. | 講剛發生的新鮮事 | just
+S I just <moved>. | 我剛搬家。 | 客廳還堆著紙箱，朋友問你有什麼新鮮事。 | T256121
+S I just <started a new job>. | 我剛換新工作。 | 昨天第一天上班，朋友問你為什麼穿這麼正式。 | ~T10037486
+S I just <got back from a trip>. | 我剛旅行回來。 | 你曬得好黑，同事問你跑去哪裡了。 | ~T9534294
+S I just <got a haircut>. | 我剛剪了頭髮。 | 朋友看了你半天，說你哪裡不太一樣。 | T6033373
+S I just <got a cat>. | 我剛養了一隻貓。 | 你衣服上都是貓毛，朋友問你怎麼回事。 | ~T5264272
+S I just <bought a bike>. | 我剛買了一台腳踏車。 | 朋友問你怎麼不搭公車了，你指指門口。 | T4667050
+= You look 〇〇. | 說對方看起來怎麼樣 | you look
+S You look <great>. | 你氣色很好耶。 | 好久不見的朋友精神很好、一直笑，你誇他。 | T1895718
+S You look <so happy>. | 你看起來好開心。 | 朋友看完手機訊息，一直忍不住偷笑。 | ~T2044397
+S You look <tired>. | 你看起來很累。 | 很熟的朋友一直打哈欠，你關心他一下。 | T63218
+S You look <different>. | 你看起來不太一樣。 | 朋友換了髮型，你第一眼差點認不出來。 | ~T1895718
+S You look <so relaxed>. | 你看起來好放鬆。 | 朋友剛放完長假回來，整個人慢悠悠的。 | ~T2940738
+S You look <busy>. | 你看起來很忙。 | 同事一邊講電話一邊打字，你走過他旁邊。 | T68945
+
+[聽]
+L Oh my gosh, it's been forever! | 天啊，好久不見！ | been forever | ~T13483606
+L You haven't changed a bit! | 你一點都沒變耶！ | haven't changed | T3358721
+L What have you been up to? | 你最近都在做什麼？ | been up to | T2534831
+L Are you still living in the same place? | 你還住在原本的地方嗎？ | the same place | ~T1008820
+L I can't complain. | 還不錯啦。 | can't complain | T1216974
+L Just the same old, same old. | 就老樣子啊。 | same old | T10051455
+L Don't work too hard! | 別太累了喔！ | work too hard | T322830
+L Listen, I've got to run. | 欸，我得走了。 | got to run | T3821077
+
+[講清楚]
+O 你在街上遇到好久不見的朋友，對方問你最近怎麼樣。你上個月搬家了，新家走路十分鐘就到公司；你也開始每天早上跑步，可是最近工作很忙。把近況講給對方聽。
+N Hey, long time no see! What have you been up to? | 嘿，好久不見！你最近都在做什麼？ | ~T2534831
+P I just moved last month. | 我上個月剛搬家。 | 上個月搬家了 | moved/move/last month | ~T256121
+? So what's new? | 那有什麼新鮮事嗎？
+P It's only a ten-minute walk to work. | 走路去上班只要十分鐘。 | 走路去上班只要十分鐘 | walk/ten/minute | ~T3605508
+? Is your new place far from work? | 你的新家離公司遠嗎？
+P I've been running every morning. | 我現在每天早上都跑步。 | 開始每天早上跑步 | running/run/jog/morning | ~T848754
+? Have you been working out? | 你有在運動嗎？
+P But I've been really busy at work lately. | 可是我最近工作很忙。 | 可是最近工作很忙 | busy/crazy | ~T9772395
+? So how's work? | 那工作怎麼樣？
+Z Wow, that's a lot! You look great, though. | 哇，好多事喔！不過你氣色很好耶。
+
+[上場]
+O 你在街上遇到好久不見的朋友。你上個月搬家了，新家走路十分鐘就到公司；你也開始每天早上跑步，可是最近工作很忙。
+# how
+N Oh my gosh, long time no see! How have you been? | 天啊，好久不見！你過得好嗎？ | ~T64533
+N Hey, it's so good to see you! What's new? | 嘿，見到你真好！有什麼新鮮事嗎？ | ~T3818276
+E How are you? What's new? | 你好嗎？有什麼新鮮事？
+W move 很好，上個月剛搬家
+A move | I'm good! I just moved last month. | 我很好！我上個月剛搬家。 | moved/move/moving/new place/new house/new apartment
+R move | Oh, nice! Congratulations! | 喔，真好！恭喜你！
+# live s
+N So where are you living now? | 那你現在住在哪裡？ | ~T1008820
+N So where's your new place? | 那你的新家在哪裡？ | -
+E Where do you live now? | 你現在住在哪裡？
+W near 公司附近，走路十分鐘
+A near | It's close to work, just a ten-minute walk. | 離公司很近，走路只要十分鐘。 | close/near/walk/ten/work
+R near | Lucky! It takes me an hour to get to work. | 真好！我上班要一個小時耶。
+# run s
+N Have you been working out? | 你有在運動嗎？ | T3343277
+N You look great! Do you work out? | 你氣色很好耶！你有在運動嗎？ | -
+E Do you exercise? | 你有運動嗎？
+W run 每天早上都跑步
+A run | Yeah, I've been running every morning. | 有啊，我現在每天早上都跑步。 | run/running/jog/jogging/every morning
+R run | Good for you! I can't even get up early. | 真厲害！我連早起都做不到。
+# work s
+N How's work? | 工作怎麼樣？ | T245394
+N And how's work going? | 那工作還順利嗎？ | ~T4134997
+E Is work busy? | 工作忙嗎？
+W busy 最近很忙
+A busy | I've been really busy lately. | 我最近很忙。 | busy/crazy/a lot of work
+R busy | Oh, man. Don't work too hard. | 唉呀，別太累了。
+# back
+C 換你說他氣色很好，再問他最近過得怎麼樣。
+A ask | You look great! How have you been? | 你氣色很好耶！你過得好嗎？ | how have you/how are you/how about you/what about you/what's new/you look/up to
+I Pretty good! I just started a new job at a bank. | 還不錯！我剛換新工作，在銀行上班。 | 換工作了，在銀行上班
+I Tired! We just had a baby. She's three months old. | 累死了！我們剛生了小孩，她三個月大。 | 剛生了小孩
+I Great! I just got back from Hawaii. | 超好的！我剛從夏威夷回來。 | 剛從夏威夷玩回來
+Q 他最近有什麼新鮮事？
+# hair ! >how <back
+N Wait, did you get a haircut? | 等等，你剪頭髮了嗎？ | ~T2891043
+E Did you change your hair? | 你換髮型了嗎？
+W yes 對，上禮拜剛剪的
+W no 沒有，是換了新眼鏡
+A no | No, I just got new glasses. | 沒有，我剛換了新眼鏡。 | glasses/^no/^nope
+A yes | Yeah, I just got it cut last week. | 對啊，我上禮拜剛剪的。 | ^yeah/^yes/haircut/last week/cut
+R yes | It looks really good on you! | 很適合你耶！
+R no | Oh, that's it! They look great. | 喔，原來是眼鏡！很好看耶。
+# contact ! >live <back
+N Hey, do you still have the same number? | 欸，你的電話號碼沒換吧？ | T1234882
+E Same phone number? | 電話號碼一樣嗎？
+W new 換了，把新號碼給他看
+W same 對，還是原本的號碼
+A same | Yeah, it's still the same. | 對，還是一樣。 | same/still/^yeah/^yes
+A new | No, I just got a new one. Here it is. | 沒有，我剛換了新的，在這裡。 | new/changed/here/^no
+R same | Perfect. I'll text you later. | 太好了，我晚點傳訊息給你。
+R new | Got it! I'll text you later. | 收到！我晚點傳訊息給你。
+# hurry ! >back
+N Oh, shoot. I've got to run. My bus is coming. | 啊，糟糕，我得走了，我的公車要來了。 | ~T2359766
+E Sorry, I have to go now. | 抱歉，我現在得走了。
+W ok 沒關係，下次再好好聊
+A ok | No worries! Let's catch up soon. | 沒關係！我們下次再好好聊。 | no worries/no problem/catch up/soon/okay/ok/see you/bye/later
+R ok | Definitely! I'll call you. | 一定！我再打給你。
+Z It was so good to see you. Take care! | 見到你真好，保重喔！
+
+[地雷]
+! You look great! | 遇到好久不見的朋友，用這句誇他最安全。You look tired 是「你看起來很累」，本來是關心，可是對方容易聽成「你氣色很差」，不熟的人先不要說。
+! I've been really busy lately. | 從前一陣子忙到現在，用 I've been busy。說成 I was busy，聽起來容易像「那時候很忙，現在沒事了」。
+
+[字]
+busy=忙; haven't=沒有; cooking=做菜; lot=很多; running=跑步; eating=吃; tired=累; moved=搬家（過去）; started=開始了; new=新的; job=工作; got=得到、有了; trip=旅行; cat=貓; bought=買了; bike=腳踏車; look=看起來; happy=開心; different=不一樣的; gosh=天啊; still=還是; same=一樣的; place=地方、家; complain=抱怨; work=工作; hard=辛苦地; listen=欸、聽我說; run=跑; long=久; time=時間; far=遠; working=（work out＝運動）; wow=哇; though=不過; last=上一個; month=月; only=只; ten-minute=十分鐘的; walk=走路的路程; every=每一個; morning=早上; nice=真好; living=住; live=住; lucky=真好、幸運; takes=要花（時間）; hour=小時; close=近; exercise=運動; even=連; early=早; going=進行; man=（oh, man＝唉呀）; pretty=滿; bank=銀行; wait=等; change=換; hair=頭髮; looks=看起來; cut=剪; week=禮拜; number=號碼; perfect=太好了; text=傳訊息; later=晚一點; bus=公車; coming=要來了; definitely=一定; call=打電話; worries=擔心; catch=（catch up＝聊近況）; soon=很快; care=（take care＝保重）
+lately=最近; sleeping=睡覺; haircut=剪頭髮; relaxed=放鬆的; forever=好久、永遠; changed=改變; bit=一點點; old=舊的、老的; congratulations=恭喜; baby=小孩、寶寶; months=個月; hawaii=夏威夷; glasses=眼鏡; shoot=糟糕; long time no see=好久不見; have you been=（你）過得; been up to=在做、在忙; can't complain=還不錯; same old, same old=老樣子; don't work too hard=別太累; ten-minute walk=走路十分鐘; at work=上班、工作上; new place=新家; working out=在運動; work out=運動; good for you=真厲害; get up=起床; get to work=到公司; walk to work=走路去上班; looks really good on you=很適合你; got it cut=剪了頭髮; that's it=原來是這個; got to run=得走了; have to go=得走了; catch up=聊近況、好好聊; good to see you=見到你真好; take care=保重; eating out=吃外面; sleeping well=睡得好; got back from=從…回來; been forever=好久了; a bit=一點點; three months old=三個月大; had a baby=生了小孩; last month=上個月; last week=上禮拜; got a cat=養了貓; got a haircut=剪了頭髮; get a haircut=剪頭髮; started a new job=換了新工作; no worries=沒關係; oh, man=唉呀; a lot=很多、很常; so good=真好; far from=離…很遠; close to=離…很近; every morning=每天早上; the same place=原本的地方; the same number=原本的號碼
+phone=電話、手機
+phone number=電話號碼

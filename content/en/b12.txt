@@ -1,0 +1,131 @@
+@no 212
+@title 推薦店
+@sign Diner
+@goal 問到當地人才知道的店，也推薦一間台灣的店給對方：在哪裡、好在哪、什麼時候去
+@npc 鄰居，住在民宿隔壁，五十幾歲女生，正在門口澆花，親切，愛聊天又愛吃
+@voice ca-f
+@scene 傍晚，你走出民宿想找晚餐吃，隔壁鄰居正在門口澆花，跟你打招呼
+@persona 你住在民宿隔壁，五十六歲，在這一區住了二十年，每天傍晚出來澆花。親切、愛聊天、愛吃，看到住民宿的旅客會主動問晚餐吃了沒。推薦店的時候會說在哪裡、要不要訂位，也會突然想起星期三公休。下個月要去台灣玩，很想知道台灣哪裡好吃。
+
+[骨架]
+= Do you know a good place 〇〇? | 請當地人推薦吃飯的地方 | do you know
+S Do you know a good place <for ramen>? | 你知道哪裡有好吃的拉麵嗎？ | 天氣很冷，想喝熱湯吃麵，問飯店附近的人。 | ~T324606
+S Do you know a good place <to eat alone>? | 你知道適合一個人吃飯的地方嗎？ | 自己旅行，不想坐在一堆情侶中間吃飯。 | ~T38251
+S Do you know a good place <that's open late>? | 你知道哪裡有開到很晚的店嗎？ | 看完表演都十一點了，肚子很餓。 | ~T6917222
+S Do you know a good place <to eat near here>? | 你知道這附近有不錯的餐廳嗎？ | 腳很痠，不想走太遠去吃飯。 | ~T10903694
+S Do you know a good place <for breakfast>? | 你知道哪裡的早餐不錯嗎？ | 飯店沒附餐，明天早上想出去吃。 | ~T324606
+S Do you know a good place <that's not too expensive>? | 你知道不錯又不會太貴的店嗎？ | 每天吃大餐荷包受不了，想省一點。 | ~T7504183
+= You should 〇〇. | 換你推薦、給人建議 | you should
+S You should <try beef noodle soup>. | 你可以吃吃看牛肉麵。 | 對方問你，去台灣第一餐要吃什麼。 | ~T3178294
+S You should <go to a night market>. | 你可以去逛夜市。 | 對方想邊走邊吃，還要晚上很熱鬧的地方。 | ~T12598504
+S You should <go early>. | 你早點去比較好。 | 朋友要去的店賣完就關門，提醒他。 | ~T1461049
+S You should <order two>. | 你點兩份比較好。 | 那間店的餃子一份很小，朋友怕吃不飽。 | ~T3168047
+S You should <sit upstairs>. | 你可以坐樓上。 | 那間店二樓看得到海，朋友問你坐哪裡好。 | ~T6831319
+S You should <bring an umbrella>. | 你帶把傘比較好。 | 朋友正要出門，外面的天黑黑的。 | ~T1452706
+S You should <go in the fall>. | 你秋天去比較好。 | 對方很怕熱，問你幾月去台灣玩比較好。 | ~T411308
+= Do I need to 〇〇? | 問要不要先準備什麼 | do i need to/do i have to
+S Do I need to <make a reservation>? | 我需要先訂位嗎？ | 那間店很紅，不知道直接去有沒有位子。 | ~T9863249
+S Do I need to <bring cash>? | 我需要帶現金嗎？ | 小小的老店，不知道能不能刷卡。 | ~T11850653
+S Do I need to <dress up>? | 我需要穿正式一點嗎？ | 餐廳看起來很高級，你只帶了牛仔褲。 | T11850653
+S Do I need to <wait in line>? | 我需要排隊嗎？ | 鄰居說那間店很有名，你怕要等很久才進得去。 | ~T11850653
+S Do I need to <order at the counter>? | 我需要去櫃台點餐嗎？ | 坐下來很久都沒人來，好像要自己去點。 | ~T11850653
+S Do I need to <leave a tip>? | 我需要給小費嗎？ | 只外帶一杯咖啡，不知道要不要多付一點。 | ~T11850653
+
+[聽]
+L What are you in the mood for? | 你想吃什麼？ | in the mood for | T3772747
+L It's just around the corner. | 轉過街角就到了。 | around the corner | T52272
+L It gets packed on weekends. | 週末會擠滿人。 | packed | -
+L You can just walk in. | 不用訂位，直接去就好。 | just walk in | -
+L They're closed on Wednesdays. | 他們星期三公休。 | closed on Wednesdays | -
+L Want me to write it down for you? | 要不要我寫下來給你？ | write it down | -
+
+[講清楚]
+O 隔壁鄰居下個月要去台灣玩，問你推薦哪裡吃。你推薦一間牛肉麵店：從台北車站走路五分鐘，便宜又大碗。中午人很多，早一點去比較好。
+N I'm going to Taiwan next month! Where should I eat? | 我下個月要去台灣耶！去哪裡吃好？ | -
+P You should try this beef noodle place. | 你可以去吃吃看一間牛肉麵店。 | 推薦牛肉麵店 | beef/noodle | ~T3178294
+? What kind of food should I try? | 我該吃什麼好？
+P It's a five-minute walk from Taipei Main Station. | 從台北車站走路五分鐘。 | 台北車站走五分鐘 | station/walk/five | ~T10534834
+? Where is it? | 在哪裡？
+P It's cheap, and the portions are huge. | 便宜，份量又很大。 | 便宜又大碗 | cheap/portion/huge | ~T7446725
+? What's it like? | 那間怎麼樣？
+P It gets busy at noon, so you should go early. | 中午人很多，早點去比較好。 | 中午人多，早點去 | early/busy/noon/crowded | ~T1461049
+? What time should I go? | 我幾點去好？
+Z Ooh, that sounds so good. I'm definitely going. | 喔，聽起來好好吃，我一定要去。
+
+[上場]
+O 傍晚，你在民宿門口跟正在澆花的隔壁鄰居聊起來，她知道你從台灣來玩。你想問她附近有什麼好吃的，她也想問你台灣的店。
+# want
+N Do you have plans for dinner? | 晚餐有打算了嗎？ | T4422395
+N Have you figured out dinner yet? | 晚餐想好要吃什麼了嗎？ | -
+E Any plans for dinner? | 晚餐有打算嗎？
+W near 還沒，問她附近有沒有不錯的店
+W alone 還沒，問她有沒有適合一個人吃飯的店
+W cheap 還沒，問她有沒有不會太貴的店
+A alone | Not yet. Do you know a good place to eat alone? | 還沒，你知道適合一個人吃飯的地方嗎？ | alone/by myself/one person
+A cheap | Not yet. Do you know a place that's not too expensive? | 還沒，你知道不會太貴的店嗎？ | expensive/cheap
+A near | Not yet. Do you know a good place near here? | 還沒，你知道這附近有不錯的店嗎？ | near/around/good place/nearby
+R near | Oh, for sure. There's a little diner I love. | 喔，當然有，有一間我很愛的小餐館。
+R alone | Sure. There's a little diner with a long counter. | 有啊，有一間小餐館，有長長的吧台。
+R cheap | Of course. There's a little diner, and it's really reasonable. | 當然有，有一間小餐館，價錢很實在。
+# where
+C 問她那間店在哪裡。
+A where | Where is it exactly? | 確切在哪裡？ | where/how do i get/address/how far
+I It's just around the corner, next to the post office. | 轉角就到，在郵局隔壁。 | 轉角，郵局隔壁
+I It's two blocks down, across from the park. | 往前走兩個路口，在公園對面。 | 兩個路口，公園對面
+I It's right behind the gas station. Look for the red sign. | 就在加油站後面，找紅色招牌。 | 加油站後面，紅色招牌
+Q 那間店在哪裡？
+# book
+C 你想知道要不要先訂位，問她。
+A book | Do I need to make a reservation? | 我需要先訂位嗎？ | reservation/book/reserve
+R book | No, you can just walk in. | 不用，直接去就好。
+R book | Nope. It's first come, first served. | 不用，先到先坐。
+# taiwan s
+N You know what? I'm going to Taiwan next month. Where should I eat? | 跟你說，我下個月要去台灣，去哪裡吃好？ | -
+N I'm actually going to Taiwan next month. Any good places to eat? | 其實我下個月要去台灣，有什麼好吃的店嗎？ | -
+E Where should I eat in Taiwan? | 我在台灣要去哪裡吃？
+W beef 推薦牛肉麵店，說份量很大
+A beef | You should try this beef noodle place. The portions are huge. | 你可以去吃吃看一間牛肉麵店，份量很大。 | beef/noodle
+R beef | Beef noodles? Ooh, I have to try that. | 牛肉麵？喔，我一定要吃吃看。
+# how s
+N Is it easy to get to? | 過去方便嗎？ | -
+N Where is it? | 在哪裡？ | -
+E Is it near a station? | 在車站附近嗎？
+W near 從台北車站走路五分鐘
+A near | It's a five-minute walk from Taipei Main Station. | 從台北車站走路五分鐘。 | station/walk/five
+R near | Oh, perfect. My hotel's near there. | 喔，太好了，我的飯店就在那附近。
+# crowd s
+N Is there usually a line? | 通常要排隊嗎？ | -
+N What time should I go? | 我幾點去好？ | -
+E Is it busy? | 人很多嗎？
+W early 中午人很多，早一點去比較好
+A early | It gets busy at noon, so you should go early. | 中午人很多，早點去比較好。 | early/busy/noon/crowded
+R early | Good to know. I'll go at eleven. | 還好有問，那我十一點去。
+# closed ! >where <taiwan
+N Oh, wait. That diner's closed on Wednesdays. | 啊，等等，那間小餐館星期三公休。 | -
+E It's not open on Wednesdays. | 星期三沒有開。
+W tue 今天是星期二，沒問題
+W wed 今天就是星期三，問她有沒有別的店
+A wed | Oh, today's Wednesday. Is there anywhere else? | 啊，今天就是星期三，有別的店嗎？ | wednesday/another/other/somewhere else/anywhere else
+A tue | It's Tuesday today, so I'm good. | 今天是星期二，所以沒問題。 | tuesday/i'm good/fine/okay
+R tue | Oh, phew. Then you're all set. | 呼，那就沒問題了。
+R wed | Oh, you're right! Then try the pizza place next door. | 對耶！那去隔壁的披薩店吧。
+# write ! >where <taiwan
+N Want me to write down the name for you? | 要不要我把店名寫下來給你？ | -
+E Should I write the name down? | 要我把名字寫下來嗎？
+W yes 好，麻煩她
+W phone 請她打在你的手機裡
+A phone | Could you type it into my phone? | 可以幫我打在手機裡嗎？ | phone/type
+A yes | Yes, please. That would help a lot. | 好，麻煩你，那幫了大忙。 | ^yes/^yeah/^sure/please/help/great
+R yes | Here you go. Sorry about my handwriting. | 來，給你。抱歉，我的字不好看。
+R phone | Sure. There you go. | 好啊，好了，給你。
+Z Well, I'd better finish watering. Enjoy your dinner! | 好了，我得把花澆完。晚餐吃得開心！
+
+[地雷]
+! You should try beef noodle soup. | should 常翻成「應該」，看起來像在管人。其實朋友推薦東西時很常這樣講，意思接近「你可以試試看」。
+! Do I need to make a reservation? | 餐廳、飯店的「預約」是 reservation。看醫生、剪頭髮的「預約」是 appointment，兩個搞混，對方要想一下才懂。
+
+[字]
+place=店、地方; ramen=拉麵; eat=吃; alone=一個人; open=有開; late=晚; breakfast=早餐; expensive=貴; try=試試看、吃吃看; beef=牛肉; night=晚上; market=市場; early=早; order=點（餐）; sit=坐; upstairs=樓上; bring=帶; umbrella=傘; reservation=訂位; cash=現金; wait=等; line=排隊的隊伍; counter=櫃台; leave=留下; tip=小費; around=在附近; corner=街角; gets=變得; packed=擠滿人; weekends=週末; walk=走路; closed=沒營業; write=寫; taiwan=台灣; next=下一個; month=月; kind=種類; food=吃的; time=時間; ooh=喔; sounds=聽起來; definitely=一定; going=要去; taipei=台北; station=車站; huge=超大; busy=人多、忙; noon=中午; plans=打算; dinner=晚餐; yet=（問句）…了嗎; little=小小的; love=很愛; long=長的; course=（of course＝當然）; post=郵政; office=辦公室; blocks=路口; across=在對面; park=公園; behind=在…後面; gas=汽油; look=看; red=紅色的; sign=招牌; exactly=確切; fine=沒問題; actually=其實; easy=容易; perfect=太好了; usually=通常; eleven=十一點; set=好了; pizza=披薩; door=門; another=另一個; tuesday=星期二; today=今天; name=店名; type=打字; into=進; phone=手機; help=幫忙; lot=很多; better=最好; enjoy=好好享受
+a good place=不錯的店、地方; eat alone=一個人吃飯; open late=開到很晚; not too expensive=不會太貴; noodles=麵; noodle=麵; beef noodles=牛肉麵; beef noodle place=牛肉麵店; night market=夜市; order two=點兩份; sit upstairs=坐樓上; fall=秋天; in the fall=在秋天; make a reservation=訂位; dress=穿; dress up=穿正式一點; wait in line=排隊; a line=排隊的隊伍; leave a tip=給小費; mood=心情; in the mood for=想吃、想要; around the corner=轉過街角就到; gets packed=擠滿人; gets busy=人變多; walk in=直接進去; wednesdays=每個星期三; wednesday=星期三; today's=今天是; write it down=寫下來; write down=寫下來; next month=下個月; what kind of=什麼樣的; five-minute=五分鐘的; five-minute walk=走路五分鐘; main=主要的; taipei main station=台北車站; cheap=便宜; portions=份量; what's it like=那裡怎麼樣; at noon=中午; what time=幾點; sounds so good=聽起來好好吃; not yet=還沒; for sure=當然; diner=小餐館; of course=當然; reasonable=價錢實在; next to=在…隔壁; post office=郵局; two blocks down=往前兩個路口; across from=在…對面; right behind=就在…後面; gas station=加油站; look for=找; you'll be fine=不會有問題; weeknight=平日晚上; you know what=跟你說喔; places=地方、店; i'm in=算我一份、我也要; easy to get to=方便到達; hotel's=飯店在; good to know=還好知道了; oh wait=啊，等等; not open=沒有開; another place=別的店; i'm good=我沒問題; phew=呼（鬆一口氣）; all set=都沒問題了; pizza place=披薩店; next door=隔壁; type it into=輸入到; help a lot=幫大忙; here you go=給你; handwriting=字、筆跡; that's the one=就是這間; i'd better=我得…; finish=做完; watering=澆水; finish watering=把花澆完; enjoy your dinner=晚餐吃得開心; near here=這附近; near there=那附近; so good=很好吃
+soup=湯; first=先; anywhere=任何地方; else=別的
+beef noodle soup=牛肉麵; figured=（figured out＝想好了）; figured out=想好了; served=（first served＝先服務）; first come first served=先到先坐; diner's=小餐館（diner is 縮短）; anywhere else=別的地方; there you go=給你、好了; have to try=一定要試試

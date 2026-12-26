@@ -1,0 +1,136 @@
+@no 239
+@title 兩邊不一樣
+@sign Block Party
+@goal 講得出來這裡以後什麼事讓你嚇一跳、跟台灣差在哪裡，再問對方對台灣知道多少
+@npc 鄰居大叔，六十幾歲，正在顧烤肉架，嗓門大、愛開玩笑
+@voice us-m2
+@scene 夏天傍晚，整條街封起來辦街坊聚會，你上個月剛搬來，隔壁鄰居一邊烤肉一邊跟你聊天
+@persona 你是街坊聚會上顧烤肉架的鄰居大叔，六十二歲美國人，在這條街住了二十年，嗓門大，愛開玩笑。沒去過台灣，知道這位新鄰居從台灣來，很想聽兩邊差在哪裡。聽到新鮮的事會先笑，再拿自己的事來講，然後多問一句。一次只問一件事，不批評別的國家。
+
+[骨架]
+= In Taiwan, we 〇〇. | 說在台灣平常是怎樣 | in taiwan
+S In Taiwan, we <usually buy breakfast on the way to work>. | 在台灣，我們通常在上班路上買早餐。 | 鄰居說他每天早上自己煎蛋，你說家鄉不用自己煮。 | ~T3150689
+S In Taiwan, <a lot of people ride scooters>. | 在台灣，騎機車的人很多。 | 鄰居看到你手機裡的街景，紅燈前面停了一百台兩輪的車。 | ~T67618
+S In Taiwan, we <don't usually tip>. | 在台灣，我們通常不給小費。 | 吃完飯你忘了多放錢，朋友提醒你，你跟他解釋。 | ~T281232
+S In Taiwan, we <take our shoes off at home>. | 在台灣，我們在家會脫鞋。 | 你一進鄰居家就站在門口不敢踩進去，他問你怎麼了。 | ~T11936328
+S In Taiwan, we <drive on the right, too>. | 在台灣，我們開車也靠右邊。 | 鄰居以為你們開車跟日本一樣，你說跟這裡一樣。 | ~T281232
+S In Taiwan, <a lot of stores stay open late>. | 在台灣，很多店開到很晚。 | 鄰居說晚上八點就沒地方買東西，你說家鄉不會。 | ~T67618
+S In Taiwan, <tax is included in the price>. | 在台灣，標價已經含稅了。 | 結帳的金額比牌子上多，你愣了一下，跟店員解釋。 | -
+= It's 〇〇 here. | 兩邊比一比，說你自己的感覺 | here
+S It's <a lot quieter> here at night. | 這裡晚上安靜多了。 | 鄰居問你睡得好不好，你家鄉的窗外半夜還有機車聲。 | ~T11576592
+S It's <much drier> here. | 這裡乾燥多了。 | 你來了以後一直擦護唇膏，在家鄉從來不用。 | ~T11637276
+S It's <a lot more expensive> here. | 這裡貴多了。 | 鄰居問你在這裡剪頭髮貴不貴，你說家鄉只要一半的錢。 | ~T8510531
+S It's <a lot less crowded> here. | 這裡人少多了。 | 週末去公園，草地上只有你們兩家人，你很不習慣。 | ~T8510531
+S It's <way colder> here. | 這裡冷多了。 | 十一月你已經穿上羽絨衣，鄰居還在穿短褲。 | ~T2249069
+S It's <so different> here. | 這裡好不一樣。 | 搬來第一個禮拜，鄰居問你感覺怎麼樣，你每天都有新發現。 | ~T5000869
+S Everything's <so much bigger> here. | 這裡什麼都大好多。 | 你第一次進超市，一瓶牛奶大到要用兩隻手提。 | ~T4494162
+= I was surprised 〇〇. | 說什麼事讓你嚇了一跳 | surprised
+S I was surprised by <how big the portions are>. | 份量這麼大，我嚇了一跳。 | 第一次在餐廳點一個漢堡，結果吃了兩餐才吃完。 | ~T10946171
+S I was surprised by <how friendly people are>. | 大家這麼親切，我嚇了一跳。 | 你搬來第一天，三個鄰居拿餅乾來敲門。 | ~T10946171
+S I was surprised by <how early the stores close>. | 店這麼早關，我嚇了一跳。 | 星期天下午六點想買東西，整條街的燈都關了。 | ~T10946171
+S I was surprised by <how far apart everything is>. | 每個地方都離這麼遠，我嚇了一跳。 | 你想走路去買牛奶，結果走了一個小時才到。 | ~T10946171
+S I was surprised that <strangers talk to you>. | 陌生人會跟你聊天，我嚇了一跳。 | 排隊買咖啡，前面不認識的人轉過來跟你聊他的狗。 | ~T6246885
+S I was surprised that <tax isn't included>. | 標價沒有含稅，我嚇了一跳。 | 牌子上寫十塊，結帳卻要付快十一塊。 | ~T6246885
+S I was surprised that <refills are free>. | 飲料可以免費續杯，我嚇了一跳。 | 可樂喝完了，店員又幫你倒滿一杯，沒有多收錢。 | ~T6246885
+
+[聽]
+L So, has anything surprised you here? | 來這裡有沒有什麼讓你嚇一跳的？ | surprised you | -
+L Wait, is it different in Taiwan? | 等一下，在台灣不一樣嗎？ | different in Taiwan | -
+L Huh, I never thought about that. | 喔，我從來沒想過這件事。 | never thought about that | ~T2388204
+L That's just how it is around here. | 我們這邊就是這樣。 | just how it is | -
+L Are you getting used to it? | 慢慢習慣了嗎？ | getting used to it | -
+L So which do you like better? | 那你比較喜歡哪個？ | like better | ~T11038895
+L I've gotta go there someday. | 我哪天一定要去一趟。 | go there someday | -
+
+[講清楚]
+O 街坊聚會上，鄰居大叔問你來這裡有沒有嚇一跳。東西的份量很大，你嚇了一跳。陌生人會直接跟你聊天。吃飯要另外給小費，在台灣通常不用。台灣的夜市會開到半夜十二點。把這些講給他聽。
+N So, has anything surprised you here? | 來這裡有沒有什麼讓你嚇一跳的？ | -
+P I was surprised by how big the portions are. | 份量這麼大，我嚇了一跳。 | 份量很大，嚇一跳 | portions/portion/big | ~T10946171
+? What do you think of the food here? | 你覺得這裡的食物怎麼樣？
+P And strangers just start talking to you. | 還有，陌生人會直接跟你聊起來。 | 陌生人會跟你聊天 | strangers/stranger/talk/talking | -
+? What about the people here? | 那這裡的人呢？
+P In Taiwan, we don't usually tip. Here, you're supposed to. | 在台灣我們通常不給小費，在這裡要給。 | 要給小費，台灣不用 | tip/tips/tipping | ~T281232
+? What about eating out? Is that different, too? | 那在外面吃飯呢？也不一樣嗎？
+P Oh, and in Taiwan, night markets are open until midnight. | 喔，還有，在台灣，夜市會開到半夜十二點。 | 台灣夜市開到十二點 | night market/midnight | ~T11295331
+? What do you miss about Taiwan? | 你想念台灣的什麼？
+Z Huh, I didn't know that. Pretty cool! | 喔，我都不知道耶。真有意思！
+
+[上場]
+O 街坊聚會上，你走到烤肉架旁邊，鄰居大叔跟你聊起來。你上個月才從台灣搬來。東西的份量很大，你嚇了一跳。陌生人會直接跟你聊天，吃飯還要另外給小費。台灣的夜市會開到半夜十二點。
+# surprise
+N So, has anything surprised you here? | 來這裡有沒有什麼讓你嚇一跳的？ | -
+N So what surprised you the most when you got here? | 你剛來的時候，最讓你嚇一跳的是什麼？ | ~T5134824
+E What surprised you here? | 這裡什麼事讓你嚇一跳？
+W big 東西的份量好大，你嚇了一跳
+A big | I was surprised by how big the portions are. | 份量這麼大，我嚇了一跳。 | portions/portion/big/huge/food
+R big | Ha! That's why I always take half of it home. | 哈！所以我每次都把一半帶回家。
+# more s
+N Anything else? | 還有別的嗎？ | -
+N Did anything else surprise you? | 還有別的事讓你嚇一跳嗎？ | -
+E What else is different here? | 這裡還有什麼不一樣？
+W talk 陌生人會直接跟你聊天，你嚇了一跳
+W tip 這裡要給小費，在台灣通常不用
+A tip | In Taiwan, we don't usually tip. Here, you're supposed to. | 在台灣我們通常不給小費，在這裡要給。 | tip/tips/tipping
+A talk | I was surprised that strangers talk to you. | 陌生人會跟你聊天，我嚇了一跳。 | strangers/stranger/talk to/talking
+R tip | Yeah, I still do the math on my phone. | 對啊，我到現在還是用手機算。
+R talk | Guilty! I'll talk to anybody. | 被你說中了！我跟誰都能聊。
+# taiwan s
+N So what's there to do at night in Taiwan? | 那在台灣，晚上可以做什麼？ | -
+N What are nights like in Taiwan? | 台灣的晚上是什麼樣子？ | -
+E What do you do at night in Taiwan? | 在台灣，晚上都做什麼？
+W market 夜市會開到半夜十二點
+A market | In Taiwan, we have night markets. They're open until midnight. | 在台灣，我們有夜市，會開到半夜十二點。 | night market/midnight
+R market | Midnight? I'm asleep by nine! | 十二點？我九點就睡著了！
+# back
+C 換你問他：他對台灣了解多不多。
+A back | Do you know much about Taiwan? | 你對台灣了解多嗎？ | know much/know about/what do you/taiwan/have you been
+I I know bubble tea's from there. My daughter drinks it every day. | 我知道珍珠奶茶是那裡來的，我女兒每天喝。 | 珍珠奶茶，女兒每天喝
+I Not much, to be honest. I just know it's an island. | 老實說不多，我只知道那是一個島。 | 不多，只知道是一個島
+I A friend of mine went last year. He still talks about the food. | 我有個朋友去年去過，到現在還一直在聊那裡的食物。 | 朋友去過，一直在聊吃的
+Q 他對台灣了解多少？
+# which
+N So which do you like better, here or Taiwan? | 那你比較喜歡這裡還是台灣？ | ~T13756635
+N Okay, be honest. Here or Taiwan? | 好，老實說，這裡還是台灣？ | -
+E Which do you like better, here or there? | 你比較喜歡這裡還是那裡？
+W quiet 這裡晚上安靜多了，你很喜歡
+W food 你比較喜歡台灣，很晚了還買得到好吃的
+W both 兩邊你都喜歡，只是不一樣
+A both | I like both. It's just different here. | 兩邊我都喜歡，只是這裡不一樣。 | both/different
+A food | Taiwan. You can get good food late at night. | 台灣，很晚了還買得到好吃的。 | taiwan/eat/food
+A quiet | It's a lot quieter here at night. I like that. | 這裡晚上安靜多了，我喜歡。 | quiet/quieter/here
+R both | Good answer. | 答得好。
+R food | Okay, now I'm getting hungry again. | 好，現在我又餓了。
+R quiet | Just wait till my grandkids visit. | 等我孫子來你就知道了。
+# food ! >taiwan
+N So what should I eat at a night market? | 那我去夜市該吃什麼？ | -
+E What's good at a night market? | 夜市有什麼好吃的？
+W chicken 推薦炸雞排，比臉還大
+W tea 推薦珍珠奶茶，可以選多甜
+A tea | Try the bubble tea. You can choose how sweet it is. | 喝喝看珍珠奶茶，你可以選要多甜。 | tea/bubble/boba/sweet
+A chicken | Try the giant fried chicken cutlet. It's bigger than your face. | 吃吃看超大的炸雞排，比你的臉還大。 | chicken/face
+R tea | Good. My doctor says less sugar. | 太好了，我的醫生叫我少吃糖。
+R chicken | Now that's my kind of dinner! | 這種晚餐我喜歡！
+# used ! >more
+N Are you getting used to things around here? | 這邊的生活慢慢習慣了嗎？ | -
+E Are you used to it here? | 習慣這裡了嗎？
+W yes 有，慢慢習慣了
+W not 還沒，你還是常常忘記給小費
+A not | Not yet. I still forget to tip. | 還沒，我還是常常忘記給小費。 | ^not/^no/forget/tip
+A yes | Yeah, little by little. | 有，慢慢習慣了。 | ^yeah/^yes/little by little/getting/used to
+R not | Don't worry, the screen always reminds you. | 別擔心，付錢的螢幕都會提醒你。
+R yes | Good. It took me a whole year when I moved here. | 那就好，我剛搬來的時候花了一整年。
+Z Hey, the burgers are ready. Go grab a plate! | 嘿，漢堡烤好了，快去拿個盤子！
+
+[地雷]
+! It's a little different here. | 講兩邊的差別，用 different（不一樣）就好。weird 是「怪怪的」，容易聽起來像在嫌對方的地方。
+! I was surprised by how big the portions are. | 「我嚇了一跳」是 I was surprised，後面有 d。surprising 是說那件事「很讓人驚訝」，兩個很容易講反。
+
+[字]
+portions=份量
+taiwan=台灣; usually=通常; buy=買; breakfast=早餐; way=（way colder＝冷多了）; work=工作; lot=很多; people=人; ride=騎; tip=給小費; shoes=鞋子; home=家; drive=開車; stay=保持; open=開著; late=晚; tax=稅; price=價錢; night=晚上; much=很多; little=一點; more=更多; expensive=貴; less=更少; crowded=人很多、很擠; colder=更冷; different=不一樣; bigger=比較大; big=大; friendly=親切; early=早; close=打烊; far=遠; talk=講話、聊; included=包含在內; refills=續杯; free=免費; wait=等一下; huh=喔（第一次聽到）; never=從來沒有; around=附近; getting=變得; used=習慣了（get used to 是「習慣」）; better=比較好; someday=哪天; food=食物、吃的; eating=吃; miss=想念; pretty=滿、相當; cool=酷; start=開始; talking=講話; got=到了; ha=哈; always=每次; half=一半; else=別的; still=還; math=數學; phone=手機; things=東西、店; daughter=女兒; drinks=喝; every=每一個; day=天; friend=朋友; went=去了; last=最後的; year=年; talks=講話; answer=回答、接（電話）; hungry=餓; visit=來玩; both=兩個都; eat=吃; market=市場; doctor=醫生; says=說; sugar=糖; kind=種類; dinner=晚餐; try=試; tea=茶; sweet=甜; fried=炸的; chicken=雞肉; worry=擔心; took=花了（時間）; whole=整個; moved=搬家（過去）; yet=還（沒）; forget=忘記; burgers=漢堡; ready=好了; grab=拿; plate=盤子
+on the way to work=上班路上; a lot of people=很多人; a lot of=很多; ride scooters=騎機車; scooters=機車; take our shoes off=脫鞋; at home=在家; drive on the right=靠右邊開車; stores=店; stay open late=開到很晚; a lot quieter=安靜多了; quieter=比較安靜; at night=晚上; much drier=乾燥多了; drier=比較乾燥; a lot less crowded=人少多了; way colder=冷多了; so different=好不一樣; everything's=什麼都是; so much bigger=大好多; surprised=嚇了一跳; how big=有多大; how friendly=有多親切; how early=有多早; how far=有多遠; strangers=陌生人; talk to you=跟你講話; isn't included=沒有包含在內; never thought about=從來沒想過; thought=想; how it is=就是這樣; around here=我們這邊; getting used to=慢慢習慣; used to it=習慣了; which do you like better=你比較喜歡哪個; like better=比較喜歡; start talking=開始講話; eating out=在外面吃; what about=那…呢; night markets=夜市; night market=夜市; markets=市場; open until=開到; midnight=半夜十二點; pretty cool=真有意思; the most=最; most=最; got here=來到這裡; half of it=一半; take=帶; anything else=還有別的嗎; what else=還有什麼; do the math=算錢; on my phone=用我的手機; guilty=被你說中了; anybody=任何人; asleep=睡著; bubble tea's=珍珠奶茶是; bubble tea=珍珠奶茶; bubble=泡泡; tea's=茶是; every day=每天; not much=不多; to be honest=老實說; be honest=老實說; honest=老實的; island=島; a friend of mine=我的一個朋友; last year=去年; still talks about=還一直在講; good answer=答得好; getting hungry=餓了; just wait till=等到…你就知道; till=到…的時候; grandkids=孫子; choose=選; fried chicken=炸雞; face=臉; my doctor says=我的醫生說; less sugar=少一點糖; my kind of=我喜歡的那種; not yet=還沒; forget to=忘記; little by little=一點一點慢慢地; don't worry=別擔心; screen=螢幕; reminds=提醒; it took me=花了我; whole year=整整一年; moved here=搬來這裡; go grab=去拿; what's good=有什麼好吃的; think of=覺得; the people here=這裡的人; in taiwan=在台灣; stores close=店打烊; refills are free=續杯不用錢
+supposed=應該
+tax is included=稅已經算在裡面; in the price=在價錢裡; the price=價錢; a lot more expensive=貴多了; how far apart=離得多遠; you're supposed to=照規矩要…; supposed to=照規矩要…; know much about=很了解; cutlet=（炸的）肉排; surprise=讓…嚇一跳; apart=分開
+nights=晚上
+giant=超大的; what's there to do=可以做什麼
+late at night=半夜、很晚的時候

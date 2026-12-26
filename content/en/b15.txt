@@ -1,0 +1,132 @@
+@no 215
+@title 免稅退稅
+@sign Tax Refund
+@goal 問能不能退稅，聽懂要買滿多少、要帶什麼，弄清楚退的錢怎麼拿
+@npc 百貨公司店員，三十幾歲女生，新加坡人，講話快，很幫忙
+@voice sg-f
+@scene 新加坡的百貨公司，你把三樣東西放到收銀台上，後面還有人在排隊
+@persona 你是新加坡百貨公司的收銀店員，三十三歲女生，講話快，很幫忙。退稅的做法是買滿一百元、看護照正本和電子入境許可，離開那天在機場辦好，錢才會退。客人問起，你會看金額夠不夠、問哪天離開、跟他要護照，也會說明退的錢怎麼拿。
+
+[骨架]
+= Can I get 〇〇? | 問能不能退稅、能不能拿到什麼 | can i get
+S Can I get a tax refund on <this>? | 這個可以退稅嗎？ | 手上只拿了一頂帽子，想先問清楚再買。 | ~T3737736
+S Can I get a tax refund on <snacks>? | 零食可以退稅嗎？ | 籃子裡還有三盒要送同事的餅乾。 | ~T3737736
+S Can I get <the tax back>? | 稅金可以退給我嗎？ | 你只是來玩的，價錢裡卻多算了一筆。 | ~T5081931
+S Can I get <a receipt for the tax refund>? | 可以給我退稅用的收據嗎？ | 付完錢，店員只把袋子給你，你沒有單子可以拿去辦。 | ~T2764433
+S Can I get <cash instead>? | 可以改拿現金嗎？ | 店員說會退到信用卡，可是你那張卡快要停用了。 | ~T2764433
+S Can I get <a copy of this>? | 這張可以印一份給我嗎？ | 單子只有一張，你怕路上弄丟。 | ~T8436313
+= Do you need 〇〇? | 問要準備什麼 | do you need
+S Do you need <my passport>? | 需要我的護照嗎？ | 那本小本子放在背包最裡面，要拿得先翻一下。 | ~T12715749
+S Do you need <my flight details>? | 需要我的班機資料嗎？ | 店員問你哪天走，你手機裡有訂位的畫面。 | ~T12715749
+S Do you need <to see the receipt>? | 需要看收據嗎？ | 東西早上就買好了，你現在才來櫃台辦。 | ~T2648548
+S Do you need <my signature>? | 需要我簽名嗎？ | 店員推過來一張單子，旁邊放了一支筆。 | ~T12715749
+S Do you need <to scan this>? | 需要掃這個嗎？ | 手機上有一個條碼，不知道店員用不用得到。 | ~T2648548
+S Do you need <my phone number>? | 需要我的電話號碼嗎？ | 店員在填資料，有一格好像要寫怎麼聯絡你。 | ~T12715749
+= Where do I 〇〇? | 問要去哪裡辦 | where do i
+S Where do I <get the money back>? | 錢要去哪裡拿？ | 店員說稅金之後才退，你想知道在哪裡領。 | ~T2860741
+S Where do I <show this>? | 這個要拿去哪裡給人看？ | 店員給你一張單子，說離開那天會用到。 | ~T3326790
+S Where do I <line up>? | 要去哪裡排隊？ | 機場的櫃台前面都是人，看不出來從哪裡開始。 | ~T3393166
+S Where do I <scan my passport>? | 護照要在哪裡掃？ | 機場的機器要你把小本子放上去，你找不到位置。 | ~T3326790
+S Where do I <pay>? | 要在哪裡付錢？ | 東西挑好了，可是整層樓看不到收銀台。 | T9714198
+S Where do I <check in my bags>? | 行李要在哪裡託運？ | 退稅辦好了，兩個大箱子想先交出去。 | ~T7277747
+
+[聽]
+L I'll need your passport and your e-Visit Pass. | 我需要你的護照和電子入境許可。 | your e-Visit Pass | W:iras.gov.sg
+L You need to spend at least a hundred dollars. | 至少要買滿一百元。 | at least a hundred dollars | W:iras.gov.sg
+L We need the actual passport. | 要護照正本才行。 | the actual passport | W:iras.gov.sg
+L If you're checking it in, claim your refund first. | 要託運的話，先去辦退稅。 | claim your refund first | W:iras.gov.sg
+L The cash refund counter is after immigration. | 領退稅現金的櫃台，在出境檢查後面。 | cash refund counter | W:iras.gov.sg
+L The queue for GST refunds is over there. | 退稅在那邊排隊。 | GST refunds | W:iras.gov.sg
+
+[講清楚]
+O 你在新加坡的百貨公司收銀台，手上有三樣東西，後面還有人在排隊。跟店員說清楚：三樣一起結，想辦退稅，護照有帶，星期天飛回家。
+N Hi there! Ready to pay? | 你好！要結帳了嗎？ | -
+P I'd like to pay for these three together. | 我這三樣要一起結。 | 三樣一起結 | together/three | ~T1392965
+? Are you paying for these together? | 這些要一起結嗎？
+P Can I get a tax refund on these? | 這些可以退稅嗎？ | 想辦退稅 | tax/refund | ~T3737736
+? Is there anything else you need? | 還需要什麼嗎？
+P Do you need my passport? I have it with me. | 需要我的護照嗎？我有帶。 | 護照有帶 | passport | ~T12715749
+? Do you have your passport with you? | 你有帶護照嗎？
+P I'm flying home on Sunday. | 我星期天飛回家。 | 星期天飛回家 | sunday/flying | ~T8390660
+? When are you flying home? | 你什麼時候飛回家？
+Z Great. I'll need your e-Visit Pass too. | 太好了，我還需要你的電子入境許可。
+
+[上場]
+O 你在新加坡的百貨公司，把一雙鞋、一條圍巾和一盒餅乾放到收銀台上，想辦退稅。星期天就要飛回家了。輪到你了。
+# buy
+N Hi there! Are these all together? | 你好！這些一起結嗎？ | ~T12132110
+N Hi! Are you paying for these together? | 你好！這些要一起付嗎？ | -
+E All together? | 一起嗎？
+W all 說對，問這些可不可以退稅
+W food 說對，問餅乾也可不可以退稅
+A food | Yes. Can I get a tax refund on the cookies too? | 對。餅乾也可以退稅嗎？ | cookies/food/snacks
+A all | Yes. Can I get a tax refund on these? | 對。這些可以退稅嗎？ | tax/refund
+A yes | Yes, all together, please. | 對，麻煩一起結。 | together/^yes
+R food | Yep, cookies too. You just need to spend at least a hundred dollars. | 可以，餅乾也行，只要買滿一百元。
+R all | Sure, if you spend at least a hundred dollars. | 可以，只要買滿一百元。
+R yes | Okay. If you're visiting, you may be able to get a tax refund. | 好的。如果你是來玩的，說不定可以退稅喔。
+# when s
+N When are you flying home? | 你什麼時候飛回家？ | ~T398929
+N When do you leave Singapore? | 你什麼時候離開新加坡？ | -
+E When's your flight? | 你的飛機是什麼時候？
+W sunday 星期天飛回家
+A sunday | I'm flying home on Sunday. | 我星期天飛回家。 | sunday/flying
+R sunday | Okay. You get the refund when you leave Singapore, not today. | 好。退稅是離開新加坡的時候才退，不是今天。
+# how
+C 錢不是現在退。問她退的錢要去哪裡拿。
+A how | Where do I get the money back? | 錢要去哪裡拿？ | where/money/get it back
+I At the airport. You can get it refunded to your credit card. | 在機場辦，可以退回你的信用卡。 | 退回信用卡
+I At Changi Airport. There's a cash refund counter after immigration. | 在樟宜機場，出境檢查後面有領現金的櫃台。 | 在機場櫃台領現金
+I At the airport. You can choose cash or credit card. | 在機場辦，現金或信用卡可以自己選。 | 現金或信用卡自己選
+Q 退的錢要怎麼拿？
+# use
+C 結帳前，你還有一件事想問她。
+W eat 想今晚就把那盒餅乾吃掉，問這樣還能不能退稅
+W details 手機裡有訂位的資料，問她退稅需不需要
+A details | Do you need my flight details for the tax refund? | 退稅需要我的班機資料嗎？ | flight/details/booking
+A eat | Can I still get the tax back if I eat these? | 如果我把這些吃掉，還可以退稅嗎？ | eat/cookies/open
+R details | No, that's okay. You just scan your passport at the airport. | 不用沒關係，到機場掃護照就好。
+R eat | No, sorry. You have to take them home with you. | 不行，抱歉，要帶回家才可以。
+# passport s
+C 回答她，兩樣有沒有帶。
+N Can I see your passport and your e-Visit Pass, please? | 可以看一下你的護照和電子入境許可嗎？ | W:iras.gov.sg
+N Okay, I'll need your passport and your e-Visit Pass. | 好，我需要你的護照和電子入境許可。 | W:iras.gov.sg
+E Do you have your passport? | 你有帶護照嗎？
+A hotel | Sorry, my passport's at my hotel. | 抱歉，護照在飯店。 | at my hotel/photo/forgot/come back
+A have | Sure, I have them right here. | 好，都在這裡。 | have them/have it/passport
+R hotel | No problem. I can hold these for you. | 沒關係，東西我可以先幫你留著。
+R have | Perfect. Keep your receipt for the airport, okay? | 太好了。收據要留著，去機場會用到喔。
+# short ! >buy <when
+N Your total's ninety-two dollars. You need eight more for the tax refund. | 一共九十二元，還差八元才能退稅。 | -
+E Eight more dollars, and you can get the refund. | 再八元就可以退稅了。
+W add 再拿一樣，說這個也要
+W cheap 問有沒有十元左右的東西
+A cheap | Do you have anything around ten dollars? | 有十元左右的東西嗎？ | anything/around/ten
+A add | Okay, I'll take this too. | 好，那這個也要。 | take/this/add
+R add | Great. That puts you over a hundred. | 太好了，這樣就超過一百了。
+R cheap | Yeah, these socks are ten dollars. That'll do it. | 有，這雙襪子十元，這樣就夠了。
+# hotel ! >use <passport
+N For the GST refund, I'll need your passport and your e-Visit Pass. | 辦退稅需要你的護照和電子入境許可。 | W:iras.gov.sg
+E Do you have your passport? | 你有帶護照嗎？
+W photo 翻遍包包，護照在飯店。問用照片行不行
+W later 翻遍包包，護照在飯店。問晚點再來可不可以
+A photo | My passport's at my hotel. Is a photo okay? | 護照在飯店。用照片可以嗎？ | photo/picture/copy
+A later | My passport's at my hotel. Can I come back later? | 護照在飯店。我可以晚點再來嗎？ | come back/later/hotel
+R photo | Sorry, we need the actual passport. I can hold these for you. | 抱歉，要護照正本才行。東西我可以先幫你留著。
+R later | Of course. I'll hold these for you. | 當然可以，東西我先幫你留著。
+Z Thanks so much. Have a nice day! | 謝謝你，祝你今天愉快！
+
+[地雷]
+! Can I get a tax refund on this? | refund 單獨講，通常是「退貨退錢」，想退稅要說 tax refund。新加坡的店員常說 GST refund，也是退稅，GST 是那裡的消費稅。
+! Where do I get the money back? | 在新加坡通常是先付含稅的錢，離開那天在機場辦好，錢才會退，不是結帳時就變便宜。
+
+[字]
+tax=稅; refund=退錢; snacks=零食; receipt=收據; cash=現金; instead=改成; passport=護照; flight=班機; details=資料; scan=掃; phone=電話; number=號碼; money=錢; show=給人看; line=（line up＝排隊）; pay=付錢; check=（check in＝託運行李）; bags=行李; spend=花（錢）; least=（at least＝至少）; hundred=百; dollars=元; counter=櫃台; keep=留著; ready=準備好; paying=付錢; together=一起; else=別的; flying=搭飛機; home=家; sunday=星期天; cookies=餅乾; visiting=來玩、拜訪; leave=離開; airport=機場; credit=信用; card=卡; eat=吃; problem=問題; hold=保留; perfect=太好了; hotel=飯店; more=再; around=左右; course=（of course＝當然）; photo=照片; later=晚一點; much=（thanks so much＝非常謝謝）
+copy=影本、一份; signature=簽名; actual=正本的、真的; immigration=出入境檢查; singapore=新加坡; when's=什麼時候; total's=總共是; ninety-two=九十二; puts=（puts you over＝讓你超過）; socks=襪子; tax refund=退稅; the tax back=把稅金退回來; cash instead=改拿現金; a copy of this=這張的影本; flight details=班機資料; phone number=電話號碼; get the money back=把錢拿回來; line up=排隊（新加坡常說 queue）; check in my bags=託運我的行李; at least=至少; a hundred dollars=一百元; over a hundred=超過一百; the actual passport=護照正本; ready to pay=要結帳了; all together=全部一起; anything else=別的東西; flying home=飛回家; credit card=信用卡; no problem=沒關係; hold these=先保留這些; puts you over=讓你超過; that'll do it=這樣就夠了; of course=當然; come back later=晚點再來; thanks so much=非常謝謝; right here=就在這裡; at my hotel=在我的飯店; with me=在我身上; with you=在你身上; you're visiting=你是來玩的
+pass=（e-Visit Pass＝電子入境許可）; refunds=退錢; able=（be able to＝可以）; passport's=護照; nice=愉快的; day=一天
+e-visit=（e-Visit Pass＝電子入境許可）; e-visit pass=電子入境許可; be able to=可以; have a nice day=祝你今天愉快; queue=排隊的隊伍; claim=申請、領; cash refund counter=領退稅現金的櫃台; have them=有這些
+first=先; choose=選
+checking=（checking it in＝拿去託運）; checking it in=拿去託運; gst=消費稅（新加坡的）; gst refund=退消費稅、退稅; gst refunds=退稅; refunded=退回; refunded to=退回到; changi=樟宜; changi airport=樟宜機場; claim your refund=辦退稅
+still=還
+take them home=把它們帶回家; have to=要、必須
+today=今天

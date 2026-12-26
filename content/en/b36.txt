@@ -1,0 +1,125 @@
+@no 236
+@title 遊戲、動畫、影片
+@sign Bus Stop
+@goal 聊到你最近迷的東西，說得出喜歡它哪一點、看到哪裡，還能推薦給對方
+@npc 等車的人，二十幾歲女生，澳洲人，講話隨興，聊到影集就停不下來
+@voice au-f
+@scene 傍晚的公車站，車子晚到，一起等車的人看到你在玩手機遊戲，跟你聊起來
+@persona 你是在同一個公車站等車的女生，二十六歲，澳洲人，在咖啡店上班，每天坐公車回家。個性隨興、愛聊天，一聊到影集就停不下來，會一直問對方在玩什麼、好玩在哪裡、難不難。自己很不會玩遊戲，最討厭別人先把結局講出來。
+
+[骨架]
+= I'm really into 〇〇 right now. | 說你最近迷上什麼 | into + right now
+S I'm really into <this game> right now. | 我最近超迷這個遊戲。 | 一有空就拿手機出來玩，朋友問你在幹嘛。 | ~T2547685
+S I'm really into <cooking videos> right now. | 我最近超迷做菜的影片。 | 每天晚上看別人切菜、煮湯，看到肚子餓。 | ~T2547685
+S I'm really into <old anime> right now. | 我最近超迷老動畫。 | 比你年紀還大的日本卡通，你一集接一集看。 | ~T2547685
+S I'm really into <a Korean drama> right now. | 我最近超迷一部韓劇。 | 同事看你黑眼圈很重，問你昨晚在看什麼。 | ~T2547685
+S I'm really into <puzzle games> right now. | 我最近超迷益智遊戲。 | 坐車、排隊都在動腦過關，停不下來。 | ~T2547685
+S I'm really into <cat videos> right now. | 我最近超迷貓咪的影片。 | 心情不好就看毛茸茸的東西跑來跑去，一直笑。 | ~T2547685
+= I like that 〇〇. | 說你喜歡它哪一點 | I like that
+S I like that <you can play with friends>. | 我喜歡它可以跟朋友一起玩。 | 你們住得很遠，每天晚上都在遊戲裡碰面。 | ~T8216266
+S I like that <it looks so good>. | 我喜歡它畫面很漂亮。 | 有人問那部動畫哪裡好看，你說每一格都像一幅畫。 | ~T8216266
+S I like that <the episodes are short>. | 我喜歡它一集很短。 | 吃個早餐就能看完，不用擠時間。 | ~T8216266
+S I like that <it's funny>. | 我喜歡它很好笑。 | 下班很累，看這個就會忘記煩惱。 | ~T8216266
+S I like that <it's free>. | 我喜歡它不用錢。 | 從下載到現在，你一塊錢都沒花。 | ~T8216266
+S I like that <there are no ads>. | 我喜歡它沒有廣告。 | 玩到一半不會突然跳出東西，叫你等三十秒。 | ~T8216266
+= I'm on 〇〇. | 說你看到哪裡、玩到哪裡 | I'm on
+S I'm on <episode three>. | 我看到第三集。 | 才剛開始追，朋友問你進度到哪。 | ~T2549047
+S I'm on <season two>. | 我看到第二季。 | 十集十集出的那種，第一輪已經看完了。 | ~T2549047
+S I'm on <the last episode>. | 我看到最後一集了。 | 再四十分鐘就知道結局，捨不得看完。 | ~T2549047
+S I'm on <the last level>. | 我玩到最後一關了。 | 前面全部都過了，只剩大魔王打不贏。 | ~T2549047
+S I'm on <level fifty>. | 我玩到第五十關了。 | 每天都在過關，朋友問你玩到哪裡。 | ~T2549047
+S I'm only on <chapter one>. | 我才看到第一章。 | 小說剛買回來，朋友就想跟你聊後面。 | ~T2549047
+
+[聽]
+L The bus is running late again. | 公車又誤點了。 | running late | ~T2248237
+L What are you watching? | 你在看什麼？ | watching | T1841548
+L Have you seen the new season yet? | 新的一季你看了沒？ | the new season | ~T1227660
+L I stayed up all night watching it. | 我熬夜看了一整晚。 | all night | ~T1318599
+L Just one more episode, I swear. | 我發誓，再看一集就好。 | one more episode | -
+L Oh, here comes the bus! | 喔，公車來了！ | the bus | ~T33126
+
+[講清楚]
+O 旁邊的人想找新的遊戲來玩。你正在迷一個手機遊戲：蓋房子、種東西，可以跟朋友一起玩，你每天睡前玩一個小時，新手也很簡單。你推薦給她。
+N I need a new game. Any ideas? | 我想找新的遊戲，有推薦的嗎？ | -
+P I'm into this game where you build houses and grow food. | 我很迷一個蓋房子、種東西的遊戲。 | 蓋房子、種東西的遊戲 | build/house/houses/grow | ~T8896445
+? What kind of game is it? | 是什麼樣的遊戲？
+P I like that you can play with your friends. | 我喜歡它可以跟朋友一起玩。 | 可以跟朋友一起玩 | friends/friend/together | ~T8216266
+? What do you like about it? | 你喜歡它哪一點？
+P I play for an hour every night before bed. | 我每天睡前玩一個小時。 | 每天睡前玩一個小時 | hour/before bed/every night | ~T11614058
+? How long do you play every day? | 你每天玩多久？
+P It's easy, even for beginners. | 很簡單，新手也沒問題。 | 很簡單，新手也沒問題 | easy/beginner/beginners/simple | ~T10830512
+? Is it hard to play? | 會很難玩嗎？
+Z Okay, you've sold me. I'm trying it tonight. | 好，我被你說動了，今晚就來玩。
+
+[上場]
+O 傍晚的公車站，公車晚到，旁邊的人看到你在玩手機。你最近很迷一個蓋房子、種東西的遊戲，可以跟朋友一起玩，每天睡前玩一個小時，新手也很簡單。
+# what
+N This bus is taking forever. What are you playing? | 這公車等好久喔。你在玩什麼？ | -
+N That looks fun. What kind of game is it? | 看起來好好玩，是什麼樣的遊戲？ | -
+E What are you playing? | 你在玩什麼？
+W house 是蓋房子、種東西的遊戲
+A house | It's a game where you build houses and grow food. | 是一個蓋房子、種東西的遊戲。 | build/house/houses/grow
+R house | Aw, that sounds so relaxing. | 喔，聽起來好療癒。
+# like s
+N What do you like about it? | 你喜歡它哪一點？ | -
+N What's your favorite thing about it? | 你最喜歡它哪一點？ | -
+E Why do you like it? | 你為什麼喜歡它？
+W friends 可以跟朋友一起玩
+A friends | I like that you can play with your friends. | 我喜歡它可以跟朋友一起玩。 | friends/friend/together
+R friends | Oh, that's cool. It's way more fun that way. | 喔，真好，那樣好玩多了。
+# long s
+N Do you play it a lot? | 你常常玩嗎？ | -
+N How many hours a day do you play? | 你一天玩幾個小時？ | -
+E Do you play every day? | 你每天都玩嗎？
+W hour 每天睡前玩一個小時，你最近超迷
+A hour | An hour every night before bed. I'm really into it. | 每天睡前一個小時，我超迷。 | hour/before bed/every night/every day
+R hour | Only an hour? I'd be up all night. | 才一個小時？換作是我，會玩到天亮。
+# easy s
+N Is it hard? I'm terrible at games. | 會很難嗎？我超不會玩遊戲。 | -
+N Do you think I could play it? | 你覺得我玩得來嗎？ | -
+E Is it hard to play? | 會很難玩嗎？
+W easy 很簡單，新手也沒問題
+A easy | It's easy, even for beginners. | 很簡單，新手也沒問題。 | easy/beginner/beginners/simple
+R easy | Okay, I'm downloading it right now. | 好，我現在就下載。
+# you
+C 她手機上也在放影片。換你問她在看什麼。
+A you | How about you? What are you watching? | 那你呢？你在看什麼？ | watching/about you/you watch
+I An old anime. I'm on episode three. | 老動畫，我看到第三集。 | 老動畫，看到第三集
+I A Korean drama. I'm on episode ten. | 韓劇，我看到第十集。 | 韓劇，看到第十集
+I A detective show. I'm on season two. | 偵探影集，我看到第二季。 | 偵探影集，看到第二季
+Q 她在看什麼？看到哪裡？
+# spoil ! >you
+N Wait, have you seen this one? Don't tell me the ending! | 等等，你看過這部嗎？不要跟我說結局！ | ~T1885968
+E Please don't tell me the ending. | 拜託不要跟我說結局。
+W sure 跟她保證你不會爆雷
+W half 要她放心，你才看到第二集
+A half | Don't worry. I'm only on episode two. | 放心，我才看到第二集。 | episode/only on/don't know/can't
+A sure | I won't spoil it, I promise. | 我保證不會爆雷。 | spoil/won't/promise/not gonna/worry
+R sure | Phew. I hate spoilers. | 呼，我最討厭被爆雷了。
+R half | Ha! Okay, then I won't spoil it for you, either. | 哈！好，那我也不會爆你的雷。
+# add ! >easy
+N We should play together sometime. | 我們改天可以一起玩。 | -
+E Do you want to play online with me? | 你要不要跟我連線一起玩？
+W yes 好啊，叫她加你好友
+W busy 這禮拜有點忙，問她週末可不可以
+A yes | Sure! Add me. I'm usually on at night. | 好啊！加我好友，我通常晚上都在。 | sure/add/^yes/^yeah/sounds good/love to
+A busy | I'm busy this week. How about the weekend? | 我這禮拜有點忙，週末怎麼樣？ | busy/weekend/next week
+R yes | Sweet! I'll add you right now. | 太好了！我現在就加你。
+R busy | Perfect! I need to practice the game first, anyway. | 太好了！反正我也要先練一下這個遊戲。
+Z Oh, finally! Here's our bus. | 喔，終於！我們的公車來了。
+
+[地雷]
+! I'm on my phone. | 「我在玩手機」說 I'm on my phone。照中文說 I'm playing my phone，英文聽起來很怪。
+! an old anime | anime 指的是日本動畫。美國、台灣的卡通，一般說 cartoon。
+
+[字]
+game=遊戲; games=遊戲; into=（be into＝很迷、很喜歡）; right now=現在、最近; cooking videos=做菜的影片; old anime=老動畫; puzzle games=益智遊戲; cat videos=貓咪的影片; play with friends=跟朋友一起玩; play=玩; friends=朋友; looks so good=畫面很漂亮; looks fun=看起來好好玩; episodes=（影集的）集; episode=（影集的）集; short=短; funny=好笑; free=免費; ads=廣告; season=（影集的）季; the last level=最後一關; last=最後的; level=關卡; fifty=五十; only=才、只; chapter=章
+running late=誤點; watching=在看; have you seen=你看過…嗎; new=新的; yet=（問句）…了沒; stayed up all night=熬夜; one more=再一個; i swear=我發誓; here comes=…來了; bus=公車
+any ideas=有什麼推薦嗎; need=需要; kind of=…種; build houses=蓋房子; grow food=種東西、種菜; an hour=一個小時; every night=每天晚上; before bed=睡前; how long=多久; every day=每天; easy=簡單; even for=連…也; beginners=新手; hard=難; you've sold me=我被你說動了; trying it=試試看; tonight=今晚
+taking forever=要等好久; playing=在玩; sounds=聽起來; relaxing=療癒、放鬆; like about it=喜歡它哪一點; cool=真好; a lot=常常; up all night=整晚沒睡; terrible at=很不會…; think=覺得; downloading=下載; how about you=那你呢; detective show=偵探影集
+wait=等等; the ending=結局; don't worry=放心; won't=不會; phew=呼（鬆一口氣）; hate=討厭; spoilers=爆雷; together=一起; sometime=改天; sure=好啊; add me=加我好友; add you=加你好友; usually on=通常在線上; at night=晚上; busy=忙; this week=這禮拜; how about=…怎麼樣; the weekend=週末; perfect=太好了; sweet=太好了; practice=練習; finally=終於; here's our bus=我們的公車來了; phone=手機; aw=喔（覺得溫馨）
+korean drama=韓劇; favorite=最喜歡的; thing=點、東西
+ha=哈; spoil it for you=爆你的雷; either=也（不）; okay=好
+how many hours=幾個小時; a day=一天; online=連線、在網路上; first=先; anyway=反正
+way more fun=好玩多了; that way=那樣; spoil it=爆雷; ten=十
+i promise=我保證

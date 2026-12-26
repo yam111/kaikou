@@ -1,0 +1,123 @@
+@no 238
+@title 去過哪裡
+@sign Hostel
+@goal 聊旅行不會只說「去過」：說得出什麼時候去的、最喜歡什麼、下次想怎麼玩，還能問對方推薦哪裡
+@npc 別的旅客，六十幾歲男生，英國人，退休以後到處旅行，話多、愛講笑話
+@voice uk-m
+@scene 晚上的青年旅館客廳，別的旅客泡了茶坐下來，跟你聊起去過的地方
+@persona 你是住在同一間青年旅館的旅客，六十四歲，英國人，以前是老師，退休以後揹著背包到處旅行。話多、愛講笑話，喜歡聽別人去過哪裡，會接著問對方什麼時候去的、最棒的是什麼、下次想怎麼玩。還沒去過台灣，很想去，會問台灣的事。
+
+[骨架]
+= I've 〇〇. | 說你去過哪裡、有過什麼經驗 | I've
+S I've <been to New York twice>. | 我去過紐約兩次。 | 對方問你美國玩過哪些城市。 | ~T252532
+S I've <never seen snow>. | 我沒看過雪。 | 你從小住在很熱的地方，對方聽了很驚訝。 | T8916867
+S I've <been there for work>. | 我去那裡出過差。 | 對方說的那個城市你不陌生，可是只看過會議室。 | ~T1841619
+S I've <never traveled alone>. | 我沒有一個人旅行過。 | 對方問你敢不敢自己出國，你每次都有家人陪。 | ~T8916867
+S I've <been on a night train>. | 我坐過夜車。 | 睡一覺醒來就到了，對方問你有沒有試過。 | ~T1841619
+S I've <climbed Mount Fuji>. | 我爬過富士山。 | 牆上掛著日本那座山，你想起走到頂上那天。 | ~T254808
+= The best part was 〇〇. | 說你最喜歡哪個部分 | best part
+S The best part was <the food>. | 吃的東西最棒。 | 朋友問你好不好玩，你胖了三公斤回來。 | ~T8510947
+S The best part was <the old town>. | 老城區最棒。 | 石頭路、舊房子，你在那裡走了一整天。 | ~T8510947
+S The best part was <walking around at night>. | 晚上到處走走最棒。 | 太陽下山以後，燈都亮了，比白天還漂亮。 | ~T8510947
+S The best part was <the people>. | 最棒的是那裡的人。 | 你迷路了好幾次，每次都有人停下來幫你。 | ~T8510947
+S The best part was <the view from the top>. | 從頂上看出去的風景最棒。 | 爬了三個小時很累，到了就覺得值得。 | ~T8510947
+S The best part was <doing nothing>. | 最棒的是什麼都不用做。 | 你在海邊躺了三天，朋友問你都在忙什麼。 | ~T8510947
+= Next time I want to 〇〇. | 說你下次想怎麼玩 | next time + want to
+S Next time I want to <go in winter>. | 下次我想冬天去。 | 上次夏天去，熱得受不了，你想換個季節。 | ~T503719
+S Next time I want to <stay longer>. | 下次我想待久一點。 | 這次只有兩天，好多地方都還沒看。 | ~T503719
+S Next time I want to <see the snow>. | 下次我想看雪。 | 上次去的時候葉子正紅，還沒那麼冷。 | ~T503719
+S Next time I want to <bring my family>. | 下次我想帶家人來。 | 你覺得爸媽一定會很喜歡這裡。 | ~T503719
+S Next time I want to <go by train>. | 下次我想坐火車去。 | 上次搭飛機，一路上什麼風景都沒看到。 | ~T9706443
+S Next time I want to <rent a car>. | 下次我想租車。 | 公車一天只有三班，好多地方都到不了。 | ~T503719
+
+[聽]
+L So, where are you from? | 那你是從哪裡來的？ | where are you from | -
+L How long are you staying here? | 你要在這裡住多久？ | how long | T1227085
+L I've always wanted to go there. | 我一直都很想去那裡。 | always wanted | T12755719
+L Have you been to the old town yet? | 老城區你去過了沒？ | the old town | ~T1841619
+L It's lovely this time of year. | 每年這個時候那裡都很美。 | this time of year | -
+L I'm off to bed. I've got an early train. | 我要去睡了，明天一早要趕火車。 | an early train | -
+
+[講清楚]
+O 青年旅館的客廳，別的旅客問你旅行的事。你去年秋天去了芝加哥，待了五天，最喜歡早上安靜的街道，下次想冬天去看雪。你講給他聽。
+N So, have you been anywhere nice lately? | 那你最近有去哪裡玩嗎？ | -
+P I went to Chicago last fall. | 去年秋天，我去了芝加哥。 | 去年秋天去了芝加哥 | chicago/last fall/last year | ~T8229935
+? Where did you go? | 你去了哪裡？
+P I stayed there for five days. | 我在那裡待了五天。 | 待了五天 | five/four nights | ~T254081
+? How long did you stay? | 你待了多久？
+P The best part was the quiet streets in the morning. | 早上安靜的街道最棒。 | 最喜歡早上安靜的街道 | quiet/morning/street/streets | ~T8510947
+? What was the best part? | 最棒的是什麼？
+P Next time I want to go in winter and see the snow. | 下次我想冬天去看雪。 | 下次想冬天去看雪 | winter/snow | ~T503719
+? Would you go back? | 你還會想再去嗎？
+Z You'll need a proper coat for that! | 那你可要帶一件夠暖的外套！
+
+[上場]
+O 晚上的青年旅館客廳，別的旅客泡了茶，跟你聊起旅行。你去過最棒的地方是芝加哥：去年秋天去的，待了五天，最喜歡早上安靜的街道，下次想冬天去看雪。
+# where
+N What's the best place you've ever been to? | 你去過最棒的地方是哪裡？ | -
+N Sounds like you travel a lot. What's your favorite place? | 聽起來你常常旅行。你最喜歡哪裡？ | -
+E Which place did you like best? | 你最喜歡哪個地方？
+W chicago 芝加哥，你去過一次
+A chicago | Chicago. I've been there once, and I loved it. | 芝加哥。我去過一次，超喜歡。 | chicago
+R chicago | Ah, the Windy City! Good choice. | 啊，風城！選得好。
+# when s
+N When did you go? | 你什麼時候去的？ | -
+N Was that a recent trip? | 是最近去的嗎？ | -
+E When were you there? | 你什麼時候在那裡的？
+W fall 去年秋天，待了五天
+A fall | Last fall. I stayed there for five days. | 去年秋天，我在那裡待了五天。 | last fall/last autumn/last year/five days
+R fall | Five days! That's just enough to fall in love. | 五天！剛好夠愛上一個地方。
+# best s
+N What was the best part? | 最棒的是什麼？ | -
+N What did you love about it? | 你喜歡那裡的什麼？ | -
+E What did you like best? | 你最喜歡什麼？
+W morning 早上安靜的街道最棒
+A morning | The best part was the quiet streets in the morning. | 早上安靜的街道最棒。 | quiet/morning/street/streets
+R morning | Lovely. I'm an early bird myself. | 真好，我自己也是早起的人。
+# next s
+N Would you go back? | 你還會想再去嗎？ | -
+N What time of year would you go next time? | 下次你會想在哪個季節去？ | -
+E Do you want to go again? | 你想再去一次嗎？
+W winter 下次想冬天去看雪
+A winter | Next time I want to go in winter and see the snow. | 下次我想冬天去看雪。 | in winter/in the winter/snow
+R winter | Ooh, the lake must look amazing in the snow. | 喔，下雪的湖邊一定美極了。
+# you
+C 換你問他，他覺得你下次該去哪裡玩。
+A you | Where do you think I should go next? | 你覺得我下次該去哪裡？ | should/recommend/where
+I Edinburgh, for the old town. Just bring an umbrella. | 愛丁堡，去看老城區。記得帶傘就好。 | 愛丁堡，看老城區
+I Lisbon, for the food. Wear good shoes, it's all hills. | 里斯本，東西很好吃。鞋子要穿好一點，到處都是坡。 | 里斯本，東西好吃
+I Norway in winter. I saw the northern lights there. | 冬天的挪威，我在那裡看到了極光。 | 冬天的挪威，看極光
+Q 他推薦哪裡？為什麼？
+# taiwan ! >next
+N I'd love to visit Taiwan. When should I go? | 我好想去台灣，什麼時候去比較好？ | -
+E What's the best season to visit Taiwan? | 去台灣哪個季節最好？
+W fall 秋天，不會太熱
+W winter 冬天，可以泡溫泉
+A fall | Fall is the best. It's not too hot. | 秋天最好，不會太熱。 | fall/autumn/october/november/too hot
+A winter | Winter. The hot springs are the best part. | 冬天，泡溫泉最棒。 | winter/hot springs/december/january
+R fall | Autumn it is, then. I can't stand the heat. | 那就決定秋天了，我最怕熱。
+R winter | Hot springs? Now you've got my attention. | 溫泉？這下我有興趣了。
+# photo ! >you
+N Here, have a look at this photo. I took it last week. | 來，你看這張照片，我上禮拜拍的。 | -
+E Have a look at this. | 你看這個。
+W where 問他這是哪裡
+W wow 稱讚好漂亮，說你也想去
+A where | Wow, where is this? | 哇，這是哪裡？ | where
+A wow | It's beautiful! I want to go there. | 好漂亮！我也想去。 | beautiful/amazing/pretty/want to go/lovely
+R where | Scotland. It rained all week, and then this. | 蘇格蘭。下了一整個禮拜的雨，然後就變這樣。
+R wow | You should! It took me three hours to walk up there. | 你應該去！我走了三個小時才到上面。
+Z Right, I'm off to bed. Enjoy the rest of your trip! | 好啦，我要去睡了。祝你接下來玩得開心！
+
+[地雷]
+! I went to Chicago last fall. | 有講 last fall、last year 這種時間，就用 went。I've been to 是說「有去過」，後面不接這些時間。
+! I've been there. | there 前面不用加 to，直接說 I've been there。不要說 I've been to there。
+
+[字]
+been to=去過; been there=去過那裡; been on=坐過、搭過; new york=紐約; twice=兩次; never=從來沒有; seen=看過; snow=雪; for work=為了工作; traveled=旅行（過去）; travel=旅行; alone=一個人; night train=夜車; climbed=爬過; mount fuji=富士山; the best part=最棒的部分; food=食物; the old town=老城區; walking around=到處走走; at night=晚上; people=人; view=風景; from the top=從頂上; doing nothing=什麼都不做; next time=下次; in winter=冬天; winter=冬天; stay=待; longer=久一點; bring my family=帶家人來; by train=坐火車; rent a car=租車
+where are you from=你從哪裡來; how long=多久; staying=住、待; always wanted=一直很想; yet=（問句）…了沒; lovely=很美、很棒; this time of year=每年這個時候; off to bed=要去睡了; early=早的; train=火車
+anywhere nice=什麼好玩的地方; lately=最近; went to=去了; chicago=芝加哥; last fall=去年秋天; stayed there=待在那裡; five days=五天; quiet=安靜的; streets=街道; in the morning=早上; go back=再去一次; proper=像樣的、夠格的; coat=外套; need=需要
+best=最棒的; place=地方; ever=曾經; sounds like=聽起來; a lot=常常; favorite=最喜歡的; like best=最喜歡; once=一次; loved=超喜歡（過去）; windy city=風城（芝加哥的外號）; good choice=選得好; recent=最近的; trip=旅行; were you there=你在那裡; just enough=剛剛好; fall in love=愛上; love about it=喜歡它哪一點; early bird=早起的人; myself=我自己; again=再一次; should i go=我該去; next=接下來; edinburgh=愛丁堡（英國城市）; umbrella=雨傘; lisbon=里斯本（葡萄牙城市）; wear=穿; good shoes=好走的鞋; hills=山坡; norway=挪威; saw=看到; northern lights=極光
+i'd love to=我很想; visit=去玩、拜訪; taiwan=台灣; season=季節; fall=秋天; autumn=秋天（英國說法）; too hot=太熱; hot springs=溫泉; can't stand=受不了; the heat=炎熱; you've got my attention=引起我的興趣了; have a look=看一下; photo=照片; took it=拍的; last week=上禮拜; wow=哇; beautiful=漂亮; scotland=蘇格蘭; rained=下雨（過去）; all week=一整個禮拜; took me=花了我; three hours=三個小時; walk up there=走到上面; enjoy=好好享受; the rest of=剩下的; right=好啦（要結束話題時）; bring=帶; ah=啊
+i've got=我有
+do you think=你覺得; time of year=季節、時候
+lake=湖; must look=看起來一定; amazing=超棒的; ooh=喔（很期待）; in the snow=在雪中

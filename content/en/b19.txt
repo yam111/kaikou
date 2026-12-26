@@ -1,0 +1,125 @@
+@no 219
+@title 怎麼去最好
+@sign Information
+@goal 問路問到最適合自己的走法：講清楚去哪、行李多少、能換幾次車、幾點要到
+@npc 服務台人員，六十歲左右女生，加拿大口音，熱心，愛聊天
+@voice ca-f
+@scene 大車站的服務台，你走過去問路
+@persona 你是大車站服務台的人員，六十一歲，加拿大口音，熱心、愛聊天，哪條線怎麼走都背得出來。會先問對方要去哪裡，再問行李多不多、幾點要到、能不能換車，然後推薦最適合他的走法。今天有一條線停駛，看到觀光客會先提醒，也會順便介紹一日票。
+
+[骨架]
+= What's the best way to 〇〇? | 問怎麼去、怎麼做最好 | best way
+S What's the best way to get to <the beach>? | 去海邊怎麼去最好？ | 天氣這麼好，你想去踩水，服務台剛好有人。 | ~T2737300
+S What's the best way to get to <the airport>? | 去機場怎麼去最好？ | 明天一早的飛機，地鐵、巴士、計程車都可以搭。 | ~T2737300
+S What's the best way to get <downtown>? | 去市中心怎麼去最好？ | 剛到這個城市，飯店在最熱鬧的那一區。 | ~T2737300
+S What's the best way to <see the city>? | 想逛這個城市，怎麼逛最好？ | 你只有一天，想把有名的地方都看一看。 | ~T1304529
+S What's the best way to <avoid the traffic>? | 要避開塞車，怎麼走最好？ | 星期五傍晚，路上都是車，你六點要到餐廳。 | ~T2737300
+S What's the best way to <get there with these bags>? | 帶著這些行李，怎麼去最好？ | 兩個大箱子加一個背包，都是你一個人拿。 | ~T2737300
+= Which one is 〇〇? | 兩個比一比，問哪個比較好 | which one/which is
+S Which one is <faster>? | 哪個比較快？ | 可以搭火車，也可以搭公車，可是你趕時間。 | T6610951
+S Which one is <cheaper>? | 哪個比較便宜？ | 售票機上有兩種票，你只想省錢。 | ~T4495206
+S Which one is <easier>? | 哪個比較簡單？ | 兩條路線都能到，你很怕走錯。 | T4755147
+S Which one is <less crowded>? | 哪個人比較少？ | 早上八點，每班車都擠滿了上班的人。 | ~T6610951
+S Which one is <closer>? | 哪個比較近？ | 附近有兩個車站，你已經走累了。 | ~T6610951
+S Which one is <better for kids>? | 哪個比較適合小孩？ | 你跟姐姐一家出門，她的兩個孩子才五歲。 | ~T6610951
+= I'd rather not 〇〇. | 客氣地說你比較不想怎樣 | rather not
+S I'd rather not <change trains>. | 我比較不想換車。 | 行李很重，你想坐一班就到。 | ~T6357989
+S I'd rather not <take the stairs>. | 我比較不想走樓梯。 | 你的腳受傷了，一階一階爬很痛。 | ~T6357989
+S I'd rather not <walk too far>. | 我比較不想走太遠。 | 外面下大雨，你又穿了新鞋子。 | ~T6357989
+S I'd rather not <stand the whole way>. | 我比較不想一路站到底。 | 要坐兩個小時，這班車看起來沒有空位。 | ~T6357989
+S I'd rather not <take a cab>. | 我比較不想搭計程車。 | 對方說叫車最快，可是那要五十塊。 | ~T6357989
+S I'd rather not <go during rush hour>. | 我比較不想在尖峰時間去。 | 你聽說傍晚五點車上擠到不能動。 | ~T6357989
+
+[聽]
+L You'll have to transfer once. | 你得換一次車。 | transfer once | -
+L It goes straight there. No transfers. | 它直接到那裡，不用換車。 | straight there | -
+L You just missed one. | 上一班剛開走。 | just missed | -
+L It runs every ten minutes. | 每十分鐘一班。 | every ten minutes | -
+L Honestly, I'd take the bus. | 說真的，是我的話會搭公車。 | I'd take the bus | -
+L The elevator's just around the corner. | 電梯就在轉角那邊。 | elevator's | -
+
+[講清楚]
+O 你想去海邊的水族館。你有兩個大行李箱，先放在置物櫃，等一下要一起帶去。不想一直換車，最多換一次。十二點以前要到。講給服務台的人聽。
+N Hi there! Where are you off to today? | 你好！今天要去哪裡？ | -
+P I'm trying to get to the aquarium by the beach. | 我想去海邊的水族館。 | 想去海邊的水族館 | aquarium | -
+? Where do you want to go? | 你想去哪裡？
+P I have two big suitcases. | 我有兩個大行李箱。 | 有兩個大行李箱 | suitcase/suitcases/bags/luggage | ~T11933154
+? Do you have a lot of bags? | 你行李很多嗎？
+P So I'd rather not transfer more than once. | 所以我不想換超過一次車。 | 最多換一次車 | transfer/once/change | ~T6357989
+? Do you mind transferring? | 你介意換車嗎？
+P And I need to get there by noon. | 還有，我十二點以前要到。 | 十二點以前要到 | noon/twelve | ~T2547298
+? What time do you need to be there? | 你幾點要到那裡？
+Z No worries. Let's figure out the best way to get you there. | 沒問題，我們來想想怎麼去最好。
+
+[上場]
+O 你在大車站，想去海邊的水族館。你有兩個大行李箱，先放在置物櫃，等一下要一起帶去。不想一直換車，最多換一次。十二點以前要到。
+# where
+N Hi there! Where are you off to today? | 你好！今天要去哪裡？ | -
+N Morning! You look a bit lost. Can I help? | 早安！你看起來有點迷路，要幫忙嗎？ | -
+E Where do you want to go? | 你想去哪裡？
+W aqua 海邊的水族館
+A aqua | I'm trying to get to the aquarium by the beach. | 我想去海邊的水族館。 | aquarium/beach
+R aqua | Oh, lovely spot. You'll love the penguins. | 喔，那裡很棒，你會喜歡企鵝的。
+# bags s
+N Do you have a lot of bags? | 你行李很多嗎？ | -
+N Are you bringing any big bags? | 你有帶大件行李嗎？ | -
+E How many bags? | 有幾件行李？
+W bags 有兩個大行李箱
+A bags | I have two big suitcases. | 我有兩個大行李箱。 | suitcase/suitcases/bags/luggage
+R bags | Two! Okay, no stairs for you, then. | 兩個啊！好，那就別讓你走樓梯。
+# time s
+N What time do you need to be there? | 你幾點要到那裡？ | -
+N Are you in a rush today? | 你今天趕時間嗎？ | -
+E When do you need to be there? | 你什麼時候要到？
+W noon 十二點以前要到
+A noon | I need to get there by noon. | 我十二點以前要到。 | noon/twelve
+R noon | Easy. You've got plenty of time. | 沒問題，時間很夠。
+# change s
+N Do you mind transferring? | 你介意換車嗎？ | -
+E Is one transfer okay? | 換一次車可以嗎？
+W once 不想一直換車，最多換一次
+A once | I'd rather not transfer more than once. | 我不想換超過一次車。 | once/transfer/change/rather not
+R once | Fair enough. Not with those bags. | 也是，帶著那些行李不方便。
+# compare
+C 你在想要搭火車還是公車，問她哪個比較快。
+A compare | Which one is faster, the train or the bus? | 火車跟公車，哪個比較快？ | faster/which/quicker
+R compare | The train's faster, but the bus is easier with bags. | 火車比較快，不過有行李的話，公車比較方便。
+# how
+C 問她那怎麼去最好。
+A how | So what's the best way to get there? | 那怎麼去最好？ | best way/how do i/how can i/how should i/what should i/which train
+I Take the express from platform three. No transfers. | 搭三號月台的快車，不用換車。 | 三號月台，不用換車
+I Take the train to the last stop, then transfer to the bus. | 搭火車到終點站，再換公車。 | 火車坐到終點站，再換公車
+I Honestly, I'd take the number five bus, right out front. | 說真的，是我的話會搭五號公車，就在正門口。 | 正門口搭五號公車
+Q 你要怎麼去水族館？
+# stop ! >where <compare
+N Just so you know, the blue line's not running today. | 先跟你說一聲，藍線今天停駛。 | -
+E The blue line is closed today. | 藍線今天沒開。
+W way 問她有沒有別的走法
+W when 問她什麼時候會恢復
+A when | When will it be running again? | 什麼時候會恢復行駛？ | when/what time/how long
+A way | Is there another way to get there? | 有別的方法可以去嗎？ | another/other/different way
+R when | Not till tonight. But the other trains are fine. | 要到今晚。不過其他的車都正常。
+R way | Oh, yeah. There are plenty of other ways. | 有啊，還有很多走法。
+# pass ! >compare
+N Do you want a day pass? You can ride all day. | 你要買一日票嗎？可以搭一整天。 | -
+E A ticket for the whole day? | 要一整天的票嗎？
+W ask 問她一日票跟普通車票哪個便宜
+W no 你今天只搭一趟，不用
+A ask | Which one is cheaper, that or a regular ticket? | 那個跟普通車票，哪個便宜？ | which/cheaper
+A no | No, thanks. I'm only making one trip. | 不用，謝謝，我只搭一趟。 | ^no/one trip/one ride/only/just one
+R ask | The day pass, if you ride three times or more. | 搭三次以上的話，一日票比較便宜。
+R no | No worries. Just tap your card, then. | 沒問題，那你刷卡進站就好。
+Z Have a great time! Say hi to the penguins for me. | 玩得開心！幫我跟企鵝打聲招呼。
+
+[地雷]
+! I'd rather not walk too far. | I'd rather not 後面直接接動詞，不用加 to。通常比 I don't want to 委婉，也可以用來客氣地拒絕。
+! What's the best way to get there? | there 前面不加 to，講 get there。downtown、home 也不用加。一般的地點才要加，例如 get to the beach。
+
+[字]
+information=服務台
+best=最好的; way=方法、走法; beach=海邊; airport=機場; downtown=市中心; city=城市; traffic=塞車、車流; bags=行李; faster=比較快; cheaper=比較便宜; easier=比較簡單; less=比較不; crowded=人很多、很擠; closer=比較近; better=比較好; kids=小孩; change=換; trains=火車、電車; stairs=樓梯; walk=走路; far=遠; stand=站; whole=整個; cab=計程車; rush=趕; hour=小時; once=一次; goes=去; straight=直接; missed=錯過了; runs=（車）有開、有班次; every=每一個; minutes=分鐘; honestly=老實說; bus=公車; around=附近; corner=轉角; today=今天; lot=很多; mind=介意; changing=換; time=時間; worries=擔心; find=找; big=大; suitcases=行李箱; more=更多; noon=中午; morning=早上; look=看起來; bit=（a bit＝有點）; lost=迷路; help=幫忙; love=很喜歡; easy=簡單; got=有; plenty=很多; enough=（fair enough＝說得對）; train's=火車（train is 縮短）; train=火車; express=快車; platform=月台; stay=待著; till=到; last=最後的; stop=車站; number=號碼; front=前面; blue=藍色; running=行駛; line=路線; closed=關閉; tonight=今晚; other=其他的; fine=正常、沒問題; another=另外一個; day=天; ride=搭車; ticket=車票; times=次; tap=感應; card=卡; regular=普通的; only=只; taking=帶
+avoid=避開; avoid the traffic=避開塞車; rather=寧願; rather not=比較不想; changes=換車; no changes=不用換車; lift's=電梯（lift is 縮短，澳洲、英國的講法）; lift=電梯（澳洲、英國的講法）; aquarium=水族館; lovely=很棒的; spot=地方; lovely spot=很棒的地方; penguins=企鵝; fair=合理; fair enough=也是、說得對; line's=路線（line is 縮短）; the blue line=藍線; ways=走法、方法; plenty of other ways=很多別的走法; pass=票; a day pass=一日票; the best way=最好的方法; less crowded=人比較少; better for=比較適合; change trains=換車; change once=換一次車; take the stairs=走樓梯; stand the whole way=一路站到底; the whole day=一整天; rush hour=尖峰時間; in a rush=趕時間; goes straight there=直接到那裡; just missed one=剛開走一班; every ten minutes=每十分鐘一班; i'd take=是我的話會搭; around the corner=轉角那邊; do you mind=你介意…嗎; more than once=超過一次; no worries=沒問題; a bit lost=有點迷路; plenty of time=時間很夠; stay on=一直坐著; the last stop=終點站; number five=五號; right out front=就在正門口; not running=停駛; running again=恢復行駛; just so you know=先跟你說一聲; another way=別的方法; ride all day=搭一整天; one ride=一趟; three times=三次; tap your card=刷卡、感應卡片; where are you off to=你要去哪裡; off to=要去; by noon=中午十二點以前; by what time=幾點以前; two big suitcases=兩個大行李箱; get there=到那裡; see the city=逛城市; these bags=這些行李; a regular ticket=普通車票; say hi to=跟…打招呼; no stairs=不用走樓梯; platform three=三號月台; find you=幫你找
+figure=（figure out＝想清楚）; trip=一趟
+elevator's=電梯（elevator is 縮短）; elevator=電梯; during rush hour=在尖峰時間; during=在…的時候; trying=（trying to＝想要、正要）; trying to get to=想去; figure out=想出來; get you there=讓你到那裡; making=（making one trip＝跑一趟）; making one trip=搭一趟; take=搭; take the train=搭火車; change to the bus=換公車
+transfer=換車
+transfer once=換一次車; transferring=換車; transfers=換車; no transfers=不用換車; transfer to the bus=換公車; one transfer=換一次車; bringing=帶

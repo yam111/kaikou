@@ -1,0 +1,138 @@
+@no 234
+@title 火警、避難廣播
+@sign Fire Exit
+@goal 跟隔壁房客一起平安下樓：聽懂廣播在說什麼，把該怎麼做講給她聽
+@npc 隔壁房客，加拿大來的遊客，四十幾歲女生，跟先生小孩一起來，剛被吵醒，人很好
+@voice ca-f
+@hear_who 館內廣播
+@hear_voice us-m
+@scene 半夜兩點，美國的飯店走廊，火警警報一直響，隔壁房的客人開門出來，還沒睡醒
+@persona 你是飯店隔壁房的客人，四十五歲，從加拿大來美國玩，跟先生小孩一起來。剛剛睡得很熟，被警報吵醒，沒聽清楚廣播在說什麼。會一直問接下來該怎麼做：怎麼下樓、去哪裡、要帶什麼。對方教你什麼你就照做，緊張的時候會開一點小玩笑。膝蓋不太好，走樓梯比較慢。
+
+[骨架]
+= Don't 〇〇. | 緊急的時候，叫對方不要做某件事 | don't
+S Don't <use the elevator>. | 不要搭電梯。 | 警報在響，隔壁的人正要按下樓的按鈕。 | T10248646
+S Don't <go back>. | 不要回去。 | 已經走到樓梯口了，他說想回房間拿電腦。 | ~T10281257
+S Don't <run>. | 不要用跑的。 | 樓梯上都是人，有個小孩衝得很快，差點跌倒。 | T2111907
+S Don't <open that door>. | 不要開那扇門。 | 門摸起來燙燙的，後面可能有火。 | T9999332
+S Don't <push>. | 不要推。 | 大家擠在出口，後面的人一直往前擠。 | T2111910
+S Don't <forget your coat>. | 別忘了外套。 | 外面很冷，他的外套就掛在門邊，沒拿就要走。 | T3688997
+= Let's 〇〇. | 提議一起做某件事、帶著對方走 | let's
+S Let's <take the stairs>. | 我們走樓梯吧。 | 電梯不能搭了，對方問你要怎麼下樓。 | T6472656
+S Let's <wait outside>. | 我們在外面等吧。 | 警報停了，可是還沒有人說可以進去。 | ~T1418699
+S Let's <stay together>. | 我們不要走散了。 | 外面人很多又很暗，你怕跟朋友走丟。 | T2249539
+S Let's <put our shoes on>. | 我們把鞋子穿上吧。 | 鞋子就在門邊，外面的地很冰，你們都還光著腳。 | ~T12493315
+S Let's <get out of here>. | 我們趕快離開這裡吧。 | 走廊上開始有煙味了，不能再等了。 | T40176
+S Let's <ask the staff>. | 我們問工作人員吧。 | 你們都不知道能不能回房間，飯店的人就在前面。 | ~T68131
+= Where's 〇〇? / Is 〇〇 okay? | 問逃生的地方，關心大家 | where's/where are/okay
+S Where's <the nearest exit>? | 最近的出口在哪裡？ | 警報響了，你不知道要從哪裡出去，問工作人員。 | T12758817
+S Where's <the meeting point>? | 集合的地方在哪裡？ | 到了外面，不知道大家要在哪裡等，問工作人員。 | ~T10551560
+S Where are <the stairs>? | 樓梯在哪裡？ | 電梯停了，你在十樓，不知道要從哪裡走下去。 | ~T8091258
+S Is <everyone> okay? | 大家都還好嗎？ | 好不容易走到外面，看看一起下來的這群人。 | ~T2248435
+S Is <your family> okay? | 你的家人還好嗎？ | 隔壁的人站在門口，太太和小孩還在房間裡。 | ~T3821799
+S Is <everything> okay? | 沒事吧？ | 隔壁傳出很大一聲，你去敲門關心一下。 | T273689
+
+[聽]
+L May I have your attention, please? | 各位請注意。 | your attention, please | W:www.portland.gov
+L This is not a drill. | 這不是演習。 | not a drill | -
+L Please leave the building by the nearest exit. | 請從最近的出口離開大樓。 | leave the building | -
+L Please do not use the elevators. | 請不要搭電梯。 | do not use the elevators | W:www.portland.gov
+L Use the stairs at the end of the hall. | 請走走廊盡頭的樓梯。 | Use the stairs | -
+L If you see smoke, stay low. | 看到煙的話，身體壓低。 | stay low | W:www.ready.gov
+L Please wait outside for the all clear. | 請在外面等，等通知安全了再進來。 | the all clear | -
+
+[講清楚]
+O 半夜兩點，飯店的火警警報響了。廣播說：電梯不能用，要走樓梯，大家到對面的停車場集合。行李都別拿，帶房卡就好。隔壁的客人剛被吵醒，什麼都沒聽清楚，你講給她聽。
+N Sorry, what's going on? | 不好意思，怎麼回事？ | -
+P The fire alarm's going off. | 火警警報在響。 | 火警警報響了 | fire/alarm | ~T11882386
+? What's that noise? | 那是什麼聲音？
+P Don't use the elevator. Let's take the stairs. | 別搭電梯，我們走樓梯吧。 | 電梯不能用，走樓梯 | stairs/elevator | ~T6472656
+? How do we get down? | 我們要怎麼下去？
+P Everyone's meeting in the parking lot across the street. | 大家都在對面的停車場集合。 | 到對面的停車場集合 | parking/across | -
+? Where should we go? | 我們該去哪裡？
+P Don't worry about your bags. Just bring your room key. | 行李先別管，帶房卡就好。 | 行李別拿，帶房卡就好 | bags/key/luggage/suitcase | ~T506446
+? What should I bring? | 我該帶什麼？
+Z Okay. Thanks for telling me. Let me get my family. | 好，謝謝你告訴我。我去叫我的家人。
+
+[上場]
+O 半夜兩點，飯店的火警警報響了。廣播說電梯不能用，要走樓梯，大家到對面的停車場集合。你走出房間，隔壁的客人剛好開門。
+# what
+N Sorry, what's going on? I was fast asleep. | 不好意思，怎麼回事？我剛剛睡得正熟。 | -
+N Hey, do you know what's happening? | 嘿，你知道發生什麼事嗎？ | -
+E What happened? | 怎麼了？
+W alarm 火警警報在響，得離開了
+A alarm | The fire alarm's going off. We have to leave. | 火警警報在響，我們得離開。 | fire/alarm/leave
+R alarm | Oh, wow. I thought it was my phone. | 哇，這樣啊。我還以為是我的手機在響。
+# family
+C 她先生和小孩還在房間裡。問她的家人還好嗎。
+A family | Is your family okay? | 你的家人還好嗎？ | family/okay/husband/all right
+R family | Yeah, they're just getting dressed. | 還好，他們正在換衣服。
+# down s
+N How do we get down? | 我們要怎麼下去？ | -
+N Should I call the elevator? | 要我按電梯嗎？ | -
+E Elevator or stairs? | 電梯還是樓梯？
+W stairs 不要搭電梯，一起走樓梯
+A stairs | Don't use the elevator. Let's take the stairs. | 別搭電梯，我們走樓梯吧。 | stairs/elevator
+R stairs | Right, the stairs. They're at the end of the hall. | 對，走樓梯。樓梯在走廊盡頭。
+# where s
+N Where are we supposed to go? | 我們應該要去哪裡？ | -
+N So where's everyone going? | 那大家都要去哪裡？ | -
+E Where do we go? | 我們去哪裡？
+W lot 大家都在對面的停車場集合
+A lot | Everyone's meeting in the parking lot across the street. | 大家都在對面的停車場集合。 | parking/across
+R lot | Across the street. Got it. | 對面，知道了。
+# bring s
+N What should I bring? | 我該帶什麼？ | -
+N Do I have time to pack? | 我有時間收行李嗎？ | -
+E Should I bring my bags? | 要帶行李嗎？
+W key 行李別管了，帶房卡就好
+A key | Don't worry about your bags. Just bring your room key. | 行李先別管，帶房卡就好。 | bags/key/luggage/suitcase
+R key | Okay. I've got it right here in my pocket. | 好，房卡就在我口袋裡。
+# staff
+C 你們走到停車場了。飯店的人剛剛講了一長串，你沒聽清楚。問她飯店的人說了什麼。
+A staff | What did they say? | 他們說什麼？ | what did/say/saying
+I They said it's all clear. We can go back in. | 他們說安全了，我們可以進去了。 | 可以進去了
+I They want us to wait here. They're still checking the building. | 他們要我們在這裡等，大樓還在檢查。 | 在這裡等
+I They're moving us to the hotel next door tonight. | 他們今晚要把我們換到隔壁的飯店。 | 換到隔壁的飯店
+Q 飯店的人說要怎麼樣？
+# knee ! >down <staff
+N I've got a bad knee, so I'm a bit slow on the stairs. | 我膝蓋不好，走樓梯會有點慢。 | -
+E My knee hurts. Can we go slowly? | 我膝蓋會痛，可以慢慢走嗎？
+W together 跟她說一起走，慢慢來
+W hand 跟她說可以扶著你
+A hand | You can hold on to me. | 你可以扶著我。 | hold/arm/lean
+A together | Let's go together. Take your time. | 我們一起走，你慢慢來。 | together/slow/take your time/with you
+R hand | Oh, thank you. That's so kind of you. | 喔，謝謝，你人真好。
+R together | Thanks. I really appreciate it. | 謝謝，真的很感激。
+# again ! >bring <staff
+N It stopped. Oh, there it goes again! | 停了。喔，又響了！ | -
+E The alarm's going off again! | 警報又響了！
+W go 說趕快離開這裡
+W together 說大家不要走散
+A together | Let's stay together. | 我們不要走散了。 | together
+A go | Let's get out of here. | 我們趕快離開這裡。 | get out/leave/go
+R together | Good idea. We'll stay close. | 好主意，我們會跟緊。
+R go | Yep, right behind you. | 好，我跟在你後面。
+# laptop ! >bring <staff
+N Oh no, my laptop! I'm going back to get it. | 糟糕，我的電腦！我要回去拿。 | -
+E Can I go back for my laptop? | 我可以回去拿電腦嗎？
+W no 叫她不要回去，太危險
+A no | Don't go back. It's not safe. | 不要回去，不安全。 | don't/not safe/dangerous/leave it/^no
+R no | You're right. It's just a laptop. | 你說得對，只是一台電腦而已。
+Z Thanks for looking out for us tonight. | 謝謝你今晚這樣照顧我們。
+
+[地雷]
+! This is not a drill. | drill 除了電鑽，也有「演習」的意思。This is not a drill 是「這次是真的」，要馬上行動；聽到 This is a drill 才是演習。
+! Let's take the stairs. | 「走樓梯」常說 take the stairs，搭電梯也用 take：take the elevator。樓梯通常用複數 stairs，所以問在哪裡是 Where are the stairs?。
+
+[字]
+use=用; elevator=電梯; elevators=電梯; take the stairs=走樓梯; stairs=樓梯; on the stairs=走樓梯的時候; go back=回去; go back in=回去裡面; run=跑; open=打開; door=門; push=推; forget=忘記; coat=外套; wait=等; outside=外面; stay together=不要走散; go together=一起走; stay low=身體壓低; stay close=跟緊; put our shoes on=把鞋子穿上; get out of here=離開這裡; ask=問; staff=工作人員
+the nearest exit=最近的出口; meeting point=集合的地方; everyone=大家; family=家人; your attention=（May I have your attention＝請注意聽）; drill=演習; leave=離開; leave the building=離開大樓; building=大樓; end of the hall=走廊盡頭; if you see=看到…的話; smoke=煙; the all clear=安全了的通知; all clear=安全了、可以放心
+going on=發生、怎麼回事; fire alarm's=火警警報正在; alarm's=警報正在; going off=（警報）響; noise=聲音; get down=下去; parking lot=停車場; across the street=馬路對面; bring=帶; telling me=告訴我
+fast asleep=睡得很熟; happening=發生; happened=發生了; we have to=我們得; i thought it was=我以為是; phone=手機; getting dressed=換衣服; should=該、應該; call the elevator=按電梯; supposed to=應該要; got it=知道了; time=時間; pack=收行李
+they said=他們說; want us to=要我們; still checking=還在檢查; moving us to=把我們換到; hotel=飯店; next door=隔壁; tonight=今晚; a bad knee=膝蓋不好; knee=膝蓋; a bit slow=有點慢; hurts=痛; slowly=慢慢地; hold on to me=扶著我; i really appreciate it=真的很感激
+stopped=停了; there it goes again=又來了; good idea=好主意; right behind you=就在你後面; laptop=筆電; to get it=去拿它; you're right=你說得對; safe=安全; looking out for=照顧
+going back=回去; i've got=我有
+everyone going=大家去
+everyone's meeting=大家集合; don't worry about=不用管; room key=房卡; bags=行李; get my family=去叫我的家人; they're just=他們正在; in my pocket=在我口袋裡; i've got it=我帶著; take your time=慢慢來; so kind of you=你人真好; wow=哇
+let me=讓我

@@ -1,0 +1,136 @@
+@no 213
+@title 跟朋友一起吃
+@sign Dumplings
+@goal 跟朋友分著吃、問他吃過沒、教他怎麼吃小籠包，最後搶著付錢或平分
+@npc 剛變熟的朋友，二十幾歲男生，愛吃愛笑，看到什麼都想試
+@voice us-m
+@scene 星期六晚上，你和最近剛變熟的朋友坐在一間小籠包店裡看菜單
+@persona 你是最近剛跟對方變熟的朋友，二十七歲男生，講話輕鬆，愛吃愛笑，看到什麼都想試，可是不太能吃辣。對小籠包很有興趣，不知道怎麼吃才對，會一步一步問。吃完會主動問還要不要點、錢怎麼付。
+
+[骨架]
+= Have you ever 〇〇? | 問對方有沒有做過 | have you ever
+S Have you ever <been here before>? | 你來過這間店嗎？ | 新同事帶你走進一間小店，你想知道他是不是第一次。 | T5806798
+S Have you ever <had soup dumplings>? | 你吃過小籠包嗎？ | 熱騰騰的蒸籠端上桌，朋友一臉好奇。 | ~T12327343
+S Have you ever <been to Taiwan>? | 你去過台灣嗎？ | 新同事聽到你是哪裡人，一直說那裡很好玩。 | ~T281311
+S Have you ever <tried stinky tofu>? | 你吃過臭豆腐嗎？ | 菜單上有一道味道很重的小吃，先問問朋友。 | ~T12327343
+S Have you ever <made dumplings>? | 你包過餃子嗎？ | 朋友說他超愛吃，可是每次都買冷凍的。 | ~T5203259
+S Have you ever <been to a night market>? | 你逛過夜市嗎？ | 朋友說他最愛一邊走路一邊吃小吃。 | ~T281311
+= Should we 〇〇? | 提議一起做什麼 | should we
+S Should we <share this>? | 這個我們要不要分著吃？ | 這道菜好大一份，一個人一定吃不完。 | ~T5956066
+S Should we <get one more>? | 要不要再點一個？ | 小披薩一下就吃光了，兩個人都還想吃。 | ~T5956066
+S Should we <order dessert>? | 要不要點個甜點？ | 飯吃完了，隔壁桌的冰淇淋看起來好好吃。 | ~T14108613
+S Should we <take a picture>? | 要不要拍張照？ | 菜都到齊了，擺得好漂亮，大家還沒動筷子。 | ~T8023795
+S Should we <sit by the window>? | 要不要坐窗邊？ | 店員說隨便坐，看得到街景的那桌剛好空著。 | ~T9639044
+S Should we <get going>? | 差不多該走了吧？ | 已經吃了三個小時，店員開始擦別張桌子。 | T5699160
+= Let me 〇〇. | 說這件事你來（付錢也用這句） | let me
+S Let me <get this one>. | 這次我來付。 | 帳單來了，朋友正要拿皮夾。上次是他請的。 | ~T3333902
+S Let me <pay you back>. | 我把錢還你。 | 你忘了帶皮夾，朋友先幫你付了電影票。 | ~T3590535
+S Let me <order for us>. | 我們兩個的我來點。 | 菜單上都是你家鄉的菜，朋友看了半天看不懂。 | ~T1554612
+S Let me <show you how>. | 我示範給你看。 | 朋友筷子一直夾不起來，看著你的手。 | ~T3126586
+S Let me <pour you some tea>. | 我幫你倒點茶。 | 朋友的杯子空了，壺就在你手邊。 | ~T3168210
+S Let me <get you a spoon>. | 我幫你拿支湯匙。 | 朋友要喝湯，桌上只有筷子。 | ~T3168210
+
+[聽]
+L You gotta try this. | 你一定要吃吃看這個。 | gotta try | ~T3178295
+L Can I have a bite? | 我可以吃一口嗎？ | a bite | T27796
+L Careful, it's really hot. | 小心，很燙。 | Careful | ~T13571638
+L I'm stuffed. | 我好飽。 | stuffed | T2203415
+L The kitchen's closing soon. | 廚房快收了。 | closing soon | -
+L It's on me tonight. | 今晚我請客。 | on me | ~T250231
+
+[講清楚]
+O 剛蒸好的小籠包上桌了，朋友拿著筷子，不知道要怎麼吃。教他：先放到湯匙上，咬一個小洞，先喝湯，裡面很燙，再沾醬油和薑一起吃。
+N So, how do you eat these? | 所以，這個要怎麼吃？ | ~T4922067
+P First, put one on your spoon. | 先放到湯匙上。 | 先放到湯匙上 | spoon | ~T12947483
+? What do I do first? | 我要先做什麼？
+P Then bite a little hole in it. | 然後咬一個小洞。 | 咬一個小洞 | hole/bite | -
+? Can I just eat the whole thing? | 可以直接整顆吃掉嗎？
+P Sip the soup first. It's really hot inside. | 先小口喝湯，裡面很燙。 | 先喝湯，裡面很燙 | soup/hot/sip | ~T7835077
+? What about the soup inside? | 那裡面的湯呢？
+P Then dip it in soy sauce with some ginger. | 再沾醬油，加一點薑。 | 沾醬油和薑吃 | soy/ginger/dip | -
+? Do I need any sauce? | 要沾什麼醬嗎？
+Z Got it. Okay, here I go! | 懂了。好，我要吃囉！
+
+[上場]
+O 星期六晚上，你跟最近變熟的朋友來吃小籠包，兩個人正在看菜單。你想跟他一起分著吃，他對小籠包也很好奇。
+# order
+N What should we get? | 我們要點什麼？ | ~T6090840
+N Everything looks so good. What do you wanna get? | 每樣看起來都好好吃。你想點什麼？ | -
+E What do you want? | 你要什麼？
+W share 提議一起分小籠包
+W two 提議小籠包點兩份
+A two | Should we get two orders of soup dumplings? | 要不要點兩份小籠包？ | two/2
+A share | Should we share some soup dumplings? | 要不要一起分小籠包吃？ | share/dumpling/split
+R share | Yes! I love sharing food. | 好啊！我最愛分著吃了。
+R two | Two orders? I like how you think. | 兩份？我喜歡你的想法。
+# ever
+C 菜點好了。等菜的時候，問他吃過小籠包沒有。
+A ever | Have you ever had soup dumplings? | 你吃過小籠包嗎？ | ever/had/tried/before
+I Just once. I totally burned my mouth. | 就一次，嘴巴整個燙到。 | 吃過一次，燙到嘴巴
+I Only the frozen kind. | 只吃過冷凍的那種。 | 只吃過冷凍的
+I No, this is my first time. | 沒有，今天第一次。 | 沒有，今天第一次
+Q 他吃過小籠包嗎？
+# how1 s
+N Oh, they're here! So how do I eat these? | 喔，來了！所以這個要怎麼吃？ | ~T3154856
+N Wow, they look amazing. How do you eat them? | 哇，看起來好棒。這個要怎麼吃？ | ~T4922067
+E How do I eat this? | 這個怎麼吃？
+W spoon 先放到湯匙上，咬一個小洞
+A spoon | Put one on your spoon and bite a little hole in it. | 放到湯匙上，咬一個小洞。 | spoon/hole/bite
+R spoon | A little hole? Okay, like this? | 小洞？好，像這樣嗎？
+# how2 s
+N Okay, I made a hole. What's next? | 好，洞弄好了，接下來呢？ | -
+N Done. Then what? | 好了，然後呢？ | -
+E What do I do now? | 現在要做什麼？
+W soup 先喝湯，再沾醬油和薑
+A soup | Sip the soup, then dip it in soy sauce and ginger. | 先喝湯，再沾醬油和薑。 | the soup/sip/drink/dip/soy/ginger
+R soup | Whoa, that's hot! But so good! | 哇，好燙！可是好好吃！
+# more
+N Those were so good. Are you still hungry? | 剛剛那個太好吃了。你還餓嗎？ | ~T2647226
+N They're gone already! Do you want more food? | 已經吃光了！你還要再吃嗎？ | -
+E Still hungry? | 還餓嗎？
+W more 還要，提議再點一份
+W dessert 還要，提議點甜點
+A dessert | Yeah. Should we order dessert? | 嗯，要不要點個甜點？ | dessert/sweet/ice cream
+A more | Yeah. Should we get one more order? | 嗯，要不要再點一份？ | more/another
+R more | Yes! I was hoping you'd say that. | 好！我就在等你這句話。
+R dessert | Ooh, yes. They have mango pudding! | 喔，好啊，他們有芒果布丁！
+# pay
+N Whew, I'm stuffed. How do you wanna handle the check? | 呼，我好飽。帳單你想怎麼付？ | -
+N Everything was so good. How should we handle the check? | 每樣都好好吃。帳單我們怎麼付？ | -
+E How should we pay? | 我們怎麼付？
+W me 都吃完了，說這頓你來付
+W split 都吃完了，提議平分
+A split | Should we split it? | 我們要不要平分？ | split/half/each
+A me | Let me get this one. | 這次我來付。 | let me/i'll/on me/treat/pay
+R me | Aw, thanks! I'll get the next one. | 哇，謝啦！下次換我請。
+R split | Sounds good. That's about twenty each. | 好啊，一個人大概二十塊。
+# spicy ! >order <ever
+N The mapo tofu looks good, but I can't handle spicy food. | 麻婆豆腐看起來不錯，可是我不太能吃辣。 | ~T5189199
+E I can't eat spicy food. | 我不能吃辣。
+W mine 叫他放心，辣的你來吃
+W other 提議點不辣的
+A other | Should we get something that's not spicy? | 要不要點不辣的？ | not spicy/something/mild/else
+A mine | Don't worry. I'll eat it. | 別擔心，我來吃。 | worry/i'll eat/i can eat
+R mine | Really? Okay, let's get it! | 真的嗎？好，那就點吧！
+R other | Yeah, good idea. Thanks. | 嗯，好主意，謝啦。
+# last ! >more <pay
+N That was good too. The kitchen's closing soon. Want anything else? | 這個也好吃。廚房快收了，還要點什麼嗎？ | -
+E Anything else? | 還要別的嗎？
+W tea 提議點熱茶
+W go 不用了，提議差不多該走了
+A tea | Should we get some hot tea? | 要不要來點熱茶？ | tea/drink
+A go | I'm good. Should we get going? | 我不用了，差不多該走了吧？ | going/i'm good/go/leave/full
+R tea | Good idea. Excuse me, can we get some hot tea? | 好主意。不好意思，可以給我們熱茶嗎？
+R go | Yeah, it's getting late. | 也是，時間不早了。
+Z That was so much fun. Let's do this again soon! | 今天好開心，下次再一起吃飯！
+
+[地雷]
+! Let me get this one. | 吃完要付錢的時候，get 是「付錢」的意思，整句是「這次我來付」，不是「我要拿這個」。
+! Should we get going? | get going 是「動身、出發」，整句就是「差不多該走了吧」。朋友聚到最後常這樣提議，不是在趕對方。
+
+[字]
+Taiwan=台灣
+ever=曾經、…過; soup=湯; tried=試過、吃過; made=做過、包過; share=分著吃; order=點（餐）、一份; dessert=甜點; picture=照片; sit=坐; window=窗戶; going=（get going＝該走了）; let=讓; pay=付錢; show=示範給…看; tea=茶; spoon=湯匙; try=試試看、吃吃看; bite=咬、一口; careful=小心; hot=燙; closing=快關了; soon=很快; tonight=今晚; eat=吃; first=先; whole=整個; thing=東西; inside=裡面; sauce=醬; got=（got it＝懂了）; put=放; little=小小的; drink=喝; looks=看起來; love=很愛; sharing=一起吃、分著吃; food=吃的; once=一次; totally=整個、真的; only=只; kind=…那種; time=次、時間; wow=哇; look=看起來; amazing=好棒; next=接下來; done=好了、弄好了; whoa=哇; still=還; hungry=餓; gone=吃光了、沒了; already=已經; more=再、更多; ooh=喔; check=帳單; aw=哇（覺得溫馨）; sounds=聽起來; twenty=二十（塊）; each=每個人; spicy=辣; idea=主意; else=別的; getting=變得; late=晚; much=很多; fun=好玩、開心
+orders=（two orders＝兩份）; dumplings=餃子; stinky=臭臭的; tofu=豆腐; pour=倒; stuffed=超飽; kitchen's=廚房（正在）; hole=洞; dip=沾; soy=黃豆; ginger=薑; burned=燙到; mouth=嘴巴; frozen=冷凍的; hoping=希望、等著; mango=芒果; pudding=布丁; split=分攤、平分; mapo=麻婆; handle=處理、受得了; worry=擔心; been here before=以前來過這裡; soup dumplings=小籠包; been to=去過; stinky tofu=臭豆腐; made dumplings=包過餃子; get one more=再點一份; order dessert=點甜點; take a picture=拍照; by the window=窗邊; get going=該走了、動身; get this one=付這一次; pay you back=還你錢; order for us=幫我們點; show you how=示範給你看; pour you some tea=幫你倒茶; get you a spoon=幫你拿湯匙; gotta try=一定要試試; a bite=一口; on me=我請客; the whole thing=整顆; here i go=我要開始囉; soy sauce=醬油; got it=懂了; two orders=兩份; how you think=你的想法; just once=就一次; the frozen kind=冷凍的那種; first time=第一次; they're here=來了; like this=像這樣; so good=好好吃; the next one=下一次的; sounds good=好啊; mapo tofu=麻婆豆腐; spicy food=辣的東西; don't worry=別擔心; not spicy=不辣; good idea=好主意; anything else=別的東西; hot tea=熱茶; i'm good=我不用了; excuse me=不好意思; getting late=時間晚了; so much fun=好開心; do this again=再一起這樣
+night=晚上; market=市場; been to a night market=逛過夜市; night market=夜市; sip=小口喝; handle the check=處理帳單、付錢; one=一個
+whew=呼（鬆一口氣）; everything=每樣東西

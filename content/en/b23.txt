@@ -1,0 +1,146 @@
+@no 223
+@title 租腳踏車
+@sign Bike Rentals
+@goal 把腳踏車租到手：講清楚要幾台、騎到幾點、要哪一種，再問好車子可以停哪裡
+@npc 店員，海邊小鎮的租車店，二十幾歲男生，曬得很黑，講話很隨興
+@voice us-m
+@scene 早上十點，海邊小鎮的租車店，門口排了一整排腳踏車
+@persona 你是海邊小鎮租車店的店員，二十四歲，沒上班就在衝浪或騎車，講話隨興又熱心。客人來租車，會問幾台、幾點還、要一般的還是電動的，沒騎過電動的就當場教。會提醒靠右騎、戴安全帽、天黑開燈，也會講哪裡可以停車。客人沒聽懂，就換短一點的講法。
+
+[骨架]
+= I'd like to rent 〇〇. | 說你要租什麼、幾台、租多久 | rent
+S I'd like to rent <a bike for the day>. | 我想租一整天的腳踏車。 | 你一個人來玩，想從早騎到晚。 | ~T29477
+S I'd like to rent <an electric bike>. | 我想租電動腳踏車。 | 今天都要爬坡，你想輕鬆一點。 | ~T29477
+S I'd like to rent <a bike for two hours>. | 我想租兩個小時腳踏車。 | 下午有別的行程，只有一點時間可以騎。 | ~T29477
+S I'd like to rent <one for my kid>. | 我想租一台給我的小孩。 | 你帶著小學生，大人的車他踩不到地。 | ~T29477
+S I'd like to rent <one more>. | 我想再租一台。 | 剛剛租好了，又來了一個朋友。 | ~T29477
+S I'd like to rent <a helmet, too>. | 我也想租安全帽。 | 車子選好了，想把頭也保護好。 | ~T29477
+= When do I 〇〇? / Where do I 〇〇? | 問還車、付錢的時間和地方 | when do i/where do i/when do we/where do we/where can i
+S When do I have to <bring it back>? | 我什麼時候要還？ | 你怕太晚回來店已經關了，先問清楚。 | ~T10695760
+S When do I <pay>? | 我什麼時候付錢？ | 車都牽好了，店員還沒跟你收錢。 | ~T11957792
+S Where do I <return it>? | 我要還到哪裡？ | 騎完回來，門口沒人，不知道車要放哪邊。 | ~T29480
+S Where do I <pick it up>? | 我要去哪裡牽車？ | 你在網路上訂好了，走進店裡找不到你的車。 | ~T29480
+S Where can I <charge it>? | 哪裡可以充電？ | 電動的要騎兩天，晚上要插電，先問店員。 | ~T2507898
+S Where do I <lock it up>? | 我要把車鎖在哪裡？ | 到了餐廳門口，不知道車要停哪邊。 | ~T29480
+= Does it come with 〇〇? | 問車子有沒有附什麼 | come with
+S Does it come with <a helmet>? | 有附安全帽嗎？ | 你怕摔車撞到頭，自己又沒帶。 | ~T7131882
+S Does it come with <a lock>? | 有附鎖嗎？ | 你等一下要停車去吃飯，怕車被騎走。 | ~T7131882
+S Does it come with <lights>? | 有附車燈嗎？ | 你會騎到天黑以後，怕路上看不清楚。 | ~T7131882
+S Does it come with <a basket>? | 有附籃子嗎？ | 你不想一直背著包包騎車。 | ~T7131882
+S Does it come with <insurance>? | 有附保險嗎？ | 你怕騎車撞到人，要賠很多錢。 | ~T7131882
+S Does it come with <a charger>? | 有附充電器嗎？ | 電動的要騎兩天，怕半路沒電。 | ~T7131882
+
+[聽]
+L Ride on the right, with traffic. | 要靠右騎，跟車子同一個方向。 | on the right | W:nhtsa.gov
+L Helmets are included. | 安全帽包含在內。 | included | -
+L Turn your lights on when it gets dark. | 天黑了要開燈。 | lights on | W:nhtsa.gov
+L No riding on the boardwalk. | 海邊的木板步道上不能騎。 | No riding | -
+L Just have it back by six. | 六點以前還就好。 | back by six | -
+L It's five bucks for every extra hour. | 每超過一小時，加五塊錢。 | every extra hour | -
+L Let me adjust the seat for you. | 我幫你調一下座墊。 | adjust the seat | -
+
+[講清楚]
+O 你跟朋友兩個人，想租兩台腳踏車，下午五點以前還。你們要騎上山，所以想要電動的。可是你沒騎過電動的，想請店員教你怎麼騎。走進店裡，把事情一次講清楚。
+N Hey there! Looking to rent some bikes? | 嘿！要租腳踏車嗎？ | -
+P We'd like to rent two bikes. | 我們想租兩台腳踏車。 | 想租兩台 | rent/two bikes | ~T29477
+? How many bikes do you need? | 你們需要幾台？
+P We'll bring them back by five. | 我們五點以前會還。 | 下午五點以前還 | five/bring | ~T3311909
+? How long do you want to ride? | 你們想騎多久？
+P We're riding up the mountain, so we want electric ones. | 我們要騎上山，所以想要電動的。 | 要上山，想要電動的 | mountain/hill/electric ones/electric bikes | -
+? What kind of bikes do you want? | 你們想要哪一種車？
+P I've never ridden an electric one. Can you show me how? | 我沒騎過電動的，可以教我嗎？ | 沒騎過，請他教 | never/show/teach/how to | ~T11038620
+? Have you ever ridden an electric bike? | 你騎過電動腳踏車嗎？
+Z Cool, no problem. Come on in, and I'll get you set up. | 好啊，沒問題。進來吧，我幫你們弄好。
+
+[上場]
+O 早上十點，你跟朋友走進租車店。你們要租兩台腳踏車，下午五點以前還。要騎上山，所以想要電動的，可是你沒騎過。
+# how
+N Hey there! Looking to rent some bikes? | 嘿！要租腳踏車嗎？ | -
+N Hi! You guys need some bikes? | 嗨！你們要租車嗎？ | -
+E Do you want to rent a bike? | 你想租腳踏車嗎？
+W two 你們要租兩台腳踏車
+A two | Yeah, we'd like to rent two bikes. | 對，我們想租兩台腳踏車。 | two bikes/two of/a couple
+A other | Yeah, I'd like to rent a bike. | 對，我想租腳踏車。 | rent/bike/^yes/^yeah
+R two | Two bikes, you got it. | 兩台，沒問題。
+G other > count
+# count ?
+N Sure. How many do you need? | 好，需要幾台？ | -
+E One? Two? | 一台？兩台？
+W two 你們兩個人，要兩台
+A two | Two bikes, please. | 兩台，麻煩你。 | ^two/two bikes/two please/two of/couple
+R two | Two bikes, you got it. | 兩台，沒問題。
+# until s
+N How long do you want them for? | 你們要租多久？ | -
+N What time are you bringing them back? | 你們幾點還？ | -
+E Until what time? | 到幾點？
+W five 五點以前還
+A five | We'll bring them back by five. | 我們五點以前會還。 | five
+R five | Perfect. We're open until six, so no rush. | 太好了。我們開到六點，不用趕。
+# kind s
+N Do you want regular bikes or electric ones? | 你們要一般的，還是電動的？ | -
+N What kind of bikes do you want? | 你們想要哪一種車？ | -
+E Regular or electric? | 一般的，還是電動的？
+W ebike 你們要騎上山，想要電動的
+A ebike | We're riding up the mountain, so we want electric ones. | 我們要騎上山，所以想要電動的。 | mountain/hill/electric
+R ebike | Good call. That road is pretty steep. | 選得好，那條路滿陡的。
+# ridden s
+N Have you ever ridden an electric bike? | 你騎過電動腳踏車嗎？ | -
+N You know how to ride an electric bike? | 你會騎電動腳踏車嗎？ | -
+E Is this your first time? | 這是你第一次騎嗎？
+W teach 沒騎過，請他教你怎麼騎
+A teach | I've never ridden one. Can you show me how? | 我沒騎過，可以教我嗎？ | never/show/teach/first time/how to
+R teach | Sure, it's easy. Just pedal, and the motor kicks in. | 當然，很簡單。你踩踏板，馬達就會自己動。
+# lock
+C 問他車子有沒有附鎖。
+A ask | Does it come with a lock? | 有附鎖嗎？ | lock
+I Yep, it's right there on the frame. | 有，就掛在車架上。 | 在車架上
+I Yeah, it's in the basket. | 有，在籃子裡。 | 在籃子裡
+I No, but I can give you one for free. | 沒有，不過我可以免費給你一個。 | 沒有附，可以免費拿一個
+Q 鎖在哪裡？
+# park
+C 問他腳踏車要停在哪裡。
+A ask | Where do we park the bikes? | 腳踏車要停在哪裡？ | where/park/leave
+I There's a bike rack by the visitor center. | 遊客中心旁邊有腳踏車架。 | 遊客中心旁邊
+I Any bike rack is fine. Just don't block the sidewalk. | 有腳踏車架的地方都可以，不要擋到人行道就好。 | 有腳踏車架的地方都可以
+I Not on the pier. Use the rack across the street. | 碼頭上不行，請停對街的車架。 | 對街的車架
+Q 腳踏車可以停哪裡？
+# seat ! >ridden
+N How's the seat? Is that high enough? | 座墊怎麼樣？高度夠嗎？ | -
+E Is the seat okay? | 座墊可以嗎？
+W high 太高了，請他調低一點
+W ok 剛剛好
+A high | It's too high. Could you lower it a little? | 太高了，可以調低一點嗎？ | high/lower/down
+A ok | It's perfect, thanks. | 剛剛好，謝謝。 | perfect/good/fine/great/okay/^yes/^yeah
+R high | Sure thing. There, that's better. | 沒問題。好了，這樣好多了。
+R ok | Nice. Those seats are really comfortable. | 太好了，那種座墊很舒服。
+# rain ! >until
+N It might rain later. Are you guys okay with that? | 等一下可能會下雨，你們可以嗎？ | -
+E It might rain. Is that okay? | 可能會下雨，可以嗎？
+W ask 問他下雨的話，你們該怎麼辦
+W coat 沒關係，你們有雨衣
+A ask | What do we do if it rains? | 下雨的話，我們該怎麼辦？ | what do/what should/what if/where/if it rains
+A coat | That's okay. We have raincoats. | 沒關係，我們有雨衣。 | raincoat/raincoats/okay/fine/^yes/^yeah
+R ask | Just call us, and we'll come get you. | 打電話給我們就好，我們會去接你們。
+R coat | Nice. Just go slow. The road gets slippery. | 好，騎慢一點就好，路會滑。
+# id !
+N I just need a credit card and a photo ID. | 我需要一張信用卡，還有一張有照片的證件。 | -
+E Can I see your card and your ID? | 可以給我看你的卡和證件嗎？
+W pass 卡和護照都有，拿給他
+W photo 有卡，證件想用駕照，問可不可以
+A photo | Is a driver's license okay? | 駕照可以嗎？ | license/driver's/driver
+A pass | Sure. Here's my card and my passport. | 好，這是我的卡和護照。 | passport/card/here/^sure/^yes/^yeah
+R photo | Yeah, a license is fine. | 可以，駕照就好。
+R pass | Perfect, thank you. | 太好了，謝謝。
+Z Have fun, and stay on the right! | 玩得開心，記得靠右騎！
+
+[地雷]
+! We'll bring them back by five. | by five 是「五點以前」，until five 是「一直到五點」。講還東西的期限，用 by。
+! Does it come with a lock? | 問「有沒有附」用 come with。只問 Do you have a lock?，對方可能以為你想另外買一個、或另外租一個。
+
+[字]
+bike=腳踏車
+hours=小時; kid=小孩; pay=付錢; return=還（東西）; basket=籃子; insurance=保險; charger=充電器; ride=騎; included=包含在內; turn=打開（turn on＝打開）; gets=變得; bucks=塊錢（美金）; seat=座墊; cool=好啊; problem=問題; mountain=山; never=從來沒有; time=時間; perfect=太好了; open=開著、有營業; regular=一般的; call=打電話; easy=很簡單; frame=車架; give=給; rack=架子; fine=可以; use=用; park=停車; better=比較好; nice=真好; rain=下雨; later=晚一點; slow=慢; rains=下雨; card=卡; photo=照片; id=證件; hotel=飯店; passport=護照
+for the day=一整天; bring it back=還回來; bring them back=還回來; bringing them back=還回來; pick it up=來拿; lock it up=把它鎖好; lock=鎖; come with=附有; with traffic=跟車流同一個方向; gets dark=天黑; lights=燈; every extra hour=每多一小時; have it back=還回來; let me=讓我; adjust=調整; looking to=想要（做某件事）; you got it=沒問題; get you set up=幫你準備好; come on in=進來吧; electric=電動的; show me how=教我怎麼做; good call=選得好; pretty steep=滿陡的; first time=第一次; kicks in=開始動; right there=就在那裡; for free=免費; bike rack=腳踏車架; visitor center=遊客中心; across the street=對街; high enough=夠高; sure thing=沒問題; a little=一點; come get you=去接你; okay with that=可以接受這樣; credit card=信用卡; photo id=有照片的證件; have fun=玩得開心; stay on the right=靠右; no rush=不用趕; no riding=不能騎車; you guys=你們; what kind of=哪一種; have you ever=你曾經…嗎; rent=租; helmet=安全帽; helmets=安全帽; boardwalk=海邊的木板步道; bikes=腳踏車; ridden=騎過; road=路; pedal=踩踏板; motor=馬達; block=擋住; sidewalk=人行道; pier=碼頭; high=高; comfortable=舒服; lower=調低; slippery=滑; raincoats=雨衣; photo's=照片（是）; passport's=護照（是）
+charge=充電; seats=座墊
+riding up=往上騎
+driver's license=駕照; a license=駕照

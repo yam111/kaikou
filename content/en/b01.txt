@@ -1,0 +1,127 @@
+@no 201
+@title 有沒有聽對
+@sign Hotel Shuttle
+@goal 把聽到的重點自己講一遍，確認時間、地點、怎麼付錢都沒有聽錯
+@npc 櫃台，市區飯店，二十幾歲女生，很熱情，一口氣就把話講完
+@voice us-f
+@scene 下午兩點的飯店大廳，櫃台剛講完接駁車怎麼搭，講得很快，你想確認自己沒聽錯
+@persona 你是市區飯店的櫃台，二十七歲女生，熱情、講話很快，習慣一口氣把接駁車的時間、地點、付錢方式全部講完。客人把重點重複一遍來確認，你會很高興，對的就說對，聽錯的就馬上更正，自己講錯了也會大方道歉。會順便問幾個人要搭、有沒有大行李，也會說到車站要多久。
+
+[骨架]
+= So 〇〇, right? | 把聽到的換成自己的話，問對不對 | right
+S So <it's free>, right? | 所以是免費的，對吧？ | 車錢已經算在房價裡，你確認是不是一毛都不用付。 | ~T53214
+S So <I wait here>, right? | 所以我在這裡等，對吧？ | 店員講完，指指你旁邊的椅子，你確認是不是先坐著別走開。 | ~T53214
+S So <I don't need a ticket>, right? | 所以我不需要票，對吧？ | 工作人員說直接上船就好，你確認是不是不必先去窗口買。 | ~T53214
+S So <it comes every hour>, right? | 所以每個小時有一班，對吧？ | 剛錯過一班車，旁邊的人說一小時一台，你再跟他對一次。 | ~T53214
+S So <we meet in the lobby>, right? | 所以我們在大廳集合，對吧？ | 導遊剛講完明天早上在飯店哪裡碰面，你再對一次。 | ~T53214
+S So <you close at six>, right? | 所以你們六點關門，對吧？ | 逛到一半想先去吃飯，跟店員確認幾點以前要回來。 | ~T53214
+S So <breakfast is included>, right? | 所以有包含早餐，對吧？ | 櫃台講了一串房價裡有什麼，你最在意明天早上那一餐。 | ~T53214
+= Did you say 〇〇? | 聽到了，可是沒把握是哪一個 | did you say
+S Did you say <fifteen or fifty>? | 你剛剛說十五還是五十？ | 店員報了價錢，兩個數字聽起來很像，你分不出是哪一個。 | ~T8923435
+S Did you say <Tuesday or Thursday>? | 你剛剛說星期二還是星期四？ | 對方約你這個禮拜見面，兩個日子聽起來很像。 | ~T8923435
+S Did you say <left or right>? | 你剛剛說左邊還是右邊？ | 警衛告訴你廁所在走廊哪一邊，你一轉頭就忘了。 | ~T8923435
+S Did you say <the second floor>? | 你剛剛說二樓嗎？ | 你問童裝在哪裡，店員講了樓層，你沒聽得很清楚。 | ~T3737767
+S Did you say <ten o'clock>? | 你剛剛說十點嗎？ | 導遊說了明天集合的時間，好像是十點，你再問一次。 | ~T3737767
+S Did you say <gate twelve>? | 你剛剛說十二號登機門嗎？ | 地勤說你的飛機換地方登機，你好像聽到十二，再問一次。 | ~T3737767
+= Just to make sure, 〇〇? / I just want to make sure 〇〇. | 要走之前，最後再確認一次 | make sure
+S Just to make sure, <it runs every day>? | 確認一下，是每天都有開嗎？ | 你打算明天再來搭渡輪，怕只有週末才有。 | -
+S Just to make sure, <it's this way>? | 確認一下，是往這邊走嗎？ | 警衛教你怎麼走到展覽廳，你走了兩步，回頭指著前面問。 | -
+S Just to make sure, <it's five dollars each>? | 確認一下，是一個人五塊嗎？ | 你跟朋友要搭船，不知道五塊是兩個人一起，還是各付各的。 | -
+S I just want to make sure <I heard you right>. | 我只是想確認我沒聽錯。 | 對方講的價錢便宜到很奇怪，你請他再講一次，順便說原因。 | ~T2541080
+S I just want to make sure <this is the right bus>. | 我只是想確認這班車沒搭錯。 | 已經上車了，司機看你一直東張西望，問你怎麼了。 | ~T2541080
+S I just want to make sure <I have the right address>. | 我只是想確認地址沒錯。 | 你把餐廳的地點存在手機裡，拿給櫃台看，說明你要幹嘛。 | ~T2541080
+
+[聽]
+L The shuttle leaves at three from the north entrance. | 接駁車三點從北邊的門口開。 | at three | -
+L You just pay the driver when you get on. | 上車的時候付錢給司機就好。 | pay the driver | -
+L The last one back is at nine. | 回來的最後一班是九點。 | The last one back | -
+L It runs every hour, on the hour. | 每個整點一班。 | every hour | -
+L Yep, you got it. | 對，就是這樣。 | you got it | -
+L Let me go over that one more time. | 我再從頭講一次。 | one more time | -
+L Any other questions? | 還有別的問題嗎？ | questions | -
+
+[講清楚]
+O 櫃台很快地講完接駁車怎麼搭：下午三點開，在飯店北邊的門口搭，錢上車以後再付，最後一班是晚上九點。你把聽到的重複一遍，跟她確認有沒有聽錯。
+N Okay, that's everything about the shuttle. Any questions? | 好，接駁車的事就這些。有問題嗎？ | -
+P So the shuttle leaves at three, right? | 所以接駁車三點開，對吧？ | 接駁車下午三點開 | three/3 | ~T53214
+? Did you catch the time? | 時間有聽清楚嗎？
+P And it's at the north entrance, right? | 然後是在北邊的門口，對吧？ | 在飯店北邊的門口搭 | north | ~T53214
+? Do you know where to catch it? | 你知道在哪裡搭嗎？
+P Did you say I pay on the bus? | 你剛剛說是上車再付錢嗎？ | 錢上車以後再付 | pay/on the bus | ~T12456616
+? And do you know where to pay? | 那你知道在哪裡付錢嗎？
+P Just to make sure, the last one is at nine? | 確認一下，最後一班是九點嗎？ | 最後一班是晚上九點 | last/nine/9 | -
+? And you know when the last one is? | 你知道最後一班是幾點嗎？
+Z Yep, you got it. Have fun out there! | 對，就是這樣。出去玩得開心！
+
+[上場]
+O 下午兩點的飯店大廳。櫃台剛講完接駁車怎麼搭：三點開，在北邊的門口搭，錢上車以後再付，最後一班是晚上九點。她講得很快，你一項一項跟她確認。
+# time
+N Okay, that's everything about the shuttle. Any questions? | 好，接駁車的事就這些。有問題嗎？ | -
+N So that's how the shuttle works. Did you get all that? | 接駁車就是這樣搭。都聽懂了嗎？ | -
+E Any questions? | 有問題嗎？
+W three 確認車是不是三點開
+A three | So it leaves at three, right? | 所以是三點開，對吧？ | three/3
+R three | Yep, three o'clock. | 對，三點。
+# place s
+N And you know where to catch it? | 那你知道在哪裡搭嗎？ | -
+N And do you know which entrance it leaves from? | 那你知道是從哪個門口開的嗎？ | -
+E You know where to go? | 知道要去哪裡搭嗎？
+W north 確認是不是在北邊的門口搭
+A north | It's at the north entrance, right? | 是在北邊的門口，對吧？ | north
+R north | Right, just past the elevators. | 對，過了電梯就是。
+# pay s
+N Oh, and you don't have to pay me now. | 對了，現在不用付錢給我。 | -
+N Oh, you don't need to pay here. | 喔，不用在這裡付錢。 | -
+E You don't pay here. | 不是在這裡付錢。
+W bus 確認是不是上車以後再付
+A bus | Just to make sure, I pay on the bus? | 確認一下，是上車再付錢嗎？ | on the bus/driver/pay
+R bus | Yeah, you just pay the driver. | 對，付給司機就好。
+# howlong
+C 問她到車站大概要多久。
+A how | How long does it take to get to the station? | 到車站要多久？ | how long
+I About fifteen minutes. | 大概十五分鐘。 | 大概十五分鐘
+I Probably fifty minutes. Traffic's really bad right now. | 可能要五十分鐘，現在很塞。 | 可能要五十分鐘
+I Half an hour, give or take. | 差不多半小時。 | 差不多半小時
+Q 到車站要多久？
+# last s
+N Are you taking the shuttle back tonight, too? | 今天晚上回來也搭接駁車嗎？ | -
+N Do you need a ride back tonight, too? | 今天晚上回來也要搭車嗎？ | -
+E Taking the shuttle back, too? | 回來也搭接駁車嗎？
+W nine 回來也要搭，確認最後一班是不是九點
+A nine | Yeah. The last one is at nine, right? | 對。最後一班是九點，對吧？ | nine/9/last
+R nine | Right, nine o'clock. Don't miss it! | 對，九點。別錯過喔！
+# correct ! >time <last
+N Oh, sorry, my mistake. It's three thirty today, not three. | 啊，抱歉，我弄錯了。今天是三點半，不是三點。 | -
+N Wait, sorry. Today it leaves at three thirty. | 等等，抱歉。今天是三點半開。 | -
+E It's three thirty, not three. | 是三點半，不是三點。
+W half 她改口了，把新的時間重複一次跟她確認
+A half | Did you say three thirty? | 你剛剛說三點半嗎？ | thirty/half
+R half | Yes, three thirty. Sorry about that. | 對，三點半。不好意思。
+# people ! <last
+N How many people are going? | 幾個人要去？ | -
+E How many people? | 幾個人？
+W two 你跟朋友，總共兩個人
+W one 只有你一個人
+A two | There are two of us. | 我們有兩個人。 | two/2
+A one | Just me. | 只有我。 | just me/one/1/myself/only me
+R two | Two people. Got it. | 兩位，知道了。
+R one | Okay, just you. | 好，就你一位。
+# luggage ! <last
+N Do you have any big bags? | 有大件行李嗎？ | -
+E Any big bags? | 有大行李嗎？
+W case 有一個行李箱
+W none 沒有，只有手上的小包包
+A none | No, just this small bag. | 沒有，只有這個小包包。 | ^no/small/just this
+A case | Yes, I have one suitcase. | 有，我有一個行李箱。 | suitcase/one/^yes/^yeah
+R case | Okay, the driver can help you with that. | 好，司機可以幫你搬。
+R none | Perfect. | 好。
+Z Have a great afternoon! | 祝你有個愉快的下午！
+
+[地雷]
+! Did you say fifteen or fifty? | 單獨念的時候，fifteen 後半的 teen 又重又長，fifty 是前半重、後面的 ty 很輕。分不出來就直接這樣問，對方會把數字講清楚。
+! So it leaves at three, right? | 聽完只回 okay，對方容易以為你全都聽懂了。把重點自己講一次，最後加 right，聽錯的話對方通常會馬上更正。
+
+[字]
+north entrance=北邊的門口; free=免費; wait=等; ticket=車票; comes=來、有一班; every=每一個; hour=小時; meet=集合、碰面; lobby=大廳; close=關門; breakfast=早餐; included=包含在內; fifteen=十五; fifty=五十; left=左邊; second=第二; floor=樓; o'clock=點鐘; twelve=十二; day=天; dollars=塊（美金）; bus=車、公車; address=地址; shuttle=接駁車; leaves=開、出發; pay=付錢; last=最後的; runs=（車）有班次; got=拿到; let=讓; other=別的; questions=問題; time=時間; catch=搭（車）; fun=好玩; works=怎麼用、怎麼搭; past=過了…; elevators=電梯; minutes=分鐘; probably=大概
+bad=糟、很塞; half=一半; give=（give or take＝左右）; station=車站; taking=搭（車）; tonight=今晚; miss=錯過; thirty=三十; today=今天; people=人; going=去; big=大; bags=行李、包包; help=幫忙; perfect=好、太好了; small=小; bag=包包; suitcase=行李箱; afternoon=下午; tuesday=星期二; thursday=星期四; gate=登機門; each=每個人; heard=聽到; driver=司機; traffic's=路上的車; let me=讓我; go over=從頭講一遍; one more time=再一次; get on=上車; the last one=最後一班; on the hour=整點; every hour=每個小時; every day=每天; you got it=就是這樣; that's everything=就這些; get all that=全都聽懂; catch it=搭到車; leaves from=從…開; where to go=要去哪裡
+have to=必須; don't have to=不用; how long does it take=要花多久; get to=到; right now=現在; half an hour=半小時; give or take=差不多、左右; miss it=錯過它; three thirty=三點半; sorry about that=不好意思; how many people=幾個人; two of us=我們兩個人; just me=只有我; just you=就你一個人; big bags=大件行李; small bag=小包包; help you with that=幫你搬那個; make sure=確認; just to make sure=確認一下; heard you right=沒聽錯你講的; the right bus=對的那班車; the right address=對的地址; second floor=二樓; have fun=玩得開心; out there=在外面; wait here=在這裡等; five dollars each=一個人五塊; just past=過了…就到; way=方向; entrance=門口、入口; ride=搭車; mistake=錯誤; my mistake=我弄錯了; this way=這邊; ride back=搭車回來; runs every day=每天都有開; don't need to=不用; where to pay=在哪裡付錢

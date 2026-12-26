@@ -1,0 +1,134 @@
+@no 203
+@title 店員的客氣話
+@sign Museum Cafe
+@goal 店員講得又客氣又繞也聽得懂：確認是不行、還是要你做什麼，再轉告朋友
+@npc 店員，博物館裡的咖啡廳，三十幾歲女生，很客氣，不行也不會直接說不行
+@voice us-f2
+@tell_who 朋友
+@tell_voice us-m
+@scene 博物館裡的咖啡廳，門口排了一長排的人，店員一組一組跟客人說明，每句話都很客氣
+@persona 你是博物館咖啡廳的店員，三十三歲女生，個性溫和，壞消息都會繞一圈才講出來，先說不好意思，再說客滿、賣完了或不能拍照。客人用一句話跟你確認，你會很高興地說對，再補一句謝謝。草莓蛋糕很有名，每天都很早賣完，你會推薦檸檬和巧克力的。人多的時候會請客人控制用餐時間。
+
+[骨架]
+= So we can't 〇〇? | 店員講得很客氣，其實就是不行，跟對方確認一次 | can't/cannot/not allowed
+S So we can't <take photos>? | 所以不能拍照嗎？ | 你剛舉起手機對著牆上的畫，店員就過來客氣地講了一長串。 | ~T5136445
+S So we can't <sit here>? | 所以不能坐這裡嗎？ | 你們看到一張空桌子，店員說那一桌晚一點有人要用。 | ~T5136445
+S So we can't <bring food in>? | 所以不能帶食物進去嗎？ | 你手上拿著外面買的三明治，在門口被店員攔下來。 | ~T5136445
+S So we can't <pay in cash>? | 所以不能付現金嗎？ | 你拿出鈔票，店員指著刷卡機，跟你說不好意思。 | ~T5136445
+S So we can't <come back in>? | 所以不能再進來嗎？ | 你想先出去拿外套，門口的人說這張票只能用一次。 | ~T5136445
+S So we can't <get it to go>? | 所以不能外帶嗎？ | 你想把蛋糕帶回飯店，店員說這一種只在店裡吃。 | ~T5136445
+S So we can't <make a reservation>? | 所以不能訂位嗎？ | 你想先留明天的位子，店員說這裡都是現場排隊。 | ~T5136445
+= So we should 〇〇? / You want us to 〇〇? | 店員請你們做一件事，確認是不是要這樣做 | should/want us to/want me to
+S So we should <wait outside>? | 所以我們應該在外面等嗎？ | 裡面全滿，店員看著門外的長椅，講得很客氣。 | ~T4132632
+S So we should <order first>? | 所以我們應該先點餐嗎？ | 你們正要找位子坐，店員講了一長串，手比著櫃台。 | ~T4132632
+S So we should <come back later>? | 所以我們應該晚一點再來嗎？ | 廚房還沒準備好，店員說再一個小時才有東西吃。 | ~T4132632
+S So we should <pay at the counter>? | 所以我們應該到櫃台付錢嗎？ | 吃完想結帳，店員說他們不在桌邊收錢。 | ~T4132632
+S You want us to <line up here>? | 你要我們排在這裡嗎？ | 店員請你們排隊，地上貼著一條線，你指著那條線。 | ~T5288589
+S You want us to <leave our bags here>? | 你要我們把包包放在這裡嗎？ | 你們背著大背包，店員看著背包，又指指旁邊的架子。 | ~T5288589
+S You want us to <put our names down>? | 你要我們把名字寫上去嗎？ | 門口放著候位的單子和一枝筆，店員請你們先登記。 | ~T5288589
+= 〇〇 is fine. | 店員問你要哪一種，說這樣就可以了 | fine/okay
+S <Paper> is fine. | 紙的就可以了。 | 店員問你袋子要紙的還是塑膠的，你想選環保一點的。 | ~T2233682
+S <One bag> is fine. | 一個袋子就可以了。 | 買了兩盒餅乾，店員問要不要分開裝，你想裝在一起。 | ~T11492718
+S <The regular box> is fine. | 普通的盒子就可以了。 | 蛋糕是自己要吃的，店員拿出一個要加錢的漂亮盒子。 | ~T13721412
+S <Tap water> is fine. | 自來水就可以了。 | 店員問你要瓶裝水還是氣泡水，你只想要不用錢的那種。 | ~T11492718
+S <Outside> is fine. | 外面就可以了。 | 裡面沒位子了，店員問你們介不介意坐露天的。 | ~T11492718
+S <A small one> is fine. | 小的就可以了。 | 店員問你要大杯還是小杯，你喝不了那麼多。 | ~T13721412
+S <Either day> is fine. | 哪一天都可以。 | 店員問導覽要報星期六還是星期天的，你兩天都有空。 | T11492718
+
+[聽]
+L I'm afraid we're full right now. | 不好意思，我們現在客滿了。 | full | -
+L Would you mind lining up outside? | 可以麻煩你們在外面排隊嗎？ | lining up outside | -
+L We ask that you don't take photos in here. | 裡面請不要拍照。 | don't take photos | -
+L If you could just wait over there for me. | 麻煩你們先在那邊等一下。 | wait over there | -
+L I'm so sorry, we just sold out of that. | 真的很抱歉，那個剛賣完。 | sold out | -
+L We're cashless, so it's cards only. | 我們不收現金，只能刷卡。 | cards only | -
+L We do ask that you keep it to an hour. | 想請你們用餐時間控制在一小時內。 | an hour | -
+
+[講清楚]
+O 朋友去廁所的時候，咖啡廳的店員跟你講了一大串：要先在外面排隊，裡面不能拍照，草莓蛋糕已經賣完了，大概要等三十分鐘。朋友回來了，把店員講的話轉告朋友。
+N Hey, I'm back. What did she say? | 我回來了，她說什麼？ | -
+P They want us to line up outside first. | 他們要我們先在外面排隊。 | 先在外面排隊 | line/outside/lineup | ~T2011703
+? Can we just go in? | 我們可以直接進去嗎？
+P We can't take photos inside. | 裡面不能拍照。 | 裡面不能拍照 | photo/photos/picture/pictures | ~T6261866
+? Can we take photos in there? | 裡面可以拍照嗎？
+P The strawberry cake is sold out. | 草莓蛋糕賣完了。 | 草莓蛋糕賣完了 | strawberry/sold out/cake | ~T9951574
+? Do they still have the strawberry cake? | 他們還有草莓蛋糕嗎？
+P It's about a thirty-minute wait. | 大概要等三十分鐘。 | 大概要等三十分鐘 | thirty/30/half an hour | ~T8572626
+? How long is the wait? | 要等多久？
+Z Okay, got it. Thanks for asking her. | 好，了解。謝謝你幫忙問。
+
+[上場]
+O 你跟朋友逛博物館，想去裡面的咖啡廳吃很有名的草莓蛋糕，門口排了一長排的人。店員講話很客氣、很繞，你邊聽邊用一句話跟她確認。
+# line
+N Hi there. I'm afraid we're full. Would you mind lining up outside? | 你們好，不好意思，我們客滿了。可以麻煩你們在外面排隊嗎？ | -
+N Hi, folks. If you could just line up outside for me. | 兩位好，麻煩你們先在外面排個隊。 | -
+E Could you line up outside, please? | 可以請你們在外面排隊嗎？
+W line 聽懂了，確認你們是不是應該在外面排隊
+A line | So we should line up outside? | 所以我們應該在外面排隊嗎？ | outside/line
+R line | Yes, please. The line starts right by the door. | 對，麻煩你們，隊伍從門旁邊開始排。
+# wait
+C 你們排好了，店員還在旁邊。問她大概幾點可以進去。
+A wait | What time do you think we can get in? | 你覺得我們幾點可以進去？ | what time/when/how long
+I I'd say around two o'clock. | 我猜兩點左右。 | 兩點左右
+I Probably closer to two thirty. | 大概會接近兩點半。 | 接近兩點半
+I It might be after three, sorry. | 可能會超過三點，不好意思。 | 可能會超過三點
+Q 大概幾點可以進去？
+# photo
+N You can come in now. We'd appreciate it if you didn't take photos inside. | 你們可以進來了。裡面要麻煩你們不要拍照。 | -
+N Come on in! Just so you know, we ask that you don't take photos. | 請進！先跟你們說一聲，請不要拍照。 | -
+E No photos in here, please. | 裡面請不要拍照。
+W no 聽起來是不行，跟她確認是不是不能拍照
+A no | So we can't take photos? | 所以不能拍照嗎？ | can't/photo/photos/picture/pictures
+R no | Right, because of the paintings. Thanks for understanding. | 對，因為有那些畫。謝謝你們的體諒。
+# soldout
+N I'm so sorry, the strawberry cake just sold out. Would lemon be okay? | 真的很抱歉，草莓蛋糕剛賣完。檸檬的可以嗎？ | -
+N I'm afraid the strawberry's all gone. Is lemon all right instead? | 不好意思，草莓的都沒了。改檸檬的可以嗎？ | -
+E No more strawberry. Is lemon okay? | 草莓的沒了。檸檬的可以嗎？
+W lemon 檸檬的也可以
+W choc 你比較想吃巧克力的，問她有沒有
+A choc | Do you have chocolate? | 有巧克力的嗎？ | chocolate
+A lemon | Lemon is fine. | 檸檬的就可以了。 | lemon/fine/okay/^yes/^sure
+R choc | We do! I'll get you the chocolate one. | 有喔！那我拿巧克力的給你。
+R lemon | Great. That one's my favorite, actually. | 太好了，其實那是我最喜歡的。
+# slice
+N And would you like one slice or two? | 那要一塊還是兩塊？ | -
+N Are you two sharing, or is that two slices? | 你們兩位要一起吃，還是要兩塊？ | -
+E One slice or two? | 一塊還是兩塊？
+W one 你們要一起吃，一塊就好
+W two 一人一塊
+A two | Two slices, please. | 麻煩給我們兩塊。 | two
+A one | One slice is fine. We're sharing. | 一塊就可以了，我們一起吃。 | one/share/sharing/fine
+R one | Sure. I'll bring you two forks. | 好，我幫你們拿兩支叉子。
+R two | Two slices, coming right up. | 兩塊，馬上來。
+# limit ! >photo <soldout
+N When it's this busy, we ask that you keep it to an hour. | 人這麼多的時候，想請你們用餐時間控制在一小時內。 | -
+E You can sit for one hour. Is that okay? | 你們可以坐一個小時，可以嗎？
+W ok 跟她說一個小時就可以了
+A ok | An hour is fine. | 一個小時就可以了。 | hour/fine/okay/^yes/^sure
+R ok | Great. I really appreciate it. | 太好了，真的很謝謝你們。
+# table ! >photo <soldout
+N I only have a small table right now. Would that be all right? | 現在只剩一張小桌子，可以嗎？ | -
+E Is a small table okay? | 小桌子可以嗎？
+W ok 小桌子就可以了
+A ok | A small one is fine. | 小的就可以了。 | small/fine/okay/^yes/^sure
+R ok | Great, follow me. | 太好了，跟我來。
+# cash ! >slice
+N And just a heads-up, we're cashless. | 先跟你們說一聲，我們不收現金。 | -
+E It's cards only. Is that okay? | 只能刷卡，可以嗎？
+W ask 跟她確認是不是不能付現金
+W card 你有卡，刷卡就可以了
+A ask | So we can't pay in cash? | 所以不能付現金嗎？ | cash/can't
+A card | Card is fine. | 刷卡就可以了。 | card/fine/okay/^yes/^sure
+R ask | Right, just cards or your phone. Sorry about that. | 對，只能刷卡或用手機，不好意思。
+R card | Perfect. You can tap right here. | 太好了，在這邊感應就可以了。
+Z Enjoy your cake, and thanks for being so patient. | 蛋糕請慢用，謝謝你們耐心等候。
+
+[地雷]
+! So we can't take photos? | 語尾輕輕往上揚，聽起來是在確認。把 can't 念得又重又長，容易聽起來像在抱怨。
+! I'm afraid we're full right now. | 店員講 I'm afraid 不是在害怕，是客氣地先說一聲「不好意思」，後面接的通常是壞消息。聽到這句，就注意聽後面。
+
+[字]
+sold out=賣完了; photos=照片; sit=坐; bring=帶; food=食物、吃的; pay=付錢; cash=現金; reservation=訂位; wait=等、等待的時間; outside=外面; order=點餐; first=先; later=晚一點; counter=櫃台; line=隊伍; leave=放著、留下; bags=包包; fine=可以; bag=包包; regular=普通的; box=盒子; tap=感應; water=水; small=小的; either=兩個都可以的; full=客滿; mind=介意; ask=請、要求; cards=卡、信用卡; only=只有; keep=控制、保持; hour=小時; still=還; cake=蛋糕; got=拿到; inside=裡面; starts=開始; door=門; around=大約; o'clock=點鐘
+probably=大概; closer=更接近; thirty=三十; time=時間; appreciate=感謝; because=因為; understanding=體諒; lemon=檸檬; more=再、更多; one's=（That one's＝那個是）; favorite=最喜歡的; coming=來; busy=人多、忙; table=桌子; follow=跟著; heads-up=提醒; phone=手機; perfect=太好了; card=卡; enjoy=好好享用; being=（是…的樣子）; patient=有耐心; bring food in=帶食物進去; leave our bags here=把包包放在這裡; names=名字; tap water=自來水（餐廳免費給的水）; would you mind=可以麻煩你…嗎; lining=排（隊）; lining up=排隊; line up=排隊; we ask that=想請你; cashless=不收現金; keep it to=控制在…以內; strawberry=草莓; strawberry's=草莓的是; got it=了解; asking=問; thirty-minute=三十分鐘的; folks=各位（親切的稱呼）; right by the door=就在門旁邊
+i'd say=我猜; closer to=比較接近; we'd appreciate it if=要麻煩你; paintings=畫; gone=沒了; all gone=全都沒了; slice=一塊（切好的）; slices=幾塊（切好的）; sharing=一起吃、分著吃; forks=叉子; coming right up=馬上來; this busy=這麼忙; follow me=跟我來; just a heads-up=先跟你說一聲; being so patient=這麼有耐心; come back later=晚一點再來; get it to go=外帶; make a reservation=訂位; pay in cash=付現金; pay at the counter=在櫃台付錢; wait over there=在那邊等; just so you know=先跟你說一聲; take photos=拍照; get in=進去; come back in=再進來; afraid=（I'm afraid＝不好意思）; i'm afraid=不好意思（要講壞消息）; what time=幾點; chocolate=巧克力; a small one=小的那個; be all right=可以; for understanding=你們的體諒; no more=沒有了; so sorry=真的很抱歉; put=放; paper=紙; day=天; instead=換成、改成; actually=其實; put our names down=把名字寫上去
+either day=哪一天都; get you=拿給你; do you think=你覺得; come on in=請進; right now=現在

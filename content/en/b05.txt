@@ -1,0 +1,122 @@
+@no 205
+@title 為什麼學這個語言
+@sign Public Library
+@goal 講清楚你怎麼會想學英文：什麼時候開始、平常怎麼練、學好想做什麼
+@npc 語伴，三十歲左右男生，美國人，在學中文，講話輕鬆，很會鼓勵人
+@voice us-m
+@scene 市立圖書館的討論室，你跟語言交換認識的男生第一次見面，兩個人剛坐下來
+@persona 你是三十歲左右的美國男生，正在學中文，講話輕鬆、愛開玩笑，很會鼓勵人。你對對方為什麼學英文很好奇，會問什麼時候開始、怎麼練習、哪裡最難。對方說聽不懂或聽得很吃力，你就馬上講慢一點。你也很想跟對方學幾句中文，聽到對方說自己不行會馬上幫忙打氣。
+
+[骨架]
+= I'm learning English because 〇〇. | 有人問你怎麼會想學英文，講出原因 | because/so i can
+S I'm learning English because <I travel a lot>. | 我學英文是因為我常旅行。 | 對方問你怎麼會想學，你一年要出國玩三四次。 | ~T2451162
+S I'm learning English because <I need it for work>. | 我學英文是因為工作需要。 | 對方問你怎麼會想學，你每個禮拜都要跟國外的客戶開會。 | ~T2451162
+S I'm learning English because <I love American movies>. | 我學英文是因為我很愛看美國電影。 | 對方問你怎麼會想學，你每個週末都窩在家看好萊塢的片。 | ~T6938761
+S I'm learning English because <my best friend lives here>. | 我學英文是因為我最好的朋友住這裡。 | 對方問你怎麼會想學，你最要好的同學搬來這個城市了。 | ~T6938761
+S I'm learning English because <I'm moving here next year>. | 我學英文是因為我明年要搬來這裡。 | 對方問你怎麼會想學，你公司要派你過來住兩年。 | ~T1025267
+S I'm learning English because <it's fun>. | 我學英文是因為很好玩。 | 對方問你怎麼會想學，沒什麼特別的原因，就是學得很開心。 | ~T6938761
+= I want to be able to 〇〇. | 講你的目標，學好以後想做到什麼 | want to/wanna/like to
+S I want to be able to <watch movies without subtitles>. | 我想要能不看字幕看電影。 | 你看電影時眼睛都盯著下面那排字，對方問你的目標。 | ~T2499806
+S I want to be able to <travel by myself>. | 我想要能自己一個人去旅行。 | 每次出門都靠朋友帶，對方問你學好以後想做什麼。 | ~T13443199
+S I want to be able to <make friends here>. | 我想要能在這裡交到朋友。 | 你剛搬來，每天只跟自己人講話，想認識更多當地人。 | ~T2361767
+S I want to be able to <order without pointing>. | 我想要能不用手指就點到餐。 | 每次去餐廳，你都只能比菜單上的照片給店員看。 | ~T2361767
+S I want to be able to <read books in English>. | 我想要能看英文書。 | 你書架上那一整套都是翻譯版，你想看看原本的。 | ~T11026181
+S I want to be able to <understand the lyrics>. | 我想要能聽懂歌詞。 | 你整天戴著耳機聽歌，可是都不知道在唱什麼。 | ~T2499806
+S I want to be able to <work overseas>. | 我想要能在國外工作。 | 對方問你以後的打算，你想去別的國家找一份工作。 | ~T5193418
+= I started 〇〇. / I practice 〇〇. | 講什麼時候開始學、平常怎麼練 | started/practice
+S I started <three months ago>. | 我三個月前開始的。 | 對方問你什麼時候開始學的，現在九月，你是六月開始的。 | ~T5757942
+S I started <last year>. | 我去年開始的。 | 對方問你什麼時候開始學的，那是上一年的事了。 | ~T5757942
+S I started <from scratch>. | 我是從零開始的。 | 對方以為你在學校學過，其實你連字母都是重新學的。 | ~T5757942
+S I practice <every day>. | 我每天都練。 | 對方問你多久練一次，你一天都沒有停過。 | T10715874
+S I practice <on my phone>. | 我用手機練。 | 對方問你平常怎麼學，你不去補習班，拿著它跟著念。 | ~T11856226
+S I practice <on the train>. | 我在火車上練。 | 對方問你哪來的時間，你天天通勤都要坐一個小時的車。 | ~T11856226
+S I practice <with a friend on weekends>. | 我週末跟朋友一起練。 | 對方問你有沒有人陪你講，你們約星期六在咖啡店見面。 | ~T11856226
+
+[聽]
+L What made you want to learn English? | 你怎麼會想學英文？ | what made you | -
+L How long have you been learning? | 你學多久了？ | how long | -
+L So how do you practice? | 那你都怎麼練習？ | how do you practice | -
+L Wow, you're a fast learner. | 哇，你學得好快。 | fast learner | -
+L Your English is really good. | 你英文真的很好。 | really good | ~T3824341
+L Don't worry, you're doing great. | 別擔心，你做得很好。 | doing great | -
+L Can you teach me some Chinese? | 可以教我一點中文嗎？ | teach me | -
+
+[講清楚]
+O 語伴想聽你講學英文的事。你三個月前開始學，每天用手機練三十分鐘。你想不用翻譯，自己跟人聊天。最難的是聽，因為大家講話都很快。從頭講給對方聽。
+N So, how's your English coming along? | 你英文學得怎麼樣了？ | -
+P I started three months ago. | 我三個月前開始的。 | 三個月前開始學 | three/3/months | ~T5757942
+? When did you start? | 你什麼時候開始的？
+P I practice on my phone for thirty minutes a day. | 我每天用手機練三十分鐘。 | 每天用手機練三十分鐘 | phone/thirty/30/practice | ~T11856226
+? How do you practice? | 你都怎麼練？
+P I'm learning because I want to chat without a translation app. | 我在學是因為想不用翻譯軟體直接聊天。 | 想不用翻譯，自己跟人聊天 | translator/translate/translation/chat | ~T2451162
+? Why are you learning English? | 你為什麼學英文？
+P Listening is the hardest part. People talk so fast. | 最難的是聽，大家講話都好快。 | 最難的是聽，大家講很快 | listening/listen/hardest/fast | ~T3728726
+? What's the hardest part? | 最難的是什麼？
+Z Honestly, you're doing really well. Keep it up! | 說真的，你學得很好，繼續加油！
+
+[上場]
+O 市立圖書館的討論室，你跟語言交換認識的男生第一次見面，他在學中文。你三個月前開始學英文，每天用手機練三十分鐘。你想不用翻譯，自己跟人聊天。最難的是聽，大家講話都很快。
+# when
+N So when did you start learning English? | 那你是什麼時候開始學英文的？ | -
+N How long have you been learning English? | 你學英文多久了？ | -
+E When did you start? | 你什麼時候開始的？
+W three 三個月前開始學的
+A three | I started three months ago. | 我三個月前開始的。 | three/3/months
+R three | Just three months? Wow, you're a fast learner. | 才三個月？哇，你學得好快。
+# how s
+N So how do you practice? | 那你都怎麼練習？ | -
+N Are you taking a class or something? | 你有去上課之類的嗎？ | -
+E How do you study? | 你都怎麼學？
+W phone 每天用手機練三十分鐘
+A phone | I practice on my phone for thirty minutes a day. | 我每天用手機練三十分鐘。 | phone/thirty/30/practice
+R phone | Every day? That's impressive. | 每天嗎？真了不起。
+# why s
+N So why are you learning English? | 那你為什麼在學英文？ | -
+N I'm curious, why are you learning English? | 我很好奇，你為什麼在學英文？ | -
+E Why English? | 為什麼是英文？
+W chat 想不用翻譯，自己跟人聊天
+A chat | I'm learning because I want to chat without a translation app. | 我在學是因為想不用翻譯軟體直接聊天。 | translator/translate/translation/chat
+R chat | Well, you're doing it right now! | 你現在不就在聊了嗎！
+# hard s
+N What's the hardest part for you? | 你覺得最難的是什麼？ | -
+N What do you find the hardest? | 你覺得哪裡最難？ | -
+E What's hard for you? | 你覺得什麼很難？
+W hear 最難的是聽，大家講話都很快
+A hear | Listening is the hardest part. People talk so fast. | 最難的是聽，大家講話都好快。 | listening/listen/fast
+R hear | Oh, sorry! I'll slow down a little. | 啊，不好意思！那我講慢一點。
+# him
+C 換你問他。他在學中文，問他怎麼會想學。
+A ask | What made you want to learn Chinese? | 你怎麼會想學中文？ | made you/why/how come
+I I'm moving to Taipei next year for work. | 我明年要搬去台北工作。 | 明年要搬去台北工作
+I My girlfriend's parents only speak Chinese. | 我女朋友的爸媽只會講中文。 | 女朋友的爸媽只會講中文
+I I went to Taiwan last year and fell in love with it. | 我去年去台灣玩，結果就愛上那裡了。 | 去年去台灣玩就愛上了
+Q 他為什麼學中文？
+# praise ! >when
+N By the way, your English is really good. | 對了，你英文真的很好耶。 | ~T3824341
+E Your English is great! | 你英文好棒！
+W thanks 謝謝他，說你還在學
+W nervous 跟他說你剛剛好緊張
+A nervous | Really? I was so nervous. | 真的嗎？我剛剛好緊張。 | nervous
+A thanks | Thanks, I'm still learning. | 謝謝，我還在學。 | thanks/thank you/learning
+R nervous | You don't sound nervous at all! | 完全聽不出來你在緊張！
+R thanks | Well, I can understand you just fine. | 我完全聽得懂你講的喔。
+# teach ! >when
+N Hey, could you teach me some Chinese sometime? | 欸，改天可以教我一點中文嗎？ | -
+E Could you teach me some Chinese? | 可以教我一點中文嗎？
+W sure 答應他，說你很樂意
+W swap 答應他，也請他教你英文
+A swap | Sure, if you help me with my English. | 好啊，你也教我英文的話。 | help/english
+A sure | Sure, I'd love to. | 好啊，我很樂意。 | sure/love to/of course/^yes/okay/no problem
+R swap | Deal! | 一言為定！
+R sure | Awesome. I need all the help I can get. | 太棒了，我超需要人幫忙的。
+Z This was really fun. See you next week! | 今天真的很開心，下禮拜見！
+
+[地雷]
+! Thanks, I'm still learning. | 被稱讚的時候，先說 Thanks 再謙虛就好。一直說 No, no, my English is bad，對方反而不知道怎麼接。
+! I'm learning English because I travel a lot. | 還在學，用 I'm learning。講成 I learned English，容易聽起來像已經學完了。
+
+[字]
+subtitles=字幕; learning=學; english=英文; because=因為; travel=旅行; lot=很多; work=工作; love=很喜歡; movies=電影; friend=朋友; lives=住; moving=搬家; next=下一個; year=年; fun=好玩; watch=看; myself=自己; friends=朋友; order=點餐; read=看（書）; books=書; understand=聽懂、看懂; started=開始了; months=個月; ago=…前; last=上一個; practice=練習; every=每; day=天; phone=手機; train=火車; weekends=週末; made=讓; learn=學; long=久; way=路; worry=擔心; doing=做; teach=教; chinese=中文
+coming=來; start=開始; part=部分; honestly=說真的; keep=繼續; thirty=三十; minutes=分鐘; listening=聽; people=大家; talk=講話; fast=快; wow=哇; taking=上（課）; impressive=了不起; find=覺得; hard=難; slow=慢; little=一點; taipei=台北; parents=爸媽; only=只; speak=講; went=去了; taiwan=台灣; nervous=緊張; fine=沒問題; still=還; sometime=改天; awesome=太棒了; help=幫忙; week=禮拜; a lot=很常; american=美國的; lives here=住這裡; moving here=搬來這裡; next year=明年; able=能; be able to=能、可以; without subtitles=不看字幕; by myself=自己一個人
+make friends=交朋友; pointing=用手指; lyrics=歌詞; overseas=在國外; last year=去年; from scratch=從零開始; scratch=（from scratch＝從零開始）; every day=每天; on my phone=用手機; on weekends=週末; what made you want to=你怎麼會想; doing great=做得很好; doing really well=學得很好; coming along=進展得（怎麼樣）; along=（coming along＝進展）; hardest=最難的; the hardest part=最難的部分; keep it up=繼續加油; thirty minutes a day=每天三十分鐘; chat=聊天; so fast=好快; taking a class=上課; class=課; or something=之類的; study=學習; slow down=講慢一點; a little=一點; for work=為了工作; girlfriend's=女朋友的; fell=（fell in love＝愛上）; fell in love with=愛上; by the way=對了; sound=聽起來; at all=一點都（不）; just fine=完全沒問題; deal=一言為定; all the help i can get=越多人幫越好; love to=很樂意; see you next week=下禮拜見; how long=多久
+doing it right now=現在就在做; best=最好的; app=手機程式; learner=學的人; fast learner=學得很快的人; translation=翻譯; translation app=翻譯軟體; best friend=最好的朋友; curious=好奇

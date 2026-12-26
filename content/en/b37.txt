@@ -1,0 +1,128 @@
+@no 237
+@title 週末
+@sign Friday
+@goal 星期五聊週末：說得出要做什麼、幾點起床、上週做了什麼，還能約對方一起去
+@npc 公司同事，三十幾歲女生，印度人，愛聊天，每到星期五就問大家週末要幹嘛
+@voice in-f
+@scene 星期五快下班，公司的茶水間，隔壁部門的同事一邊泡茶一邊跟你聊週末
+@persona 你是學習者公司的同事，三十四歲，印度人，搬來這個城市五年了，在隔壁部門。每到星期五心情就特別好，會在茶水間問大家週末要做什麼。個性活潑、愛開玩笑，喜歡做菜，常說自己該多運動。對方說了計畫，會接著問幾點起床、吃什麼、星期天呢。
+
+[骨架]
+= I'm going to 〇〇 this weekend. | 說你週末要做什麼 | going to + weekend
+S I'm going to <go hiking> this weekend. | 我這個週末要去爬山。 | 鞋子和水壺都準備好了，同事問你要去哪。 | ~T9091191
+S I'm going to <stay home> this weekend. | 我這個週末要待在家。 | 這禮拜累壞了，哪裡都不想去。 | ~T2549072
+S I'm going to <see a friend> this weekend. | 我這個週末要去見一個朋友。 | 好久不見的老同學來找你，你們約了吃飯。 | ~T10274054
+S I'm going to <do absolutely nothing> this weekend. | 我這個週末什麼都不要做。 | 同事問你有什麼計畫，你只想躺著發呆。 | ~T9091191
+S I'm going to <sleep in> this weekend. | 我這個週末要睡到自然醒。 | 天天六點起床，終於可以關掉鬧鐘了。 | ~T9091191
+S I'm going to <try a new recipe> this weekend. | 我這個週末要試做一道新的菜。 | 網路上看到做法，你連材料都買好了。 | ~T9091191
+= I ended up 〇〇. | 說你最後做了什麼，常常跟原本想的不一樣 | ended up
+S I ended up <staying home>. | 結果我待在家。 | 本來要出門，外面下大雨就算了。 | ~T5737334
+S I ended up <sleeping all day>. | 結果我睡了一整天。 | 本來只想躺一下，醒來天都黑了。 | T5737334
+S I ended up <cleaning my room>. | 結果我打掃起房間來了。 | 只是想找一樣東西，後來整間都收了。 | ~T5737334
+S I ended up <going out>. | 結果我還是出門了。 | 本來不想動，朋友一通電話就把你叫走。 | ~T12322655
+S I ended up <watching TV all night>. | 結果我看了一整晚的電視。 | 說好看一集就去睡，回神已經三點。 | ~T5737334
+S I ended up <working>. | 結果我都在工作。 | 本來要放假，主管一通電話就沒了。 | ~T1621200
+= You should 〇〇. | 邀對方一起、給對方建議 | you should
+S You should <join us>. | 你也一起來嘛。 | 你跟朋友要去吃火鍋，同事聽了很羨慕。 | T2274033
+S You should <come with us>. | 你也跟我們一起去嘛。 | 車上還有一個位子，你邀隔壁桌的同事。 | ~T1895688
+S You should <stop by>. | 你來坐坐嘛。 | 對方說會經過你家附近，你叫他順便過來。 | ~T3395435
+S You should <bring a friend>. | 你可以帶個朋友來。 | 對方想來你的聚會，又怕沒有認識的人。 | ~T1895688
+S You should <try it sometime>. | 你改天可以試試看。 | 對方說他從來沒爬過山，你覺得他會喜歡。 | ~T3331049
+S You should <get some rest>. | 你該好好休息一下。 | 同事黑眼圈很重，連續加班了三天。 | ~T3170963
+
+[聽]
+L I'm so glad it's Friday. | 還好今天星期五了。 | Friday | -
+L Got any plans for the weekend? | 週末有什麼計畫嗎？ | any plans | ~T6730982
+L It's supposed to rain on Saturday. | 聽說星期六會下雨。 | rain | ~T12533367
+L I'm just gonna take it easy. | 我只想輕鬆過。 | take it easy | ~T9091191
+L How was last weekend? | 上個週末過得怎麼樣？ | last weekend | T5430744
+L Have a good one! See you Monday. | 週末愉快！星期一見。 | Monday | -
+
+[講清楚]
+O 星期五快下班，同事問你週末要做什麼。星期六你要跟朋友去爬山，早上六點就要起床，中午在山上吃自己帶的便當。星期天要在家睡一整天。你講給她聽。
+N So, what are you doing this weekend? | 那你這個週末要做什麼？ | -
+P I'm going to go hiking with a friend on Saturday. | 星期六我要跟朋友去爬山。 | 星期六跟朋友去爬山 | hiking/hike/mountain | ~T11220830
+? What are you doing on Saturday? | 你星期六要做什麼？
+P I have to get up at six. | 我六點就要起床。 | 早上六點就要起床 | six | T8770995
+? What time do you have to get up? | 你幾點要起床？
+P I'm going to pack a lunch and eat at the top. | 我要帶便當，在山頂上吃。 | 帶便當在山上吃 | lunch/pack/top/sandwich | ~T12326623
+? What are you going to do for lunch? | 你中餐要怎麼辦？
+P I'm going to stay home and sleep all day on Sunday. | 星期天我要待在家睡一整天。 | 星期天在家睡一整天 | sleep/sunday/stay | ~T4401053
+? What about Sunday? | 那星期天呢？
+Z That sounds like the perfect weekend. | 聽起來是很完美的週末。
+
+[上場]
+O 星期五快下班，公司的茶水間。星期六你要跟朋友去爬山，早上六點就要起床，中午在山上吃便當，星期天在家睡一整天。同事來跟你聊天。
+# plan
+N It's finally Friday! Any plans for the weekend? | 終於星期五了！週末有什麼計畫嗎？ | ~T6730982
+N So, what are you up to this weekend? | 那你這個週末要做什麼？ | -
+E What are you doing this weekend? | 你這個週末要做什麼？
+W hike 跟朋友去爬山
+A hike | I'm going to go hiking with a friend. | 我要跟朋友去爬山。 | hiking/hike/mountain
+R hike | Oh, nice! I haven't been hiking in years. | 喔，真好！我好幾年沒爬山了。
+# early s
+N Do you have to get up early? | 你要很早起嗎？ | ~T69143
+N What time do you have to get up? | 你幾點要起床？ | -
+E What time are you getting up? | 你幾點要起床？
+W six 早上六點就要起床
+A six | I have to get up at six. | 我六點就要起床。 | six
+R six | Six? On a weekend? You're brave. | 六點？週末耶？你真勇敢。
+# lunch s
+N What are you doing for lunch? | 你中餐要怎麼辦？ | -
+N What's the plan for lunch on the hike? | 爬山那天，午餐怎麼打算？ | -
+E What are you going to eat for lunch? | 你中餐要吃什麼？
+W pack 帶便當，在山頂上吃
+A pack | I'm going to pack a lunch and eat at the top. | 我要帶便當，在山頂上吃。 | lunch/pack/top/sandwich
+R pack | Lunch with a view. I love it. | 配著風景吃午餐，太讚了。
+# sunday s
+N And what about Sunday? | 那星期天呢？ | -
+N Are you going out on Sunday, too? | 你星期天也要出門嗎？ | -
+E What are you doing on Sunday? | 你星期天要做什麼？
+W sleep 在家睡一整天
+A sleep | I'm going to stay home and sleep all day. | 我要待在家睡一整天。 | sleep/stay home
+R sleep | Now that's my kind of plan. | 這種計畫我最喜歡了。
+# you
+C 換你問她這個週末要做什麼。
+A you | How about you? Any plans for the weekend? | 那你呢？週末有什麼計畫嗎？ | about you/plans/you doing/you up to
+I My sister's in town. I'm going to show her around. | 我姊姊來這裡玩，我要帶她到處逛逛。 | 帶姊姊到處逛
+I I'm going to make fish curry. My mom's recipe. | 我要做魚咖哩，用我媽媽的食譜。 | 做魚咖哩
+I Nothing much. Laundry, and a lot of sleep. | 沒什麼，洗洗衣服，好好睡覺。 | 洗衣服、睡覺
+Q 她週末要做什麼？
+# invite
+C 聊得很開心，你想約她下次一起去爬山。
+A invite | You should come with us next time. | 下次你也跟我們一起去嘛。 | come/join/next time/with us
+R invite | I'd love to! I just need some better shoes first. | 好啊！我得先買雙好一點的鞋子。
+# rain ! >plan
+N Isn't it supposed to rain this weekend? | 這個週末不是聽說會下雨嗎？ | ~T1886828
+E It might rain this weekend. | 這個週末可能會下雨。
+W movie 下雨的話就在家看電影
+W next 下雨的話就下個週末再去
+A next | If it rains, we'll go next weekend. | 下雨的話，我們就下個週末再去。 | next week/next weekend/another/later
+A movie | If it rains, I'll stay in and watch a movie. | 下雨的話，我就在家看電影。 | movie/film
+R next | Smart. Wet trails are no joke. | 聰明，下雨的山路可不是開玩笑的。
+R movie | Good call. At least you'll stay dry. | 這樣好，至少不會淋濕。
+# last ! >sunday
+N By the way, what did you do last weekend? | 對了，你上個週末做了什麼？ | ~T6354177
+E What did you do last Saturday? | 你上個星期六做了什麼？
+W home 本來要出門，結果待在家
+W clean 結果一整天都在打掃房間
+A home | I ended up staying home. It was nice. | 結果我待在家，還滿舒服的。 | staying home/stayed home/at home
+A clean | I ended up cleaning my room all day. | 結果我一整天都在打掃房間。 | clean/cleaning/room
+R home | Sometimes that's exactly what you need. | 有時候就是需要這樣。
+R clean | You can do mine next! Just kidding. | 下次換掃我的！開玩笑的啦。
+Z All right, have a great weekend! | 好啦，週末愉快！
+
+[地雷]
+! I'm going to go hiking. | 週末去爬山說 go hiking，中間不加 to，不要說 go to hiking。go shopping、go swimming 也一樣。
+! I ended up staying home. | ended up 後面的動作要加 -ing：staying、sleeping、going。不要說 I ended up stay home。
+
+[字]
+this weekend=這個週末; the weekend=週末; weekend=週末; go hiking=去爬山; hiking=爬山; stay home=待在家; staying home=待在家; see a friend=見朋友; sleep in=睡到自然醒; try a new recipe=試做新的菜; recipe=做法、食譜; ended up=結果…、最後變成…; sleeping all day=睡一整天; sleep all day=睡一整天; cleaning my room=打掃房間; all day=一整天; going out=出門; watching tv=看電視; all night=一整晚; working=工作; should=應該、可以; join us=跟我們一起; come with us=跟我們一起去; stop by=順便過來坐坐; bring a friend=帶個朋友; sometime=改天; try it=試試看; get some rest=好好休息
+glad=很高興; friday=星期五; got any plans=有什麼計畫嗎; any plans=有什麼計畫嗎; supposed to=聽說會…; rain=下雨; rains=下雨; saturday=星期六; take it easy=輕鬆過; have a good one=週末愉快、祝你順利; monday=星期一; how was=…怎麼樣
+get up=起床; six=六點; pack a lunch=帶便當; at the top=在山頂上; for lunch=午餐; sunday=星期天; sounds like=聽起來像; perfect=完美的; what time=幾點; what about=那…呢; with a friend=跟朋友
+finally=終於; what are you up to=你要做什麼; nice=真好; haven't been=沒去（haven't been hiking＝沒去爬山）; in years=好幾年; early=早; brave=勇敢; lunch with a view=配著風景吃午餐; love it=太讚了; too=也; my kind of plan=我最喜歡的那種計畫; how about you=那你呢; my sister's in town=我姊姊來這裡; show her around=帶她到處逛; make=做; fish curry=魚咖哩; my mom's=我媽媽的; nothing much=沒什麼; laundry=洗衣服; sleep=睡覺; next time=下次; i'd love to=我很想; need=需要; better=好一點的; shoes=鞋子; first=先
+might=可能; next weekend=下個週末; smart=聰明; wet trails=濕掉的山路; no joke=不是開玩笑的; good call=這樣決定很好; at least=至少; stay dry=不會淋濕; by the way=對了; last weekend=上個週末; what did you do=你做了什麼; it was nice=還滿舒服的; sometimes=有時候; exactly=正好; what you need=你需要的; mine=我的; next=下一個、下次; just kidding=開玩笑的; have a great weekend=週末愉快
+doing=做; eat=吃; a lot of=很多
+do absolutely nothing=什麼都不做; getting up=起床; last saturday=上個星期六
+stay in=待在家; watch=看; movie=電影
+the plan=計畫; on the hike=爬山的時候

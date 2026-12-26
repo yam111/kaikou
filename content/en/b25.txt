@@ -1,0 +1,135 @@
+@no 225
+@title 多住幾天
+@sign Reception
+@goal 把多住幾天講好：要多住幾晚、為什麼，原來那間不能住的時候，也知道怎麼回答
+@npc 櫃台，英國海邊小鎮的小旅館，四十幾歲女生，親切，愛聊天
+@voice uk-f
+@scene 早上九點，英國海邊小鎮的小旅館，你走到一樓的櫃台
+@persona 你是英國海邊小鎮一家小旅館的櫃台，四十五歲，親切又愛聊天，講話不會太快。客人說要多住幾天，你會先說太好了，問要住幾晚、行程是不是改了，再查有沒有空房。原來那間不能住，就老實說，並給別的選擇。會順便問早餐要不要，也會講怎麼付錢。
+
+[骨架]
+= Can I stay 〇〇? | 問能不能多住、住哪裡 | can i stay/can we stay/could i stay/could we stay
+S Can I stay <one more night>? | 我可以多住一晚嗎？ | 玩得很開心，明天還不想走。 | ~T2005175
+S Can I stay <until Sunday>? | 我可以住到星期天嗎？ | 本來星期五要走，想待到週末結束。 | ~T249146
+S Can I stay <in the same room>? | 我可以住同一間嗎？ | 行李都攤開了，你不想再搬一次。 | ~T5404500
+S Can I stay <a little longer>? | 我可以再待久一點嗎？ | 退房時間到了，你的行李還沒收完。 | T3185147
+S Can I stay <for another week>? | 我可以再住一個星期嗎？ | 工作還沒做完，你要在這裡多待幾天。 | ~T2771706
+S Can I stay <here tonight>? | 我今晚可以住這裡嗎？ | 在朋友家聊到很晚，最後一班車走了。 | ~T12370524
+= Could I switch to 〇〇? | 問能不能換成別的 | switch
+S Could I switch to <a bigger room>? | 我可以換大一點的房間嗎？ | 行李箱一打開，就沒有地方走路。 | ~T8407399
+S Could I switch to <a quieter room>? | 我可以換安靜一點的房間嗎？ | 房間在電梯旁邊，整晚都有聲音。 | ~T8407399
+S Could I switch to <a room with a view>? | 我可以換風景好的房間嗎？ | 窗戶外面是一面牆，你想看海。 | ~T1848943
+S Could I switch to <a room with two beds>? | 我可以換有兩張床的房間嗎？ | 朋友明天要來跟你一起住。 | ~T2464689
+S Could I switch to <a different room>? | 我可以換別的房間嗎？ | 房間裡都是菸味，你受不了。 | ~T11090653
+S Could I switch to <an aisle seat>? | 我可以換靠走道的位子嗎？ | 在機場報到，你怕上廁所要一直跨過別人。 | ~T8407399
+= 〇〇 is fine. | 說這樣就可以 | is fine/that's fine/are fine
+S <A smaller room> is fine. | 小一點的房間也可以。 | 櫃台說大房間都滿了，你不介意。 | ~T2233682
+S <Any floor> is fine. | 哪一樓都可以。 | 櫃台問你想住高樓層還是低樓層。 | ~T12556610
+S <Just one night> is fine. | 只多一晚也可以。 | 你想多住兩晚，櫃台說只剩一晚有空。 | ~T2233682
+S <That price> is fine. | 那個價錢可以。 | 櫃台說星期六比較貴，你覺得還好。 | ~T2233682
+S <Tomorrow morning> is fine. | 明天早上可以。 | 櫃台問你什麼時候搬房間比較方便。 | ~T2253779
+S <The room next door> is fine. | 隔壁那間可以。 | 你的房間被訂走了，櫃台說旁邊還有一間。 | ~T2233682
+
+[聽]
+L Let me see what we've got. | 我看看還有什麼房間。 | what we've got | -
+L We're full on Saturday, I'm afraid. | 不好意思，我們星期六客滿了。 | full on Saturday | -
+L I can put you in the room next door. | 我可以幫您安排到隔壁房間。 | the room next door | -
+L It's a bit more on Saturdays. | 星期六會貴一點。 | a bit more | -
+L Checkout is at eleven. | 退房時間是十一點。 | at eleven | -
+L You can leave your bags with us. | 行李可以寄放在我們這裡。 | leave your bags | -
+L Breakfast isn't included. | 不含早餐。 | isn't included | ~T4870573
+
+[講清楚]
+O 你本來明天要退房，可是飛機改時間了。你想再多住兩個晚上，住到星期天。可以的話，你想住同一間。走到櫃台，把事情一次講清楚。
+N Good morning. How can I help? | 早安，有什麼需要幫忙的嗎？ | -
+P Can I stay two more nights? | 我可以再多住兩晚嗎？ | 想多住兩個晚上 | two more/nights | ~T2005175
+? How many more nights would you like? | 您想再住幾晚？
+P I'd like to stay until Sunday. | 我想住到星期天。 | 住到星期天 | sunday | ~T6108231
+? Until when? | 要住到什麼時候？
+P My flight got moved. | 我的飛機改時間了。 | 因為飛機改時間了 | flight/plane | ~T12342083
+? Have your plans changed? | 您的行程改了嗎？
+P If possible, I'd like the same room. | 可以的話，我想住同一間。 | 可以的話想住同一間 | same/room | -
+? Would a different room be okay? | 換別的房間可以嗎？
+Z All right, let me have a look for you. | 好的，我幫您看一下。
+
+[上場]
+O 早上九點，你走到旅館的櫃台。本來明天要退房，可是飛機改時間了。你想再多住兩個晚上，住到星期天，可以的話想住同一間。
+# nights
+N Good morning! How can I help? | 早安！有什麼需要幫忙的嗎？ | -
+N Morning! Is everything all right? | 早安！一切都還好嗎？ | -
+E Do you need anything? | 需要什麼嗎？
+W two 你想再多住兩個晚上
+A two | Can I stay two more nights? | 我可以再多住兩晚嗎？ | two more/two nights/sunday
+A other | Can I stay longer? | 我可以住久一點嗎？ | stay/longer/more
+R two | Two more nights? Lovely! | 再兩晚？太好了！
+G other > count
+# count ?
+N Let's see. How many more nights? | 我看看，要再住幾晚？ | -
+E One more night? Two? | 再一晚？兩晚？
+W two 再多住兩個晚上
+A two | Two more nights, please. | 再兩晚，麻煩你。 | ^two/two more/two nights/sunday
+R two | Two more nights? Lovely! | 再兩晚？太好了！
+# why s
+N Do you just love it here, or have your plans changed? | 是太喜歡這裡，還是行程改了？ | ~T9441033
+N You were leaving tomorrow, weren't you? | 您本來是明天要走，對吧？ | -
+E Have your plans changed? | 您的行程改了嗎？
+W flight 飛機改時間了
+A flight | My flight got moved. | 我的飛機改時間了。 | flight/plane
+R flight | Oh dear! Well, at least you get more time by the sea. | 哎呀！不過，至少可以在海邊多待一下。
+# room
+C 問她你能不能住同一間。
+A ask | Can I stay in the same room? | 我可以住同一間嗎？ | same/room
+I Good news! You can keep your room. | 好消息！您可以繼續住那間。 | 可以住同一間
+I It's booked, I'm afraid. But I've got one upstairs. | 不好意思，那間有人訂了。不過樓上還有一間。 | 不行，要換到樓上那間
+I Only tomorrow night, I'm afraid. On Saturday, you'd have to move upstairs. | 不好意思，只有明天晚上。星期六您要換到樓上。 | 明天住同一間，星期六換到樓上
+Q 你可以怎麼住？
+# decide
+N Does that work for you? | 這樣可以嗎？ | -
+N Shall I book that for you? | 要照這樣幫您訂嗎？ | -
+E Is that okay? | 這樣可以嗎？
+W fine 可以，這樣就好
+W price 價錢一樣的話，就可以
+A price | If it's the same price, that's fine. | 價錢一樣的話，就可以。 | price/same/cost
+A fine | That's fine, thank you. | 可以，謝謝。 | fine/okay/works/^yes/^yeah/^sure/great
+R price | It's exactly the same. I'll book it for you now. | 完全一樣。我現在就幫您訂。
+R fine | Great, I'll book it for you now. | 太好了，我現在就幫您訂。
+# pay
+N Would you like to pay now, or when you leave? | 您要現在付，還是走的時候再付？ | -
+N You can pay now or at checkout. What's easier for you? | 您可以現在付，也可以退房的時候付，哪個方便？ | -
+E Do you want to pay now? | 您要現在付嗎？
+W later 退房的時候再付
+W card 現在付，刷卡
+A later | I'll pay when I check out. | 我退房的時候再付。 | check out/checkout/leave/later/leaving/^no
+A card | Now is fine. I'll pay by card. | 現在就可以，我刷卡。 | card/now/^yes/^yeah/^sure
+R later | No problem. Just come and find me. | 沒問題，來找我就好。
+R card | Perfect. Just tap your card here. | 太好了，卡片在這裡感應就好。
+# move ! >why <room
+N You might have to change rooms. If so, could you be out by ten? | 您可能要換房間。要換的話，十點以前可以搬出來嗎？ | -
+E Can you move by ten? | 十點以前可以搬嗎？
+W ok 可以，十點沒問題
+W noon 問她能不能待到中午
+A noon | Can I stay till noon? | 我可以待到中午嗎？ | noon/twelve/stay
+A ok | Ten is fine. | 十點可以。 | ten/fine/okay/^yes/^yeah/^sure
+R noon | Eleven's the latest, I'm afraid. We need time to clean. | 不好意思，最晚十一點，我們要時間打掃。
+R ok | Thank you. That's a big help. | 謝謝您，真是幫了大忙。
+# breakfast ! >decide <pay
+N Would you like breakfast, too? | 您也要早餐嗎？ | -
+E Do you want breakfast? | 要早餐嗎？
+W yes 好，麻煩她加
+W room 不用，只要房間就好
+A room | No thanks. Just the room is fine. | 不用，謝謝，只要房間就好。 | ^no/just/room
+A yes | Yes, please. Breakfast sounds good. | 好，麻煩你，有早餐很不錯。 | ^yes/^yeah/^sure/please/good/breakfast
+R room | No problem. There's a nice cafe on the corner. | 沒問題，轉角有一家不錯的咖啡店。
+R yes | Lovely. It's from seven to nine thirty. | 太好了，早餐是七點到九點半。
+Z All done. Enjoy the rest of your stay! | 都弄好了，祝您接下來住得愉快！
+
+[地雷]
+! Can I stay two more nights? | more 是「原本的之外，再加」。少了它，只說 two nights，對方可能要再問：是總共兩晚，還是再多兩晚？
+! That's fine, thank you. | 答應對方的安排用 That's fine。有人問你要不要東西時，回 I'm fine 反而是「不用了」。
+
+[字]
+stay=住、待; night=晚、晚上; sunday=星期天; same=同樣的; room=房間; till=到…為止; noon=中午; another=再一個; week=星期; tonight=今天晚上; switch=換; bigger=大一點的; quieter=安靜一點的; view=風景; beds=床; floor=樓層; aisle=走道; seat=座位; smaller=小一點的; fine=可以、沒問題; price=價錢; tomorrow=明天; morning=早上; next=（next door＝隔壁）; door=門（next door＝隔壁）; let=讓; got=有（we've got＝我們有）; full=客滿的; saturday=星期六; afraid=（I'm afraid＝不好意思）; put=安排、放; bit=（a bit＝有一點）; more=更多、再; checkout=退房; eleven=十一點; leave=離開、寄放; bags=行李; breakfast=早餐; included=包含在內; help=幫忙; nights=晚; plans=計畫、行程; change=改變、換; different=不一樣的; look=（have a look＝看一下）; flight=飛機航班; changed=改了; possible=（if possible＝可以的話）; lovely=太好了、很棒; longer=更久; love=很喜歡; leaving=要離開; dear=（Oh dear＝哎呀）; least=（at least＝至少）; time=時間; problem=問題; keep=留著; upstairs=樓上; only=只有; work=行得通（Does that work?＝這樣可以嗎）; book=訂; exactly=完全; pay=付錢; find=找; perfect=太好了; tap=感應; card=信用卡、卡; check=（check out＝退房）; rooms=房間; move=搬; clean=打掃; big=大的; nice=不錯的; corner=轉角; thirty=三十; sounds=聽起來; done=弄好了; enjoy=享受; rest=（the rest of＝剩下的）
+weren't=（weren't you?＝對吧？）; sea=海; booked=被訂走了; shall=（Shall I…?＝要我…嗎？）; eleven's=十一點是; latest=最晚的; cafe=咖啡店
+little=（a little＝一點）; saturdays=星期六
+news=（good news＝好消息）
+moved=（got moved＝被改了時間）; easier=比較方便

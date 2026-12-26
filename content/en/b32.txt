@@ -1,0 +1,162 @@
+@no 232
+@title 被偷了
+@sign Police
+@goal 東西被偷了，跟警察講清楚被偷什麼、什麼時候、在哪裡，再問清楚接下來要做什麼
+@npc 警察，警察局的櫃台，四十幾歲男生，講話直接，但是會幫你
+@voice us-m2
+@scene 警察局一進門的櫃台，你的包包剛剛在咖啡店被偷了，你跑進去報案
+@persona 你是美國警察局櫃台的警察，四十三歲男生，講話直接但是會幫忙。先問發生什麼事，再問什麼時候在哪裡、東西放在哪、裡面有什麼、有沒有看到人，最後說明接下來要做什麼。對方很慌，就先叫他別急，一次只問一件事。不保證找得回來。對方聽不懂就換短一點的講法。
+
+[骨架]
+= Someone stole my 〇〇. | 跟警察或旁邊的人說什麼東西被偷了 | stole/took
+S Someone stole my <bag>. | 我的包包被偷了。 | 你去點個餐回來，椅子上放的東西不見了。 | T689932
+S Someone stole my <wallet>. | 我的錢包被偷了。 | 你下了地鐵，手伸進口袋，裡面空空的。 | ~T689932
+S Someone stole my <phone>. | 我的手機被偷了。 | 你在餐廳把它放在桌上，去洗手間回來就沒了。 | ~T689932
+S Someone stole my <bike>. | 我的腳踏車被偷了。 | 你有上鎖，回來卻只剩下一條鎖。 | ~T689932
+S Someone stole my <camera>. | 我的相機被偷了。 | 你把它放在長椅上，低頭綁個鞋帶就不見了。 | ~T689932
+S Someone stole my <passport>. | 我的護照被偷了。 | 你隨身的小包被打開，最重要的證件不見了。 | ~T689932
+= Please 〇〇! | 出事的時候，請旁邊的人馬上幫忙；不急的話用 Can you 〇〇? | please/can you
+S Please <help me>! | 請幫幫我！ | 有人搶了你的東西就跑，你對旁邊的人喊。 | ~T1126684
+S Please <call the police>! | 請幫我報警！ | 你抓到拿你錢包的人了，請店員幫忙。 | ~T1718
+S Please <stop him>! | 請攔住他！ | 有人拿著你的包包往門口跑，你對門口的店員喊。 | ~T2250022
+S Can you <stay with me>? | 可以陪我一下嗎？ | 你一個人在路上很害怕，拜託剛剛幫你的人先別走。 | ~T1841183
+S Can you <come with me>? | 可以跟我一起來嗎？ | 你一個人去找警察會怕，拜託店員陪你。 | ~T434458
+S Can you <cancel my card>? | 可以幫我停卡嗎？ | 你打電話給銀行，怕錢被刷光。 | -
+= He was 〇〇. | 跟警察形容你看到的人 | he was/she was
+S He was <really tall>. | 他很高。 | 你記得他走出去的時候，頭快碰到門了。 | ~T11880798
+S He was <about thirty>. | 他大概三十歲。 | 警察問小偷是老的還是年輕的。 | ~T288520
+S He was <wearing a black hoodie>. | 他穿黑色的連帽上衣。 | 你只看到背影，記得他上半身的樣子。 | ~T2067536
+S He was <wearing a mask>. | 他戴口罩。 | 你只看得到他的眼睛。 | ~T8360114
+S He was <on a bike>. | 他騎腳踏車。 | 他經過你旁邊，一把拿走就跑，你追不上。 | ~T8179684
+S He was <with another guy>. | 他跟另一個男的一起。 | 有人先跟你問路，另一個人從後面拿走東西。 | ~T12315831
+
+[聽]
+L What was stolen? | 什麼東西被偷了？ | stolen | T24678
+L Could you have left it somewhere? | 會不會是忘在什麼地方了？ | left it somewhere | -
+L When did you last see it? | 你最後一次看到它是什麼時候？ | last see it | ~T1023762
+L Can you describe him? | 你可以形容一下他的樣子嗎？ | describe him | ~T4647219
+L Did you cancel your cards yet? | 你的卡停掉了嗎？ | cancel your cards | -
+L I need you to fill out this form. | 麻煩你填這張表。 | fill out this form | ~T2821674
+L Here's your case number. | 這是你的案件編號。 | case number | -
+
+[講清楚]
+O 你在咖啡店點餐，回來發現放在椅子上的包包不見了。大概是十分鐘前的事。包包裡面有護照和錢包。你跑到警察局，把事情講給警察聽。
+N Hi there. What's going on? | 你好，怎麼了？ | -
+P Someone stole my bag. | 我的包包被偷了。 | 包包被偷了 | bag + stole/stolen/took/gone | T689932
+? What happened? Did you lose something? | 發生什麼事？有東西不見了嗎？
+P It happened ten minutes ago at a coffee shop. | 是十分鐘前，在咖啡店發生的。 | 十分鐘前，在咖啡店 | coffee shop/cafe/ten minutes | ~T13246994
+? When and where did it happen? | 是什麼時候、在哪裡發生的？
+P Someone took it off my chair while I was ordering. | 我在點餐的時候，有人從我椅子上拿走了。 | 點餐時，從椅子上被拿走 | chair/ordering/ordered | -
+? What were you doing when it happened? | 事情發生的時候，你在做什麼？
+P My passport and wallet were in the bag. | 護照和錢包在包包裡。 | 裡面有護照和錢包 | passport/wallet | ~T10163078
+? What was in the bag? | 包包裡面有什麼？
+Z Okay, I got all that. Have a seat, and I'll get you a form. | 好，我都知道了。你先坐，我去拿表格給你。
+
+[上場]
+O 你在咖啡店點餐，回來發現放在椅子上的包包不見了，大概是十分鐘前的事，裡面有護照和錢包。你跑到警察局報案。
+# what
+N Hi there. What's going on? | 你好，怎麼了？ | -
+N Hi. How can I help you? | 你好，有什麼要幫忙的嗎？ | -
+E What happened? | 發生什麼事？
+W bag 你的包包被偷了
+A bag | Someone stole my bag. | 我的包包被偷了。 | bag/stole/stolen/took
+A other | I need help. | 我需要幫忙。 | help/police/emergency
+R bag | Sorry to hear that. Let me get a few details. | 真是糟糕。我問你一些細節。
+G other > thing
+# thing ?
+N It's okay, take your time. What happened? | 沒關係，慢慢說，發生什麼事？ | -
+E What's wrong? | 怎麼了？
+W bag 你的包包被偷了
+A bag | Someone stole my bag. | 我的包包被偷了。 | bag/stole/stolen/took
+R bag | Sorry to hear that. Let me get a few details. | 真是糟糕。我問你一些細節。
+# when s
+N When and where did it happen? | 是什麼時候、在哪裡發生的？ | ~T628999
+N Where were you, and when was this? | 你那時候在哪裡？是什麼時候的事？ | -
+E When was it, and where? | 什麼時候？在哪裡？
+W cafe 大概十分鐘前，在咖啡店
+A cafe | It happened ten minutes ago at a coffee shop. | 是十分鐘前，在咖啡店發生的。 | coffee shop/cafe/ten minutes
+R cafe | Ten minutes ago? Okay, that's pretty recent. | 十分鐘前啊？好，那才剛發生。
+# doing s
+N What were you doing when it happened? | 事情發生的時候，你在做什麼？ | -
+N How did they take it? | 他是怎麼拿走的？ | -
+E What were you doing then? | 那時候你在做什麼？
+W chair 你在點餐，包包放在椅子上，被人拿走了
+A chair | Someone took it off my chair while I was ordering. | 我在點餐的時候，有人從我椅子上拿走了。 | chair/ordering/ordered
+R chair | I see. Unfortunately, that happens a lot. | 了解。說來無奈，這種事很常發生。
+# inside s
+N What was in the bag? | 包包裡面有什麼？ | ~T1886713
+N Was there anything important in it? | 裡面有什麼重要的東西嗎？ | -
+E What was inside? | 裡面有什麼？
+W passport 裡面有護照和錢包
+A passport | My passport and wallet were in it. | 我的護照和錢包在裡面。 | passport/wallet
+R passport | Your passport, too? Okay, that's important. | 護照也在裡面？好，這個很重要。
+# person
+N Did you see who took it? | 你有看到是誰拿走的嗎？ | -
+N Did you get a look at the person? | 你有看到那個人的樣子嗎？ | ~T3823318
+E Did you see anyone? | 你有看到誰嗎？
+W tall 有，他很高
+W hoodie 有，他穿黑色的連帽上衣
+W thirty 有，他大概三十歲
+W no 沒有看到
+A no | No, I didn't see anyone. | 沒有，我沒看到誰。 | ^no/didn't
+A tall | Yeah, he was really tall. | 有，他很高。 | tall/big
+A hoodie | Yeah, he was wearing a black hoodie. | 有，他穿黑色的連帽上衣。 | hoodie/black
+A thirty | Yeah, he was about thirty. | 有，他大概三十歲。 | thirty/30
+R tall | Tall. Got it. I'll put that in the report. | 很高，知道了，我寫進報告裡。
+R hoodie | A black hoodie. Okay, I'll let the other officers know. | 黑色連帽上衣，好，我跟其他警察說。
+R thirty | About thirty. Okay, that helps. | 大概三十歲，好，這個有幫助。
+R no | That's okay. The staff may have seen something. | 沒關係，店員說不定有看到。
+# next
+C 你不知道接下來該怎麼辦。問他。
+A ask | What should I do now? | 我現在該怎麼辦？ | what should/what do/what now/what can
+I First, call your bank and cancel your cards. | 先打電話給銀行，把卡停掉。 | 先打電話停卡
+I Write down everything that was in the bag. | 把包包裡的東西全部寫下來。 | 把被偷的東西寫下來
+I Call Taiwan's representative office about a new passport. | 打給台灣的代表處，問補辦護照的事。 | 打給台灣代表處問護照
+Q 警察要你做什麼？
+# hurt ! <next
+N Are you hurt? | 你有受傷嗎？ | T1110547
+E Did you get hurt? | 你有受傷嗎？
+W no 沒有，你沒事
+W knee 跑過來的時候跌倒，膝蓋有點痛
+A knee | I fell on the way here. My knee hurts. | 我來的路上跌倒了，膝蓋會痛。 | knee/fell/hurts
+A no | No, I'm okay. | 沒有，我沒事。 | ^no/okay/fine
+R knee | Okay, sit down. I'll get you some ice. | 好，你先坐下，我去拿冰塊給你。
+R no | Good. That's the most important thing. | 那就好，這個最重要。
+# camera ! >person
+N We can't get the security footage until tomorrow. Is that okay? | 監視器畫面要到明天才拿得到，可以嗎？ | -
+E We'll check the cameras tomorrow. Is that okay? | 我們明天看監視器，可以嗎？
+W ok 可以，請他再打電話給你
+W boston 你明天要去波士頓，先跟他說
+A boston | I'll be in Boston tomorrow. Can you call me? | 我明天會在波士頓，可以打電話給我嗎？ | boston/won't/leaving
+A ok | Sure. Please call me. | 可以，請打電話給我。 | call/sure/okay/^yes/fine
+R boston | No problem. We can call you or email you. | 沒關係，我們可以打電話或寄電子郵件給你。
+R ok | We will, as soon as we know something. | 會的，一有消息就打給你。
+# insurance ! >next
+N Do you have travel insurance? | 你有買旅行保險嗎？ | -
+E Do you have insurance for this trip? | 這趟旅行有保險嗎？
+W yes 有，你有買旅行保險
+W no 沒有，你沒有買保險
+A no | No, I don't have any. | 沒有，我沒有買。 | ^no/don't
+A yes | Yes, I have travel insurance. | 有，我有買旅行保險。 | ^yes/^yeah/have/travel
+R yes | Then give them this case number. They'll ask for it. | 那把這個案件編號告訴他們，他們會問。
+R no | Okay. Keep this case number, just in case. | 好，這個案件編號還是留著，以防萬一。
+Z We'll call you if we find anything. | 找到什麼的話，我們會打給你。
+Z Hang in there. We'll let you know if we find it. | 別灰心，找到的話會通知你。
+
+[地雷]
+! Someone stole my bag. | 中文會說「我被偷了」，照翻成 I was stolen，會變成「我這個人被偷走了」。要說 Someone stole my 〇〇，後面接被偷的東西。
+! Could you have left it somewhere? | 警察可能會先確認，是不是你自己忘在哪裡。I lost my bag 是弄丟了，Someone stole my bag 是被偷了，要講清楚。
+
+[字]
+someone=有人; stole=偷了; stolen=被偷; bag=包包; wallet=錢包; phone=手機; bike=腳踏車; camera=相機; passport=護照; please=請、拜託; help me=幫幫我; help you=幫你; call the police=報警; stop him=攔住他; stay with me=陪我; come with me=跟我來; cancel my card=把我的卡停掉; cancel your cards=把你的卡停掉
+really tall=很高; tall=高; about thirty=大概三十歲; wearing=穿著、戴著; black hoodie=黑色連帽上衣; mask=口罩; on a bike=騎腳踏車; another guy=另一個男的
+left it somewhere=忘在什麼地方; last see it=最後一次看到它; describe him=形容他的樣子; fill out=填寫; this form=這張表; a form=一張表; case number=案件編號; yet=（到現在）…了嗎
+going on=發生、怎麼了; happened=發生; happen=發生; happens a lot=很常發生; lose something=弄丟東西; ten minutes ago=十分鐘前; coffee shop=咖啡店; have a seat=請坐; got all that=都記下來了; get you=拿給你
+details=細節; take your time=慢慢來; what's wrong=怎麼了; pretty recent=才剛發生; anything=任何東西; important=重要; inside=裡面; sorry to hear that=聽到這件事很遺憾; too=也
+took it=拿走它; get a look at=看到…的樣子; person=人; see anyone=看到誰; got it=知道了; put that in=寫進去; report=報告; officers=警察; let the other=讓其他的; know=知道; helps=有幫助; staff=店員; may have seen=說不定看到; something=什麼東西
+what should i do=我該怎麼辦; first=先; call your bank=打電話給你的銀行; write down=寫下來; everything=全部的東西; new passport=新護照
+hurt=受傷; hurts=痛; get hurt=受傷; i fell=我跌倒了; on the way here=來這裡的路上; my knee=我的膝蓋; i'm okay=我沒事; sit down=坐下; some ice=一些冰塊; most important thing=最重要的事
+until tomorrow=要到明天; tomorrow=明天; is that okay=這樣可以嗎; in boston=在波士頓; call me=打電話給我; call you=打電話給你; email you=寄電子郵件給你; no problem=沒關係; as soon as=一…就; insurance=保險; travel insurance=旅行保險; give them=給他們; keep=留著; just in case=以防萬一; find anything=找到什麼; find it=找到它; hang in there=別灰心、撐住; let you know=通知你
+were you doing=你在做什麼; off my chair=從我椅子上; while i was ordering=我在點餐的時候; let me get=讓我問、讓我拿; a few=幾個; i need help=我需要幫忙; taiwan's representative office=台灣的代表處; security footage=監視器畫面; check the cameras=看監視器; this trip=這趟旅行; they'll ask=他們會問; can you call me=可以打電話給我嗎
+call=打電話
+unfortunately=說來無奈

@@ -1,0 +1,122 @@
+@no 204
+@title 我的工作
+@sign Meetup Night
+@goal 把自己的工作講清楚：做什麼、平常怎麼做、做多久了，再問問對方
+@npc 新朋友，交流活動上剛認識，三十幾歲女生，加拿大人，開朗，對別人的工作很好奇
+@voice ca-f
+@scene 星期五晚上的交流活動，大家拿著飲料站著聊天，你跟旁邊的女生剛互相報完名字
+@persona 你是來參加交流活動的三十四歲女生，加拿大人，個性開朗，很喜歡聽別人聊工作。你會問對方做什麼、在哪裡工作、做多久了、喜歡工作的哪個部分，聽到有趣的地方會開個小玩笑，也會想看看對方的作品。對方反問你的工作，你會很樂意地講，順便說一件工作上的小事。
+
+[骨架]
+= I 〇〇 for a living. | 有人問你做哪一行，用做的事情來講 | for a living/for work
+S I <make videos> for a living. | 我的工作是做影片。 | 剛認識的人問你做哪一行，你每天拍片、剪片，再放到網路上。 | ~T8397707
+S I <take photos> for a living. | 我的工作是拍照。 | 剛認識的人問你做哪一行，你週末都背著相機去婚禮會場。 | ~T8397707
+S I <fix computers> for a living. | 我的工作是修電腦。 | 客人把開不了機的電腦拿來店裡，你負責把它弄好。 | ~T8397707
+S I <paint houses> for a living. | 我的工作是刷油漆。 | 你每天帶著刷子和梯子，把別人家的牆壁換顏色。 | T8397707
+S I <drive a truck> for a living. | 我的工作是開卡車。 | 你常常半夜載著貨上高速公路，剛認識的人問你的工作。 | ~T682248
+S I <cook> for a living. | 我的工作是煮菜。 | 你整天待在餐廳廚房裡，剛認識的人問你做哪一行。 | ~T12561389
+S I <write> for a living. | 我靠寫作過生活。 | 你幫雜誌寫文章，也出過書，剛認識的人問你的工作。 | ~T12561389
+= I usually 〇〇. | 說你平常大部分是怎樣 | usually/mostly/most days
+S I usually <work from home>. | 我大多在家工作。 | 對方問你平常在哪上班，你很少進公司，客廳就是辦公室。 | ~T12443692
+S I usually <work alone>. | 我大多一個人工作。 | 對方問你跟幾個人一組，其實你旁邊通常沒有別人。 | T12443692
+S I usually <start around ten>. | 我大多十點左右開始。 | 對方問你早上幾點上班，你不用早起，慢慢來就好。 | ~T5757931
+S I usually <work on weekends>. | 我週末大多要上班。 | 對方問你星期六日都去哪玩，你那兩天通常沒放假。 | ~T12443692
+S I usually <eat lunch at my desk>. | 我大多在自己的位子上吃午餐。 | 對方問你中午都去哪吃，你忙到不會離開電腦前面。 | ~T6356721
+S I usually <take the train to work>. | 我大多搭火車上班。 | 對方問你每天怎麼去公司，你家旁邊就是車站。 | ~T5338671
+S I usually <finish late>. | 我大多很晚才下班。 | 對方約你平日六點吃飯，你常常八九點還在公司。 | ~T5338671
+= I've been 〇〇 for 〇〇. | 說你做這件事多久了，現在還在做 | i've been/i have been
+S I've been <doing this for three years>. | 我做這個三年了。 | 對方問你這一行做多久了，你是三年前入行的。 | ~T5852744
+S I've been <doing this for about six months>. | 我做這個大概半年了。 | 對方以為你是老手，其實你去年底才開始的。 | ~T5682315
+S I've been <doing this for a long time>. | 我做這個很久了。 | 對方誇你動作好快，你從學校畢業就做到現在。 | ~T2359076
+S I've been <working there for a year>. | 我在那裡工作一年了。 | 對方問你在那間公司待多久了，你去年這時候進去的。 | ~T2359342
+S I've been <learning English for three months>. | 我學英文三個月了。 | 對方誇你發音不錯，問你學多久了，你夏天才開始的。 | ~T5852744
+S I've been <playing guitar for ten years>. | 我彈吉他十年了。 | 對方聽你彈完一首歌，問你練多久了，你高中就開始彈。 | ~T5852744
+S I've been <living alone for two years>. | 我一個人住兩年了。 | 對方問你是不是跟家人住，你前年就搬出來了。 | ~T5852744
+
+[聽]
+L So, what do you do? | 那你是做什麼工作的？ | what do you do | ~T17125
+L How long have you been doing that? | 你做那個多久了？ | how long | -
+L Do you go into an office? | 你要進辦公室上班嗎？ | office | -
+L Lucky you. No commute! | 真好命，不用通勤！ | no commute | -
+L What do you like about it? | 你喜歡它的什麼地方？ | like about it | -
+L That sounds pretty stressful. | 聽起來壓力蠻大的。 | stressful | -
+L I usually work nights. | 我大多上夜班。 | work nights | -
+
+[講清楚]
+O 你在做影片剪輯：工作是剪短影片，大部分在家工作，做了三年，最喜歡看到做好的影片。交流活動上剛認識的人問起你的工作，從頭講給對方聽。
+N So, what do you do? | 那你是做什麼工作的？ | ~T17125
+P I edit short videos for a living. | 我的工作是剪短影片。 | 工作是剪短影片 | edit/short/editor | ~T8397707
+? What kind of work do you do? | 你做的是什麼樣的工作？
+P I usually work from home. | 我大多在家工作。 | 大部分在家工作 | home | ~T12443692
+? Do you go into an office? | 你要進辦公室上班嗎？
+P I've been doing this for three years. | 我做這個三年了。 | 做了三年 | three/3 | ~T5852744
+? Have you been doing it long? | 做很久了嗎？
+P My favorite part is seeing the finished video. | 我最喜歡的是看到做好的影片。 | 最喜歡看到做好的影片 | favorite/finished/final | -
+? What do you like about it? | 你喜歡它的什麼地方？
+Z That sounds like such a cool job. | 聽起來是很酷的工作耶。
+
+[上場]
+O 星期五晚上的交流活動，你跟旁邊的女生剛互相報完名字。你在做影片剪輯：工作是剪短影片，大部分在家工作，做了三年，最喜歡看到做好的影片。
+# job
+N So, what do you do? | 那你是做什麼工作的？ | ~T17125
+N So, what kind of work do you do? | 那你做的是什麼樣的工作？ | -
+E What's your job? | 你的工作是什麼？
+W edit 你的工作是剪短影片
+A edit | I edit short videos for a living. | 我的工作是剪短影片。 | video/videos/edit/editor
+R edit | Oh, nice! I watch way too many of those. | 喔，不錯耶！那種影片我看太多了。
+# where s
+N Do you go into an office? | 你要進辦公室上班嗎？ | -
+N So where do you work? | 那你都在哪裡工作？ | -
+E Where do you work? | 你在哪裡工作？
+W home 大部分在家工作
+A home | I usually work from home. | 我大多在家工作。 | home
+R home | Lucky you. No commute! | 真好命，不用通勤！
+# long s
+N How long have you been doing that? | 你做那個多久了？ | -
+N Have you been doing it long? | 做很久了嗎？ | -
+E How many years now? | 現在幾年了？
+W three 做了三年
+A three | I've been doing this for three years. | 我做這個三年了。 | three/3
+R three | Three years? You must be pretty good by now. | 三年？那你現在一定蠻厲害的。
+# like s
+N What do you like about it? | 你喜歡它的什麼地方？ | -
+N What's the best part of the job? | 這份工作最棒的是什麼？ | -
+E What do you like most? | 你最喜歡什麼？
+W see 最喜歡看到做好的影片
+A see | My favorite part is seeing the finished video. | 我最喜歡的是看到做好的影片。 | favorite/finished/final
+R see | Yeah, I bet that feels great. | 嗯，那感覺一定很棒。
+# her
+C 換你問她了。問她是做什麼工作的。
+A ask | What about you? What do you do? | 你呢？你是做什麼工作的？ | what do you do/what about you/how about you/your job/and you
+I I'm a nurse. I usually work nights. | 我是護理師，大多上夜班。 | 護理師
+I I run a food truck. We do tacos. | 我開餐車，賣墨西哥夾餅。 | 開餐車賣夾餅
+I I work at a library. It's very quiet. | 我在圖書館工作，那裡很安靜。 | 在圖書館工作
+Q 她是做什麼工作的？
+# hard ! >job <her
+N That sounds stressful, with all those deadlines. | 聽起來壓力很大，有那麼多交件期限。 | -
+E Is it stressful? | 壓力大嗎？
+W busy 常常做到很晚，不過你很喜歡
+W ok 還好，沒那麼糟
+A busy | I usually work late, but I enjoy it. | 我常常做到很晚，不過我很喜歡。 | late/enjoy/love/fun
+A ok | It's not that bad. | 沒那麼糟啦。 | not that/not bad/^no/okay/fine
+R busy | Well, if you enjoy it, that's what matters. | 嗯，你喜歡最重要。
+R ok | That's good to hear. | 那就好。
+# watch ! >job <her
+N Where can I see your videos? | 哪裡看得到你的影片？ | -
+E Are your videos online? | 你的影片網路上有嗎？
+W net 跟她說在網路上的影片平台就看得到
+W show 你手機裡就有，拿給她看
+A net | They're on YouTube. | 在 YouTube 上。 | youtube/online/internet/instagram
+A show | I'll show you one on my phone. | 我用手機給你看一支。 | show/phone
+R net | Cool, I'll look them up tonight. | 太好了，我今天晚上就去找來看。
+R show | Oh wow, this one's really good! | 哇，這支做得真好！
+Z It was really nice talking to you. See you around! | 跟你聊天真的很開心，改天見！
+
+[地雷]
+! What do you do? | 剛認識的人這樣問，通常是問你的職業，不是問你「現在在做什麼」。後者會說 What are you doing?
+! I've been doing this for three years. | 現在還在做，就用 I've been doing。講成 I did this for three years，容易被聽成你已經不做了。
+
+[字]
+edit=剪輯; videos=影片; living=生活、住; photos=照片; fix=修; paint=刷油漆; drive=開（車）; cook=煮菜; write=寫、寫作; usually=大多、通常; work=工作; home=家; alone=一個人; start=開始; around=大約; weekends=週末; eat=吃; lunch=午餐; train=火車; finish=下班、做完; late=晚; doing=做; years=年; months=個月; long=久; time=時間; working=工作; year=年; learning=學; english=英文; playing=彈; guitar=吉他; into=進去; office=辦公室; lucky=幸運; sounds=聽起來; pretty=蠻; stressful=壓力很大; nights=晚上; kind=種類
+such=這麼; cool=酷; job=工作; short=短; favorite=最喜歡的; part=部分; video=影片; nice=不錯、真好; watch=看; way=太（強調）; best=最棒的; most=最; bet=（I bet＝一定）; nurse=護理師; run=經營; food=吃的; tacos=墨西哥夾餅; library=圖書館; quiet=安靜; enjoy=喜歡、享受; hear=聽到; bad=糟; online=網路上; look=找、看; tonight=今晚; youtube=YouTube（影片網站）; show=給…看; phone=手機; talking=聊天; for a living=當工作（靠這個過生活）; living alone=一個人住; drive a truck=開卡車; truck=卡車; work from home=在家工作; start around ten=十點左右開始; desk=辦公桌、座位; at my desk=在自己的位子上; take the train to work=搭火車上班; finish late=很晚才下班; doing this=做這個
+for a long time=很久; playing guitar=彈吉他; go into an office=進辦公室上班; lucky you=真好命; commute=通勤; work nights=上夜班; what kind of work=什麼樣的工作; such a cool job=這麼酷的工作; favorite part=最喜歡的部分; seeing=看到; finished=做好的; way too many=太多了; many=多; the best part=最棒的地方; i bet=一定; feels great=感覺很棒; feels=感覺; run a food truck=開餐車; we do tacos=我們賣墨西哥夾餅; deadlines=交件期限; that's what matters=那最重要; matters=重要; good to hear=那就好（聽了很高興）; look them up=去找來看; computers=電腦; houses=房子; see you around=改天見; nice talking to you=跟你聊天很開心; pretty good=蠻厲害的; by now=到現在; doing it long=做很久; like about it=喜歡它的哪裡; work on weekends=週末上班; work late=工作到很晚; how many years=幾年; wow=哇; one's=（this one's＝這支是）; really=真的、很

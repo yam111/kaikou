@@ -1,0 +1,130 @@
+@no 241
+@title 流行語
+@sign Fresh Coffee
+@goal 聽到不懂的說法，問清楚是什麼意思、能不能跟老闆說，再教對方一句台灣的招呼語
+@npc 朋友，二十幾歲女生，講話很快、很愛開玩笑，喜歡學別國的說法
+@voice us-f2
+@scene 週末早上的咖啡店，你和朋友找位子坐下，一邊等餐一邊聊天
+@persona 你是他的美國朋友，二十五歲女生，在咖啡店等早餐。講話輕鬆、愛開玩笑，常常不小心用到年輕人的說法，對方問就用很簡單的英文解釋。很喜歡學別國的招呼語，會馬上學著講。一次只問一件事。
+
+[骨架]
+= What does "〇〇" mean? | 聽到不懂的說法，直接問意思 | what does/what's + mean
+S What does <"my bad"> mean? | 「my bad」是什麼意思？ | 朋友撞到你的杯子，笑著說了一句，你第一次聽到。 | ~T10314939
+S What does <"no worries"> mean? | 「no worries」是什麼意思？ | 你跟店員道謝，他回的不是課本上教的那句。 | ~T10314939
+S What does <"I'm down"> mean? | 「I'm down」是什麼意思？ | 你問要不要去吃火鍋，朋友眼睛一亮，回了短短一句。 | ~T10314939
+S What does <"for real"> mean? | 「for real」是什麼意思？ | 你講了一件誇張的事，朋友睜大眼睛，只回兩個字。 | ~T10314939
+S What does <"hang out"> mean? | 「hang out」是什麼意思？ | 同事約你週末碰面，可是沒說要去哪裡、做什麼。 | ~T10314939
+S What does <"lowkey"> mean? | 「lowkey」是什麼意思？ | 朋友講話老是加同一個字，好像是「有點、偷偷地」。 | ~T10314939
+= Is it okay to say that 〇〇? | 先問清楚，才不會失禮 | okay to say/ok to say/all right to say/alright to say
+S Is it okay to say that <at work>? | 上班的時候可以這樣說嗎？ | 你剛學到一句很輕鬆的話，明天早上要跟同事開會。 | ~T7200446
+S Is it okay to say that <to my boss>? | 可以跟我老闆這樣說嗎？ | 主管人很好，你想用新學的那句，又怕太隨便。 | ~T7200446
+S Is it okay to say that <to a stranger>? | 可以跟不認識的人這樣說嗎？ | 在路上不小心撞到人，你想用剛學到的那句。 | ~T7200446
+S Is it okay to say that <to my professor>? | 可以跟我教授這樣說嗎？ | 你跟英文課的教授很熟，但是不確定有沒有那麼熟。 | ~T7200446
+S Is it okay to say that <in a text>? | 傳訊息可以這樣說嗎？ | 你想把剛學到的那句打字傳給朋友。 | ~T7200446
+S Is it okay to say that <in an interview>? | 面試的時候可以這樣說嗎？ | 你下禮拜要去應徵工作，怕講話太隨便。 | ~T7200446
+= In Taiwan, we say "〇〇" | 教對方一句台灣人常說的話 | in taiwan + say/ask/says
+S In Taiwan, we say, <"Have you eaten?"> | 在台灣，我們會說「吃飽了沒」。 | 朋友問你，在家鄉碰到認識的人會先說什麼。 | ~T281232
+S In Taiwan, we say <"add oil" to cheer people on>. | 在台灣，替人打氣會說「加油」。 | 看球賽的時候，朋友問你們都怎麼喊，你照字面翻。 | ~T281232
+S In Taiwan, we say <"walk slowly" when guests leave>. | 在台灣，客人離開時會說「慢走」。 | 你們吃完要走了，老闆在門口說的那句，你照字面翻。 | ~T281232
+S In Taiwan, we say, <"Eat some more!"> | 在台灣，我們會說「多吃一點」。 | 去奶奶家吃飯，碗裡的菜越來越多，她嘴裡說的那句。 | ~T281232
+S In Taiwan, we say, <"Get some rest."> | 在台灣，我們會說「好好休息」。 | 晚上傳訊息聊到最後，你都會用那句結尾。 | ~T281232
+S In Taiwan, we say, <"Text me when you get home."> | 在台灣，我們會說「到家跟我說」。 | 朋友要騎車回家了，大家在門口都會交代一句。 | ~T281232
+
+[聽]
+L Where'd you pick that up? | 你從哪裡學來的？ | pick that up | -
+L Yeah, everybody says that. | 對啊，大家都這樣說。 | everybody says that | -
+L I wouldn't say that to your boss. | 換作是我，不會跟老闆這樣說。 | wouldn't say that | -
+L It depends on who you're talking to. | 要看你在跟誰講話。 | depends on who | -
+L That's more of a texting thing. | 那比較是傳訊息在用的。 | a texting thing | -
+L Nobody really says that anymore. | 現在沒什麼人這樣說了。 | anymore | -
+
+[講清楚]
+O 朋友問你，台灣人怎麼打招呼。你教她一句：台灣人會問「吃飽了沒」。不是真的在問吃飯的事，就跟「你好嗎」差不多。年紀大的人很常說。
+N So how do people say hi in Taiwan? | 那台灣人都怎麼打招呼？ | -
+P In Taiwan, people ask, "Have you eaten?" | 在台灣，大家會問「吃飽了沒」。 | 會問「吃飽了沒」 | eaten/eat yet | ~T281232
+? So what do they say? | 那他們都說什麼？
+P They're not really asking about food. | 不是真的在問吃飯的事。 | 不是真的在問吃飯 | not really/about food/not asking | ~T3729787
+? Wait, are you asking them to lunch? | 等等，那是在約人吃午飯嗎？
+P It's just like saying, "How are you?" | 就跟說「你好嗎」一樣。 | 跟「你好嗎」一樣 | how are you/how's it going/hello/what's up | -
+? So what would that be in English? | 那用英文會怎麼說？
+P In Taiwan, older people say it a lot. | 在台灣，年紀大的人很常說。 | 年紀大的人很常說 | older/old people/elderly/grandma/grandpa/grandparents | ~T12376987
+? Who says it the most? | 誰最常說？
+Z Aw, that's so sweet. I'm totally using that. | 噢，好溫暖喔，我一定要拿來用。
+
+[上場]
+O 你和朋友在咖啡店坐下，她說了一句你沒聽過的話。問她那是什麼意思、能不能跟老闆說。她想學台灣的招呼語，就教她「吃飽了沒」，那跟「你好嗎」差不多。
+# word
+N Whoops, I took your seat. My bad! | 哎呀，我坐到你的位子了。我的錯！ | -
+N Oh, was that your coffee? My bad! | 啊，那是你的咖啡嗎？我的錯！ | -
+E Oops! My bad! | 哎呀！我的錯！
+W mean 沒聽過她最後那句，問她是什麼意思
+A mean | What does "my bad" mean? | 「my bad」是什麼意思？ | my bad/what does/mean
+R mean | Oh, it's like "sorry, my mistake." We say it all the time. | 喔，就像「抱歉，是我弄錯了」，我們整天都在說。
+# boss
+C 問她能不能跟老闆這樣說。
+A boss | Is it okay to say that to my boss? | 可以跟我老闆這樣說嗎？ | boss/okay to say/ok to say
+I For little things, sure. Not for a big mistake. | 小事當然可以，出大錯就不行。 | 小事可以，大錯不行
+I If your boss is pretty chill, yeah, go for it. | 你老闆很隨和的話，可以啊，就說吧。 | 老闆隨和就可以
+I Hmm, I'd just say "I'm sorry" to a boss. | 嗯，跟老闆的話，我會直接說「對不起」。 | 跟老闆說「對不起」就好
+Q 可以跟老闆這樣說嗎？
+# more
+C 問她和朋友還常說什麼。
+A more | What else do you guys say? | 你們還會說什麼？ | what else/else do you/other words/slang
+I "I'm down." It means "yeah, I want to do that." | 「I'm down」，意思是「好啊，算我一個」。 | 「好啊，算我一個」
+I "For real." It's like "yeah, that's so true." | 「for real」，就像「對啊，真的是這樣」。 | 「對啊，真的是這樣」
+I "No worries." It means "it's okay, no problem." | 「no worries」，意思是「沒關係、沒問題」。 | 「沒關係、沒問題」
+Q 她說的那句是什麼意思？
+# teach s
+N Okay, your turn! How do people say hi in Taiwan? | 好，換你！台灣人都怎麼打招呼？ | -
+N Now teach me one! What do you say to friends in Taiwan? | 換你教我一句！在台灣碰到朋友都說什麼？ | -
+E How do you say hi in Taiwan? | 在台灣怎麼打招呼？
+W eat 教她「吃飽了沒」那句
+A eat | In Taiwan, we say, "Have you eaten?" | 在台灣，我們會說「吃飽了沒」。 | eaten/eat yet
+R eat | Aw, I love that. Straight to the food! | 噢，我喜歡，直接講到吃的！
+# mean s
+N So are you asking them to lunch? | 所以那是在約人吃午飯嗎？ | -
+N Wait, does that mean "let's get lunch"? | 等等，意思是「一起去吃午飯吧」嗎？ | -
+E Is it about lunch? | 是在講吃午飯嗎？
+W hi 不是，跟「你好嗎」一樣
+A hi | No, it's just like "How are you?" | 不是，就跟「你好嗎」一樣。 | how are you/how's it going/hello/greeting/what's up
+R hi | Oh, got it! That's way sweeter than "What's up?" | 喔，懂了！比我們平常打招呼溫暖多了。
+# pron ! >teach
+N I just looked it up. "Chi bao le ma?" Did I say it right? | 我剛剛查了一下，「吃飽了嗎？」我說得對嗎？ | -
+E Did I say it right? | 我說得對嗎？
+W good 說她講得很棒
+W again 請她再說一次
+A again | Almost! Say it one more time. | 差一點！再說一次。 | again/one more/almost/close
+A good | Yeah, that was really good! | 對，講得很好！ | good/great/perfect/right/yes/yeah
+R good | Yes! I'm texting that to my roommate right now. | 耶！我現在就傳給我室友。
+R again | Okay. "Chi... bao... le... ma?" Wow, that's hard. | 好。「吃、飽、了、嗎？」哇，好難。
+# wrong ! >mean
+N So I can say that to our waiter, right? | 所以我也可以跟服務生說，對吧？ | -
+E Can I say it to the waiter? | 可以跟服務生說嗎？
+W no 不太會，是跟認識的人說的
+A no | Not really. We say it to people we know. | 不太會，我們是跟認識的人說。 | not really/no/people we know/people you know/friends/family
+R no | Ha! Good thing I asked. | 哈！還好我有先問。
+# who ! >mean
+N So who says that the most? | 那最常說的是誰？ | -
+E Who says it a lot? | 誰常說？
+W old 年紀大的人很常說
+A old | In Taiwan, older people say it a lot. | 在台灣，年紀大的人很常說。 | older/old people/elderly/grandma/grandpa/grandparents
+R old | Aw, like a grandma thing? Now I love it even more. | 噢，像阿嬤會說的話？那我更喜歡了。
+Z Oh, here comes our food! Thanks for the lesson. | 啊，我們的餐來了！謝謝你教我。
+
+[地雷]
+! I'm so sorry. That was my mistake. | 「my bad」適合小事，像撞到杯子。對老闆，或事情比較嚴重的時候，說這句比較恰當。
+! What does that mean? | 問意思要用 What does … mean?，不要說成 What means …?
+
+[字]
+what does=…是什麼（mean＝意思）; mean=意思是; my bad=我的錯（小事用）; no worries=沒關係、不客氣; i'm down=好啊，算我一個; for real=真的、真的是這樣; hang out=一起出去混、碰面聊天; lowkey=有點、偷偷地
+is it okay to=可以…嗎; say=說; at work=上班的時候; my boss=我老闆; a boss=老闆; stranger=不認識的人; professor=教授; in a text=傳訊息的時候; interview=面試
+have you eaten=吃飽了沒; add oil=加油（照字面翻）; cheer people on=替人打氣; walk slowly=慢慢走; guests=客人; leave=離開; eat some more=再多吃一點; get some rest=好好休息; text me=傳訊息給我; get home=到家
+where'd=在哪裡（where did 縮短）; pick that up=學來那個; everybody=大家; says=說; i wouldn't=換作是我不會; depends on=要看; who you're talking to=你在跟誰講話; more of a=比較像是; texting=傳訊息; thing=東西、事情; nobody=沒有人; anymore=現在不…了
+people=大家、人們; ask=問; asking about=在問; food=吃的東西、餐點; just like=就像、就跟…一樣; saying=說; older people=年紀大的人; a lot=很常、很多; wait=等等; let's get=一起去吃; lunch=午餐; in english=用英文; the most=最多、最常; aw=噢; sweet=溫暖、貼心; totally=一定、完全; using=用
+whoops=哎呀; oops=哎呀; took your seat=坐了你的位子; coffee=咖啡; sorry=抱歉; my mistake=我弄錯了; all the time=整天、一直; little things=小事; big mistake=大錯; pretty=滿…的; chill=隨和; go for it=就去做吧; means=意思是; that's so true=真的是這樣; no problem=沒問題; what else=還有什麼; you guys=你們
+your turn=換你了; say hi=打招呼; teach me one=教我一句; friends=朋友; love=很喜歡; straight to=直接講到; got it=懂了; way sweeter=溫暖多了
+looked it up=查了一下; chi bao le ma=吃飽了嗎; say it right=說得對; almost=差一點; one more time=再一次; roommate=室友; right now=現在; wow=哇; hard=難
+waiter=服務生; not really=不太會; people we know=認識的人; ha=哈; good thing=還好; asked=問了; here comes=…來了; lesson=課（別人教你的東西）
+Taiwan=台灣
+boss=老闆; asking=問、約（ask someone to lunch＝約人吃午飯）
+a grandma thing=阿嬤會說的話; even more=更加

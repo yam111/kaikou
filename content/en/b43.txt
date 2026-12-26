@@ -1,0 +1,133 @@
+@no 243
+@title 約、答應、婉拒
+@sign Now Showing
+@goal 約人、答應、推掉都不尷尬：這天不行就說原因，再約別天
+@npc 朋友，語言交換認識的，二十幾歲男生，超愛看電影，隨和、好約
+@voice us-m
+@scene 星期四晚上，圖書館的語言交換剛結束，你跟他站在門口聊天
+@persona 你是二十六歲的美國上班族，在圖書館的語言交換認識了這位台灣朋友，見過三次面，聊得很來。超愛看電影，每個週末都想找人一起去看。講話隨性、句子短，常把 want to 講成 wanna。對方說不行，你不會不高興，馬上問哪天可以；講到一半常常想到新主意，像是找室友一起、改去吃東西。一次只問一件事。
+
+[骨架]
+= Do you want to 〇〇? | 開口約人一起做某件事 | want to
+S Do you want to <grab dinner sometime>? | 改天要不要一起吃個晚餐？ | 語言交換聊得很開心，想找一天跟對方吃頓飯。 | ~T2012618
+S Do you want to <see a movie>? | 要不要去看電影？ | 週末不知道要做什麼，想約朋友去電影院。 | ~T7132032
+S Do you want to <go to karaoke>? | 要不要去唱卡拉OK？ | 你們兩個都愛唱歌，想約對方去唱個過癮。 | ~T1174849
+S Do you want to <come over>? | 要不要來我家？ | 新朋友想看你養的貓，你今天整天都在家。 | T3738417
+S Do you want to <get some coffee>? | 要不要去喝杯咖啡？ | 下課了還不想回家，路口剛好有間咖啡店。 | ~T10718150
+S Do you want to <go for a walk>? | 要不要去散步？ | 吃太飽了，天氣又好，想跟朋友去公園走一走。 | T2013486
+S Do you want to <come along>? | 要不要一起來？ | 你跟朋友正要去夜市，旁邊的新同學好像也想去。 | T27693
+= I'd love to, but 〇〇. | 很想，可是沒辦法：先說想，再說原因 | love to
+S I'd love to, but <I have to work>. | 我很想去，可是我要上班。 | 朋友約你去海邊，那天剛好排到班。 | ~T2908765
+S I'd love to, but <I already have plans>. | 我很想去，可是我已經有約了。 | 朋友約你星期五吃飯，可是你早就答應別人了。 | ~T2908765
+S I'd love to, but <I'm not feeling well>. | 我很想去，可是我身體不太舒服。 | 朋友約你去爬山，你一早起來頭就很痛。 | ~T2908765
+S I'd love to, but <I'm broke right now>. | 我很想去，可是我現在沒錢。 | 朋友約你去聽演唱會，票很貴，你的薪水花光了。 | ~T2908765
+S I'd love to, but <I have to get up early>. | 我很想去，可是我得早起。 | 吃完飯大家要去續攤，你隔天六點就要出門。 | ~T2908765
+S I'd love to, but <I'm really tired>. | 我很想去，可是我真的很累。 | 剛下飛機，朋友約你去看夜景，你眼睛都快睜不開了。 | ~T2908765
+S I'd love to, but <I can't>. | 我很想去，可是沒辦法。 | 朋友約你，你不方便說原因，客氣地推掉就好。 | T5738602
+= I'm free 〇〇. | 說你什麼時候有空 | free
+S I'm free <on Sunday>. | 我星期天有空。 | 對方問你週末哪天可以，禮拜六滿了，隔天沒事。 | T57545
+S I'm free <next week>. | 我下禮拜有空。 | 這幾天都要加班，過完這週就輕鬆了。 | ~T10891512
+S I'm free <after six>. | 我六點以後有空。 | 對方約禮拜五見面，你五點半才下班。 | ~T11193518
+S I'm free <for an hour>. | 我有一個小時的空檔。 | 朋友臨時約喝咖啡，你等一下還有事，不能待太久。 | ~T11817666
+S I'm free <all day tomorrow>. | 我明天整天都有空。 | 對方問明天幾點方便，你放假，從早到晚都可以。 | ~T6873480
+S I'm free <until noon>. | 我中午以前有空。 | 對方想約明天見面，你下午要上班。 | T8810219
+S I'm free <anytime>. | 我隨時都有空。 | 你這個月休假，對方問什麼時候好，你都可以。 | T1528593
+
+[聽]
+L You doing anything Saturday? | 你星期六有事嗎？ | doing anything | -
+L You should come with us. | 你跟我們一起來嘛。 | come with us | T3178367
+L What day works for you? | 你哪天方便？ | What day | -
+L I'm down. | 好啊，算我一個。 | I'm down | T9709271
+L Let me check my calendar. | 我看一下行事曆。 | check my calendar | T2645041
+L Can I take a rain check? | 可以下次再約嗎？ | rain check | T3328183
+L We should hang out sometime. | 改天一起出來玩吧。 | hang out sometime | -
+
+[講清楚]
+O 他約你星期六去看電影。你很想去，可是那天要幫朋友搬家，去不了。你星期天下午有空，想改成星期天。把事情講給他聽。
+N Hey, do you want to see a movie on Saturday? | 嘿，星期六要不要去看電影？ | -
+P I'd love to, but I'm busy on Saturday. | 我很想去，可是星期六有事。 | 很想去，可是星期六不行 | saturday/love to | ~T2908765
+? So, can you make it on Saturday? | 那，你星期六能來嗎？
+P I'm helping a friend move that day. | 那天我要幫朋友搬家。 | 那天要幫朋友搬家 | move/moving/helping | ~T2537305
+? What are you doing on Saturday? | 你星期六要做什麼？
+P I'm free on Sunday afternoon, though. | 不過，我星期天下午有空。 | 星期天下午有空 | afternoon/free | ~T57545
+? When are you free? | 你什麼時候有空？
+P Do you want to go on Sunday instead? | 要不要改成星期天去？ | 問他要不要改星期天 | instead/go on sunday/do sunday/can we/how about/change | -
+? So what should we do? | 那我們怎麼辦？
+Z Yeah, sure. That works for me! | 好啊，我可以！
+
+[上場]
+O 星期四晚上，語言交換剛結束，你跟他站在圖書館門口聊天。這個星期六你要幫朋友搬家，星期天下午有空。
+# invite
+N Hey, you wanna see a movie on Saturday? | 嘿，星期六要不要去看電影？ | -
+N You doing anything Saturday? We should go see a movie. | 你星期六有事嗎？我們去看電影吧。 | -
+E Want to see a movie on Saturday? | 星期六要看電影嗎？
+W no 很想去，可是星期六不行
+W move 很想去，可是那天要幫朋友搬家
+A move | I'd love to, but I'm helping a friend move that day. | 我很想去，可是那天要幫朋友搬家。 | move/moving/helping
+A no | I'd love to, but I'm busy on Saturday. | 我很想去，可是星期六有事。 | busy/can't/saturday/love to/^no/^sorry
+R move | Oh, moving? That's a lot of work. | 喔，搬家喔？那很累耶。
+R no | Aw, that's too bad. | 噢，好可惜。
+# why s
+N What do you have going on Saturday? | 你星期六有什麼事？ | -
+N Oh yeah? Big plans on Saturday? | 是喔？星期六有什麼大計畫嗎？ | -
+E What are you doing on Saturday? | 你星期六要做什麼？
+W move 你要幫朋友搬家
+A move | I'm helping a friend move. | 我要幫朋友搬家。 | move/moving/helping
+R move | You're a good friend. Don't hurt your back! | 你人真好。小心別傷到腰喔！
+# when s
+N So when are you free? | 那你什麼時候有空？ | -
+N Okay, what other day works for you? | 好，那你還有哪天方便？ | -
+E What day is good for you? | 你哪天可以？
+W sunday 你星期天下午有空
+A sunday | I'm free on Sunday afternoon. | 我星期天下午有空。 | sunday/afternoon
+R sunday | Sunday's perfect. I'm free too. | 星期天太好了，我也有空。
+# sing
+C 電影看完還早。約他看完一起去唱卡拉OK。
+A ask | Do you want to go to karaoke after the movie? | 看完電影要不要去唱卡拉OK？ | karaoke/sing/singing
+R ask | Karaoke? I'm a terrible singer, but yeah! | 卡拉OK？我唱得很爛，不過好啊！
+R ask | Ooh, yes. I already know my first song. | 喔，好耶。我連第一首要唱什麼都想好了。
+# meet
+C 問他星期天幾點、在哪裡碰面。
+A ask | What time should we meet, and where? | 我們幾點、在哪裡碰面？ | what time/when/where/meet
+I Let's meet in front of the theater at two. | 兩點在電影院門口碰面吧。 | 兩點，電影院門口
+I How about one thirty, at the coffee shop next door? | 一點半在隔壁的咖啡店怎麼樣？ | 一點半，隔壁的咖啡店
+I I'll pick you up at your place at one. | 我一點去你家接你。 | 一點，他來你家接你
+Q 你們約幾點、在哪裡碰面？
+# bye
+C 都講好了。跟他說你很期待。
+A happy | I can't wait. | 我好期待。 | can't wait/looking forward/excited
+R happy | Same here. It's gonna be fun. | 我也是，一定會很好玩。
+# friend ! >when <bye
+N Oh, my roommate wants to see it too. Is it okay if she comes? | 喔對了，我室友也想看。她可以一起來嗎？ | -
+E Can my roommate come too? | 我室友也可以來嗎？
+W yes 當然可以，人多比較好玩
+W ask 可以啊，順便問她是什麼樣的人
+A ask | Sure. What's she like? | 好啊。她是什麼樣的人？ | what's she/she like/who is/who's/how is she
+A yes | Of course. The more, the merrier. | 當然可以，人多比較好玩。 | of course/sure/yes/yeah/fine/the more/okay/no problem
+R yes | Awesome. She'll be so happy. | 太棒了，她一定很高興。
+R ask | She's super friendly. You two will get along great. | 她超好相處的，你們一定很合得來。
+# change ! >meet <bye
+N Oh no, the Sunday show's sold out. You wanna get food instead? | 糟糕，星期天那場賣完了。要不要改去吃東西？ | -
+E No more tickets. Want to eat instead? | 沒票了。要改去吃東西嗎？
+W yes 好啊，改去吃東西也可以
+W other 你還是想看電影，約他看別部
+A other | Or do you want to see a different movie? | 還是要看別部電影？ | movie/film/another/different
+A yes | Sure, let's get food. | 好啊，去吃東西吧。 | sure/food/eat/okay/yes/yeah/sounds good
+R other | Oh, there's one at three. Let's see that. | 喔，三點有一部。就看那部吧。
+R yes | Cool. I know a great burger place. | 好，我知道一家很棒的漢堡店。
+Z All right, see you Sunday! Get home safe. | 好，星期天見！回家小心。
+
+[地雷]
+! I'd love to, but I can't. | 聽到 I'd love to, but，後面通常是去不了的原因。你要推掉也可以這樣講；只說 No, I can't 對方聽得懂，不過口氣比較硬，容易像沒興趣。
+! We should hang out sometime. | sometime 是「改天」，沒有講哪一天，很多時候只是客氣話。真的想約，就直接問日子：Are you free on Friday?
+
+[字]
+now showing=上映中
+grab dinner=去吃晚餐; sometime=改天; see a movie=看電影; go see a movie=去看電影; movie=電影; karaoke=卡拉OK; come over=來家裡; get some coffee=去喝杯咖啡; go for a walk=去散步; come along=一起來; love to=很想; have to work=得上班; have to=得; already=已經; have plans=有約了; not feeling well=身體不舒服; broke=沒錢了; right now=現在; get up early=早起; tired=累; i'm free=我有空; are you free=你有空嗎; sunday=星期天; next week=下禮拜; hour=一小時; all day=整天; tomorrow=明天; noon=中午; anytime=隨時
+doing anything=有事、在做什麼; saturday=星期六; come with us=跟我們一起來; what day=哪一天; works for you=你方便; works for me=我可以; i'm down=算我一個; let me=讓我; check my calendar=看我的行事曆; take a rain check=這次先不要，下次再約; hang out=一起出去玩
+make it=能來; helping a friend move=幫朋友搬家; that day=那天; doing=做; afternoon=下午; though=不過; instead=改成（那樣）; sure=好啊
+go=去; aw=噢; that's too bad=好可惜; moving=搬家; a lot of work=很累的事; have going on=有什麼事; big plans=大計畫; a good friend=好朋友; hurt your back=傷到腰; what other day=還有哪天; good for you=你可以、方便; sunday's perfect=星期天太好了; terrible singer=很不會唱歌的人; ooh=喔; my first song=我的第一首歌; meet=碰面; in front of=在…門口、前面; theater=電影院; two=兩點; one thirty=一點半; coffee shop=咖啡店; next door=隔壁; pick you up=去接你; at your place=在你家; at one=一點的時候; i can't wait=我好期待; same here=我也是; fun=好玩
+my roommate=我的室友; wants to=想要; is it okay if=可不可以; comes=來; awesome=太棒了; she'll=她會; happy=開心; of course=當然; the more the merrier=人越多越好玩; show's=這一場已經; sold out=賣完了; get food=去吃東西; no more tickets=沒票了; eat=吃; cool=好、太好了; burger place=漢堡店; all right=好; see you=…見; get home safe=回家小心
+what time=幾點
+i'm busy=我有事、我在忙; different=不一樣的、別的; go to karaoke=去唱卡拉OK
+what's she like=她是什麼樣的人; super friendly=超好相處; you two=你們兩個; get along great=很合得來

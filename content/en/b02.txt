@@ -1,0 +1,124 @@
+@no 202
+@title 用別的話講
+@sign Home & Laundry
+@goal 不會講那個字也買得到：說它像什麼、是做什麼用的、長什麼樣子，讓店員猜出來
+@npc 店員，大賣場，二十幾歲男生，熱心，把猜東西當成在玩遊戲
+@voice us-m2
+@scene 大賣場裡，你要買曬衣夾，可是不知道英文叫什麼，叫住正在補貨的店員
+@persona 你是大賣場的店員，二十四歲男生，熱心、愛開玩笑。客人講不出名字的時候，你會當成猜謎遊戲：先問什麼時候用、長什麼樣子、怎麼用。猜到了會很高興地把那個東西的名字說出來，再問要幾個、告訴客人在第幾排。偶爾會拿錯東西來給客人看。
+
+[骨架]
+= It's like 〇〇. | 不會講那個字，先說它像什麼 | it's like/they're like
+S It's like <a small box>. | 像一個小盒子。 | 出門裝藥用的，方方的、有蓋子，放得進口袋。 | ~T1829548
+S It's like <tape>. | 像膠帶。 | 貼在窗縫擋風用的，一捲一捲，撕下來就能黏。 | ~T2460904
+S It's like <a tiny umbrella>. | 像一把很小的雨傘。 | 調酒上面插的裝飾，撐開來就像雨天用的。 | ~T1829548
+S It's like <a blanket, but thinner>. | 像毯子，可是比較薄。 | 夏天蓋的，跟冬天蓋的那條很像，只是沒那麼厚。 | ~T1829548
+S It's like <a spoon with holes>. | 像有洞的湯匙。 | 撈水餃用的，水會漏下去，東西會留在上面。 | ~T1829548
+S It's like <a big bag>. | 像一個大袋子。 | 收棉被用的，可以把整床被子塞進去。 | ~T1829548
+= You use it to 〇〇. | 說它是做什麼用的 | use it to/use it for/use them to/use it after
+S You use it to <open bottles>. | 是開瓶子用的。 | 想喝啤酒，瓶蓋用手轉不開，你要找那個小工具。 | ~T9848849
+S You use it to <dry your hair>. | 是吹頭髮用的。 | 會吹熱風的機器，洗完頭以後才會拿出來。 | ~T9848849
+S You use it to <clean the floor>. | 是清地板用的。 | 長長一支，前面夾著濕抹布，在客廳推來推去。 | ~T9848849
+S You use it to <cut paper>. | 是裁紙用的。 | 辦公室裡那種有刀片、一壓就切一整疊的東西。 | ~T9848849
+S You use it to <charge your phone>. | 是充手機用的。 | 手機快沒電了，你要找那條線。 | ~T9848849
+S You use it to <wrap gifts>. | 是包禮物用的。 | 有花樣的大張紙，要送人東西以前才會買。 | ~T9848849
+S You use it to <keep food fresh>. | 是讓食物保持新鮮用的。 | 透明的一捲，蓋在沒吃完的菜上面，再放進冰箱。 | ~T9848849
+= It's 〇〇 and 〇〇. | 說它長什麼樣子 | it's/they're
+S It's <small and round>. | 小小圓圓的。 | 手錶裡面的那種電池，跟銅板很像，形容它的大小和形狀。 | ~T11029717
+S It's <long and thin>. | 細細長長的。 | 串烤肉用的竹籤，你形容它的形狀。 | ~T11029717
+S It's <soft and light>. | 軟軟的，很輕。 | 飛機上靠脖子的那種枕頭，捏起來很舒服，幾乎沒重量。 | ~T8505541
+S It's <flat and square>. | 扁扁方方的。 | 放在杯子下面的墊子，你形容它不厚、有四個角。 | ~T11029717
+S It's <made of plastic>. | 是塑膠做的。 | 店員問你要木頭的還是鐵的，兩個都不是。 | T10764070
+S It's <about this big>. | 大概這麼大。 | 講不清楚尺寸，直接用兩隻手比給店員看。 | T4397604
+
+[聽]
+L What are you looking for? | 你在找什麼？ | looking for | -
+L Can you describe it for me? | 你可以跟我形容一下嗎？ | describe it | -
+L Is it something like this? | 是像這樣的東西嗎？ | like this | -
+L Oh, you mean clothespins! | 喔，你是說曬衣夾！ | clothespins | -
+L They come in packs of ten. | 是十個一包的。 | packs of ten | -
+L They're over in aisle twelve. | 在那邊的第十二排。 | aisle twelve | -
+L Lemme show you where they are. | 我帶你去看放在哪裡。 | show you | -
+
+[講清楚]
+O 你在大賣場要買曬衣夾，可是不會講那個字。它是洗好衣服以後用的，小小的，塑膠做的，用來把衣服夾在繩子上。你想要十個左右。一點一點形容給店員聽。
+N Hey there. What are you looking for? | 你好，你在找什麼？ | -
+P You use it after you do laundry. | 是洗好衣服以後用的。 | 洗好衣服以後用的 | laundry/wash/washing | -
+? When do you use it? | 那是什麼時候用的？
+P It's small and made of plastic. | 小小的，塑膠做的。 | 小小的，塑膠做的 | small/plastic | ~T11029717
+? What does it look like? | 它長什麼樣子？
+P You use it to hang clothes on a line. | 是把衣服夾在繩子上用的。 | 把衣服夾在繩子上 | hang/line/rope | ~T9848849
+? What do you use it for? | 是做什麼用的？
+P I need about ten of them. | 我大概要十個。 | 想要十個左右 | ten/10 | ~T2387474
+? How many do you need? | 你需要幾個？
+Z Oh, clothespins! I know exactly what you mean. | 喔，曬衣夾！我完全知道你在說什麼。
+
+[上場]
+O 大賣場裡，你想買曬衣夾，可是不會講那個字。它是洗好衣服以後用的，小小的，塑膠做的，用來把衣服夾在繩子上。你想要十個左右。
+# what
+N Hey there. Need help finding something? | 你好，需要幫你找東西嗎？ | -
+N Hi. What are you looking for today? | 你好，今天在找什麼？ | -
+E What do you need? | 你需要什麼？
+W clip 你不會講那個字，先說它像夾子
+A clip | I don't know the word for it, but it's like a clip. | 我不知道那個怎麼說，不過它像夾子。 | clip/don't know/like a
+R clip | Like a clip? Okay, let's figure it out. | 像夾子嗎？好，我們一起想想看。
+# when s
+N When would you normally use it? | 平常是什麼時候用的？ | -
+N Okay, so when do you use it? | 好，那是什麼時候用的？ | -
+E When do you use it? | 什麼時候用？
+W laundry 洗好衣服以後用的
+A laundry | You use it after you do laundry. | 是洗好衣服以後用的。 | laundry/wash/washing
+R laundry | Oh, so it's a laundry thing. Okay. | 喔，是洗衣服用的東西啊。好。
+# look s
+N What does it look like? | 它長什麼樣子？ | -
+N How big is it? | 它多大？ | -
+E Is it big or small? | 是大的還是小的？
+W small 小小的，塑膠做的
+A small | It's small and made of plastic. | 小小的，塑膠做的。 | small/plastic/little
+R small | Small and plastic. Hmm, okay. | 小小的、塑膠的。嗯，好。
+# use s
+N And what do you do with it? | 那要拿它做什麼？ | -
+N And how does it work? | 那要怎麼用？ | -
+E How do you use it? | 怎麼用？
+W hang 把衣服夾在繩子上
+A hang | You use it to hang clothes on a line. | 是把衣服夾在繩子上用的。 | hang/line/rope
+R hang | Oh, clothespins! You want clothespins. | 喔，曬衣夾！你要的是曬衣夾。
+# count s
+N How many clothespins do you need? | 你需要幾個曬衣夾？ | -
+N So, clothespins. How many do you want? | 好，曬衣夾。你要幾個？ | -
+E How many do you need? | 你需要幾個？
+W ten 大概要十個
+A ten | I need about ten of them. | 我大概要十個。 | ten/10
+R ten | About ten. Sure. | 大概十個，好。
+# where
+C 他猜到是什麼了。問他放在哪裡。
+A where | Which aisle are they in? | 在第幾排？ | aisle/where
+I Aisle twelve, about halfway down. | 第十二排，差不多走到一半的地方。 | 第十二排，走到一半
+I Aisle seven, right next to the detergent. | 第七排，就在洗衣精旁邊。 | 第七排，洗衣精旁邊
+I All the way in the back, by the hangers. | 在最後面，衣架旁邊。 | 最後面，衣架旁邊
+Q 曬衣夾在哪裡？
+# wrong ! >what <when
+N Is this it? It's a chip clip. | 是這個嗎？這是夾零食袋的夾子。 | -
+E Is it this one? | 是這個嗎？
+W no 不是，你要的是用在衣服上的，不是零食
+A no | No, it's not for chips. It's for clothes. | 不是，不是夾零食的，是用在衣服上的。 | clothes/^no/not
+R no | For clothes. Okay, I'm getting closer. | 用在衣服上的。好，我快猜到了。
+# pack ! >count <where
+N Just so you know, we only have packs of twenty left. | 先跟你說，我們只剩二十個一包的。 | -
+E Twenty per pack. Is that okay? | 一包二十個，可以嗎？
+W ok 沒關係，二十個也可以
+W price 先問他一包多少錢
+A price | How much is a pack? | 一包多少錢？ | how much
+A ok | That's fine. I'll take a pack. | 沒關係，我拿一包。 | fine/okay/take/twenty/^yes/^yeah/^sure
+R ok | Great. | 太好了。
+R price | Three ninety-nine. | 三塊九毛九。
+Z Let me know if you need anything else! | 還需要什麼再跟我說！
+
+[地雷]
+! I don't know the word for it, but it's like a clip. | 想不起來那個字的時候，不用停在那裡。先講 I don't know the word for it，再說它像什麼，對方通常會開始幫你猜。
+! You use it to hang clothes on a line. | clothes（衣服）日常念起來跟動詞 close（關上）幾乎一樣，中間的 th 不用用力念。
+
+[字]
+clothespins=曬衣夾; small=小; box=盒子; umbrella=雨傘; blanket=毯子; big=大; bag=袋子; use=用; open=打開; hair=頭髮; clean=清、打掃; floor=地板; charge=充電; phone=手機; gifts=禮物; keep=讓…保持; food=食物、吃的; fresh=新鮮的、現做的; round=圓的; long=長的; light=輕的; looking=看; describe=形容; mean=意思是; aisle=（賣場的）第…排; twelve=十二; show=給…看; look=看; laundry=要洗的衣服; hang=掛、夾; clothes=衣服; line=（曬衣）繩子; help=幫忙; finding=找到; today=今天; word=字; thing=東西; work=使用、運作; next=旁邊; way=路
+getting=變得; chips=洋芋片; only=只; twenty=二十; left=剩下的; fine=可以; let=讓; else=別的; tape=膠帶; tiny=很小的; thinner=比較薄; spoon=湯匙; holes=洞; bottles=瓶子; dry=弄乾、吹乾; cut=切、裁; paper=紙; wrap=包; thin=細、薄; soft=軟; flat=扁、平; square=方的; made=做; made of=用…做的; plastic=塑膠; packs=一包一包; lemme=讓我（let me 的口語）; exactly=完全、正是; clip=夾子; figure=想; figure it out=想出來; halfway=一半的地方; detergent=洗衣精; hangers=衣架; chip clip=夾零食袋的夾子; chip=洋芋片; closer=更接近; pack=一包; ninety-nine=九十九; three ninety-nine=三塊九毛九
+looking for=在找; look like=看起來像、長得; you mean=你是說; show you=帶你看; do laundry=洗衣服; need help=需要幫忙; laundry thing=洗衣服用的東西; do with it=拿它做…; halfway down=走到一半; right next to=就在…旁邊; all the way in the back=在最後面; by the hangers=衣架旁邊; getting closer=越來越接近; just so you know=先跟你說一聲; packs of twenty=二十個一包; packs of ten=十個一包; let me know=跟我說; anything else=別的東西; keep food fresh=讓食物保持新鮮; dry your hair=吹頭髮; about this big=大概這麼大; where they are=它們在哪裡; what you mean=你的意思; so it's=原來是; small and round=小小圓圓的; big or small=大的還是小的; word for it=那個東西的說法; normally=平常; per=每一; a pack=一包

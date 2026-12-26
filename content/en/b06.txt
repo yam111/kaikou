@@ -1,0 +1,138 @@
+@no 206
+@title 問回去
+@sign Corner Cafe
+@goal 聊天不要停在自己講完：問他怎麼開始的、感覺怎麼樣，聽完也有反應
+@npc 語伴，二十幾歲澳洲男生，在學中文，愛聊天，週末都在衝浪
+@voice au-m
+@scene 星期六下午的咖啡店，你跟語言交換的伙伴第二次見面，咖啡剛送上來
+@persona 你是在學中文的澳洲人，二十八歲，每個週末都去衝浪，愛聊天、愛開玩笑。講到海就停不下來，可是不喜歡對方只回一兩個字，會說「換你問我啦」。你很想去台灣玩。工作很累，可是你很喜歡。對方有反應你就越講越起勁。
+
+[骨架]
+= How did you 〇〇? | 問他怎麼開始的、怎麼會這樣，讓他多講一點 | how did you/how'd you
+S How did you <get into that>? | 你怎麼會開始玩那個？ | 他說他每個週末都在爬岩壁，你想聽他講起頭的事。 | ~T5741695
+S How did you <end up here>? | 你怎麼會跑到這裡來？ | 他是外國人，卻在這個小鎮住了三年，你很好奇。 | T1885930
+S How did you <hear about this place>? | 你怎麼知道這家店的？ | 他帶你去巷子底的麵店，外面連招牌都沒有。 | ~T9806350
+S How did you <two meet>? | 你們兩個是怎麼認識的？ | 他跟太太一起來，你想聽他們的故事。 | T1553495
+S How did you <learn to cook>? | 你是怎麼學會做菜的？ | 一桌菜都是他自己煮的，比餐廳還好吃。 | ~T5786083
+S How did you <get that job>? | 你怎麼找到那份工作的？ | 他在水族館餵企鵝，你覺得這種工作很難得。 | T5825220
+S How did you <get so good at this>? | 你怎麼會這麼厲害？ | 你跟他打了五場撞球，一場都沒贏。 | T3819767
+= What's 〇〇 like? | 問那是怎樣的、感覺怎麼樣 | what's/what are + like
+S What's <your job> like? | 你的工作怎麼樣？ | 他說他在救護車上上班，你想知道平常是什麼情況。 | T8390360
+S What's <your hometown> like? | 你的家鄉是什麼樣的地方？ | 他講了老家的名字，你從來沒聽過。 | ~T11248578
+S What's <the food there> like? | 那裡的東西吃起來怎麼樣？ | 他在墨西哥住過一年，你最想知道吃的。 | ~T12401124
+S What's <your boss> like? | 你老闆是怎樣的人？ | 他剛換公司，你想知道主管好不好相處。 | ~T3395895
+S What's <your new place> like? | 你的新家怎麼樣？ | 他上個禮拜剛搬完，你想知道住起來如何。 | ~T11596205
+S What's it like <living alone>? | 一個人住是什麼感覺？ | 他第一次離開爸媽，自己在外面租房子。 | ~T10728060
+S What are <your weekends> like? | 你週末都怎麼過？ | 他平常上班很忙，你想知道他放假的樣子。 | ~T5744180
+= That sounds 〇〇. | 聽完有反應，讓他想繼續講 | sounds
+S That sounds <fun>. | 聽起來很好玩。 | 他說下個月要跟一群朋友去露營、烤肉。 | T2250914
+S That sounds <amazing>. | 聽起來超棒的。 | 他說他躺在沙漠裡，看了一整晚的星星。 | T2250910
+S That sounds <delicious>. | 聽起來好好吃。 | 他說他奶奶會做一種包滿起司的派。 | T10463753
+S That sounds <exhausting>. | 聽起來好累。 | 他說他昨天搬家，爬了二十趟樓梯。 | T4498400
+S That sounds <stressful>. | 聽起來壓力很大。 | 他說主管每個小時都打來問進度。 | ~T1278318
+S That sounds <scary>. | 聽起來好可怕。 | 他說他半夜在帳篷外面看到一隻熊。 | T1278318
+S That sounds <like a lot of work>. | 聽起來很費工夫。 | 他說他自己動手蓋房子，已經蓋了兩年。 | T1897762
+
+[聽]
+L So what do you do for fun? | 那你平常都喜歡做什麼？ | for fun | T8394443
+L I've been doing it since I was a kid. | 我從小就開始了。 | since I was a kid | ~T2359843
+L I'm not that good at it, but I love it. | 我沒有很厲害，可是很愛。 | not that good at it | -
+L It's a long story. | 說來話長。 | a long story | T1345586
+L You should come sometime. | 你哪天也一起來嘛。 | come sometime | ~T1895688
+L Guess what happened last week. | 你猜上禮拜發生什麼事。 | Guess what happened | -
+L What about you? What's it like in Taiwan? | 那你呢？台灣是怎樣的？ | in Taiwan | ~T7149585
+
+[講清楚]
+O 語伴問你放假都做什麼。你喜歡爬山，一個月去一次，上個月還跟朋友去看了日出。講完不要停在這裡，也問問他週末都怎麼過。
+N So what do you do on your days off? | 那你放假都做什麼？ | ~T13274260
+P I really like hiking. | 我很喜歡爬山。 | 喜歡爬山 | hiking/hike/mountain | T10737913
+? What do you like to do? | 你喜歡做什麼？
+P I go about once a month. | 我大概一個月去一次。 | 一個月去一次 | once a month/a month/every month | ~T9462168
+? Do you go often? | 你常去嗎？
+P Last month I went with a friend to see the sunrise. | 上個月我跟朋友去看了日出。 | 上個月跟朋友看日出 | sunrise/last month | ~T6661924
+? Have you been lately? | 你最近有去嗎？
+P How about you? What are your weekends like? | 你呢？你週末都怎麼過？ | 反問他週末怎麼過 | how about/what about/weekend | ~T5744180
+? Okay, your turn. Ask me something! | 好，換你了，問我一個問題吧！
+Z Nice! I'm out surfing every weekend. | 真不錯！我每個週末都去衝浪。
+
+[上場]
+O 星期六下午，你跟語伴在咖啡店聊天。你喜歡爬山，一個月去一次，上個月還跟朋友去看了日出。他很愛聊，你也要多問問他。
+# hobby
+N So what do you do on your days off? | 那你放假都做什麼？ | ~T13274260
+N So what do you do for fun? | 那你平常都喜歡做什麼？ | T8394443
+E What do you like to do? | 你喜歡做什麼？
+W hike 你喜歡爬山
+A hike | I really like hiking. | 我很喜歡爬山。 | hiking/hike/mountain/climb/climbing
+R hike | Oh, nice! I should do that more. | 喔，不錯耶！我也該多去爬山。
+# often s
+N Do you go a lot? | 你常去嗎？ | -
+N Do you go hiking a lot? | 你常去爬山嗎？ | ~T12319624
+E Do you go often? | 你常去嗎？
+W month 大概一個月去一次
+W last 有時候會去，上個月就去看過日出
+A last | Sometimes. Last month I went to see the sunrise. | 有時候會去，上個月就去看了日出。 | sunrise/last month
+A month | I go about once a month. | 我大概一個月去一次。 | once a month/a month/every month
+R last | From the top of a mountain? Wow. | 從山頂上看嗎？哇。
+R month | Once a month? That's pretty good. | 一個月一次？很不錯了耶。
+# back
+C 換你問他：他週末都怎麼過。
+A back | How about you? What are your weekends like? | 你呢？你週末都怎麼過？ | how about/what about/weekend/and you/what do you do
+R back | Me? I'm out surfing every weekend. | 我嗎？我每個週末都去衝浪。
+# start
+C 他說他每個週末都去衝浪。問他怎麼會開始的。
+A start | How did you get into surfing? | 你怎麼會開始衝浪？ | how did you/how'd you/get into/start/started/why
+I My dad taught me when I was five. | 我五歲的時候，我爸教我的。 | 五歲時爸爸教的
+I I grew up right by the beach. Everybody surfs there. | 我就在海邊長大，那裡大家都在衝浪。 | 在海邊長大
+I A friend dragged me out there once, and I was hooked. | 有一次被朋友硬拉去，結果就迷上了。 | 被朋友拉去就迷上了
+Q 他怎麼會開始衝浪？
+# job
+C 換個話題，問他的工作怎麼樣。
+A job | So what's your job like? | 那你的工作怎麼樣？ | job/work/do for a living
+I I'm a baker. I'm up at three every morning. | 我是麵包師傅，每天凌晨三點就起床。 | 麵包師傅，凌晨三點起床
+I I'm a cook. I'm on my feet ten hours a day. | 我是廚師，一天要站十個小時。 | 廚師，一天站十個小時
+I I deliver parcels. I do two hundred stops a day. | 我送包裹，一天要跑兩百個地方。 | 送包裹，一天兩百個地方
+Q 他的工作怎麼樣？
+# tough
+C 他的工作聽起來很累。接一句，讓他知道你有在聽。
+A tough | That sounds exhausting. | 聽起來好累。 | exhausting/tiring/hard/tough/a lot of work/stressful/sounds
+R tough | It is, but I love it. | 是很累，不過我很喜歡。
+# dolphin ! >back <job
+N A dolphin swam right up to me last week. | 上禮拜有隻海豚直接游到我旁邊。 | -
+E I saw a dolphin last week. It was so close! | 我上禮拜看到海豚，超近的！
+W wow 說聽起來超棒
+W scary 說聽起來有點可怕
+A scary | That sounds a little scary. | 聽起來有點可怕。 | scary/scared/afraid
+A wow | That sounds amazing. | 聽起來超棒的。 | amazing/great/awesome/cool/fun/sounds
+R scary | Not at all! They're really friendly. | 一點都不會！牠們很友善的。
+R wow | It was! Best day of the year. | 真的！是我今年最棒的一天。
+# invite ! >start <job
+N You should come surfing with me sometime. | 你哪天跟我一起去衝浪嘛。 | -
+E Do you want to go surfing with me? | 你要不要跟我一起去衝浪？
+W yes 好啊，你很想去
+W noswim 你不太會游泳，先跟他說
+A noswim | I'd love to, but I can't swim very well. | 我很想去，可是我不太會游泳。 | swim/can't/^no
+A yes | Sure, I'd love to! | 好啊，我很想去！ | ^sure/^yes/^yeah/love to/sounds/okay
+R noswim | No worries. We'll stay in the shallows. | 沒關係，我們待在水淺的地方就好。
+R yes | Awesome! I'll text you. | 太好了！我再傳訊息給你。
+# taiwan ! >tough
+N I really want to visit Taiwan. Where should I go? | 我好想去台灣玩。我該去哪裡？ | ~T3824391
+E Where should I go in Taiwan? | 在台灣，我該去哪裡？
+W night 推薦夜市，東西很好吃
+W mountain 推薦他去山上，風景很漂亮
+A mountain | Go to the mountains. They're beautiful. | 去山上，很漂亮。 | mountain/hiking/hike
+A night | Go to a night market. The food is great. | 去夜市，東西很好吃。 | night market/market/food
+R mountain | Then you have to be my guide. | 那你得當我的導遊了。
+R night | Stop, I'm getting hungry! | 別說了，我都餓了！
+Z This was fun. Same time next week? | 今天聊得很開心。下禮拜同一個時間？
+
+[地雷]
+! What's your boss like? | 這裡的 like 不是「喜歡」，是在問「是怎樣的」：What's your boss like? 是問老闆人怎麼樣。想問他老闆喜歡什麼，要說 What does your boss like?
+! That sounds like a lot of work. | sounds 後面可以直接接形容詞：That sounds fun。後面接的是一件事、一樣東西，就要加 like：That sounds like a lot of work。
+
+[字]
+hiking=爬山
+into=（get into＝迷上、開始玩）; hear=聽到; place=地方、店; meet=認識; job=工作; hometown=家鄉; food=食物、吃的; boss=老闆; new=新的; living=住; alone=一個人; sounds=聽起來; fun=好玩; amazing=超讚; delicious=好吃; exhausting=累死人; scary=可怕的; lot=很多; work=工作; doing=做; since=從…開始; love=很喜歡; long=長; sometime=哪天、改天; happened=發生; last=上一個; week=禮拜; taiwan=台灣; days=日子; often=常常; turn=輪到; ask=問; nice=不錯; every=每一個; weekend=週末; once=一次; month=月; friend=朋友; more=更多; wow=哇; pretty=滿、很; grew=（grew up＝長大）; beach=海邊; everybody=大家; morning=早上; feet=腳; hours=小時; day=天; hundred=百; stops=要停的地方; saw=看到了; close=近; best=最好的; year=年; little=一點; worries=擔心; stay=待在; awesome=太棒了; text=傳訊息; visit=去玩; stop=停、別說了; getting=變得; hungry=餓; night=晚上; market=市場; same=同一個; time=時間; next=下一個
+get into=迷上、開始玩; end=（end up＝最後跑到）; end up=最後跑到（某個地方）; hear about=聽說、知道; new place=新家; learn=學; learn to=學會; cook=做菜、廚師; get that job=找到那份工作; get so good at=變得這麼會; living alone=一個人住; weekends=週末; stressful=壓力很大; kid=小孩; story=故事; a long story=說來話長; guess=猜; guess what=你猜怎樣; last week=上禮拜; last month=上個月; days off=放假的日子; lately=最近; your turn=換你; surfing=衝浪; surfs=會衝浪; once a month=一個月一次; sunrise=日出; top=頂端; the top of=…的頂上; mountain=山; mountains=山; pretty good=很不錯; dad=爸爸; taught=教; grew up=長大; right by=就在…旁邊; right up to=直接到…旁邊; dragged=硬拉; out there=去那裡（海上）; hooked=迷上; baker=麵包師傅; i'm up at=我（幾點）就起床; on my feet=一直站著; deliver=送（貨）; dolphin=海豚; swam=游過來; so close=好近; friendly=友善; swim=游泳; swim very well=很會游泳; no worries=沒關係; stay in=待在; guide=導遊; getting hungry=開始餓了; beautiful=很漂亮; night market=夜市; same time=同一個時間; next week=下禮拜; a little=有點; a lot of work=很費工夫; not at all=一點都不會; i'd love to=我很想; for fun=當興趣; a lot=常常; that sounds=聽起來; been doing=一直在做; good at=很會
+went=去了
+parcels=包裹; shallows=水淺的地方
+sometimes=有時候

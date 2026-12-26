@@ -1,0 +1,141 @@
+@no 209
+@title 訂位
+@sign Reservations
+@goal 打電話到餐廳訂位：說好時間、人數、想坐哪裡，時間滿了也能改，還會問停車場
+@npc 店員，二十幾歲女生，聲音很有精神，講話快、很熱情
+@voice us-f
+@scene 你在家裡打電話到一家很紅的餐廳，響了兩聲，店員接起來了，電話那頭有點吵
+@persona 你是美國一家熱門餐廳的女店員，二十幾歲，站在門口的櫃台接電話、帶位。聲音很有精神，講話很口語、很熱情，常說「Perfect」「No problem」。會一樣一樣確認時間、人數、小孩和座位。客人聽不懂，你會換短一點的說法再問一次。
+
+[骨架]
+= I'd like to book a table for 〇〇. | 打電話訂位，先講人數和時間 | i'd like to book/table for
+S I'd like to book a table for <three>. | 我想訂位，三位。 | 你跟爸媽這個週末要去吃飯，打電話到餐廳。 | T11605139
+S I'd like to book a table for <two tonight>. | 我想訂今天晚上，兩位。 | 下班前臨時約了朋友，你趕快打去餐廳問。 | ~T11605139
+S I'd like to book a table for <four on Saturday>. | 我想訂星期六，四位。 | 你週末要帶全家去吃飯，打電話到餐廳。 | ~T11605139
+S I'd like to book a table for <six at seven thirty>. | 我想訂七點半，六位。 | 公司聚餐，大家七點下班，走過去半小時。 | ~T11605139
+S I'd like to book a table for <tomorrow at noon>. | 我想訂明天中午。 | 你想請客戶吃午餐，前一天先打電話。 | ~T11605139
+S I'd like to book a table for <my mom's birthday>. | 我想訂位幫我媽慶生。 | 你媽下禮拜生日，想讓店家知道要慶祝。 | ~T11605139
+= Do you have 〇〇? | 問店家有沒有 | do you have
+S Do you have <a high chair>? | 有兒童椅嗎？ | 你要帶兩歲的姪子去吃飯，先打電話問。 | ~T773397
+S Do you have <a quiet table>? | 有安靜一點的位子嗎？ | 你想跟老朋友好好聊天，怕旁邊太吵。 | ~T773397
+S Do you have <a table outside>? | 有外面的位子嗎？ | 天氣很好，你想邊吃邊吹風。 | ~T502617
+S Do you have <anything earlier>? | 有早一點的時間嗎？ | 店家說只剩九點，你怕太晚吃會餓。 | ~T3365644
+S Do you have <anything by the window>? | 有靠窗的位子嗎？ | 那家餐廳在二十樓，你想邊吃邊看夜景。 | ~T3365644
+S Do you have <a private room>? | 有包廂嗎？ | 你們有十個人，怕吵到別桌，打電話問店家。 | ~T9457399
+= I need to 〇〇 my reservation. | 已經訂好了，打電話去改 | need to + reservation
+S I need to <change> my reservation. | 我要改一下訂位。 | 臨時要加班，原本訂的時間去不了。 | ~T2014686
+S I need to <cancel> my reservation. | 我要取消訂位。 | 你感冒了，明天的聚餐去不成。 | ~T2014686
+S I need to <add a high chair to> my reservation. | 我的訂位要再加一張兒童椅。 | 位子訂好了，你姊才說她要帶兩歲的小孩來。 | ~T2014686
+S I need to <move> my reservation <to eight>. | 我要把訂位改到八點。 | 原本訂七點，可是大家都會晚一小時到。 | ~T2014686
+S I need to <add two people to> my reservation. | 我的訂位要再加兩個人。 | 原本訂四位，剛剛又有兩個朋友要來。 | ~T2014686
+S I need to <move> my reservation <to Sunday>. | 我要把訂位改到星期天。 | 星期六突然要加班，朋友說隔天也可以。 | ~T2014686
+
+[聽]
+L How many in your party? | 請問幾位？ | in your party | ~T436147
+L Can you hold for just a second? | 可以請您稍等一下嗎？ | hold | -
+L I'm sorry, we're fully booked that night. | 很抱歉，那天晚上都訂滿了。 | fully booked | ~T71949
+L What's the name on the reservation? | 請問訂位的名字是？ | the name | -
+L Is outdoor seating okay? | 坐戶外座位可以嗎？ | outdoor seating | -
+L We'll hold your table for fifteen minutes. | 位子會幫您保留十五分鐘。 | hold your table | -
+L You're all set! | 都幫您弄好了！ | all set | T2218064
+
+[講清楚]
+O 你打電話到餐廳訂位。你想訂星期六晚上七點，五個人，其中一個是小孩，需要兒童椅；大家想好好聊天，所以想坐安靜一點的位子。
+N Thanks for calling! How can I help you? | 謝謝您的來電！請問有什麼需要？ | ~T1495886
+P I'd like to book a table for Saturday night at seven. | 我想訂星期六晚上七點。 | 星期六晚上七點 | saturday/seven/7 | ~T11605139
+? What day and time would you like? | 您想訂哪一天、幾點？
+P There'll be five of us. | 我們有五個人。 | 五個人 | five/5 | ~T11681689
+? How many people will there be? | 請問會有幾位？
+P One's a little kid. Do you have a high chair? | 有一個是小小孩，有兒童椅嗎？ | 一個小孩，要兒童椅 | kid/child/baby/chair | ~T773397
+? Will there be any kids? | 會有小朋友嗎？
+P And do you have a quiet table? | 還有，有安靜一點的位子嗎？ | 想坐安靜的位子 | quiet | ~T773397
+? Where would you like to sit? | 您想坐哪裡？
+Z Okay, let me see what we have. One second! | 好的，我看一下還有什麼位子，請稍等！
+
+[上場]
+O 你打電話到一家很紅的餐廳。你想訂星期六晚上七點，五個人，其中一個是小孩，需要兒童椅。
+# when
+N Thanks for calling! When would you like to come in? | 謝謝來電！您想什麼時候過來？ | ~T1495886
+N Hi, thanks for calling! How can I help you? | 您好，謝謝來電！請問有什麼需要？ | ~T1495886
+E What day and time? | 請問哪一天、幾點？
+W sat 星期六晚上七點
+A sat | Hi, I'd like to book a table for Saturday at seven. | 你好，我想訂星期六七點。 | saturday/seven/7
+R sat | Saturday at seven. Let me take a look. | 星期六七點，我看一下。
+# people s
+N And how many in your party? | 請問幾位？ | ~T436147
+N How many people will there be? | 請問會有幾位？ | -
+E How many people? | 幾位呢？
+W five 五個人
+A five | There'll be five of us. | 我們有五個人。 | five/5
+R five | Five people. Give me one second. | 五位，請等我一下。
+# full
+N I'm so sorry, seven's fully booked. Would six thirty work? | 真的很抱歉，七點訂滿了，六點半可以嗎？ | ~T71949
+N Sorry, we're full at seven, but I do have six thirty. | 抱歉，七點滿了，不過六點半還有。 | -
+E Is six thirty okay? | 六點半可以嗎？
+W ok 好，就六點半
+W later 太早了，問七點半有沒有位子
+A later | Do you have anything at seven thirty? | 七點半有位子嗎？ | seven thirty/7:30/later/eight
+A ok | Sure, six thirty works. | 好，六點半可以。 | six thirty/6:30/^sure/^yes/^yeah/works/fine/okay
+R ok | Great! Six thirty it is. | 太好了，那就六點半。
+R later | Let me see. Yes, seven thirty is open! | 我看看，有，七點半有位子！
+# kid s
+N Will you have any little ones with you? | 會帶小朋友一起來嗎？ | -
+N Will there be any kids in your group? | 你們當中會有小朋友嗎？ | -
+E Are you bringing any kids? | 會帶小孩來嗎？
+W kid 有一個，問有沒有兒童椅
+A kid | Yes, one. Do you have a high chair? | 有，一個。有兒童椅嗎？ | chair/kid/child/baby/yes one/yeah one/just one/little one
+R kid | Of course! I'll have one ready for you. | 當然有！我會先幫您準備好。
+# phone
+N And is this a good number to reach you? | 打這支電話找得到您嗎？ | -
+N Can we reach you at this number? | 用這支電話可以聯絡到您嗎？ | -
+E Can we call this number? | 我們可以打這支電話嗎？
+W this 可以，用這支就好
+A this | Yes, this number's fine. | 可以，用這支就好。 | ^yes/^yeah/^sure/fine/this number/okay
+R this | Perfect. I've got you down. | 太好了，都幫您記下來了。
+# ask
+C 換你問她：餐廳有沒有停車場。
+A ask | Do you have parking? | 有停車場嗎？ | parking/park/car
+I Yes! There's a free lot behind the building. | 有！大樓後面有免費停車場。 | 有，在大樓後面，免費
+I No, but there's a parking garage across the street. It's ten dollars. | 沒有，不過對面有停車場，十塊美金。 | 沒有，對面有，十塊美金
+I Just street parking. It's free after six. | 只能停路邊，六點以後免費。 | 只能停路邊，六點後免費
+Q 有停車場嗎？要停哪裡？
+# limit ! >full <ask
+N Just so you know, there's a two-hour limit on Saturdays. Is that okay? | 跟您說一下，星期六限時兩小時，可以嗎？ | -
+E You can stay for two hours. Is that okay? | 可以坐兩個小時，這樣可以嗎？
+W ok 可以，沒問題
+W long 問可不可以再坐久一點
+A long | Can we stay a little longer? | 可以再坐久一點嗎？ | longer/more time/three hours/stay
+A ok | Sure, that's fine. | 可以，沒問題。 | ^sure/^yes/^yeah/fine/okay/no problem
+R ok | Thanks for understanding! | 謝謝您的體諒！
+R long | Sorry, Saturdays get really busy. | 抱歉，星期六人真的很多。
+# allergy ! >people <ask
+N Any food allergies we should know about? | 有什麼食物過敏要先告訴我們嗎？ | ~T6575813
+E Is anyone allergic to anything? | 有人會對什麼過敏嗎？
+W none 沒有
+W shrimp 有一個朋友對蝦子過敏
+A shrimp | Yes, my friend is allergic to shrimp. | 有，我朋友對蝦子過敏。 | shrimp/shellfish/seafood
+A none | No, no allergies. | 沒有，都沒有過敏。 | ^no/^nope/none/nothing
+R shrimp | Thanks for letting me know. I'll tell the kitchen. | 謝謝您告訴我，我會跟廚房說。
+R none | Perfect. That makes it easy. | 太好了，這樣就簡單多了。
+# seat ! >full <ask
+N Any seating preference? | 座位有什麼要求嗎？ | -
+E Where would you like to sit? | 您想坐哪裡？
+W quiet 問有沒有安靜一點的位子
+W window 問有沒有靠窗的位子
+A window | Do you have anything by the window? | 有靠窗的位子嗎？ | window
+A quiet | Do you have a quiet table? | 有安靜一點的位子嗎？ | quiet
+R quiet | Sure. The back corner is nice and quiet. | 有，最裡面的角落很安靜。
+R window | You're in luck. We have one left! | 您運氣真好，剛好剩一張！
+Z You're all set! See you on Saturday. | 都幫您弄好了！星期六見。
+
+[地雷]
+! I'd like to book a table for four. | 訂位不要照字面說成 book a seat。餐廳訂的是一張桌子，通常說 book a table；seat 比較常用在飛機、看表演。
+! Can you hold for just a second? | 電話裡的 hold 是「先別掛斷，在線上等一下」，不是叫你拿著什麼東西。回答 Sure. 然後等他回來就好。
+
+[字]
+table=桌子、桌位; tonight=今晚; saturday=星期六; thirty=三十; tomorrow=明天; noon=中午; mom's=媽媽的; birthday=生日; high=高的; quiet=安靜的; outside=外面; earlier=早一點; window=窗戶; room=房間; change=改; reservation=訂位; cancel=取消; move=改到（別的時間）; add=加; people=人; party=（一起來的）這組人; hold=在線上等; second=一下、秒; night=晚上; name=名字; fifteen=十五; minutes=分鐘; set=弄好了; help=幫忙; day=天; time=時間、幾點; kids=小朋友; sit=坐; let=讓; little=小的; kid=小孩; look=看; give=給; work=可以; full=客滿; later=晚一點; works=可以; bringing=帶; course=（of course＝當然）; ready=準備好; number=號碼; call=打電話; perfect=太好了; got=記下、拿到; number's=號碼（…是）; fine=可以、沒問題; free=免費; lot=停車場; behind=在…後面; building=大樓; across=對面; street=馬路; dollars=美元; parking=停車、停車場; stay=待、坐; hours=小時; understanding=體諒; busy=人多、忙; longer=更久; food=食物; allergies=過敏; allergic=過敏; letting=讓; kitchen=廚房; easy=簡單; shrimp=蝦子; corner=角落; nice=很好、很舒服; luck=運氣; left=剩下的
+book=訂; chair=椅子; private=私人的; fully=完全; booked=訂滿了; outdoor=戶外的; seating=座位; calling=打電話來; there'll=會有; seven's=七點（…是）; group=一群人; reach=聯絡到; garage=停車場（大樓式的）; two-hour=兩小時的; limit=限制; saturdays=每個星期六; makes=讓、使; preference=喜好、偏好; high chair=兒童椅; in your party=你們這組人; hold for just a second=稍等一下; hold your table=幫你留位子; all set=都弄好了; there'll be=會有; five of us=我們五個人; take a look=看一下; fully booked=訂滿了; how can i help you=請問需要什麼; private room=包廂; by the window=靠窗; anything earlier=早一點的時間; little ones=小朋友; one ready=準備好一張; reach you=聯絡到您; got you down=幫您記下來了; free lot=免費停車場; across the street=在對面; street parking=停路邊; just so you know=跟您說一下; get really busy=人會很多; should know about=需要知道的; food allergies=食物過敏; allergic to=對…過敏; letting me know=告訴我; makes it easy=這樣就簡單了; nice and quiet=很安靜; in luck=運氣很好; one left=剩一張; back corner=最裡面的角落; what day=哪一天; one second=等一下; thanks for understanding=謝謝體諒; little longer=再久一點; outdoor seating=戶外座位; of course=當然
+sunday=星期天; friend=朋友
+come=來; parking garage=停車場（大樓式的）; come in=過來（店裡）
+one's=有一個是
+open=空著、有空位

@@ -1,0 +1,135 @@
+@no 220
+@title 車上廣播
+@sign Service Alert
+@goal 聽懂車上的廣播，講給沒聽到的朋友聽：為什麼停、會晚多久、要怎麼辦
+@npc 朋友，坐在你隔壁，三十歲左右男生，剛剛一直戴著耳機，講話隨性，愛抱怨
+@voice us-m
+@hear_who 車內廣播
+@hear_voice us-f
+@tell_who 朋友
+@tell_voice us-m
+@scene 美國的火車上，車內廣播剛講完，坐隔壁的朋友把耳機拿下來問你
+@persona 你是跟對方一起出門玩的朋友，三十歲，講話隨性、愛抱怨幾句。一上車就戴耳機聽音樂，廣播都沒聽到，車子停下來才發現不對勁，會一直問：為什麼停、要停多久、還有幾站、要怎麼辦。聽完會馬上拿手機查別的走法。肚子很容易餓，可是很好商量。
+
+[骨架]
+= They said 〇〇. | 把廣播說的講給別人聽 | they said/she said/it said
+S They said <this is the last stop>. | 廣播說這是終點站。 | 朋友睡著了，全車的人都在下車。 | ~T3446801
+S They said <there's a delay>. | 廣播說誤點了。 | 時間到了車還沒來，朋友沒聽懂剛剛那一長串。 | ~T3446801
+S They said <we have to transfer here>. | 廣播說我們得在這裡換車。 | 門開了，朋友還坐著不動。 | ~T3446801
+S They said <the doors open on the left>. | 廣播說左邊的門會開。 | 行李很多，朋友已經站到另一邊去了。 | ~T3446801
+S They said <it's not stopping there>. | 廣播說那一站不停。 | 這班車改成快車了，朋友正準備站起來。 | ~T3446801
+S They said <there's more room up front>. | 廣播說前面的車廂比較空。 | 你們擠在門邊，朋友一直抱怨沒位子。 | ~T3446801
+= It's 〇〇. | 說還有幾站、還要多久 | it's/it is
+S It's <two more stops>. | 還有兩站。 | 朋友想睡一下，問你還要坐幾站。 | ~T9116176
+S It's <the next one>. | 就是下一站。 | 朋友看著窗外，問你們要在哪裡下車。 | ~T6628232
+S It's <about ten more minutes>. | 大概再十分鐘。 | 朋友站累了，問你怎麼還沒到。 | ~T8690847
+S It's <the one after this>. | 是這一站的下一站。 | 門剛打開，朋友以為到了，站起來要下車。 | ~T6628232
+S It's <the last stop>. | 是終點站。 | 朋友問要在哪一站下車，其實坐到底就對了。 | ~T12079568
+S It's <only a few minutes away>. | 只要再幾分鐘就到了。 | 小朋友坐不住了，你安撫他。 | -
+= We should 〇〇. | 提議大家怎麼做比較好 | we should
+S We should <get off here>. | 我們應該在這裡下車。 | 前面的車站在施工，火車會停很久。 | ~T1488836
+S We should <wait>. | 我們等一下比較好。 | 朋友想下車用走的，可是車子好像快開了。 | T3393160
+S We should <take a cab>. | 我們搭計程車比較好。 | 火車不開了，你們的飛機兩個小時後起飛。 | ~T1488836
+S We should <hurry>. | 我們得快一點。 | 最後一班車再三分鐘就開了，你們還在樓上。 | T2241446
+S We should <move to the front>. | 我們往前面的車廂走比較好。 | 你查過了，下車的時候，出口就在車頭那邊。 | ~T1488836
+S We should <text them>. | 我們傳個訊息跟他們說比較好。 | 你們跟朋友約好七點吃飯，現在一定會遲到。 | ~T1488836
+
+[聽]
+L Stand clear of the closing doors, please. | 車門要關了，請不要靠近。 | closing doors | W:en.wikipedia.org
+L The next stop is City Hall. | 下一站是市政府。 | next stop | -
+L This is the last stop on this train. | 這是這班車的終點站。 | last stop | ~T12079568
+L Transfer here for the Blue Line. | 要轉藍線的旅客，請在這裡換車。 | Blue Line | -
+L We're being held in the station because of a signal problem. | 因為號誌有問題，列車暫時停在站內。 | signal problem | -
+L We're running about twenty minutes behind schedule. | 目前大概晚了二十分鐘。 | twenty minutes behind | -
+L We apologize for any inconvenience. | 造成不便，請多包涵。 | apologize | -
+
+[講清楚]
+O 火車停在車站不動。剛剛廣播說：號誌有問題，車子會停在這一站，大概晚二十分鐘。你覺得趕時間的話，改搭地鐵比較好。朋友一直戴著耳機沒聽到，你講給他聽。
+N Wait, why did we stop? | 等等，我們怎麼停下來了？ | -
+P They said there's a signal problem. | 廣播說號誌有問題。 | 號誌有問題 | signal | ~T3446801
+? Is something wrong with the train? | 火車出問題了嗎？
+P So we're stuck at this station for a while. | 所以我們會在這一站卡一陣子。 | 會停在這一站 | stuck/station/a while | -
+? Are we gonna get moving soon? | 很快就會開嗎？
+P They said we'll be about twenty minutes late. | 廣播說大概會晚二十分鐘。 | 大概晚二十分鐘 | twenty | ~T3446801
+? How late are we going to be? | 我們會晚多久？
+P If we're in a hurry, we should take the subway instead. | 趕時間的話，我們改搭地鐵比較好。 | 趕時間就搭地鐵 | subway | ~T1488836
+? So what do we do? | 那我們怎麼辦？
+Z Oh, okay. Thanks for telling me. | 喔，好，謝謝你跟我說。
+
+[上場]
+O 你跟朋友搭的火車停在車站不動。剛剛廣播說：號誌有問題，大概晚二十分鐘。你們還有三站才到。朋友一直戴著耳機，什麼都沒聽到。
+# why
+N Wait, why did we stop? | 等等，我們怎麼停下來了？ | -
+N Sorry, I had my headphones on. What did they say? | 抱歉，我剛剛戴著耳機。廣播說什麼？ | -
+E What happened? | 怎麼了？
+W signal 廣播說號誌有問題
+A signal | They said there's a signal problem. | 廣播說號誌有問題。 | signal
+R signal | Ugh, not again. | 唉，又來了。
+# long s
+N How late are we going to be? | 我們會晚多久？ | -
+N So are we moving anytime soon? | 那很快就會開嗎？ | -
+E How many minutes? | 幾分鐘？
+W twenty 大概晚二十分鐘
+A twenty | They said about twenty minutes. | 廣播說大概二十分鐘。 | twenty
+R twenty | Twenty minutes? Seriously? | 二十分鐘？真的假的？
+# stops
+N How many more stops is it? | 還有幾站？ | -
+E How many stops? | 幾站？
+W three 還有三站
+A three | It's three more stops. | 還有三站。 | three
+R three | Three? That's too far to walk. | 三站？走路太遠了。
+# plan
+N So what do we do? | 那我們怎麼辦？ | -
+N Should we just stay on the train? | 我們就待在車上嗎？ | -
+E Stay or go? | 要留下來還是走？
+W subway 你覺得改搭地鐵比較好
+W wait 你覺得再等一下比較好
+A subway | We should take the subway instead. | 我們改搭地鐵比較好。 | subway/get off
+A wait | We should wait a little longer. | 我們再等一下比較好。 | wait/stay
+R subway | Good idea. Let me check my phone. | 好主意，我用手機查一下。
+R wait | Okay. Let me check my phone, just in case. | 好。我用手機查一下，以防萬一。
+# result
+C 他用手機查好了，問他查到什麼。
+A result | So what does it say? | 所以上面說什麼？ | what does/what did/what's it/find/say
+I The subway's faster. Come on, let's go. | 地鐵比較快。走吧，我們走。 | 地鐵比較快
+I The bus would be faster. There's one right out front. | 搭公車會比較快，車站門口就有一班。 | 公車比較快
+I It says we'll be moving again in five minutes. Let's stay. | 說再五分鐘就會開。我們就待在車上吧。 | 再五分鐘就會開
+Q 他查到什麼？
+# seat ! >why <plan
+N Hey, that lady's been standing this whole time. | 欸，那位女士一直站著耶。 | -
+E Should we offer her a seat? | 我們要不要讓座給她？
+W seat 說你要站起來，位子讓給她坐
+W both 跟朋友說應該讓座給她
+A both | Yeah, we should offer her a seat. | 對啊，我們應該讓座給她。 | offer/should
+A seat | I'll get up. She can have my seat. | 我站起來，她可以坐我的位子。 | my seat/get up/stand up/i'll stand/have my
+R seat | Aw, that's nice of you. | 哇，你人真好。
+R both | You're right. I'll get up. | 你說得對，我站起來。
+# snack ! >long <plan
+N I'm starving. Do I have time to grab a snack? | 我餓死了，我來得及去買個點心嗎？ | -
+E Do I have time to get food? | 我來得及去買吃的嗎？
+W ok 可以，不過叫他快一點
+W no 時間不太夠，跟他說晚點再吃比較好
+A no | Not really. We should just eat later. | 不太夠，我們晚點再吃比較好。 | ^no/not really/later/wait/don't
+A ok | Sure, but hurry up. | 好啊，不過要快一點。 | hurry/^sure/^yes/^yeah/^okay/quick/fast
+R ok | I'll be quick! ... Okay, I'm back. Phew! | 我很快回來！…好，我回來了，呼！
+R no | Fine. I'll live. | 好啦，餓不死的。
+Z Good thing you were listening. | 還好你有在聽廣播。
+
+[地雷]
+! They said there's a delay. | 廣播說了什麼，用 they 就好，不用想「廣播」的英文怎麼說。先講 They said，後面接你聽到的那件事。
+! It's two more stops. | 「還有兩站」通常講 two more stops，more 放在數字和 stops 中間。講成 two stops more，聽起來比較不自然。
+
+[字]
+service=行駛服務
+last=最後的; stop=車站、停; transfer=換車; doors=門; open=打開; left=左邊; stopping=停; front=前面; more=再、還; stops=站; next=下一個; minutes=分鐘; only=只; few=幾個; away=距離（還要…才到）; wait=等; cab=計程車; hurry=趕快; move=移動; text=傳訊息; stand=站; clear=離開、讓開; closing=正在關; city=城市; hall=大廳; train=火車; blue=藍色; line=路線; being=（被、正在…的狀態）; station=車站; because=因為; problem=問題; running=行駛; twenty=二十; behind=在…後面; wrong=有問題; moving=開動; soon=很快; while=一段時間; subway=地鐵; headphones=耳機; happened=發生; ugh=唉; anytime=任何時候; seriously=真的假的; far=遠; walk=走路; stay=留下來; idea=主意; let=讓; check=查; phone=手機; case=（just in case＝以防萬一）; little=一點; longer=更久; faster=比較快; bus=公車; still=還; seats=位子; says=說; whole=整個; time=時間; give=給; seat=位子; aw=噢; nice=好、體貼; sit=坐; run=衝、跑; grab=拿、買; food=吃的; fine=好啦; live=活; thing=事情; listening=聽
+said=說了; they said=廣播說; delay=誤點; there's a delay=誤點了; cars=車廂; the front cars=前面的車廂; empty=空的; available=有提供、可以用; held=被攔住、停著; being held=暫時停著不開; signal=號誌; a signal problem=號誌有問題; schedule=時刻表; behind schedule=比時刻表晚; twenty minutes behind=晚二十分鐘; apologize=道歉; inconvenience=不方便; telling=告訴; stuck=卡住; stuck at=卡在; for a while=一陣子; subway's=地鐵（subway is 縮短）; lady's=女士（lady has 縮短）; standing=站著; been standing=一直站著; this whole time=從剛剛到現在; starving=餓死了; snack=點心; grab a snack=買個點心; run out=衝出去; promise=保證; the last stop=終點站; open on the left=左邊開門; not stopping=不停; two more stops=還有兩站; three more stops=還有三站; the next one=下一站; ten more minutes=再十分鐘; the one after this=這一站的下一站; a few minutes away=再幾分鐘就到; in a hurry=趕時間; move to the front=往前面走; text them=傳訊息給他們; stand clear of=不要靠近; closing doors=正在關的門; city hall=市政府; the blue line=藍線; a transfer is available to=可以轉搭; because of=因為; something wrong with=…出問題; moving soon=快要開了; anytime soon=短時間內; what happened=怎麼了; not again=又來了; too far to walk=走路太遠; stay on the train=留在車上; let me check=我看看; just in case=以防萬一; a little longer=再久一點; out front=前面、門口; still has seats=還有位子; my seat=我的位子; it says=上面說; give her a seat=讓座給她; let her sit=讓她坐; that was nice of you=你人真好; get up=站起來; go get=去買、去拿; i'll live=死不了、沒關係; good thing=還好; were listening=有在聽; a cab=計程車; get off here=在這裡下車; had my headphones in=戴著耳機; what do we do=我們怎麼辦; let's stay=我們留著吧; so=那、所以; take the subway=搭地鐵; three=三; twenty minutes=二十分鐘
+room=空間; late=晚; phew=呼（鬆一口氣）
+offer=提供、讓; offer her a seat=讓座給她; more room up front=前面比較空; up front=前面; transfer here for=要轉…請在這裡換; headphones on=戴著耳機; how late=晚多久; about twenty minutes behind=大概晚二十分鐘; get moving=開動; a bus=公車; right out front=就在門口; have time to=來得及; on it=馬上去做; i'm back=我回來了; back=回來; stand up=站起來; how many more stops=還有幾站
+quick=快; together=一起
+we'll be=我們會; would be faster=會比較快; moving again=重新開動; again=再; stay together=待在一起; hurry up=快一點; i'll be quick=我很快就好; get food=去買吃的
+instead=改成、而不是
+take the subway instead=改搭地鐵
+stick together=待在一起、不要走散; stick=（stick together＝待在一起）
+eat=吃; later=晚一點
+eat later=晚點再吃
+not really=不太…、沒那麼…; really=真的

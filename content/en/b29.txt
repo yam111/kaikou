@@ -1,0 +1,162 @@
+@no 229
+@title 醫生說什麼
+@sign Walk-in Clinic
+@goal 聽懂醫生的交代：問清楚能不能做、沒好怎麼辦，回家講給室友聽
+@npc 醫生，不用預約的診所，四十幾歲男生，講話溫和，說明很仔細
+@voice in-m
+@tell_who 室友
+@tell_voice us-f
+@scene 診所的看診間，你發燒去看醫生，檢查完了，醫生正在跟你說明
+@persona 你是美國診所的醫生，四十六歲，講話溫和，會一樣一樣說明。先說看起來是感冒、會開藥，再問病人有沒有想問的，交代多休息、多喝水、沒好再回來，最後問處方箋要傳到哪一家藥局。只講一般都會交代的事，不建議吃哪一種藥。病人把你的話重複一次來確認，就說對，或者改正他。病人聽不懂就換短一點的講法。
+
+[骨架]
+= Is it okay to 〇〇? | 問醫生可不可以做某件事 | okay to/all right to
+S Is it okay to <take a shower>? | 可以洗澡嗎？ | 流了一整晚的汗，身上黏黏的，先問醫生。 | ~T11759970
+S Is it okay to <go to work>? | 可以去上班嗎？ | 下午公司要開會，不知道該不該請假。 | ~T12463571
+S Is it okay to <exercise>? | 可以運動嗎？ | 你每天早上都去跑步，不知道這幾天要不要停。 | ~T3428598
+S Is it okay to <drink coffee>? | 可以喝咖啡嗎？ | 你每天早上都要來一杯才會醒，先問醫生。 | ~T11759970
+S Is it okay to <fly home tomorrow>? | 明天可以搭飛機回家嗎？ | 回台灣的票已經買好了，隔天就要走。 | ~T12463571
+S Is it okay to <eat spicy food>? | 可以吃辣的嗎？ | 今晚朋友約了麻辣鍋，你先問醫生。 | ~T11759970
+= What if 〇〇? | 問萬一發生了，要怎麼辦 | what if
+S What if <it doesn't get better>? | 沒好的話怎麼辦？ | 醫生說過幾天就會好，你怕到時候還是一樣。 | ~T9393112
+S What if <the fever comes back>? | 又發燒的話怎麼辦？ | 現在體溫降下來了，怕半夜又燒起來。 | ~T241578
+S What if <it gets worse>? | 變嚴重的話怎麼辦？ | 現在只是有點痛，怕明天連站都站不起來。 | ~T9393112
+S What if <I miss a dose>? | 漏吃一次藥的話怎麼辦？ | 一天要吃三次，你記性不好，怕忘記。 | ~T264958
+S What if <I can't sleep>? | 睡不著的話怎麼辦？ | 你一直咳，怕躺在床上整晚醒著。 | ~T264958
+S What if <I run out of pills>? | 藥吃完了的話怎麼辦？ | 醫生只開三天份，怕不夠。 | ~T264958
+= So I should 〇〇, right? | 把醫生的話講一次，確認有沒有聽對 | should
+S So I should <take it after meals>, right? | 所以要飯後吃，對吧？ | 醫生說明藥的時間，你想確認是不是吃飽再吃。 | ~T3147807
+S So I should <rest for three days>, right? | 所以要休息三天，對吧？ | 醫生叫你這陣子都不要出去玩，你確認一下是幾天。 | ~T3147807
+S So I should <drink a lot of water>, right? | 所以要多喝水，對吧？ | 醫生說要補充水分，你換自己的話再講一次。 | ~T3147807
+S So I should <come back on Friday>, right? | 所以星期五要再來，對吧？ | 醫生說過幾天要再看一次，你確認是哪一天。 | ~T3147807
+S So I should <stay home tomorrow>, right? | 所以明天要待在家，對吧？ | 醫生叫你先不要出去，你確認是不是隔天也一樣。 | ~T3147807
+S So I should <take this to the pharmacy>, right? | 所以要把這個拿去藥局，對吧？ | 櫃台給你一張單子，說可以拿去領藥。 | ~T3147807
+
+[聽]
+L I'm going to write you a prescription. | 我開處方箋給你。 | prescription | ~T266989
+L It's probably just a cold. | 大概只是感冒。 | just a cold | ~T319735
+L Take it easy for a few days. | 這幾天好好休息，不要太累。 | Take it easy | ~T20344
+L Drink plenty of fluids. | 多補充水分。 | fluids | T10573184
+L Try not to overdo it. | 盡量不要太勉強。 | Try not to | -
+L If it's not better by Friday, come back and see me. | 星期五還沒好的話，再回來找我。 | come back | -
+L Which pharmacy should I send it to? | 處方箋要傳到哪一家藥局？ | Which pharmacy | -
+
+[講清楚]
+O 你看完醫生回到家。醫生說只是感冒。藥一天吃三次，飯後吃。要多喝水、好好休息。三天後還沒好的話，要再去一次。室友在擔心你，你把醫生說的講給她聽。
+N Hey, you're back. What did the doctor say? | 嘿，你回來了。醫生怎麼說？ | -
+P He said it's just a cold. | 醫生說只是感冒。 | 只是感冒 | cold | ~T319735
+? So what's wrong? Did he say? | 那是什麼問題？他有說嗎？
+P I have to take this three times a day, after meals. | 這個一天要吃三次，飯後吃。 | 藥一天三次，飯後吃 | three times/meals/meal | ~T8749044
+? How often do you have to take the medicine? | 藥多久要吃一次？
+P I should drink a lot of water and get some rest. | 我要多喝水、好好休息。 | 多喝水、好好休息 | water/rest | ~T261409
+? Did he say anything else? | 他還有說什麼嗎？
+P If it's not better in three days, I have to go back. | 三天後還沒好的話，我要再去一次。 | 三天還沒好，再去一次 | go back/not better/three days | -
+? What if it doesn't get better? | 沒好的話怎麼辦？
+Z I'm glad it's nothing serious. Let me know if you need anything. | 還好不嚴重。需要什麼就跟我說。
+
+[上場]
+O 你發燒去看醫生。檢查完了，醫生要開藥給你，跟你說明回去以後要注意什麼。
+# medicine
+N Well, it looks like a cold. I'm going to write you a prescription. | 看起來是感冒，我開處方箋給你。 | ~T266989
+N It's probably just a cold. I'll give you something for the fever. | 大概只是感冒，我開退燒的藥給你。 | -
+E It's a cold. I'll give you some medicine. | 是感冒，我開藥給你。
+W how 問他這個藥要怎麼吃
+A how | How should I take it? | 這要怎麼吃？ | how/when
+I One pill, three times a day, after meals. | 一次一顆，一天三次，飯後吃。 | 一天三次，飯後吃
+I One pill in the morning and one at night. | 早上一顆，晚上一顆。 | 早晚各一顆
+I Just one pill before bed. | 睡前吃一顆就好。 | 睡前吃一顆
+Q 藥要怎麼吃？
+# can
+N Do you have any questions for me? | 有什麼想問我的嗎？ | ~T3822529
+N Is there anything else you want to ask? | 還有其他想問的嗎？ | -
+E Any questions? | 有問題嗎？
+W work 問可不可以去上班
+W out 問可不可以出門
+W travel 問可不可以出遠門
+A out | Is it okay to go out? | 可以出門嗎？ | go out/outside
+A travel | Is it okay to travel? | 可以出遠門嗎？ | travel/fly/trip
+A work | Is it okay to go to work? | 可以去上班嗎？ | work
+I I'd wait until the fever's gone. | 最好等燒退了再說。 | 等燒退了再說
+I Not today. Maybe tomorrow, if you feel better. | 今天不行。明天有好一點的話，也許可以。 | 今天不行，明天看看
+I Sure, just don't overdo it. | 可以，不要太勉強就好。 | 不勉強就可以
+Q 醫生說可以嗎？
+# rest
+N Get plenty of rest, and drink lots of fluids. | 好好休息，多補充水分。 | ~T10573184
+N I want you to get some rest and drink a lot of water. | 你要好好休息，多喝水。 | ~T6681978
+E Rest a lot, and drink a lot of water. | 多休息、多喝水。
+W water 把「多喝水」講一次，確認有沒有聽對
+W rest 把「多休息」講一次，確認有沒有聽對
+A water | So I should drink a lot of water, right? | 所以要多喝水，對吧？ | water/drink/fluids
+A rest | So I should get a lot of rest, right? | 所以要多休息，對吧？ | rest/sleep/home
+R water | Right. Tea and soup are fine, too. | 對，喝茶、喝湯也可以。
+R rest | Exactly. Take it easy for a few days. | 沒錯，這幾天不要太累。
+# worse
+C 你怕過幾天還是沒好。問醫生那樣的話要怎麼辦。
+A worse | What if it doesn't get better? | 沒好的話怎麼辦？ | what if/get better/not better/get worse
+R worse | If it's not better in three days, come back and see me. | 三天後還沒好的話，再回來找我。
+# pharmacy
+N So, which pharmacy should I send this to? | 那處方箋要傳到哪一家藥局？ | -
+N Which pharmacy would you like to use? | 你想去哪一家藥局拿藥？ | -
+E Which pharmacy do you want? | 你要哪一家藥局？
+W close 傳到最近的那一家就好
+W ask 你不知道有哪些，問他這附近有沒有
+A ask | I'm not sure. Is there one near here? | 我不確定。這附近有嗎？ | near here/nearby/not sure/don't know/around here
+A close | The closest one, please. | 最近的那一家，麻煩你。 | closest/nearest/close
+R ask | Yeah, there's one right across the street. I'll send it there. | 有，對面就有一家，我傳過去。
+R close | Okay, I'll send it to the one across the street. | 好，我傳到對面那一家。
+# note ! <pharmacy
+N Do you need a doctor's note? | 需要請假用的醫生證明嗎？ | ~T10973660
+E Do you need a note for work or school? | 工作或學校請假要用的證明，需要嗎？
+W yes 要，公司請假要用
+W no 不用
+A no | No, I'm good. Thanks. | 不用，謝謝。 | ^no/good/fine
+A yes | Yes, please. I need it for work. | 要，麻煩你。工作要用。 | ^yes/^yeah/please/work/need
+R yes | Sure. You can pick it up at the front desk. | 好，你可以到櫃台拿。
+R no | Okay. Just let us know if you need one later. | 好，之後需要再跟我們說。
+# reaction ! <pharmacy
+N Have you ever had a bad reaction to any medicine? | 有沒有吃藥之後身體不舒服過？ | -
+E Has any medicine ever given you problems? | 有吃了會出問題的藥嗎？
+W no 沒有
+W yes 以前吃止痛藥起過疹子
+A yes | Yeah, I got a rash from a painkiller once. | 有，以前吃止痛藥起過疹子。 | rash/^yes/^yeah/painkiller/once
+A no | No, never. | 沒有，從來沒有。 | ^no/never
+R yes | Oh, okay. Thanks for telling me. | 喔，好，謝謝你跟我說。
+R no | Okay, good. | 好，那就好。
+G yes > which
+# which ?
+N Do you remember which painkiller it was? | 你記得是哪一種止痛藥嗎？ | -
+E What was it called? | 那個藥叫什麼？
+W photo 手機裡有照片，拿給他看
+W no 你不記得藥的名字
+A photo | I have a picture of it on my phone. | 我手機裡有它的照片。 | picture/photo/phone/here
+A no | Sorry, I don't remember the name. | 不好意思，我不記得名字。 | don't/not/forgot/^no
+R photo | Can I take a look? Okay, I won't give you that one. | 我看一下。好，我不會開那一種給你。
+R no | That's okay. Just tell the pharmacist about it, too. | 沒關係，也跟藥師說一聲就好。
+# pills ! <pharmacy
+N Are you okay with swallowing pills? | 你吞藥丸沒問題嗎？ | -
+E Can you swallow pills? | 你能吞藥丸嗎？
+W yes 可以，沒問題
+W no 你吞不太下去，想要用喝的
+A no | Not really. Does it come in liquid form? | 不太行，有藥水的嗎？ | ^not/^no/liquid/can't
+A yes | Yeah, that's fine. | 可以，沒問題。 | ^yes/^yeah/fine/okay/problem
+R no | Sure, I'll give you the liquid version. | 有，我開藥水給你。
+R yes | Okay, great. | 好，太好了。
+Z Take care. I hope you feel better soon. | 保重，希望你早點好起來。
+Z All right, go home and get some sleep. | 好，回家睡個覺吧。
+
+[地雷]
+! Take it easy for a few days. | take it after meals 的 take it 是「吃藥」，take it easy 是「好好休息、不要太累」。只差後面的字，意思差很多。
+! What if it doesn't get better? | 問「萬一…怎麼辦」用 What if 開頭，後面接那件事就好，不用再另外講「怎麼辦」。
+
+[字]
+is it okay to=可以…嗎; take a shower=洗澡; go to work=去上班; exercise=運動; drink coffee=喝咖啡; fly home=搭飛機回家; tomorrow=明天; eat spicy food=吃辣的; travel=旅行、出遠門; what if=…的話怎麼辦; get better=變好; gets worse=變嚴重; fever=發燒; fever's gone=燒退了; comes back=又回來; pill=藥丸; pills=藥丸; can't sleep=睡不著; run out of=用完了
+take it after meals=飯後吃; after meals=飯後; rest=休息; get some rest=休息一下; get plenty of rest=好好休息; get a lot of rest=多休息; for three days=三天; drink a lot of water=多喝水; drink lots of=多喝; drink plenty of=多喝; a lot=很多; come back=回來; friday=星期五; stay home=待在家; pharmacy=藥局
+write you a prescription=開處方箋給你; probably=大概; just a cold=只是感冒; a cold=感冒; take it easy=好好休息、不要太累; for a few days=這幾天; fluids=水分（水、茶、湯都算）; try not to=盡量不要; overdo it=太勉強; not better=沒有好一點; see me=來找我; send it to=傳到; send this to=傳到; send it there=傳過去
+you're back=你回來了; doctor=醫生; he said=他說; have to=得、必須; take this=吃這個（藥）; three times a day=一天三次; medicine=藥; in three days=三天後; go back=再去一次; what's wrong=怎麼了、什麼問題; else=別的; glad=很高興; nothing serious=不嚴重; let me know=跟我說; let us know=跟我們說; looks like=看起來是; give you=給你; for the fever=退燒用的; how should i take it=這要怎麼吃; in the morning=早上; at night=晚上; before bed=睡前
+questions=問題; ask=問; wait=等; today=今天; maybe=也許; feel better=覺得好一點、好起來; tea=茶; soup=湯; fine=可以、沒問題; exactly=沒錯; want you to=要你; use=用; not sure=不確定; near here=這附近; closest=最近的; across the street=對面; doctor's note=診斷證明; note=證明單; for work=工作用的; for work or school=工作或上課用的; i'm good=我不用; pick it up=去拿; front desk=櫃台; later=之後
+ever=曾經; bad reaction=（吃藥後）不舒服的反應; once=一次; never=從來沒有; telling me=告訴我; okay with=可以接受…; swallowing=吞; swallow=吞; not really=不太行; take care=保重; hope=希望; soon=快點; all right=好; go home=回家; get some sleep=去睡一下
+got a rash=起疹子
+miss a dose=漏吃一次藥; how often=多久一次; name=名字; painkiller=止痛藥; liquid form=藥水
+given you problems=讓你出問題; remember=記得; was it called=叫什麼名字; pharmacist=藥師; picture=照片; on my phone=在我手機裡; liquid version=藥水
+take a look=看一下
+go out=出門

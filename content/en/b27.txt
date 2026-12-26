@@ -1,0 +1,134 @@
+@no 227
+@title 預約看診
+@sign Clinic
+@goal 打一通電話約好看醫生：講清楚哪裡不舒服、什麼時候開始、想什麼時候去，再聽懂幾點去、要帶什麼
+@npc 櫃台，飯店附近的診所，三十幾歲女生，親切，講話清楚
+@voice us-f
+@scene 早上十點，你在飯店房間裡，打電話到附近的診所
+@persona 你是美國一家小診所的櫃台，三十四歲，親切，講話清楚。有人打來約看診，你會先問怎麼了、什麼時候開始、有沒有來過，再約時間，說要帶什麼。發燒的人會請他戴口罩、從側門進來。不說是什麼病，也不教人吃什麼藥，那些等醫生看。對方沒聽懂，就換短一點的講法。
+
+[骨架]
+= Can I see a doctor 〇〇? | 問能不能看醫生 | see a doctor
+S Can I see a doctor <today>? | 我今天可以看醫生嗎？ | 早上起來全身不舒服，想今天就去。 | ~T6057739
+S Can I see a doctor <this afternoon>? | 我今天下午可以看醫生嗎？ | 早上要退房，中午過後才有空。 | ~T6057739
+S Can I see a doctor <without an appointment>? | 沒預約也可以看醫生嗎？ | 臨時不舒服，來不及先約時間。 | ~T6057739
+S Can I see a doctor <right away>? | 我可以馬上看醫生嗎？ | 你全身起疹子，癢到受不了，不想等。 | ~T6057739
+S Can I see a doctor <tomorrow morning>? | 我明天早上可以看醫生嗎？ | 明天下午要搭飛機，只有上午有空。 | ~T6057739
+S Can I see a doctor <who speaks Chinese>? | 我可以看會講中文的醫生嗎？ | 你怕用外語講不清楚哪裡不舒服。 | ~T6057739
+= I have 〇〇. / I don't have 〇〇. | 說你有什麼、沒有什麼 | i have/i don't have
+S I have <a fever>. | 我發燒了。 | 你量了體溫，三十八度五。 | T282102
+S I have <a sore throat>. | 我喉嚨痛。 | 你吞口水都很不舒服。 | T417891
+S I have <travel insurance>. | 我有旅遊險。 | 櫃台問你費用要怎麼付。 | ~T2245889
+S I don't have <an appointment>. | 我沒有預約。 | 你直接走進診所，櫃台問你約幾點。 | T2276031
+S I don't have <a thermometer>. | 我沒有體溫計。 | 櫃台請你先量一下，飯店房間裡找不到。 | T10180783
+S I don't have <my passport with me>. | 我身上沒帶護照。 | 櫃台要看證件，你放在飯店了。 | T3618718
+= Do you take 〇〇? | 問那裡收不收 | do you take
+S Do you take <walk-ins>? | 沒預約可以直接過去嗎？ | 你就在診所附近，想直接走進去。 | ~T3825866
+S Do you take <new patients>? | 你們收第一次來的病人嗎？ | 你從來沒去過那家診所，先問一聲。 | ~T3825866
+S Do you take <this insurance>? | 你們收這個保險嗎？ | 你站在診所櫃台，把保險卡拿給他看。 | ~T3825866
+S Do you take <credit cards>? | 可以刷卡嗎？ | 你身上沒多少現金，先問怎麼付錢。 | T3825866
+S Do you take <cash>? | 你們收現金嗎？ | 你沒帶卡，錢包裡只有鈔票。 | ~T3825866
+S Do you take <travel insurance>? | 你們收旅遊險嗎？ | 出國前買了保險，你想先問能不能用。 | ~T3825866
+
+[聽]
+L What seems to be the problem? | 怎麼了嗎？ | the problem | -
+L Have you been here before? | 您來過我們這裡嗎？ | been here before | -
+L What's your date of birth? | 您的出生年月日是？ | date of birth | -
+L Can you spell your last name? | 您的姓怎麼拼？ | spell | -
+L Bring a photo ID and your insurance card. | 請帶有照片的證件和保險卡。 | photo ID | W:brownhealth.org
+L Please get here fifteen minutes early. | 請提早十五分鐘到。 | fifteen minutes early | -
+L We're open until eight tonight. | 我們今天晚上開到八點。 | until eight | -
+
+[講清楚]
+O 你從昨天開始發燒，喉嚨也痛。你想今天下午去看醫生，你是第一次去那家診所。打電話過去，一次講清楚。
+N Good morning, Downtown Clinic. How can I help you? | 早安，這裡是市區診所，有什麼需要幫忙的嗎？ | -
+P I've had a fever since yesterday. | 我從昨天開始發燒。 | 從昨天開始發燒 | fever/temperature | ~T2673673
+? Do you have a fever? | 您有發燒嗎？
+P My throat hurts, too. | 我喉嚨也痛。 | 喉嚨也痛 | throat | ~T3256233
+? Anything else bothering you? | 還有哪裡不舒服嗎？
+P I'm a new patient. | 我是第一次去的病人。 | 第一次去那家診所 | new/first/never | -
+? Have you been here before? | 您來過我們這裡嗎？
+P I'd like to see a doctor this afternoon. | 我今天下午想看醫生。 | 今天下午想去 | afternoon | ~T6057739
+? When would you like to come in? | 您想什麼時候過來？
+Z Okay, let me see what we have this afternoon. | 好的，我看看今天下午還有沒有時間。
+
+[上場]
+O 早上十點，你在飯店打電話到附近的診所。你從昨天晚上開始發燒，喉嚨也痛。你是第一次去，想今天下午去看醫生。
+# what
+N Good morning, Downtown Clinic. How can I help you? | 早安，這裡是市區診所，有什麼需要幫忙的嗎？ | -
+N Thanks for calling Downtown Clinic. How can I help you? | 謝謝您打來市區診所，有什麼需要幫忙的嗎？ | -
+E Do you need to see a doctor? | 您要看醫生嗎？
+W fever 跟她說你發燒，問可不可以看醫生
+A fever | I have a fever. Can I see a doctor? | 我發燒了，可以看醫生嗎？ | fever/temperature/sick/throat
+A other | Can I see a doctor today? | 我今天可以看醫生嗎？ | doctor/appointment/today/^yes/^yeah
+R fever | Oh no, I'm sorry to hear that. | 哎呀，那一定很不舒服。
+G other > sick
+# sick ?
+N Sure. What's going on? | 好的，怎麼了嗎？ | -
+E What's wrong? | 怎麼了？
+W fever 跟她說你發燒，喉嚨也痛
+A fever | I have a fever and a sore throat. | 我發燒，喉嚨也痛。 | fever/temperature/throat/sick
+R fever | Oh no, I'm sorry to hear that. | 哎呀，那一定很不舒服。
+# since s
+N When did it start? | 是什麼時候開始的？ | -
+N How long have you had it? | 這樣多久了？ | -
+E Today? Or yesterday? | 今天開始的？還是昨天？
+W night 昨天晚上開始的
+A night | It started last night. | 昨天晚上開始的。 | last night/yesterday
+R night | Last night, okay. | 昨天晚上，好的。
+# first s
+N Have you been here before? | 您來過我們這裡嗎？ | -
+N Are you a new patient? | 您是第一次來的病人嗎？ | -
+E Is this your first time? | 這是第一次嗎？
+W new 你第一次去，問他們收不收新病人
+A new | It's my first time. Do you take new patients? | 我是第一次去，你們收新病人嗎？ | first time/new/first/never
+R new | Yes, we do. No problem. | 收的，沒問題。
+# when s
+N When would you like to come in? | 您想什麼時候過來？ | -
+N Would you like to come in today, or tomorrow? | 您要今天來，還是明天？ | -
+E Today? Tomorrow? | 今天？明天？
+W pm 問她今天下午能不能看醫生
+A pm | Can I see a doctor this afternoon? | 我今天下午可以看醫生嗎？ | afternoon
+R pm | This afternoon? Sure, we can do that. | 今天下午？可以，沒問題。
+# time
+C 問她你應該幾點到。
+A ask | What time should I come? | 我應該幾點去？ | what time/when
+I We have an opening at three fifteen. | 三點十五分有空。 | 三點十五分
+I Come at two, and we'll fit you in. | 兩點過來，我們會幫您排進去。 | 兩點
+I Any time before five. You might have to wait, though. | 五點以前都可以，不過可能要等。 | 五點以前都可以，可能要等
+Q 幾點去？
+# bring
+C 問她要帶什麼去。
+A ask | What should I bring? | 我要帶什麼去？ | bring/need
+I Just a photo ID and your insurance card. | 只要有照片的證件，還有保險卡。 | 有照片的證件和保險卡
+I Your passport and a credit card, please. | 請帶護照和信用卡。 | 護照和信用卡
+I A photo ID, and any medicine you're taking. | 有照片的證件，還有現在在吃的藥。 | 有照片的證件和正在吃的藥
+Q 要帶什麼去？
+# temp ! >since
+N Have you taken your temperature? | 您量過體溫了嗎？ | -
+E What's your temperature? | 體溫幾度？
+W temp 剛剛量了，攝氏三十八度五
+W none 你沒有體溫計
+A none | I don't have a thermometer. | 我沒有體溫計。 | thermometer/^no/don't have
+A temp | Yes, it's thirty-eight point five. | 有，三十八度五。 | thirty eight/thirty-eight/38
+R none | That's okay. We'll take it here. | 沒關係，到了我們幫您量。
+R temp | So about a hundred and one in Fahrenheit. Got it. | 換成華氏大概一百零一度，知道了。
+# mask ! >time
+N Could you wear a mask and use the side door? | 可以請您戴口罩，從側門進來嗎？ | -
+E Wear a mask and use the side door. Okay? | 戴口罩，走側門，可以嗎？
+W yes 好，沒問題
+W none 你沒有口罩
+A none | I don't have a mask. | 我沒有口罩。 | don't have/^no
+A yes | Sure, no problem. | 好，沒問題。 | ^sure/^yes/^yeah/^okay/problem
+R none | That's okay. We have some by the door. | 沒關係，門邊有放一些。
+R yes | Thank you. Just ring the bell. | 謝謝您，到了按門鈴就好。
+Z Okay, see you then. Feel better! | 好，到時候見，祝您早點好起來！
+
+[地雷]
+! I have a fever. | 發燒說 have a fever。說 I'm hot，對方會以為你覺得很熱。
+! What time should I come? | 問對方「我幾點過去」，英文站在對方那邊說 come。用 go 多半也聽得懂，只是 come 最自然。
+
+[字]
+doctor=醫生; today=今天; afternoon=下午; appointment=預約; away=（right away＝馬上）; tomorrow=明天; morning=早上; chinese=中文; fever=發燒; sore=痛的; throat=喉嚨; travel=旅行（travel insurance＝旅遊險）; insurance=保險; passport=護照; new=新的; credit=（credit card＝信用卡）; cards=卡; cash=現金; problem=問題; spell=拼出字母; last=（last name＝姓、last night＝昨晚）; name=名字; bring=帶; photo=照片; id=證件; card=卡; fifteen=十五; minutes=分鐘; early=早、提早; open=有營業; tonight=今晚; help=幫忙; else=別的; let=讓; since=從…（到現在）; yesterday=昨天; hurts=痛; first=第一（first time＝第一次）; time=時間、次; calling=打電話來; going=（What's going on?＝怎麼了）; wrong=（What's wrong?＝怎麼了）; hear=聽到; start=開始; night=晚上; started=開始了; patient=病人; opening=空的時段; fit=（fit you in＝把您排進去）; wait=等; though=不過; medicine=藥; taking=在吃（藥）; taken=量過（體溫）; hundred=百; got=（Got it＝知道了）; thirty-eight=三十八; wear=穿; mask=口罩; use=用、走（門）; side=旁邊的（side door＝側門）; door=門; ring=按（門鈴）; feel=（Feel better!＝早點好起來）; better=（Feel better!＝早點好起來）
+speaks=會講; thermometer=體溫計; walk-ins=沒預約、直接來的客人; patients=病人; seems=看起來、好像; date=日期（date of birth＝出生年月日）; birth=出生; clinic=診所; bothering=讓…不舒服; temperature=體溫; fahrenheit=華氏; point=點（小數點）; bell=門鈴
+downtown=市中心

@@ -1,0 +1,147 @@
+@no 230
+@title 藥怎麼吃
+@sign Rx Pick-Up
+@goal 領藥的時候，把自己的狀況講清楚，再問清楚藥要怎麼吃
+@npc 藥師，連鎖藥局的領藥櫃台，三十幾歲女生，講話很快但是有耐心
+@voice us-f2
+@scene 你看完醫生，到藥局的領藥櫃台拿藥，藥師找到你的藥，要跟你說明
+@persona 你是美國連鎖藥局的藥師，三十三歲女生，講話快但是有耐心。給藥之前先問有沒有在吃別的藥、有沒有過敏、等一下開不開車、胃好不好，再說明一天吃幾次、什麼時候吃，最後問還有沒有問題。只照處方箋說明，不建議吃哪一種藥；要不要停藥，就請他先問醫生。
+
+[骨架]
+= Can I take this with 〇〇? | 問這個藥能不能跟別的東西一起吃 | take this with/take it with
+S Can I take this with <my allergy pills>? | 可以跟我抗過敏的藥一起吃嗎？ | 春天你天天打噴嚏、流鼻水，本來就在吃另一種。 | ~T9805261
+S Can I take this with <painkillers>? | 可以跟止痛藥一起吃嗎？ | 你頭痛的時候會自己吃一顆，先問清楚。 | ~T9805261
+S Can I take this with <vitamins>? | 可以跟維他命一起吃嗎？ | 你每天早上都會吃好幾顆保健食品。 | ~T9805261
+S Can I take this with <coffee>? | 可以配咖啡吃嗎？ | 你手邊沒有開水，只有早上買的飲料。 | ~T9805261
+S Can I take this with <milk>? | 可以配牛奶吃嗎？ | 你怕藥太苦，想配早餐的飲料一起吞。 | ~T9805261
+S Can I take this with <cold medicine>? | 可以跟感冒藥一起吃嗎？ | 你鼻塞、喉嚨痛，早上自己先買了一盒來吃。 | ~T9805261
+= Can I stop taking it 〇〇? | 問什麼情況可以不用再吃 | stop taking
+S Can I stop taking it <when I feel better>? | 好一點的時候，可以不吃了嗎？ | 醫生開了七天份，你覺得可能兩三天就沒事了。 | ~T10046708
+S Can I stop taking it <when the fever's gone>? | 燒退了之後，可以不吃了嗎？ | 現在額頭還很燙，不知道降下來以後要不要繼續。 | ~T10046708
+S Can I stop taking it <if my cough goes away>? | 不咳了的話，可以不吃了嗎？ | 你喉嚨癢了一個禮拜，想知道好了還要不要繼續。 | ~T10046708
+S Can I stop taking it <if it makes me dizzy>? | 吃了頭暈的話，可以不吃了嗎？ | 你怕吃了站不穩，先問清楚。 | ~T10046708
+S Can I stop taking it <if I get a rash>? | 起疹子的話，可以不吃了嗎？ | 你的皮膚很敏感，怕吃了身上癢。 | ~T10046708
+S Can I stop taking it <after three days>? | 三天之後，可以不吃了嗎？ | 藥有一大包，你不想吃那麼久。 | ~T10046708
+= Will it make me 〇〇? | 問吃了會怎麼樣；問身體哪裡會痛，就說 make my 〇〇 hurt | make me/make my
+S Will it make me <sleepy>? | 吃了會想睡嗎？ | 你下午還要開會，怕打瞌睡。 | ~T6917099
+S Will it make me <dizzy>? | 吃了會頭暈嗎？ | 你等一下要爬樓梯搬東西，怕站不穩。 | ~T6917099
+S Will it make me <thirsty>? | 吃了會口渴嗎？ | 你以前吃過一種藥，整天一直想喝水。 | ~T7791050
+S Will it make me <throw up>? | 吃了會吐嗎？ | 你坐船都會暈，吃藥也很容易反胃。 | ~T6994556
+S Will it make me <gain weight>? | 吃了會變胖嗎？ | 你聽說有的藥會讓人一直想吃東西。 | -
+S Will it make my <stomach> hurt? | 吃了胃會痛嗎？ | 你的腸胃一向不好，怕吃了難受。 | ~T12907586
+
+[聽]
+L Can I get your date of birth? | 可以跟我說你的出生年月日嗎？ | date of birth | -
+L Take one tablet twice a day, with food. | 一天兩次，一次一顆，配東西吃。 | twice a day | ~T6576935
+L If you miss a dose, don't take two at once. | 漏吃一次的話，不要一次吃兩次的份。 | two at once | W:medlineplus.gov
+L Be careful driving until you know how it affects you. | 還不知道吃了會怎樣之前，開車要小心。 | Be careful driving | -
+L The generic is a lot cheaper. | 學名藥便宜很多。 | generic | ~T8657070
+L Your insurance doesn't cover this one. | 你的保險不給付這個。 | insurance | -
+L Call us if you have any questions. | 有問題就打電話給我們。 | Call us | -
+
+[講清楚]
+O 你看完醫生，去藥局拿藥。你每天都在吃抗過敏的藥。以前吃頭痛藥，身上起過疹子。等一下你要開車回家。還有，空腹吃藥的話胃會不舒服。這些都要先告訴藥師。
+N Before I give you this, is there anything I should know? | 給你藥之前，有什麼我該先知道的嗎？ | ~T1657657
+P I take allergy pills. Can I take this with them? | 我平常在吃抗過敏的藥，可以跟這個一起吃嗎？ | 平常在吃抗過敏的藥 | allergy | ~T9805261
+? Are you taking any other medications? | 你有在吃別的藥嗎？
+P Some headache medicine gave me a rash once. | 以前吃頭痛藥，起過一次疹子。 | 吃頭痛藥起過疹子 | rash/headache/hives | ~T4917374
+? Have you ever had a bad reaction to any medicine? | 有沒有吃藥之後不舒服過？
+P I'm driving home after this. Will it make me sleepy? | 我等一下要開車回家，吃了會想睡嗎？ | 等一下要開車 | drive/driving | ~T13008423
+? Are you driving today? | 你今天會開車嗎？
+P Pills upset my stomach if I haven't eaten. | 空腹吃藥的話，我胃會不舒服。 | 空腹吃藥胃會不舒服 | stomach/haven't eaten | ~T8533213
+? Does medicine ever upset your stomach? | 你吃藥的時候，胃會不舒服嗎？
+Z Good to know, thanks. Let me go over all of that with you. | 知道了，謝謝。這些我一樣一樣跟你說明。
+
+[上場]
+O 你看完醫生，去藥局拿藥。你每天都在吃抗過敏的藥，以前吃頭痛藥起過疹子，等一下要開車回家，空腹吃藥胃會不舒服。輪到你了。
+# other s
+N Hi there. Are you taking any other medications? | 你好，你有在吃別的藥嗎？ | ~T4014532
+N Hi there. Do you take any other medicine every day? | 你好，你每天還有在吃別的藥嗎？ | -
+E Do you take any other medicine? | 你有吃別的藥嗎？
+W allergy 你每天都在吃抗過敏的藥
+A allergy | Yeah, I take allergy pills every day. | 有，我每天都在吃抗過敏的藥。 | allergy pill/allergy medicine/allergy
+R allergy | Allergy pills, okay. Let me check that for you. | 抗過敏的藥，好，我幫你確認一下。
+# reaction s
+N Have you ever had a bad reaction to any medicine? | 有沒有吃藥之後不舒服過？ | -
+N Are you allergic to any medications? | 你有對什麼藥過敏嗎？ | T4014533
+E Any bad reactions to medicine before? | 以前吃藥有不舒服過嗎？
+W rash 以前吃頭痛藥，身上起過疹子
+A rash | Yeah, some headache medicine gave me a rash once. | 有，以前吃頭痛藥起過疹子。 | rash/headache/hives
+R rash | Okay, thanks. I'll make a note of that. | 好，謝謝，我把這個記下來。
+# drive s
+N Are you driving today? | 你今天會開車嗎？ | ~T11788265
+N Did you drive here today? | 你今天是開車來的嗎？ | ~T8117969
+E Will you be driving? | 你等一下會開車嗎？
+W home 等一下要開車回家
+A home | Yeah, I'm driving home after this. | 會，我等一下要開車回家。 | drive/driving/drove
+R home | Then please wait until you're home to take it. | 那請你到家之後再吃。
+# stomach s
+N Does medicine ever upset your stomach? | 你吃藥的時候，胃會不舒服嗎？ | ~T8533213
+N Do pills ever bother your stomach? | 你吃藥胃會不舒服嗎？ | -
+E Do pills hurt your stomach? | 吃藥胃會痛嗎？
+W empty 空腹吃藥的話，胃會不舒服
+A empty | Yeah, pills upset my stomach if I haven't eaten. | 會，空腹吃藥的話我胃會不舒服。 | stomach/haven't eaten/belly
+R empty | Okay, then make sure you eat something first. | 好，那一定要先吃點東西。
+# how
+C 藥師把藥拿給你了。問她這個藥要怎麼吃。
+A ask | How should I take this? | 這個要怎麼吃？ | how/when
+I Take one with breakfast and one with dinner. | 早餐吃一顆，晚餐吃一顆。 | 早餐、晚餐各一顆
+I Take two tablets three times a day, right after meals. | 一天三次，一次兩顆，吃飽馬上吃。 | 一天三次，飯後兩顆
+I Just one tablet a day, after dinner. | 一天一顆就好，晚餐之後吃。 | 一天一顆，晚餐後
+Q 藥要怎麼吃？
+# ask
+N Do you have any questions about your medicine? | 關於你的藥，有什麼問題嗎？ | ~T3822529
+N Is there anything you want to ask me? | 有什麼想問我的嗎？ | -
+E Any questions? | 有問題嗎？
+W together 問她能不能跟抗過敏的藥一起吃
+W stop 問她好一點的時候，可不可以不吃了
+W dizzy 問她吃了會不會頭暈
+A together | Can I take this with my allergy pills? | 可以跟我抗過敏的藥一起吃嗎？ | with my/together/allergy
+A stop | Can I stop taking it when I feel better? | 好一點的時候，可以不吃了嗎？ | stop/better
+A dizzy | Will it make me dizzy? | 吃了會頭暈嗎？ | dizzy
+R together | Yeah, I checked. It's fine to take them together. | 可以，我查過了，一起吃沒問題。
+R stop | Even if you feel better, ask your doctor before you stop. | 就算好一點了，停藥之前也要先問醫生。
+R dizzy | It might. If it does, sit down and rest. | 有可能。會頭暈的話，就坐下來休息。
+# generic ! <how
+N Is the generic okay? It's the same medicine, just cheaper. | 學名藥可以嗎？一樣的藥，只是比較便宜。 | -
+E This one's cheaper, but it works the same. Is that okay? | 這個比較便宜，效果一樣，可以嗎？
+W yes 可以，便宜的那種就好
+W no 不要，你想要原廠的那種
+A no | I'd rather have the brand name, please. | 我比較想要原廠的，麻煩你。 | brand/^no/rather/don't
+A yes | Sure, the generic is fine. | 好，學名藥就可以。 | ^yes/^yeah/^sure/fine/generic/okay/cheaper
+R yes | Great. That'll save you some money. | 好，這樣你可以省一點錢。
+R no | No problem. It costs a little more, though. | 沒問題，不過會貴一點。
+# birthday ! <how
+N Can I get your date of birth? | 可以跟我說你的出生年月日嗎？ | -
+E When were you born? | 你是什麼時候出生的？
+W may 你是 1995 年 5 月 3 號出生的
+A may | May third, nineteen ninety-five. | 1995 年 5 月 3 號。 | may/third/ninety/3rd/1995
+R may | Thanks. I just need to make sure it's yours. | 謝謝，我只是要確認這是你的藥。
+# bag ! >ask
+N Do you want a bag for that? | 要袋子裝嗎？ | T13796332
+E Need a bag? | 要袋子嗎？
+W no 不用，你直接拿走就好
+W yes 要，跟她要一個
+A no | No, I'm good. Thanks. | 不用，謝謝。 | ^no/good/fine
+A yes | Yes, please. | 要，麻煩你。 | ^yes/^yeah/^sure/please
+R no | Okay. It's pretty small anyway. | 好，反正也不大。
+R yes | Sure. The instructions are in the bag, too. | 好，說明書也放在袋子裡。
+Z Take care, and call us if you have any questions. | 保重，有問題就打電話給我們。
+Z You're all set. Feel better soon! | 這樣就好了，祝你早點好起來！
+
+[地雷]
+! Can I stop taking it when I feel better? | stop 後面接 taking，是「不再吃了」；說成 stop to take it，會變成「停下來去吃藥」。要不要停藥，不確定就問醫生或藥師，不要自己停。
+! Is the generic okay? | generic 是學名藥，有效成分跟原廠藥一樣，通常比較便宜；原廠藥叫 brand name。聽到這句，就是在問你可不可以用學名藥。
+
+[字]
+take this with=跟…一起吃; my allergy pills=我過敏的藥; allergy pills=過敏的藥; vitamins=維他命; coffee=咖啡; milk=牛奶
+stop taking it=不再吃了; feel better=覺得好一點、好起來; fever's gone=燒退了; my cough=我的咳嗽; goes away=不見了、好了; get a rash=起疹子; gave me a rash=害我起疹子; after three days=三天之後
+will it make me=會讓我…嗎; sleepy=想睡; dizzy=頭暈; thirsty=口渴; gain weight=變胖; pills=藥丸; make my stomach hurt=讓我胃痛; hurt your stomach=讓你胃痛; haven't eaten=還沒吃東西
+date of birth=出生年月日; one tablet=一顆; two tablets=兩顆; twice a day=一天兩次; three times a day=一天三次; tablet a day=一天一顆; with food=配東西吃; miss a dose=漏吃一次; at once=同時、一次; be careful=小心; driving=開車; affects you=對你有什麼影響; generic=學名藥（成分一樣，比較便宜）; a lot cheaper=便宜很多; cheaper=比較便宜; insurance=保險; cover=給付; call us=打電話給我們; questions=問題
+give you=給你; should know=應該知道; every day=每天; other medications=別的藥; any medications=任何藥; medicine=藥; headache medicine=頭痛藥; once=一次; ever=曾經; bad reactions=（吃藥後）不舒服的反應; driving home=開車回家; after this=等一下、這個之後; today=今天; upset your stomach=讓你胃不舒服
+allergic to=對…過敏; make a note of that=把這個記下來; before=之前、以前; drive here=開車來這裡; you're home=你到家; wait=等; bother your stomach=讓你胃不舒服; make sure=一定要、確認; eat something=吃點東西; first=先; with breakfast=配早餐; with dinner=配晚餐; after dinner=晚餐後; after meals=飯後
+ask=問; checked=確認過了; fine=沒問題; together=一起; even if=就算; doctor=醫生; sit down=坐下; rest=休息; same medicine=一樣的藥; this one's=這個是; works the same=效果一樣; is that okay=這樣可以嗎; i'd rather have=我比較想要; brand name=有牌子的（原廠）; save you some money=幫你省一點錢; no problem=沒問題; costs a little more=貴一點; though=不過
+were you born=你出生的; may third=五月三號; nineteen ninety-five=一九九五年; bag=袋子; i'm good=我不用; instructions=說明書; take care=保重; all set=都好了; soon=快點
+taking=在吃（藥）; other=別的; stop=停掉、不再吃
+painkillers=止痛藥; cold medicine=感冒藥; makes me dizzy=讓我頭暈; throw up=吐; let me go over=我來說明; let me check that=我確認一下; upset my stomach=讓我胃不舒服; good to know=知道了、這樣很好; had a bad reaction=有過不舒服的反應; with you=跟你
+pretty small=滿小的; anyway=反正

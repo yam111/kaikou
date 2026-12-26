@@ -1,0 +1,154 @@
+@no 228
+@title 哪裡痛、多久了
+@sign Exam Room 3
+@goal 跟醫生講清楚哪裡痛：怎麼開始的、什麼時候最痛、有沒有好一點
+@npc 醫生，不用預約的診所，三十幾歲女生，講話輕鬆、問得很快
+@voice us-f
+@scene 診所的看診間，你坐在診療床邊，腰很痛，護理師量完血壓出去了，醫生走進來
+@persona 你是美國診所的醫生，三十六歲，講話輕鬆、會開小玩笑，可是問得很仔細。會照順序問哪裡痛、什麼時候開始、什麼動作最痛、有沒有吃藥、從一分到十分有多痛，再請病人趴下來按一按。只交代不要搬重物、貼布一天換一次、沒好再回來這種一般的事，不下診斷。病人聽不懂就換短一點的講法。
+
+[骨架]
+= It hurts when I 〇〇. | 講做什麼動作的時候會痛 | hurts when
+S It hurts when I <bend over>. | 我一彎腰就痛。 | 想綁鞋帶，腰卻彎不下去。 | ~T11586408
+S It hurts when I <walk>. | 走路會痛。 | 扭到腳，坐著沒事，一踩到地上就不行。 | ~T11586408
+S It hurts when I <breathe in>. | 吸氣會痛。 | 撞到胸口之後，深呼吸就不舒服。 | ~T11586408
+S It hurts when I <swallow>. | 吞東西會痛。 | 喉嚨很不舒服，連喝水都難受。 | ~T268673
+S It hurts when I <touch it>. | 碰到就會痛。 | 手臂腫了一塊，連衣服磨到都受不了。 | T10696123
+S It hurts when I <lift my arm>. | 手舉起來會痛。 | 肩膀拉傷，穿衣服、拿高的地方的東西都沒辦法。 | ~T11586408
+S It hurts when I <bite down>. | 咬下去會痛。 | 看牙醫，這幾天吃飯都只敢用另一邊。 | ~T9331018
+= It started 〇〇. | 講從什麼時候、做了什麼之後開始的 | started
+S It started <two days ago>. | 兩天前開始的。 | 醫生問多久了，今天是第三天。 | ~T3822054
+S It started <last night>. | 昨天晚上開始的。 | 醫生問什麼時候開始的，睡前突然就不對勁了。 | ~T3822054
+S It started <this morning>. | 今天早上開始的。 | 醫生問什麼時候開始的，昨天還好好的，一起床就這樣。 | ~T3822054
+S It started <after I lifted a suitcase>. | 搬了行李箱之後開始的。 | 醫生問怎麼開始的，你把大箱子扛上樓以後就這樣。 | -
+S It started <when I fell>. | 跌倒的時候開始的。 | 醫生問怎麼開始的，你下樓踩空，摔了一跤。 | -
+S It started <after dinner>. | 吃完晚餐之後開始的。 | 今晚的海鮮大餐之後肚子就不對勁，朋友問你什麼時候開始的。 | -
+= It's 〇〇. | 講現在怎麼樣、有多痛 | better/worse/pain/bad/swollen/six
+S It's <getting better>. | 慢慢變好了。 | 休息了兩天，沒有第一天那麼難受。 | T3735630
+S It's <getting worse>. | 越來越嚴重。 | 第一天還好，現在連站都站不直。 | T3518514
+S It's <a sharp pain>. | 是很尖銳的刺痛。 | 醫生問你是怎麼個痛法，像被針用力戳到一樣。 | ~T8511715
+S It's <not that bad>. | 沒有那麼嚴重。 | 護理師要推輪椅來，你覺得還好，可以自己走。 | T1557059
+S It's <a little swollen>. | 有一點腫。 | 扭到的腳踝比另一隻大了一圈，指給醫生看。 | ~T6585292
+S It's <worse in the morning>. | 早上比較嚴重。 | 剛起床的時候最難受，下午就好一點。 | -
+S It's <about a six>. | 大概六分。 | 醫生說十分是最痛，問你現在幾分，你覺得比一半多一點。 | -
+
+[聽]
+L What makes it worse? | 做什麼會更痛？ | makes it worse | -
+L On a scale of one to ten, how bad is the pain? | 從一分到十分，有多痛？ | scale of one to ten | ~T3412970
+L Go ahead and lie on your stomach for me. | 來，幫我趴下來。 | lie on your stomach | ~T895802
+L Tell me if this hurts. | 這樣會痛就跟我說。 | if this hurts | -
+L No heavy lifting for a few days. | 這幾天不要搬重的東西。 | No heavy lifting | -
+L Change the patch once a day. | 貼布一天換一次。 | once a day | -
+L If it still hurts in a week, come back and see us. | 一個禮拜後還痛的話，再回來找我們。 | come back | -
+
+[講清楚]
+O 兩天前你搬了一個行李箱，之後腰就開始痛。彎腰的時候最痛。吃了止痛藥，有好一點。後天要搭飛機，你有點擔心。護理師已經跟醫生說你腰痛了，把事情講給醫生聽。
+N Hi there. So I hear your back's been hurting. What happened? | 你好，聽說你的腰在痛，怎麼了？ | -
+P It started two days ago, after I lifted a suitcase. | 兩天前搬了行李箱之後開始的。 | 兩天前搬行李之後開始 | two days ago/suitcase/lifted | ~T3822054
+? When did it start? | 什麼時候開始的？
+P It hurts the most when I bend over. | 彎腰的時候最痛。 | 彎腰的時候最痛 | bend/bending | ~T11586408
+? What makes it worse? | 做什麼會更痛？
+P I took some pain medicine, and it's a little better. | 我吃了止痛藥，有好一點。 | 吃了止痛藥，好一點 | medicine/better/painkiller/pill | ~T7113928
+? Have you taken anything for it? | 有吃什麼藥嗎？
+P I'm flying the day after tomorrow, so I'm a little worried. | 我後天要搭飛機，所以有點擔心。 | 後天搭飛機，有點擔心 | flying/fly/flight/plane/worried | ~T10564232
+? Is there anything you're worried about? | 有什麼擔心的事嗎？
+Z Okay, thanks. Let me take a look. | 好，謝謝。我看一下。
+
+[上場]
+O 你坐在診療床邊，腰很痛。兩天前搬了一個行李箱之後就這樣，彎腰的時候最痛，吃了止痛藥有好一點。後天要搭飛機回台灣。
+# where
+N Hi there. So, what brings you in today? | 你好，今天哪裡不舒服？ | ~T11787848
+N Hi. So, what's going on today? | 你好，今天是怎麼了？ | -
+E Where does it hurt? | 哪裡痛？
+W back 腰很痛
+A back | My lower back hurts. | 我腰痛。 | back
+R back | Ouch. Back pain is no fun. | 唉唷，腰痛很難受。
+# since s
+N How long has it been hurting? | 痛多久了？ | -
+N So how long has this been going on? | 這樣多久了？ | -
+E When did it start? | 什麼時候開始的？
+W lift 兩天前搬了行李箱之後
+A lift | It started two days ago, after I lifted a suitcase. | 兩天前搬了行李箱之後開始的。 | two days/suitcase/lifted
+R lift | Ah, a suitcase. That'll do it. | 啊，搬行李箱，難怪。
+# worst s
+N When does it hurt the most? | 什麼時候最痛？ | -
+N What makes it worse? | 做什麼會更痛？ | -
+E When is it the worst? | 什麼時候最嚴重？
+W bend 彎腰的時候最痛
+A bend | It hurts the most when I bend over. | 彎腰的時候最痛。 | bend/bending
+R bend | I bet it's hard to tie your shoes, then. | 那綁鞋帶一定很辛苦。
+# med s
+N Have you taken anything for it? | 有吃什麼藥嗎？ | -
+N Did you take any pain medicine? | 有吃止痛藥嗎？ | ~T12143804
+E Did you take any medicine? | 有吃藥嗎？
+W took 吃了止痛藥，有好一點
+A took | Yeah, I took some pain medicine, and it's a little better. | 有，我吃了止痛藥，有好一點。 | medicine/painkiller/pill/took some
+R took | Good. I'm glad it's helping. | 那就好，有幫助就好。
+# care
+C 問醫生接下來該怎麼做。
+A ask | So what should I do? | 那我該怎麼做？ | should i/can i do/careful/watch out
+I No heavy lifting for a few days. | 這幾天不要搬重的東西。 | 不要搬重的東西
+I I'll give you some patches. Put a new one on once a day. | 我開貼布給你，一天換一片新的。 | 貼布一天換一片
+I If it still hurts in a week, come back and see us. | 一個禮拜後還痛的話，再回來找我們。 | 一個禮拜還痛就再來
+Q 醫生要你怎麼做？
+# fly
+C 後天要搭飛機，問醫生可不可以搭。
+A ask | Is it okay to fly the day after tomorrow? | 後天可以搭飛機嗎？ | fly/flying/flight/plane
+R ask | You should be fine, as long as it doesn't get worse. | 只要沒有變嚴重，應該沒問題。
+R ask | You should be fine. Just get up and walk around now and then. | 應該沒問題，偶爾站起來走一走就好。
+# before ! <care
+N Has this ever happened before? | 以前有過這樣嗎？ | ~T2253723
+E Have you had this before? | 以前有過這樣嗎？
+W no 沒有，這是第一次
+W yes 有，去年也這樣過
+A no | No, this is the first time. | 沒有，這是第一次。 | ^no/first time/never
+A yes | Yeah, I had this last year, too. | 有，去年也這樣過。 | ^yes/^yeah/last year/before
+R no | Okay, good to know. | 好，我知道了。
+R yes | Okay, I'll write that down. | 好，我記下來。
+# scale ! <care
+N On a scale of one to ten, how bad is the pain right now? | 從一分到十分，現在有多痛？ | ~T3412970
+E Ten is the worst. What number is it now? | 十分是最痛，現在是幾分？
+W six 大概六分
+W four 大概四分，慢慢變好了
+A six | It's about a six. | 大概六分。 | six/seven/eight
+A four | Maybe a four. It's getting better. | 大概四分，慢慢變好了。 | four/three/five/getting better
+R six | A six. Okay, thanks. | 六分，好，謝謝。
+R four | A four. Okay, that's good to hear. | 四分啊，那就好。
+# lie ! >worst <care
+N Can you lie on your stomach for me? | 可以幫我趴下來嗎？ | ~T895802
+E Can you lie face down? | 可以臉朝下趴著嗎？
+W ok 好，你照做
+W shoes 先問她要不要脫鞋子
+A shoes | Should I take my shoes off? | 我要脫鞋子嗎？ | shoes/shoe
+A ok | Sure, no problem. | 好，沒問題。 | ^sure/^okay/^yes/^yeah/problem
+R shoes | No, you're fine. Just lie down. | 不用，沒關係，躺下來就好。
+R ok | Thanks. Just try to relax. | 謝謝，放輕鬆。
+G ok > press
+G shoes > press
+# press ?
+N Does it hurt when I press here? | 我按這裡會痛嗎？ | ~T9065787
+E Does this hurt? | 這樣會痛嗎？
+W hurt 按那裡會痛
+W fine 按那裡不會痛
+A fine | No, it doesn't hurt there. | 不會，那裡不痛。 | ^no/doesn't/not
+A hurt | Yeah, it hurts when you press there. | 會，按那裡會痛。 | ^yes/^yeah/hurts/ouch/right there
+R hurt | Okay, sorry about that. You can sit up now. | 好，不好意思。你可以坐起來了。
+R fine | Okay, good. You can sit up now. | 好，那就好。你可以坐起來了。
+Z Take care of that back, okay? | 腰要好好照顧喔。
+Z All right. I hope you feel better soon. | 好，希望你早點好起來。
+
+[地雷]
+! My lower back hurts. | 「腰痛」常說 lower back（背的下面那一段）。waist 是量褲子尺寸的那一圈，說 my waist hurts，對方多半猜得到，但是聽起來不太自然。
+! It started two days ago. | 「兩天前」是 two days ago，放在句子最後面。想講「到現在已經痛兩天了」，可以說 It's been hurting for two days。
+
+[字]
+two days ago=兩天前; last night=昨天晚上; this morning=今天早上; after dinner=吃完晚餐之後; when i fell=我跌倒的時候; started=開始了; start=開始; hurts=痛; hurt=痛、痛過; hurting=在痛; hurts the most=最痛; hurt the most=最痛
+bend over=彎腰; walk=走路; breathe in=吸氣; swallow=吞; touch it=碰到它; lift my arm=把手舉起來; bite=咬; lifted=搬、抬（過去）; suitcase=行李箱
+getting better=慢慢變好; getting worse=越來越嚴重; get worse=變嚴重; a sharp pain=刺刺的痛; not that bad=沒有那麼嚴重; a little=有一點; a little better=好一點; swollen=腫起來; worse in the morning=早上比較嚴重; pain=痛; how bad=多嚴重
+makes it worse=讓它更痛; on a scale of one to ten=從一分到十分; go ahead and=來，請…; lie on your stomach=趴著; for me=（請人配合時的客氣話）; heavy lifting=搬重物; a few days=幾天; put a new one on=貼一片新的; once a day=一天一次; still hurts=還在痛; in a week=一個禮拜後; come back=回來; see us=來找我們
+hear=聽說; your back's been=你的腰一直; what happened=怎麼了; happened=發生; pain medicine=止痛藥; took=吃了（藥）; take any medicine=吃什麼藥; take any pain medicine=吃止痛藥; taken anything for it=為了這個吃過什麼藥; flying=搭飛機; fly=搭飛機; the day after tomorrow=後天; worried=擔心; worried about=擔心; let me take a look=我看一下
+what brings you in=你今天為什麼來、哪裡不舒服; today=今天; going on=發生、持續; how long=多久; lower back=腰; back=背、腰; ouch=唉唷; no fun=很難受、不好玩; ah=啊; that'll do it=難怪會這樣; the worst=最嚴重的; i bet=一定、我猜; hard=困難; tie your shoes=綁鞋帶; glad=很高興; helping=有幫助
+give you=給你; patches=貼布; you should be fine=應該沒問題; as long as=只要; get up=站起來; walk around=走一走; now and then=偶爾; ever=曾經; the first time=第一次; last year=去年; good to know=知道了; write that down=記下來; right now=現在; number=數字、幾分; maybe=大概; good to hear=聽了就放心
+lie down=躺下; face down=臉朝下; take my shoes off=脫鞋子; no problem=沒問題; you're fine=沒關係、不用; try to relax=放輕鬆; press here=按這裡; press there=按那裡; sorry about that=不好意思; sit up=坐起來; take care of=照顧; feel better=好起來; soon=快點、很快; all right=好
+hope=希望
+change=換; patch=貼布; lie=躺、趴

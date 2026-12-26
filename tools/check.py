@@ -346,7 +346,7 @@ def gate():
             if any(v[0] == 'bad' for v in r.values()):
                 bad.append((where, s))
     for lang, f in files([]):
-        see(lang + os.path.basename(f)[:2], lines(C.parse(f)))
+        see(lang + os.path.basename(f)[:-4], lines(C.parse(f)))
     for name, _, _, ls in [*more(), *zero_rows()]:
         see(name, ls)
     return wait, bad

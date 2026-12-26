@@ -1,0 +1,129 @@
+@no 226
+@title 推薦行程
+@sign Info Desk
+@goal 請櫃台推薦明天的行程：講清楚有幾天、喜歡什麼、怎麼去，再聽懂他推薦哪裡、票要怎麼買
+@npc 櫃台，愛爾蘭的青年旅館，二十幾歲男生，熱心，愛開玩笑
+@voice ie-m
+@scene 晚上八點，愛爾蘭的青年旅館，櫃台旁邊貼了一張大地圖
+@persona 你是愛爾蘭一家青年旅館的櫃台，二十五歲，熱心又愛開玩笑，放假就搭火車到處玩。客人請你推薦，你會先問有幾天、喜歡什麼、怎麼去，再推薦一個地方，講清楚要搭多久。只用「海邊的老漁村」「河邊的小鎮」這種講法，不講地名。客人沒聽懂，就換短一點的講法。
+
+[骨架]
+= We'd like to 〇〇. Any ideas? | 說你們想做什麼，請他推薦 | we'd like to/i'd like to/any ideas
+S We'd like to <see some nature>. Any ideas? | 我們想看大自然，有什麼建議嗎？ | 在城市待了三天，你們想看山看水。 | ~T3123552
+S We'd like to <walk around an old town>. Any ideas? | 我們想去古老的小鎮走走，有什麼建議嗎？ | 你們看膩了大樓，想找有老房子的地方散步。 | ~T3123552
+S We'd like to <get some good photos>. Any ideas? | 我們想拍一些漂亮的照片，有什麼建議嗎？ | 朋友帶了新相機，想找風景好的地方。 | ~T3123552
+S We'd like to <do something indoors>. Any ideas? | 我們想做點室內的活動，有什麼建議嗎？ | 明天一整天都會下雨，不想淋濕。 | ~T8087882
+S We'd like to <try some local food>. Any ideas? | 我們想吃點當地的東西，有什麼建議嗎？ | 你們不想再吃速食店了。 | ~T6528564
+S We'd like to <go somewhere quiet>. Any ideas? | 我們想去安靜的地方，有什麼建議嗎？ | 連續三天都在人擠人，今天想休息。 | ~T2007552
+= Is it 〇〇? | 問那個地方怎麼樣 | is it
+S Is it <worth it>? | 值得去嗎？ | 門票很貴，你還在猶豫。 | T3333993
+S Is it <busy on Sundays>? | 星期天人很多嗎？ | 你們只有星期天有空，怕到處都是人。 | ~T10043839
+S Is it <easy to get to>? | 去那裡方便嗎？ | 那個地方在山上，你怕要轉很多次車。 | ~T3333993
+S Is it <okay for kids>? | 小孩去可以嗎？ | 你們帶著五歲的小孩，要走一段山路。 | ~T3333993
+S Is it <far from the station>? | 離車站遠嗎？ | 下火車之後要用走的，你想先知道。 | ~T3826430
+S Is it <open on Mondays>? | 星期一有開嗎？ | 你們星期一要去看一座城堡，怕白跑一趟。 | ~T12771025
+= I like 〇〇 better than 〇〇. | 說你比較喜歡哪一種 | better than
+S I like <old towns better than big cities>. | 比起大城市，我更喜歡古老的小鎮。 | 他推薦你去高樓很多的地方，你沒有興趣。 | ~T255408
+S I like <walking better than driving>. | 比起開車，我更喜歡走路。 | 他問你要不要租車去玩。 | ~T255408
+S I like <quiet places better than famous ones>. | 比起有名的地方，我更喜歡安靜的地方。 | 他推薦觀光客最多的景點，你怕擠。 | ~T255408
+S I like <trains better than buses>. | 比起公車，我更喜歡火車。 | 兩種都到得了，你搭公車會暈車。 | T255408
+S I like <the mountains better than the beach>. | 比起海邊，我更喜歡山上。 | 他拿出兩張地圖，問你要去哪一邊。 | ~T255408
+S I like <street food better than fancy restaurants>. | 比起高級餐廳，我更喜歡路邊小吃。 | 他推薦一家很貴的店，你想邊走邊吃。 | ~T255408
+
+[聽]
+L It's about an hour by train. | 搭火車大概一個小時。 | about an hour | -
+L You can do it in a day. | 一天就能來回。 | in a day | -
+L It gets really busy on Saturdays. | 星期六人會很多。 | really busy | -
+L Get there early if you can. | 可以的話，早一點到。 | Get there early | T4401085
+L Bring a raincoat, just in case. | 帶件雨衣，以防萬一。 | just in case | -
+L It's closed on Mondays. | 星期一沒開。 | closed | -
+L Grab a free map on your way out. | 出門的時候，拿一張免費地圖。 | Grab a free map | -
+
+[講清楚]
+O 你跟朋友明天只有一天可以玩。你們喜歡古老的小鎮，也喜歡拍照，對逛街沒什麼興趣。你們沒有車，想搭火車去。走到櫃台，請他推薦，一次講清楚。
+N Hey there! Got any plans for tomorrow? | 嗨！明天有什麼計畫嗎？ | -
+P We only have one day, just tomorrow. | 我們只有一天，就是明天。 | 只有明天一天 | one day/only | ~T11591200
+? How many days do you have? | 你們有幾天？
+P We love old towns, and we love taking photos. | 我們很喜歡古老的小鎮，也很喜歡拍照。 | 喜歡古老的小鎮和拍照 | old/photo/photos/pictures | -
+? What kind of things do you like? | 你們喜歡什麼？
+P We're not really into shopping. | 我們對逛街沒什麼興趣。 | 對逛街沒什麼興趣 | shopping/shop/shops | ~T5748436
+? How about some shopping? | 要不要去逛街？
+P We don't have a car, so we'd like to take the train. | 我們沒有車，所以想搭火車。 | 沒有車，想搭火車 | train/car | ~T2281776
+? Are you driving, or taking the train? | 你們要開車，還是搭火車？
+Z Oh, I know just the place. Let me show you on the map. | 喔，我知道一個剛剛好的地方，我在地圖上指給你看。
+
+[上場]
+O 晚上八點，你跟朋友走到青年旅館的櫃台，想請他推薦明天的行程。你們只有明天一天，喜歡古老的小鎮，也喜歡拍照，對逛街沒什麼興趣。你們沒有車，想搭火車去。
+# ask
+N Hey there! Got any plans for tomorrow? | 嗨！明天有什麼計畫嗎？ | -
+N Hi! What are you up to tomorrow? | 嗨！明天要做什麼？ | -
+E Any plans for tomorrow? | 明天有計畫嗎？
+W town 跟他說你們想去古老的小鎮走走，問他有沒有建議
+A town | We'd like to walk around an old town. Any ideas? | 我們想去古老的小鎮走走，有什麼建議嗎？ | old
+A other | Not yet. Any ideas? | 還沒有，有什麼建議嗎？ | ^no/not/ideas/recommend/^yes/^yeah/know
+R town | Old towns? Yeah, I love them too! | 古老的小鎮？對啊，我也很喜歡！
+G other > what
+# what ?
+N Sure! What kind of places do you like? | 沒問題！你們喜歡什麼樣的地方？ | -
+E Big cities? Old towns? | 大城市？還是古老的小鎮？
+W town 比起大城市，你們更喜歡古老的小鎮
+A town | We like old towns better than big cities. | 比起大城市，我們更喜歡古老的小鎮。 | old/town/towns
+R town | Old towns? Yeah, I love them too! | 古老的小鎮？對啊，我也很喜歡！
+# days s
+N How many days do you have? | 你們有幾天？ | -
+N And how long do you have? | 那你們有多少時間？ | -
+E One day? Two days? | 一天？兩天？
+W one 只有明天一天
+A one | We only have one day, just tomorrow. | 我們只有一天，就是明天。 | one day/only/a day/one
+R one | One day? That's plenty. | 一天？很夠了。
+# how s
+N Do you have a car, or will you take the train? | 你們有車嗎？還是要搭火車？ | -
+N Are you driving, or taking the train? | 你們要開車，還是搭火車？ | -
+E By car, or by train? | 開車？還是搭火車？
+W train 你們沒有車，想搭火車
+A train | We don't have a car, so we'd like to take the train. | 我們沒有車，所以想搭火車。 | train/don't have a car
+R train | Perfect. It's easy to get around by train. | 太好了，搭火車到處玩很方便。
+# place
+C 問他有沒有適合拍照的地方。
+A ask | We'd like to get some good photos. Any ideas? | 我們想拍一些漂亮的照片，有什麼建議嗎？ | photo/photos/picture/pictures/where/ideas
+I There's an old fishing town by the sea. It's forty minutes by train. | 海邊有一個老漁村，搭火車四十分鐘。 | 海邊的老漁村，搭火車四十分鐘
+I There's an old town by the river. Take the train to the last stop. | 河邊有一座古老的小鎮，搭火車到終點站。 | 河邊的小鎮，搭火車到終點站
+I Try the old town up on the hill. Take the train, then a bus. | 去山丘上那座古老的小鎮看看，先搭火車，再轉公車。 | 山丘上的小鎮，搭火車再轉公車
+Q 他推薦哪裡？怎麼去？
+# ticket
+C 問他要不要先買票。
+A ask | Should we buy tickets in advance? | 我們要先買票嗎？ | ticket/tickets/book/advance
+I No need. Just get them at the station. | 不用，在車站買就好。 | 在車站買就好
+I Yeah, book online tonight. It's cheaper. | 要，今天晚上在網路上訂，比較便宜。 | 今晚上網訂，比較便宜
+I Yeah, get a day ticket. We sell them right here. | 要，買一日票吧，我們這裡就有賣。 | 在櫃台買一日票
+Q 票要怎麼買？
+# rain ! >place
+N It might rain tomorrow. Is that okay? | 明天可能會下雨，可以嗎？ | -
+E Is rain okay? | 下雨可以嗎？
+W ask 問他下雨的話，還值得去嗎
+W ok 沒關係，你們有雨傘
+A ask | Is it worth it in the rain? | 下雨的話，值得去嗎？ | worth/still
+A ok | That's okay. We have umbrellas. | 沒關係，我們有雨傘。 | umbrella/umbrellas/okay/fine/problem/^yes/^yeah/^sure
+R ask | Oh, for sure. It's beautiful in the rain, and really quiet. | 喔，當然。下雨的時候很美，而且很安靜。
+R ok | Good thinking. It's Ireland. It always rains. | 想得真周到。這裡是愛爾蘭，老是在下雨。
+# coupon ! >place
+N Oh, and take this. You'll get ten percent off at the cafe next door. | 對了，這個也給你們，隔壁咖啡店可以打九折。 | -
+E It's ten percent off. Do you want it? | 可以打九折，你們要嗎？
+W thanks 收下來，跟他道謝
+W busy 跟他道謝，問早上人多不多
+A busy | Thanks! Is it busy in the morning? | 謝謝！早上人多嗎？ | crowded/busy/morning
+A thanks | Thanks! We'll check it out. | 謝謝！我們會去看看。 | thanks/thank/check/great/^yes/^yeah/^sure
+R busy | Not before nine. Get there early. | 九點以前還好，早點去吧。
+R thanks | Try the scones. They're amazing. | 試試他們的司康，超好吃的。
+Z Have a great time tomorrow! | 明天玩得開心！
+
+[地雷]
+! We'd like to walk around an old town. | We'd like to 說的是這次想做什麼。少了 'd，變成 We like to，意思通常是「我們平常喜歡做」。
+! I like old towns better than big cities. | 比較兩類地方，用複數最自然，前面也不用加 the。說 the old towns，會變成「那幾座小鎮」。
+
+[字]
+walk=走路; around=（walk around＝到處走走）; old=舊的、老的; town=城鎮（old town＝古老的小鎮）; photos=照片; try=試試、吃吃看; local=當地的; food=食物、吃的; somewhere=某個地方; quiet=安靜的; worth=（worth it＝值得）; easy=容易、方便; kids=小孩; far=遠; station=車站; open=有開; better=（like A better than B＝比起 B 更喜歡 A）; walking=走路; driving=開車; places=地方、店; trains=火車; mountains=山; beach=海邊; street=街（street food＝路邊小吃）; hour=小時; train=火車; day=天; gets=變得; busy=人多、忙; early=早一點; bring=帶; case=（just in case＝以防萬一）; closed=沒開; grab=拿; free=免費的; map=地圖; way=路（on your way out＝出門的時候）; got=有（Got any plans?＝有什麼計畫嗎）; plans=計畫; tomorrow=明天; days=天; kind=種類; things=東西; shopping=買東西; place=地方; let=讓; show=指給…看; only=只有; love=很喜歡; taking=拍（照）、搭（車）; into=（be into＝喜歡）; car=車子; yet=（Not yet＝還沒）; plenty=很夠、很多; perfect=太好了; sea=海; forty=四十; minutes=分鐘; last=最後的; stop=站; bus=公車; book=訂; online=在網路上; tonight=今晚; cheaper=比較便宜; sell=賣; buy=買; tickets=票; rain=下雨; beautiful=很漂亮; always=老是、總是; rains=下雨; umbrellas=雨傘; cafe=咖啡店; next=（next door＝隔壁）; door=門（next door＝隔壁）; amazing=超讚; morning=早上; check=（check it out＝去看看）; time=時間（have a great time＝玩得開心）
+nature=大自然; ideas=（Any ideas?＝有什麼建議嗎）; indoors=在室內; mondays=星期一; towns=城鎮（old towns＝古老的小鎮）; famous=有名的; buses=公車; fancy=高級的; restaurants=餐廳; raincoat=雨衣; fishing=捕魚（fishing town＝漁村）; river=河; hill=山丘; advance=（in advance＝事先）; thinking=（Good thinking＝想得真周到）; ireland=愛爾蘭; scones=司康
+sundays=星期天; big=大的; saturdays=星期六; percent=百分之…（ten percent off＝打九折）
+cities=城市
+ticket=票（day ticket＝一日票）

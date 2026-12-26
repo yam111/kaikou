@@ -1,0 +1,133 @@
+@no 216
+@title 挑禮物
+@sign Gift Shop
+@goal 挑到適合的伴手禮：講清楚要送誰、幾個人、想要怎樣的、預算多少
+@npc 店員，市區的禮品店，二十幾歲女生，熱情，很會推薦東西
+@voice us-f2
+@scene 下午的禮品店，架上都是當地的餅乾、糖果和小東西，你在挑要帶回去送人的，挑好就去結帳
+@persona 你是市區禮品店的店員，二十四歲，熱情、講話很有活力，店裡每種點心都試吃過。會先問要買給誰、幾個人、預算多少，再推薦適合的，然後請對方試吃。對方猶豫的時候會說哪一種賣得最好，也會老實說哪一種放不久。
+
+[骨架]
+= I'm looking for a gift for 〇〇. | 跟店員說要送給誰 | looking for
+S I'm looking for a gift for <my mom>. | 我在找要送媽媽的禮物。 | 媽媽下星期生日，店員問你想找什麼。 | ~T319395
+S I'm looking for gifts for <my coworkers>. | 我在找要送同事的禮物。 | 請了一星期的假出來玩，回去上班想帶點東西給大家。 | ~T319395
+S I'm looking for a gift for <my boss>. | 我在找要送老闆的禮物。 | 主管很乾脆就讓你請兩個星期的假，你想謝謝他。 | ~T319395
+S I'm looking for a gift for <my roommate>. | 我在找要送室友的禮物。 | 一起住的人這幾天幫你顧貓，你想帶點東西回去。 | ~T319395
+S I'm looking for a gift for <a five-year-old>. | 我在找要送五歲小孩的禮物。 | 朋友的兒子還在念幼稚園，你想帶個小玩具給他。 | ~T319395
+S I'm looking for a gift for <a coffee lover>. | 我在找禮物，要送給很愛喝咖啡的人。 | 朋友一天要喝三杯，你想挑個他用得到的。 | ~T319395
+= Something 〇〇 would be great. | 說你想要怎樣的 | something
+S I'd like something <light>. | 我想要輕一點的。 | 行李快超重了，店員卻推薦一個大花瓶。 | T25116
+S Something <local> would be great. | 有當地特色的最好。 | 這種糖果台灣也買得到，你想帶這裡的特產。 | ~T2891703
+S Something <easy to pack> would be great. | 好塞進行李箱的最好。 | 店員推薦一個很大的娃娃，你明天就要搭飛機。 | ~T2891703
+S Something <not too sweet> would be great. | 不要太甜的最好。 | 要送的人不愛吃糖，店員拿來的都是巧克力。 | ~T2891703
+S Something <individually wrapped> would be great. | 一個一個包好的最好。 | 帶去公司要一人發一個，不想用手抓。 | ~T2891703
+S Something <that keeps for a while> would be great. | 放得久一點的最好。 | 兩個星期後才會見到朋友，怕東西先壞掉。 | ~T2891703
+= I'd like to keep it 〇〇. | 講預算、講範圍 | keep it
+S I'd like to keep it <under thirty dollars>. | 我想控制在三十美元以內。 | 店員問你預算，你不想超過三十。 | ~T2013627
+S I'd like to keep it <around ten dollars each>. | 我想抓一個十美元左右。 | 每個朋友都想送一份，單價有個大概就好。 | ~T2013627
+S I'd like to keep it <under fifty total>. | 我想全部加起來不要超過五十。 | 東西越拿越多，怕結帳太貴，先把上限說清楚。 | ~T2013627
+S I'd like to keep it <within my budget>. | 我想控制在預算以內。 | 店員又拿了更貴的給你看，你的錢是算好的。 | ~T2013627
+S I'd like to keep it <simple>. | 我想簡單一點就好。 | 店員問要不要加緞帶、卡片和氣球，你覺得太誇張。 | ~T2013627
+S I'd like to keep it <to one bag>. | 我想一袋裝完就好。 | 等一下還要走很遠的路，不想兩手都提滿。 | ~T2013627
+
+[聽]
+L Who are you shopping for? | 你要買給誰？ | Who are you shopping for | -
+L Do you have a budget in mind? | 你有想好預算嗎？ | budget | -
+L This is our bestseller. | 這是我們賣最好的。 | bestseller | -
+L They're individually wrapped. | 這些是一個一個包好的。 | individually wrapped | W:www.b-cafe.net
+L They'll keep for about a month. | 可以放一個月左右。 | keep for about a month | -
+L Wanna try a sample? | 要不要試吃看看？ | try a sample | -
+
+[講清楚]
+O 你要買伴手禮送同事，大概十個人。想要一個一個包好的，比較好分。預算三十美元以內。店員過來問你，把這些講給她聽。
+N Hi there! Can I help you find something? | 你好！要幫你找什麼嗎？ | T2064807
+P Hi, I'm looking for gifts for my coworkers. | 我在找要送同事的禮物。 | 要送同事 | coworkers/coworker/colleagues/office | ~T319395
+? Who are you shopping for? | 你要買給誰？
+P There are about ten of them. | 他們大概有十個人。 | 大概十個人 | ten | T12956413
+? How many people is it for? | 要給幾個人的？
+P So something individually wrapped would be great. | 所以一個一個包好的最好。 | 一個一個包好的 | wrapped/individual/individually | ~T2891703
+? What kind of thing are you looking for? | 你想找怎樣的？
+P And I'd like to keep it under thirty dollars total. | 然後我想全部控制在三十美元以內。 | 三十美元以內 | thirty/under | ~T2013627
+? Do you have a budget in mind? | 你有想好預算嗎？
+Z Perfect. I know just the thing. | 太好了，我知道有個很適合的。
+
+[上場]
+O 下午，你在市區的禮品店。想買點心送同事，大概十個人，要一個一個包好的，預算三十美元以內。
+# who
+N Hi there! Can I help you find something? | 你好！要幫你找什麼嗎？ | -
+N Hey, welcome in! What are we shopping for today? | 嘿，歡迎光臨！今天想買什麼？ | -
+E What are you looking for? | 你在找什麼？
+W work 在找要送同事的禮物
+A work | I'm looking for gifts for my coworkers. | 我在找要送同事的禮物。 | coworkers/coworker/colleagues/office/work
+R work | Aw, that's so nice of you. | 哇，你人真好。
+# count s
+N How many people is it for? | 要給幾個人的？ | -
+N And how many coworkers are we talking? | 那同事大概有幾個人？ | -
+E How many people? | 幾個人？
+W ten 大概十個人
+A ten | About ten people. | 大概十個人。 | ten
+R ten | Ten, okay. So you want something easy to share. | 十個，好，那要方便分的。
+# kind s
+N What kind of thing are you looking for? | 你想找怎樣的？ | -
+N Do you have anything in mind? | 你有想好要什麼嗎？ | T25052
+E What kind of gift? | 怎樣的禮物？
+W wrap 想要一個一個包好的，比較好分
+A wrap | Something individually wrapped would be great. | 一個一個包好的最好。 | wrapped/individual/individually
+R wrap | Good thinking. Everybody can just grab one. | 想得真周到，大家各拿一個很方便。
+# budget s
+N Do you have a budget in mind? | 你有想好預算嗎？ | -
+N How much are you looking to spend? | 你打算花多少錢？ | -
+E About how much? | 大概多少錢？
+W money 預算三十美元以內
+A money | I'd like to keep it under thirty dollars total. | 我想全部控制在三十美元以內。 | thirty/under
+R money | No problem. These cookies are twelve dollars a box. | 沒問題，這款餅乾一盒十二美元。
+# keep
+C 店員拿了一盒餅乾給你看。問她這個可以放多久。
+A keep | How long will these last? | 這個可以放多久？ | how long/last/keep/expire
+I They'll keep for about a month. | 可以放一個月左右。 | 一個月左右
+I About two weeks, if you don't open the box. | 不打開的話，大概兩個星期。 | 兩個星期左右
+I They're fresh, so I'd eat them this week. | 這款很新鮮，建議這個星期吃完。 | 這個星期吃完
+Q 可以放多久？
+# decide
+N So, what do you think? | 你覺得怎麼樣？ | -
+N Do you want to go with these? | 要選這個嗎？ | -
+E Would you like these? | 你要這個嗎？
+W one 決定買一盒
+W two 決定買兩盒
+A two | Great, I'll take two boxes. | 好，我要兩盒。 | two boxes/take two/get two/two please/two of
+A one | Great, I'll take one box. | 好，我要一盒。 | one/take/a box/^yes/^yeah/^sure
+R one | Great choice. They're gonna love these. | 選得好，他們一定會喜歡。
+R two | Two boxes. You got it. | 兩盒，沒問題。
+# taste ! >budget <decide
+N Do you want to try a sample first? | 要不要先試吃看看？ | -
+E Want to try one? | 要不要吃一個看看？
+W yes 好，想吃吃看
+W no 不用，你剛吃飽
+A no | No thanks. I just ate. | 不用，謝謝，我剛吃過。 | ^no/just ate/full/i'm good/i'm okay
+A yes | Sure, I'd love to. | 好啊，我很想試試。 | ^sure/^yes/^yeah/love to/please/^okay
+R yes | Here you go. Careful, it's hard to stop at one. | 給你。小心，很難只吃一個。
+R no | No worries. | 沒關係。
+# bags ! >decide
+N Would you like a gift bag, too? | 要不要也來一個送禮用的袋子？ | -
+E Do you need a gift bag? | 需要送禮的袋子嗎？
+W yes 好，麻煩她
+W no 不用，你自己有帶袋子
+A no | No, that's okay. I have a bag. | 不用，沒關係，我有袋子。 | ^no/okay/have a bag/i'm good
+A yes | Yes, please. That'd be great. | 好，麻煩你，太好了。 | ^yes/^yeah/^sure/please/great
+R yes | Sure thing. I'll put one in for you. | 好，我幫你放一個進去。
+R no | All right, you're all set. | 好，那這樣就可以了。
+Z Thanks for coming in! Have a great day! | 謝謝光臨！祝你有美好的一天！
+
+[地雷]
+! Something light would be great. | something 後面才接形容詞：something light、something small。順序跟中文相反，講成 light something 聽起來會怪怪的。
+! How long will these last? | 問東西可以放多久，用 last 或 keep：How long will these last? 換成 How long does it take? 意思就變成「要花多少時間」。
+
+[字]
+gift shop=禮品店
+looking=看; gift=禮物; mom=媽媽; boss=老闆; roommate=室友; coffee=咖啡; light=輕的; local=當地的; easy=容易; sweet=甜; while=一段時間; keep=可以放、保持; under=在…以內; thirty=三十; dollars=美元; around=大約; each=一個、每個; fifty=五十; total=總共; small=小; bag=袋子; shopping=買東西; mind=心裡; they'll=它們會、他們會; try=試; help=幫忙; find=找; people=人; kind=種類; thing=東西; perfect=太好了; welcome=歡迎; today=今天; aw=噢; nice=好; talking=說; share=分; everybody=大家; grab=拿; problem=問題; twelve=十二; box=盒; open=打開; eat=吃; week=星期; last=可以放（多久）; choice=選擇; love=喜歡; got=拿到; first=先; careful=小心; stop=停; worries=擔心; bags=袋子; put=放; set=好了; coming=來; day=天
+looking for=在找; coworkers=同事; five-year-old=五歲的小孩; coffee lover=很愛喝咖啡的人; easy to pack=好打包的; not too sweet=不要太甜; individually wrapped=一個一個包好的; keeps for a while=可以放一段時間; keep it=控制在、保持; thirty dollars=三十美元; ten dollars=十美元; twelve dollars=十二美元; fifty total=總共五十; simple=簡單的; one bag=一袋; shopping for=買東西給; budget=預算; in mind=心裡想好的; bestseller=賣最好的東西; keep for=可以放（不會壞）; month=月; wanna try=要不要試; sample=試吃品; help you find=幫你找; how many people=幾個人; kind of thing=哪種東西; kind of gift=哪種禮物; gifts=禮物; just the thing=剛好很適合的東西; welcome in=歡迎光臨; are we talking=我們講的是（幾個）; how many coworkers=幾個同事; easy to share=方便分的; good thinking=想得真周到; grab one=拿一個; want to spend=想花（錢）; cookies=餅乾; a box=一盒; about how much=大概多少錢; weeks=星期; open the box=打開盒子; fresh=新鮮的、現做的; this week=這個星期; go with=選; two boxes=兩盒; one box=一盒; great choice=選得好; gonna love=一定會喜歡; you got it=沒問題; try one=吃一個看看; just ate=剛吃過; love to=很想、很樂意; here you go=給你; stop at one=只吃一個就停; hard=很難; no worries=沒關係; gift bags=送禮用的袋子; that's okay=不用、沒關係; sure thing=好、沒問題; put them in=放進去; all right=好; you're all set=這樣就可以了; coming in=光臨、進來; boxes=盒; individually=一個一個; wrapped=包好的; spend=花（錢）; ate=吃了; so nice of you=你人真好; what do you think=你覺得怎麼樣
+looking to spend=打算花（錢）
+that'd=那會
+gift bag=送禮用的袋子; put it in=放進去; that'd be great=那太好了
+put one in=放一個進去
+within my budget=在我的預算以內

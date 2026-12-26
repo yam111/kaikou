@@ -1,0 +1,133 @@
+@no 217
+@title 機器不會用
+@sign Tickets
+@goal 機器出問題也不慌：講清楚放了多少錢、什麼有出來、什麼沒出來、按過什麼
+@npc 站務員，地鐵站，四十幾歲男生，走路慢慢的，講話隨和、有點幽默
+@voice us-m
+@scene 地鐵站的售票機前面，票買好了，找的錢卻沒出來，你按了求助鈕，站務員走過來
+@persona 你是地鐵站的站務員，四十五歲，講話隨和、有點幽默，每天都在處理這些老機器。會先問發生什麼事，再問放了多少錢、票有沒有出來、按過什麼，然後告訴對方怎麼拿回錢。對方不會操作機器的話，會指著螢幕一步一步教。
+
+[骨架]
+= How do I 〇〇? | 機器不會用，問怎麼弄 | how do i
+S How do I <change it to Chinese>? | 我要怎麼改成中文？ | 售票機的字全看不懂，你找不到切換的地方。 | ~T2461822
+S How do I <get a receipt>? | 我要怎麼拿收據？ | 回公司要報帳，機器只吐出車票。 | ~T4887858
+S How do I <add money to my card>? | 我要怎麼幫卡片加值？ | 交通卡裡沒錢了，你站在機器前面不知道按哪裡。 | ~T9358926
+S How do I <print from my phone>? | 我要怎麼從手機列印？ | 影印店裡，檔案在你的手機裡，旁邊有一台大機器。 | ~T2461822
+S How do I <buy two tickets>? | 我要怎麼買兩張票？ | 你跟朋友要一起搭車，機器上只看到買一張的按鈕。 | ~T2461822
+S How do I <start over>? | 我要怎麼重來？ | 目的地按錯了，你想回到最前面的畫面。 | ~T2461822
+= The machine 〇〇. | 說機器怎麼了 | the machine
+S The machine <ate my card>. | 機器把我的卡吃掉了。 | 領完錢，提款機沒有把你插進去的東西吐出來。 | ~T11208243
+S The machine <won't take my card>. | 機器不收我的卡。 | 你刷了三次，螢幕都說付款失敗。 | ~T8910282
+S The machine <didn't give me my change>. | 機器沒有找錢給我。 | 三塊錢的票，你放了二十元鈔，零錢孔是空的。 | ~T8910282
+S The machine <didn't give me a ticket>. | 機器沒有給我票。 | 錢付了，你等著拿票進站，出口什麼都沒有。 | ~T8910282
+S The machine <just froze>. | 機器剛剛當掉了。 | 按到一半，螢幕停在那裡，怎麼點都不動。 | ~T12375104
+S The machine <is out of order>. | 機器故障了。 | 螢幕全黑，怎麼按都沒用，你去窗口跟站務員說。 | ~T7588436
+= I 〇〇, but 〇〇. | 說你做了什麼，結果沒用 | but
+S I <pressed cancel>, but nothing happened. | 我按了取消，可是沒反應。 | 你不想買了，想把錢拿回來，畫面還是一樣。 | ~T24616
+S I <paid>, but I didn't get a ticket. | 我付錢了，可是沒拿到票。 | 刷卡成功了，出口卻沒有東西掉下來。 | ~T10574924
+S I <put in a twenty>, but nothing came out. | 我放了二十元鈔，可是什麼都沒出來。 | 鈔票被收進去了，票跟找的錢都沒看到。 | ~T10574924
+S I <tapped my card>, but the gate didn't open. | 我感應了卡片，可是閘門沒開。 | 你在進站的地方嗶了一下，前面的門不動。 | ~T10574924
+S I <tried again>, but it still didn't work. | 我又試了一次，可是還是沒用。 | 站務員叫你再刷一次卡，你照做了，機器還是不收。 | ~T10574924
+S I <pushed the button>, but the doors won't open. | 我按了按鈕，可是門打不開。 | 電梯停在這層樓，你被關在裡面出不去。 | ~T10574924
+
+[聽]
+L How much did you put in? | 你放了多少錢？ | How much | -
+L This one only takes cards. | 這台只能刷卡。 | only takes cards | -
+L It's probably jammed. | 大概是卡住了。 | jammed | -
+L Hit cancel and start over. | 按取消，重來一次。 | start over | -
+L You're gonna have to use the other one. | 你得改用另一台。 | use the other one | -
+L I'll open it up and take a look. | 我打開來看看。 | open it up | -
+
+[講清楚]
+O 你放了一張二十元鈔買票。票有出來，可是找的錢沒有出來。你按了取消也沒反應，就按了求助鈕。把事情講給站務員聽。
+N Hi there. What's going on? | 你好，怎麼了？ | -
+P I put in a twenty to buy a ticket. | 我放了一張二十元鈔買票。 | 放了二十美元買票 | twenty/buy | -
+? How much did you put in? | 你放了多少錢？
+P The ticket came out fine. | 票有正常出來。 | 票有出來 | ticket came/came out/got the ticket/got my ticket | ~T508808
+? Did your ticket come out? | 票有出來嗎？
+P But it didn't give me my change. | 可是它沒有找錢給我。 | 找的錢沒出來 | change | ~T8910282
+? Did you get your change? | 你有拿到找的錢嗎？
+P I tried pressing cancel, but nothing happened. | 我試著按取消，可是沒反應。 | 按了取消也沒反應 | cancel/nothing | ~T24616
+? Did you press anything after that? | 之後你有按什麼嗎？
+Z Okay, let me take a look. | 好，我來看看。
+
+[上場]
+O 你在地鐵站的售票機放了一張二十元鈔買票。票有出來，找的錢沒出來，按了取消也沒反應。你按了求助鈕，站務員走過來。
+# what
+N Hey, did you press the help button? What's going on? | 嘿，是你按了求助鈕嗎？怎麼了？ | -
+N Hi there. Is the machine giving you trouble? | 你好，機器出問題了嗎？ | -
+E What happened? | 怎麼了？
+W change 找的錢沒有出來
+A change | The machine didn't give me my change. | 機器沒有找錢給我。 | change/money
+R change | Ugh, sorry about that. It does that sometimes. | 唉，不好意思，它有時候會這樣。
+# money s
+N How much did you put in? | 你放了多少錢？ | -
+N What did you pay with? | 你用什麼付的？ | -
+E Five? Ten? Twenty? | 五塊？十塊？二十塊？
+W twenty 放了一張二十元鈔
+A twenty | I put in a twenty. | 我放了一張二十元鈔。 | twenty
+R twenty | A twenty. Got it. | 二十元鈔，知道了。
+# ticket s
+N Did your ticket come out? | 票有出來嗎？ | -
+N Did you get your ticket? | 你有拿到票嗎？ | -
+E Do you have your ticket? | 你有票嗎？
+W have 票有出來，在你手上
+A have | Yeah, the ticket came out fine. | 有，票有正常出來。 | ticket came/got the ticket/got my ticket/have the ticket/have my ticket/have it/came out fine
+R have | Good. At least it gave you that. | 那就好，至少票有給你。
+# press s
+N Did you press anything after that? | 之後你有按什麼嗎？ | -
+N Did you try hitting cancel? | 你有試著按取消嗎？ | -
+E Did you press any buttons? | 你有按什麼按鈕嗎？
+W cancel 按了取消，可是沒反應
+A cancel | Yeah, I pressed cancel, but nothing happened. | 有，我按了取消，可是沒反應。 | cancel/nothing
+R cancel | Okay. It's probably jammed, then. | 好，那大概是卡住了。
+# fix
+C 問他那現在該怎麼辦。
+A fix | So what should I do? | 那我該怎麼辦？ | what should i/what do i/what can i/how do i/how can i
+I Hang on. I'll open it up and get you your change. | 等一下，我打開機器，把找的錢拿給你。 | 他打開機器拿錢出來
+I You can get it back at customer service. | 你可以到服務窗口拿回來。 | 到服務窗口拿
+I Give me five minutes. I need to get somebody down here. | 給我五分鐘，我得叫人過來。 | 等五分鐘，他要叫人來
+Q 你要怎麼拿回找的錢？
+# ask
+C 找的錢，他會幫你處理了。你還有另一件事要問他。
+W receipt 回公司要報帳，想要收據
+W another 朋友也要搭車，想再買一張票，問他怎麼買
+A receipt | Also, how do I get a receipt? | 還有，我要怎麼拿收據？ | receipt
+A another | Also, how do I buy another ticket? | 還有，我要怎麼再買一張票？ | another/ticket/one more
+R receipt | They can print you one at customer service. | 服務窗口可以印一張給你。
+R another | Use that machine over there. This one needs a break. | 用那邊那台機器吧，這台需要休息一下。
+# which ! <fix
+N Which machine was it? | 是哪一台機器？ | -
+E Was it this one? | 是這台嗎？
+W this 就是你面前這一台
+W left 是左邊那一台
+A left | It's the one on the left. | 是左邊那台。 | left
+A this | It's this one right here. | 就是這一台。 | this/here/^yes/^yeah
+R this | This one again, huh? Okay. | 又是這台啊？好。
+R left | The one on the left. Okay. | 左邊那台，好。
+# name ! >fix
+N Can you write down your name and number? It's for the report. | 可以寫下你的名字和電話嗎？寫報告要用的。 | -
+E Can you write your name here? | 可以把名字寫在這裡嗎？
+W ok 答應他，馬上寫
+W taiwan 你只有台灣的電話號碼，問他可不可以
+A taiwan | I only have a Taiwanese number. Is that okay? | 我只有台灣的電話，可以嗎？ | taiwanese/taiwan
+A ok | Sure, no problem. | 好，沒問題。 | ^sure/^yes/^yeah/problem/^okay
+R ok | Thanks. I appreciate it. | 謝謝，麻煩你了。
+R taiwan | That's fine. You can put your email, too. | 沒關係，也可以寫電子郵件。
+Z Thanks for being so patient. Sorry for the trouble. | 謝謝你這麼有耐心，不好意思造成你的麻煩。
+
+[地雷]
+! The machine didn't give me my change. | change 在這裡是「找的錢」，不是「改變」。找錢、零錢都叫 change，不用加 s。
+! I put in a twenty. | 講鈔票可以只說數字：a twenty 是一張二十元鈔，a five 是一張五元鈔。聽到 Do you have a five? 就是在問你有沒有五元鈔。
+
+[字]
+out of order=故障
+change=找的錢; receipt=收據; add=加; money=錢; card=卡; print=列印; phone=手機; buy=買; tickets=車票; start=開始; machine=機器; ate=吃掉了; give=給; ticket=車票; froze=當掉了; cancel=取消; happened=發生; put=放; twenty=二十; came=來了; gate=閘門; open=打開; tried=試了; work=有用; button=按鈕; door=門; only=只; cards=卡; probably=大概; use=用; other=另外的; look=看; going=去; let=讓; fine=沒關係; even=甚至、更; help=幫忙; ugh=唉; sometimes=有時候; pay=付錢; got=拿到; least=至少; try=試; hang=等; office=辦公室; later=晚一點; minutes=分鐘; call=叫; somebody=有人; end=最後; little=一點; tap=點; first=先; huh=啊（語氣）; left=左邊; write=寫; name=名字; number=電話號碼; appreciate=感謝; email=電子信箱; taiwan=台灣; problem=問題
+change it to=把它改成; chinese=中文; get a receipt=拿收據; add money to=加值到; print from=從…列印; two tickets=兩張票; start over=重來; won't take=不收; didn't give me=沒有給我; pressed=按了; nothing happened=沒反應; paid=付錢了; put in=放進去; a twenty=二十元鈔; nothing came out=什麼都沒出來; tapped=感應了; three times=三次; didn't work=沒有用; pushed=按了; only takes=只收; jammed=卡住了; hit=按; have to=得、必須; the other one=另外那台; open it up=打開來; take a look=看一看; going on=發生; came out fine=正常出來; come out=出來; help button=求助鈕; giving you trouble=給你惹麻煩（出問題）; does that=會那樣; pay with=用…付; at least=至少; gave you=給你了; after that=在那之後; try hitting=試著按; buttons=按鈕; hang on=等一下; get your money=拿你的錢; get it back=拿回來; ticket office=售票處; five minutes=五分鐘; call somebody=打電話叫人來; asks you=問你; at the end=最後; hit yes=按「是」; globe=地球（圖案）; up here=上面這裡; tap that=點那個; this one=這一台; right here=就在這裡; on the left=在左邊; write down=寫下來; name and number=名字和電話; no problem=沒問題; appreciate it=很感謝; put your email=寫你的電子郵件; trouble=麻煩; have a good one=祝你順利; press=按; hitting=按; giving=給; gave=給了; asks=問; takes=收; times=次
+doors=門; being=（是…的樣子）; patient=有耐心
+pressing=按; taiwanese=台灣的; get you your change=把找的錢拿給你; get somebody down here=叫人過來; being so patient=這麼有耐心; get you your money=把你的錢拿給你; print you one=印一張給你; need to=得; it's this one=是這台
+still=還是; service=服務
+customer service=服務窗口; still didn't work=還是沒用; tried again=又試了一次; get you your money back=把錢還給你
+break=休息; another=再一個; report=報告
+needs=需要; needs a break=需要休息一下; another ticket=再一張票; for the report=寫報告要用的; the trouble=麻煩、困擾; over there=那邊
+also=還有

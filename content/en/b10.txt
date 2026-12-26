@@ -1,0 +1,124 @@
+@no 210
+@title 裡面有什麼
+@sign Today's Soup
+@goal 點餐前先問清楚：裡面有沒有你不能吃的、能不能不要放，不確定的就不要點
+@npc 店員，三十幾歲男生，講話輕鬆，做事很仔細
+@voice us-m2
+@scene 一家輕鬆的小餐廳，中午人不多，你坐下來看菜單，黑板上寫著今天的湯，店員走過來
+@persona 你是美國一家小餐廳的服務生，三十幾歲男生，負責帶位、點餐、端菜。講話輕鬆、口語，常說「Got it」「No problem」。客人說有不能吃的東西，你會很認真，一樣一樣確認；不確定的事，你會老實說不確定，也會勸客人不要點。
+
+[骨架]
+= Does this have 〇〇 in it? | 問裡面有沒有某樣東西 | have + in it
+S Does this have <eggs> in it? | 裡面有蛋嗎？ | 你不吃蛋，指著菜單上的沙拉問店員。 | ~T9667928
+S Does this have <pork> in it? | 裡面有豬肉嗎？ | 朋友不吃豬肉，你幫他問餃子裡包什麼。 | T9667929
+S Does this have <alcohol> in it? | 裡面有酒嗎？ | 你等一下要開車，那塊蛋糕聞起來有酒味。 | ~T9667928
+S Does this have <milk> in it? | 裡面有牛奶嗎？ | 你不喝牛奶，那碗湯看起來白白的。 | ~T9667928
+S Does this have <nuts> in it? | 裡面有堅果嗎？ | 你對堅果過敏，甜點上面灑了碎碎的東西。 | ~T9667928
+S Does this have <anything spicy> in it? | 裡面有放辣的東西嗎？ | 你很怕辣，照片上那碗麵紅通通的。 | ~T9667928
+= I can't eat 〇〇. | 跟店員說你不能吃什麼 | can't eat
+S I can't eat <raw fish>. | 我不能吃生魚。 | 朋友想點壽司拼盤，店員問你可不可以。 | ~T11870665
+S I can't eat <beef>. | 我不能吃牛肉。 | 店員推薦牛排，可是你一吃牛排就不舒服。 | ~T1907940
+S I can't eat <dairy>. | 我不能吃奶製品。 | 店員推薦濃湯，你怕裡面有牛奶和起司。 | ~T1907940
+S I can't eat <anything spicy>. | 我不能吃辣的。 | 朋友想點辣雞翅，你先跟店員說。 | ~T1907940
+S I can't eat <peanuts>. | 我不能吃花生。 | 那盤涼麵的醬聞起來很香，你怕有花生。 | ~T1907940
+S I can't eat <shellfish>. | 我不能吃蝦蟹和貝類。 | 店員推薦海鮮拼盤，上面都是有殼的。 | ~T11870665
+= Can you make it without 〇〇? | 請店家不要放某樣東西 | can you make + without
+S Can you make it without <onions>? | 可以不要放洋蔥嗎？ | 你不敢吃洋蔥，正要點漢堡。 | ~T3730411
+S Can you make this without <cheese>? | 這個可以不要放起司嗎？ | 你指著菜單上的三明治，可是你不吃起司。 | W:blog.openl.io
+S Can you make it without <cilantro>? | 可以不要放香菜嗎？ | 你最怕香菜，照片上那道菜上面都是。 | ~T3730411
+S Can you make it without <mayo>? | 可以不要放美乃滋嗎？ | 你不愛美乃滋，正要點三明治。 | ~T3730411
+S Can you make it without <nuts>? | 可以不要放堅果嗎？ | 你牙齒不好，沙拉上面灑了好多核桃。 | ~T3730411
+S Can you make it without <the sauce>? | 可以不要淋醬嗎？ | 你怕太鹹，正要點烤雞。 | ~T3730411
+
+[聽]
+L Do you have any food allergies? | 你有食物過敏嗎？ | food allergies | ~T66996
+L Let me check with the kitchen. | 我去跟廚房確認一下。 | the kitchen | ~T2007723
+L It's made with shrimp stock. | 那是用蝦子高湯做的。 | shrimp stock | ~T5352076
+L Everything's fried in the same oil. | 全部都是用同一鍋油炸的。 | the same oil | -
+L We can leave that out for you. | 那個可以幫您不要放。 | leave that out | ~T10873210
+L There's no shrimp in that one. | 那一道裡面沒有蝦子。 | no shrimp | -
+L Sorry, I can't guarantee it. | 抱歉，這我沒辦法保證。 | can't guarantee | ~T2245805
+
+[講清楚]
+O 你在一家小餐廳，正要點餐。你對蝦子過敏，一點點也不行，不過魚可以吃。你想點湯，可是不知道裡面有沒有蝦子。把這些講給店員聽。
+N Hey there! Are you ready to order? | 嗨！可以點餐了嗎？ | ~T54369
+P I can't eat shrimp. I'm allergic. | 我不能吃蝦子，我會過敏。 | 過敏，不能吃蝦子 | allergic/can't eat/allergy | ~T1907940
+? Is there anything you can't eat? | 有什麼不能吃的嗎？
+P I can't have even a little bit. | 我一點點也不能吃。 | 一點點也不行 | little/bit/at all | -
+? Is a little bit okay? | 一點點可以嗎？
+P But fish is fine. | 可是魚可以。 | 魚可以吃 | fish | -
+? What about other seafood? | 其他海鮮呢？
+P Does the soup have shrimp in it? | 湯裡有蝦子嗎？ | 問湯裡有沒有蝦子 | soup/in it | ~T9667928
+? Any questions about the menu? | 菜單有什麼想問的嗎？
+Z Good question. Let me check with the kitchen. | 問得好，我去跟廚房確認一下。
+
+[上場]
+O 你在一家小餐廳，正要點餐。你對蝦子過敏，一點點也不行，不過魚可以吃。店裡今天有一道湯，你想先問清楚再點。
+# ng
+N Before you order, do you have any food allergies? | 點餐之前，請問有食物過敏嗎？ | ~T66996
+N Hey there! Is there anything you can't eat? | 嗨！有什麼不能吃的嗎？ | -
+E Any food allergies? | 有食物過敏嗎？
+W shrimp 對蝦子過敏，不能吃
+A shrimp | I can't eat shrimp. I'm allergic. | 我不能吃蝦子，我會過敏。 | shrimp/allergic/shellfish
+R shrimp | Got it. No shrimp. | 了解，不要蝦子。
+# little
+N Is a little bit okay? | 一點點可以嗎？ | -
+N What if there's just a tiny bit? | 如果只有一點點呢？ | -
+E Can you have a little? | 可以吃一點點嗎？
+W none 不行，一點點也不行
+A none | No, I can't have even a little bit. | 不行，我一點點也不能吃。 | ^no/^nope/^not/even a/at all/can't
+R none | Okay. I'll be extra careful. | 好，我會特別小心。
+# other s
+N What about other seafood? | 其他海鮮呢？ | -
+N Can you eat fish? | 魚可以吃嗎？ | -
+E What about fish? | 那魚呢？
+W fish 魚可以吃
+A fish | Fish is fine. | 魚可以。 | fish/is fine/yes i can/yeah i can
+R fish | Perfect. Our fish stew is really good today. | 太好了，我們今天的燉魚很好吃。
+# pot ! >other <soup
+N The fish stew's made in the same pot as the shrimp. Is that okay? | 燉魚會跟蝦子用同一個鍋子煮，可以嗎？ | -
+E We cook shrimp in that pot, too. Is that okay? | 那個鍋子也會煮蝦子，可以嗎？
+W other 問可不可以用乾淨的鍋子煮
+W no 不行，那樣也不能吃
+A other | Can you make it in a clean pot? | 可以用乾淨的鍋子煮嗎？ | clean/different/another/separate/new pot
+A no | Sorry, I can't have that, either. | 不好意思，那樣我也不能吃。 | ^no/^sorry/can't/not okay
+R other | Sure, we can do that. | 可以，沒問題。
+R no | No problem. We'll use a clean pot. | 沒問題，我們會用乾淨的鍋子。
+# soup
+C 換你問他：今天的湯裡有沒有蝦子。
+A ask | Does the soup have shrimp in it? | 湯裡有蝦子嗎？ | soup/shrimp/in it
+I Yeah, it's made with shrimp stock. The salad's safe, though. | 有，那是用蝦子高湯做的，不過沙拉沒問題。 | 有，不過沙拉可以吃
+I Nope! Just chicken and vegetables. | 沒有！只有雞肉和蔬菜。 | 沒有，只有雞肉和蔬菜
+I There's shrimp on top, but we can make yours without it. | 上面有放蝦子，不過可以幫你做一份不放的。 | 有，不過可以做不放的
+I The kitchen isn't sure, so I'd skip it. | 廚房也不確定，我建議先不要點。 | 廚房也不確定，不建議點
+Q 湯裡有沒有蝦子？
+# order
+N So what can I get you? | 那您要點什麼？ | ~T1839610
+N All right, what would you like? | 好，那您要點什麼？ | -
+E What would you like to eat? | 您想吃什麼？
+W stew 點燉魚
+W onion 點燉魚，問可不可以不要放洋蔥
+A onion | I'll have the fish stew. Can you make it without onions? | 我要燉魚，可以不要放洋蔥嗎？ | onion
+A stew | I'll have the fish stew, please. | 我要燉魚，麻煩你。 | fish/stew/i'll have/please
+R onion | No onions. You got it! | 不要洋蔥，沒問題！
+R stew | Good choice. You got it! | 選得好，沒問題！
+# rec ! >soup <order
+N The garlic bread's really good, too. Want to try some? | 大蒜麵包也很好吃，要不要試試？ | -
+E Would you like some garlic bread, too? | 要不要也來一點大蒜麵包？
+W check 問裡面有沒有蝦子
+W cheese 要，問可不可以不要放起司
+A check | Does it have shrimp in it? | 裡面有蝦子嗎？ | shrimp/in it
+A cheese | Sure. Can you make it without cheese? | 好啊，可以不要放起司嗎？ | cheese
+R check | Nope, no shrimp. Just butter, garlic, and cheese. | 沒有，沒有蝦子，只有奶油、大蒜和起司。
+R cheese | Yeah, we can leave the cheese off. | 可以啊，我們可以不要放起司。
+Z I'll tell the kitchen, no shrimp at all. | 我會跟廚房說，完全不要放蝦子。
+
+[地雷]
+! I can't eat shrimp. I'm allergic. | 只說 I don't eat shrimp，聽起來容易像「我不愛吃蝦」，店家不一定會特別小心。會過敏，就把 allergic 講出來。
+! I'd better skip it, then. | 意思是「那我還是不要點好了」。店員說 I'm not sure 或 I can't guarantee it，就是他也不確定。不確定就不要點，說這句，換別道。
+
+[字]
+pork=豬肉; alcohol=酒; milk=牛奶; nuts=堅果; spicy=辣; eat=吃; fish=魚; beef=牛肉; onions=洋蔥; cheese=起司; cilantro=香菜（美國的講法）; mayo=美乃滋; sauce=醬; food=食物、吃的; allergies=過敏; let=讓; check=問一下、確認; kitchen=廚房; made=做的; shrimp=蝦子; stock=高湯; everything's=全部都是; fried=炸的; same=一樣的; leave=（leave … out＝不要放）; ready=準備好; order=點餐; little=一點; bit=一點點; other=其他的; seafood=海鮮; questions=問題; menu=菜單; question=問題; allergic=過敏; even=連; fine=可以、沒問題; soup=湯; got=（got it＝了解）; tiny=很小的; extra=特別; careful=小心; perfect=太好了; today=今天; pot=鍋子; problem=問題; use=用; clean=乾淨的; either=也（不）; salad's=沙拉是; safe=安全; though=不過; chicken=雞肉; top=上面; skip=跳過、不要點; choice=選擇; try=試試看; better=比較好
+eggs=蛋; raw=生的; dairy=奶製品; peanuts=花生; shellfish=蝦蟹貝類; oil=油; guarantee=保證; stew=燉菜; vegetables=蔬菜; fish stew=燉魚; raw fish=生魚; in it=在裡面; without=不要放、沒有; food allergies=食物過敏; check with=跟…確認; made with=用…做的; shrimp stock=蝦子高湯; the same oil=同一鍋油; leave that out=不要放那個; can't guarantee=沒辦法保證; even a little bit=連一點點; a little bit=一點點; a tiny bit=一點點; extra careful=特別小心; the same pot=同一個鍋子; a clean pot=乾淨的鍋子; on top=在上面; i'd skip it=我建議不要點; better skip it=還是不要點好了; i'd better=我最好; what can i get you=要點什麼; good choice=選得好; you got it=沒問題; no shrimp at all=完全沒有蝦子; at all=完全; ready to order=可以點餐了; before you order=點餐之前; anything spicy=辣的東西; isn't sure=不確定; sure=確定; got it=了解; want to try some=要不要試試
+stew's=燉菜是
+garlic=大蒜; bread's=麵包（…是）; bread=麵包; butter=奶油; cook=煮; garlic bread=大蒜麵包

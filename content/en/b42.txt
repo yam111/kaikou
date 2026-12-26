@@ -1,0 +1,120 @@
+@no 242
+@title 天氣和新聞
+@sign Going Up
+@goal 把新聞上看到的天氣講給鄰居聽：明天怎麼樣、什麼時候變嚴重、飛機會不會停、你打算怎麼辦
+@npc 樓上鄰居，四十幾歲女生，有兩個小孩和一隻狗，很愛聊天氣
+@voice ca-f
+@scene 冬天早上的公寓電梯，慢慢往上爬，鄰居抱著一大袋狗飼料跟你打招呼
+@persona 你是住在樓上的鄰居，四十幾歲女生，有兩個小孩和一隻狗，剛買完狗飼料回來。常在電梯裡跟人聊天氣，講話親切、愛開自己玩笑。你媽明天下午要搭飛機來看你。一次只問一件事，不講災難的細節。
+
+[骨架]
+= I heard 〇〇 | 把聽到、看到的消息告訴別人 | i heard/i hear/they say/they're saying
+S I heard <it's going to snow tomorrow>. | 聽說明天會下雪。 | 鄰居穿著薄外套要出門，你剛剛滑到氣象的消息。 | ~T3986628
+S I heard <there's a storm coming>. | 聽說有暴風雨要來。 | 朋友還在排週末露營的事，你看到新聞的警告。 | ~T13891087
+S I heard <prices are going up>. | 聽說東西要漲價了。 | 朋友還在考慮要不要買，你看到下個月的消息。 | ~T3986628
+S I heard <school's closed tomorrow>. | 聽說明天學校停課。 | 你收到通知，鄰居家有兩個小孩，好像還不知道。 | ~T3986628
+S I heard <they're building a new station>. | 聽說要蓋一個新車站。 | 路口圍起來施工，鄰居問你在蓋什麼。 | ~T3986628
+S I heard <the game got canceled>. | 聽說比賽取消了。 | 外面下大雨，朋友還穿著球衣準備出門。 | ~T2360766
+= I hope 〇〇 | 希望事情順利 | i hope/hopefully
+S I hope <it clears up soon>. | 希望快點放晴。 | 窗外下了三天雨，鄰居說週末想在院子烤肉。 | T12526070
+S I hope <your flight's okay>. | 希望你的飛機沒問題。 | 鄰居拖著行李箱，今晚要回老家，外面風很大。 | ~T14039045
+S I hope <it's not too bad>. | 希望不會太嚴重。 | 大家都在講今晚的風雪，你也有點擔心。 | ~T2360874
+S I hope <you stay dry>. | 希望你不會淋濕。 | 鄰居沒帶傘，外面開始飄雨了。 | ~T9161094
+S I hope <the power stays on>. | 希望不會停電。 | 上次風雪一來，整棟樓都黑了三個小時。 | ~T237833
+S I hope <you get home safe>. | 希望你平安到家。 | 路面結冰了，朋友還要開一個小時的車。 | ~T9161094
+= It might 〇〇 | 不確定，先提醒一下 | might/may
+S It might <snow tonight>. | 今晚可能會下雪。 | 鄰居的車停在路邊，你看到氣溫一直往下掉。 | ~T1230486
+S It might <be a little late>. | 可能會晚一點到。 | 朋友一直看錶，問你公車怎麼還沒來。 | ~T3428508
+S It might <get worse>. | 可能會變得更糟。 | 鄰居說外面還好，想等一下再出門買菜。 | ~T3729868
+S It might <stop by noon>. | 可能中午前就停了。 | 朋友看雪下這麼大，想把下午的約取消。 | ~T1230486
+S It might <rain all day>. | 可能會下一整天的雨。 | 朋友想把被子拿出去曬。 | ~T1230486
+S It might <be icy out there>. | 外面可能結冰了。 | 鄰居穿著高跟鞋要出門，昨天晚上零下十度。 | ~T7060253
+
+[聽]
+L Did you see the forecast? | 你看氣象預報了嗎？ | the forecast | -
+L They're calling for a foot of snow. | 氣象說會下三十公分的雪。 | a foot of snow | -
+L It's supposed to start around noon. | 應該是中午左右開始下。 | supposed to start | -
+L It's freezing out there. | 外面冷死了。 | freezing | -
+L I'm not going anywhere tomorrow. | 我明天哪裡都不去。 | not going anywhere | -
+L Bundle up, okay? | 穿暖一點喔。 | Bundle up | -
+
+[講清楚]
+O 鄰居還不知道明天的天氣。你看到新聞說明天有暴風雪，下午雪會變大，飛機可能會停飛。所以你想今天先去買水和麵包。把這些事告訴她。
+N Morning! Wow, it's cold today, huh? | 早啊！哇，今天好冷喔。 | -
+P I heard on the news there's a blizzard coming tomorrow. | 我聽新聞說，明天有暴風雪要來。 | 新聞說明天有暴風雪 | blizzard/snowstorm/snow storm/storm | ~T13891087
+? So what's it going to be like tomorrow? | 那明天天氣會怎麼樣？
+P The snow's going to get heavier in the afternoon. | 下午雪會變大。 | 下午雪會變大 | afternoon/worse/heavier | -
+? When does it get bad? | 什麼時候會變嚴重？
+P They might cancel a lot of flights. | 可能會取消很多班飛機。 | 飛機可能會停飛 | cancel/flight | ~T2243261
+? What about the airport? | 那機場呢？
+P I'm going to buy some water and bread today. | 我今天要去買水和麵包。 | 今天先買水和麵包 | water/bread | ~T4275756
+? So what are you going to do? | 那你打算怎麼辦？
+Z Good idea. I'd better get some, too. | 好主意，我也該去買一點。
+
+[上場]
+O 你在公寓電梯裡碰到鄰居。你看到新聞說明天有暴風雪，下午雪會變大，飛機可能會停飛，所以你今天要先去買水和麵包。她跟你聊起天氣。
+# news
+N Hey! Did you hear anything about the weather tomorrow? | 嗨！你有聽說明天天氣會怎麼樣嗎？ | -
+N Morning! Any idea what tomorrow's going to be like? | 早啊！你知道明天天氣會怎麼樣嗎？ | -
+E What's the weather tomorrow? | 明天天氣怎麼樣？
+W storm 聽說明天有暴風雪
+A storm | I heard there's a blizzard coming tomorrow. | 聽說明天有暴風雪要來。 | blizzard/snowstorm/snow storm/storm
+R storm | A blizzard? And I just washed my car! | 暴風雪？我才剛洗車耶！
+# when s
+N So when does it get bad? | 那什麼時候會變嚴重？ | -
+N Is it bad in the morning, too? | 早上也很嚴重嗎？ | -
+E When does it get bad? | 什麼時候變嚴重？
+W pm 聽說下午會變得更嚴重
+A pm | I heard it's going to get worse in the afternoon. | 聽說下午會變得更嚴重。 | afternoon/after lunch/after noon
+R pm | Okay, so I'll walk the dog in the morning. | 好，那我早上先去遛狗。
+# flights s
+N What about flights? Will they still be flying tomorrow? | 那飛機呢？明天還會飛嗎？ | -
+N Do you think the airport's going to close? | 你覺得機場會關嗎？ | -
+E Will the planes still fly? | 飛機還會飛嗎？
+W cancel 可能會取消很多班飛機
+A cancel | They might cancel a lot of flights. | 可能會取消很多班飛機。 | cancel/canceled/might/not fly
+R cancel | Yeah, that happens here every winter. | 對啊，這裡每年冬天都這樣。
+# plan s
+N So what are you going to do? | 那你打算怎麼辦？ | -
+N Are you ready for it? | 你準備好了嗎？ | -
+E What's your plan? | 你有什麼打算？
+W shop 今天先去買水和麵包
+A shop | I'm going to buy some water and bread today. | 我今天要去買水和麵包。 | water/bread/store/shopping/groceries
+R shop | Smart. The bread always sells out first. | 聰明，每次都是麵包先賣光。
+# back
+C 換你問她明天要做什麼。
+A back | How about you? What are you doing tomorrow? | 那你呢？你明天要做什麼？ | how about you/what about you/what are you/doing tomorrow/your plan
+I I'm working from home. In my pajamas! | 我在家上班，穿著睡衣！ | 在家上班
+I I'm making a big pot of soup. | 我要煮一大鍋湯。 | 煮一大鍋湯
+I I'm building a snowman with my kids. | 我要跟小孩堆雪人。 | 跟小孩堆雪人
+Q 她明天要做什麼？
+# flight ! >flights
+N Oh no. My mom's flying in tomorrow afternoon! | 糟糕，我媽明天下午要搭飛機來！ | -
+E My mom's on a flight tomorrow. | 我媽明天搭飛機。
+W hope 跟她說希望飛機沒問題
+A hope | I hope her flight's okay. | 希望她的飛機沒問題。 | hope/okay/ok/fine/all right
+R hope | Thanks. She already packed three suitcases. | 謝謝，她都打包好三個行李箱了。
+# home ! >news
+N Do you get snow like this in Taiwan? | 台灣也會下這麼大的雪嗎？ | -
+E Does it snow in Taiwan? | 台灣會下雪嗎？
+W no 不太會，只有高山上才有
+A no | Not really. Only high up in the mountains. | 不太會，只有高山上才有。 | not really/no/mountain/mountains
+R no | Lucky! I'll be shoveling all weekend. | 真好！我整個週末都要鏟雪了。
+Z This is my floor. Stay warm, okay? | 我到了，要保暖喔！
+
+[地雷]
+! I hope it clears up soon. | 還有可能發生的事，用 I hope。I wish 通常是講跟現在不一樣、不太可能的事。
+! It might snow tonight. | might 後面直接接 snow，不加 to，也不加 s。
+
+[字]
+i heard=聽說; it's going to snow=會下雪; snow=下雪、雪; tomorrow=明天; storm=暴風雨、風雪; coming=要來了; prices=價格; going up=上漲; school's=學校（是）; closed=沒開、停課; building a new=蓋一個新的; station=車站; game=比賽; got canceled=被取消了
+i hope=希望; clears up=放晴; soon=快點; flight's=飛機（是）; not too bad=不會太糟; stay dry=不淋濕; power=電; stays on=一直有; get home safe=平安到家
+it might=可能會; tonight=今晚; a little late=晚一點; get worse=變得更糟; stop=停; by noon=中午以前; rain=下雨; all day=一整天; icy=結冰的; out there=外面
+did you see=你看…了嗎; forecast=氣象預報; calling for=預報說會有; a foot of=三十公分左右的; supposed to=應該、預計要; start=開始; around noon=中午左右; freezing=冷死了; not going anywhere=哪裡都不去; bundle up=穿暖一點
+morning=早安、早上; wow=哇; cold=冷; today=今天; huh=對吧; on the news=新聞上; going to be like=會是什麼樣子; blizzard=暴風雪; the snow's=雪（是）; get heavier=變大; in the afternoon=下午; get bad=變嚴重; they might=他們可能會; cancel=取消; a lot of=很多; flights=班機; what about=那…呢; airport=機場; buy=買; some=一些; water=水; bread=麵包; good idea=好主意; i'd better=我最好、我該
+hear=聽到; anything about=關於…的事; weather=天氣; any idea=知不知道; tomorrow's=明天（是）; just washed=才剛洗; my car=我的車; bad=嚴重、糟; walk the dog=遛狗; planes=飛機; still be flying=還會飛; still fly=還會飛; the airport's=機場（是）; close=關閉; happens=發生; here=這裡; every winter=每年冬天
+are you ready=你準備好了嗎; plan=打算; smart=聰明; always=每次都; sells out=賣光; first=最先; how about you=那你呢; working from home=在家上班; pajamas=睡衣; making=煮、做; big pot of=一大鍋; soup=湯; building a snowman=堆雪人; kids=小孩; my mom's=我媽（是）; flying in=搭飛機來; on a flight=在飛機上; her flight's=她的飛機（是）; already=已經; packed=打包了; suitcases=行李箱
+like this=像這樣; not really=不太會; only=只有; high up=很高的地方; mountains=山; lucky=真好、好幸運; shoveling=鏟雪; all weekend=整個週末; my floor=我的樓層; stay warm=保暖
+Taiwan=台灣
+what are you doing=你要做什麼
+afternoon=下午

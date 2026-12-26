@@ -1,0 +1,134 @@
+@no 245
+@title 請人轉告
+@sign Phone Message
+@goal 打去公司找人，人不在：問什麼時候回來，再把要說的事請同事一件一件轉告
+@npc 她的同事，設計部的，三十幾歲男生，講話俐落、很有禮貌
+@voice in-m
+@scene 星期三下午，你打電話到設計公司找 Emma，接電話的是她的同事
+@persona 你是設計公司的員工，三十六歲男生，在印度長大，講話俐落又有禮貌。Emma 剛好不在位子上，你幫她接電話：先說她不在、大概什麼時候回來，再問要不要留話，把時間、地點一件一件記下來，最後確認電話號碼。沒聽清楚會請對方再說一次。句子短，一次只問一件事。
+
+[骨架]
+= Could you tell her 〇〇? | 請人把話帶給她：後面接一整句話 | tell her
+S Could you tell her <I called>? | 可以跟她說我打來過嗎？ | 她不在，也沒什麼急事，你只想讓她知道你找過她。 | ~T4240393
+S Could you tell her <I'll be late>? | 可以跟她說我會晚到嗎？ | 跟她約好兩點，路上塞車，她沒接手機，你打去公司。 | ~T4240393
+S Could you tell her <the meeting's at three>? | 可以跟她說會議是三點嗎？ | 她還不知道開會時間，你請坐她旁邊的人轉告。 | ~T11862758
+S Could you tell her <I got the package>? | 可以跟她說包裹我收到了嗎？ | 她寄了東西給你，你打去她家，是她室友接的。 | ~T4240393
+S Could you tell her <I'm on my way>? | 可以跟她說我在路上了嗎？ | 她在餐廳等你，沒接手機，你打去請店員說一聲。 | ~T3467784
+S Could you tell her <I can't make it>? | 可以跟她說我去不了嗎？ | 晚上約好吃飯，你突然發燒，是她室友接的電話。 | ~T4240393
+S Could you tell her <I said hi>? | 可以幫我跟她問聲好嗎？ | 遇到老同學的哥哥，你很久沒看到老同學了。 | ~T8715677
+= When will she 〇〇? | 問她什麼時候會怎麼樣 | when will she
+S When will she <be back>? | 她什麼時候回來？ | 同事說她剛離開位子，你想等一下再打。 | T11952988
+S When will she <be free>? | 她什麼時候有空？ | 她整天都在開會，你想找個時間跟她談。 | ~T16758
+S When will she <land>? | 她的飛機什麼時候降落？ | 你要去機場接她，先打電話問她先生。 | ~T10491431
+S When will she <be done>? | 她什麼時候會忙完？ | 她在裡面上課，你在教室外面等著接她。 | ~T8723201
+S When will she <be home>? | 她什麼時候會在家？ | 打去她家，是她媽媽接的，說她還在外面。 | ~T9178936
+S When will she <get here>? | 她什麼時候會到？ | 大家都到齊了，就差她一個，你問她室友。 | ~T9181004
+S When will she <be ready>? | 她什麼時候會好？ | 你開車來接她，她還在樓上化妝，她妹妹來開門。 | ~T9440704
+= Could you ask her to 〇〇? | 請人叫她做一件事：後面接動作 | ask her to
+S Could you ask her to <call me back>? | 可以請她回我電話嗎？ | 她不在，這件事你想直接跟她講。 | ~T4208497
+S Could you ask her to <check her email>? | 可以請她看一下電子郵件嗎？ | 你昨天把檔案寄給她，到現在都沒回。 | ~T4208497
+S Could you ask her to <bring the photos>? | 可以請她帶照片來嗎？ | 晚上要一起選封面，東西都在她那裡。 | ~T4208497
+S Could you ask her to <wait for me>? | 可以請她等我一下嗎？ | 你快到了，怕她先走，打去她在的那家咖啡店。 | ~T10338879
+S Could you ask her to <send me the address>? | 可以請她把地址傳給我嗎？ | 明天要去她朋友家，你還不知道在哪裡。 | ~T10565217
+S Could you ask her to <come a little early>? | 可以請她早一點來嗎？ | 明天有活動，你需要人手先幫忙擺椅子。 | ~T11242228
+S Could you ask her to <turn down the music>? | 可以請她把音樂關小聲一點嗎？ | 樓上的房客在放歌，你要睡了，打給房東。 | ~T4208497
+
+[聽]
+L She's away from her desk. | 她現在不在位子上。 | away from her desk | -
+L She's on another call. | 她在講另一通電話。 | another call | ~T301066
+L She's out of the office today. | 她今天不在公司。 | out of the office | -
+L I'll have her call you back. | 我會請她回電話給你。 | call you back | -
+L Can I put you on hold for a second? | 可以請您在電話上等我一下嗎？ | on hold | -
+L Could you spell that for me? | 可以幫我拼一下嗎？ | spell that | -
+L I'll pass it on. | 我會轉告的。 | pass it on | -
+
+[講清楚]
+O 你跟設計公司的人約好明天見面，你想改成三點。地方跟上次一樣，照片你會帶去。有什麼問題的話，想請她打給你。她剛好不在，你把這些事講給她同事聽，請他轉告。
+N Can I take a message? | 要幫你留話嗎？ | T54359
+P Could you tell her I'd like to meet at three instead? | 可以跟她說，我想改成三點見面嗎？ | 明天的見面改成三點 | three/3 | ~T4240393
+? What would you like me to tell her? | 你要我跟她說什麼呢？
+P It'll be the same place as last time. | 地方跟上次一樣。 | 地方跟上次一樣 | same/last time | -
+? And where are you meeting? | 那你們約在哪裡？
+P I'll bring the photos with me. | 我會把照片帶去。 | 照片你會帶去 | photo/photos/picture/pictures/bring | -
+? Does she need to bring anything? | 她需要帶什麼嗎？
+P Could you ask her to call me if there's a problem? | 有問題的話，可以請她打給我嗎？ | 有問題請她打給你 | call/problem | ~T4208497
+? Is there anything else? | 還有別的事嗎？
+Z Got it. I'll let her know. | 好，我會跟她說。
+
+[上場]
+O 星期三下午，你打電話到設計公司找 Emma。你跟她約好明天見面，要給她看照片。你想把時間改成三點，地方跟上次一樣，照片你會帶去。
+# who
+N Good afternoon, design team. How can I help you? | 午安，這裡是設計部，有什麼可以幫您？ | -
+N Hello, design team. | 您好，這裡是設計部。 | -
+E Hello, who are you calling for? | 您好，請問要找哪位？
+W ask 說你是 Alex，問 Emma 在不在
+W please 說你是 Alex，想請 Emma 聽電話
+A please | Hi, this is Alex. Can I speak to Emma, please? | 你好，我是 Alex。可以請 Emma 聽電話嗎？ | speak/talk
+A ask | Hi, this is Alex. Is Emma there? | 你好，我是 Alex。請問 Emma 在嗎？ | emma/alex/there
+R please | Hi, Alex. I'm afraid she's not at her desk. | 你好，Alex。不好意思，她不在位子上。
+R ask | Hi, Alex. Sorry, she just stepped out. | 你好，Alex。不好意思，她剛離開位子。
+# back
+C 她不在。問他 Emma 什麼時候回來。
+A ask | When will she be back? | 她什麼時候回來？ | when/back/what time/how long
+I She should be back around four. | 她應該四點左右回來。 | 四點左右
+I She'll be back in about thirty minutes. | 她大概三十分鐘後回來。 | 三十分鐘後左右
+I She's seeing a client, so maybe after five. | 她去見客戶，可能要五點以後。 | 去見客戶，可能五點以後
+Q Emma 大概什麼時候回來？
+# message s
+N Can I take a message? | 要幫你留話嗎？ | T54359
+N Is there anything you'd like me to tell her? | 有什麼要我跟她說的嗎？ | -
+E Any message for her? | 有話要留給她嗎？
+W three 請他轉告：明天想改成三點見面
+A three | Could you tell her I'd like to meet at three instead? | 可以跟她說，我想改成三點見面嗎？ | three/3
+R three | Sure. Let me write that down. | 好，我記一下。
+# place s
+N And where are you two meeting? | 那你們約在哪裡？ | -
+N Okay. And where is it? | 好，那是在哪裡呢？ | -
+E Where's the meeting? | 在哪裡見面？
+W same 請他轉告：地方跟上次一樣
+A same | Could you tell her it's the same place as last time? | 可以跟她說，地方跟上次一樣嗎？ | same/last time
+R same | Same place as last time. Got it. | 地方跟上次一樣，好。
+# photo s
+N Does she need to bring anything? | 她需要帶什麼嗎？ | -
+N Should she get anything ready? | 她需要準備什麼嗎？ | -
+E Should she bring anything? | 她要帶什麼嗎？
+W photo 不用，照片你會帶去
+A photo | No, I'll bring the photos with me. | 不用，我會把照片帶去。 | photo/photos/picture/pictures/bring
+R photo | Great. I'll tell her that. | 太好了，我會跟她說。
+# phone
+N What's the best number to reach you? | 打哪支電話最容易聯絡到你？ | -
+N If she has any questions, where can she reach you? | 如果她有問題，要怎麼聯絡你？ | -
+E What number should she call? | 她要打哪支電話？
+W this 有問題的話，請她打這支電話給你
+A this | Could you ask her to call me at this number? | 可以請她打這支電話給我嗎？ | number/call/this one/phone
+R this | The one you're calling from? Sure. | 你現在打來的這支嗎？好的。
+# slow ! >message <phone
+N Sorry, could you say the time again, a little slower? | 不好意思，時間可以再說一次，慢一點嗎？ | -
+E Sorry, what time was that? | 不好意思，你剛剛說幾點？
+W three 慢慢再說一次：明天三點
+A three | Sure. Three o'clock tomorrow. | 好，明天三點。 | three/3
+R three | Three o'clock tomorrow. Thank you. | 明天三點，謝謝。
+# now ! >message <phone
+N Oh, she just walked in. Would you like to talk to her? | 啊，她剛好進來了。你要跟她講話嗎？ | -
+E She's back now. Do you want to talk to her? | 她回來了。你要跟她講話嗎？
+W yes 好，麻煩請她聽
+W no 不用，請他轉告是三點就好
+A no | That's okay. Could you just tell her it's at three? | 沒關係，可以幫我跟她說是三點就好嗎？ | tell her/that's okay/no need/^no/just/three
+A yes | Yes, please. That'd be great. | 好，麻煩你，太好了。 | yes/please/great/sure/yeah/ok
+R no | Sure, no problem. | 好，沒問題。
+R yes | One second. ...Sorry, she just got another call. I'll pass it on. | 等我一下。…不好意思，她又接了另一通電話。我會轉告她。
+Z All right, I'll give her the message. Thanks for calling! | 好，我會幫你轉告她。謝謝你打來！
+
+[地雷]
+! Could you ask her to call me back? | 要請接電話的人叫她「做一件事」，用 ask her to，後面接動作。只是把話帶到，用 tell her，後面接一整句，像 Could you tell her I called? 說成 tell her to call me 也很常聽到，只是 ask her to 比較客氣。
+! She just stepped out. | step out 是暫時離開一下，不是下班、也不是離職。通常不會太久，可以接著問 When will she be back?
+
+[字]
+phone message=電話留言
+could you tell her=可以跟她說; i called=我打來過; i'll be late=我會晚到; the meeting's=會議是; at three=三點; thank you=謝謝; on my way=在路上了; i can't make it=我去不了; i said hi=我問候她; when will she=她什麼時候會; be back=回來; be free=有空; call me=打給我; be ready=準備好; could you ask her to=可以請她; call me back=回我電話; check her email=看一下電子郵件; bring the photos=帶照片來; wait for me=等我; send me the address=把地址傳給我; come a little early=早一點來
+away from her desk=不在位子上; on another call=在講另一通電話; out of the office=不在公司; today=今天; have her call you back=請她回電話給你; spell that=拼那個字; for me=幫我; pass it on=轉告
+take a message=幫忙留話; i'd like to meet=我想要見面; instead=改成（那樣）; would you like me to=你要我; tell her=跟她說; the same place=一樣的地方; last time=上次; where are you meeting=你們約在哪裡; with me=帶在身上; need to=需要; if there's a problem=有問題的話; anything else=別的事; got it=知道了; let her know=跟她說
+good afternoon=午安; design team=設計部; how can i help you=有什麼可以幫您; hello=您好; who are you calling for=你要找哪位; this is=我是（電話裡報名字）; is emma there=Emma 在嗎; about=關於; just stepped out=剛離開位子; should be=應該會; around four=四點左右; thirty minutes=三十分鐘; seeing a client=去見客戶; maybe=可能; after five=五點以後; anything you'd like=你想要…的事; any message=有什麼話要留; let me write that down=我記一下; you two=你們兩個; where's=在哪裡; get anything ready=準備什麼; great=太好了; best number=最容易打通的電話; reach you=聯絡到你; has any questions=有問題; what number=哪支電話; at this number=打這支電話; the one=那一支; calling from=打來用的; say the time again=再說一次時間; a little slower=慢一點; what time was that=剛剛說幾點; three o'clock=三點; tomorrow=明天; walked in=走進來; talk to her=跟她講話; now=現在; that's okay=沒關係; that'd be great=那太好了; no problem=沒問題; one second=等一下; got another call=又接了一通電話; all right=好; give her the message=幫你轉告她; thanks for calling=謝謝你打來
+alex=Alex（名字）; emma=Emma（名字）; meeting=見面、會議; same=一樣的; place=地方; call=打電話
+i got the package=包裹我收到了; land=降落; be done=忙完; be home=在家; get here=到這裡; turn down the music=把音樂關小聲; put you on hold=請你在電話上等一下; for a second=一下子; i'm afraid=不好意思、恐怕; at her desk=在她的位子上; speak to=跟…講電話; she'll=她會; bring anything=帶什麼東西
+where is it=在哪裡; it's at three=是三點

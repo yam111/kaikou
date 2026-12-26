@@ -1,0 +1,141 @@
+@no 214
+@title 別的顏色尺寸
+@sign Jackets
+@goal 架上沒有你要的，問有沒有別的顏色、尺寸，聽懂庫存怎麼樣，再決定買不買
+@npc 服飾店店員，二十幾歲男生，很隨和，動作很快
+@voice us-m2
+@scene 服飾店裡，你看上架上一件外套，可是沒有你要的顏色，店員走過來了
+@persona 你是服飾店的店員，二十五歲男生，隨和，動作很快。客人問有沒有別的顏色、尺寸，你會先問清楚尺寸、想要什麼樣的、什麼時候要，再去後面查庫存。查完會說只剩假人身上那件、市中心的店有，或是星期五會進貨，也會推薦別的顏色。
+
+[骨架]
+= Does this come in 〇〇? | 架上沒有你要的，問有沒有 | come in
+S Does this come in <black>? | 這個有黑色的嗎？ | 架上只剩白的，可是你喝咖啡老是滴到衣服。 | ~T60784
+S Does this come in <a medium>? | 這個有 M 號嗎？ | 手上這件太大，袖子長到蓋住整隻手。 | ~T60784
+S Does this come in <another color>? | 這個有別的顏色嗎？ | 樣子很喜歡，可是亮粉紅你穿不出門。 | ~T60784
+S Does this come in <a longer length>? | 這個有長一點的嗎？ | 試了一條裙子，膝蓋整個露出來，有點不習慣。 | ~T60784
+S Does this come in <kids' sizes>? | 這個有小孩的尺寸嗎？ | 想買一樣的，跟六歲的女兒一起穿。 | ~T60784
+S Does this come in <a bigger size>? | 這個有大一點的尺寸嗎？ | 試穿了一件襯衫，扣子怎麼樣都扣不起來。 | ~T60784
+= Could you check 〇〇? | 請店員幫你查一下 | could you check
+S Could you check <in the back>? | 可以幫我去後面看一下嗎？ | 架上沒有，可是也許還有貨沒拿出來。 | ~T4264714
+S Could you check <online>? | 可以幫我查一下網路上有沒有嗎？ | 店裡真的賣完了，用寄的你也可以。 | ~T4264714
+S Could you check <your other stores>? | 可以幫我查一下別的分店嗎？ | 這裡賣完了，你明天還會去市區的另一頭。 | ~T4264714
+S Could you check <the price>? | 可以幫我查一下價錢嗎？ | 這件衣服翻來翻去，就是找不到吊牌。 | ~T41119
+S Could you check <if you have any left>? | 可以幫我查一下還有沒有剩嗎？ | 架上空空的，可是你昨天來的時候還看得到。 | ~T6231937
+S Could you check <one more time>? | 可以再幫我查一次嗎？ | 店員說沒有了，可是網站上寫還有一件。 | ~T4013744
+= I'm looking for something 〇〇. | 說你想要什麼樣的，請店員再找 | looking for something
+S I'm looking for something <lighter>. | 我想找輕一點的。 | 店員拿來的外套，重得像一袋米。 | ~T2064199
+S I'm looking for something <thinner>. | 我想找薄一點的。 | 台灣冬天不太冷，這件穿回去會流汗。 | ~T2064199
+S I'm looking for something <a bit cheaper>. | 我想找便宜一點的。 | 看了一下吊牌，超出你的預算了。 | ~T2064199
+S I'm looking for something <warmer>. | 我想找暖一點的。 | 下禮拜要去看雪，這件感覺擋不住風。 | ~T2064199
+S I'm looking for something <a little more casual>. | 我想找休閒一點的。 | 店員拿來一件西裝外套，你只是要去公園走走。 | ~T2064199
+S I'm looking for something <I can wear to work>. | 我想找上班也能穿的。 | 公司規定不能穿得太隨便。 | ~T2064199
+
+[聽]
+L Let me check in the back. | 我去後面看一下。 | in the back | ~T1820238
+L Sorry, we're out of stock. | 抱歉，沒貨了。 | out of stock | ~T629008
+L This is the last one. | 這是最後一件了。 | the last one | ~T1586525
+L We're getting more on Friday. | 我們星期五會進貨。 | getting more | -
+L Wanna try it on? | 要試穿看看嗎？ | try it on | ~T3327445
+L We can ship it to your hotel. | 我們可以寄到你的飯店。 | ship it | -
+
+[講清楚]
+O 你在服飾店看上一件外套，可是架上沒有你要的。跟店員說清楚：想要黑色的，M 號，要放進行李箱所以想要輕一點的，後天就要飛回台灣了。
+N Hey there. What are you looking for today? | 你好，今天想找什麼？ | -
+P I like this jacket, but do you have it in black? | 我喜歡這件外套，不過有黑色的嗎？ | 這件外套想要黑色的 | black | ~T9444659
+? What color are you looking for? | 你想要什麼顏色？
+P I need a medium. | 我要 M 號。 | 尺寸是 M 號 | medium | ~T2267150
+? What size do you need? | 你要幾號？
+P I want something light. It's going in my suitcase. | 我想要輕的，要放進行李箱。 | 要放行李箱，想要輕的 | light/suitcase | -
+? Is there anything else you're looking for in a jacket? | 外套還有什麼要求嗎？
+P I'm flying back to Taiwan the day after tomorrow. | 我後天要飛回台灣。 | 後天要回台灣 | tomorrow/flying/taiwan | ~T2544801
+? When do you need it by? | 你什麼時候要？
+Z Got it. Let me see what we have. | 懂了，我看看我們有什麼。
+
+[上場]
+O 你在服飾店看上一件外套，可是架上只有別的顏色。後天就要飛回台灣，還要放進行李箱，想要輕一點的。店員走過來了。
+# find
+N Hey there. Are you looking for a jacket? | 你好，在找外套嗎？ | -
+N That jacket's really popular right now. | 那件外套現在很受歡迎。 | -
+E Looking for something? | 在找什麼嗎？
+W black 問這件有沒有黑色的
+W color 問這件有沒有別的顏色
+A color | Does this come in another color? | 這個有別的顏色嗎？ | another/other/color/different
+A black | Does this come in black? | 這個有黑色的嗎？ | black
+R black | Yeah, it does. It depends on the size, though. | 有啊，不過要看尺寸。
+R color | Yeah, we have it in black. It depends on the size, though. | 有，有黑色的，不過要看尺寸。
+# size s
+N What size do you wear? | 你穿幾號？ | T64373
+N What size are you looking for? | 你要找幾號的？ | -
+E What size? | 幾號？
+W m 說要 M 號
+W tw 說你在台灣穿 M 號
+A tw | I'm usually a medium back in Taiwan. | 我在台灣通常穿 M 號。 | taiwan
+A m | A medium, please. | M 號，麻煩你。 | medium
+R m | A medium. Okay. | M 號，好。
+R tw | Okay. Let's start with a medium, then. | 好，那先從 M 號開始找。
+# light s
+N Anything else you're looking for in a jacket? | 外套還有什麼要求嗎？ | -
+N Is there anything else you need? | 還有別的需求嗎？ | -
+E Anything else? | 還有嗎？
+W light 要放進行李箱，想找輕的
+A light | I'm looking for something light. It's going in my suitcase. | 我想找輕的，要放進行李箱。 | light/lighter/suitcase/luggage
+R light | Then you'll love this one. It's super light. | 那你一定會喜歡這件，它超輕的。
+# when s
+N When do you need it by? | 你什麼時候要？ | -
+N Do you need it right away? | 你馬上就要嗎？ | -
+E When do you need it? | 什麼時候要？
+W home 後天要飛回台灣了
+A home | I'm flying home the day after tomorrow. | 我後天要飛回家了。 | tomorrow/flying/leaving
+R home | Oh, that's soon! Let's see what we have. | 喔，好快！我們來看看有什麼。
+# stock
+C 架上找不到黑色的 M 號。請他去後面找找看。
+A stock | Could you check in the back for a medium in black? | 可以幫我去後面找黑色的 M 號嗎？ | check/back/storage/have it
+I Sorry, the last one is on the mannequin. | 抱歉，最後一件在假人身上。 | 只剩假人身上那件
+I We're out, but our downtown store has one. | 我們沒有了，不過市中心的店有一件。 | 市中心的店有
+I We're out, but we're getting more on Friday. | 我們沒有了，不過星期五會進貨。 | 星期五會進貨
+Q 黑色的 M 號呢？
+# decide
+N So, what would you like to do? | 那你想怎麼辦？ | -
+N So, what do you think? | 那你覺得呢？ | -
+E What do you wanna do? | 你想怎麼辦？
+W online 請他查一下網路上有沒有
+W cheap 說想找再便宜一點的
+W think 說你要想一下
+A online | Could you check online? | 可以幫我查一下網路上有沒有嗎？ | online/website/internet
+A cheap | I'm looking for something a bit cheaper. | 我想找便宜一點的。 | cheap/cheaper/less expensive
+A think | Let me think about it. | 我想一下。 | think
+R online | Sure. Yep, it's on our website. | 好啊。有，我們網站上有。
+R cheap | Okay. The sale rack's right over there. | 好，特價區就在那邊。
+R think | Of course. Take your time. | 當然，慢慢來。
+# other ! >stock <decide
+N We have a medium in navy. Wanna try it on? | 深藍色的有 M 號，要試穿看看嗎？ | -
+E Wanna try the navy one? | 要試試深藍色的嗎？
+W try 好，問他試衣間在哪裡
+W no 說你真的很想要黑色
+A no | I was really hoping for black. | 我真的比較想要黑色的。 | black/^no
+A try | Sure. Where's the fitting room? | 好啊，試衣間在哪裡？ | fitting/try/yes/yeah/sure/okay
+R try | It's in the back, on your left. | 在後面，左手邊。
+R no | Yeah, I get it. Black goes with everything. | 嗯，我懂，黑色什麼都好搭。
+# ship ! >stock <decide
+N Another store can ship one to your hotel. Would that work? | 別的分店可以寄一件到你的飯店，這樣可以嗎？ | -
+E Want it shipped to your hotel? | 要寄到你的飯店嗎？
+W time 你後天就走了，問來不來得及
+W cost 問運費多少錢
+A cost | How much is shipping? | 運費多少錢？ | how much/cost/free/shipping fee
+A time | Will it get there in time? | 來得及送到嗎？ | in time/when/before/get there/get here/arrive
+R time | Yeah, it'll be there tomorrow night. | 可以，明天晚上就會到。
+R cost | It's free if you spend fifty dollars or more. | 買滿五十美元就免運費。
+Z Just let me know if you need anything else! | 還需要什麼再跟我說喔！
+
+[地雷]
+! Does this come in black? | come in 在這裡不是「進來」，是「有（這種顏色、尺寸）」。買衣服、包包、鞋子都能這樣問。
+! I'm looking for something lighter. | lighter 可以是「比較輕」，也可以是「顏色比較淺」。怕店員誤會，拿著衣服掂一下重量，或是說 lightweight，那就只有「輕」的意思。
+
+[字]
+Taiwan=台灣
+black=黑色; medium=M 號、中號; another=另一個、別的; color=顏色; longer=長一點的; kids=小孩; check=查一下; online=網路上; other=別的; stores=分店; price=價錢; size=尺寸、幾號; looking=在找; thinner=薄一點的; bit=一點點; cheaper=便宜一點的; less=沒那麼; bright=亮、鮮豔; work=上班; let=讓; stock=庫存; last=最後的; getting=進（貨）; more=更多; friday=星期五; try=試; ship=寄; hotel=飯店; today=今天; else=別的; jacket=外套; got=（got it＝懂了）; light=輕的; going=要放進; suitcase=行李箱; flying=搭飛機; day=天; tomorrow=明天; popular=很受歡迎; depends=要看; though=不過; start=開始; love=很喜歡; super=超級; hurry=趕; soon=很快; home=家; only=只; left=剩下的、左邊; downtown=市中心; store=店; sale=特價; course=（of course＝當然）; time=時間; navy=深藍色; goes=搭配; fitting=試穿; room=（fitting room＝試衣間）; night=晚上; free=免費; orders=訂單; fifty=五十; dollars=美元; shipping=運費; 
+length=長度; sizes=尺寸; lighter=輕一點的; warmer=暖一點的; wear=穿; jacket's=外套; website=網站; rack's=架子在; shipped=寄送; in black=黑色的; a medium=M 號; another color=別的顏色; a longer length=長一點的; kids' sizes=小孩的尺寸; in the back=在後面; your other stores=你們別的分店; one more time=再一次; a bit cheaper=便宜一點; wear to work=上班穿; let me check=我查一下; out of stock=沒貨了; the last one=最後一件; getting more=會再進貨; try it on=試穿; ship it=用寄的; going in my suitcase=要放進我的行李箱; flying back=飛回去; the day after tomorrow=後天; got it=懂了; looking for=在找; it depends on=要看…; start with=從…開始; super light=超輕; need it by=（什麼時候）之前要; we're out=我們沒貨了; think about it=考慮一下; sale rack's=特價區在; right over there=就在那邊; of course=當然; take your time=慢慢來; on your left=在你左手邊; get it=懂; goes with everything=什麼都好搭; would that work=這樣可以嗎; in time=來得及; be there=送到那裡; fitting room=試衣間; flying home=飛回家; what size=幾號
+little=一點; usually=通常; away=離開; mannequin=假人（模特兒）; hoping=希望、等著
+casual=休閒的; a little more casual=休閒一點的; right away=馬上; hoping for=希望是; get there=送到那裡; or more=以上; back in taiwan=在台灣的時候
+bigger=大一點的; a bigger size=大一點的尺寸; any left=還有剩; spend=花（錢）
+let me know=跟我說一聲; anything else=別的東西

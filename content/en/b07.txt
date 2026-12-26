@@ -1,0 +1,131 @@
+@no 207
+@title 家人朋友
+@sign Pizza Night
+@goal 拿照片介紹一個人：大你幾歲、住哪裡、做什麼、是怎樣的人，再問問對方的家人
+@npc 新朋友，二十幾歲女生，聚會上剛認識，反應很大，什麼都想知道
+@voice us-f2
+@scene 朋友家的披薩聚會，大家都吃飽了，你坐在沙發上滑手機，旁邊的新朋友湊過來看照片
+@persona 你是披薩聚會上剛認識的新朋友，二十五歲美國女生，好奇心很重，反應很大，看到照片就想問這是誰、住哪裡、做什麼。講話很快、很口語，常說「Aw」「No way」。你也很愛聊自己的家人，對方問你，你會多講兩句。
+
+[骨架]
+= My 〇〇 is really 〇〇. | 介紹一個人，說他是怎樣的人 | is + really
+S My <sister is really funny>. | 我姐姐很好笑。 | 你姐姐隨便講兩句話，大家就笑翻，介紹她。 | ~T12550077
+S My <dad is really quiet>. | 我爸話很少。 | 你爸一整天講不到五句話，介紹他的個性。 | ~T5148113
+S My <mom is really kind>. | 我媽人很好。 | 你媽看到誰都關心，還會塞東西給人吃，介紹她。 | ~T9639707
+S My <brother is really into sports>. | 我哥很迷運動。 | 你哥每天打球，半夜還爬起來看比賽，介紹他。 | ~T12311072
+S My <best friend is really smart>. | 我最好的朋友很聰明。 | 跟你最好的那個朋友，考試從來沒輸過，介紹他。 | ~T3921618
+S My <little sister is really shy>. | 我妹妹很怕生。 | 你妹妹一看到陌生人就躲到你後面，介紹她。 | ~T7733876
+S My <grandma is a really good cook>. | 我奶奶很會做菜。 | 你們每個週末都搶著回奶奶家吃飯，介紹她。 | ~T3431202
+= She lives 〇〇. / He works 〇〇. | 說他住哪裡、在哪裡上班 | lives/live/works/work
+S He lives <by himself>. | 他一個人住。 | 你弟上大學以後，自己在外面租房子。 | T293723
+S She lives <just down the street>. | 她就住在同一條街上。 | 你最好的朋友走路三分鐘就到你家。 | T311707
+S My parents live <in Taipei>. | 我爸媽住在台北。 | 對方問你爸媽在哪，他們家看得到一〇一。 | ~T3024057
+S He works <at a bank>. | 他在銀行上班。 | 對方問你爸做什麼，他每天幫人存錢、匯款。 | T416365
+S He works <nights>. | 他上夜班。 | 你哥都是大家要睡覺了才出門上班。 | ~T435048
+S She works <from home>. | 她在家工作。 | 你朋友不用進辦公室，每天在自己房間開會。 | ~T13247798
+= She's 〇〇 than me. | 跟自己比：大幾歲、誰比較厲害 | than me/than i
+S He's <two years older> than me. | 他比我大兩歲。 | 你三十歲，哥哥三十二歲，對方問你們差多少。 | T713261
+S She's <five years younger> than me. | 她比我小五歲。 | 你三十歲，妹妹二十五歲，對方問你們差多少。 | T1442197
+S He's <a lot taller> than me. | 他比我高很多。 | 照片裡你站在弟弟旁邊，只到他的肩膀。 | ~T749281
+S She's <a little shorter> than me. | 她比我矮一點。 | 照片裡你跟媽媽站在一起，她差你幾公分。 | ~T12652473
+S He's <better at math> than me. | 他數學比我好。 | 你弟才國中，你不會算的題目都問他。 | ~T8861143
+S He <gets up earlier> than me. | 他比我早起。 | 你七點起床的時候，你爸早就出門散步了。 | ~T6221634
+
+[聽]
+L Aw, who's this? | 喔，這是誰呀？ | who's this | ~T452769
+L You two look so much alike! | 你們兩個長得好像喔！ | so much alike | ~T249989
+L Do you have any brothers or sisters? | 你有兄弟姊妹嗎？ | brothers or sisters | T953192
+L I'm an only child. | 我是獨生女。 | only child | T2549080
+L I'm the middle child. | 我排中間。 | the middle child | -
+L Are you guys close? | 你們感情好嗎？ | close | -
+L You should bring her next time. | 下次帶她來嘛。 | bring her | -
+
+[講清楚]
+O 新朋友指著你手機裡的照片，問這是誰。那是你姐姐，比你大三歲，住在台灣南部，在醫院工作，很愛講話又很好笑。把她介紹給對方。
+N Aw, who's this? | 喔，這是誰呀？ | ~T452769
+P This is my sister. She's three years older than me. | 這是我姐姐，她比我大三歲。 | 姐姐，比你大三歲 | sister/older/three | ~T713261
+? So who is she? | 所以她是誰？
+P She lives in southern Taiwan. | 她住在台灣南部。 | 住在台灣南部 | southern/south/lives/live | ~T11737379
+? Where does she live? | 她住在哪裡？
+P She works at a hospital. | 她在醫院工作。 | 在醫院工作 | hospital/works/work | ~T13249629
+? What does she do? | 她是做什麼的？
+P She talks a lot, and she's really funny. | 她很愛講話，又很好笑。 | 愛講話，很好笑 | talks/talk/funny | ~T312397
+? What's she like? | 她是怎樣的人？
+Z She sounds great. I want to meet her! | 她感覺很棒，我好想認識她！
+
+[上場]
+O 披薩聚會上，新朋友湊過來看你手機裡的照片。照片裡是你姐姐，比你大三歲，住在台灣南部，在醫院工作，很愛講話又很好笑。
+# who
+N Aw, who's this? | 喔，這是誰呀？ | ~T452769
+N I love this picture! Who's this with you? | 我好喜歡這張照片！跟你一起的是誰？ | -
+E Who is she? | 她是誰？
+W sister 你姐姐，比你大三歲
+A sister | This is my sister. She's three years older than me. | 這是我姐姐，她比我大三歲。 | sister/older/three
+R sister | Oh, your sister! She has such a great smile. | 喔，你姐姐啊！她笑起來好好看。
+# live s
+N Does she live in Taiwan? | 她住在台灣嗎？ | -
+N So where does she live? | 那她住在哪裡？ | -
+E Where does she live? | 她住在哪裡？
+W south 住在台灣南部
+A south | She lives in southern Taiwan. | 她住在台灣南部。 | south/southern/lives in
+R south | Nice! I bet it's warm there. | 不錯耶！那邊一定很暖和。
+# work s
+N What does she do? | 她是做什麼的？ | -
+N So what does she do for work? | 那她是做什麼工作的？ | -
+E What's her job? | 她的工作是什麼？
+W hospital 在醫院工作
+A hospital | She works at a hospital. | 她在醫院工作。 | hospital/nurse/doctor/works at
+R hospital | Wow, that's a tough job. | 哇，那個工作很辛苦耶。
+# like s
+N What's she like? | 她是怎樣的人？ | T10862602
+N So what's your sister like? | 那你姐姐是怎樣的人？ | ~T10862602
+E Is she quiet? Is she fun? | 她話少嗎？跟她在一起好玩嗎？
+W talk 很愛講話，又很好笑
+A talk | She talks a lot, and she's really funny. | 她很愛講話，又很好笑。 | talks/talk/funny/loud
+R talk | Ha! I like her already. | 哈！我已經喜歡上她了。
+# sibs
+C 換你問她：她有沒有兄弟姊妹。
+A ask | Do you have any brothers or sisters? | 你有兄弟姊妹嗎？ | brother/sister/sibling/how about you/what about you/your family
+I I have a big brother. He's a firefighter. | 我有一個哥哥，他是消防員。 | 一個哥哥，是消防員
+I I have two little sisters. They're so loud! | 我有兩個妹妹，她們超吵的！ | 兩個妹妹，都很吵
+I Nope, I'm an only child. It's just me and my dog. | 沒有，我是獨生女，只有我和我的狗。 | 沒有，她是獨生女
+Q 她有沒有兄弟姊妹？
+# alike ! >who <sibs
+N You two look so much alike! Do you get that a lot? | 你們兩個長得好像喔！常有人這樣說嗎？ | -
+E Do people say you look alike? | 有人說你們長得像嗎？
+W yes 對，常有人說你們很像
+W no 你比較像爸爸
+A no | Not really. I look more like my dad. | 沒有耶，我比較像我爸。 | dad/father/mom/mother/^no/^not
+A yes | Yeah, we get that a lot. | 對啊，常有人這樣說。 | ^yeah/^yes/a lot/always/everybody
+R yes | I can see why. You have the same eyes. | 難怪，你們的眼睛一模一樣。
+R no | Oh, really? I want to see your dad now. | 真的喔？我現在好想看你爸的照片。
+# bring ! >like <sibs
+N If she ever comes to visit, let's all hang out! | 她哪天來玩的話，我們大家一起出去！ | -
+E Can I meet her someday? | 我哪天可以認識她嗎？
+W yes 好啊，姐姐一定會很開心
+W busy 她工作很忙，你先問問她
+A busy | She's really busy, but I'll ask her. | 她很忙，不過我會問問她。 | busy/ask her
+A yes | Sure, she'd love that! | 好啊，她一定會很開心！ | ^sure/^yes/^yeah/love/great
+R yes | Yay! I can't wait. | 耶！好期待喔。
+R busy | No pressure. Whenever she has time. | 不用勉強，等她有空再說。
+# other ! >sibs
+N And who's this guy? | 那這個男生是誰？ | ~T1886551
+E And him? Who is he? | 那他呢？他是誰？
+W friend 你最好的朋友，在銀行上班
+W cousin 你表弟，比你小兩歲
+A cousin | He's my cousin. He's two years younger than me. | 他是我表弟，比我小兩歲。 | cousin/younger
+A friend | He's my best friend. He works at a bank. | 他是我最好的朋友，在銀行上班。 | friend/bank/works at
+R cousin | No way! He's so tall. | 真的假的！他好高喔。
+R friend | You guys look so happy in this one. | 你們這張看起來好開心喔。
+Z Next time I'll show you my photos, too. | 下次換我給你看我的照片。
+
+[地雷]
+! She's three years older than me. | 比年紀的時候，差幾歲要放在前面：three years older than me。照中文的順序講成 older than me three years，對方要想一下才懂。
+! My sister is really funny. | funny 是「講話、做事很好笑」；fun 是「跟他在一起很好玩」。說 My sister is fun 也可以，意思是跟她出去會很開心。
+
+[字]
+sister=姐姐、妹妹
+funny=好笑; dad=爸爸; quiet=安靜; mom=媽媽; kind=人很好、善良; brother=哥哥、弟弟; into=（be into＝很迷）; sports=運動、球賽; best=最好的; friend=朋友; smart=聰明; little=一點; grandma=奶奶、外婆; cook=做菜的人; lives=住; street=街; parents=爸媽; live=住; taipei=台北; works=上班、工作; bank=銀行; nights=晚上; home=家; years=年; older=年紀比較大; younger=年紀比較小; lot=很多; better=比較好; gets=（gets up＝起床）; aw=喔（覺得好可愛）; look=看起來; much=很多; only=唯一的; child=小孩; middle=中間; guys=各位; close=感情好、親; bring=帶來; next=下一個; time=時間; sounds=感覺、聽起來; meet=認識; south=南部; taiwan=台灣; hospital=醫院; love=很喜歡; picture=照片; nice=不錯; bet=（I bet＝一定）; work=工作; job=工作; wow=哇; fun=好玩; ha=哈; already=已經; big=大; loud=吵; dog=狗; people=人; same=一樣的; eyes=眼睛; more=比較; comes=來; visit=來玩; hang=（hang out＝一起出去玩）; yay=耶; wait=等; pressure=壓力; busy=忙; ask=問; way=路; happy=開心; show=給…看; photos=照片
+really into=很迷; shy=怕生; himself=他自己; by himself=他自己一個人; taller=比較高; shorter=比較矮; math=數學; earlier=比較早; gets up=起床; alike=很像; look alike=長得像; look so much alike=長得好像; look more like=比較像; brothers=兄弟; sisters=姊妹; talks=講話; talks a lot=很愛講話; such=這麼; such a great smile=笑起來好好看; smile=笑容; warm=溫暖; i bet=一定; tough=辛苦、不容易; firefighter=消防員; ever=哪天; someday=哪天; whenever=什麼時候都可以; she'd=她會; she'd love that=她會很開心; guy=男生; this guy=這個男生; tall=高; no way=真的假的; cousin=表／堂兄弟姊妹; little sister=妹妹; little sisters=妹妹; big brother=哥哥; three years older=大三歲; two years older=大兩歲; two years younger=小兩歲; five years younger=小五歲; just down the street=就在同一條街上; works nights=上夜班; a really good cook=真的很會做菜; only child=獨生子、獨生女; you guys=你們; are you guys close=你們感情好嗎; bring her=帶她來; next time=下次; what does she do=她是做什麼的; what's she like=她是怎樣的人; does she do for work=她做什麼工作; for work=（工作上）; better at=比較會; a lot=很多; a lot taller=高很多; get that a lot=常被人這樣說; hang out=一起出去玩; comes to visit=來玩; can't wait=好期待; no pressure=不用勉強; has time=有空; i can see why=難怪; the same=一樣的; sounds great=感覺很棒; like=像
+southern=南部的
+middle child=排中間的小孩

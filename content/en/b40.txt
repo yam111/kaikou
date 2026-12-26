@@ -1,0 +1,128 @@
+@no 240
+@title 節日
+@sign Happy Fall
+@goal 把台灣的一個節日介紹清楚：什麼時候、是什麼日子、做什麼、吃什麼，再問對方這裡怎麼過節
+@npc 鄰居，五十幾歲女生，每個節日都把門口布置得很誇張，愛聊吃的
+@voice us-f
+@scene 九月的傍晚，隔壁鄰居在門口擺南瓜，看到你回家，問你台灣有什麼節日
+@persona 你是住在隔壁的美國鄰居，五十幾歲女生，每個節日都把門口布置得很誇張，現在正在擺南瓜。愛聊吃的，喜歡聽別的國家怎麼過節，會拿萬聖節、感恩節來比。講話熱情、會自嘲。一次只問一件事，不談宗教。
+
+[骨架]
+= It's a day when 〇〇 | 介紹那是怎樣的節日 | it's a day/it's the day/a day when
+S It's a day when <families get together>. | 是家人團聚的日子。 | 鄰居問農曆年是什麼節，平常住外地的人那天都會回來。 | ~T281823
+S It's a day when <everyone looks at the moon>. | 是大家一起看月亮的日子。 | 鄰居問中秋是什麼節，那天晚上你們全家都抬頭看天空。 | ~T281823
+S It's a day when <people race dragon boats>. | 是大家划龍舟比賽的日子。 | 鄰居看到你手機裡大家在河上拚命划槳，問那是什麼節。 | ~T281823
+S It's a day when <we take our moms out to eat>. | 是帶媽媽出去吃飯的日子。 | 五月有個星期天，餐廳都訂不到位子，你跟鄰居解釋。 | ~T281823
+S It's a day when <we eat sweet rice balls>. | 是吃湯圓的日子。 | 十二月白天最短的那天，你家會煮一鍋甜的，鄰居問原因。 | ~T281823
+S It's a day when <most stores are closed>. | 是大部分的店都沒開的日子。 | 鄰居想去台灣玩，你提醒大年初一很難買到東西。 | ~T281823
+= We 〇〇 together | 說大家一起做什麼 | we + together
+S We <have a big dinner> together. | 我們會一起吃一頓大餐。 | 除夕晚上你家的桌子擺滿了菜，鄰居問那天都怎麼過。 | ~T13713275
+S We <look at the moon> together. | 我們會一起看月亮。 | 中秋那天晚上，你們全家搬椅子坐到門口，抬著頭。 | ~T2547490
+S We <clean the whole house> together. | 我們會一起把整個家打掃乾淨。 | 農曆年快到了，每個人都分到抹布，鄰居問你們在忙什麼。 | ~T1893880
+S We <watch the fireworks> together. | 我們會一起看煙火。 | 十二月三十一號半夜，你們一群人都站在河邊等。 | ~T6974544
+S We <make dumplings> together. | 我們會一起包水餃。 | 過節前一天，全家圍著桌子，手上都是麵粉。 | ~T8813471
+S We <play mahjong> together. | 我們會一起打麻將。 | 農曆年吃飽以後，四個人圍著一張方桌坐到半夜。 | -
+= What do you do 〇〇? | 換你問對方，這裡都怎麼過 | what do you do/what do you guys do/what do you all do
+S What do you do <on Halloween>? | 你們萬聖節都做什麼？ | 鄰居在門口擺了一排南瓜，你想知道十月底那天怎麼過。 | T12129425
+S What do you do <for Christmas>? | 你們聖誕節都怎麼過？ | 十二月整條街都是燈，你想知道鄰居家有什麼習慣。 | T12225174
+S What do you do <on New Year's Day>? | 你們元旦那天都做什麼？ | 倒數完隔天放假，你好奇美國人那天都在幹嘛。 | T12828107
+S What do you do <for Thanksgiving>? | 你們感恩節都怎麼過？ | 十一月超市都是火雞，你想知道鄰居家怎麼安排。 | ~T5705361
+S What do you do <for your birthday>? | 你生日都怎麼過？ | 鄰居說她不愛吃蛋糕，你好奇她每年多一歲那天怎麼慶祝。 | ~T5705361
+S What do you do <on the Fourth of July>? | 你們七月四號國慶日都做什麼？ | 夏天到處都掛著國旗，你想知道放假那天鄰居做什麼。 | ~T5705361
+
+[聽]
+L So when is it? | 那是什麼時候？ | when is it | -
+L What do you guys do for it? | 你們會怎麼過？ | what do you guys do | -
+L Is there a special food you eat that day? | 那天有什麼特別會吃的東西嗎？ | special food | -
+L We go all out for Christmas around here. | 我們這邊聖誕節都過得很盛大。 | go all out | -
+L It's kind of a big deal in our family. | 這在我們家算是一件大事。 | a big deal | -
+L Aw, that sounds like so much fun. | 哇，聽起來好好玩喔。 | sounds like so much fun | -
+L Y'all should come over for Thanksgiving. | 感恩節你們來我家吧。 | come over | -
+
+[講清楚]
+O 鄰居問你最喜歡台灣的哪個節日。你最喜歡中秋節，在九月或十月，是大家一起看月亮的日子。你們會一起在外面烤肉，還會吃一種圓圓的餅，叫月餅。把這個節日介紹給她聽。
+N So what's your favorite holiday in Taiwan? | 那你最喜歡台灣的哪個節日？ | ~T906776
+P My favorite is the Moon Festival. It's in September or October. | 我最喜歡中秋節，在九月或十月。 | 中秋節，九月或十月 | september/october | W:moocota.com
+? So when is it? | 那是什麼時候？
+P It's a day when we all look at the moon. | 是大家一起看月亮的日子。 | 大家看月亮的日子 | at the moon/see the moon/watch the moon/full moon | ~T281823
+? What's it about? | 那是怎樣的日子？
+P We all barbecue outside together. | 我們會一起在外面烤肉。 | 一起在外面烤肉 | barbecue/barbeque/bbq/grill | ~T4502669
+? What do you guys do for it? | 你們會怎麼過？
+P We eat round cakes called mooncakes. | 我們會吃一種圓圓的餅，叫月餅。 | 吃圓圓的月餅 | mooncake/moon cake/round/cake | W:honichi.com
+? Is there a special food you eat that day? | 那天有什麼特別會吃的東西嗎？
+Z Aw, that sounds lovely. I'd love to try one. | 哇，聽起來好棒，我好想吃吃看。
+
+[上場]
+O 傍晚回到家，隔壁鄰居在門口擺南瓜，問你台灣的節日。你最喜歡中秋節，在九月或十月，是大家一起看月亮的日子。你們會一起在外面烤肉，還會吃圓圓的月餅。
+# favorite
+N So what's your favorite holiday in Taiwan? | 那你最喜歡台灣的哪個節日？ | ~T906776
+N Which holiday do you like best back in Taiwan? | 台灣的節日裡，你最喜歡哪一個？ | -
+E What's your favorite holiday? | 你最喜歡哪個節日？
+W moon 中秋節，大家一起看月亮
+A moon | The Moon Festival. We all look at the moon together. | 中秋節，大家會一起看月亮。 | moon
+R moon | Oh, I love that! A whole holiday for the moon. | 喔，我喜歡！專門給月亮的節日耶。
+# when s
+N So when is it? | 那是什麼時候？ | -
+N What time of year is that? | 那是一年裡的什麼時候？ | -
+E When is it? | 什麼時候？
+W fall 九月或十月
+A fall | It's in September or October. | 在九月或十月。 | september/october/fall/autumn
+R fall | Oh, so right around when I put my pumpkins out! | 喔，剛好就是我擺南瓜的時候！
+# do s
+N And what do you guys do for it? | 那你們會怎麼過？ | -
+N So you look at the moon. What else do you do? | 所以你們會看月亮，那還會做什麼？ | -
+E What do you do that day? | 那天都做什麼？
+W bbq 一起在外面烤肉
+A bbq | We all barbecue outside together. | 我們會一起在外面烤肉。 | barbecue/barbeque/bbq/grill
+R bbq | A cookout under the moon? Sign me up! | 月光下的烤肉會？算我一份！
+# eat s
+N Is there a special dessert, too? | 也有什麼特別的甜點嗎？ | -
+N Do you eat anything sweet for it? | 那天會吃什麼甜的嗎？ | -
+E Any special dessert? | 有特別的甜點嗎？
+W cake 吃圓圓的餅，叫月餅
+A cake | We eat round cakes called mooncakes. | 我們會吃一種圓圓的餅，叫月餅。 | mooncake/moon cake/round/cake
+R cake | Oh, my coworker gave me one once. So good! | 喔，我同事送過我一個，超好吃！
+# back
+C 換你問她：萬聖節都做什麼。
+A back | What do you do on Halloween? | 你們萬聖節都做什麼？ | halloween/what do you do/what do you guys do
+I I sit right here and give out candy all night. | 我就坐在這裡，發一整晚的糖果。 | 坐在門口發糖果
+I I dress up my dog. Last year he was a hot dog. | 我會幫我家的狗打扮，去年牠扮成熱狗。 | 幫狗狗打扮
+I We turn off the lights and watch scary movies. | 我們會把燈關掉，看恐怖片。 | 關燈看恐怖片
+Q 她萬聖節都做什麼？
+# invite ! >do
+N Hey, can I come to your next Moon Festival barbecue? | 欸，你們下次中秋烤肉，我可以去嗎？ | -
+E Can I come next time? | 下次我可以去嗎？
+W yes 當然可以，隨時歡迎
+W smoke 可以啊，不過煙會很大
+A smoke | Sure, but it gets really smoky. | 可以啊，不過煙會很大喔。 | smoke/smoky
+A yes | Of course! You're always welcome. | 當然！隨時歡迎你。 | of course/sure/yes/yeah/welcome
+R yes | You're the best. I'll bring potato salad. | 你最好了，我會帶馬鈴薯沙拉去。
+R smoke | Oh, my husband burns everything. I'm used to it. | 喔，我老公什麼都會烤焦，我習慣了。
+# why ! >do
+N Wait, so why do you barbecue on that day? | 等等，那天為什麼要烤肉啊？ | -
+E Why a barbecue? | 為什麼是烤肉？
+W idk 你也不太清楚，反正大家都這樣
+W ad 聽說是從一個電視廣告開始的
+A ad | I heard it started with a TV ad. | 聽說是從一個電視廣告開始的。 | tv/ad/commercial/t v
+A idk | I'm not sure. Everybody just does it. | 我也不確定，大家就都這樣。 | not sure/don't know/no idea/everybody/everyone
+R ad | A TV ad? Now that's funny. | 電視廣告？這也太好笑了。
+R idk | Ha! Same with us and turkey on Thanksgiving. | 哈！我們感恩節吃火雞也是這樣。
+Z Well, I'd better get dinner started. Save me a mooncake! | 好啦，我該去煮晚餐了。留一個月餅給我喔！
+
+[地雷]
+! What do you do on Halloween? | on 著重在當天做什麼（on Halloween、on New Year's Day），for 著重在怎麼慶祝這個節日（for Christmas、for Thanksgiving）。常常兩種都通，先照這樣講就好。
+! We eat round cakes called mooncakes. | 對方可能沒聽過的東西，先說它是什麼（round cakes），再用 called 接名字，比較容易懂。
+
+[字]
+a day when=…的日子; families=家人、家庭; get together=聚在一起; everyone=大家; looks at=看; look at=看; moon=月亮; race=比賽划; dragon boats=龍舟
+take our moms out=帶媽媽出去; eat=吃; sweet rice balls=湯圓; most=大部分的; stores=店; closed=沒開
+big dinner=大餐; together=一起; clean=打掃; whole=整個; house=房子、家; watch=看; fireworks=煙火; dumplings=水餃; play mahjong=打麻將
+halloween=萬聖節; christmas=聖誕節; new year's day=元旦; thanksgiving=感恩節; birthday=生日; the fourth of july=七月四號、美國國慶日
+you guys=你們; special=特別的; food=食物、吃的; go all out=辦得很盛大、全力去做; around here=我們這邊; kind of=算是、有點; a big deal=大事; family=家人; aw=噢; sounds=聽起來; so much fun=好好玩; y'all=你們（美國南方常講）; come over=來我家
+favorite=最喜歡的; holiday=節日; moon festival=中秋節; september=九月; october=十月; barbecue=烤肉; outside=在外面; people=大家、人們; round=圓的; cakes=糕餅; cake=糕餅; called=叫做; mooncakes=月餅; mooncake=月餅; lovely=很棒的; love=很喜歡; try=吃吃看
+best=最（喜歡）; back in=在…那邊; time of year=一年裡的時節; day=天; right around=差不多就是; put my pumpkins out=把南瓜擺出來; what else=還有什麼; cookout=戶外烤肉會; under=在…下面; sign me up=算我一份; dessert=甜點; coworker=同事; gave me one=送我一個; once=曾經、一次
+sit=坐; right here=就在這裡; give out=發、分送; candy=糖果; all night=整個晚上; dress up=打扮; dog=狗; last year=去年; hot dog=熱狗; turn off=關掉; lights=燈; scary movies=恐怖片
+next=下一次的; next time=下次; of course=當然; always welcome=隨時歡迎; bring=帶; potato salad=馬鈴薯沙拉; gets=變得; smoky=煙很大; save me=留給我; husband=老公; burns=烤焦; used to it=習慣了
+wait=等等; tv ad=電視廣告; funny=好笑; heard=聽說; started with=從…開始; not sure=不確定; everybody=大家; ha=哈; same=一樣; turkey=火雞; i'd better=我該…了; get dinner started=開始煮晚餐
+Taiwan=台灣
+anything sweet=甜的東西

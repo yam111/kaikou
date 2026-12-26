@@ -1,0 +1,122 @@
+@no 218
+@title 寄包裹
+@sign Post Office
+@goal 寄東西也不慌：講清楚寄到哪、裡面是什麼、會不會破、趕不趕時間
+@npc 郵局櫃台，五十幾歲女生，動作俐落，講話直接，人很熱心
+@voice us-f
+@scene 美國的郵局櫃台，你抱著一個紙箱排隊，輪到你了，要寄東西
+@persona 你是美國郵局櫃台的職員，五十三歲，動作俐落、講話直接，可是很熱心。會先請對方把箱子放到秤上，再一項一項問：要寄到哪裡、裡面是什麼、有沒有易碎的東西、趕不趕時間，然後告訴對方多久會到。寄到國外要填報關單，看到太重會提醒對方怎麼寄比較省錢。
+
+[骨架]
+= I'd like to send this 〇〇. | 說要寄到哪、怎麼寄 | send this/send it/like to send
+S I'd like to send this <to Taiwan>. | 我想把這個寄到台灣。 | 東西買太多，行李箱塞不下，你裝了一箱帶到郵局。 | ~T9819106
+S I'd like to send this <to my friend>. | 我想把這個寄給我朋友。 | 他搬到別的城市了，你買了生日禮物，沒空送過去。 | ~T9819106
+S I'd like to send this <to my hotel>. | 我想把這個寄到我的飯店。 | 不想拖著大箱子搭車，下個禮拜會住到那裡。 | ~T9819106
+S I'd like to send this <the fastest way possible>. | 我想用最快的方式寄這個。 | 你要寄文件回公司，很急，貴一點也沒關係。 | ~T6530855
+S I'd like to send this <the cheapest way>. | 我想用最便宜的方式寄這個。 | 你一點都不急，只想省錢。 | ~T6530855
+S I'd like to send this <with tracking>. | 我想寄這個，要能查寄到哪了。 | 怕東西不見，你想隨時在網路上看到它在哪。 | ~T6530855
+= How much / How long 〇〇? | 問這樣寄要多少錢、要多久 | how much/how long
+S How much is it <to send this>? | 寄這個要多少錢？ | 紙箱都封好了，你想先知道價錢，再決定要不要寄。 | ~T2418
+S How much is it <for two boxes>? | 兩箱要多少錢？ | 東西太多，你分成兩個紙箱裝。 | ~T2418
+S How much is it <with insurance>? | 加保險的話要多少錢？ | 裡面的東西有點貴，怕弄丟，想先問價錢。 | ~T2418
+S How long does it take <to get there>? | 要多久才會到？ | 家人在等你的包裹，你想先跟他們說一聲。 | T12691474
+S How long does it take <to get to Taiwan>? | 寄到台灣要多久？ | 下個月就要回家了，不知道人先到還是包裹先到。 | ~T12691474
+S How much is it <to ship overnight>? | 隔天就到的那種要多少錢？ | 你要寄文件到別的城市，明天就要用。 | ~T2418
+= There's 〇〇 inside. | 說裡面有什麼 | there's/inside
+S There's <a mug> inside. | 裡面有一個馬克杯。 | 你在博物館買了紀念品，怕被摔破，先提醒櫃台。 | ~T7752785
+S There's <a small gift> inside. | 裡面有一個小禮物。 | 你要寄給同學的，用漂亮的紙包好了。 | ~T7752785
+S There's <some candy> inside. | 裡面有一些糖果。 | 你買了幾包零食，要寄給表弟表妹。 | ~T7752785
+S There's <a pair of shoes> inside. | 裡面有一雙鞋子。 | 你在暢貨中心搶到特價，幫弟弟買的。 | ~T7752785
+S There's <a picture frame> inside. | 裡面有一個相框。 | 你把旅行的照片裝好，要寄給朋友掛在牆上。 | ~T7752785
+S There's <something breakable> inside. | 裡面有會破的東西。 | 櫃台的人準備把箱子往後面丟，你趕快講。 | ~T7752785
+
+[聽]
+L Where's this headed? | 這個要寄去哪裡？ | headed | -
+L Anything fragile, liquid, or perishable? | 有沒有易碎的、液體，或容易腐壞的東西？ | fragile | W:pe.usps.com
+L Go ahead and set it on the scale. | 直接放到秤上就好。 | on the scale | -
+L I'm gonna need you to fill this out. | 要請你填一下這張。 | fill this out | -
+L It's a little over four pounds. | 四磅多一點。 | over four pounds | -
+L It usually takes two to three weeks. | 通常要兩到三個禮拜。 | two to three weeks | -
+L Do you want insurance on that? | 你那個要加保險嗎？ | insurance | -
+
+[講清楚]
+O 你想把一箱東西寄到台灣。裡面是衣服和書，還有一個會破的馬克杯。你不急，想用最便宜的方式寄。講給櫃台的人聽。
+N Hi there. How can I help you? | 你好，需要什麼嗎？ | -
+P I'd like to send this box to Taiwan. | 我想把這箱東西寄到台灣。 | 想寄到台灣 | taiwan | ~T9819106
+? Where's it going? | 要寄到哪裡？
+P It's mostly clothes and books. | 裡面大部分是衣服和書。 | 裡面是衣服和書 | clothes/books | -
+? What's inside? | 裡面是什麼？
+P There's also a mug inside, and it's fragile. | 裡面還有一個馬克杯，是易碎的。 | 有一個馬克杯，會破 | mug/cup/break/fragile | ~T7752785
+? Anything fragile in there? | 裡面有易碎的東西嗎？
+P I'm not in a hurry, so the cheapest way is fine. | 我不急，用最便宜的方式就好。 | 不急，用最便宜的 | hurry/rush/cheapest/cheap | ~T256847
+? Do you need it there fast? | 你趕著要它寄到嗎？
+Z Okay, let's get this box on the scale. | 好，我們先把箱子放到秤上。
+
+[上場]
+O 你抱著一箱東西到美國的郵局，想寄到台灣。裡面是衣服和書，還有一個會破的馬克杯。你不急，想用最便宜的方式寄。
+# where
+N Next! Hi there. Where's this headed? | 下一位！你好，這個要寄去哪裡？ | -
+N Hi there. How can I help you? | 你好，需要什麼嗎？ | -
+E Where's it going? | 要寄到哪裡？
+W taiwan 寄到台灣
+A taiwan | I'd like to send this to Taiwan. | 我想把這個寄到台灣。 | taiwan
+R taiwan | Taiwan, okay. Set it on the scale for me. | 台灣，好。幫我放到秤上。
+# inside s
+N What's inside? | 裡面是什麼？ | -
+N What do you have in there? | 你裡面裝了什麼？ | -
+E What's in the box? | 箱子裡是什麼？
+W clothes 裡面是衣服和書
+A clothes | It's mostly clothes and books. | 大部分是衣服和書。 | clothes/books
+R clothes | Clothes and books. That's easy. | 衣服和書，那簡單。
+# fragile s
+N Anything fragile in there? | 裡面有易碎的東西嗎？ | -
+N Is there anything in there that could break? | 裡面有沒有可能會破的東西？ | -
+E Anything that could break? | 有沒有可能會破的東西？
+W mug 有一個馬克杯，會破
+A mug | Yeah, there's a mug inside. | 有，裡面有一個馬克杯。 | mug/cup/break/fragile
+R mug | Okay. As long as it's wrapped up well, you're fine. | 好，只要有包好就沒問題。
+# how s
+N Do you need it there fast, or is the cheapest way okay? | 你趕著要它寄到嗎？還是用最便宜的就好？ | -
+N How fast do you need it there? | 你要它多快寄到？ | -
+E Do you want fast or cheap? | 你要快的還是便宜的？
+W cheap 你不急，用最便宜的
+A cheap | I'm not in a hurry. The cheapest way is fine. | 我不急，用最便宜的方式就好。 | cheapest/cheap/cheaper/hurry/rush
+R cheap | Good call. That'll save you a lot. | 選得好，那樣可以省很多。
+# days
+C 問他這樣寄要多久才會到。
+A days | How long does it take to get there? | 要多久才會到？ | how long/how many days/how many weeks/when will/when does
+I About two weeks, if everything goes well. | 順利的話，大概兩個禮拜。 | 順利的話兩個禮拜
+I It usually takes two to three weeks. | 通常要兩到三個禮拜。 | 兩到三個禮拜
+I It's a busy time of year. Maybe a month. | 現在是旺季，可能要一個月。 | 可能要一個月
+Q 東西多久會到台灣？
+# form ! >inside <days
+N I'm gonna need you to fill out this customs form. | 要請你填一下這張報關單。 | W:pe.usps.com
+E Can you fill this out for me? | 可以幫我填一下這張嗎？
+W ok 好，馬上填
+W phone 你比較想用手機填，問他可不可以
+A phone | Can I do it on my phone? | 我可以用手機填嗎？ | phone/online
+A ok | Sure, no problem. | 好，沒問題。 | ^sure/^yes/^yeah/problem/^okay
+R ok | Thanks. Put down what's in the box and what it's worth. | 謝謝，把箱子裡是什麼、值多少錢寫上去。
+R phone | It's easier on paper. Here, use my pen. | 用紙本比較簡單，來，用我的筆。
+# heavy ! >inside <days
+N It's just over four pounds. It'll be cheaper if you take something out. | 超過四磅一點點。拿一點東西出來會比較便宜。 | W:pe.usps.com
+E Do you want to take something out? | 你要拿點東西出來嗎？
+W out 拿一本書出來
+W keep 不用拿，這樣就好
+A keep | No, that's okay. I'll leave it as is. | 不用沒關係，這樣就好。 | ^no/leave it/keep it/it's fine
+A out | Sure, I'll take out a book. | 好，我拿一本書出來。 | take/book/^sure/^yes/^okay
+R out | Perfect. Now you're under four pounds. | 太好了，現在不到四磅了。
+R keep | No problem. We'll send it as is. | 沒問題，那就照這樣寄。
+Z You're all set. It'll go out this afternoon. | 都好了，今天下午就會寄出去。
+
+[地雷]
+! I'd like to ship this to Taiwan. | ship 當動詞就是「寄送」，不一定是用船寄。send、mail、ship 都可以說。
+! There's a mug inside. | 一個東西用 There's，兩個以上通常用 There are，例如 There are two mugs inside。口語裡也常聽到大家都用 There's。
+
+[字]
+post office=郵局
+send=寄; taiwan=台灣; address=地址; hotel=飯店; way=方式; boxes=箱子; insurance=保險; mug=馬克杯; inside=裡面; small=小的; gift=禮物; shoes=鞋子; picture=照片; headed=要去; ahead=（go ahead＝直接…就好）; set=放; little=一點; usually=通常; takes=要花（時間）; weeks=禮拜; help=幫忙; going=去; fast=快; box=箱子; mostly=大部分; clothes=衣服; books=書; fine=可以、沒問題; next=下一位; easy=容易; put=貼、放; cheap=便宜; call=（good call＝選得好）; save=省; lot=很多; goes=進行; busy=忙; time=時間; year=年; maybe=可能; month=月; list=列出、寫上; paper=紙; use=用; pen=筆; phone=手機; problem=問題; cheaper=比較便宜; perfect=太好了; under=不到; leave=放著; book=書; afternoon=下午; ship=寄送
+air=空氣（by air＝空運）; by air=空運; cheapest=最便宜的; the cheapest way=最便宜的方式; tracking=追蹤、查寄到哪了; with tracking=可以查寄到哪了; candy=糖果; some candy=一些糖果; pair=一雙; a pair of shoes=一雙鞋子; frame=框; a picture frame=相框; breakable=會破的; something breakable=會破的東西; fragile=易碎的; liquid=液體; perishable=容易壞掉的（食物）; scale=秤; on the scale=放到秤上; fill=填; fill this out=填這張; fill out=填寫; pounds=磅; four pounds=四磅; break=破掉; could break=可能會破; hurry=趕; in a hurry=趕時間; not in a hurry=不急; glass=玻璃; dishes=盤子; sticker=貼紙; customs=海關; customs form=報關單; form=單子; easier=比較簡單; two boxes=兩箱; for two boxes=兩箱的話; a bigger box=大一點的箱子; bigger=大一點的; a small gift=小禮物; go ahead=直接…就好; set it on=把它放到…上; two weeks=兩個禮拜; two to three weeks=兩到三個禮拜; good call=選得好; save you a lot=幫你省很多; goes well=順利; if everything goes well=順利的話; busy time of year=一年裡很忙的時候、旺季; a month=一個月; everything=全部; on paper=用紙本; on my phone=用手機; under four pounds=不到四磅; over four pounds=超過四磅; just over=剛好超過; a little over=比…多一點; leave it like that=就這樣、不動它; take something out=拿東西出來; take out a book=拿一本書出來; a lot cheaper=便宜很多; as is=照現在這樣; you're all set=都好了; all set=都好了; go out=寄出去; this afternoon=今天下午; with insurance=加保險; insurance on that=幫那個加保險; to get there=到那裡; get there=到那裡; this address=這個地址; my hotel=我的飯店; gonna need you to=要請你（口語）; any=任何; in there=在裡面; help you=幫你; clothes and books=衣服和書; that's easy=那簡單
+friend=朋友; faster=比較快的; long=久; wrapped=包好的
+fastest=最快的; the fastest way=最快的方式; the faster one=快一點的那種; worth=值（多少錢）; what it's worth=值多少錢; put down=寫下; to my friend=給我朋友; wrapped up well=包好; as long as=只要; just like this=就照這樣; get to=到; to get to taiwan=寄到台灣; anything that could break=可能會破的東西; send this=寄這個
+possible=可能的; the fastest way possible=最快的方式; overnight=隔天就到; ship overnight=用隔天到的方式寄

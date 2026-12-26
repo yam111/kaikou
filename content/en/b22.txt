@@ -1,0 +1,141 @@
+@no 222
+@title 請櫃台叫車
+@sign Taxi
+@goal 請櫃台幫你叫到明天的車：講清楚幾點要、去哪裡、幾個人幾件行李，再問大概多少錢
+@npc 櫃台，市區的小飯店，四十幾歲女生，動作快，很會替客人想
+@voice us-f2
+@scene 晚上九點的飯店大廳，你明天一大早要去機場，走到櫃台請她叫車
+@persona 你是市區小飯店的晚班櫃台，四十四歲，動作快，講話輕鬆又親切。客人要叫車，會問幾點、去哪裡、幾個人、有沒有大行李，再打給計程車行。會主動提醒明天下雨，建議早一點出門，也會問要不要幫忙打包早餐。客人沒聽懂就換短一點的講法。
+
+[骨架]
+= Could you call me a cab 〇〇? | 請櫃台叫車，把時間、地點、人數一起講 | cab/cabs/taxi/taxis/car
+S Could you call me a cab <for six tomorrow morning>? | 可以幫我叫明天早上六點的計程車嗎？ | 隔天一大早要出門，前一晚先跟櫃台講好時間。 | ~T6337932
+S Could you call me a cab <right now>? | 可以現在就幫我叫計程車嗎？ | 外面下大雨，你馬上就要出門。 | ~T6337932
+S Could you call me a cab <to the airport>? | 可以幫我叫去機場的計程車嗎？ | 要搭飛機了，請櫃台叫車，順便講你要去哪。 | ~T6337932
+S Could you call us a cab <for five people>? | 可以幫我們叫一台坐得下五個人的計程車嗎？ | 你們人比較多，怕來的車坐不下。 | ~T6337932
+S Could you call us <two cabs>? | 可以幫我們叫兩台計程車嗎？ | 八個人要一起去吃飯，一台坐不下。 | ~T6337932
+S Could you call me a cab <with a car seat>? | 可以幫我叫有兒童座椅的計程車嗎？ | 你帶著一歲的小孩，想讓他坐得安全。 | ~T6337932
+= We have 〇〇. Is that okay? | 先講你的狀況，再問可不可以 | is that okay/is that all right/will that fit
+S We have <four suitcases>. Is that okay? | 我們有四個行李箱，可以嗎？ | 計程車停在面前，怕後車廂放不下。 | ~T3594750
+S We have <a stroller>. Is that okay? | 我們有嬰兒車，可以嗎？ | 推著小寶寶要上車，先問司機方不方便。 | ~T3594750
+S We have <a small dog>. Is that okay? | 我們有帶一隻小狗，可以嗎？ | 你的寵物裝在提籠裡，上車前先問一聲。 | ~T3594750
+S We have <a surfboard>. Is that okay? | 我們有一塊衝浪板，可以嗎？ | 要去海邊，手上的東西比人還高。 | ~T3594750
+S <There are five of us>. Is that okay? | 我們有五個人，可以嗎？ | 車子看起來不大，上車前先問坐不坐得下。 | ~T3594750
+S <I only have a card>. Is that okay? | 我只有卡，可以嗎？ | 身上沒有現金，怕這台車不能刷。 | ~T3594750
+= When should I leave 〇〇? | 問幾點出門才來得及 | when + leave/what time + leave
+S When should I leave <for a ten o'clock flight>? | 搭十點的飛機，我該幾點出門？ | 明天要回台灣，不知道該提早多久離開飯店。 | ~T9365336
+S When should I leave <to get there by noon>? | 想中午前到，我該幾點出門？ | 跟朋友約好十二點在隔壁城市吃飯。 | ~T9365336
+S When should I leave <if I walk>? | 用走的話，我該幾點出門？ | 餐廳訂七點，你不想搭車，想散步過去。 | ~T9365336
+S When should I leave <if it rains>? | 下雨的話，我該幾點出門？ | 天氣預報不太好，怕路上比較慢。 | ~T9365336
+S When should I leave <to beat the traffic>? | 想避開塞車，我該幾點出門？ | 聽說早上那條路會塞得很嚴重。 | ~T9365336
+S When should I leave <to see the fireworks>? | 想看煙火，我該幾點出門？ | 今晚河邊會放煙火，聽說人會很多。 | ~T9365336
+
+[聽]
+L Where are you headed tomorrow? | 您明天要去哪裡？ | Where are you headed | -
+L How many of you are going? | 你們有幾個人要去？ | How many of you | -
+L Do you want a regular cab or a van? | 您要一般的計程車，還是廂型車？ | a regular cab or a van | -
+L It's a flat rate to the airport. | 到機場是固定價。 | flat rate | -
+L It'll be here in about ten minutes. | 大概十分鐘會到。 | about ten minutes | -
+L They're pretty busy right now. | 他們現在很忙。 | pretty busy | -
+L Your cab's out front. | 您的車在門口了。 | out front | -
+
+[講清楚]
+O 明天早上五點半，你想請飯店叫一台計程車。你們要去機場，一共兩個人，有三個大行李箱。你也想先知道大概多少錢。晚上走到櫃台，把事情一次講清楚。
+N Good evening! What can I do for you? | 晚安！有什麼可以幫您的嗎？ | -
+P Could you call us a cab for five thirty tomorrow morning? | 可以幫我們叫明天早上五點半的計程車嗎？ | 明天早上五點半要計程車 | five thirty/cab/taxi | ~T6337932
+? What time do you need the cab? | 您幾點需要車？
+P We're going to the airport. | 我們要去機場。 | 要去機場 | airport | T10034125
+? Where are you headed? | 您要去哪裡？
+P There are two of us, and we have three big suitcases. | 我們兩個人，有三個大行李箱。 | 兩個人，三個大行李箱 | suitcase/suitcases/two of us/three | ~T12466719
+? How many people? And how many bags? | 幾個人？幾件行李？
+P About how much will it cost? | 大概要多少錢？ | 問大概多少錢 | how much/cost/price | T41217
+? Do you have any other questions? | 還有其他問題嗎？
+Z Okay, let me call the cab company real quick. | 好，我打給計程車行問一下，很快。
+
+[上場]
+O 晚上九點，你走到飯店櫃台。明天早上五點半要搭計程車去機場，你們兩個人，有三個大行李箱。
+# when
+N Good evening! What can I do for you? | 晚安！有什麼可以幫您的嗎？ | -
+N Hi there! How can I help? | 您好！需要幫忙嗎？ | -
+E Can I help you? | 需要幫忙嗎？
+W cab 請她叫明天早上五點半的計程車
+A cab | Could you call us a cab for five thirty tomorrow morning? | 可以幫我們叫明天早上五點半的計程車嗎？ | five thirty
+A other | Could you call us a cab? | 可以幫我們叫計程車嗎？ | cab/taxi/car
+R cab | Five thirty in the morning? Wow, that's early. | 早上五點半？哇，好早。
+G other > time
+# time ?
+N Sure. What time do you need it? | 沒問題，您幾點需要？ | -
+E What time? | 幾點？
+W five 明天早上五點半
+A five | Five thirty tomorrow morning, please. | 明天早上五點半，麻煩你。 | five thirty/thirty/five
+R five | Five thirty in the morning? Wow, that's early. | 早上五點半？哇，好早。
+# where s
+N Where are you headed? | 您要去哪裡？ | -
+N And where are you going? | 那您要去哪裡？ | -
+E Where to? | 去哪裡？
+W airport 你們要去機場
+A airport | We're going to the airport. | 我們要去機場。 | airport
+R airport | The airport, got it. | 機場，知道了。
+# bags s
+N How many people? And how many bags? | 幾個人？幾件行李？ | -
+N Just the two of you? And how many bags? | 就你們兩位嗎？有幾件行李？ | -
+E How many people? Any bags? | 幾個人？有行李嗎？
+W three 你們兩個人，三個大行李箱，問可不可以
+A three | There are two of us with three big suitcases. Is that okay? | 我們兩個人，帶三個大行李箱，可以嗎？ | suitcase/suitcases/three
+R three | That's fine. I'll ask for a bigger car. | 可以，我請他們派大一點的車。
+# price
+C 問她到機場大概要多少錢。
+A ask | About how much will it cost? | 大概要多少錢？ | how much/cost/price/fare
+I Probably around fifty dollars, plus tip. | 大概五十塊美金，小費另外算。 | 五十美元左右，小費另計
+I It's a flat rate. Sixty-five dollars. | 是固定價，六十五塊美金。 | 固定價六十五美元
+I Usually about forty, but more if there's traffic. | 通常四十塊左右，塞車的話會更貴。 | 四十美元左右，塞車更貴
+Q 大概要多少錢？
+# rain
+N Just so you know, it's supposed to rain in the morning. | 跟您說一聲，聽說早上會下雨。 | -
+N It's gonna rain tomorrow morning, by the way. | 對了，明天早上會下雨喔。 | -
+E It's gonna rain in the morning. | 早上會下雨。
+W ask 問她下雨的話，你們該幾點出門
+A ask | When should we leave if it rains? | 下雨的話，我們該幾點出門？ | when/what time/leave/early/earlier
+I I'd leave at five, just to be safe. I can change it for you. | 保險一點的話，我會五點走。我可以幫您改時間。 | 五點
+I Five thirty is still fine. You'll have plenty of time. | 五點半還是可以，時間很夠。 | 一樣五點半就好
+I Fifteen minutes earlier should be fine. | 早十五分鐘就可以了。 | 早十五分鐘
+Q 你們該幾點出門？
+# call
+N Want me to call your room when the cab gets here? | 車子到了，要我打電話到您房間嗎？ | -
+N Should I call your room when it's here? | 車來了，要打電話到您房間嗎？ | -
+E Should I call your room? | 要打電話到您房間嗎？
+W yes 好，請她打到房間
+W lobby 不用，你們會在大廳等
+A lobby | No thanks. We'll wait in the lobby. | 不用，謝謝，我們會在大廳等。 | lobby/wait/^no/down here
+A yes | Yes, please. That would be great. | 好，麻煩你，太好了。 | ^yes/^yeah/^sure/please/great
+R yes | You got it. | 沒問題。
+R lobby | Perfect. There's free coffee down here, too. | 太好了，這裡也有免費咖啡。
+# breakfast ! >where
+N Breakfast doesn't start until six thirty. Want me to pack you something to go? | 早餐六點半才開始。要我幫您準備一些帶走嗎？ | -
+E Want some breakfast to go? | 要帶早餐走嗎？
+W yes 好，跟她說你們兩個人
+W no 不用，你們到機場再吃
+A no | No thanks. We'll eat at the airport. | 不用，謝謝，我們到機場再吃。 | ^no/airport/fine
+A yes | Yes, please. For two people. | 好，麻煩你，兩個人的。 | ^yes/^yeah/^sure/please/two
+R yes | Okay, I'll have two bags ready for you. | 好，我會準備好兩袋給您。
+R no | Makes sense. There are plenty of places to eat there. | 也對，那裡有很多地方可以吃。
+# shuttle ! >where <bags
+N There's a cheaper shuttle, too. Do you still want a cab? | 也有比較便宜的接駁車，還是要叫計程車嗎？ | -
+E Cab or shuttle? | 計程車，還是接駁車？
+W cab 你們行李很多，還是要計程車
+W time 先問她第一班接駁車幾點
+A time | What time is the first shuttle? | 第一班接駁車是幾點？ | what time/when/first
+A cab | We have a lot of bags, so a cab is better. | 我們行李很多，還是計程車比較好。 | cab/bags/taxi/^yes/^yeah
+R time | Not until six thirty. Yeah, a cab is better. | 要到六點半。嗯，還是計程車好。
+R cab | Makes sense. | 有道理。
+Z All set. Good night! | 都好了，晚安！
+
+[地雷]
+! Could you call me a cab for five thirty? | 車子五點半要到，用 for。說成 at five thirty，容易被聽成「五點半的時候才打電話叫車」。
+! When should I leave for the airport? | leave for 後面接要去的地方，是「出發去那裡」。少了 for，leave the airport 會變成「離開機場」，方向剛好相反。
+
+[字]
+cab=計程車
+call=叫、打電話; tomorrow=明天; morning=早上; airport=機場; people=人; car=車子; suitcases=行李箱; small=小的; dog=狗; only=只; card=卡; leave=出發、離開; o'clock=點鐘; flight=班機; noon=中午; walk=走路; rains=下雨; traffic=塞車、車流; headed=要去; going=去; minutes=分鐘; time=時間; bags=行李、包包; thirty=三十; big=大; help=幫忙; wow=哇; early=早; fine=可以; bigger=大一點的; probably=大概; around=大約; fifty=五十; dollars=美元; usually=通常; forty=四十; more=更多; rain=下雨; still=還是; fifteen=十五; earlier=早一點; room=房間; perfect=太好了; free=免費的; coffee=咖啡; wait=等; lobby=大廳; breakfast=早餐; start=開始; ready=準備好; eat=吃; cheaper=比較便宜; shuttle=接駁車; better=比較好; first=第一個
+right now=現在馬上; flat rate=固定價; out front=在門口; good evening=晚安（見面時說）; other questions=其他問題; real quick=很快地; got it=知道了; you got it=沒問題; ask for=請他們派; supposed to=聽說會、應該會; by the way=對了; just to be safe=保險起見; just so you know=跟你說一聲; change it=改時間; plenty of=很多; gets here=到這裡; makes sense=有道理; a lot of=很多; good night=晚安（睡前說）; to go=帶走; all set=都好了; car seat=兒童座椅; two of us=我們兩個人; five of us=我們五個人; two of you=你們兩個人; down here=這裡（樓下）; pack you something=幫你準備一些吃的; pretty busy=很忙; cabs=計程車（兩台以上）; stroller=嬰兒車; surfboard=衝浪板; beat the traffic=避開塞車; fireworks=煙火; regular=一般的; van=廂型車; cab's=計程車（已經）; cab company=計程車行; cost=花（多少錢）; plus tip=小費另外算; sixty-five=六十五; let me=讓我
+places to eat=吃東西的地方
