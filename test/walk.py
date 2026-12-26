@@ -1,4 +1,5 @@
-# 用手機尺寸把一課從頭上到尾，每個畫面截一張，拼成總覽圖。用法：python test/walk.py ja 101 [wrong|quiet|hands|weak]
+# 用手機尺寸把一課從頭上到尾，每個畫面截一張，拼成總覽圖。用法：python test/walk.py ja 101 [wrong|quiet|hands|weak|old|twice]
+#   old：前面的課都上過了；twice：每次「下一步」都連點兩下，看有沒有整頁被跳過
 import json, math, os, sys
 from PIL import Image
 from shot import App, OUT
@@ -20,6 +21,20 @@ def sheet(names, out, cols=6, w=300):
     return OUT + out + '.png'
 
 
+def press(p, what=''):
+    """用真的手指點 window.__hit。程式自己的 click() 跟真的點不一樣：真的點，同一下會傳給剛換上去的下一頁（「上完了」曾經整頁被跳過）"""
+    if 'twice' in sys.argv and what.startswith('按'):
+        b = p.evaluate("(()=>{const r=window.__hit?.getBoundingClientRect();return r&&[r.x+r.width/2,r.y+r.height/2]})()")
+        if b:
+            p.touchscreen.tap(*b); p.wait_for_timeout(150); p.touchscreen.tap(*b)
+        return
+    try:
+        p.evaluate_handle('window.__hit').as_element().tap(timeout=1500)
+    except Exception as e:                                                  # 正在換頁、還在動：下一圈再點
+        if 'Timeout' not in str(e) and 'not attached' not in str(e) and 'NoneType' not in str(e):
+            print('  ✗ 點不到', what, str(e)[:160].replace('\n', ' '))
+
+
 def walk(a, name, shots=True, miss=(), limit=140):
     """一路按最該按的那顆，直到出現結果頁。回傳 (截圖名單, 走了幾個畫面)"""
     got, last, p = [], '', a.p
@@ -39,16 +54,18 @@ def walk(a, name, shots=True, miss=(), limit=140):
           const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent && !e.disabled);
           if (document.querySelector('.yes')) return '等';
           const ok = window.__ok, o = v('.opts [data-a]').find(e => e.innerText.trim() === ok) || v('.pick [data-a]').find(e => e.dataset.a === ok || e.innerText.trim() === ok);
-          if (o) { o.click(); return '選 ' + ok; }
+          if (o) { window.__hit = o; return '選 ' + ok; }
           if (v('.opts [data-a],.pick [data-a]').length) return '選項裡沒有正確答案：' + ok;
           const c = v('.foot .two [data-a=next]')[0] || v('.foot .cta')[0];      // 念完的結果：一律往下（不準的時候，亮的是「再念一次」）
-          if (c) { c.click(); return '按 ' + c.innerText; }
+          if (c) { window.__hit = c; return '按 ' + c.innerText; }
           const l = v('.lamp')[0];
-          if (l && l.dataset.s === 'idle' && !(window.__hands && !l.dataset.hold)) { l.click(); return '講 ' + ok; }
+          if (l && l.dataset.s === 'idle' && !(window.__hands && !l.dataset.hold)) { window.__hit = l; return '講 ' + ok; }
           return '等';
         })()""")
         if '沒有正確答案' in st:
             print('  ✗', st)
+        elif st != '等':
+            press(p, st)
     print('  ✗ 走了 %d 步還沒完：%s' % (limit, last[:200]))
     return got, limit
 
@@ -71,8 +88,15 @@ elif __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     lang, no, mode = sys.argv[1], int(sys.argv[2]), (sys.argv + [''])[3]
     st = {'v': 1, 'lang': lang, 'set': {'quiet': mode == 'quiet', 'hands': mode == 'hands'}, 'seen': {'hi': 1}}      # hands：麥克風自己打開
+    if mode == 'old':
+        st[lang] = {'lv': {str(n): {'end': 1} for n in range(101, no)}, 'item': {'z:%d:0' % n: {'s': 0, 'due': 9e15, 'n': 0} for n in range(101, no)}, 'mine': []}
     a = App(lang, ear=EAR + RATE + ('window.__hands=1;' if mode == 'hands' else '') + ('window.__pts=.6;' if mode == 'weak' else ''), state=st)
+    if mode == 'twice':                                                    # 記下每一頁停了多久
+        a.p.evaluate("(()=>{window.__pg=[];new MutationObserver(m=>{for(const x of m)for(const n of x.addedNodes)if(n.classList?.contains('scr'))window.__pg.push([performance.now()|0,n.querySelector('.foot .cta')?(n.querySelector('.mid')||n).innerText.replace(/\\s+/g,' ').slice(0,30):''])}).observe(document.body,{childList:true,subtree:true})})()")
     a.p.evaluate('kk.go("lesson",{no:%d})' % no)
     g, n = walk(a, '%s%d%s' % (lang, no, mode), miss=(4, 5, 9, 10, 11, 14) if mode == 'wrong' else ())
+    if mode == 'twice':
+        r = a.p.evaluate("window.__pg.map((x,i,A)=>[x[1],i+1<A.length?A[i+1][0]-x[0]:9999]).filter(x=>x[0]&&x[1]<330)")
+        print('✗ 連點兩下，這幾頁沒停住：%s' % r if r else '✓ 連點兩下不會跳過一頁')
     print(len(g), '個畫面', a.err[:5], sheet(g, 'all_%s%d%s' % (lang, no, mode)))
     a.close()

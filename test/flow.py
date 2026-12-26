@@ -3,7 +3,7 @@
 #   python test/flow.py all ja:1-10             只看會不會卡住、有沒有錯（聲音六倍快）
 import json, sys
 from shot import App
-from walk import EAR, FAST, RATE, sheet, walk
+from walk import EAR, FAST, RATE, press, sheet, walk
 sys.stdout.reconfigure(encoding='utf-8')
 
 
@@ -23,27 +23,32 @@ def sim(a, L, name='', shots=True, mode=''):
         s = p.evaluate("""(() => {
           const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent && !e.disabled);
           const o = v('.foot .opts [data-a]');
-          if (document.querySelector('.foot .opts .yes')) { const c = v('.foot .cta')[0]; if (c) c.click(); return ['等']; }
+          if (document.querySelector('.foot .opts .yes')) { const c = v('.foot .cta')[0]; window.__hit = c; return [c ? '按' : '等']; }
           if (o.length) { const k = o[0].dataset.a.startsWith('k:'); return [k ? '點回答' : '考聽力', window.__turn, o.map(b => b.dataset.a), window.__info]; }
           const c = v('.foot .cta')[0];
-          if (c) { c.click(); return ['按', c.innerText]; }
+          if (c) { window.__hit = c; return ['按', c.innerText]; }
           const l = v('.lamp')[0];
           return l && l.dataset.s === 'idle' ? ['講', window.__turn] : ['等'];
         })()""")
         if s[0] == '考聽力':
-            p.evaluate("o=>[...document.querySelectorAll('.foot .opts [data-a]')].find(b=>b.innerText.trim()===o).click()", s[3])
+            p.evaluate("o=>{window.__hit=[...document.querySelectorAll('.foot .opts [data-a]')].find(b=>b.innerText.trim()===o)}", s[3])
+            press(p, s[0])
         elif s[0] in ('講', '點回答'):
             t = next(x for x in L['sim']['turns'] if x['id'] == s[1]['id'])
             x = next((x for x in t['ans'] if x['k'] == s[1].get('want')), t['ans'][-1])
             if s[0] == '點回答':
-                p.evaluate("k=>[...document.querySelectorAll('.foot .opts [data-a]')].find(b=>b.dataset.a==='k:'+k).click()", x['k'])
+                p.evaluate("k=>{window.__hit=[...document.querySelectorAll('.foot .opts [data-a]')].find(b=>b.dataset.a==='k:'+k)}", x['k'])
+                press(p, s[0])
                 continue
             n = junk.get(t['id'], 0)
             junk[t['id']] = n + 1
             say = plain(x['t'])
             if mode == 'wrong' and n < 2:
                 say = ('もう一度お願いします' if a.lang == 'ja' else 'Sorry, can you say that again?') if not n else ('えっと' if a.lang == 'ja' else 'umm')
-            p.evaluate("t=>{window.__ok=t;window.__miss=0;document.querySelector('.lamp').click()}", say)
+            p.evaluate("t=>{window.__ok=t;window.__miss=0;window.__hit=document.querySelector('.lamp')}", say)
+            press(p, s[0])
+        elif s[0] == '按':
+            press(p, s[0])
     print('  ✗ 對話走不完：', last[:200])
     return got
 

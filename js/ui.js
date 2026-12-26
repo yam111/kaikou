@@ -37,10 +37,12 @@ export const shuffle = a => {
 };
 export const head = (title, right = '') => `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>${esc(title)}</h1>${right || '<span class="ic"></span>'}</div>`;
 export const sid = (l, k, i) => `${l.no}:${k}:${i}`;                      // 收藏用的代號
-// 等他按其中一顆：回傳 data-a 的值；離開這一頁就回傳 null
+// 等他按其中一顆：回傳 data-a 的值；離開這一頁就回傳 null。
+// 剛換上來的前 0.35 秒不算：上一頁的那一下會傳到這裡，連點兩下、或結果剛好這時候跳出來也一樣，整頁就跳過去了
 export function choose(root) {
+  const t0 = performance.now();
   return new Promise(res => {
-    const f = e => { const b = e.target.closest('[data-a]'); if (b) { root.removeEventListener('click', f); clearInterval(t); res(b.dataset.a); } };
+    const f = e => { const b = e.target.closest('[data-a]'); if (b && root.contains(b) && performance.now() - t0 > 350) { root.removeEventListener('click', f); clearInterval(t); res(b.dataset.a); } };
     root.addEventListener('click', f);
     const t = setInterval(() => { if (!root.isConnected) { clearInterval(t); root.removeEventListener('click', f); res(null); } }, 200);
   });
