@@ -129,8 +129,8 @@ const REPAIR = {
     ['lost', /わかりません|分かりません|わからない|分からない|わかんない|分かんない|聞き取れ|ききとれ|どういう意味|どうゆう意味|簡単な日本語|かんたんなにほんご|日本語が(少し|あまり|わか|分か)(?!.*ようにな)/],
   ],
   en: [
-    ['slow', /\b(speak|talk|say|saying|repeat|go|read)\b.*\b(slow|slowly|slower)\b|\b(slow down|more slowly|(little|bit) slower)\b|^((sorry|please|can you|could you|more|say it|it) )*(slow|slowly|slower)( please| sorry)*$/],
-    ['again', /\b(say|saying|said|tell|repeat|explain|hear)\b.*\bagain\b|\b(one more time|once more|repeat|pardon|come again|what was that|what did you say)\b|^(sorry )?(again|what|huh)( please| sorry)?$/],
+    ['slow', /^(?!.*\bwalk slowly\b).*\b(speak|talk|say|saying|repeat|go|read)\b.*\b(slow|slowly|slower)\b|\b(slow down|more slowly|(little|bit) slower)\b|^((sorry|please|can you|could you|more|say it|it) )*(slow|slowly|slower)( please| sorry)*$/],
+    ['again', /\b(say|saying|said|tell|repeat|explain|hear)\b.*\bagain\b|^(?!.*\b(check(ed)?|try|tried|tap(ped)?|scan(ned)?|swiped?|look(ed)?|count(ed)?|call(ed)?)\b).*\b(one more time|once more)\b|\b(repeat|pardon|come again|what was that|what did you say)\b|^(sorry )?(again|what|huh)( please| sorry)?$/],
     ['again', /^(sorry|excuse me|i am sorry|hm|hmm)$/, 'soft'],
     ['lost', /^(?!.*\bable to\b).*\b(understand|did not (get|catch)( that| it| what.*| the last.*)?$|did not catch|do not get (it|that|what.*)|what do you mean|what does that mean|my english)\b/],
   ],
