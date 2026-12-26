@@ -290,7 +290,7 @@ def one(a):
             c = np.ascontiguousarray(MADE[n][1](c))
         if n in FIX:
             c = FIX[n](c)
-        o, k = still(c, 1000 if kind == 'scene' else 600, SEAL.get(n, ())), 1
+        o, k = still(c, 1000 if kind in ('scene', 'place') else 600, SEAL.get(n, ())), 1
     p = os.path.join(ROOT, 'img', '_%s.webp' % n)
     o.save(p, 'WEBP', quality=66, alpha_quality=66, method=6)
     b = open(p, 'rb').read()

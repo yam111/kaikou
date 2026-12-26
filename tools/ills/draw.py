@@ -1,7 +1,7 @@
 # 用 Codex（ChatGPT 訂閱，內建的產圖）畫原圖，存到原圖資料夾。畫好再跑 tools/ills.py 變成 App 用的圖。
 #   python tools/ills/draw.py               清單裡還沒有原圖的都畫
 #   python tools/ills/draw.py ramen excuse  只畫這幾張。要重畫：先把舊的原圖搬走
-# 清單 list.json：{名稱: {"k": thing 東西|person 人|act 四格動作|scene 現場, "d": 英文內容, "r": [照著誰畫…]}}
+# 清單 list.json：{名稱: {"k": thing 東西|person 人|act 四格動作|scene 現場|place 沒有人的現場, "d": 英文內容, "r": [照著誰畫…]}}
 # 畫風 style.json。原圖資料夾：環境變數 KK_ART，沒設就是跟這個專案同一層的 kaikou-art/raw；人物的定裝照在 kaikou-art/ref。
 # "r" 可以寫 you、sato、emma（定裝照），也可以寫別張圖的名字（同一課裡的店員要長得一樣）。N=同時畫幾張。
 import glob, json, os, re, subprocess, sys, time
@@ -14,7 +14,7 @@ RAW = os.environ.get('KK_ART') or os.path.join(os.path.dirname(ROOT), 'kaikou-ar
 REF = os.path.join(os.path.dirname(RAW), 'ref')
 TMP = os.path.join(os.path.dirname(RAW), 'tmp')
 S = json.load(open(os.path.join(HERE, 'style.json'), encoding='utf-8'))
-STYLE = {'thing': 'station', 'person': 'slowly', 'act': 'slowly', 'scene': 's_konbini'}      # 每一種都拿一張畫好的當畫風樣本，不然會越畫越不像
+STYLE = {'thing': 'station', 'person': 'slowly', 'act': 'slowly', 'scene': 's_konbini', 'place': 's_konbini'}      # 每一種都拿一張畫好的當畫風樣本，不然會越畫越不像
 
 
 def codex():
@@ -36,12 +36,12 @@ def run(a):
     n, j = a
     k, d = j['k'], j['d']
     refs = [ref(r) for r in j.get('r', []) + [STYLE[k]]]
-    you = S['you'] + '\n' if re.search(r'\bYOU\b', d) and k != 'scene' else ''
+    you = S['you'] + '\n' if re.search(r'\bYOU\b', d) and k not in ('scene', 'place') else ''
     prompt = S['look'] + '\n\n' + S[k].replace('{desc}', d) + '\n' + you + '\n' + S['never']
     full = ('Use your built-in image generation tool to generate exactly ONE image (%s). The attached image is the reference for the hand of the illustrator (line, colour, way of drawing faces and hands)%s: '
             'use it as an input image, keep exactly that hand, but draw the new subject and a new composition. Pass the prompt below to the tool word for word, do not embellish it.\nPrompt:\n%s\n\n'
             'Then save the PNG into the current directory as %s.png (copy the generated file, do not redraw, resize or edit it with code). Reply with the file name only.') % (
-        'landscape 3:2, 1536x1024' if k == 'scene' else 'square 1:1, 1024x1024', ' and for how the people look' if j.get('r') else '', prompt, n)
+        'landscape 3:2, 1536x1024' if k in ('scene', 'place') else 'square 1:1, 1024x1024', ' and for how the people look' if j.get('r') else '', prompt, n)
     args = [codex(), 'exec', '--skip-git-repo-check', '-s', 'workspace-write', '-c', 'model_reasoning_effort="low"', full]
     for r in refs:
         args += ['-i', r]

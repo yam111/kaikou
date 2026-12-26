@@ -1794,5 +1794,245 @@
   "r": [
    "you"
   ]
+ },
+ "s201": {
+  "k": "place",
+  "d": "a hotel front desk seen from the guest's side: a small brass desk bell, a stand with a blank leaflet, a round wall clock, and through the glass door behind it a little white shuttle bus waiting outside",
+  "r": []
+ },
+ "s202": {
+  "k": "place",
+  "d": "a laundry line with two shirts and a towel held by big plastic clothes pegs, and in front one loose peg lying on the edge of a small basket",
+  "r": []
+ },
+ "s203": {
+  "k": "place",
+  "d": "the glass case of a popular cake shop: two slices of strawberry cake left, one empty tray beside them, a rope between two posts for the queue, a small sign that shows a camera crossed out",
+  "r": []
+ },
+ "s204": {
+  "k": "place",
+  "d": "a high round table at a small get-together: two blank name tags on cords, two half-full glasses, a laptop that shows a strip of film pictures, a bowl of nuts",
+  "r": []
+ },
+ "s205": {
+  "k": "place",
+  "d": "a cafe table: a smartphone with earphones plugged in, an open notebook with a few plain wavy lines, a pencil, two coffee cups",
+  "r": []
+ },
+ "s206": {
+  "k": "place",
+  "d": "two chairs pulled towards each other on a small terrace, a paper cup of coffee on each side, under one chair a pair of hiking boots with a little mud, a potted plant",
+  "r": []
+ },
+ "s207": {
+  "k": "place",
+  "d": "one hand holds up a smartphone that shows a family photo of four people standing close together in front of a house; behind the hand a table with a teacup and a plate of biscuits; only the hand and forearm",
+  "r": []
+ },
+ "s208": {
+  "k": "place",
+  "d": "a street corner: two bicycles standing side by side, a pair of running shoes hanging from one handlebar, a cardboard moving box tied on the other's rack, a street lamp",
+  "r": []
+ },
+ "s209": {
+  "k": "place",
+  "d": "the counter of a small restaurant: a telephone with the receiver lying beside it, an open reservation book with plain lines, a pencil, behind them a child's high chair at an empty table",
+  "r": []
+ },
+ "s210": {
+  "k": "place",
+  "d": "a bowl of noodle soup on a table, one hand with chopsticks lifts a single shrimp out of it and holds it up, an open blank menu beside the bowl; only the hand and forearm",
+  "r": []
+ },
+ "s211": {
+  "k": "place",
+  "d": "a restaurant table: a plate of curry and rice pushed to the middle, an empty glass, an empty coaster where a drink should be, a small call button, a wall clock above",
+  "r": []
+ },
+ "s212": {
+  "k": "place",
+  "d": "a paper napkin on a table with a hand-drawn street map and a red cross on it, a pen lying across the napkin, next to it a steaming bowl of beef noodle soup and a small dish of pickles",
+  "r": []
+ },
+ "s213": {
+  "k": "place",
+  "d": "an open bamboo steamer full of soup dumplings, one dumpling on a spoon with a small bite hole and steam coming out, a tiny dish with soy sauce and ginger threads, two pairs of chopsticks",
+  "r": []
+ },
+ "s214": {
+  "k": "place",
+  "d": "a clothes rack in a shop with four jackets of different length, one empty hanger, a jacket with a blank price tag laid over a chair in front, a tall mirror at the side",
+  "r": []
+ },
+ "s215": {
+  "k": "place",
+  "d": "a shop counter: a paper shopping bag with two small boxes in it, an open passport, a long till receipt that hangs over the edge, a credit card terminal",
+  "r": []
+ },
+ "s216": {
+  "k": "place",
+  "d": "the table of a souvenir shop: an open flat box of small cakes, each one wrapped by itself, a stack of small paper bags, a roll of ribbon, one closed box with a bow",
+  "r": []
+ },
+ "s217": {
+  "k": "place",
+  "d": "a ticket machine in a station: a ticket sticking out of the slot, an empty change tray, a red call button, two coins lying on the ledge",
+  "r": []
+ },
+ "s218": {
+  "k": "place",
+  "d": "a post office counter: a parcel tied with string on a scale, a roll of tape, a mug half wrapped in paper, a small service window with nobody behind it",
+  "r": []
+ },
+ "s219": {
+  "k": "place",
+  "d": "the hall of a big station: a post with three blank arrow signs that point in different directions, two big suitcases standing together, a hanging clock, stairs going down",
+  "r": []
+ },
+ "s220": {
+  "k": "place",
+  "d": "the inside of a train carriage: a round loudspeaker in the ceiling with three short curved sound lines, two hanging straps, an empty seat with a pair of headphones lying on it, a window",
+  "r": []
+ },
+ "s221": {
+  "k": "place",
+  "d": "an empty train standing at the last station at night with its doors open, one forgotten cap on the seat inside, an empty platform with a bench and a round clock",
+  "r": []
+ },
+ "s222": {
+  "k": "place",
+  "d": "a taxi with an open boot in front of a hotel door before sunrise, three big suitcases standing beside it, a thin moon above",
+  "r": []
+ },
+ "s223": {
+  "k": "place",
+  "d": "three rental bicycles in a row in front of a small wooden shop, one of them with a thick battery on the frame, a helmet hanging on a handlebar, a round hill behind",
+  "r": []
+ },
+ "s224": {
+  "k": "place",
+  "d": "a hotel bedside: a telephone with the receiver lying next to it, a remote control on the edge of the bed, a paper fan, and on the wall above an air conditioner with no wind coming out",
+  "r": []
+ },
+ "s225": {
+  "k": "place",
+  "d": "a hotel key card lying on a calendar page of blank squares with two squares circled in red, behind it a half-packed open suitcase",
+  "r": []
+ },
+ "s226": {
+  "k": "place",
+  "d": "an unfolded sightseeing map with a red pencil line across it on a hotel counter, an old camera standing on one corner, a blank day ticket, a pencil",
+  "r": []
+ },
+ "s227": {
+  "k": "place",
+  "d": "a bedside table: a thermometer, a telephone with the receiver off the hook, a box of tissues with one pulled out, a folded face mask",
+  "r": []
+ },
+ "s228": {
+  "k": "place",
+  "d": "a doctor's room with nobody in it: an empty stool, a stethoscope on the desk, a model of a human spine on a stand, an examination bed with a paper sheet",
+  "r": []
+ },
+ "s229": {
+  "k": "place",
+  "d": "a kitchen table at home: a small paper medicine bag, a strip of tablets, a big glass of water, a bowl of rice porridge with a spoon in it",
+  "r": []
+ },
+ "s230": {
+  "k": "place",
+  "d": "the counter of a pharmacy: a small white paper bag, two strips of tablets, a little bottle with a measuring cap, a car key lying beside them",
+  "r": []
+ },
+ "s231": {
+  "k": "place",
+  "d": "the shelf of a lost property office: an umbrella, one glove, a cap and in front a black wallet, each with a small blank paper tag on a string",
+  "r": []
+ },
+ "s232": {
+  "k": "place",
+  "d": "the desk of a small police station with nobody behind it: a form with plain lines, a pen, a desk lamp, a police cap on a hook, an empty chair in front of the desk",
+  "r": []
+ },
+ "s233": {
+  "k": "place",
+  "d": "an ambulance with its back doors open at the side of a station entrance, a stretcher half out, in front on the pavement a smartphone lying with its screen on",
+  "r": []
+ },
+ "s234": {
+  "k": "place",
+  "d": "a hotel corridor: an open emergency door with a sign of a running figure above it, stairs going down behind the door, a torch and a pair of slippers on the floor, a round loudspeaker in the ceiling with three short curved sound lines",
+  "r": []
+ },
+ "s235": {
+  "k": "place",
+  "d": "a small music bar: an acoustic guitar leaning on a bar stool, a microphone on a stand, a glass on a small round table, one lamp hanging above",
+  "r": []
+ },
+ "s236": {
+  "k": "place",
+  "d": "a bench at a bus stop: on it a handheld game console that shows a tiny house with a vegetable patch, a pair of headphones, a drink can",
+  "r": []
+ },
+ "s237": {
+  "k": "place",
+  "d": "beside a front door: a backpack with a rolled mat, a pair of hiking boots, a water bottle, a lunch box wrapped in cloth, an alarm clock on a stool",
+  "r": []
+ },
+ "s238": {
+  "k": "place",
+  "d": "the living room of a youth hostel with nobody in it: a big world map on the wall with a few red pins, a sofa with a cushion, a backpack leaning on it, a mug on the armrest",
+  "r": []
+ },
+ "s239": {
+  "k": "place",
+  "d": "a night market stall with a string of round lamps above it: skewers on a small grill, a paper bag of fried chicken, a stack of paper cups",
+  "r": []
+ },
+ "s240": {
+  "k": "place",
+  "d": "a full moon above a small charcoal grill with skewers on it, a round mooncake cut in half on a plate, a paper lantern",
+  "r": []
+ },
+ "s241": {
+  "k": "place",
+  "d": "two chairs facing each other; above one of them an empty-edged speech bubble with a steaming bowl of rice in it, above the other a speech bubble with a smiling face in it",
+  "r": []
+ },
+ "s242": {
+  "k": "place",
+  "d": "a television on a shelf that shows a weather map with a big storm swirl, an umbrella blown inside out leaning on the wall, two bottles of water and a loaf of bread on a table",
+  "r": []
+ },
+ "s243": {
+  "k": "place",
+  "d": "two blank cinema tickets and a box of popcorn lying on a calendar page of blank squares, one square circled in red, another square crossed out",
+  "r": []
+ },
+ "s244": {
+  "k": "place",
+  "d": "a wrist with a watch held up in front of a carriage window, outside a signal lamp showing red; only the hand and forearm",
+  "r": []
+ },
+ "s245": {
+  "k": "place",
+  "d": "an office desk with nobody at it: a telephone with the receiver lying beside it, a memo pad with a few plain wavy lines, a sticky note on the edge of a computer screen, a pen",
+  "r": []
+ },
+ "g_trouble": {
+  "k": "thing",
+  "d": "a small Japanese police box with a round red lamp above the open door",
+  "r": []
+ },
+ "g_work": {
+  "k": "thing",
+  "d": "an office chair with a jacket hanging over the back, in front of a desk with a laptop and a mug",
+  "r": []
+ },
+ "g_all": {
+  "k": "thing",
+  "d": "a full backpack with the flap open: a folded map, a passport, a smartphone and a water bottle look out of it",
+  "r": []
  }
 }

@@ -4,6 +4,7 @@
 
 - **從零開始**：日文、英文各 20 課，一句一句帶著講。
 - **場合**：各 30 個真的會遇到的情況（點餐、問路、看醫生、跟人聊天），把事情辦成，那塊招牌就亮。
+- **進階場合**：簡短聊自己、處理小問題（201～245），再來把事情講清楚、講理由（301～345）。每個場合多一段「講清楚」：一件事分幾點，先一點一點練，再自己從頭講到完，講到的打勾，漏掉的對方會追問。課文另外打包，用到才下載。
 - 每句講完停在結果：念得多準、哪個音沒念好、聽自己念的跟示範。按了才往下。
 - **不方便出聲**：右上角按一下就換。改成把句子一塊一塊排出來，App 直接說對不對、哪一塊錯、為什麼。排過、還沒開口念過的句子會記著，之後在「練口說」補念，才知道準不準。
 - **練口說**：學過的句子快問快答，再加兩段換了地方的情境；每課上完多兩段情境可以練，日英各 40 段。
@@ -13,6 +14,8 @@
 ## 怎麼改課文
 - 從零開始的課：寫法和檢查順序在 `content/ZERO.md`，一課一個檔：`content/ja/a01.txt`、`content/en/a01.txt`，工具是 `tools/zero.py`。
 - 場合：寫法和品質規則在 `content/SPEC.md`，一關一個檔：`content/ja/11.txt`、`content/en/11.txt`。下面這幾個工具是場合用的，檢查、打包、聲音兩邊共用。
+- 進階場合：多出來的寫法和大綱在 `content/SPEC2.md`，檔名 `b01.txt`～＝201～、`c01.txt`～＝301～。打包成 `data/ja2.json`、`ja3.json`。
+- `python tools/fill.py content/ja/b21.txt`：別課寫過的中文自動帶進 `[字]`，列出還要自己寫的；`fill.py set 檔 "詞=中文; …"` 補上。
 - `python tools/find.py ja "正規式" 25 10`：在母語者例句庫找句子（日、英各十幾萬句，放在 C:/tmp/lang_method/corpus_native）。
 - `python tools/course.py lint content/ja/11.txt`：檢查讀音、中文、來源、每個回答對不對得到。
 - `python tools/check.py run ja 11`、`show ja 11`：四個 AI 各自檢查每一句，有人說錯就要改。紀錄在 `tools/checked.json`。
@@ -54,11 +57,12 @@
   - `python test/fit.py [quiet] ja:101-107`、`ja:s1-8`（s＝場合、m＝課後情境、q＝練一輪）：每個畫面用六種手機大小量一次，有沒有字被切掉、被擋住、按不到。
   - `python test/check.py ja`：開頭先講舊的、停一下、先休息再接著上、考一考。
   - `node test/plan.mjs ja show`：把 20 課一次上完，看每課開頭會挑哪幾句舊的、中間停在哪、哪幾塊教完就再也沒回來。
+  - `python test/tell.py ja 231 [shot]`、`all [ja|en]`：進階的「講清楚」各種走法：一次講完、只講一點、漏掉再補、講錯、看提示、跳過、不出聲。
   - `test/flow.py ja 11 [wrong|quiet]`、`test/flow.py all [quiet]`：場合從頭走到尾。
-  - `python test/hear.py ja 12`：用真的聲音檔當麥克風，看語音辨識整條路通不通；`ja lesson 101-120`、`ja scene 1-30`：整課、整個場合每一句都用聲音回答；`cases`：沒講話、有雜音、講到一半停下來這些狀況。
+  - `python test/hear.py ja 12`：用真的聲音檔當麥克風，看語音辨識整條路通不通；`ja lesson 101-120`、`ja scene 1-30`、`ja tell 201-245`：整課、整個場合每一句都用聲音回答；`cases`：沒講話、有雜音、講到一半停下來這些狀況。
   - `python test/phones.py`：打分數用的音拆得對不對、畫面的格子對不對得上。
   - `python test/get.py`：模型下載很慢、沒網路、下載到一半換語言。
-  - `node test/sim_all.mjs 60`：每個場合各模擬 60 場，照任務講要過、亂講不能過。
+  - `node test/sim_all.mjs 60 [201-245]`：每個場合各模擬 60 場，照任務講要過、亂講不能過；進階的一開口就講完整件事，後面不可以再問。
   - `node test/asr_zero.mjs ja <聽寫結果>`：用真的語音聽寫結果測判斷準不準。
   - `test/upgrade.py`（舊進度不會掉、會自己換新版）、`test/offline.py`（沒網路也能上課）、`test/pages.py`（每一頁都打得開）。
   - `KK_WEBKIT=1` 換成 Safari 核心，`KK_URL=網址` 改測線上版。
