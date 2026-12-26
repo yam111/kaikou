@@ -3,7 +3,7 @@
 // 出聲：按麥克風講，手機聽。不出聲：用點的把句子一塊一塊排出來，按「對答案」（tiles.js）。兩種都是 App 說對不對，不是他自己猜。
 import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
 import { st, save } from './store.js';
-import { verdict, missing, romaOf, plain, hit, repair, NEAR } from './match.js';
+import { verdict, missing, romaOf, plain, hit, musing, repair, NEAR } from './match.js';
 import { preload, play } from './voice.js';
 import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para } from './text.js';
 import { phones } from './phones.js';
@@ -235,7 +235,9 @@ const slack = l => NEAR[L()] + 2 * (l.length - 1);                        // 接
 const place = (o, t) => { const j = L() === 'ja' ? '' : ' ', w = t.split(j); for (let i = 1; i <= w.length; i++) if (hit(L(), o.x.p, w.slice(0, i).join(j))) return i; return 999; };
 // 他講到了哪幾點，照他講的順序。字對得上就算（換個說法也可以）；聲音就是那幾句的也算
 function told(left, way, v) {
-  const alts = v.alts || [], sure = way[(v.fit || []).findIndex((f, i) => f <= slack(way[i]))] || [], on = a => left.filter(o => hit(L(), o.x.p, a)), got = left.filter(o => sure.includes(o) || alts.some(a => hit(L(), o.x.p, a)));
+  // 「なんだっけ」這種自言自語、「もう一度お願いします」這種求救，剛好有那一點的字也不算講到
+  const own = o => plain(L(), o.x.t), says = (o, a) => hit(L(), o.x.p, a) && !musing(L(), a, own(o)) && (!repair(L(), a) || repair(L(), own(o)) || left.filter(x => hit(L(), x.x.p, a)).length > 1);
+  const alts = v.alts || [], sure = way[(v.fit || []).findIndex((f, i) => f <= slack(way[i]))] || [], on = a => left.filter(o => says(o, a)), got = left.filter(o => sure.includes(o) || alts.some(a => says(o, a)));
   if (got.length < 2 || got.length === sure.length) return got;
   const t = alts.reduce((a, b) => on(b).length > on(a).length ? b : a);
   return got.map((o, i) => [place(o, t), i, o]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
@@ -640,8 +642,8 @@ const DO = {
       };
       const todo = (at, title, bad) => `<div class="todo${bad ? ' bad' : ''}"><small>${title}</small>${all.map(o => `<p class="${o.st === 'skip' ? 'skip' : o.st ? 'ok' : o === at ? 'at' : ''}"><i>${o.st && o.st !== 'skip' ? ico('ok') : o.i + 1}</i><span>${esc(o.x.o)}</span></p>`).join('')}</div>`;
       if (!await npc(s.ask)) return null;
-      let ask = null, hint = 0, miss = 0, read = 0, msg = '';              // ask：對方正在問哪一點；hint：1 看得到順序、2 看答案；read：看著答案還講不出來幾次
-      const fresh = m => { ask = null; hint = miss = read = 0; msg = m; };
+      let ask = null, hint = 0, miss = 0, read = 0, think = 0, msg = '';              // ask：對方正在問哪一點；hint：1 看得到順序、2 看答案；read：看著答案還講不出來幾次
+      const fresh = m => { ask = null; hint = miss = read = think = 0; msg = m; };
       for (let left; (left = all.filter(o => !o.st)).length;) {
         const at = ask || left[0], n = left.length;
         if (quiet()) {
@@ -677,6 +679,7 @@ const DO = {
           fresh(hintOf(...got[got.length - 1]));
           continue;
         }
+        if (musing(L(), q.v.alts[0]) && ++think % 3) { msg = '慢慢想，想好了再按一次麥克風'; times--; continue; }
         const help = q.v.alts.map(a => repair(L(), a)).find(Boolean);
         if (help) { msg = ''; if (!await npc(last[0], help === 'slow' ? .75 : .9)) return null; continue; }      // 他說聽不懂：對方再講一次
         const t = L() === 'ja' ? romaOf(q.v.alts[0] || '', C().kana) : q.v.alts[0];

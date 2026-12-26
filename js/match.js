@@ -142,6 +142,19 @@ export function repair(lang, text, soft = false) {
   return null;
 }
 
+// ---- 還在想，自言自語（えっと、なんだっけ、let me think）：不是回答，也不算講錯 ----
+// like：對到的那句回答。那句本來就是這種話（もうちょっと待ってもらえますか、Let me think about it）就是回答
+const MUSE = {
+  ja: /^(?:(?:え+っ?と|ええと|えー+と?|あの+う?|その|うー+ん*と?|んー+と?|(?:なん|何)だ?っけ|(?:なん|何|どう)て?(?:言|い)(?:う|え).{0,6}(?:っけ|だろう|かな)|ちょっと待って(?:ください|下さい|ね)?|待って)ー*)+$/,
+  en: /^(?!so so$)(?:(?:um+|uh+|er+|hm+|well|so|like|oh|you (?:know|no)|let me (?:think|see)|hold on|wait|(?:just )?(?:a|one) (?:second|sec|moment|minute)|what was it|what is the word|how do (?:i|you) say (?:this|it|that))(?: |$))+$/,
+};
+export function musing(lang, text, like = '') {
+  const f = t => lang === 'ja' ? t.normalize('NFKC').replace(PUNC_JA, '') : normEn(t).join(' '), s = f(text || '');
+  if (!s || !MUSE[lang].test(s)) return false;
+  const core = lang === 'ja' ? ['待'] : ['think', 'see', 'hold', 'wait', 'second', 'moment', 'minute'];
+  return !like || !core.some(w => s.includes(w) && f(like).includes(w));
+}
+
 // ---- 他講的跟目標句差多少 ----
 function lcs(a, b) {
   const n = a.length, m = b.length, w = m + 1, t = new Uint16Array((n + 1) * w);

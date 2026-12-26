@@ -100,8 +100,11 @@ def one(a, no, shots):
     talk(p, 'もう一度お願いします' if a.lang == 'ja' else 'Sorry, can you say that again?')
     until(p, IDLE, '對方再講一次')
     want(state(p).count('ok') == 0, '說聽不懂卻打勾了')
+    talk(p, 'えっと、なんだっけ' if a.lang == 'ja' else 'Umm, let me think.')      # 自言自語：不算講到，也不算講錯
+    until(p, IDLE, '還在想')
+    want(state(p).count('ok') == 0 and '慢慢想' in foot(p) and '沒聽懂' not in foot(p), '還在想的時候：' + foot(p) + state(p))
     for k in range(3):
-        talk(p, 'えっとー、なんだっけ' if a.lang == 'ja' else 'umm banana telephone')
+        talk(p, 'あのー天気がどうかな' if a.lang == 'ja' else 'umm banana telephone')
     until(p, IDLE, '三次沒聽懂')
     want('沒聽懂' in foot(p) and p.locator('.hintbox .cp:not(.off)').count() > 0, '三次沒聽懂要給答案：' + foot(p))
     snap('6沒聽懂給答案')

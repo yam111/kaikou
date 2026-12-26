@@ -91,7 +91,7 @@ view('sim', (root, { no }) => {
       if (!alive()) return { type: 'quit' };
       showMode();
       const task = step.want?.zh || step.t.cue || '回一句', got = !cur.heard ? '' : lang === 'ja' ? romaOf(cur.heard, C().kana) : cur.heard, heard = got ? `手機聽到的是 <b>${esc(got)}</b>` : '';
-      const turn = `<div class="turn${cur.heard ? ' bad' : ''}"><small>${cur.heard ? `${esc(who)}沒聽懂，再講一次` : '換你講'}</small>${para('', task)}</div>`;
+      const turn = `<div class="turn${cur.heard ? ' bad' : ''}"><small>${cur.heard ? `${esc(who)}沒聽懂，再講一次` : cur.think ? '慢慢想，想好了再講' : '換你講'}</small>${para('', task)}</div>`;
       if (quiet()) {
         const z = await choice(step, '換你，選一句');
         if (!z) return { type: 'quit' };
@@ -115,7 +115,7 @@ view('sim', (root, { no }) => {
         if (!alive()) return { type: 'quit' };
       }
     },
-    heard(t, k) { cur.heard = k === 'no' ? t : ''; },
+    heard(t, k) { cur.heard = k === 'no' ? t : ''; cur.think = k === 'think'; },
     async help(step, n, ans) { cur.hint = n; cur.ans = ans; cur.fresh = n >= 2; },
     nudge() {},
     // 他講完：停在他那一句。再講一次（用點的就是重選），講成別的回答就換成那一句

@@ -1,5 +1,5 @@
 // 上場：照劇本演對方。他講什麼，對方就照那個意思做；順序、任務、講法每次隨機。
-import { pick, plain, repair } from './match.js';
+import { musing, pick, plain, repair } from './match.js';
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -34,7 +34,7 @@ export async function run(level, lang, ui, steps) {
   while (queue.length) {
     const step = queue.shift(), { t, want } = step;
     if (t.flag.includes('s') && spoke.some(h => { const m = pick(lang, t, h); return m && (!want || m.a.k === want.k); })) continue;      // s：這一點他前面已經一起講了，對方就不再問
-    let line = step.line, tries = 0, help = 0, got = null, heard = '', said = [];
+    let line = step.line, tries = 0, help = 0, think = 0, got = null, heard = '', said = [];
     const rec = { id: t.id, cue: t.cue, want: want?.zh || '', npc: line, tries: 0, help: 0, repair: 0, heard: '', a: null, ok: true };
     ui.turn(step);
     if (line && await ui.npc(line, {}) === false) return null;
@@ -49,7 +49,9 @@ export async function run(level, lang, ui, steps) {
       }
       if (r.type === 'silent') { tries++; if (line && tries % 2 && await ui.npc(line, {}) === false) return null; if (!line) ui.nudge(step); continue; }
       said = r.alts; heard = rec.last = r.alts[0] || '';
-      const m = pick(lang, t, said), ask = !t.flag.includes('r') && line && !(m && (!want || m.a.k === want.k) && repair(lang, plain(lang, m.a.t))), rep = ask && (r.alts.map(x => repair(lang, x)).find(Boolean) || (!m && repair(lang, said[0], true)));
+      const hit = pick(lang, t, said), muse = musing(lang, said[0], hit && plain(lang, hit.a.t)), m = muse ? null : hit;
+      if (muse && ++think % 3) { ui.heard(heard, 'think'); continue; }      // 還在想：等他，不算講錯。連三次都是這樣就當沒聽懂，該給提示了
+      const ask = !t.flag.includes('r') && line && !(m && (!want || m.a.k === want.k) && repair(lang, plain(lang, m.a.t))), rep = ask && (r.alts.map(x => repair(lang, x)).find(Boolean) || (!m && repair(lang, said[0], true)));
       if (rep) {                                                         // 他開口說聽不懂：對方再講一次、放慢、或換簡單的講
         rec.repair++; repairs++;
         ui.heard(heard, 'repair');
