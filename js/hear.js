@@ -222,7 +222,8 @@ const WAYS = [[.075, .00046], [.03, .003], [.003, .0003]], PAD = 3200;
 // x：16000 的聲音；wants：可能要講的句子 [slots, …]。
 // live：他還在講，先快快聽一下，用第 way 種聽法；memo：前面講完的那幾段不用每次重聽，記在這裡。
 // 回傳 { alts: 聽到的字（最像的在前面）, fit: [跟每一句差多少，越小越像], as: [照那一句聽到的字] }
-export async function understand(ear, x, wants = [], { B = 8, live = false, way = 0, memo = [] } = {}) {
+// deep：一次講好幾件事，中間停過好幾次。哪一段一個字都聽不出來，就那一段換個方式再聽
+export async function understand(ear, x, wants = [], { B = 8, live = false, way = 0, memo = [], deep = false } = {}) {
   const db = level(x), rs = voiced(db), n = rs.length, fit = wants.map(() => Infinity), as = wants.map(() => ''), heard = [];
   if (!n) return { alts: [], fit, as, sec: 0 };
   let e = 0, k = 0;
@@ -232,8 +233,17 @@ export async function understand(ear, x, wants = [], { B = 8, live = false, way 
   const best = () => Math.min(...fit, 99);
   const once = async (loud, sand, lead) => {
     const gain = Math.min(loud / rms, 40), hiss = sand * Math.sqrt(12);
-    const piece = (a, b) => { const s = Math.max(0, a * HOP - PAD), y = x.slice(s, Math.min(x.length, b * HOP + PAD)); for (let i = 0; i < y.length; i++) y[i] = Math.max(-1, Math.min(1, y[i] * gain)) + (Math.random() - .5) * hiss; return y; };
-    const part = async ([a, b], i) => { let m = memo.find(m => m.loud === loud && Math.abs(m.a - a) < 5 && Math.abs(m.b - b) < 5); if (!m) { m = { loud, a, b, g: await ear.encode(piece(a, b)) }; if (i < n - 1) memo.push(m); } return m.g; };
+    const piece = (a, b, g = gain, h = hiss) => { const s = Math.max(0, a * HOP - PAD), y = x.slice(s, Math.min(x.length, b * HOP + PAD)); for (let i = 0; i < y.length; i++) y[i] = Math.max(-1, Math.min(1, y[i] * g)) + (Math.random() - .5) * h; return y; };
+    const part = async ([a, b], i) => {
+      let m = memo.find(m => m.loud === loud && Math.abs(m.a - a) < 5 && Math.abs(m.b - b) < 5);
+      if (!m) {
+        const g = await ear.encode(piece(a, b));
+        m = { loud, a, b, B, g, f: await ear.free(g, B) };
+        if (deep && b - a > 60) for (const [l2, s2] of WAYS) { if (m.f[0].ids.length) break; if (l2 === loud) continue; const g = await ear.encode(piece(a, b, Math.min(l2 / rms, 40), s2 * Math.sqrt(12))), f = await ear.free(g, B); if (f[0].ids.length) Object.assign(m, { g, f }); }
+        if (i < n - 1) memo.push(m);
+      } else if (m.B < B) Object.assign(m, { B, f: await ear.free(m.g, B) });      // 剛剛是隨便聽一下，這次好好聽
+      return m;
+    };
     const alts = [], put = (ids, d) => { const t = ear.text(ids); if (t && d < 3.5) alts.push({ t, d }); }, was = best();
     const match = (d, i, t) => { if (d < fit[i]) { fit[i] = Math.max(0, d); as[i] = t; } };
     if (lead) {                                                            // 很短的詞：前面墊一句「はい」再聽
@@ -246,7 +256,7 @@ export async function understand(ear, x, wants = [], { B = 8, live = false, way 
       const whole = live && n > 1 ? null : [await ear.encode(piece(rs[0][0], rs[n - 1][1]))], parts = n > 1 ? [] : null;
       let v1 = 0, v2 = 0, one = 0;
       if (whole) { const f = await ear.free(whole[0], B); v1 = f[0].v; one = f[0].ids.length; f.forEach(h => put(h.ids, v1 - h.v)); }
-      if (parts) { const l = []; for (let i = 0; i < n; i++) { const g = await part(rs[i], i), f = await ear.free(g, B); parts.push(g); v2 += f[0].v; l.push(...f[0].ids); } put(l, l.length > one ? -.1 : .1); }
+      if (parts) { const l = []; for (let i = 0; i < n; i++) { const { g, f } = await part(rs[i], i); parts.push(g); v2 += f[0].v; l.push(...f[0].ids); } put(l, l.length > one ? -.1 : .1); }
       for (let i = 0; i < wants.length; i++) {
         const G = ear.graph(wants[i]);
         let d = Infinity;

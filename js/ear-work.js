@@ -79,7 +79,7 @@ class Job {
   }
   get full() { return this.long ||= Math.max(1, ...this.wants.map(w => w.reduce((s, l) => s + len(l[0] || ''), 0))); }
   // 講到的這句，後面還能接更長的說法嗎：0 沒有；1 有；2 他該講的正是比較長的那句（「兩個人。等一下還有一個會來。」只講了前面）
-  more(i) { const n = this.names ||= this.wants.map(w => w.map(l => l[0] || '').join('').replace(/ /g, '')), on = n.map(x => x.length > n[i].length && x.startsWith(n[i])); return on[0] ? 2 : +on.some(Boolean); }
+  more(i) { const n = this.names ||= this.wants.map(w => w.map(l => l[0] || '').join('').replace(/ /g, '')), on = n.map(x => x.length > n[i].length && x.startsWith(n[i])); return on[0] ? 2 : +(on.some(Boolean) || (!!this.near && i > 0)); }      // 好幾件事只講了其中一件：說不定還要講別件
   slight(text, fit) { return fit > 6 && (!text || UM.test(text) || len(text) * 4 <= this.full); }      // 只有「呃」一聲、或比該講的短很多：當作還沒開口
   get x() { return this.in.out.subarray(this.from * 160, this.in.n); }
   // 他講的是哪一句：最像的那句。near（好幾件事接起來講）：句子從長排到短，最長的那種夠像就是它，不然只會認到中間最清楚的一小段
@@ -97,9 +97,9 @@ class Job {
         const end = rs[rs.length - 1][1], still = now - end, v = this.live, fresh = v && v.end >= end - 6, talk = rs.reduce((s, r) => s + r[1] - r[0], 0);
         if (now > this.max) { await this.end(); break; }
         // 整句都講到了：停將近一秒就好，不要一念完就搶著收（這句後面還能接更長的說法，就多等一點）。該講的只講了前半：多等一下，讓他想
-        const need = fresh && v.fit <= 3 && v.more < 2 ? (v.more ? 120 : 90) : fresh && (v.part || v.more) ? this.sil + 80 : this.sil;
-        // 背景一直很吵、分不出他停了沒：聽到的字兩秒半都沒變，就當他講完了（停很久才接著講的，從他重新開口那裡算起）
-        if (still >= need || (v?.text && now - Math.max(v.last, rs[rs.length - 1][0]) > this.sil + 120 && v.at > v.last)) {
+        const need = fresh && v.fit <= 3 && v.more < 2 ? (v.more ? (this.near ? this.sil : 120) : 90) : fresh && (v.part || v.more) ? this.sil + 80 : this.sil;
+        // 背景一直很吵、分不出他停了沒：聽到的字兩秒半都沒變，就當他講完了（停很久才接著講的，從他重新開口那裡算起）。一次講好幾件事的等六秒：常常是他還在講、手機一時聽不出來
+        if (still >= need || (v?.text && now - Math.max(v.last, rs[rs.length - 1][0]) > (this.near ? 600 : this.sil + 120) && v.at > v.last)) {
           if (await this.end(fresh ? v : null)) break;
           continue;                                                        // 剛剛那個只是雜音，繼續等
         }
@@ -113,9 +113,10 @@ class Job {
   // 先聽到目前為止的，寫給他看。calm：他停下來了，這次聽的可以直接當答案
   async peek(now, end, talk, calm) {
     if (this.live && !this.live.text && talk > 40) this.way = (this.way + 1) % 3;      // 講了好一會兒卻一個字都沒聽到：換一種聽法
-    const t = performance.now(), r = await understand(ear, this.x.slice(), this.wants, { B: calm ? 8 : 5, live: !calm, way: this.way, memo: this.memo }), k = this.which(r.fit), fit = Math.min(r.fit[k] ?? 99, 99), text = (fit <= 3 && r.as[k]) || r.alts[0] || '';
+    const t = performance.now(), r = await understand(ear, this.x.slice(), this.wants, { B: calm ? 8 : 5, live: !calm, way: this.way, memo: this.memo, deep: !!this.near }), k = this.which(r.fit), fit = Math.min(r.fit[k] ?? 99, 99), text = (fit <= 3 && r.as[k]) || r.alts[0] || '';
     if (this.done) return;
-    this.live = { r, fit, text, end, calm, at: now, last: text && text !== this.live?.text ? now : this.live?.last ?? now, part: !!text && fit > 3 && len(text) < this.full * .9, more: fit <= 3 ? this.more(k) : 0, ms: performance.now() - t };
+    const now1 = (this.near && r.alts[0]) || text;                          // 一次講好幾件事：後面那件還沒講完的時候，像的那一段不會變，要看整串字有沒有變長
+    this.live = { r, fit, text, end, calm, at: now, raw: now1, last: now1 && now1 !== this.live?.raw ? now : this.live?.last ?? now, part: !!text && fit > 3 && len(text) < this.full * .9, more: fit <= 3 ? this.more(k) : 0, ms: performance.now() - t };
     if (text && (talk > 45 && !this.slight(text, fit) || fit <= 3)) say({ id: this.id, text });      // 才剛開口時聽到的常常是亂猜的，先不寫出來
   }
   // 講完了：好好聽一次。回傳 false＝只是雜音，還沒開口
@@ -123,7 +124,7 @@ class Job {
     const rs = voiced(this.db.slice(this.from)), none = !rs.length, t = performance.now();
     const off = this.stop || (!!this.live && !this.slight(this.live.text, this.live.fit));
     if (off) say({ id: this.id, shut: 1 });                                 // 確定他講過話了：麥克風可以先關
-    const r = v?.calm || v?.fit <= 1 ? v.r : none ? this.was || null : await understand(ear, this.x.slice(), this.wants);
+    const r = v?.calm || (v?.fit <= 1 && !this.near) ? v.r : none ? this.was || null : await understand(ear, this.x.slice(), this.wants, { deep: !!this.near });
     if (this.done) return true;
     if (v && r && r !== v.r) v.r.fit.forEach((d, i) => { if (d < r.fit[i]) { r.fit[i] = d; r.as[i] = v.r.as[i]; } });      // 剛剛先聽的那次比較像，就用那次的
     const text = r?.alts[0] || '', best = r ? Math.min(...r.fit, 99) : 99, heard = !!r && (best <= 6 || (!!text && !UM.test(text)));
