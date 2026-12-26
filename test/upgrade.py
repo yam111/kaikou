@@ -47,6 +47,7 @@ s.daemon_threads = True
 threading.Thread(target=s.serve_forever, daemon=True).start()
 url = 'http://127.0.0.1:%d/' % s.server_address[1]
 old, new = tree('old', REV), tree('new')
+open(new + '/css/app.css', 'a', encoding='utf-8').write('\nbody{--new:1}\n')                    # 記號：畫面上真的是新版
 newer = tree('newer')                                                     # 再下一版：只改一個字，版本號跟著變
 p = newer + '/css/app.css'
 open(p, 'a', encoding='utf-8').write('\nbody{--newer:1}\n')
@@ -88,7 +89,7 @@ with sync_playwright() as pw:
     want, got = re.search(r'kk-[0-9a-f]{10}', open(new + '/sw.js', encoding='utf-8').read()).group(), False
     for _ in range(200):                                                  # 開著不動，等它自己換：舊的離線檔清掉、畫面重新整理過
         try:
-            if pg.evaluate("v=>caches.keys().then(k=>k.includes(v)&&k.filter(x=>x.startsWith('kk-')&&x!=='kk-audio').length===1&&performance.now()>1500&&!!window.kk?.C?.()?.zero&&!!document.querySelector('.hi,.hero')&&import('./js/ear.js').then(E=>!!E.EAR))", want):
+            if pg.evaluate("v=>caches.keys().then(k=>k.includes(v)&&k.filter(x=>x.startsWith('kk-')&&x!=='kk-audio').length===1&&performance.now()>1500&&!!getComputedStyle(document.body).getPropertyValue('--new')&&!!window.kk?.C?.()?.zero&&!!document.querySelector('.hi,.hero')&&import('./js/ear.js').then(E=>!!E.EAR))", want):
                 got = True
                 break
         except Exception:
@@ -118,7 +119,7 @@ with sync_playwright() as pw:
         pg.wait_for_function("!window.__same && document.querySelector('.hero') && getComputedStyle(document.body).getPropertyValue('--newer')", timeout=15000)
         ok('回到首頁就換好了', True)
         m = pg.evaluate("caches.open('ear-1').then(c=>c.keys()).then(k=>k.length)")
-        ok('語音辨識的模型留著，不用重抓（%d 塊）' % m, m == n == 7)
+        ok('語音辨識的模型留著，不用重抓（%d 塊）' % m, m == n == (0 if os.environ.get('KK_WEBKIT') else 7))     # Windows 的 Safari 核心沒有 Web Audio，不會下載
         n = pg.evaluate("performance.now()")
         pg.wait_for_timeout(2500)
         ok('不會一直重新整理', pg.evaluate("performance.now()") > n + 2000)
