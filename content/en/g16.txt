@@ -8,7 +8,7 @@
 @voice us-f2
 @src 英國文化協會 LearnEnglish：Prepositions of time: 'at', 'in', 'on' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on
 
-S 時間前面放的字，為什麼不一樣？ | 看是哪一種時間。幾點用 at，星期幾用 on，早上、月份、年份用 in。 | It opens <at> ten.=十點開。; It closes at five, but it's open until nine <on> Fridays.=五點關，不過星期五開到九點。; It opens at nine <in> the morning.=早上九點開門。
+S 時間前面放的字，為什麼不一樣？ | 看是哪一種時間。幾點用 at，星期幾用 on，早上用 in。 | It opens <at> ten.=十點開。; It closes at five, but it's open until nine <on> Fridays.=五點關，不過星期五開到九點。; It opens at nine <in> the morning.=早上九點開門。
 T 看是哪一種時間 | 幾點用 at：at seven。星期幾、幾月幾號用 on：on Monday、on May third。月份、年份用 in：in May、in 2026。早上、下午、晚上用 in，夜裡是 at night。講到「星期六早上」，有星期幾，用 on。
 C 前面放哪一個 | 先聽一遍，整組記起來。 | 前面放哪一個？ | seven > at seven = 七點 ~ on seven ~ in seven; Monday > on Monday = 星期一 ~ in Monday ~ at Monday; May > in May = 五月 ~ on May ~ at May; the afternoon > in the afternoon = 下午 ~ on the afternoon ~ at the afternoon; night > at night = 夜裡 ~ in night ~ on night
 B Are you free | 你有空嗎 |

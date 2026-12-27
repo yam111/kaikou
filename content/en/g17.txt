@@ -8,9 +8,9 @@
 @voice us-f2
 @src 英國文化協會 LearnEnglish：Prepositions of place: 'in', 'on', 'at' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/prepositions-place
 
-S 中文都是「在」。英文這三個字，差在哪裡？ | in 是在裡面，on 是在上面、在哪一邊，at 是在那個地點。 | Yes, there's one <in> the lobby.=有，大廳就有一台。; It's <on> your left, over there.=在你的左手邊，那邊。; I'm a cook. I work <at> a pizza place.=我是廚師，在披薩店工作。
-C 前面放哪一個 | 先聽一遍，整組記起來。 | 前面放哪一個？ | Taipei > in Taipei = 在台北 ~ on Taipei; the second floor > on the second floor = 在二樓 ~ in the second floor; my left > on my left = 在我的左手邊 ~ in my left ~ at my left; my car > in my car = 在我的車裡 ~ on my car; home > at home = 在家 ~ in home ~ on home
-B They're | 它們 | 就是 they are 黏在一起。鑰匙有好幾支，所以用 they。
+S 中文都是「在」。英文這三個字，差在哪裡？ | in 是在裡面，on 在這裡是「在哪一邊」，at 是在那個地點。（on 還有「在上面」的意思，下面會教。） | Yes, there's one <in> the lobby.=有，大廳就有一台。; It's <on> your left, over there.=在你的左手邊，那邊。; I'm a cook. I work <at> a pizza place.=我是廚師，在披薩店工作。
+C 前面放哪一個 | 先聽一遍，整組記起來。 | 前面放哪一個？ | Taipei > in Taipei = 在台北 ~ on Taipei; the second floor > on the second floor = 在二樓 ~ in the second floor; my left > on my left = 在我的左手邊 ~ in my left; my car > in my car = 在我的車裡 ~ on my car; home > at home = 在家 ~ in home ~ on home
+B They're | 它們是、它們在 | 就是 they are 黏在一起。鑰匙有好幾支，所以用 they。
 B in my bag | 在我的包包裡 |
 J They're in my bag. | 在我的包包裡。
 B on the table | 在桌上 |

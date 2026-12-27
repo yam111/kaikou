@@ -18,10 +18,10 @@ X Sorry, I didn't see it. | 不好意思，我沒看到。 | 朋友問你怎麼�
 B Did you | 你有沒有（做了） |
 B have fun | 玩得開心 |
 X Did you have fun? | 好玩嗎？
-T 「怎麼樣」不用 did | 說以前很累、很冷，用 was、were：I was tired。說「不」是 wasn't，要問就說 Were you tired?（have fun 是動作，所以前面用 did。）
+T 原本用 am、is、are 的，不用 did | 講以前，換成 was、were 就好：I was tired。說「不」用 wasn't、weren't，要問就說 Were you tired?（have fun 是動作，所以前面用 did。）
 V 朋友問你昨天有沒有買東西。你沒買。 | I didn't bought anything. | 「我沒有買了東西。」以前的事講了兩次，did 講過就夠了 | I didn't buy anything. | 我什麼都沒買。didn't 後面用原來的 buy
-P 你想問朋友昨天有沒有去。 | Did you go yesterday? | 你昨天有去嗎？ | Did you went yesterday? | 「你昨天有去了嗎？」did 已經講了是以前，後面用 go | Do you go yesterday? | 「你昨天平常去嗎？」昨天的事，要用 Did
-P 朋友問你昨天怎麼那麼早回家。你那時候很累。 | I was tired. | 我那時候很累。 | I'm tired yesterday. | 「我昨天現在很累。」以前的事，am 要換成 was | I did tired. | 「我做了累。」tired 是「怎麼樣」，不用 did
+P 你想問朋友昨天有沒有去。 | Did you go yesterday? | 你昨天有去嗎？ | Did you went yesterday? | 「你昨天有去了嗎？」did 已經講了是以前，後面用 go | Do you go yesterday? | 「你昨天有去嗎？」昨天的事，前面要用 Did
+P 朋友問你昨天怎麼那麼早回家。你那時候很累。 | I was tired. | 我那時候很累。 | I'm tired yesterday. | 「我昨天很累。」以前的事，am 要換成 was | I did tired. | 「我那時候很累。」tired 前面用 was，不用 did
 D 星期天早上，艾瑪打電話來。
 > Hi! I texted you last night. | 嗨！我昨晚有傳訊息給你。
 < Sorry, I didn't see it. | 不好意思，你沒看到 | 不好意思，我沒看到。
@@ -30,4 +30,4 @@ D 星期天早上，艾瑪打電話來。
 > Oh no! I'm tired, too. I went to a concert! | 辛苦了！我也好累，我去聽了演唱會！
 < Oh, nice! Did you have fun? | 真好，問她好不好玩 | 喔，真好！好玩嗎？
 > Yes, it was great! | 嗯，超棒的！
-W went=去了; ate=吃了; saw=看到了; bought=買了; worked=工作了; did you eat=你吃了; did you buy=你買了; what=什麼; anything=什麼（東西）; buy=買; i was=我那時候; tired=累; was=（那時候）是; wasn't=不是（那時候）; go=去; did you go=你有去嗎; do you go=你去嗎; yesterday=昨天; i texted you=我傳訊息給你; last night=昨天晚上; no worries=沒關係; you sound=你聽起來; i went to=我去了; a concert=演唱會; it was great=超棒的; did=（以前做了）; you=你; eat=吃; i=我; i'm=我; were you tired=你那時候累嗎; too=也; oh no=辛苦了、糟糕
+W went=去了; ate=吃了; saw=看到了; bought=買了; worked=工作了; did you eat=你吃了; did you buy=你買了; what=什麼; anything=什麼（東西）; buy=買; i was=我那時候; tired=累; was=（那時候）是; wasn't=不是（那時候）; go=去; did you go=你有去嗎; do you go=你去嗎; yesterday=昨天; i texted you=我傳訊息給你; last night=昨天晚上; no worries=沒關係; you sound=你聽起來; i went to=我去了; a concert=演唱會; it was great=超棒的; did=（以前做了）; you=你; eat=吃; i=我; i'm=我; were you tired=你那時候累嗎; too=也; oh no=辛苦了、糟糕; weren't=不是（那時候）

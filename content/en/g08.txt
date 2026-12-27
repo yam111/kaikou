@@ -21,7 +21,7 @@ B some water | 一些水 |
 X Do you want some water? | 你要喝水嗎？
 T 回答，把小字配回去 | Do you…? 回 Yes, I do。Are you…? 回 Yes, I am。只回 Yes 也可以，語氣親切就好。人家問你要不要什麼，回 Yes, please。
 V 朋友放了一首歌，你想問她喜不喜歡。 | Are you like this song? | 「你跟這首歌很像嗎？」前面用 Are，like 的意思就變成「像」 | Do you like this song? | 你喜歡這首歌嗎？
-P 你想問新同事是不是住這附近。 | Do you live near here? | 你住這附近嗎？ | Are you live near here? | 「你是住這附近嗎？」live 是動作，要用 Do
+P 你想問新同事是不是住這附近。 | Do you live near here? | 你住這附近嗎？ | Are you live near here? | 「你住這附近嗎？」live 這種字，要問的時候前面用 Do，不用 Are
 P 朋友打了好幾個呵欠。 | Are you tired? | 你累了嗎？ | Do you tired? | 「你累嗎？」tired 不是動作，是「怎麼樣」，用 Are
 D 早上七點，你跟艾瑪約好要去爬山。
 > Good morning! | 早安！

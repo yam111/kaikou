@@ -8,17 +8,17 @@
 @voice us-f2
 @src 英國文化協會 LearnEnglish：Using 'there is' and 'there are' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are
 
-S 中文都在講「有」。英文有用 have 嗎？ | 沒有。這三句都在說某個地方有什麼，用 there is。說自己有什麼，才用 I have。 | <Is there> an ATM near here?=這附近有提款機嗎？; <Is there> a restroom near here?=這附近有廁所嗎？; Yes, <there's> one in the lobby.=有，大廳就有一台。
+S 中文都在講「有」。這三句用的是哪個字？ | 三句都有 there。問附近有沒有一個什麼，用 Is there…?；說那邊有一個，用 there's（there is）…。 | <Is there> an ATM near here?=這附近有提款機嗎？; <Is there> a restroom near here?=這附近有廁所嗎？; Yes, <there's> one in the lobby.=有，大廳就有一台。
 T 一個、兩個以上 | 一個用 there's，兩個以上用 there are。要問的時候，is、are 搬到最前面。
 B There's | 有（一個） |
 B a convenience store | 便利商店 |
 B across the street | 對面 |
 J There's a convenience store across the street. | 對面有一家便利商店。
 B There are a lot of people | 有很多人、好多人 | 人是兩個以上，所以用 are。
-B Are there any | 有沒有 | 後面的東西加 s。
+B Are there any | 有沒有 | 後面的東西用兩個以上的樣子，多半加 s。
 B good restaurants | 好吃的餐廳 |
 X Are there any good restaurants near here? | 這附近有好吃的餐廳嗎？
-V 朋友想領錢，你知道附近有銀行。 | Have a bank near here. | 「有一間銀行在附近。」中文可以用「有」開頭，英文不能直接用 have 開頭 | There's a bank near here. | 這附近有銀行。地方「有」什麼，用 there's
+V 朋友想領錢，你知道附近有銀行。 | Have a bank near here. | 「有一間銀行在附近。」中文可以這樣開頭，英文說附近有什麼，要用 there's | There's a bank near here. | 這附近有銀行。地方「有」什麼，用 there's
 P 你走進一家店，裡面擠滿了人。 | There are a lot of people here. | 這裡好多人。 | There have a lot of people. | 「那裡有好多人。」there 後面接 is、are，不接 have
 P 你想跟朋友說你養了兩隻貓。 | I have two cats. | 我有兩隻貓。自己擁有的，用 have | There are two cats. | 「有兩隻貓。」只說有貓，沒有說是你養的
 D 你帶艾瑪逛你家附近。

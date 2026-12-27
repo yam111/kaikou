@@ -8,8 +8,8 @@
 @voice us-f
 @src 英國文化協會 LearnEnglish：Present simple | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple
 
-S 這幾句裡面，有 am 嗎？ | 沒有。am 是講「怎麼樣、是什麼」：好累、是學生。喜歡、喝、住這種是動作，直接接在 I 後面。 | <I like> music.=我喜歡音樂。; <I love> coffee.=我超喜歡咖啡。; <I don't drink>.=我不喝酒。
-T 講平常的事，動作前面不放 am | 「我好累」用 am，「我喜歡」直接講 I like。正在做的事才會兩個一起出現（I'm working），第 12 課會講。
+S 這幾句裡面，有 am 嗎？ | 沒有。am 是講「怎麼樣、是什麼」：好累、是學生。喜歡、喝、住這種是動作，前面不用放 am。 | <I like> music.=我喜歡音樂。; <I love> coffee.=我超喜歡咖啡。; <I don't drink>.=我不喝酒。
+T 講平常的事，動作前面不放 am | 「我好累」用 am，「我喜歡」直接講 I like。動作後面加了 ing 的（I'm working）是另一種，第 12 課會講。
 B I live | 我住 |
 B in Taipei | 在台北 |
 J I live in Taipei. | 我住在台北。

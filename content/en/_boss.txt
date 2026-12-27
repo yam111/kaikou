@@ -94,3 +94,17 @@ That sounds fun! Can we talk about it later? | That sounds fun! Could we talk ab
 Sorry, I can't make it. | I'm sorry, but I can't make it. | 不好意思，我去不了。 | 把開頭換成 I'm sorry, but，較委婉
 Are you free tonight? | Would you be free for dinner tonight? | 您今天晚上有空一起吃飯嗎？ | 用 Would you be，順便說明是約吃飯
 Are you free this weekend? | Would you be free this weekend? | 您這個週末有空嗎？ | 把 Are you 換成 Would you be，較委婉
+Can you close the door, please? | Could you close the door, please? | 可以請你關門嗎？ | 把 Can 換成 Could，語氣更客氣
+Do you want some water? | Would you like some water? | 你要喝水嗎？ | 用 would like 代替 want，更客氣
+Are you tired? | Would you like to take a break? | 你要休息一下嗎？ | 不直接問累不累，改問要不要休息
+What do you want to eat? | What would you like to eat? | 你想吃什麼？ | 用 would like 代替 want，更客氣
+Where do you want to go? | Where would you like to go? | 你想去哪裡？ | 用 would like 代替 want，更客氣
+Sounds good! Where do you want to go? | Sounds good! Where would you like to go? | 好啊！你想去哪裡？ | 用 would like 代替 want，更客氣
+Can you send me the photo? | Could you send me the photo? | 你可以傳那張照片給我嗎？ | 把 Can 換成 Could，語氣更客氣
+Are you working? | Is now a good time to talk? | 你現在方便講話嗎？ | 不問在不在工作，改問現在方不方便
+Sounds good! Are you working? | Sounds good! Is now a good time to talk? | 不錯耶！你現在方便講話嗎？ | 不問在不在工作，改問現在方不方便
+What are you doing tomorrow? | Do you have any plans for tomorrow? | 你明天有什麼安排嗎？ | 改問有沒有安排，對方不用細說行程
+Let's meet at two. | Could we meet at two? | 我們兩點碰面可以嗎？ | 把 Let's 換成 Could we，先問對方
+Sorry, I work in the morning. | =
+Sorry, I can't tonight. | I'm sorry, I can't make it tonight. | 不好意思，我今晚沒辦法。 | 加上 make it，婉轉表示沒辦法赴約
+Sorry, I have to go now. See you! | Sorry, I should get going. See you! | 不好意思，我該走了，再見！ | 換成 I should get going，聽起來沒那麼急

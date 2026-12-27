@@ -2,31 +2,31 @@
 @title can、should 後面，動作不變
 @term 情態助動詞
 @pic puzzle-piece
-@can 我們可以試試這家店。我得走了。
+@can 我們應該去試試這家店。我得走了。
 @win 成功！明天約好吃飯了
 @who 同事 Mia
 @voice us-f
 @src Perfect English Grammar：Modal verbs | https://www.perfect-english-grammar.com/modal-verbs.html
 
-S can 後面的動作，樣子有變嗎？ | 沒有，都是原來的樣子。can 後面直接接動作：不加 to，不加 s，不加 ing。 | Can I <sit> here?=我可以坐這裡嗎？; Can I <pay> with a card?=可以刷卡嗎？; Sorry, can you <say> that again?=不好意思，可以再說一次嗎？
-B We should | 我們可以、我們應該 |
+S 跟 can 一起用的動作，樣子有變嗎？ | 沒有，都是原來的樣子：不加 to，不加 s，不加 ing。問的時候，can 和動作中間會放人。 | Can I <sit> here?=我可以坐這裡嗎？; Can I <pay> with a card?=可以刷卡嗎？; Sorry, can you <say> that again?=不好意思，可以再說一次嗎？
+B We should | 我們應該、我們最好 |
 B try this place | 試試這家店 |
-J We should try this place. | 我們可以試試這家店。
+J We should try this place. | 我們應該去試試這家店。
 B I have to | 我得、我一定要 |
 B go now | 現在走 |
-X I have to go now. | 我得走了。
+X Sorry, I have to go now. | 不好意思，我得走了。
 B I can't | 我沒辦法、我不能 |
 B tonight | 今天晚上 |
 X Sorry, I can't tonight. | 不好意思，我今晚沒辦法。
-T 三個意思不一樣 | can 是可以、會。should 是「這樣比較好」。have to 是得、一定要。跟朋友推薦餐廳，You should try、You have to try 都很常講。對長輩、主管、客戶，兩個聽起來都像在教他做事，先不要用。
+T 三個意思不一樣 | can 是可以、會。should 是「這樣比較好」。have to 是得、一定要。推薦餐廳、好吃的東西，可以說 You should try this。You have to try this 語氣更強，先跟熟的人用。別的事對長輩、主管、客戶說 You should、You have to，可能會像在教他做事，先不要用。
 V 你想說你會游泳。 | I can to swim. | 「我會游泳。」聽得懂，可是 can 後面不放 to，直接接動作 | I can swim. | 我會游泳。
 P 有人問你朋友會不會說日文。她會。 | She can speak Japanese. | 她會說日文。講她，speak 也不加 s | She can speaks Japanese. | 「她會說日文。」can 後面用原來的樣子，不加 s | She cans speak Japanese. | 「她會說日文。」can 自己也不加 s
-P 朋友要來你家吃飯，問要帶什麼。你想說不用帶。 | You don't have to bring anything. | 你不用帶東西來。 | You must not bring anything. | 「你絕對不准帶東西來。」must not 是禁止，不是「不用」 | You shouldn't bring anything. | 「你不該帶東西來。」聽起來像在怪他
+P 朋友要來你家吃飯，問要帶什麼。你想說不用帶。 | You don't have to bring anything. | 你不用帶東西來。 | You must not bring anything. | 「你絕對不准帶東西來。」must not 是禁止，不是「不用」 | You shouldn't bring anything. | 「你最好不要帶東西來。」變成在勸他別帶，不是「不用帶」
 D 下班前，同事 Mia 過來找你。
 > Hey! Do you want to get dinner tonight? | 欸！今晚要一起吃晚餐嗎？
 < Sorry, I can't tonight. | 今晚沒辦法 | 不好意思，我今晚沒辦法。
 > No problem! How about tomorrow? | 沒關係！那明天呢？
-< Sounds good! We should try this place. | 說好，給她看手機，說可以去試試這家店 | 好啊！我們可以試試這家店。
+< Sounds good! We should try this place. | 說好，給她看手機，說應該去試試這家店 | 好啊！我們應該去試試這家店。
 > Wow, it looks great! | 哇，看起來好棒！
 < Sorry, I have to go now. See you! | 不好意思，你得走了，說再見 | 不好意思，我得走了，再見！
 > See you tomorrow! | 明天見！

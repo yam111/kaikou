@@ -10,7 +10,7 @@
 
 S 這幾句是「現在正在做」，還是「平常都這樣」？ | 平常都這樣。動作直接講，就是平常的事。要說現在正在做，樣子要換。 | <I work> at a hotel.=我在飯店上班。; <I don't drink> coffee.=我不喝咖啡。; <She lives> near here.=她住這附近。
 T 正在做：am、is、are 加上 ing | 兩個都要有，少一個就不對：I'm working。這時候 am 和動作可以一起放，因為動作加了 ing。
-C 加 ing 的樣子 | 多半直接加。make、take 最後的 e 不發音，先拿掉。run、sit 這種「一個母音加一個子音」結尾的短字，最後一個字母寫兩次。 | 「正在…」是哪一個？ | eat > eating = 吃 ~ eatting ~ eatign; make > making = 做 ~ makeing ~ makking; take > taking = 拿、拍 ~ takeing ~ takking; run > running = 跑 ~ runing ~ runeing; sit > sitting = 坐 ~ siting ~ siteing
+C 加 ing 的樣子 | 多半直接加。make、take 最後的 e 不發音，先拿掉。run、sit 這種「只有一個母音字母、最後只有一個子音字母」的字，最後一個字母寫兩次（w、x、y 結尾的不用）。 | 「正在…」是哪一個？ | eat > eating = 吃 ~ eatting ~ eatign; make > making = 做 ~ makeing ~ makking; take > taking = 拿、拍 ~ takeing ~ takking; run > running = 跑 ~ runing ~ runeing; sit > sitting = 坐 ~ siting ~ siteing
 B I'm working | 我正在工作 |
 B right now | 現在 |
 J I'm working right now. | 我現在正在工作。

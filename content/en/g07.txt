@@ -19,7 +19,7 @@ X How much are those? | 那雙多少錢？ | 架子上還有一雙，離你有�
 B in black | 黑色的 |
 X Do you have those in black? | 那雙有黑色的嗎？
 V 你手上拿著一雙鞋，想問多少錢。 | How much is this shoes? | 「這雙鞋多少錢？」鞋子有兩隻，this 和 is 都要換 | How much are these shoes? | 這雙鞋多少錢？
-P 店員後面高高的架子上，有好幾頂帽子。你想請他拿給你看。 | Can I see those hats? | 可以給我看那些帽子嗎？ | Can I see that hats? | 「可以給我看那些帽子嗎？」帽子有好幾頂，that 要換成 those | Can I see these hats? | 「可以給我看這些帽子嗎？」these 是離你近的，那些帽子在店員後面，比較遠
+P 店員後面高高的架子上，有好幾頂帽子。你想請他拿給你看。 | Can I see those hats? | 可以給我看那些帽子嗎？ | Can I see that hats? | 「可以給我看那些帽子嗎？」帽子有好幾頂，that 要換成 those | Can I see those hat? | 「可以給我看那些帽子嗎？」用了 those，後面的 hat 也要加 s
 P 你帶朋友去公司聚餐，要把她介紹給同事。 | This is my friend Emma. | 這是我朋友艾瑪。介紹人的時候，用 this is | That's my friend Emma. | 「那個是我朋友艾瑪。」她就站在你旁邊，用 that 像在講遠遠的一個人
 D 你在服飾店，手上拿著一雙鞋。
 > Hi! Can I help you? | 你好！需要幫忙嗎？
@@ -30,4 +30,4 @@ D 你在服飾店，手上拿著一雙鞋。
 < Do you have those in black? | 問那雙有沒有黑色的 | 那雙有黑色的嗎？
 > Yes, we do! Here you go. | 有！給你。
 < Thank you! | 謝謝他 | 謝謝！
-W this bag=這個包包; that bag=那個包包; this is=這是; that is=那是; sixty dollars=60 美元; forty=40; are=是; they're=它們是; those are=那些是; can i help you=需要幫忙嗎; yes, we do=有; we do=有; here you go=給你; great=太好了; can i see=可以給我看…嗎; those hats=那些帽子; these hats=這些帽子; hats=帽子; my friend=我朋友; emma=艾瑪; that's=那是; this shoes=這雙鞋; shoes=鞋子; these=這些; how much is=…多少錢; that hats=那些帽子
+W this bag=這個包包; that bag=那個包包; this is=這是; that is=那是; sixty dollars=60 美元; forty=40; are=是; they're=它們是; those are=那些是; can i help you=需要幫忙嗎; yes, we do=有; we do=有; here you go=給你; great=太好了; can i see=可以給我看…嗎; those hats=那些帽子; hats=帽子; my friend=我朋友; emma=艾瑪; that's=那是; this shoes=這雙鞋; shoes=鞋子; these=這些; how much is=…多少錢; that hats=那些帽子; those hat=那些帽子; hat=帽子

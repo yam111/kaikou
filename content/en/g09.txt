@@ -9,7 +9,7 @@
 @src 英國文化協會 LearnEnglish：Question forms | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms
 
 S 這幾句問的東西不一樣，順序一樣嗎？ | 一樣。先放要問的字（What、Where、What time），再放小字（do、are、does），最後放剩下的。 | <What do> you do?=你做什麼工作？; <Where are> you from?=你從哪裡來？; <What time does> it open?=幾點開門？
-T 中文放後面，英文搬到最前面 | 中文說「你要吃什麼」，「什麼」在最後。英文直接問的時候，先講要問的字：What、Where、What time、How。
+T 要問的字，搬到最前面 | 中文說「你要吃什麼」，「什麼」在最後。英文直接問的時候，What、Where、What time、How 放最前面。
 B What do you | 你…什麼 |
 B want to eat | 想吃 |
 J What do you want to eat? | 你想吃什麼？

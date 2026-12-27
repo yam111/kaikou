@@ -26,7 +26,7 @@ D 午休回來，艾瑪在會議室等你。
 < I had a burger. The burger was really good. | 吃了漢堡，那個漢堡很好吃 | 我吃了漢堡，那個漢堡真的很好吃。
 > Nice! It's a little cold in here. | 真好！這裡有點冷耶。
 < Can I close the window? | 問可不可以關窗戶 | 我可以關窗戶嗎？
-> Sure, thanks! It's noisy, too. | 好啊，謝謝！而且也好吵。
+> Sure, thanks! It's really noisy outside. | 好啊，謝謝！外面真的好吵。
 < Can you close the door, please? | 她在門旁邊，請她關門 | 可以請你關門嗎？
 > Sure. Much better! | 好。好多了！
-W the=那個（你知道的）; the restroom=廁所; the exit=出口; the check=帳單; where's=在哪裡; how was=…怎麼樣; lunch=午餐; a little cold=有點冷; in here=這裡面; sure=好啊; thanks=謝謝; noisy=吵; much better=好多了; cats=貓; the cats=那幾隻貓; the shop=那家店; a shop=一家店; is=是; beautiful=漂亮; too=也; it's=它、這裡; was=（那時候）是; the burger=那個漢堡; i had a burger=我吃了一個漢堡; a burger=一個漢堡; a door=一扇門; close=關
+W the=那個（你知道的）; the restroom=廁所; the exit=出口; the check=帳單; where's=在哪裡; how was=…怎麼樣; lunch=午餐; a little cold=有點冷; in here=這裡面; sure=好啊; thanks=謝謝; noisy=吵; much better=好多了; cats=貓; the cats=那幾隻貓; the shop=那家店; a shop=一家店; is=是; beautiful=漂亮; it's=它、這裡; was=（那時候）是; the burger=那個漢堡; i had a burger=我吃了一個漢堡; a burger=一個漢堡; a door=一扇門; close=關; outside=外面; it's really=真的很

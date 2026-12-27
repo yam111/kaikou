@@ -8,7 +8,7 @@
 @voice us-m
 @src 英國文化協會 LearnEnglish：Articles: 'a', 'an', 'the' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the
 
-S 中文沒有、英文有的，是哪個小字？ | a，意思是「一個」。介紹自己的職業、點一杯咖啡，這種數得出一個兩個的，前面要放。 | I'm <a> designer.=我是設計師。; I'm <a> student.=我是學生。; Can I get <a> coffee?=可以給我一杯咖啡嗎？
+S 框起來的這個小字，是什麼意思？ | a，意思是「一個」。點「一杯」咖啡用 a。介紹自己的職業，中文常常省略「一個」，英文前面還是要放。 | I'm <a> designer.=我是設計師。; I'm <a> student.=我是學生。; Can I get <a> coffee?=可以給我一杯咖啡嗎？
 T 有時候是 an | 看後面的字怎麼念。開頭是 a、e、i、o、u 那種音，就用 an，念起來才接得順。看的是聲音，不是拼字。
 C a 還是 an | 點一點，聽聽看接起來的樣子。hour 的 h 不發音，university 開頭念起來像 you。 | 前面放哪一個？ | egg > an egg = 一顆蛋 ~ a egg; umbrella > an umbrella = 一把雨傘 ~ a umbrella; hour > an hour = 一個小時 ~ a hour; bag > a bag = 一個包包 ~ an bag; university > a university = 一間大學 ~ an university
 B a teacher | 老師 |
