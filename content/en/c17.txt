@@ -108,7 +108,7 @@ A no | No, we still have them. | 還沒，都還在我們這裡。 | ^no/still/h
 R no | Good. Just keep them with you. | 很好，先帶著就好。
 R yes | Okay. You can pick that one up downstairs. | 好的，那一個您可以到樓下領。
 # one ! >people <flight
-N There's one seat left tonight. Does one of you want it? | 今晚還剩一個位子，你們有一位要先走嗎？ | -
+N I know you want to fly together, but there's one seat left tonight. Does one of you want it? | 我知道你們想坐同一班，不過今晚還剩一個位子，你們有一位要先走嗎？ | -
 E There's only one seat tonight. Do you want it? | 今晚只有一個位子，要嗎？
 W both 跟她說不用，你們想一起走
 W tomorrow 說明天再走也沒關係

@@ -67,7 +67,7 @@ A home | It's my parents. They want me to move back home. | 是我爸媽。他�
 R home | Ah, okay. That's a hard one. | 啊，這樣。那很難耶。
 # why s
 N So do you want to go back? | 那你想回去嗎？ | -
-N And what do you want? | 那你自己想怎麼樣？ | -
+N Is that what you want, too? | 那你自己也想這樣嗎？ | -
 E Do you want to move back? | 你想搬回去嗎？
 W job 不想，你想繼續現在的工作
 W get 你懂他們為什麼擔心，可是你喜歡這裡
@@ -88,7 +88,7 @@ R how | Yeah, it's hard to say that to your parents. | 對啊，這種話很難�
 # advice
 C 問他，他覺得你該怎麼辦。
 A ask | What do you think I should do? | 你覺得我該怎麼辦？ | should i/i should/you think/what would you
-I Maybe write them a letter. Then nobody can yell. | 也許寫封信給他們。那樣就沒人能大吼了。 | 寫信給他們
+I Maybe write them a letter. That way, you can take your time. | 也許寫封信給他們，這樣你可以慢慢想要怎麼寫。 | 寫信給他們
 I I'd go see them. Talk face to face, not on the phone. | 是我的話，會去看他們。當面談，不要用電話。 | 回去一趟，當面談
 I Send them some pictures from work. Let them see you're happy. | 傳幾張工作的照片給他們，讓他們看到你很開心。 | 傳工作的照片給他們
 Q 他給你什麼建議？
@@ -132,3 +132,4 @@ having=（having a hard time＝覺得很難）; talking=聊天; parents=爸媽; 
 having a hard time=覺得很難、不順利; hearing=聽見; choosing=做選擇; saying no=拒絕; making friends=交朋友; nicely=委婉地; get there=到那裡; get why=懂為什麼; afford=買得起; kind of down=有點低落; take your time=慢慢來; been there=經歷過; everything=一切; move back home=搬回老家; keeps calling=一直打來; talk on the phone=講電話; end up=最後變成; fighting=吵架; fight=吵架; get that=接（電話）; what's wrong=怎麼了; good at it=做得很好; write them a letter=寫信給他們; letter=信; yell=大吼; face to face=當面; give it a try=試試看; of course you are=你當然會; go slow=慢慢來; no rush=不用急; goes badly=不順利; badly=不好地; i mean it=我是說真的; same thing=一樣的事; it took a while=花了一點時間; get it=懂了; came out wrong=說得不對; dumb=蠢的; shouldn't have=不該（那樣做）; getting cold=變冷; head back=往回走; right=對、沒錯; both=兩個都
 wanted=想要、希望; asking=叫、拜託
 feel=覺得、感受
+way=（that way＝這樣一來）; that way=這樣一來

@@ -66,8 +66,8 @@ A agree | I think so too. It's fun to just walk around. | 我也這樣覺得，�
 R agree | Right? Getting lost is half the fun. | 對吧？迷路也是一種樂趣。
 R but | Really? I've always found something. | 真的嗎？我每次都找得到耶。
 # why s
-N But have you ever gone somewhere with nothing booked? | 可是你有什麼都沒訂就去過嗎？ | -
-N But has it ever gone wrong, not booking anything? | 可是什麼都沒先訂，有出過問題嗎？ | -
+N Have you ever gone somewhere with nothing booked? | 你有什麼都沒訂就去過嗎？ | -
+N Has it ever gone wrong, not booking anything? | 什麼都沒先訂，有出過問題嗎？ | -
 E Have you ever gone without booking? | 你有過沒先訂就去嗎？
 W hour 有，上次飯店找了一個小時
 A hour | Yeah. Last time, it took me an hour to find a hotel. | 有，上次我飯店找了一個小時。 | hour/last time
@@ -96,7 +96,7 @@ A much | I'm not so sure about that. It sounds tiring. | 這我不太認同，�
 R much | Right? That's not a holiday. That's a job. | 對吧？那不是度假，是上班。
 R talk | Good idea. I'll text him tonight. | 好主意，我今晚傳訊息給他。
 # upset ! >why <half
-N Wait, so you want to book everything first? That's no fun. | 等等，所以你想全部都先訂好？這樣不好玩耶。 | -
+N Wait, does that mean you want to book everything? That's no fun. | 等等，意思是你想全部都先訂好？這樣不好玩耶。 | -
 E You want to book everything? | 你想全部都先訂好？
 W sorry 說不好意思，你只是想讓大家玩得開心
 A sorry | Sorry. I just want us to have a good time. | 不好意思，我只是想讓大家玩得開心。 | sorry/good time/have fun
@@ -113,3 +113,4 @@ less=比較不; crowded=人很多、很擠; morning=早上; way=（way too＝實
 wing=（wing it＝走一步算一步）; trips=旅行; booking=先訂; tiring=很累人; agree=同意
 freedom=自由
 wait=等等
+mean=意思是

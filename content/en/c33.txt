@@ -96,7 +96,7 @@ I Music with no words. I listen to it when I read. | 沒有人唱的音樂，我
 Q 對方喜歡什麼樣的歌？
 # slow ! >why <you
 N I don't usually go for slow songs, but I like this one. | 我平常不太聽慢歌，不過這首我喜歡。 | -
-E I don't usually like slow songs. | 我平常不太喜歡慢歌。
+E I don't usually like slow songs. But I like this one. | 我平常不太喜歡慢歌，不過這首我喜歡。
 W night 先說可以理解，再說你睡不著的時候會聽這首
 A night | Fair enough. I listen to this one when I can't sleep. | 可以理解。這首我都是睡不著的時候聽。 | sleep/night
 R night | Oh, really? Maybe I'll try that. I never sleep well. | 喔，真的嗎？那我也來試試看，我老是睡不好。

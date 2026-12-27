@@ -88,7 +88,7 @@ W send 說你現在沒辦法分享畫面，等一下寄給他
 A send | Sorry, I can't share my screen right now. I'll email it to you later. | 抱歉，我現在沒辦法分享畫面，等一下寄給你。 | email/send/can't share
 A share | Sure, let me share my screen. | 好，我分享一下我的畫面。 | share/screen
 R share | Ah, I can see it now. Yes, that part. | 啊，現在看到了。對，就是那段。
-R send | Okay, I'll watch it when I get it. | 好，我收到再看。
+R send | Okay, I'll take a look when I get it. | 好，我收到再看。
 # sum
 N So when can I see the new version? | 那我什麼時候可以看到新的版本？ | -
 N Okay, so what's the next step? | 好，那下一步是什麼？ | -

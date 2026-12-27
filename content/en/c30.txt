@@ -44,7 +44,7 @@ O 昨天下班，你先吃了飯，然後去看朋友唱歌。結束要回家，
 N You got in pretty late last night. What happened? | 你昨天滿晚才回來的耶，怎麼了？ | -
 P First I had dinner, and then I went to see my friend sing. | 先吃了晚飯，然後去看朋友唱歌。 | 吃完飯去看朋友唱歌 | sing/dinner/friend | ~T947381
 ? Where did you go last night? | 你昨天晚上去了哪裡？
-P Just when I thought the night was over, I couldn't find my keys. | 正以為這一晚結束了，我的鑰匙卻找不到了。 | 要回家鑰匙不見了 | lost my/find my key/couldn't find | ~T10798038
+P Just when I thought the night was over, I realized my keys were gone. | 正以為這一晚結束了，才發現鑰匙不見了。 | 要回家鑰匙不見了 | lost my/find my key/couldn't find/keys were/key was | ~T10798038
 ? Did you come right home after that? | 結束以後就直接回來了嗎？
 P I went back to look, but they weren't there. | 我回去找，可是沒有。 | 回店裡找，沒有 | went back/weren't there/look | ~T2243517
 ? So what did you do? | 那你怎麼做？
@@ -68,7 +68,7 @@ N So what kept you out so late? | 那怎麼會弄到那麼晚？ | -
 N And then what? Did something happen after the show? | 然後呢？表演結束後發生什麼事了嗎？ | -
 E Why did you get home so late? | 你怎麼那麼晚回來？
 W key 正以為這一晚結束了，鑰匙就不見了
-A key | Just when I thought the night was over, I couldn't find my keys. | 正以為這一晚結束了，我的鑰匙卻找不到了。 | lost my key/my keys/couldn't find/find my key
+A key | Just when I thought the night was over, I realized my keys were gone. | 正以為這一晚結束了，才發現鑰匙不見了。 | lost my key/my keys/couldn't find/find my key/keys were/key was
 R key | Oh no, your keys? I would've panicked. | 天啊，鑰匙？換成我一定慌掉。
 # found s
 N So where were your keys? | 那鑰匙到底在哪裡？ | -
@@ -79,7 +79,7 @@ A pocket | In the end, I found them in my coat pocket. | 結果在我外套口�
 R pocket | No way! You had them the whole time? | 不會吧！你一直帶在身上？
 # home s
 N So what time did you get home? | 那你幾點到家的？ | -
-N I didn't hear you come in. What time was it? | 我沒聽到你進門耶，那時候幾點了？ | -
+N So what time did you finally get in? | 那你最後到底幾點才進門？ | -
 E When did you get home? | 你什麼時候到家的？
 W one 等你到家，已經凌晨一點了
 A one | By the time I got home, it was one in the morning. | 等我到家，已經凌晨一點了。 | one in/one a.m./one o'clock/at one/1
@@ -124,3 +124,5 @@ won=贏了; though=不過
 pouring=下大雨; could've=可以（那樣做，但是沒做）; sings=唱歌; panicked=慌了; climb=爬; sang=唱了; dropped=（dropped off＝放下）; scored=得分了; in the end=最後、結果; went back=回去; got lost=迷路了; dropped off=放下; got in=回到家; waiting up=不睡等著; the whole time=從頭到尾一直; wake me up=叫醒我; wake you up=吵醒你; one in the morning=凌晨一點; by the time=等到…的時候; no way=不會吧; got it back=拿回來了; climb in=爬進去; last night=昨天晚上; next time=下次
 hope=希望; rest=休息
 looked=找（過去）; everywhere=到處
+realized=發現; gone=不見了
+finally=終於、最後

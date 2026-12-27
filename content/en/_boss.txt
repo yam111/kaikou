@@ -22,9 +22,9 @@ Sorry, I have plans. | I'm sorry, but I already have plans. | 不好意思，我
 Sorry, maybe next time. | Thanks for asking, but maybe next time. | 謝謝您約我，下次吧。 | 把道歉換成道謝，婉拒時更親切
 Yeah, I saw it. | Yes, I saw it. | 有，我看到了。 | 把 Yeah 換成 Yes，語氣更正式一點
 Sure, if you help me with my English. | I'd be happy to. | 好啊，我很樂意。 | 先答應就好，不要用 if 開條件
-How did you end up here? | What brought you here? | 您怎麼會跑到這裡來？ | 改用 brought，少了意外的語氣
+How did you end up here? | What brought you here? | 您當初怎麼會來這裡呢？ | 改用 brought，少了意外的語氣
 How did you get that job? | May I ask how you got into this field? | 請問您是怎麼進這一行的？ | 加 May I ask，問怎麼入行，不像在打聽
-What's your boss like? | What's it like working for your new manager? | 跟您的新主管共事感覺怎麼樣？ | 改問共事的感受，少了評論主管的意味
+What's your boss like? | How are things going at work? | 最近工作還順利嗎？ | 直接打聽他的主管不太好，先問工作順不順利
 You look a little tired. Are you okay? | Is everything okay? | 您還好嗎？ | 不要說對方看起來累，直接關心就好
 You look different! I love your hair! | I love your new hairstyle! | 我好喜歡您的新髮型！ | 省掉 different，直接稱讚新髮型
 You look busy. | =
@@ -152,9 +152,9 @@ I'm not so sure about that. It sounds tiring. | I'm not so sure about that. It s
 Have you tried talking to your boss? | =
 Have you tried taking a day off? | Have you thought about taking a day off? | 您有想過請一天假嗎？ | 把 tried 換成 thought about，建議較委婉
 If I were you, I'd wait a little longer. | It might be worth waiting a little longer. | 也許可以再等一下。 | 用 It might be worth，不直接叫對方怎麼做
-If I were you, I'd go home early today. | Maybe you could head home a little early today. | 您今天要不要早一點回家？ | 用 Maybe you could 提建議，比較委婉
+If I were you, I'd go home early today. | I hope you can head home a little early today. | 希望您今天可以早一點回家。 | 不要替對方決定，說希望他能早點休息
 If I were you, I'd just tell her the truth. | It might be best to just tell her the truth. | 直接跟她說實話，也許是最好的。 | 用 It might be best to，不直接叫對方怎麼做
-If I were you, I'd find a new job first. | x | 叫主管、客戶換工作，管太多了；等對方來問你再說
+If I were you, I'd find a new job first. | Personally, I'd want to have something lined up first. | 換成我自己的話，會想先把下一份工作找好。 | 用 Personally, I'd want to，只說自己會怎麼做，不叫對方照做
 If I were you, I'd go to bed before midnight. | Maybe you could try going to bed before midnight. | 或許您可以試試看十二點以前上床睡覺。 | 用 Maybe you could try，建議較委婉
 You don't have to smile all the time. | x | 主動這樣說，對方會覺得你在說他笑得很勉強
 You don't have to be friends with everyone. | I don't think you have to be friends with everyone. | 我覺得您不用跟每個人都當朋友。 | 用 I don't think，讓語氣更像個人看法

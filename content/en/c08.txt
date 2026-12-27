@@ -120,13 +120,13 @@ A ok | That's fine. | 沒關係。 | fine/okay/ok/^yes/^sure/no problem
 R ask | Yep, five dollars total. | 對，總共五塊。
 R ok | Great. I'll add that to your reservation. | 好，我幫您加到訂位上。
 # sweets ! >cant <last
-N Dessert has milk in it. Is milk okay? | 甜點裡面有牛奶，牛奶可以嗎？ | -
-N And dessert is a milk pudding. Is milk okay? | 然後甜點是牛奶布丁，牛奶可以嗎？ | -
-E Is milk okay? | 牛奶可以嗎？
-W ok 說牛奶沒問題
-W fruit 問他能不能換成水果
+N For dessert, we have a milk pudding. Does that sound good? | 甜點是牛奶布丁，這樣可以嗎？ | -
+N Dessert is a milk pudding. Does that sound okay? | 甜點是牛奶布丁，可以嗎？ | -
+E Is milk pudding okay? | 牛奶布丁可以嗎？
+W ok 說好，聽起來很棒
+W fruit 你們比較想吃水果，問他能不能換
 A fruit | Would it be possible to get fruit instead? | 可以換成水果嗎？ | fruit
-A ok | Yeah, milk is fine. | 嗯，牛奶沒問題。 | fine/okay/ok/^yes/^yeah/^sure
+A ok | Yeah, that sounds great. | 好啊，聽起來很棒。 | sounds/great/good/fine/okay/ok/^yes/^yeah/^sure
 R fruit | Sure, we can do a fruit plate. | 可以，我們可以做一份水果盤。
 R ok | Nice. It's really good, by the way. | 太好了。對了，那個很好吃喔。
 Z All right, you're all set. See you Friday night! | 好，都處理好了。星期五晚上見！
@@ -141,3 +141,4 @@ chicken=雞肉; fine=可以、沒問題; shrimp=蝦子; fish=魚; raw=生的; co
 pepper=胡椒; vegetable=蔬菜（vegetable broth＝蔬菜高湯）; broth=高湯; checks=帳單（separate checks＝分開結帳）; gravy=肉汁醬; syrup=糖漿; allergy=過敏; dietary=飲食的（dietary restrictions＝不能吃的東西）; restrictions=限制（food restrictions＝不能吃的東西）; roast=烤的（roast chicken＝烤雞）; dollar=美金、塊; good=好; okay=可以、好
 black=黑色的; meal=一餐、一份餐; five-dollar=五塊錢的
 mushroom=蘑菇; grilled=烤的; garlic=大蒜; lemon=檸檬
+sound=聽起來; sounds=聽起來
