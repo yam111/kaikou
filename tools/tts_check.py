@@ -2,7 +2,7 @@
 #   python tools/tts_check.py ja     音素模型聽 → 跟畫面上的羅馬拼音比（漢字念錯、助詞念錯都抓得到；重音高低不在內）
 #   python tools/tts_check.py en     語音辨識聽 → 跟原句比
 #   python tools/tts_check.py show ja|en [差多少以上才列]
-#   python tools/tts_check.py fix    日文念錯的：把那個詞換成假名重念、重聽，聽對了才寫進 tools/tts_fix.json（再重跑 build、tts、ja）
+#   python tools/tts_check.py fix    （KK_ONLY='紙|傘立て' 只修有這幾個字的）日文念錯的：把那個詞換成假名重念、重聽，聽對了才寫進 tools/tts_fix.json（再重跑 build、tts、ja）
 # 聽到的放 C:/tmp/kaikou/tts/heard_*.json。
 import asyncio, difflib, hashlib, json, os, re, subprocess, sys
 import numpy as np
@@ -172,8 +172,9 @@ def fix():
     for h, x in V.items():
         if x['lang'] == 'ja' and h in heard:
             who.setdefault(x['src'], []).append(h)
+    only = os.environ.get('KK_ONLY')                                        # 只修有這幾個字的句子（正規表示式），其他的先不管
     for src, hs in who.items():
-        if not C.RUBY.search(src):
+        if not C.RUBY.search(src) or (only and not re.search(only, C.plain(src))):
             continue
         ds = [diff(phones(V[h]['r']), heard[h].split()) for h in hs]
         w = max(range(len(hs)), key=lambda k: len(ds[k]))
