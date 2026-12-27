@@ -40,15 +40,15 @@ L It'll ship out today. | 今天就會寄出。 | ship out | -
 L You'll get your money back within five days. | 錢五天之內會退給您。 | money back | -
 
 [講清楚]
-O 你上星期在網路上買了鞋子，三天前收到，應該是八號的，可是大太多了。你寄過兩次信都沒人回，星期五就要用，希望明天以前寄對的來。打給客服講清楚，不用生氣。
+O 你上星期在網路上買了鞋子，三天前收到，應該是八號的，可是大太多了。你寄過兩次信都沒人回。你星期五就要穿，想請他們最晚明天把對的寄出來。打給客服講清楚，不用生氣。
 N Thanks for calling. How can I help you today? | 謝謝您來電，有什麼可以幫您的？ | -
 P I bought some shoes online last week. | 我上星期在網路上買了鞋子。 | 上星期網路買鞋 | shoes/online | ~T9684304
 ? What did you order from us? | 您跟我們訂了什麼？
 P They were supposed to be a size eight, but they're too big. | 本來應該是八號的，可是太大了。 | 應該是八號，可是太大 | big/eight | ~T12103213
 ? Was there a problem with your order? | 您的訂單有什麼問題嗎？
-P I've already sent two emails, but nobody's replied. | 我已經寄過兩次信，可是都沒人回。 | 寄過兩次信沒人回 | email/emails/mail/answered | ~T2248330
+P I've already sent two emails, but nobody's replied. | 我已經寄過兩次信，可是都沒人回。 | 寄過兩次信沒人回 | email/emails/mail/replied/answered | ~T2248330
 ? Have you contacted us before? | 您之前跟我們聯絡過嗎？
-P I was hoping to get them by Friday. | 我希望最晚星期五能拿到。 | 希望最晚星期五能拿到 | friday | ~T10705142
+P I was hoping to get the right ones by Friday. | 我希望最晚星期五能拿到對的。 | 希望最晚星期五能拿到對的 | friday | ~T10705142
 ? When do you need them? | 您什麼時候要用？
 P I'd appreciate it if you could ship the right size by tomorrow. | 最晚明天能把對的寄出來的話，就太感謝了。 | 希望最晚明天寄出對的 | tomorrow/ship/right size | ~T8431177
 ? So what would you like us to do? | 那您希望我們怎麼處理？

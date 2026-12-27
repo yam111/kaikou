@@ -24,7 +24,7 @@ S It's not as <far> as <it sounds>. | 沒有聽起來那麼遠。 | 你說走路
 S It's not as <crowded> as <last time>. | 沒有上次那麼擠。 | 朋友在電話裡問你，現在店裡人多不多。 | ~T5939024
 = Let's go with 〇〇, since 〇〇. | 提議選哪個，再說理由 | go with + since/because
 S Let's go with <hot pot>, since <it's so cold>. | 這麼冷，我們就吃火鍋吧。 | 外面在下雪，大家還在想晚餐吃什麼。 | ~T11190700
-S Let's go with <the big one>, since <we have so many bags>. | 我們行李這麼多，就選大台的吧。 | 租車的地方有一大一小兩台車，你們三個人拖著五個箱子。 | ~T11190700
+S Let's go with <the window table>, since <the view is so nice>. | 靠窗的風景這麼好，就坐靠窗那桌吧。 | 餐廳空著兩桌，一桌在窗邊，一桌在門口。 | ~T11190700
 S Let's go with <the early show>, since <I work tomorrow>. | 我明天要上班，就看早一點的場次吧。 | 電影有七點和十點兩場，朋友問你要哪一場。 | ~T11190700
 S Let's go with <the blue one>, since <it's on sale>. | 藍色的在特價，就選藍色吧。 | 你跟室友在挑新沙發，兩張都很喜歡。 | ~T11190702
 S Let's go with <Saturday>, since <everybody's free>. | 大家星期六都有空，就選星期六吧。 | 群組裡在約聚餐，有三天可以選。 | ~T11190700
@@ -132,3 +132,4 @@ Z Perfect. I need something hot in my stomach! | 太好了，我肚子裡需要�
 left=左邊
 bus=公車; cheap=便宜; takes=要花（時間）; forever=好久、永遠; jacket=外套; nice=好看、不錯; little=一點（a little＝有點）; small=小的; hotel=飯店; close=近; noisy=吵; food=食物、東西; always=總是; packed=擠滿人; apartment=公寓; quiet=安靜; app=手機程式; free=免費; many=多; ads=廣告; cold=冷; yesterday=昨天; expensive=貴; looks=看起來; spicy=辣; far=遠; sounds=聽起來; crowded=人很多、很擠; last=上次的（last time＝上次）; time=時間; hot=熱的（hot pot＝火鍋）; pot=鍋子（hot pot＝火鍋）; since=因為; taxi=計程車; big=大; bags=行李; early=早; show=（電影）場次; work=上班; tomorrow=明天; blue=藍色; sale=特價（on sale＝特價中）; saturday=星期六; pizza=披薩; kids=小孩; love=很喜歡; hour=小時; wait=等; fully=完全; booked=訂滿了; tonight=今晚; bar=吧台; bit=（a bit＝有點）; either=兩個都可以的（either one＝哪個都行）; mood=心情（in the mood＝想要…）; heard=聽說; place=地方; pick=選; starving=快餓死; places=地方、店; better=比較好; waiting=等; outside=外面; feel=感覺; toes=腳趾; anymore=（not … anymore＝已經沒…了）; long=長; line=排隊的人（long line＝排很久）; both=兩個都; freezing=冷死了; whoa=哇; look=看; chairs=椅子; other=另外的; sound=聽起來（I like the sound of that＝聽起來很棒）; kind=（kind of＝有點）; same=一樣的; tastes=吃起來; wrong=錯（can't go wrong＝選哪個都不會錯）; eating=吃; asked=問了; table=桌位、位子; thirty=三十; sit=坐; upstairs=樓上; ask=問; tacos=墨西哥夾餅; instead=改成; though=不過; promise=約定; next=下次的（next time＝下次）; uh-oh=糟糕; full=客滿; plan=計畫; b=（plan B＝備案）; idea=主意; maybe=也許; lucky=幸運; first=先; perfect=太好了; stomach=肚子、胃
 everybody's=大家都（是）; pricey=有點貴; trust=相信; pricier=比較貴; reservations=訂位; relief=鬆一口氣; right=右邊; good=好; going=去
+window=窗戶、窗邊; view=風景、視野
