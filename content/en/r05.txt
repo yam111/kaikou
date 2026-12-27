@@ -36,7 +36,7 @@ P -
 
 P en-r05-2
 - We sit at a small table and drink soda. | 我們坐在一張小桌子旁邊喝汽水。
-- "Why do you call Danny?" I ask. "He's in New York, right?" | 「你們為什麼打給丹尼？」我問，「他不是在紐約嗎？」
+- "Why did you call Danny?" I ask. "He's in New York, right?" | 「你們為什麼打給丹尼？」我問，「他不是在紐約嗎？」
 > Jo | "I call him every Saturday. He never picks up." | 「我每個星期六都打給他，他從來不接。」
 > Jo | "But tonight, someone picked up. So I said, 'Come and play!'" | 「可是今天晚上有人接了。所以我就說：『來表演！』」
 - "But I'm not a drummer." | 「可是我不是鼓手。」
@@ -79,7 +79,7 @@ P en-r05-4
 
 q When does Lin hit the tambourine? | 小琳什麼時候打鈴鼓？ | When Jo opens her eyes=喬睜開眼睛的時候 | When Marcus looks at her=馬庫斯看她的時候 | When people clap=大家鼓掌的時候 | 2-3
 q Someone picked up tonight. What did Jo say? | 今天晚上有人接了。喬說了什麼？ | "Come and play!"=「來表演！」 | "Don't call me!"=「不要打給我！」 | "Where's my money?"=「我的錢呢？」 | 3-4
-q How does Lin know something is wrong? | 小琳怎麼發現不對勁？ | The mark on the stamp has the name of her own city=郵戳上是她住的這個城市 | The picture isn't New York=照片不是紐約 | Danny can't write=丹尼不會寫字 | 6-2
+q How does Lin know something is wrong? | 小琳怎麼發現不對勁？ | The postmark has the name of her own city=郵戳上是她住的這個城市 | The picture isn't of New York=照片不是紐約 | Danny can't write=丹尼不會寫字 | 6-2
 q What does Marcus think? | 馬庫斯覺得怎麼樣？ | Danny is still in town=丹尼還在這個城市 | Danny is a bad drummer=丹尼鼓打得不好 | Danny is on a plane=丹尼在飛機上 | 6-7
 
 T 接電話叫 pick up | 電話響了去接，就是 pick up。喬說丹尼 never picks up，就是他從來不接。 | I called you, but you didn't pick up. | 我打給你，可是你沒接。
@@ -89,4 +89,4 @@ S Danny left in June. | 丹尼六月走了。
 S He sent a postcard of New York. | 他寄了一張紐約的明信片。
 S But he sent it from here. | 可是，他是從這裡寄的。
 
-W 6-3 card=明信片
+W 6-3 card=明信片; 5-8 live=住

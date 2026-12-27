@@ -59,7 +59,7 @@ def scene(a, no, name='', shots=True, mode=''):
     L = next(l for l in a.data['levels'] if l['no'] == no)
     for part in [*('s%d' % i for i in range(len(L['say']))), 'hear'] + (['tell'] if L.get('tell') else []):
         p.evaluate("([no,p])=>kk.go('part',{no,p})", [no, part])
-        g, n = walk(a, '%s%s' % (name, part), shots=shots, limit=260, miss=(3, 4, 8, 9, 10) if mode == 'wrong' else ())
+        g, n = walk(a, '%s%s' % (name, part), shots=shots, limit=getattr(a, 'limit', 260), miss=(3, 4, 8, 9, 10) if mode == 'wrong' else ())
         got += g
     p.evaluate("no=>kk.go('sim',{no})", no)
     p.wait_for_timeout(300)

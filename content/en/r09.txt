@@ -54,7 +54,7 @@ P en-r09-3
 - He got off at the next stop. | 然後，他在下一站下車了。
 
 P -
-- The next stop was right there, in front of the bed store. | 下一站就在那裡，在床店門口。
+- The next stop was right there, in front of the mattress store. | 下一站就在那裡，在床墊店門口。
 - He asked for more hours, and he found a small room. | 他請老闆多排一點班，又找了一個小房間。
 - He bought the postcard at a gas station. | 那張明信片是在加油站買的。
 > Danny | "And then Grandma started to call. Every night, at eight." | 「然後奶奶開始打電話來。每天晚上，八點。」
@@ -81,7 +81,7 @@ P -
 - I thought about her kitchen, the soup, and the pictures on the wall. | 我想起她的廚房、那碗湯，還有牆上的照片。
 - "She calls me every night," I said. "She knows I'm not you." | 「她每天晚上打給我，」我說，「她知道我不是你。」
 > Danny | "But she thinks I'm in New York?" | 「可是她以為我在紐約？」
-- "She looks at the weather there every morning. If it rains, she worries about your shoes." | 「她每天早上看那邊的天氣。要是下雨，她就擔心你的鞋子。」
+- "She checks the weather there every morning. If it rains, she worries about your shoes." | 「她每天早上看那邊的天氣。要是下雨，她就擔心你的鞋子。」
 - Danny put the crown down on the bed. | 丹尼把王冠放在床上。
 > Danny | "I'll tell her. Soon. After Christmas." | 「我會跟她說的。很快。聖誕節過後。」
 - Jo looked at me. I looked at Marcus. Marcus looked at the crown. | 喬看著我，我看著馬庫斯，馬庫斯看著王冠。
@@ -102,4 +102,4 @@ S He told his grandma a small lie. | 他對奶奶說了一個小小的謊。
 S But the lie got bigger every day. | 可是那個謊話一天比一天大。
 S So he changed his number. | 所以他換了號碼。
 
-W 1-6 like that=像那樣; 4-5 with=裡面裝著; 5-7 it=（指後面說的事）
+W 3-3 bus=客運、長途巴士; 3-5 bus=客運、長途巴士; 4-8 bus=客運、長途巴士; 1-6 like that=像那樣; 4-5 with=裡面裝著; 5-7 it=（指後面說的事）

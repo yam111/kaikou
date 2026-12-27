@@ -33,8 +33,8 @@ P en-r06-2
 
 P -
 - I don't know her address, but I know some things. | 我不知道她的地址，可是我知道一些事。
-- She lives next to a church, because I can hear the bell. | 她住在教堂旁邊，因為我聽得到鐘聲。
-- Her neighbor has a small dog. Its name is Mr. President. | 她鄰居有一隻小狗，名字叫總統先生。
+- I know she lives next to a church because I can hear the bell. | 我知道她住在教堂旁邊，因為我聽得到鐘聲。
+- Her neighbor has a small dog. His name is Mr. President. | 她鄰居有一隻小狗，名字叫總統先生。
 - There are two churches near the river, so I go to both. | 河邊有兩間教堂，所以我兩間都去。
 - At the first church, it's very quiet. | 第一間教堂，非常安靜。
 - At the second church, I shout, "Mr. President!" | 到了第二間，我大喊：「總統先生！」
@@ -80,7 +80,7 @@ P -
 
 q Why is Lin worried on Tuesday? | 星期二，小琳為什麼擔心？ | Rose doesn't call at eight=蘿絲八點沒有打來 | Her soup is bad=她的湯很難喝 | Monday is sick=星期一生病了 | 2-3
 q How does Lin find the house? | 小琳怎麼找到房子的？ | She calls the neighbor's dog=她叫了鄰居的狗的名字 | She asks Danny=她問丹尼 | She looks at a map=她看地圖 | 3-6
-q When did Rose know that Lin isn't Danny? | 蘿絲什麼時候知道小琳不是丹尼？ | The second night=第二天晚上 | Tonight=今天晚上 | Five months ago=五個月前 | 6-2
+q When did Rose find out that Lin wasn't Danny? | 蘿絲什麼時候知道小琳不是丹尼？ | The second night=第二天晚上 | Tonight=今天晚上 | Five months ago=五個月前 | 6-2
 q Why does Rose call Lin every night? | 蘿絲為什麼每天晚上打給小琳？ | Because Lin always picks up=因為小琳每次都會接 | Because she wants pizza=因為她想吃披薩 | Because her phone is broken=因為她的電話壞了 | 6-8
 
 T honey 不是每個人都能叫 | 蘿絲年紀大，叫晚輩 honey 很親切。你不要這樣叫同事或陌生人，對方會覺得不被尊重。叫不認識的人，用 Excuse me。 | Excuse me, is this your dog? | 不好意思，這是你的狗嗎？
@@ -90,3 +90,5 @@ S But on Tuesday, the phone doesn't ring. | 可是星期二，電話沒有響。
 S I go to her house, and she gives me soup. | 我去她家，她給我喝湯。 | en-r06-3
 S She knows I'm not Danny. | 她知道我不是丹尼。 | en-r06-4
 S She calls me because I always pick up. | 她打給我，是因為我每次都接。
+
+W 3-2 bell=鐘聲

@@ -197,6 +197,8 @@ def tap(lang, x, g, only=None):
                 k = '」' + w
             elif w == 'です' and not stop[at - 1] and re.search('(?<!せ)(?<!れ)い$|かった$', C.kana(ks[at - 1])) and ks[at - 1] not in ('はい', 'くらい', 'ぐらい'):
                 k = 'い です' if g.get('い です') else w                            # 速い です：形容詞後面的 です 只是客氣，不是「是」
+            elif w == 'の' and at + 1 < len(ks) and not stop[at] and ks[at + 1] in ('は', 'が', 'を', 'も') and re.search('[うくぐすつぬぶむるた]$|ない$', C.kana(ks[at - 1])) and re.search(r'[うくぐすつぬぶむるただい]$', ks[at - 1]):
+                k = 'う の' if g.get('う の') else w                                # 話す のは、待つ のを：把前面的動作當成一件事，不是「的」
             elif w == 'か' and stop[at] and any(re.match('(誰|何|どこ|どう|どちら|どっち|どんな|どれ|いつ|なに|なん)(?!.*[かも]$)', C.plain(y)) for y in ks[max([i + 1 for i in range(at) if ENDS.search(ws[i])] or [0]):at]):
                 k = 'どう か' if g.get('どう か') else w                            # 誰が…か：前面有疑問詞，中文是「呢」不是「嗎」
         out.append(hit or ((w, k, g[k], at, 1) if g.get(k) else (w, '', '', at, 1)))

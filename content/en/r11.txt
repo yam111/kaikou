@@ -4,7 +4,7 @@
 @sum 大家都到了，只有一張椅子還是空的。
 @lv 3
 @voice us-f
-@cast Rose=us-of 蘿絲; Danny=us-m 丹尼; the pizza man=us-m 披薩店老闆; Mr. Bell=us-om 貝爾先生; the woman=us-f2 三樓的女人
+@cast Rose=us-of 蘿絲; Danny=us-m 丹尼; the pizza guy=us-m 披薩店老闆; Mr. Bell=us-om 貝爾先生; the woman=us-f2 三樓的女人
 
 B a pillow | 枕頭 |
 B I was waiting | 我在等 |
@@ -26,9 +26,9 @@ P en-r11-1
 
 P -
 - She put the potatoes in the water. | 她把馬鈴薯放進水裡。
-> Rose | "I went back the next week. And the next week." | 「下個星期我又去了，再下個星期也去了。」
+> Rose | "I went back the next week. And the week after that." | 「下個星期我又去了，再下個星期也去了。」
 - "Why didn't you say anything?" | 「你為什麼都不說？」
-> Rose | "It was his story. He had to tell it." | 「那是他的故事，要由他來講。」
+> Rose | "It was his story. I wanted him to tell it." | 「那是他的故事，我想讓他自己講。」
 > Rose | "I'm eighty, honey. I'm good at waiting." | 「我八十歲了，親愛的。我很會等。」
 - I looked at the chair by the window. There were three new pillows on it. | 我看了看窗邊的椅子，上面有三個新枕頭。
 
@@ -37,11 +37,11 @@ P en-r11-2
 - Jo brought flowers, and Marcus brought the hair dryer. No one asked him why. | 喬帶了花，馬庫斯帶了吹風機。沒有人問他為什麼。
 - The woman from the third floor came, too. She stopped at the door. | 住三樓的那個女人也來了，她停在門口。
 > the woman | "Happy birthday, Rose! But I'm NOT taking the cat." | 「生日快樂，蘿絲！可是我不要再顧那隻貓了。」
-- Then the pizza man came in with a big box. | 接著，披薩店老闆抱著一個大盒子進來。
-> the pizza man | "One big pizza, extra pineapple. It's paid." | 「一個大披薩，鳳梨加量。已經付過了。」
+- Then the pizza guy came in with a big box. | 接著，披薩店老闆抱著一個大盒子進來。
+> the pizza guy | "One large pizza, extra pineapple. It's already paid for." | 「一個大披薩，鳳梨加量。已經付過了。」
 - I looked at the box. I remembered that box. | 我看著那個盒子。我記得那個盒子。
 - "Who pays for it?" I asked him. | 「是誰付的錢？」我問他。
-> the pizza man | "Rose does. Every week. She says, 'Call Danny. Maybe he's hungry.'" | 「蘿絲啊，每個星期都付。她說：『打給丹尼，他說不定餓了。』」
+> the pizza guy | "Rose does. Every week. She says, 'Call Danny. Maybe he's hungry.'" | 「蘿絲啊，每個星期都付。她說：『打給丹尼，他說不定餓了。』」
 
 P -
 - Mr. Bell came last, in his yellow sweater. | 最後到的是貝爾先生，穿著他的黃色毛衣。
@@ -62,7 +62,7 @@ P en-r11-3
 - "Come in! It's cold!" | 「進來啊！外面很冷！」
 > Danny | "I don't know what to say to her." | 「我不知道要跟她說什麼。」
 - I thought about my first night at that door. | 我想起我第一次站在那扇門前面的晚上。
-- "I know what to say," I told him. "It's easy. It's only three words." | 「我知道要說什麼，」我跟他說，「很簡單，只有三個字。」
+- "I know what to say," I told him. "It's easy. It's only three words." | 「我知道要說什麼，」我跟他說，「很簡單，就三個單字。」
 
 P en-r11-4
 - The doorbell rang, and Rose opened the door. | 門鈴響了，蘿絲開了門。
@@ -78,8 +78,8 @@ P en-r11-4
 P -
 > Danny | "Grandma, I'm not in New York." | 「奶奶，我不在紐約。」
 > Rose | "I know, honey." | 「我知道啊，親愛的。」
-> Danny | "I hold a sign for a bed store." | 「我在幫一家賣床的店舉牌子。」
-> Rose | "I know. I have three of your pillows." | 「我知道。你們的枕頭，我買了三個。」
+> Danny | "I hold a sign for a mattress store." | 「我在幫一家床墊店舉牌子。」
+> Rose | "I know. I bought three of your pillows." | 「我知道。你們的枕頭，我買了三個。」
 > Danny | "You... what?" | 「你……什麼？」
 > Rose | "They're very good pillows." | 「很好睡的枕頭。」
 - Danny looked at the pillows. He looked at the pizza. He looked at the soup. | 丹尼看看枕頭，看看披薩，再看看那鍋湯。
@@ -99,16 +99,18 @@ P en-r11-5
 - She opened them. | 她睜開眼睛。
 - I knew when. | 我知道就是現在。
 
-q What did Rose see at the bed store in July? | 蘿絲七月在床店看到什麼？ | A king with a sign=一個拿牌子的國王 | A letter from New York=紐約寄來的信 | Lin and her cat=小琳和她的貓 | 1-7
-q Who paid for the pizza? | 披薩是誰付的錢？ | Rose, every week=蘿絲，每個星期都付 | The pizza man=披薩店的人 | Danny, from New York=丹尼從紐約付的 | 3-9
-q What are the "three words"? | 「三個字」是哪三個字？ | "Did you eat?"=「你吃了沒？」 | "I am sorry."=「對不起。」 | "Where are you?"=「你在哪裡？」 | 6-4
-q Why did Rose say, "I can't hear you"? | 蘿絲為什麼說「我聽不到」？ | She wanted to hear "thank you" again=她想再聽一次「謝謝」 | Her ears are bad=她耳朵不好 | The music was too loud=音樂太大聲 | 7-10
+q What did Rose see at the mattress store in July? | 蘿絲七月在床墊店看到什麼？ | A king with a sign=一個拿牌子的國王 | A letter from New York=紐約寄來的信 | Lin and her cat=小琳和她的貓 | 1-7
+q Who paid for the pizza? | 披薩是誰付的錢？ | Rose, every week=蘿絲，每個星期都付 | The pizza guy=披薩店的人 | Danny, from New York=丹尼從紐約付的 | 3-9
+q What are the "three words"? | 「三個單字」是哪三個？ | "Did you eat?"=「你吃了沒？」 | "Happy birthday, Grandma."=「奶奶生日快樂。」 | "Where are you?"=「你在哪裡？」 | 6-4
+q Why did Rose say, "I can't hear you"? | 蘿絲為什麼說「我聽不到」？ | She wanted to hear "thank you" again=她想再聽一次「謝謝」 | She can't hear very well=她耳朵不好 | The music was too loud=音樂太大聲 | 7-10
 q At the end, Lin says, "I knew when." What does she mean? | 最後小琳說「I knew when」，是什麼意思？ | She knows when to clap=她知道什麼時候要拍手了 | She knows when to go home=她知道什麼時候該回家 | She knows when dinner starts=她知道幾點吃飯 | 8-8
 
 T 拿禮物給人 | 去別人家吃飯，帶花、甜點都可以。拿給主人的時候，就說 This is for you。 | This is for you. Happy birthday! | 這個送你，生日快樂！
 
-S Rose already knew about the bed store. | 蘿絲早就知道床店的事了。
+S Rose already knew about the mattress store. | 蘿絲早就知道床墊店的事了。
 S She paid for the pizza every week. | 披薩的錢是她每個星期付的。
 S Danny was outside for thirty minutes. | 丹尼在外面站了三十分鐘。
 S He said, "Did you eat?" and she hugged him. | 他說「你吃了沒？」，她抱住了他。
 S We ate everything. | 我們全部吃光了。
+
+W 1-9 he=他; 1-9 see you=看到你; 3-4 taking=收留、帶回去

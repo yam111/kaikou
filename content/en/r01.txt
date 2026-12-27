@@ -4,7 +4,7 @@
 @sum 剛換新號碼，沒有人知道。可是電話響了。
 @lv 1
 @voice us-f
-@cast the pizza man=us-m 披薩店老闆
+@cast the pizza guy=us-m 披薩店老闆
 
 B a phone number | 電話號碼 |
 B ready | 好了、準備好了 |
@@ -24,29 +24,29 @@ P en-r01-2
 - But my phone rings. | 可是我的電話響了。
 
 P en-r01-3
-> the pizza man | "Hi, Danny!" | 「嗨，丹尼！」
+> the pizza guy | "Hi, Danny!" | 「嗨，丹尼！」
 - Danny? | 丹尼？
 - "Sorry," I say. "I'm not Danny." | 「不好意思，」我說，「我不是丹尼。」
-> the pizza man | "Your pizza is ready!" | 「你的披薩好了！」
+> the pizza guy | "Your pizza is ready!" | 「你的披薩好了！」
 - "Sorry, can you say that again?" | 「不好意思，可以再說一次嗎？」
-> the pizza man | "Your pizza! It's ready! See you!" | 「你的披薩！好了！等你喔！」
+> the pizza guy | "Your pizza! It's ready! See you!" | 「你的披薩！好了！待會見！」
 
 P en-r01-4
 - I don't want a pizza. | 我不想要披薩。
 - But the pizza place is near my home. | 可是那家披薩店就在我家附近。
 - So I go there. | 所以我去了。
 - "Excuse me," I say. "You called me, but I'm not Danny." | 「不好意思，」我說，「你打給我，可是我不是丹尼。」
-> the pizza man | "OK, OK." | 「好，好。」
+> the pizza guy | "OK, OK." | 「好，好。」
 - He looks at his computer. | 他看了看電腦。
-> the pizza man | "Danny. One big pizza. Extra pineapple." | 「丹尼。一個大披薩。鳳梨加量。」
+> the pizza guy | "Danny. One large pizza. Extra pineapple." | 「丹尼。一個大披薩。鳳梨加量。」
 - He gives me a big box. | 他給我一個大盒子。
 
 P en-r01-5
 - "But I don't like pineapple," I say. | 「可是我不喜歡鳳梨，」我說。
-> the pizza man | "Very funny, Danny." | 「很好笑喔，丹尼。」
+> the pizza guy | "Very funny, Danny." | 「很好笑喔，丹尼。」
 - "How much is it?" | 「多少錢？」
-> the pizza man | "It's OK. It's paid!" | 「不用，已經付過了！」
-- Paid? Who paid? | 付過了？誰付的？
+> the pizza guy | "It's OK. It's already paid for!" | 「不用，已經付過了！」
+- Paid for? Who paid for it? | 付過了？誰付的？
 
 P en-r01-6
 - I go home with a big box. | 我帶著一個大盒子回家。
@@ -67,5 +67,5 @@ T 沒聽清楚怎麼說 | 只說 What? 會有點衝。先說 Sorry，再請對�
 S I have a new phone number. | 我有一個新號碼。
 S But my phone rings. | 可是我的電話響了。
 S I'm not Danny. | 我不是丹尼。
-S The pizza man gives me a big box. | 披薩店的人給我一個大盒子。 | en-r01-4
+S The pizza guy gives me a big box. | 披薩店的人給我一個大盒子。 | en-r01-4
 S I eat eight slices. | 我吃了八片。

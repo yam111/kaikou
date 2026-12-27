@@ -28,7 +28,7 @@ P en-r10-1
 P en-r10-2
 > Danny | "She wants to see me in New York! I'm not in New York!" | 「她想看到我在紐約！我又不在紐約！」
 > Jo | "Then we need New York." | 「那我們就需要一個紐約。」
-- I put up my hand. "I work at a copy shop," I said. | 我舉起手。「我在影印店上班，」我說。
+- I raised my hand. "I work at a copy shop," I said. | 我舉起手。「我在影印店上班，」我說。
 - On Saturday night, I printed New York. | 星期六晚上，我把紐約印了出來。
 - It was ten feet wide, and it took four hours. | 有三公尺寬，印了四個小時。
 - It took all the blue in the machine, because it was New York at night. | 機器裡的藍色全部用光了，因為是晚上的紐約。
@@ -36,10 +36,10 @@ P en-r10-2
 > Jo | "It's fine. New York is like that." | 「沒關係，紐約就是那樣。」
 
 P -
-- On Sunday, they put New York on the wall of the bed store. | 星期天，他們把紐約貼在床店的牆上。
+- On Sunday, they put New York on the wall of the mattress store. | 星期天，他們把紐約貼在床墊店的牆上。
 - Marcus was the wind. He had a hair dryer. | 馬庫斯負責當風，他有一支吹風機。
 - Jo was the cars. She practiced all morning. | 喬負責當車子，她練習了一整個早上。
-- Danny wore a nice black jacket on top, and his king pants below. | 丹尼上面穿著帥氣的黑外套，下面穿著國王的褲子。
+- Danny wore a nice black jacket on top and his king pants on the bottom. | 丹尼上面穿著帥氣的黑外套，下面穿著國王的褲子。
 - Monday was there, too, because he missed Danny. | 星期一也在，因為牠想念丹尼。
 - That was our mistake. | 這就是我們犯的錯。
 
@@ -52,7 +52,7 @@ P en-r10-3
 > Rose | "What time is it there?" | 「你那邊幾點？」
 - Danny looked at his watch. | 丹尼看了看手錶。
 > Danny | "It's... the same time, Grandma." | 「跟……跟你一樣啊，奶奶。」
-> Rose | "And it's so dark?" | 「天就這麼黑了？」
+> Rose | "And it's already dark?" | 「天就已經黑了？」
 - I looked at the screen. Then I looked out the window. It was a sunny afternoon. | 我看看螢幕，又看看窗外。外面是出大太陽的下午。
 > Danny | "The buildings here are very tall." | 「這裡的大樓很高。」
 
@@ -67,7 +67,7 @@ P -
 
 P en-r10-4
 - It was as big as a building. | 牠跟一棟大樓一樣大。
-- It sat down in the middle of the city and washed its foot. | 牠在城市的正中央坐下來，開始舔腳。
+- It sat down in the middle of the city and licked its paw. | 牠在城市的正中央坐下來，開始舔腳。
 > Rose | "Is that Monday?" | 「那是星期一嗎？」
 > Danny | "No." | 「不是。」
 - "Meow," said Monday. | 「喵，」星期一說。
@@ -93,7 +93,7 @@ P -
 
 q What does Rose want for her birthday? | 蘿絲生日想要什麼？ | To see Danny's face=看看丹尼的臉 | To go to New York=去紐約 | A new phone=一支新手機 | 1-7
 q Where did "New York" come from? | 「紐約」是哪裡來的？ | Lin printed it=小琳印出來的 | Jo bought it=喬買的 | Danny took a photo there=丹尼去那裡拍的 | 2-4
-q Rose asks, "And it's so dark?" What is wrong? | 蘿絲問「天就這麼黑了？」是哪裡不對？ | It's afternoon, but the picture is New York at night=明明是下午，圖卻是晚上的紐約 | Her phone is broken=她的手機壞了 | Danny is wearing black=丹尼穿黑色的衣服 | 4-10
+q Rose asks, "And it's already dark?" What is wrong? | 蘿絲問「天就已經黑了？」是哪裡不對？ | It's afternoon, but the picture is New York at night=明明是下午，圖卻是晚上的紐約 | Her phone is broken=她的手機壞了 | Danny is wearing black=丹尼穿黑色的衣服 | 4-10
 q What was the "wind"? | 「風」是什麼？ | Marcus with a hair dryer=馬庫斯拿著吹風機 | A big truck=一台大卡車 | An open window=開著的窗戶 | 3-2
 q What did Rose do at the end of the call? | 視訊最後，蘿絲做了什麼？ | She ended it by herself=她自己把視訊關掉了 | She asked Lin for help=她請小琳幫忙 | She dropped the phone=她把手機弄掉了 | 7-10
 

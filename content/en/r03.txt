@@ -34,7 +34,7 @@ P en-r03-3
 - I'm so happy. | 我好開心。
 
 P en-r03-4
-> the woman | "Danny said, 'Can you take my cat? Just one week.'" | 「丹尼說：『可以幫我顧貓嗎？一個星期就好。』」
+> the woman | "Danny said, 'Can you watch my cat? Just for a week.'" | 「丹尼說：『可以幫我顧貓嗎？一個星期就好。』」
 > the woman | "That was in June." | 「那是六月的事。」
 - It's November now. | 現在是十一月。
 - "Where is Danny?" I ask. | 「丹尼在哪裡？」我問。
@@ -62,9 +62,11 @@ Q 小琳聽到「你不是丹尼」，為什麼那麼開心？ | 終於有人知
 Q 丹尼把貓寄放了多久？ | 說一個星期，結果好幾個月 | 一天 | 剛好一個星期 | 4-2
 Q 丹尼現在在哪裡？ | 她說他在紐約 | 在披薩店 | 在小琳家 | 4-5
 
-T 請人幫忙，用 Could you | 丹尼說 Can you take my cat?，對很熟的人可以。對不熟的人，換成 Could you 比較客氣。 | Could you take my cat? Just one week. | 可以請你幫我顧貓嗎？一個星期就好。
+T 請人幫忙，用 Could you | 丹尼說 Can you watch my cat?，平常這樣講沒問題。對不熟的人、請人幫大一點的忙，用 Could you 更客氣。 | Could you watch my cat for a week? | 可以請你幫我顧貓一個星期嗎？
 
 S She has Danny's cat. | 她那裡有丹尼的貓。
 S I go to her place. | 我去了她家。
 S She gives me a big bag. | 她給我一個大袋子。
 S Now I have a cat. | 現在我有一隻貓了。 | en-r03-6
+
+W 4-1 watch=照顧; t watch=照顧

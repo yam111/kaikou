@@ -45,16 +45,16 @@ P en-r07-2
 
 P -
 - "Who are you?" I ask. | 「你是誰？」我問。
-> the man | "This is Mr. Bell, from the Main Street Library." | 「我是緬因街圖書館的貝爾。」
-- I sit down on the floor, and I laugh for one minute. | 我坐到地上，笑了一分鐘。
+> the man | "This is Mr. Bell from the Main Street Library." | 「我是主街圖書館的貝爾。」
+- I sit down on the floor and laugh for a whole minute. | 我坐到地上，足足笑了一分鐘。
 > the man | "This is not funny, Daniel. Eight children are waiting for that book." | 「這不好笑，丹尼爾。有八個小朋友在等那本書。」
 - "I'm so sorry," I say. "What's the name of the book?" | 「真的很對不起，」我說，「那本書叫什麼名字？」
 > the man | "Drums for Beginners." | 「《第一次打鼓》。」
 
 P en-r07-3
-- I look in my room, but I only have my books. | 我找遍了房間，可是只有我自己的書。
+- I look all over my room, but I only find my own books. | 我找遍了房間，可是只找到我自己的書。
 - Then I look at Monday. He's sleeping on the big bag. | 然後我看著星期一，牠睡在那個大袋子上。
-- The bag came with him, so it was Danny's, too. | 袋子是跟牠一起來的，所以也是丹尼的。
+- The bag came with him, so it's Danny's, too. | 袋子是跟牠一起來的，所以也是丹尼的。
 - "Excuse me," I say to Monday. He doesn't move. | 「不好意思，」我對星期一說。牠動都不動。
 - So I move him. He's very heavy. | 所以我把牠搬開。牠好重。
 - There's a small pocket on the bag, and the book is in it. | 袋子上有一個小口袋，書就在裡面。
@@ -68,12 +68,12 @@ P en-r07-4
 > the man | "Daniel." | 「丹尼爾。」
 - "No," I say. "I'm Lin. But here's your book." | 「不是，」我說，「我是小琳。不過，書在這裡。」
 - He opens the book, and a piece of paper falls out. | 他翻開書，一張紙掉了出來。
-* SLEEP KING BEDS／Daniel Reed／May 1 - May 15／$612.40 | 睡眠之王床店／丹尼爾・里德／5 月 1 日～15 日／612.40 元
+* SLEEP KING BEDS／Daniel Reed／May 1 - May 15／$612.40 | 睡眠之王名床／丹尼爾・里德／5 月 1 日～15 日／612.40 元
 - It's a pay stub. It's Danny's. | 是薪水單。丹尼的。
 
 P -
 - "He sells beds?" I say. "But everyone says he plays the drums!" | 「他在賣床？」我說，「可是大家都說他在打鼓！」
-> the man | "You can do two things." | 「一個人可以做兩件事啊。」
+> the man | "You can do both." | 「兩樣都可以做啊。」
 - "Is it far from here?" | 「離這裡遠嗎？」
 > the man | "Take the number 7 bus. It's twenty minutes." | 「搭 7 號公車，二十分鐘。」
 - Then he looks at me and says, in his very scary voice: | 然後他看著我，用他那個很可怕的聲音說：
@@ -92,7 +92,7 @@ T 問人「要不要」 | 貝爾先生用 Would you like 來問，比 Do you wan
 S A man with a scary voice calls me. | 一個聲音很可怕的男人打給我。 | en-r07-2
 S He wants a library book back. | 他要討回一本圖書館的書。
 S The book is in the cat's bag. | 書在貓的袋子裡。
-S Danny worked at a bed store. | 丹尼在一家床店上過班。
+S Danny worked at a mattress store. | 丹尼在一家床墊店上過班。
 S Now I have a library card. | 現在我有借書證了。 | en-r07-4
 
 W 2-2 someone=某個人; s3 back=回來

@@ -25,7 +25,7 @@ P en-r04-2
 > Jo | "Do you have two hands?" | 「你有兩隻手嗎？」
 - I look at my hands. | 我看了看我的手。
 - "...Yes." | 「……有。」
-> Jo | "Great! We start at nine. The Blue Door, on Main Street." | 「太好了！我們九點開始。『藍門』，在緬因街上。」
+> Jo | "Great! We start at nine. The Blue Door, on Main Street." | 「太好了！我們九點開始。『藍門』，在主街上。」
 
 P en-r04-3
 - It's eight thirty now. | 現在八點半。

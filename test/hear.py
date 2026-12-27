@@ -135,7 +135,7 @@ def scenes(lang, part):
     from walk import FAST
     d = data(lang)
     a = App(lang, ear=FAST + MIC + saying(lang, d), state={'v': 1, 'lang': lang, 'seen': {'hi': 1, 'how': 1}})
-    a.lang, a.data = lang, d
+    a.lang, a.data, a.limit = lang, d, 1500                                  # 真的用聲音講，一頁要等好幾秒
     a.p.evaluate(READY)
     a.p.evaluate("()=>{const s=localStorage.setItem.bind(localStorage);window.__all=[];localStorage.setItem=(k,v)=>{if(k==='KKEAR')window.__all.push(JSON.parse(v)[0]);s(k,v)}}")
     lo, _, hi = part.partition('-')
