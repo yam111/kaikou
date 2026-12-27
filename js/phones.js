@@ -1,5 +1,5 @@
 // 這一句要念哪些音、每一格（日文一拍、英文一個單字）是哪幾個音；哪個音沒念準要怎麼改。
-import { chips, syl } from './text.js';
+import { chips, syl, kkAt } from './text.js';
 import { C } from './ui.js';
 
 // ---- 日文：從羅馬拼音拆 ----
@@ -25,19 +25,19 @@ const KK = { tʃ: 'CH', dʒ: 'JH', aɪ: 'AY', aʊ: 'AW', ɔɪ: 'OY', ɑ: 'AA', �
 const WEAK = new Set("a an the to and can of for at or as from that some could should would have has had do does you your are was were i'm it's there them her his but so than in on it is if my we be he she me".split(' ')), VOW = new Set(['AA', 'AE', 'AH', 'AO', 'EH', 'ER', 'IH', 'IY', 'OW', 'UH', 'UW', 'EY', 'AY']);
 const SOFTEN = { T: 'T|D', AO: 'AO|AA', AA: 'AA|AO', ER: 'ER|R' };           // 美國人兩種都會講的
 // 連著講的時候本來就會變的音。用示範聲音自己考自己找出來的：示範念的一定是對的，不能標成紅的。'-'＝不念也對
-const ONES = { exit: { G: 'K', Z: 'S' }, about: { AH: '-|UW' }, yeah: { AE: 'EH|AH' }, do: { UW: '-' }, to: { UW: '-' }, you: { UW: '-', Y: '-' }, your: { Y: '-' }, where: { R: '-' }, "where's": { R: '-' }, "we're": { R: '-' }, anime: { IH: 'AH' }, tonight: { AH: 'UW' }, tomorrow: { AH: 'UW' }, today: { AH: 'UW' }, music: { Y: 'IY|-' }, menu: { Y: 'IY|-' }, separate: { EY: '-|AH' }, cilantro: { IH: 'AH' }, toothbrush: { B: 'P' } };
+const ONES = { exit: { K: 'G', S: 'Z' }, about: { AH: '-|UW' }, yeah: { AE: 'EH|AH' }, do: { UW: '-' }, to: { UW: '-' }, you: { UW: '-', Y: '-' }, your: { Y: '-' }, where: { R: '-' }, "where's": { R: '-' }, "we're": { R: '-', IH: 'ER|IY|EH' }, are: { R: '-' }, "i've": { V: '-' }, "she'll": { IY: 'IH' }, "he'll": { IY: 'IH' }, "we'll": { IY: 'IH' }, "i'll": { AY: 'AO|AA' }, up: { P: 'B' }, upstairs: { P: 'B' }, anime: { IH: 'AH' }, tonight: { AH: 'UW' }, tomorrow: { AH: 'UW' }, today: { AH: 'UW' }, music: { Y: 'IY|-' }, menu: { Y: 'IY|-' }, cilantro: { IH: 'AH' }, toothbrush: { B: 'P' } };
 const NEAR = ['T D', 'S Z SH', 'N', 'M', 'K G', 'P B'].map(x => new Set(x.split(' ')));
 function flow(ph, ws) {
   const base = i => ph[i]?.[1].split('|')[0];
   return ph.map(([k, p], i) => {
     const a = base(i), b = base(i - 1), first = i && ph[i - 1][0] !== k, more = [ONES[ws[k]]?.[a]];
-    if (i === ph.length - 1) more.push({ Z: 'S', D: 'T' }[a]);            // 最後一個音自然會變輕：please、good
+    if (i === ph.length - 1) more.push({ Z: 'S', D: 'T', G: 'K' }[a]);    // 最後一個音自然會變輕：please、good、bag
     if (first && NEAR.some(s => s.has(a) && s.has(b))) more.push('-');    // 前一個字尾跟這個字頭是同一種音，只念一次：what do、this size
     return [k, [p, ...more.filter(Boolean)].join('|')];
   });
 }
-function word(w, K) {
-  const k = K[w] || w.split('-').map(y => K[y] || '').join('');
+function word(w, K, prev, next) {
+  const k = kkAt(K, w, prev, next) || w.split('-').map(y => K[y] || '').join('');
   if (!k) return null;
   const o = [];
   for (let i = 0; i < k.length; i++) { const two = KK[k.slice(i, i + 2)], one = KK[k[i]]; if (two) { o.push(two); i++; } else if (one) o.push(one); }
@@ -45,10 +45,11 @@ function word(w, K) {
 }
 
 const NAMES = new Set(['リン', 'alex', 'lin']);
+const enWords = c => c.h.replace(/&(quot|lt|gt);/g, '').replace(/&amp;/g, '&').replace(/<[^>]+>/g, '').toLowerCase().replace(/’/g, "'").split(/\s+/).map(w => w.replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '').replace(/s'$/, 's'));
 // 回傳 { ph: [[第幾格, 音], …], of: [每一格屬於第幾塊] }；有名字（講自己的）或查不到的字就回傳 null
 export function phones(lang, x, cs) {
-  const ph = [], of = [], ws = [];
-  let last = '';
+  const ph = [], of = [], ws = [], all = lang === 'ja' ? [] : cs.flatMap(enWords).filter(Boolean);
+  let last = '', at = 0;
   if (cs.some(c => c.k.split(' ').some(w => NAMES.has(w)))) return null;
   for (let c = 0; c < cs.length; c++) {
     if (lang === 'ja') {
@@ -57,6 +58,8 @@ export function phones(lang, x, cs) {
         if (!b.length) return null;
         if (/^nihon/.test(w) && i === 1) b[0] = 'h|p|cl';                 // 日本：nihon、nippon 都對
         if (/iu$/.test(w) && b[0].endsWith('i')) b[0] += '|y';            // いう 平常念 yū
+        if (w === 'nani' && i === 1) b.splice(0, 2, 'n|N', 'i|N');        // 何を：連著講，ni 會變得像 n
+        if (b[0] === 'i' && ph[ph.length - 1]?.[1][0] === 'e') b[0] = 'i|:';   // って言います：te 拉長也對
         if (b[0] === 'cl' && ph[ph.length - 1]?.[1] === 'N') b[0] = 'cl|-';   // ん 後面的小っ 聽不出來
         b.forEach(p => ph.push([of.length, p]));
         const v = b.map(p => p.split('|')[0]).filter(p => 'aiueo'.includes(p)).pop();
@@ -66,10 +69,9 @@ export function phones(lang, x, cs) {
       }
       if (cs[c].g) last = '';                                             // 有逗號，中間會停
     } else {
-      for (const w of cs[c].h.replace(/&(quot|lt|gt);/g, '').replace(/&amp;/g, '&').replace(/<[^>]+>/g, '').toLowerCase().replace(/’/g, "'").split(/\s+/)) {
-        const k = w.replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '');
+      for (const k of enWords(cs[c])) {
         if (!k) { of.push(c); continue; }
-        const b = word(k, C().kk || {});
+        const i = at++, b = word(k, C().kk || {}, all[i - 1], all[i + 1]);
         if (!b?.length) return null;
         b.forEach(p => ph.push([of.length, p]));
         ws[of.length] = k;

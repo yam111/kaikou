@@ -2,7 +2,7 @@
 import { st, my, save, star, addTalk, addSaid } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
-import { esc, line, gloss, words, chips, chipsHtml, bare } from './text.js';
+import { esc, line, gloss, words, chips, chipsHtml, bare, kkAt } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
@@ -106,6 +106,7 @@ export function later(lang = st().lang) {
       d.levels.push(...p.levels);
       Object.assign(d.tiles, p.tiles);
       Object.assign(d.boss, p.boss);
+      Object.assign(d.kk ||= {}, p.kk);
       for (const k in p.lex) d.lex[k] = d.lex[k] ? `${d.lex[k]}|${p.lex[k]}` : p.lex[k];
     }
     d.all = true;
@@ -212,7 +213,7 @@ document.addEventListener('click', e => {
   let g = own ? gloss(ln, w, { ...d.common, ...own.word }) : {};
   if (!g.zh) g = gloss(ln, w, d?.dict || {});
   if (!g.zh) return;
-  const tip = $('#tip'), kk = ln === 'en' ? kkOf(g.w) : g.k !== g.w ? g.k : '';
+  const tip = $('#tip'), kk = ln === 'en' ? kkOf(g.w, g.p, g.n) : g.k !== g.w ? g.k : '';
   w.classList.add('at');
   tip.innerHTML = `<b lang="${ln}">${esc(g.w)}${kk ? ` <i>${ln === 'en' ? `[${esc(kk)}]` : esc(kk)}</i>` : ''}</b>${esc(g.zh)}`;
   tip.style.left = tip.style.top = '0px';
@@ -221,10 +222,11 @@ document.addEventListener('click', e => {
   tip.style.left = Math.max(10, Math.min(innerWidth - tw - 10, r.left + r.width / 2 - tw / 2)) + 'px';
   tip.style.top = (r.top - th - 8 > 6 ? r.top - th - 8 : r.bottom + 8) + 'px';
 });
-// 英文的音標（KK）
-export function kkOf(t) {
-  const K = C().kk || {};
-  return t.toLowerCase().replace(/’/g, "'").replace(/[^a-z' -]/g, '').split(' ').filter(Boolean).map(x => K[x] || x.split('-').map(y => K[y] || '').join('-')).join(' ').replace(/^[\s-]+$/, '');
+// 英文的音標（KK）。prev、next：前後的字（live music 跟 I live 念法不同）
+export function kkOf(t, prev, next) {
+  const K = C().kk || {}, W = t.toLowerCase().replace(/’/g, "'").replace(/[^a-z' -]/g, '').split(' ').filter(Boolean);
+  return W.map((x, i) => kkAt(K, x, W[i - 1] || prev, W[i + 1] || next) || x.split('-').map(y => K[y] || '').join('-')).join(' ')
+    .replace(/ɚ([ˋˏ]?)(?=[ɑæəʌɔɛeɪiouʊɝɚ])/g, 'ə$1r').replace(/^[\s-]+$/, '');      // 課本寫 around [əˋraʊnd]，不寫 [ɚˋaʊnd]
 }
 
 // 場合上到哪：on 整個上完、half 上到一半、空的還沒碰。lit：不看字也辦成過，招牌才亮

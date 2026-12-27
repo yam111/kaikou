@@ -2,6 +2,7 @@
 import hashlib, json, os, re, subprocess, sys
 import course as C
 import extra
+import kk
 import pics
 import tiles
 import tone
@@ -160,18 +161,23 @@ def main():
             out['kana'] = {x['c']: {'r': x['r'], 'a': au({'t': x['c'], **x}, 'f', -10)} for x in extra.kana()}
         tl, own = tiles.pack(lang), {k: int(name.split('-')[2][:1]) if name[:3] == 'adv' else 0 for name, ls, _ in tiles.rows(lang, '') for k, _, _ in ls}
         out['tiles'] = {k: v for k, v in tl.items() if not own.get(k)}   # 不出聲排句子：每一句還有哪些排法也對、多放哪幾塊用不到的
+        no = []
+        if lang == 'en':                                                 # 音標：一打開就要的跟課文放一起，進階場合才用到的字放在那一包
+            out['kk'], no = kk.table(out)
         for i in (2, 3):
             f = os.path.join(C.ROOT, 'data', '%s%d.json' % (lang, i))
             if ds[i]:
                 lx = C.lexicon(ds[i]) if lang == 'ja' else {}
                 p = {'levels': ds[i], 'boss': bs[i], 'tiles': {k: v for k, v in tl.items() if own.get(k) == i}, 'lex': {k: v for k, v in lx.items() if v not in lex.get(k, '').split('|')}}
+                if lang == 'en':
+                    p['kk'], n = kk.table(p, out['kk'])
+                    no += n
                 json.dump(p, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
                 print('%s：進階第 %d 段 %d 個場合、檔案 %.0f KB' % (lang, i - 1, len(ds[i]), os.path.getsize(f) / 1024))
             elif os.path.exists(f):
                 os.remove(f)
-        kk = os.path.join(C.ROOT, 'tools', 'kk.json')
-        if lang == 'en' and os.path.exists(kk):
-            out['kk'] = json.load(open(kk, encoding='utf-8'))
+        if no:
+            print('⚠ 字典沒有的字 %d 個，有這些字的句子不會打分數，到 tools/kk.py 的 FIX 補：%s' % (len(no), ' '.join(no)))
         json.dump(out, open(os.path.join(C.ROOT, 'data', lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         n = sum(len(k['s']) for l in ds.values() for d in l for k in d['say'])
         print('%s：從零開始 %d 課、怎麼講才禮貌 %d 課、文法 %d 課、場合 %d 個、句型句 %d、檔案 %.0f KB' % (lang, len(zs), sum(m['no'] < 500 for m in ms), sum(m['no'] >= 500 for m in ms), sum(map(len, ds.values())), n, os.path.getsize(os.path.join(C.ROOT, 'data', lang + '.json')) / 1024))

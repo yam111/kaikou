@@ -555,3 +555,4 @@ u{text-decoration:none}
 .cgq{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}.cgq .cw{text-align:center}.cgq .cw b{font-size:clamp(24px,7.6vw,32px)}.cgq .cw .ro{font-size:16px}
 .keep .tm{font-size:14.5px;color:var(--lamp)}
 .tight .cg{min-height:44px;padding:4px 12px}.tight .cg .cw b{font-size:17px;line-height:1.4}.tight .cg .cw .ro{font-size:12.5px}.tight .chg{gap:6px}.tight .got{padding:8px 12px}.tight.spot .ask{font-size:20px;line-height:1.4}.tight.seen .ask{display:none}
+.tight .mid>.pic.sm{display:none}      /* 說明那一頁裝不下：先收燈泡，字和例句比較要緊 */
