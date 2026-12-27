@@ -20,7 +20,7 @@ S We're <waiting for one more>. | 我們還在等一個人。 | 店員問人到�
 S How long is <the wait>? | 要等多久？ | 門口站滿等位子的人，你想先知道再決定留不留。 | T11994627
 S <How long> will it be? | 大概要多久？ | 店員說現在沒位子，你跟朋友肚子都很餓。 | T275308
 S Is there <a wait>? | 現在要等嗎？ | 剛走進店裡，看起來很滿，不確定有沒有位子。 | ~T9434218
-S How much longer <will it be>? | 還要多久？ | 已經等了半小時，還沒輪到你，你去問店員。 | T2912616
+S Excuse me, do you know about how much longer <it'll be>? | 不好意思，你知道大概還要等多久嗎？ | 已經等了半小時，還沒輪到你，你去問店員。 | ~T2912616
 S How long is the wait <for a table outside>? | 戶外的位子要等多久？ | 裡面有位子，但你們只想坐露天的。 | ~T7006303
 S Can we wait <here>? | 我們可以在這裡等嗎？ | 店員說要等二十分鐘，門口剛好有張長椅。 | T8595360
 S Can we wait <at the bar>? | 我們可以在吧台等嗎？ | 位子還沒好，你們想先去吧台喝一杯。 | ~T8595360

@@ -29,8 +29,8 @@ S It's too <big>. | 太大了。 | 外套穿起來像借來的，整個人鬆垮
 S It's too <tight>. | 太緊了。 | 扣子勉強扣上，你連呼吸都不順。 | T2249337
 S It's too <long>. | 太長了。 | 這件大衣長到腳踝，像披著棉被。 | T2249327
 S It's too <short>. | 太短了。 | 手一舉高，肚子就露出來。 | T2249335
-S It's too <expensive>. | 太貴了。 | 翻到標價，是你預算的兩倍。 | T276955
-S It's too <bright>. | 顏色太亮了。 | 店員推薦螢光黃的，你不敢穿出門。 | T2249315
+S It's a little too <expensive for my budget>. | 這件有點超出我的預算了。 | 翻到標價，是你預算的兩倍。 | ~T276955
+S It's a little too <bright for me>. | 對我來說，這顏色有點太亮了。 | 店員推薦螢光黃的，你不敢穿出門。 | ~T2249315
 S It's too tight <in the shoulders>. | 肩膀太緊了。 | 其他地方都剛好，只有肩膀卡住。 | -
 
 [聽]
@@ -150,3 +150,4 @@ on=（try…on＝穿上試試）、在…上; on friday=在星期五; on that on
 mannequin=假人模特兒;else=其他;around=在附近
 choice=選擇
 pay=付錢、結帳
+budget=預算

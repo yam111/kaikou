@@ -19,6 +19,7 @@ J No onions, please. | 不要洋蔥，麻煩你。
 X No ice, please. | 不要冰塊，麻煩你。
 W any allergies=有沒有過敏; can i get you=幫你拿; what can i get you=要點什麼; is it spicy=會辣嗎; to drink=喝的; something=什麼; something to drink=喝點什麼; with=加; do you want=你要…嗎; onions=洋蔥; hot sauce=辣醬; got it=知道了
 L Any allergies? | 有沒有對什麼過敏？ | allergies 是「過敏」，餐廳常常會問。
++ allergies
 L Do you want onions? | 要加洋蔥嗎？ | onions 是「洋蔥」。
 D 你在餐廳坐下來，服務生來點餐。
 > Hi! What can I get you? | 嗨！要點什麼？
@@ -26,7 +27,7 @@ D 你在餐廳坐下來，服務生來點餐。
 > Sure. Something to drink? | 好的，要喝點什麼嗎？
 < Can I get a Coke? No ice, please. | 點一杯可樂，不要冰塊 | 可以給我一杯可樂嗎？不要冰塊，麻煩你。
 > Any allergies? | 有沒有對什麼過敏？
-< No. | 你沒有過敏 | 沒有。
+< No allergies. Thank you. | 你沒有過敏 | 沒有過敏，謝謝。
 > Do you want hot sauce? | 要辣醬嗎？
 < No, thanks. I don't eat spicy food. | 你不吃辣 | 不用了，謝謝，我不吃辣。
 > Got it. | 知道了。

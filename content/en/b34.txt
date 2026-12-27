@@ -15,13 +15,13 @@ S Don't <use the elevator>. | 不要搭電梯。 | 警報在響，隔壁的人�
 S Don't <go back>. | 不要回去。 | 已經走到樓梯口了，他說想回房間拿電腦。 | ~T10281257
 S Don't <run>. | 不要用跑的。 | 樓梯上都是人，有個小孩衝得很快，差點跌倒。 | T2111907
 S Don't <open that door>. | 不要開那扇門。 | 門摸起來燙燙的，後面可能有火。 | T9999332
-S Don't <push>. | 不要推。 | 大家擠在出口，後面的人一直往前擠。 | T2111910
+S <Please> don't <push>. <There are people in front of us>. | 請不要推，前面還有人。 | 大家擠在出口，後面的人一直往前擠。 | ~T2111910
 S Don't <forget your coat>. | 別忘了外套。 | 外面很冷，他的外套就掛在門邊，沒拿就要走。 | T3688997
 = Let's 〇〇. | 提議一起做某件事、帶著對方走 | let's
 S Let's <take the stairs>. | 我們走樓梯吧。 | 電梯不能搭了，對方問你要怎麼下樓。 | T6472656
 S Let's <wait outside>. | 我們在外面等吧。 | 警報停了，可是還沒有人說可以進去。 | ~T1418699
 S Let's <stay together>. | 我們不要走散了。 | 外面人很多又很暗，你怕跟朋友走丟。 | T2249539
-S Let's <put our shoes on>. | 我們把鞋子穿上吧。 | 鞋子就在門邊，外面的地很冰，你們都還光著腳。 | ~T12493315
+S <The ground's freezing>. Let's <put our shoes on>. | 外面地上很冰，我們把鞋子穿上吧。 | 鞋子就在門邊，外面的地很冰，你們都還光著腳。 | ~T12493315
 S Let's <get out of here>. | 我們趕快離開這裡吧。 | 走廊上開始有煙味了，不能再等了。 | T40176
 S Let's <ask the staff>. | 我們問工作人員吧。 | 你們都不知道能不能回房間，飯店的人就在前面。 | ~T68131
 = Where's 〇〇? / Is 〇〇 okay? | 問逃生的地方，關心大家 | where's/where are/okay
@@ -136,3 +136,4 @@ going back=回去; i've got=我有
 everyone going=大家去
 everyone's meeting=大家集合; don't worry about=不用管; room key=房卡; bags=行李; get my family=去叫我的家人; they're just=他們正在; in my pocket=在我口袋裡; i've got it=我帶著; take your time=慢慢來; so kind of you=你人真好; wow=哇
 let me=讓我
+people=人; front=前面; ground's=地上（…是）; freezing=冰死了

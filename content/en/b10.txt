@@ -78,9 +78,9 @@ R fish | Perfect. Our fish stew is really good today. | 太好了，我們今天
 # pot ! >other <soup
 N The fish stew's made in the same pot as the shrimp. Is that okay? | 燉魚會跟蝦子用同一個鍋子煮，可以嗎？ | -
 E We cook shrimp in that pot, too. Is that okay? | 那個鍋子也會煮蝦子，可以嗎？
-W other 問可不可以用乾淨的鍋子煮
+W other 問可不可以另外用一個鍋子煮
 W no 不行，那樣也不能吃
-A other | Can you make it in a clean pot? | 可以用乾淨的鍋子煮嗎？ | clean/different/another/separate/new pot
+A other | Could you make it in a separate pot? | 可以另外用一個鍋子煮嗎？ | clean/different/another/separate/new pot
 A no | Sorry, I can't have that, either. | 不好意思，那樣我也不能吃。 | ^no/^sorry/can't/not okay
 R other | Sure, we can do that. | 可以，沒問題。
 R no | No problem. We'll use a clean pot. | 沒問題，我們會用乾淨的鍋子。
@@ -122,3 +122,4 @@ pork=豬肉; alcohol=酒; milk=牛奶; nuts=堅果; spicy=辣; eat=吃; fish=魚
 eggs=蛋; raw=生的; dairy=奶製品; peanuts=花生; shellfish=蝦蟹貝類; oil=油; guarantee=保證; stew=燉菜; vegetables=蔬菜; fish stew=燉魚; raw fish=生魚; in it=在裡面; without=不要放、沒有; food allergies=食物過敏; check with=跟…確認; made with=用…做的; shrimp stock=蝦子高湯; the same oil=同一鍋油; leave that out=不要放那個; can't guarantee=沒辦法保證; even a little bit=連一點點; a little bit=一點點; a tiny bit=一點點; extra careful=特別小心; the same pot=同一個鍋子; a clean pot=乾淨的鍋子; on top=在上面; i'd skip it=我建議不要點; better skip it=還是不要點好了; i'd better=我最好; what can i get you=要點什麼; good choice=選得好; you got it=沒問題; no shrimp at all=完全沒有蝦子; at all=完全; ready to order=可以點餐了; before you order=點餐之前; anything spicy=辣的東西; isn't sure=不確定; sure=確定; got it=了解; want to try some=要不要試試
 stew's=燉菜是
 garlic=大蒜; bread's=麵包（…是）; bread=麵包; butter=奶油; cook=煮; garlic bread=大蒜麵包
+separate=另外的、分開的

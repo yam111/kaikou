@@ -77,7 +77,7 @@ N Can I open it now? | 我現在可以打開嗎？ | -
 E Can I open it? | 我可以打開嗎？
 W yes 可以打開，希望他會喜歡
 A yes | Of course! I hope you like it. | 當然！希望你喜歡。 | of course/yes/yeah/sure/please/go ahead/okay/hope
-A no | Can you open it later? | 可以晚點再打開嗎？ | ^no/later/not
+A no | Would you mind opening it a little later? | 你介意晚一點再打開嗎？ | ^no/later/not
 R yes | Oh, wow! I've never had this before! | 哇！我從來沒吃過這個！
 R no | Okay, okay! I'll wait. | 好好好！我等一下再開。
 # place
@@ -136,7 +136,7 @@ N Hey, let's take a picture together! | 嘿，我們一起拍張照！ | -
 E Can I take a picture with you? | 可以跟你合照嗎？
 W yes 跟他拍照，順便請他等一下傳給你
 A yes | Sure! Can you send it to me later? | 好啊！等一下可以傳給我嗎？ | sure/yes/yeah/okay/send/good/let's/great
-A no | Sorry, not today. | 不好意思，今天先不要。 | ^no/not/don't
+A no | Thanks for asking, but I'd rather not take pictures today. | 謝謝你邀我，不過我今天不太想拍照。 | ^no/not/don't
 R yes | Of course! Ready? Say cheese! | 當然！好了嗎？笑一個！
 R no | Okay, no problem! | 好，沒問題！
 # call ! <leave
@@ -166,3 +166,4 @@ buddy=Buddy（狗的名字）; are you okay with dogs=你會不會怕狗; scared
 take a picture=拍照; together=一起; send it to me=傳給我; not today=今天先不要; say cheese=笑一個（拍照時說的）; mom=媽媽; give me a second=等我一下; is calling=打電話來; wait a minute=等一下; take your time=慢慢來; i'm back=我回來了; calls=打電話; every night=每天晚上
 get home safe=路上小心; anytime=隨時; text me=傳訊息給我; get home=到家
 coming=來; glad=很高興; came=來（過去）; tonight=今晚
+opening=打開; asking=邀請、問; rather=（i'd rather not＝不太想）; pictures=照片; today=今天; i'd rather not=不太想

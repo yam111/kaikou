@@ -10,9 +10,9 @@
 [骨架]
 = I don't need 〇〇 | 不要某樣東西，客氣地推掉 | don't need/no thanks/no thank you
 S I don't need <a bag>, thanks. | 我不用袋子，謝謝。 | 店員拿起袋子，你自己有帶。 | T8323304
-S I don't need <a receipt>. | 我不用收據。 | 店員問你收據要不要，你不要。 | ~T10911427
+S No thanks, I don't need <a receipt>. | 謝謝，我不用收據。 | 店員問你收據要不要，你不要。 | ~T10911427
 S I don't need <a straw>, thanks. | 我不用吸管，謝謝。 | 買了冰飲，店員要給吸管。 | ~T8323304
-S I don't need <any napkins>. | 我不用餐巾紙。 | 店員抓了一把餐巾紙要給你。 | ~T13827156
+S No thanks, I don't need <any napkins>. | 謝謝，我不用餐巾紙。 | 店員抓了一把餐巾紙要給你。 | ~T13827156
 S I don't need <a lid>, thanks. | 我不用杯蓋，謝謝。 | 你買了一杯熱飲，店員正要幫你蓋上蓋子。 | ~T8323304
 S I don't need <a box>, thanks. | 我不用盒子，謝謝。 | 你買了一個馬克杯，店員要找紙盒來裝。 | ~T8323304
 = Can I get 〇〇? | 開口要一樣東西 | can i get/can i have/could i get/could i have/may i have

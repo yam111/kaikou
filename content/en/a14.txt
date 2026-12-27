@@ -1,7 +1,7 @@
 @no 14
 @title 想去哪裡、想吃什麼
 @pic compass
-@can 我想去海邊。我想吃披薩。
+@can 我想去海邊。吃披薩怎麼樣？
 @win 成功！明天有伴一起去了
 @who 艾瑪
 @voice us-f
@@ -11,9 +11,9 @@ B go to | 去 |
 G 想去的地方 | 先認得這幾個。 | New York=紐約; the beach=海邊; the museum=博物館; the night market=夜市
 J I want to go to the beach. | 我想去海邊。
 X I want to go to New York. | 我想去紐約。
-B I want | 我想要 | 想要一樣東西，後面直接接就好，不用加 to。
+B How about | …怎麼樣 | 學過 How about you，後面換成東西就好。這樣提議，比「我要…」客氣。
 B pizza | 披薩 | 
-J I want pizza. | 我想吃披薩。 | 不用講「吃」，對方就懂。
+J How about pizza? | 吃披薩怎麼樣？ | 不用講「吃」，對方就懂。
 B try this | 試試這個 | 沒吃過、沒玩過的，都能用 try。
 X I want to try this. | 我想試試這個。
 T want to 會黏在一起 | 講快的時候，want to 聽起來像 wanna。自己慢慢講 want to 就好，聽得懂就行。
@@ -25,7 +25,7 @@ D 晚上在旅館，艾瑪問你明天的計畫。
 > Where do you want to go tomorrow? | 你明天想去哪裡？
 < I want to go to the beach. | 你想去海邊
 > Oh, nice! What do you want to eat? | 喔，不錯耶！你想吃什麼？
-< I want pizza. | 你想吃披薩
+< How about pizza? | 提議吃披薩
 > I know a good place. Let's go together! | 我知道一個好地方，我們一起去吧！
 < Sounds good. | 答應對方 | 聽起來不錯。
 
@@ -41,7 +41,7 @@ E 請櫃台推薦去哪裡 | 早上，你走到飯店櫃台。 | en22 | 成功�
 < Thank you. | 謝謝對方 | 謝謝。
 E 朋友說肚子餓了 | 你跟朋友走在街上，朋友突然停下來。 | en28 | 成功！晚餐決定好了 | 朋友 | us-f2
 > I'm so hungry! What do you want to eat? | 我好餓！你想吃什麼？
-< I want pizza. | 想吃披薩 | 我想吃披薩。
+< How about pizza? | 提議吃披薩 | 吃披薩怎麼樣？
 > I had pizza yesterday. How about tacos? | 我昨天吃過披薩了，塔可餅怎麼樣？
 < Sounds good. | 答應對方 | 聽起來不錯。
 > And after that? | 吃完呢？

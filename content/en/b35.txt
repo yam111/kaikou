@@ -22,12 +22,12 @@ S I'm into <sad songs>. | 我喜歡悲傷的歌。 | 下雨天一個人聽，會
 S I'm into <live music>. | 我喜歡聽現場音樂。 | 比起在家用耳機聽，你更愛去店裡看人家唱。 | ~T8896445
 S I'm into <anything with a guitar>. | 只要有吉他的我都喜歡。 | 哪一種風格都好，裡面有那個六條弦的聲音就行。 | ~T8896445
 S I'm into <songs I can sing along to>. | 我喜歡可以跟著唱的歌。 | 副歌很好記，全場都會一起開口的那一種。 | ~T8896445
-= Can you 〇〇? | 請對方唱、彈，或問他會不會 | can you
+= Can you 〇〇? | 請對方唱、彈，或問他會不會 | can you/could you
 S Can you <play this one>? | 你會彈這首嗎？ | 對方坐在鋼琴前面，你把手機裡的歌放給他聽。 | ~T34911
 S Can you <sing it a little lower>? | 你可以唱低一點嗎？ | 兩個人一起練，他的聲音太高，你跟不上。 | ~T60099
 S Can you <play and sing at the same time>? | 你可以邊彈邊唱嗎？ | 對方手指很靈活，你好奇他能不能同時開口。 | ~T755015
 S Can you <teach me that>? | 你可以教我那個嗎？ | 他剛剛彈了一段很厲害的，你也想學。 | ~T10055184
-S Can you <play something slower>? | 你可以彈慢一點的歌嗎？ | 對方彈的都太快太吵了，你想聽抒情的。 | ~T34911
+S Could you <play something a little slower>, please? | 可以麻煩你彈一首慢一點的歌嗎？ | 對方彈的都太快太吵了，你想聽抒情的。 | ~T34911
 S Can you <play the drums>? | 你會打鼓嗎？ | 樂團少一個人，你問隔壁桌的會不會。 | T4087658
 
 [聽]

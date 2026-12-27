@@ -28,8 +28,8 @@ S I took this <with my phone>. | 這是我用手機拍的。 | 對方以為你�
 = Can I 〇〇? / Can you 〇〇? | 問能不能拍、請人幫忙拍、跟人要照片 | can i/can you/could i/could you/may i/would you
 S Can I take a picture <here>? | 這裡可以拍照嗎？ | 美術館裡沒看到禁止拍照的牌子，你問工作人員。 | T1046879
 S Can I take a picture <with you>? | 可以跟你合照嗎？ | 街頭藝人表演完，你想跟他一起入鏡。 | T10142319
-S Can I take <your picture>? | 我可以拍你嗎？ | 路邊有位老先生穿得超有型，你想拍他一個人。 | T3494631
-S Can you take a picture <of us>? | 可以幫我們拍一張嗎？ | 你和朋友站在瀑布前面，請路過的人按快門。 | T7302870
+S Excuse me, I love your outfit! Could I take <your picture>? | 不好意思，我好喜歡你這身打扮！我可以拍你嗎？ | 路邊有位老先生穿得超有型，你想拍他一個人。 | ~T3494631
+S Excuse me, could you take a picture <of us>? | 不好意思，可以幫我們拍一張嗎？ | 你和朋友站在瀑布前面，請路過的人按快門。 | ~T7302870
 S Could you take <one more picture>? | 可以再拍一張嗎？ | 路人幫你們拍完，結果你剛好閉眼睛。 | T8625322
 S Can you <send me that photo>? | 可以把那張照片傳給我嗎？ | 朋友用他的手機拍了你們的合照，你也想要。 | T11838225
 S Can I <see your photos>? | 可以看你的照片嗎？ | 對方說他在夏威夷拍了好幾百張，你很好奇。 | ~T3327499
@@ -133,7 +133,7 @@ Q 她給你看的照片，拍的是什麼？
 C 你們聊得很開心，你想留個紀念。
 W with 問她能不能跟你合照一張
 A with | Can I take a picture with you? | 可以跟你合照嗎？ | with you/with me/with us/together/of us/selfie
-A you | Can I take your picture? | 我可以拍你嗎？ | picture/photo
+A you | Could I take your picture? | 可以讓我拍你一張嗎？ | picture/photo
 R with | Of course! Come closer! Okay, say cheese! | 當然好！靠過來！好，笑一個！
 R you | Just me? No, you have to be in it, too! | 只拍我喔？不行，你也要一起入鏡！
 # send
@@ -177,7 +177,7 @@ Z Thanks for showing me your pictures! | 謝謝你給我看你的照片！
 Z This was so fun! Have a great trip! | 今天好好玩！祝你旅途愉快！
 
 [地雷]
-! Can you take a picture of us? | 請別人幫我們拍照時，中文的「幫」不用特別翻出來，直接說 take a picture of us 最自然。
+! Excuse me, could you take a picture of us? | 請路人幫忙拍照時，先說 Excuse me 打聲招呼，再用 Could you 開口比較客氣。中文的「幫」不用特別翻出來。
 ! Can I take a picture with you? | with you 是跟對方一起合照；換成 of you 就是問「我可以拍你嗎？」，通常表示你負責拍，不會一起入鏡。
 
 [字]
@@ -194,3 +194,4 @@ instagram=Instagram（貼照片的 App）; follow=追蹤、跟著; followed=追�
 done=講完了、做完了; last=撐、持續; few=幾個; more=再、更多; minutes=分鐘
 problem=問題; time=時間
 charge=充電
+outfit=打扮、穿搭

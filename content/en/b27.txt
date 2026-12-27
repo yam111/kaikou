@@ -118,7 +118,7 @@ N Could you wear a mask and use the side door? | 可以請您戴口罩，從側�
 E Wear a mask and use the side door. Okay? | 戴口罩，走側門，可以嗎？
 W yes 好，沒問題
 W none 你沒有口罩
-A none | I don't have a mask. | 我沒有口罩。 | don't have/^no
+A none | Sorry, I don't have a mask. Could I get one there? | 不好意思，我沒有口罩。可以到你們那邊拿一個嗎？ | don't have/^no/get one
 A yes | Sure, no problem. | 好，沒問題。 | ^sure/^yes/^yeah/^okay/problem
 R none | That's okay. We have some by the door. | 沒關係，門邊有放一些。
 R yes | Thank you. Just ring the bell. | 謝謝您，到了按門鈴就好。

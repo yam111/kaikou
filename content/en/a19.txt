@@ -29,8 +29,8 @@ D 旅館櫃台旁邊貼著今天晚上表演的海報，你想去看。
 
 // 多練的情境（上完課之後、「練口說」裡面用，不在上課的步驟裡）
 E 問博物館幾點開 | 你想去博物館，先問飯店櫃台。 | en22 | 成功！知道幾點去了 | 櫃台 | us-f2
-< Excuse me, I want to go to the museum. | 說你想去博物館 | 不好意思，我想去博物館。
-> Oh, it's great. | 喔，那裡很棒。
+< Excuse me, where's the museum? | 問博物館在哪裡 | 不好意思，博物館在哪裡？
+> Go straight and turn left. It's great. | 直走，然後左轉。那裡很棒。
 < What time does it open? | 問幾點開門 | 幾點開門？
 > It opens at ten. | 十點開。
 < What time does it close? | 問幾點關門 | 幾點關門？

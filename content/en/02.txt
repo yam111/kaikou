@@ -13,7 +13,7 @@ S How do you say <this> in English? | 這個英文怎麼說？ | 你拿出衣架
 S How do you say <this word> in English? | 這個字英文怎麼說？ | 朋友會中文，你寫了一個中文字問他。 | ~T387499
 S What's <that> called? | 那個叫什麼？ | 遠處有一棟很特別的大樓，你指過去問。 | T2234096
 S What's <this color> called? | 這個顏色叫什麼？ | 你想買一樣顏色的油漆，指著色卡問。 | ~T13557151
-S What's <this street> called? | 這條路叫什麼？ | 朋友打電話問你在哪條路，你轉頭問路人。 | T453384
+S Excuse me, what's <this street> called? | 不好意思，這條路叫什麼？ | 朋友打電話問你在哪條路，你轉頭問路人。 | ~T453384
 S What's <this song> called? | 這首歌叫什麼？ | 咖啡店放的歌很好聽，你想找來聽。 | ~T10910537
 S What's <this dish> called? | 這道菜叫什麼？ | 朋友煮了一道菜，好吃到你想記下名字。 | ~T2247342
 = What does 〇〇 mean? | 看到、聽到不懂的字，問是什麼意思 | what does + mean

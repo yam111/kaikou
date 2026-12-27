@@ -19,7 +19,7 @@ S I'll have <another beer>. | 我要再一杯啤酒。 | 第一杯啤酒喝完�
 = What's 〇〇? | 問這是什麼、什麼好吃、有沒有附 | what's/what is/what are/what do/does that/does this/does it
 S What's <good here>? | 你們這裡什麼好吃？ | 第一次來這家店，不知道哪些菜比較厲害。 | ~T2203693
 S What's <in this>? | 這裡面有什麼？ | 你指著一道菜名，想知道是用哪些東西做的。 | ~T12556612
-S What's <this>? | 這是什麼？ | 服務生端來一小盤東西，你沒有點。 | T413821
+S Sorry, what's <this>? I don't think we ordered it. | 不好意思，這是什麼？我們好像沒點這個。 | 服務生端來一小盤東西，你沒有點。 | ~T413821
 S What's <the soup of the day>? | 今天的湯是什麼？ | 套餐附湯，每天不一樣，你想先知道再決定。 | T9815068
 S What's <today's special>? | 今天的特餐是什麼？ | 門口說每天有一道特別的菜，但沒寫是什麼。 | T3123959
 S What do you <recommend>? | 你推薦什麼？ | 菜單太長看不完，你想直接聽服務生的意見。 | T65040
@@ -31,7 +31,7 @@ S No <ice>, please. | 不要冰塊，麻煩你。 | 你點了可樂，可是牙�
 S No <cilantro>, please. | 不要香菜，麻煩你。 | 你點了墨西哥菜，偏偏受不了香菜。 | ~T13625715
 S Can I get it without <cheese>? | 可以不要加起司嗎？ | 你想點那個漢堡，可是你不吃起司。 | ~T10974490
 S Can I get <the dressing> on the side? | 醬可以另外放嗎？ | 沙拉常常淋太多醬，你想自己慢慢加。 | T13625867
-S I don't eat <beef>. | 我不吃牛肉。 | 服務生推薦牛排，可是你不吃牛。 | T5860710
+S Thanks, but I don't eat <beef>. | 謝謝，不過我不吃牛肉。 | 服務生推薦牛排，可是你不吃牛。 | ~T5860710
 S I'm allergic to <shrimp>. | 我對蝦子過敏。 | 你一吃蝦子就起疹子，點餐前要先講。 | T12108042
 
 [聽]
@@ -209,3 +209,4 @@ burgers=漢堡; burger=漢堡; popular=很受歡迎; everybody=大家; loves=很
 medium rare=三分熟; medium well=七分熟; medium or well done=五分熟還是全熟; well done=全熟; medium please=五分熟，麻煩你; rare=一分熟（很生）; all out of=…賣完了; no more salmon=沒有鮭魚了; what else=還有什麼; try the=吃吃看…; you'll love it=你一定會喜歡; sure thing=沒問題; sorry about that=剛剛不好意思; of course=當然; no problem=沒問題; mayo=美乃滋
 food=菜、食物; fork=叉子; another fork=再一支叉子; awesome=太好了; enjoy=慢慢享用; celebrating=慶祝; special day=特別的日子; friend's=朋友的; birthday=生日; happy birthday=生日快樂; aw=哇; having dinner=吃晚餐; glad=很高興; top off your water=幫你把水加滿; some more water=再一點水; more water=再一點水; i'm good=我不用了; there you go=好了; about the wait=讓你們等; crazy in here=這裡忙翻了; busy=忙; take your time=慢慢來; the best=最棒的; let me know=跟我說; anything else=其他東西
 friend=朋友; having=點、吃; clean=乾淨的
+ordered=點了

@@ -13,7 +13,7 @@ S Can I <call you back>? | 我等一下回電給你，好嗎？ | 你正在結�
 S Can I talk to <Tom>? | 可以請湯姆聽電話嗎？ | 打到朋友湯姆家，是他太太接的，你要找他。 | T3024478
 S Can I <leave a message>? | 我可以留言嗎？ | 你要找的人不在，想請接電話的人幫你傳話。 | T279055
 S Can I <take a message>? | 要幫你留話嗎？ | 同事不在，你幫他接電話，問對方要不要你記下來。 | T54359
-S Can I talk to <the manager>? | 我可以跟經理講話嗎？ | 打去餐廳，店員說他沒辦法決定，你要找主管。 | T3181458
+S Could I speak with <the manager>, please? | 請問我可以跟經理講話嗎？ | 打去餐廳，店員說他沒辦法決定，你要找主管。 | ~T3181458
 S Can I <call you tomorrow>? | 我可以明天打給你嗎？ | 已經半夜了還沒聊完，你想隔天再打給他。 | T3819213
 S May I ask <who's calling>? | 請問您是哪位？ | 你幫同事接電話，不知道對方是誰，客氣地問。 | T8335902
 S Can I <get your number>? | 可以給我你的電話嗎？ | 跟新朋友聊得很開心，你想之後能打給他。 | T2498749
@@ -24,15 +24,15 @@ S I'm <driving> right now. | 我現在在開車。 | 你手握著方向盤，朋
 S I'm <in a meeting> right now. | 我現在在開會。 | 會議室裡大家都在看你，你壓低聲音接電話。 | ~T11632143
 S I'm <eating dinner> right now. | 我現在在吃晚餐。 | 晚上七點，嘴裡還有飯，推銷的人打來了。 | T11015476
 S I'm <at the airport> right now. | 我現在在機場。 | 朋友打來約你出去，你正在排隊等登機。 | T2543040
-S I'm <a little busy> right now. | 我現在有點忙。 | 朋友打來閒聊，你手上的事做到一半。 | T2046800
+S Sorry, I'm <a little busy> right now. Can we talk later? | 不好意思，我現在有點忙。我們晚點再聊好嗎？ | 朋友打來閒聊，你手上的事做到一半。 | ~T2046800
 S I'm <not home> right now. | 我現在不在家。 | 送貨的人打來說到你家門口了，你還在外面。 | T1891051
 = I can't 〇〇. | 電話裡說你沒辦法做什麼 | can't
 S I can't <hear you>. | 我聽不到你的聲音。 | 電話接通了，可是那頭完全沒有聲音。 | T320093
 S I can't <hear you very well>. | 我聽不太清楚。 | 收訊很差，對方的聲音斷斷續續，你只聽到一半。 | T70993
-S I can't <talk right now>. | 我現在不方便講電話。 | 電影快開始了，朋友打來，你小聲說一句。 | T1954970
+S Sorry, I can't <talk right now>. Can I call you back? | 不好意思，我現在不方便講電話。我等一下回電給你，好嗎？ | 電影快開始了，朋友打來，你小聲說一句。 | ~T1954970
 S I can't <find my phone>. | 我找不到手機。 | 沙發、包包都翻過了，你想請家人打給你看看。 | T6395548
 S I can't <find the restaurant>. | 我找不到餐廳。 | 跟朋友約吃飯，繞了三圈都沒看到店，打去問他。 | T2779966
-S I can't <call you tonight>. | 我今天晚上沒辦法打給你。 | 說好晚上要打給朋友，可是你臨時要加班。 | ~T1951411
+S Sorry, I can't <call you tonight>. Can we talk tomorrow? | 不好意思，我今天晚上沒辦法打給你。我們明天再聊好嗎？ | 說好晚上要打給朋友，可是你臨時要加班。 | ~T1951411
 S I can't <see you>. | 我看不到你。 | 跟朋友視訊，聽得到聲音，畫面卻是黑的。 | T1784974
 
 [聽]
@@ -107,9 +107,9 @@ N So, got a minute? I need help with Emma's surprise party. | 對了，有空講
 E Can you talk now? It's about a surprise party. | 你現在能講電話嗎？是驚喜派對的事。
 W busy 你現在不方便講電話，問他你能不能等一下回電
 W ok 你現在有空，跟他說可以講
-A busy | I can't talk right now. Can I call you back? | 我現在不方便講電話。我等一下回電給你，好嗎？ | can't/call you back/call back/call you later/busy/have to/not
+A busy | Sorry, I can't talk right now. Can I call you back? | 不好意思，我現在不方便講電話。我等一下回電給你，好嗎？ | can't/call you back/call back/call you later/busy/have to/not
 A ok | Sure, I have a minute. | 好啊，我有空。 | sure/yes/yeah/okay/of course/go ahead/i have/i'm free/no problem
-A busy | No, sorry. | 現在不行，不好意思。 | ^no/sorry i
+A busy | Sorry, now's a bad time. Can we talk later? | 不好意思，現在不太方便。我們晚點再聊好嗎？ | ^no/sorry i/bad time/later
 R busy | No problem! Just don't tell Emma, okay? | 沒關係！不要跟 Emma 說喔，好嗎？
 R ok | Awesome, thank you! | 太棒了，謝謝你！
 G ok > come
@@ -159,3 +159,4 @@ saturday=星期六; you know=你知道; go outside=去外面; that's better=這�
 can't make it=去不了; i'll be there=我會去; maybe=也許; come=來; thanks for inviting me=謝謝你邀我; calling for=打電話找; next time=下次; happy=開心; aw=噢; too bad=好可惜; still=還、仍然; i thought i lost you=我以為電話斷了; someone's at the door=有人在門口; wait a minute=等一下; i'm back=我回來了; package=包裹
 put you on speaker=開擴音; use=用; speaker=擴音、喇叭; that's fine=可以啊; cool=很酷、太好了; making dinner=在做晚餐; talk to you later=下次再聊; bye=再見; all right=好; have a good one=祝你有美好的一天
 sounds=聽起來
+speak=講話; now's=現在是; bad=不好; time=時候; bad time=不方便的時候

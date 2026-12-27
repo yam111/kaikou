@@ -34,7 +34,7 @@ S Sorry, I <have to go>. | 不好意思，我得走了。 | 聊到一半，你�
 S Sorry, I <have an appointment>. | 不好意思，我那時候有預約。 | 對方約你三點，那個時間你掛了牙醫的號。 | ~T1887356
 S Sorry, I <can't stay long>. | 不好意思，我不能待太久。 | 你到朋友的派對露個臉，等一下還有事。 | T4492069
 S Sorry, I <forgot>. | 抱歉，我忘了。 | 說好要幫朋友帶一本書，結果你兩手空空。 | T1110451
-S Sorry, <I'm a little busy>. | 不好意思，我有點忙。 | 朋友叫你去打球，你手上的工作還沒做完。 | T13486808
+S Sorry, I <have to finish some work>. <Maybe next time>? | 不好意思，我還有工作要做完。下次好嗎？ | 朋友叫你去打球，你手上的工作還沒做完。 | ~T13486808
 
 [聽]
 L What time works for you? | 你幾點方便？ | What time | -
@@ -164,3 +164,4 @@ having a barbecue=要烤肉; i'd love to=我很想; on a sunday=在星期天; th
 oh my gosh=天啊; did i tell you about=我有沒有跟你說過; roommate=室友; wait=等、等一下; have to hear about=一定要聽聽; tell you about=跟你說…的事; have time=有時間; talk=講話、聊; more=更多; my bus is here=我的公車來了; miss it=錯過、沒搭上
 is it okay if=可不可以; bring=帶、帶來; friend=朋友; no problem=沒問題; awesome=太棒了; love=愛、很喜歡; number=號碼; phone=手機、電話; text=傳訊息; texted=傳了訊息; zero=零; oh=（唸號碼時的）零; two=二; one=一; five=五; three=三; our=我們的; got it=收到、知道了
 eat=吃; beef=牛肉; barbecue=烤肉; that makes it easy=那就簡單了; spicy food=辣的東西; good to know=我知道了; bye=再見; can't wait=好期待; see you=再見、到時候見; nice=很好、真好
+finish=做完

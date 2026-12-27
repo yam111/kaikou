@@ -15,12 +15,12 @@ S Someone stole my <phone>. | 我的手機被偷了。 | 你在餐廳把它放�
 S Someone stole my <bike>. | 我的腳踏車被偷了。 | 你有上鎖，回來卻只剩下一條鎖。 | ~T689932
 S Someone stole my <camera>. | 我的相機被偷了。 | 你把它放在長椅上，低頭綁個鞋帶就不見了。 | ~T689932
 S Someone stole my <passport>. | 我的護照被偷了。 | 你隨身的小包被打開，最重要的證件不見了。 | ~T689932
-= Please 〇〇! | 出事的時候，請旁邊的人馬上幫忙；不急的話用 Can you 〇〇? | please/can you
+= Please 〇〇! | 出事的時候，請旁邊的人馬上幫忙；不急的話用 Can you 〇〇? | please/can you/could you
 S Please <help me>! | 請幫幫我！ | 有人搶了你的東西就跑，你對旁邊的人喊。 | ~T1126684
 S Please <call the police>! | 請幫我報警！ | 你抓到拿你錢包的人了，請店員幫忙。 | ~T1718
 S Please <stop him>! | 請攔住他！ | 有人拿著你的包包往門口跑，你對門口的店員喊。 | ~T2250022
 S Can you <stay with me>? | 可以陪我一下嗎？ | 你一個人在路上很害怕，拜託剛剛幫你的人先別走。 | ~T1841183
-S Can you <come with me>? | 可以跟我一起來嗎？ | 你一個人去找警察會怕，拜託店員陪你。 | ~T434458
+S I'm scared to go alone. Could you <come with me>? | 我一個人去會怕，可以陪我去嗎？ | 你一個人去找警察會怕，拜託店員陪你。 | ~T434458
 S Can you <cancel my card>? | 可以幫我停卡嗎？ | 你打電話給銀行，怕錢被刷光。 | -
 = He was 〇〇. | 跟警察形容你看到的人 | he was/she was
 S He was <really tall>. | 他很高。 | 你記得他走出去的時候，頭快碰到門了。 | ~T11880798
@@ -128,7 +128,7 @@ E We'll check the cameras tomorrow. Is that okay? | 我們明天看監視器，�
 W ok 可以，請他再打電話給你
 W boston 你明天要去波士頓，先跟他說
 A boston | I'll be in Boston tomorrow. Can you call me? | 我明天會在波士頓，可以打電話給我嗎？ | boston/won't/leaving
-A ok | Sure. Please call me. | 可以，請打電話給我。 | call/sure/okay/^yes/fine
+A ok | Sure. Could you call me when you have an update? | 可以，有消息的時候可以打電話給我嗎？ | call/sure/okay/^yes/fine
 R boston | No problem. We can call you or email you. | 沒關係，我們可以打電話或寄電子郵件給你。
 R ok | We will, as soon as we know something. | 會的，一有消息就打給你。
 # insurance ! >next
@@ -160,3 +160,4 @@ until tomorrow=要到明天; tomorrow=明天; is that okay=這樣可以嗎; in b
 were you doing=你在做什麼; off my chair=從我椅子上; while i was ordering=我在點餐的時候; let me get=讓我問、讓我拿; a few=幾個; i need help=我需要幫忙; taiwan's representative office=台灣的代表處; security footage=監視器畫面; check the cameras=看監視器; this trip=這趟旅行; they'll ask=他們會問; can you call me=可以打電話給我嗎
 call=打電話
 unfortunately=說來無奈
+scared=害怕; alone=一個人; update=新的消息
