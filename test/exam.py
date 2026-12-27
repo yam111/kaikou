@@ -95,7 +95,7 @@ def drill(kinds):
         if kinds and k not in kinds:
             continue
         t.at = k
-        t.p.evaluate("k=>kk.go('drill',{k})", k)
+        t.p.evaluate("k=>kk.go('jdrill',{k})", k)
         t.idle("!!document.querySelector('.excov')")
         t.p.wait_for_timeout(420)                                          # 剛換頁的點擊不算
         t.look()
@@ -155,7 +155,7 @@ def drill(kinds):
         if not t.p.locator('.opts .yes').count():
             t.no('錯的那一題看不到答案')
         t.tap('[data-a=next]', 600)
-        if not t.p.locator('.res').count() and t.p.evaluate("document.body.dataset.v") != 'drill':
+        if not t.p.locator('.res').count() and t.p.evaluate("document.body.dataset.v") != 'jdrill':
             t.no('看完沒有回來')
         print('ja', k, name, '｜', h, flush=True)
     t.p.evaluate("kk.go('home')")

@@ -2,6 +2,14 @@
 import glob, hashlib, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+# 每一頁的名字不能重複：後面那個會蓋掉前面那個，按下去就跑錯頁（考日檢和練口說都叫 drill，錯過一次）
+page = [(n, f) for f in sorted(glob.glob('js/*.js')) for n in re.findall(r"^\s*view\('([^']+)'", open(f, encoding='utf-8').read(), re.M)]
+twice = {n: [f for m, f in page if m == n] for n, _ in page if [m for m, _ in page].count(n) > 1}
+if twice:
+    raise SystemExit('✗ 兩頁用了同一個名字：%s' % twice)
+lost = {n: f for f in glob.glob('js/*.js') if 'ills' not in f for n in re.findall(r"\bgo\('([^']+)'", open(f, encoding='utf-8').read()) if n not in {m for m, _ in page}}
+if lost:
+    raise SystemExit('✗ 要去的那一頁不存在：%s' % lost)
 files = ['index.html', 'manifest.webmanifest', 'credits.html', 'ear/ort.js', 'ear/ja.json', 'ear/en.json'] + sorted(f.replace('\\', '/') for p in ('css/*.css', 'js/*.js', 'data/*.json', 'icons/*.png', 'sfx/*.mp3') for f in glob.glob(p))
 files = [f for f in files if os.path.exists(f)]
 later = [f for f in files if re.search(r'data/(ja|en)(\d|_[stx])\.json$|css/signs2\.css$', f)]      # 進階的場合、故事、短劇、考日檢：不跟著一起裝，用到才抓，抓過就留著

@@ -120,7 +120,7 @@ function round(k) {
 export const did = k => { const q = rec().q, all = pool(k); return [all.filter(i => q[i]).length, all.filter(i => q[i]?.r).length, all.length]; };
 const note = (id, x, A) => { const q = rec().q, o = (q[id] ||= { n: 0 }); o.n++; o.r = hits(x, A) === subs(x).length ? 1 : 0; o.at = Date.now(); save(); };
 
-view('drill', (root, { k }) => {
+view('jdrill', (root, { k }) => {
   if (!X()) return load(root);
   const kd = K(k), S = X().secs[kd.sec];
   root.classList.add('full', 'ls');
@@ -158,7 +158,7 @@ view('drill', (root, { k }) => {
       <div class="foot stick"><div class="stack"><button class="cta" data-a="more">再練一輪</button>${later ? `<button class="sub" data-a="next">下一種：${esc(later.name)}</button>` : ''}${lk('up', '先到這裡')}</div></div></div>`;
     root.onclick = e => { const b = e.target.closest('[data-look]'); if (b) go('look', { ids: miss, i: miss.indexOf(b.dataset.look) }); };
     const a = await choose(root);
-    if (a === 'more') go('drill', { k }, { replace: true }); else if (a === 'next') go('drill', { k: later.k }, { replace: true }); else if (a) back();
+    if (a === 'more') go('jdrill', { k }, { replace: true }); else if (a === 'next') go('jdrill', { k: later.k }, { replace: true }); else if (a) back();
   }
 });
 const pre = id => { const x = id && X().items[id]; if (x) preload([x.mix?.a, x.au].filter(Boolean).map(url)); };
@@ -353,7 +353,7 @@ view('marks', (root, { no }) => {
   root.onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.k) go('drill', { k: b.dataset.k });
+    if (b.dataset.k) go('jdrill', { k: b.dataset.k });
     else if (b.dataset.id) go('look', { ids, i: ids.indexOf(b.dataset.id), no });
     else if (b.hasAttribute('data-again')) { rec().m[no] = { ...fresh(), was: [...(r.was || []), [Date.now(), A, B]] }; save(); go('mock', { no }, { replace: true }); }
   };
@@ -371,7 +371,7 @@ view('jlpt', root => {
     <h2 class="sec">模擬考<i>${x.mock.length} 回</i></h2><p class="secp">題數、時間都照真的考試。</p>
     <div class="path">${x.mock.map((m, i) => { const [t, c] = mk(i); return `<button data-m="${i}" class="${c}"><i>${c === 'ok' ? ico('ok') : i + 1}</i><span><b>第 ${i + 1} 回</b><small>${t}</small></span></button>`; }).join('')}</div>
     <p class="src">題數和時間照<a href="https://jlpt.jp/e/topics/202009091599642827.html" target="_blank" rel="noopener">官網 2020 年 12 月起的公告</a>，真的考試每次可能差一兩題。題目是自己出的，不是考古題。</p>`;
-  root.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) go('drill', { k: b.dataset.k }); else if (b.dataset.m) go('mock', { no: +b.dataset.m }); else if (b.hasAttribute('data-kana')) go('kanas'); };
+  root.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) go('jdrill', { k: b.dataset.k }); else if (b.dataset.m) go('mock', { no: +b.dataset.m }); else if (b.hasAttribute('data-kana')) go('kanas'); };
 });
 let kanaSum = () => '';
 export const setKana = f => { kanaSum = f; };
