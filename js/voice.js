@@ -40,7 +40,8 @@ let ac;
 async function get(url) {
   if (cache.has(url)) return cache.get(url);
   const p = (async () => {
-    const r = await fetch(url);
+    let r = await fetch(url).catch(() => null);
+    if (!r || r.status >= 500) { await new Promise(f => setTimeout(f, 400)); r = await fetch(url); }      // 伺服器剛好在忙、訊號閃一下：自己再抓一次，不用他多按
     if (!r.ok) throw new Error('沒有聲音檔 ' + url);
     const buf = await r.arrayBuffer();
     const o = { src: URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' })), env: null };

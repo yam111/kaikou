@@ -49,7 +49,7 @@ P This time, I'm going up north to see the snow. | 這次我要去北邊看雪�
 ? So where are you headed this time? | 那你這次要去哪裡？
 P I love singing and playing the guitar. | 我很喜歡唱歌和彈吉他。 | 喜歡唱歌和彈吉他 | guitar/singing/sing | -
 ? What do you do for fun? | 你平常有什麼興趣？
-P I've only been learning English for three months, so could you talk slowly? | 我英文才學三個月，可以請你講慢一點嗎？ | 英文學三個月，請他講慢 | three months/slowly/slow | -
+P I've only studied English for three months, so could you speak a little slower? | 我英文才學三個月，可以請你講慢一點嗎？ | 英文學三個月，請他講慢 | three months/slowly/slow | -
 ? Am I talking too fast for you? | 我會不會講太快？
 Z Three months? You're doing great! | 才三個月？你講得很好！
 
@@ -138,3 +138,4 @@ play=彈（樂器）; guitar=吉他; taking=拍（照）; pictures=照片; cat=�
 flies=飛（time flies＝時間過得很快）; apple=蘋果; clam=蛤蜊; chowder=濃湯; cart=推車
 learning=學; visiting=來玩
 sleep=睡覺; later=晚一點; more=更
+speak=說話; slower=慢一點

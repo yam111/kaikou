@@ -72,7 +72,7 @@ W beef 有一個人不能吃牛肉，雞肉沒問題
 A beef | One of us can't have beef, but chicken is fine. | 我們有一個人不能吃牛肉，雞肉可以。 | beef
 R beef | No beef. Got it. Thanks for calling ahead. | 不要牛肉，了解。謝謝您先打來說。
 # who s
-N Is that just the one person? | 只有那一位嗎？ | -
+N So it's just the one person who can't have beef? | 所以只有那一位不能吃牛肉嗎？ | -
 N What about everybody else? | 那其他人呢？ | -
 E Is everyone else okay with beef? | 其他人都可以吃牛肉嗎？
 W all 其他人什麼都可以吃

@@ -19,7 +19,7 @@ S I booked <a big car>, but <our bags won't fit in this one>. | 我訂的是大�
 = In the photos, 〇〇, but 〇〇. | 說照片上是這樣，可是現場不一樣 | photos/photo/pictures/picture
 S In the photos, <there was a bathtub>, but <there's only a shower>. | 照片上有浴缸，可是只有淋浴。 | 走了一整天，你本來想泡澡。 | -
 S In the photos, <there was a window>, but <I don't see one>. | 照片上有窗戶，可是我沒看到。 | 拉開窗簾，後面是一面牆。 | -
-S In the photos, <it looked bigger>, but <there's no space for my suitcase>. | 照片上看起來比較大，可是行李箱沒地方放。 | 門一打開就碰到床，你手上還拖著一個大箱子。 | -
+S In the photos, <there was a desk>, but <I only see a bed>. | 照片上有書桌，可是我只看到床。 | 你今晚要趕工作，進了房間，電腦沒地方放。 | -
 S In the photos, <there was an elevator>, but <I only see stairs>. | 照片上有電梯，可是我只看到樓梯。 | 房間在四樓，你拖著兩個大箱子。 | -
 S In the photos, <there was a fridge>, but <I can't find it>. | 照片上有冰箱，可是我找不到。 | 你買了一袋飲料回來，沒地方冰。 | -
 S In the photos, <there was a pool>, but <it's closed>. | 照片上有游泳池，可是沒開。 | 你換好泳衣下樓，門是鎖著的。 | -
@@ -131,3 +131,4 @@ smells=聞起來; smell=味道; chairs=椅子; bathtub=浴缸; dirty=髒的; poo
 little=一點; while=一下子
 a little while=一下子; nothing else=沒有別的
 bags=行李; fit=放得下; space=空間、位子; suitcase=行李箱; elevator=電梯; stairs=樓梯; others=別的（房間）; pretty=滿、相當
+desk=書桌; bed=床

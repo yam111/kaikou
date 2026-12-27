@@ -24,7 +24,7 @@ S It's not as <far> as <it sounds>. | 沒有聽起來那麼遠。 | 你說走路
 S It's not as <crowded> as <last time>. | 沒有上次那麼擠。 | 朋友在電話裡問你，現在店裡人多不多。 | ~T5939024
 = Let's go with 〇〇, since 〇〇. | 提議選哪個，再說理由 | go with + since/because
 S Let's go with <hot pot>, since <it's so cold>. | 這麼冷，我們就吃火鍋吧。 | 外面在下雪，大家還在想晚餐吃什麼。 | ~T11190700
-S Let's go with <a taxi>, since <we have so many bags>. | 我們行李這麼多，就坐計程車吧。 | 三個人拖著五個箱子，站在車站出口。 | ~T11190700
+S Let's go with <the big one>, since <we have so many bags>. | 我們行李這麼多，就選大台的吧。 | 租車的地方有一大一小兩台車，你們三個人拖著五個箱子。 | ~T11190700
 S Let's go with <the early show>, since <I work tomorrow>. | 我明天要上班，就看早一點的場次吧。 | 電影有七點和十點兩場，朋友問你要哪一場。 | ~T11190700
 S Let's go with <the blue one>, since <it's on sale>. | 藍色的在特價，就選藍色吧。 | 你跟室友在挑新沙發，兩張都很喜歡。 | ~T11190702
 S Let's go with <Saturday>, since <everybody's free>. | 大家星期六都有空，就選星期六吧。 | 群組裡在約聚餐，有三天可以選。 | ~T11190700
@@ -82,7 +82,7 @@ A price | It's not as expensive as it looks. | 沒有看起來那麼貴。 | not
 R cold | Same. I can't feel my toes! | 我也是，我的腳趾都沒感覺了！
 R price | Really? Okay, that's a relief. | 真的嗎？好，那我就放心了。
 # taste s
-N Who has better food, left or right? | 哪家比較好吃，左邊還是右邊？ | -
+N Which one has better food, left or right? | 哪家比較好吃，左邊還是右邊？ | -
 N So which place has better food? | 那哪一家的東西比較好吃？ | -
 E Which one is better? | 哪一家比較好？
 W both 兩家都很好吃

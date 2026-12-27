@@ -79,7 +79,7 @@ R sleep | Math after lunch, right? Nobody survives that. | 午餐後的數學課
 # still s
 N So do you still see your friends from back then? | 那你還會跟那時候的朋友見面嗎？ | -
 N Do you still keep in touch with your old bandmates? | 你跟以前的團員還有聯絡嗎？ | -
-E Are you still friends with your old bandmates? | 你跟以前的團員還是朋友嗎？
+E Do you still see your old friends? | 你跟以前的朋友還會見面嗎？
 W yes 還是啊，幾乎每個星期都聊天
 A yes | Yeah, we still talk almost every week. | 是啊，我們幾乎每個星期都聊天。 | still talk/almost every week/in touch/still friends
 R yes | That's awesome. Friends like that are hard to find. | 太棒了，這種朋友很難得。

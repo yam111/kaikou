@@ -44,7 +44,7 @@ O 昨天下班，你先吃了飯，然後去看朋友唱歌。結束要回家，
 N You got in pretty late last night. What happened? | 你昨天滿晚才回來的耶，怎麼了？ | -
 P First I had dinner, and then I went to see my friend sing. | 先吃了晚飯，然後去看朋友唱歌。 | 吃完飯去看朋友唱歌 | sing/dinner/friend | ~T947381
 ? Where did you go last night? | 你昨天晚上去了哪裡？
-P Just when I thought the night was over, I lost my keys. | 正以為這一晚結束了，鑰匙就不見了。 | 要回家鑰匙不見了 | lost my/find my key/couldn't find | ~T10798038
+P Just when I thought the night was over, I couldn't find my keys. | 正以為這一晚結束了，我的鑰匙卻找不到了。 | 要回家鑰匙不見了 | lost my/find my key/couldn't find | ~T10798038
 ? Did you come right home after that? | 結束以後就直接回來了嗎？
 P I went back to look, but they weren't there. | 我回去找，可是沒有。 | 回店裡找，沒有 | went back/weren't there/look | ~T2243517
 ? So what did you do? | 那你怎麼做？
@@ -68,7 +68,7 @@ N So what kept you out so late? | 那怎麼會弄到那麼晚？ | -
 N And then what? Did something happen after the show? | 然後呢？表演結束後發生什麼事了嗎？ | -
 E Why did you get home so late? | 你怎麼那麼晚回來？
 W key 正以為這一晚結束了，鑰匙就不見了
-A key | Just when I thought the night was over, I lost my keys. | 正以為這一晚結束了，鑰匙就不見了。 | lost my key/my keys/couldn't find/find my key
+A key | Just when I thought the night was over, I couldn't find my keys. | 正以為這一晚結束了，我的鑰匙卻找不到了。 | lost my key/my keys/couldn't find/find my key
 R key | Oh no, your keys? I would've panicked. | 天啊，鑰匙？換成我一定慌掉。
 # found s
 N So where were your keys? | 那鑰匙到底在哪裡？ | -

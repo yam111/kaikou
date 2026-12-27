@@ -10,7 +10,7 @@
 [骨架]
 = She says 〇〇. | 把朋友講的話轉達給別人聽 | she says
 S She says <her stomach hurts>. | 她說她肚子痛。 | 朋友抱著肚子跟你比手勢，櫃台問怎麼了。 | ~T7405904
-S She says <thank you, but she isn't hungry>. | 她說謝謝，可是她不餓。 | 民宿老闆特地端湯過來，朋友笑著搖搖手。 | ~T7405059
+S She says <thank you so much, but she's not hungry right now>. | 她說非常謝謝您，不過她現在不餓。 | 民宿老闆特地端湯過來，朋友笑著搖搖手。 | ~T7405059
 S She says <she's a little dizzy>. | 她說她有點頭暈。 | 朋友站起來晃了一下，馬上又坐下。 | ~T7405904
 S She says <she didn't sleep last night>. | 她說她昨天晚上沒睡。 | 朋友頂著黑眼圈，醫生問休息得怎樣。 | ~T10589290
 S She says <she feels a little better>. | 她說她有好一點了。 | 躺了一個小時，朋友坐起來笑了一下，護理師過來看。 | ~T11629206
@@ -132,3 +132,4 @@ says=說; stomach=肚子、胃; hurts=痛; hungry=餓; little=一點; dizzy=頭�
 last night=昨天晚上; running a fever=發燒; keeping any water down=喝水不會吐; point to=指出; start an IV=打點滴; check out=結帳; front desk=櫃台; what's wrong=怎麼了; what's going on=怎麼了; take a look at=看一下; talk for her=幫她講; what brings you two in=你們今天怎麼會來; go ahead=你請、去吧; got it=知道了; next door=隔壁; right in=馬上進來; turn the heat up=把暖氣調高; heat=暖氣; take care of her=照顧她; gets worse=變得更嚴重; make sure=記得、確定; hates=很討厭、很怕; needles=針; hasn't=還沒、沒有; eaten=吃過（東西）; surgery=手術; iv=點滴; drinking=喝; throwing=（throwing up＝在吐）; throwing up=在吐; stops throwing up=不再吐了; oysters=生蠔; raw oysters=生蠔; file=病歷資料; hers=她的; write that down=寫下來; allergic to=對…過敏; let me ask her=我問她一下; not sure=不確定; right here=就是這裡
 heavy=重的; ate=吃了; translate=翻譯; rough=難受、不好過; chart=病歷; prescription=處方箋
 leave them out=不要放（那樣東西）
+much=（so much＝非常）

@@ -107,7 +107,7 @@ W yes 好，麻煩她
 W no 不用，朋友會扶你
 A no | No, I'm okay, thank you. My friend can help me. | 不用了，謝謝，我朋友會扶我。 | ^no/friend/i'm okay/i'm good/i'm fine
 A yes | Yes, please. That would help. | 好，麻煩你，這樣會方便很多。 | ^yes/^yeah/please/^sure
-R yes | Okay, stay right there. I'll have someone bring you one. | 好，你坐著別動，我請人推一台過來。
+R yes | Okay, stay right there. I'll have someone bring you one. | 好，你先待在那裡，我請人推一台過來。
 R no | All right. Just take it slow. | 好，那慢慢來就好。
 Z Try to stay off that foot, okay? | 那隻腳盡量不要踩，好嗎？
 Z If the pain gets worse, just let me know. | 更痛的話，跟我說一聲就好。

@@ -89,7 +89,7 @@ C 問他你要在哪裡等。
 A meet | Where should I wait? | 我要在哪裡等？ | wait/where should
 I Wait at the bus stop on your right. | 請在您右手邊的公車站牌等。 | 右手邊的公車站牌
 I Walk to the corner, but don't cross the street. | 請走到轉角，不過不要過馬路。 | 走到轉角，不過馬路
-I Can you cross the street, over to the bank? | 您可以過馬路，到銀行這邊來嗎？ | 過馬路，到銀行那邊
+I I'll be right by the bank. Can you cross the street? | 我會在銀行旁邊，您可以過馬路嗎？ | 過馬路，到銀行那邊
 Q 要在哪裡等車？
 # see
 C 過了一會兒，電話裡又傳來他的聲音。
@@ -103,7 +103,7 @@ A see | Yeah. Can you see me waving? | 看到了。您看得到我在揮手嗎�
 R notyet | Yeah, I see it. Okay, look to your left! | 有，看到了。好，您往左邊看！
 R see | Oh, there you are! | 喔，看到您了！
 # oneway ! >near <meet
-N This is a one-way street, so I can't turn in. | 這條是單行道，所以我轉不進去。 | -
+N This is a one-way street, so I can't turn in. You might have to walk a little. | 這條是單行道，我轉不進去。可能要請您走一點路。 | -
 E I can't drive in there. Can you walk a little? | 我開不進去，您可以走一點路嗎？
 W corner 沒關係，說你可以走一點路
 W far 說沒問題，再問他大概要走多遠

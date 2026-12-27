@@ -98,7 +98,7 @@ I Let's start with one video and see how it goes. | 先從一支影片開始，�
 Q 她怎麼決定？
 # rush ! >days <back
 N Okay, crazy question. Could we have something by tomorrow? | 問個誇張的，最晚明天可以先給我們一個東西嗎？ | -
-E Can you do it by tomorrow? | 最晚明天，做得好嗎？
+E Can you do it by tomorrow? | 最晚明天，做得完嗎？
 W no 說不好意思，明天沒辦法
 W photo 只做照片的話，最晚明天可以
 A photo | I can have it done by tomorrow if it's just photos. | 只有照片的話，我最晚明天就能做好。 | photos

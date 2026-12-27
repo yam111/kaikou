@@ -46,7 +46,7 @@ P I bought some shoes online last week. | 我上星期在網路上買了鞋子�
 ? What did you order from us? | 您跟我們訂了什麼？
 P They were supposed to be a size eight, but they're too big. | 本來應該是八號的，可是太大了。 | 應該是八號，可是太大 | big/eight | ~T12103213
 ? Was there a problem with your order? | 您的訂單有什麼問題嗎？
-P I've already sent two emails, but nobody's answered. | 我已經寄過兩次信，可是都沒人回。 | 寄過兩次信沒人回 | email/emails/mail/answered | ~T2248330
+P I've already sent two emails, but nobody's replied. | 我已經寄過兩次信，可是都沒人回。 | 寄過兩次信沒人回 | email/emails/mail/answered | ~T2248330
 ? Have you contacted us before? | 您之前跟我們聯絡過嗎？
 P I was hoping to get them by Friday. | 我希望最晚星期五能拿到。 | 希望最晚星期五能拿到 | friday | ~T10705142
 ? When do you need them? | 您什麼時候要用？
@@ -85,7 +85,7 @@ N Have you contacted us about this before? | 這件事您之前跟我們聯絡�
 N Is this your first time contacting us? | 這是您第一次跟我們聯絡嗎？ | -
 E Did you contact us before? | 您之前聯絡過我們嗎？
 W mail 已經寄過兩次信，可是沒人回
-A mail | I've already sent two emails, but nobody's answered. | 我已經寄過兩次信，可是都沒人回。 | email/emails/mail/answered
+A mail | Yes, I've sent two emails, but nobody's replied. | 有，我寄過兩次信，可是都沒人回。 | replied/email/emails/mail/answered
 R mail | I'm really sorry. We should've answered you. | 真的很抱歉，我們應該要回您的。
 # when s
 N When do you need the shoes by? | 您什麼時候以前需要這雙鞋？ | -
@@ -134,3 +134,4 @@ as soon as possible=越快越好; gotten=拿到; gotten my money back=拿回我�
 nobody's=沒有人（has 的縮短）
 right size=對的尺寸
 looks=（it looks like＝好像、看起來）; looks like=好像、看起來; know=知道（let me know＝告訴我）; let me know=告訴我; hoping=希望; kind=人很好、親切
+replied=回信、回覆
