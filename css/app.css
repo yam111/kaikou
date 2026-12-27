@@ -556,3 +556,50 @@ u{text-decoration:none}
 .keep .tm{font-size:14.5px;color:var(--lamp)}
 .tight .cg{min-height:44px;padding:4px 12px}.tight .cg .cw b{font-size:17px;line-height:1.4}.tight .cg .cw .ro{font-size:12.5px}.tight .chg{gap:6px}.tight .got{padding:8px 12px}.tight.spot .ask{font-size:20px;line-height:1.4}.tight.seen .ask{display:none}
 .tight .mid>.pic.sm{display:none}      /* 說明那一頁裝不下：先收燈泡，字和例句比較要緊 */
+
+/* ---- 讀故事 ---- */
+.w.on{color:var(--lamp)}
+/* 目錄 */
+.bk{margin-top:14px;padding:20px 20px 18px;border-radius:24px;background:linear-gradient(160deg,#243046,#182030);border:1px solid #3a4a64;text-align:center}
+.bk .ill.pl{margin:-4px 0 14px;max-height:27vh}.bk h1{font-size:27px;line-height:1.35}.bk .ln .fo{font-size:18px;line-height:1.7}.bk .ln[data-lang=ja] .fo{line-height:1.9}.bk>p{margin:8px 0 18px;font-size:16px;line-height:1.65;color:#c3cad6;text-align:left}
+.bk+.sec3{margin-top:26px}
+@media (max-width:389px){.eps small{word-break:normal!important;text-wrap:wrap}}
+/* 封面 */
+.cov .mid{gap:12px}.cov .ln .fo{font-size:20px}.cov h1.big{margin-bottom:-6px}.cov .note{font-size:15.5px;line-height:1.65}
+/* 先認這幾個字 */
+.nw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 22px;align-items:center;gap:12px;width:100%;min-height:68px;padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;transition:background .12s}
+.nw:last-child{border:0}.nw.on{background:#4a463666;border-radius:14px}.nw>svg{width:20px;height:20px;color:var(--dim)}.nw.on>svg{color:var(--lamp)}
+.nw .fo{display:block;font:600 20px/1.6 var(--fo)}.nw .ro{display:block;font:400 14px/1.4 var(--fo);color:var(--dim)}
+.nw .mz b{display:block;font-size:16.5px;line-height:1.45}.nw .mz small{display:block;font-size:13.5px;line-height:1.45;color:var(--dim)}
+/* 一頁：上面一張圖，下面一句一行。念到的那句亮，其他的暗一點 */
+.tale .mid{align-items:stretch;justify-content:flex-start;gap:16px;padding:10px 0 18px;text-align:left}
+.tale .mid>.ill.pl{max-height:27vh;align-self:center}
+.tx{display:grid;gap:13px}
+.sn{position:relative;scroll-margin:14px 0 74px;transition:opacity .2s;border-radius:12px}
+.sn .ln .fo{font-size:20.5px}.sn .ln[data-lang=ja] .fo{line-height:1.95}.sn .ln[data-lang=en] .fo{line-height:1.55}
+.sn .ro{line-height:1.45}
+.sn .zh{display:none;font-size:15.5px;line-height:1.55;color:#c3cad6;opacity:1}.zh1 .sn .zh{display:block}
+.ph{display:inline-block}.lr{display:block}
+.run .sn:not(.now){opacity:.5}
+.sn.said{padding-left:13px;border-left:3px solid var(--edge);border-radius:2px}
+.by{display:block;font-size:13.5px;font-weight:600;line-height:1.5;color:#a9b2c2}
+/* 紙條、招牌：淺色的一張紙，故事裡真的寫在紙上的 */
+.sn.slip{justify-self:center;max-width:100%;padding:13px 20px 14px;border-radius:4px;background:#efe6d0;color:#2a2318;box-shadow:0 8px 22px #0007;transform:rotate(-.7deg);text-align:center}
+.slip rt{color:#6b5f48}.slip .ro{color:#6b5f48}.slip .zh,.zh1 .slip .zh{display:block;color:#5c513d;font-size:14.5px}.slip .w.on{color:#9a4a10}.slip .w.at{background:#d9a64766}
+/* 下面：點到的那一句、聽、慢、中文 */
+.tale .foot{flex:none;gap:9px;padding-top:8px}
+.ctl{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;width:100%}
+.ctl button,.pick1 button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 6px;border-radius:14px;background:var(--plate);font-size:15px;font-weight:600;white-space:nowrap;transition:background .12s}
+.ctl svg,.pick1 svg{width:19px;height:19px;color:var(--lamp)}.ctl button:active,.pick1 button:active{background:var(--edge)}
+.ctl [aria-pressed=true]{background:#4a4636;box-shadow:inset 0 0 0 1.5px #6b5a35;color:var(--lamp)}
+.pick1{display:flex;align-items:center;gap:8px;width:100%;padding:8px 8px 8px 14px;border-radius:15px;background:var(--wall);border:1px solid var(--line)}
+.pick1 p{flex:1;min-width:0;font-size:15.5px;line-height:1.5}.pick1 button{flex:none;min-height:42px;padding:0 12px 0 9px}.pick1 [data-c=low]{padding:0 12px}
+.pick1 .tipin{text-align:center;color:var(--lamp);font-weight:600;padding:3px 6px 3px 0}
+/* 題目 */
+.askp .mid{gap:14px}.qf .fo{font-size:22px;text-wrap:balance}.askp .opts .yes.c{text-align:center}.askp .opts .yes em,.askp .opts .yes .ro{color:#6a5526}.qf .lit{margin-top:4px;font-size:16px;color:#c3cad6}
+.proof{width:100%;padding:12px 16px 14px;border-radius:17px;background:var(--wall);border-left:3px solid var(--lamp);text-align:left}
+.proof small{display:block;color:var(--lamp);font-size:14px;font-weight:600}.proof .ln .fo{font-size:19px}.proof .hb{justify-content:flex-start;margin-top:9px}.proof .hb button{min-height:42px;font-size:15px}
+.hintp:empty{display:none}.hintp{width:100%}
+.big1 .fo{font-size:24px!important}
+.it.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) auto;gap:10px;align-items:center}.tw .fo{display:block;font:600 18.5px/1.6 var(--fo)}.tw .ro{display:block;font:400 13.5px/1.4 var(--fo);color:var(--dim)}.tw>b{font-size:16px;line-height:1.45}
+@media (max-height:600px){.tale .mid{gap:10px;padding:4px 0 14px}.tale .mid>.ill.pl{max-height:22vh}.tale .foot{gap:7px;padding-top:4px}.ctl button{min-height:42px}.tale .two .cta,.tale .two .sub{min-height:46px}.sn .ln .fo{font-size:19px}.tx{gap:10px}}

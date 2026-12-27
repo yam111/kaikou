@@ -87,6 +87,6 @@ T honey 不是每個人都能叫 | 蘿絲年紀大，叫晚輩 honey 很親切�
 
 S Rose calls me every night at eight. | 蘿絲每天晚上八點打給我。
 S But on Tuesday, the phone doesn't ring. | 可是星期二，電話沒有響。
-S I go to her house, and she gives me soup. | 我去她家，她給我喝湯。
-S She knows I'm not Danny. | 她知道我不是丹尼。
+S I go to her house, and she gives me soup. | 我去她家，她給我喝湯。 | en-r06-3
+S She knows I'm not Danny. | 她知道我不是丹尼。 | en-r06-4
 S She calls me because I always pick up. | 她打給我，是因為我每次都接。

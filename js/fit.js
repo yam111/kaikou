@@ -23,6 +23,11 @@ function fit(d, keep) {
   const m = $('.mid', d), g = m && $('.gd.im', m), c = $('.chat', d);
   if (c) slim(d, c, keep);
   if (!m || $('.stick', d)) return;
+  if (d.classList.contains('held')) {                                      // 讀故事點了一個字、打開中文：下面多一排，圖和字都不要跟著變（下面的 hold）
+    if (keep) return more(d);
+    d.classList.remove('held');                                            // 手機轉向：重新排
+    $('.ill', m)?.style.removeProperty('flex');
+  }
   const y = m.scrollTop;
   d.classList.remove('tight');
   g?.style.removeProperty('--im');
@@ -30,6 +35,12 @@ function fit(d, keep) {
   if (over(m) > 1) { g?.style.removeProperty('--im'); d.classList.add('tight'); shrink(m); }
   m.scrollTop = y;
   more(d);
+}
+// 把現在的大小定住
+export function hold(d) {
+  const g = $('.mid .ill', d);
+  if (g && !d.classList.contains('held')) g.style.flex = `0 0 ${g.offsetHeight}px`;
+  d.classList.add('held');
 }
 // 換頁、底下的按鈕換了、網址列收起來、手機轉向：都重新量一次
 export function watch(view) {

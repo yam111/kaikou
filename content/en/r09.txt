@@ -96,7 +96,7 @@ q What does "king size" mean here? | 這裡的「king size」是在說什麼？ 
 
 T 講過去的事，動詞要換 | 從這一話開始，寫的是已經發生的事，所以 go 變 went，say 變 said。跟人講昨天的事，也要這樣換。 | I went to the library yesterday. | 我昨天去了圖書館。
 
-S Danny went to New York for one day. | 丹尼去紐約只待了一天。
+S Danny went to New York for one day. | 丹尼去紐約只待了一天。 | en-r09-2
 S He played for two minutes, and they said, "Next!" | 他打了兩分鐘，人家就說「下一位！」
 S He told his grandma a small lie. | 他對奶奶說了一個小小的謊。
 S But the lie got bigger every day. | 可是那個謊話一天比一天大。

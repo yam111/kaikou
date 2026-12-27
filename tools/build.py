@@ -4,6 +4,7 @@ import course as C
 import extra
 import kk
 import pics
+import story
 import tiles
 import tone
 import zero
@@ -139,6 +140,8 @@ def main():
         zs = zero.pack(lang, au, names)                                   # 從零開始的課、怎麼講才禮貌的課
         bs = whom(lang, zs, ds, au)
         zs, ms = [z for z in zs if z['no'] < 400], [z for z in zs if z['no'] > 400]
+        ss = story.pack(lang, au, names)                                  # 讀故事：自成一包，用到才下載
+        story.learned(lang, ss, {k for z in zs + ms for k in z['word']} | {story.norm(lang, w) for l in ds.values() for d in l for k in d['say'] for s in k['s'] for w in s['t'].split()})
         lex = C.lexicon(ds[0]) if lang == 'ja' else {}
         if lang == 'ja':
             zero.lexicon(lex)
@@ -149,6 +152,7 @@ def main():
         out = {'lang': lang, 'groups': groups, 'common': C.common(lang), 'lex': lex, 'zero': zs, 'man': ms, 'levels': ds[0], 'boss': bs[0]}
         have = {d['no'] for i in (2, 3) for d in ds[i]}                  # 首頁先看得到有哪幾組、各幾個；課文在另外那兩包
         out['more'] = [{**s, 'groups': [{**g, 'nos': [n for n in g['nos'] if n in have]} for g in s['groups'] if have & set(g['nos'])]} for s in later if ds[s['id']]]
+        out['story'] = story.books(lang, ss)
         # 隨身：聽數字（每題換一個人念）、五十音
         who = {'ja': ('f', 'm', 'of', 'om'), 'en': ('us-f', 'uk-m', 'us-m', 'au-f', 'uk-f', 'in-f', 'us-m2', 'au-m')}[lang]
         out['num'] = extra.ja() if lang == 'ja' else extra.en()
@@ -161,7 +165,7 @@ def main():
                 x['r'], x['a'] = C.romaji(x['t']), [au(x, 'f')]
                 x['v'] = [{'t': t, 'zh': zh, 'r': C.romaji(t), 'a': [au({'t': t}, 'm')]} for t, zh in x['v']]
             out['kana'] = {x['c']: {'r': x['r'], 'a': au({'t': x['c'], **x}, 'f', -10)} for x in extra.kana()}
-        tl, own = tiles.pack(lang), {k: int(name.split('-')[2][:1]) if name[:3] == 'adv' else 0 for name, ls, _ in tiles.rows(lang, '') for k, _, _ in ls}
+        tl, own = tiles.pack(lang), {k: int(name.split('-')[2][:1]) if name[:3] == 'adv' else 's' if name[:5] == 'story' else 0 for name, ls, _ in tiles.rows(lang, '') for k, _, _ in ls}
         out['tiles'] = {k: v for k, v in tl.items() if not own.get(k)}   # 不出聲排句子：每一句還有哪些排法也對、多放哪幾塊用不到的
         no = []
         if lang == 'en':                                                 # 音標：一打開就要的跟課文放一起，進階場合才用到的字放在那一包
@@ -178,6 +182,16 @@ def main():
                 print('%s：進階第 %d 段 %d 個場合、檔案 %.0f KB' % (lang, i - 1, len(ds[i]), os.path.getsize(f) / 1024))
             elif os.path.exists(f):
                 os.remove(f)
+        lx = {}
+        if lang == 'ja':
+            story.lexicon(lx, story.load(lang))
+        p = {'story': ss, 'tiles': {k: v for k, v in tl.items() if own.get(k) == 's'}, 'lex': {k: v for k, v in lx.items() if v not in lex.get(k, '').split('|')}}
+        if lang == 'en':
+            p['kk'], n = kk.table(p, out['kk'])
+            no += n
+        f = os.path.join(C.ROOT, 'data', lang + '_s.json')
+        json.dump(p, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('%s：故事 %d 話、檔案 %.0f KB' % (lang, len(ss), os.path.getsize(f) / 1024))
         if no:
             print('⚠ 字典沒有的字 %d 個，有這些字的句子不會打分數，到 tools/kk.py 的 FIX 補：%s' % (len(no), ' '.join(no)))
         json.dump(out, open(os.path.join(C.ROOT, 'data', lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

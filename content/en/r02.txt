@@ -65,8 +65,8 @@ Q 小琳說她吃了蔬菜，老太太為什麼覺得怪？ | 丹尼平常不吃
 
 T 「吃飽沒」不是英文的打招呼 | 我們見面會問吃了沒，英文不會。說 Did you eat?，對方會以為你真的要問，或想約他吃飯。平常打招呼用這句。 | Hi! How are you? | 嗨！你好嗎？
 
-S It's an old woman. | 是一位老太太。
-S She asks, "Did you eat?" | 她問：「你吃了沒？」
-S I'm not Danny. | 我不是丹尼。
-S But she can't hear me. | 可是她聽不到我說的話。
-S My mom asks me that, too. | 我媽媽也會這樣問我。
+S It's an old woman. | 是一位老太太。 | en-r02-1
+S She asks, "Did you eat?" | 她問：「你吃了沒？」 | en-r02-2
+S I'm not Danny. | 我不是丹尼。 | en-r02-3
+S But she can't hear me. | 可是她聽不到我說的話。 | en-r02-3
+S My mom asks me that, too. | 我媽媽也會這樣問我。 | en-r02-5

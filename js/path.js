@@ -14,16 +14,16 @@ const page = (tag, mid, foot) => `<div class="scr in"><div class="tag">${tag}</d
 const top = right => `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><span class="sp"></span>${right}</div>`;
 const X = top('<span class="ic"></span>'), X0 = () => top(modeBtn());      // X0：還沒開始上的封面，先選要不要出聲
 // 每一句念得多準（不出聲的：排得怎樣）、整課的總結。c：runSteps 記的 pts、tl
-const pt = (c, x) => { const n = c.pts?.get(x.t); return n === undefined ? mark(c.tl?.get(x.t)) : `<small class="pt ${tone(n)}">準確度 ${n}%</small>`; };
-const total = (c, S) => c.pts?.size ? `平均準確度 ${Math.round([...c.pts.values()].reduce((a, b) => a + b, 0) / c.pts.size)}%` : c.tl ? sum(c.tl, S) : '', mean = (c, S) => total(c, S) && `，${total(c, S)}`;
-// 進階的場合還沒抓下來：先抓，抓好重畫這一頁。抓不到就說要連網路，可以再試
-export function fetching(root) {
+export const pt = (c, x) => { const n = c.pts?.get(x.t); return n === undefined ? mark(c.tl?.get(x.t)) : `<small class="pt ${tone(n)}">準確度 ${n}%</small>`; };
+export const total = (c, S) => c.pts?.size ? `平均準確度 ${Math.round([...c.pts.values()].reduce((a, b) => a + b, 0) / c.pts.size)}%` : c.tl ? sum(c.tl, S) : '', mean = (c, S) => total(c, S) && `，${total(c, S)}`;
+// 進階的場合、故事還沒抓下來：先抓，抓好重畫這一頁。抓不到就說要連網路，可以再試
+export function fetching(root, get = later, title = '正在下載進階場合') {
   const say = (t, p, b = '') => { root.innerHTML = head('') + `<div class="none"><b>${t}</b><p>${p}</p>${b}</div>`; };
-  say('正在下載進階場合', '只要下載這一次，很快就好。');
-  later().then(() => { if (root.isConnected) redraw(); }, () => {
+  say(title, '只要下載這一次，很快就好。');
+  get().then(() => { if (root.isConnected) redraw(); }, () => {
     if (!root.isConnected) return;
     say('還沒下載下來', '連上網路，再按一次。', '<button class="cta" data-again>再試一次</button>');
-    $('[data-again]', root).onclick = () => fetching(root);
+    $('[data-again]', root).onclick = () => fetching(root, get, title);
   });
 }
 // 這個場合對他來說會不會太早。不擋，只說一聲
@@ -34,7 +34,7 @@ function early(no) {
 // 怎麼講才禮貌：上完再看一次，這課最該記住的那件事（第一個說明）
 const keepIt = l => { const t = l.steps.find(s => s.k === 'tip'); return t ? `<div class="keep"><small>記住這件事</small><b>${esc(t.title)}</b><p>${esc(t.text)}</p>${l.term ? `<p class="tm">課本上叫：${esc(l.term)}</p>` : ''}</div>` : ''; };
 // 到期該複習的（課文改過、找不到的跳過）
-export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : d.by[no]; }); }
+export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : t === 'r' ? d.sby?.[no] : d.by[no]; }); }
 
 // ---------- 從零開始、怎麼講才禮貌：一課 ----------
 view('lesson', (root, { no }) => {

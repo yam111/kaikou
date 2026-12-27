@@ -62,7 +62,7 @@ def rows(lang, what):
         if k and k not in seen and zh:
             seen.add(k)
             ls.append((k, zh, b))
-    if what != 'scene':
+    if what in ('', 'zero'):
         rs, _, _ = Z.lint(lang)
         bag, part = {}, []
         for i, (d, err, _) in enumerate(rs):
@@ -82,7 +82,7 @@ def rows(lang, what):
                 for w in b:
                     bag.setdefault(norm(lang, w), w)
             yield '%s-%s-%02d' % ({400: 'man', 500: 'gram'}.get(d['base'], 'zero'), lang, int(d['no'])), ls, list(bag.values())
-    if what != 'zero':
+    if what in ('', 'scene'):
         for no, f in C.scenes(lang):
             d, ls, bag = C.parse(f), [], {}
             for sk in d['say']:
@@ -97,6 +97,13 @@ def rows(lang, what):
                 for w in b:
                     bag.setdefault(norm(lang, w), w)
             yield '%s-%s-%02d' % ('adv' if no > 200 else 'scene', lang, no), ls, list(bag.values())
+    if what in ('', 'story'):
+        import story
+        for d in story.load(lang):
+            ls = []
+            for x in d['say']:
+                one(ls, x['t'], x['zh'])
+            yield 'story-%s-%02d' % (lang, int(d['no'])), ls, list({norm(lang, w): w for g in d['pages'] for x in g['x'] if not x.get('paper') for w in bits(lang, x['t'])}.values())
 
 
 NAME = {'ja': '日文', 'en': '英文'}
@@ -259,7 +266,7 @@ def pack(lang):
 
 def main():
     cmd, args = sys.argv[1], sys.argv[2:]
-    langs, what = [a for a in args if a in ('ja', 'en')] or ['ja', 'en'], 'zero' if 'zero' in args else 'scene' if 'scene' in args else ''
+    langs, what = [a for a in args if a in ('ja', 'en')] or ['ja', 'en'], next((a for a in args if a in ('zero', 'scene', 'story')), '')
     jobs = [(l, *r) for l in langs for r in rows(l, what)]
     if cmd == 'run':
         with cf.ThreadPoolExecutor(int(os.environ.get('N', 3))) as ex:

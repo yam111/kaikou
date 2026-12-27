@@ -8,27 +8,38 @@ export const para = (cls, s) => `<p${cls ? ` class="${cls}"` : ''} style="--n:${
 const RUBY = /([一-鿿々〆ヶ〇0-9０-９A-Za-zＡ-Ｚａ-ｚ\-]+)\[([ぁ-んァ-ヶー]+)\]/g;
 export const rubyHtml = w => w.split(/((?:[一-鿿々〆ヶ〇0-9０-９A-Za-zＡ-Ｚａ-ｚ\-]+)\[(?:[ぁ-んァ-ヶー]+)\])/).map(p => { const m = /^(.+)\[(.+)\]$/.exec(p); return m ? `<ruby>${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>` : esc(p); }).join('');
 
-// opts.miss：哪幾塊手機沒聽到；opts.key：要聽出來的詞；opts.cover：把換字的格子蓋起來
+// 日文沒有空格，換行會斷在一個字中間：小字黏著前一個詞、一起查的那幾個詞綁在一起，換行只在中間換（讀故事用，opts.nb）
+const NB = new Set('は が を に の で と も へ や か ね よ な し から まで より など だけ しか ずつ ぶり くらい ぐらい ばっかり ので のに けど でも なら には では とは にも とも です でした でしょ でしょう でしょうか だ だった だったんだ だろ だろう じゃ ん ます らしい ように'.split(' '));
+// opts.miss：哪幾塊手機沒聽到；opts.key：要聽出來的詞；opts.cover：把換字的格子蓋起來；opts.g：故事的每個字點下去是哪一塊（打包時就查好了）
 export function words(lang, t, opts = {}) {
-  let slot = false;
+  let slot = false, z = 0;
   const parts = t.split(/\s+/).filter(Boolean).map((w, i) => {
     if (w.includes('<')) slot = true;
     const c = ['w']; if (slot) c.push('sl'); if (opts.miss?.[i]) c.push('miss');
     const raw = w.replace(/[<>]/g, '');
     if (w.includes('>')) slot = false;
     if (!/[\p{L}\p{N}]/u.test(raw)) return { raw, html: `<span>${esc(raw)}</span>` };      // 只有「…」這種標點，不用點
-    return { raw, html: `<span class="${c.join(' ')}" data-w="${esc(raw)}">${lang === 'ja' ? rubyHtml(raw) : esc(raw)}</span>` };
+    const g = opts.g?.[z++];
+    return { raw, g, html: `<span class="${c.join(' ')}" data-w="${esc(raw)}"${g === undefined ? '' : ` data-z="${g}"`}>${lang === 'ja' ? rubyHtml(raw) : esc(raw)}</span>` };
   });
   if (opts.key) {
     const strip = s => s.replace(/[、。？！.,?!]/g, '');
     const ks = opts.key.replace(/[<>]/g, '').split(/\s+/).map(strip), n = ks.length;
     for (let i = 0; i + n <= parts.length; i++) if (ks.every((k, j) => strip(parts[i + j].raw).toLowerCase() === k.toLowerCase())) { for (let j = 0; j < n; j++) parts[i + j].html = parts[i + j].html.replace('class="w', 'class="w key'); break; }
   }
+  if (opts.nb && lang === 'ja') {
+    const out = [];
+    parts.forEach((p, i) => {
+      const q = parts[i - 1], on = q && !/[、。？！…」』]$/.test(q.raw) && (NB.has(clean(p.raw)) || (p.g !== undefined && p.g === q.g) || (/[てで]$/.test(q.raw) && /^[ぁ-ん]+$/.test(clean(p.raw))));      // 降りて きました
+      if (on || (q && p.g === undefined && !/^[「『]/.test(p.raw))) out[out.length - 1] += p.html; else out.push(p.html);
+    });
+    return out.map(h => `<span class="ph">${h}</span>`).join('');
+  }
   return parts.map(p => p.html).join(lang === 'ja' ? '' : ' ');
 }
 // 一句話的完整顯示
 export function line(lang, x, opts = {}) {
-  return `<div class="ln${opts.big ? ' big' : ''}" data-lang="${lang}"${x.no ? ` data-no="${x.no}"` : ''}><p class="fo" lang="${lang}">${words(lang, x.t, opts)}</p>${lang === 'ja' && x.r ? `<p class="ro">${esc(x.r)}</p>` : ''}${opts.zh === false ? '' : `<p class="zh">${esc(x.zh)}</p>`}</div>`;
+  return `<div class="ln${opts.big ? ' big' : ''}" data-lang="${lang}"${x.no ? ` data-no="${x.no}"` : ''}><p class="fo" lang="${lang}">${words(lang, x.t, { g: x.g, ...opts })}</p>${lang === 'ja' && x.r ? `<p class="ro">${esc(x.r)}</p>` : ''}${opts.zh === false ? '' : `<p class="zh">${esc(x.zh)}</p>`}</div>`;
 }
 export const bare = (lang, t) => lang === 'ja' ? t.replace(RUBY, '$1').replace(/[<>\s]/g, '') : t.replace(/[<>]/g, '');
 
@@ -56,6 +67,7 @@ const enKey = s => clean(s).toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-
 const kanaLen = w => [...w.replace(RUBY, '$2')].filter(c => /[ぁ-んァ-ヶー]/.test(c) && !/[ゃゅょャュョぁぃぅぇぉァィゥェォ]/.test(c)).length;
 const sylls = w => Math.max(1, (w.toLowerCase().replace(/e\b/, '').match(/[aeiouy]+/g) || []).length);
 const gap = w => /[、。，．,.？！?!]$/.test(w) ? 1.6 : 0;
+export const beat = (lang, w) => [lang === 'ja' ? kanaLen(w) || 1 : sylls(w), /[、。，．,.？！?!…—:;][」』”’"]*$/.test(w) ? 1.6 : 0];      // 一個字念幾拍、後面停多久
 export function chips(lang, x, own = {}, dict = {}) {
   const ws = x.t.replace(/[<>]/g, '').split(/\s+/).filter(Boolean), out = [];      // n：這一格是句子裡的幾個詞
   if (lang === 'ja') {

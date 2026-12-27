@@ -82,7 +82,7 @@ def words(data):
             for y in x:
                 walk(y)
     walk(data)
-    for k in list(data.get('common') or []) + [w for l in data['levels'] for w in l['word']]:
+    for k in list(data.get('common') or []) + [w for l in data.get('levels') or [] for w in l['word']]:
         ws.update(re.findall(W, k.lower()))
     return ws
 

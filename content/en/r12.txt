@@ -88,8 +88,8 @@ q What is different about the last call? | 最後這通電話，跟以前有什�
 
 T 電話裡的「我就是」 | 對方問 Is this Lin?，是問「請問是小琳嗎」。你回答 This is Lin，就是「我就是」。 | Yes, this is Lin. | 對，我就是小琳。
 
-S I wanted to give the number back to Danny. | 我想把號碼還給丹尼。
+S I wanted to give the number back to Danny. | 我想把號碼還給丹尼。 | en-r12-1
 S But he said, "Keep it." | 可是他說：「留著吧。」
 S Rose still calls me at eight. | 蘿絲還是八點打給我。
-S One night, a young woman called and asked, "Is this Lin?" | 有一天晚上，一個女生打來問：「請問是小琳嗎？」
-S I asked her, "Did you eat?" | 我問她：「你吃了沒？」
+S One night, a young woman called and asked, "Is this Lin?" | 有一天晚上，一個女生打來問：「請問是小琳嗎？」 | en-r12-5
+S I asked her, "Did you eat?" | 我問她：「你吃了沒？」 | en-r12-5

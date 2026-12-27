@@ -101,6 +101,6 @@ T 不要說別人瘦了、胖了 | 蘿絲是奶奶，才會說 You're so thin!�
 
 S Rose wanted to see Danny's face. | 蘿絲想看看丹尼的臉。
 S So I printed New York at work. | 所以我在上班的地方印了一個紐約。
-S Marcus was the wind, and Jo was the cars. | 馬庫斯當風，喬當車子。
+S Marcus was the wind, and Jo was the cars. | 馬庫斯當風，喬當車子。 | en-r10-4
 S Then the cat jumped on New York, and it fell down. | 然後貓跳到紐約上面，紐約就掉下來了。
-S Rose said, "Dinner is at six." | 蘿絲說：「晚餐六點開始。」
+S Rose said, "Dinner is at six." | 蘿絲說：「晚餐六點開始。」 | en-r10-3

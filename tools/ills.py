@@ -7,6 +7,7 @@
 import hashlib, json, math, os, random, re, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
+import story
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage as nd
 
@@ -256,8 +257,36 @@ def swap(c, a, b, box=(0, 0, 1, 1)):
     return c
 
 
-# 顏色要換掉的：溫泉的水畫成紅色會像血池、啤酒畫成紅色不像啤酒
-FIX = {'onsen': lambda c: swap(c, RED, BLUE), 'ja1': lambda c: swap(c, RED, MUST, (0, .55, .55, 1))}
+def wipe(c, box):
+    """擦掉一塊（觀眾多畫了一個）"""
+    H, W = c.shape
+    c = c.copy()
+    c[int(H * box[0]):int(H * box[2]), int(W * box[1]):int(W * box[3])] = PAPER
+    return c
+
+
+def wall(c, x, y, h, m):
+    """牆上的鐘（大概在哪裡，比例）：把畫好的指針擦掉，照故事裡的時間重畫"""
+    H, W = c.shape
+    lb, _ = nd.label(c == PAPER)
+    ok = []
+    for i, (a, b) in enumerate(nd.find_objects(lb), 1):
+        if a.start < H * y < a.stop and b.start < W * x < b.stop and .75 < (a.stop - a.start) / (b.stop - b.start) < 1.33 and b.stop - b.start > W * .05:
+            ok.append((b.stop - b.start, i, a, b))
+    _, i, a, b = min(ok)
+    c = c.copy()
+    c[nd.binary_fill_holes(lb == i)] = PAPER
+    cy, cx, R = (a.start + a.stop) / 2, (b.start + b.stop) / 2, (b.stop - b.start) / 2
+    for ang, ln, w in ((m * 6, .7, .09), ((h % 12 + m / 60) * 30, .46, .13)):
+        t = math.radians(ang)
+        c = pen(c, ((cx, cy), (cx + math.sin(t) * R * ln, cy - math.cos(t) * R * ln)), R * w, INK, h * 60 + m)
+    return c
+
+
+# 顏色要換掉的：溫泉的水畫成紅色會像血池、啤酒畫成紅色不像啤酒。故事：同一個東西前後要同一個顏色，牆上的鐘要跟故事裡同一個時間
+FIX = {'onsen': lambda c: swap(c, RED, BLUE), 'ja1': lambda c: swap(c, RED, MUST, (0, .55, .55, 1)),
+       'en_r04_6': lambda c: swap(wipe(c, (.2, .79, .385, .915)), BLUE, RED, (.55, .4, .92, .64)), 'en_r02_6': lambda c: swap(c, BLUE, RED, (.15, .55, .85, .85)),
+       'ja_r02_4': lambda c: wall(c, .8, .2, 7, 0), 'ja_r09_5': lambda c: wall(c, .73, .18, 7, 20), 'en_r06_1': lambda c: wall(c, .72, .13, 8, 0)}
 
 
 ALL = [(0, 1)]
@@ -337,7 +366,7 @@ def table():
 def main(only):
     W, S, E, G = table()
     kinds = {n: j['k'] for n, j in json.load(open(os.path.join(ROOT, 'tools', 'ills', 'list.json'), encoding='utf-8')).items()}
-    use = {v[0].split('*')[0] for l in W.values() for v in l.values()} | set(S.values()) | {x for v in E.values() for x in v.split()} | set(G.values()) | {'cup1', 'cal_today'}
+    use = {v[0].split('*')[0] for l in W.values() for v in l.values()} | set(S.values()) | {x for v in E.values() for x in v.split()} | set(G.values()) | {'cup1', 'cal_today'} | story.art()
     os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
     made = json.load(open(KEEP, encoding='utf-8')) if os.path.exists(KEEP) else {}
     miss = sorted(n for n in use if not os.path.exists(raw(n)) and n not in made)

@@ -68,7 +68,7 @@ P en-r07-4
 > the man | "Daniel." | 「丹尼爾。」
 - "No," I say. "I'm Lin. But here's your book." | 「不是，」我說，「我是小琳。不過，書在這裡。」
 - He opens the book, and a piece of paper falls out. | 他翻開書，一張紙掉了出來。
-* SLEEP KING BEDS　Daniel Reed　May 1 - May 15　$612.40 | 睡眠之王床店　丹尼爾・里德　5 月 1 日～15 日　612.40 元
+* SLEEP KING BEDS／Daniel Reed／May 1 - May 15／$612.40 | 睡眠之王床店／丹尼爾・里德／5 月 1 日～15 日／612.40 元
 - It's from a job. Danny's job. | 是薪水單。丹尼的。
 
 P -
@@ -89,8 +89,8 @@ q Why is Lin happy about the card? | 小琳拿到卡片為什麼開心？ | It h
 
 T 問人「要不要」 | 貝爾先生問 Would you like…?，比 Do you want…? 客氣，對客人、長輩都能用。要就說 Yes, please，不要就說 No, thank you。 | Would you like a library card? | 你要辦一張借書證嗎？
 
-S A man with a scary voice calls me. | 一個聲音很可怕的男人打給我。
+S A man with a scary voice calls me. | 一個聲音很可怕的男人打給我。 | en-r07-2
 S He wants an old library book. | 他要一本很舊的圖書館的書。
 S The book is in the cat's bag. | 書在貓的袋子裡。
 S Danny worked at a bed store. | 丹尼在一家床店上過班。
-S Now I have a library card. | 現在我有借書證了。
+S Now I have a library card. | 現在我有借書證了。 | en-r07-4

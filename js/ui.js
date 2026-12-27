@@ -2,7 +2,7 @@
 import { st, my, save, star, addTalk, addSaid } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
-import { esc, line, gloss, words, chips, chipsHtml, bare, kkAt } from './text.js';
+import { esc, line, gloss, words, chips, chipsHtml, bare, kkAt, beat } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
@@ -27,6 +27,9 @@ const I = {
   mute: '<path d="M15 10.500v-4a3 3 0 0 0-5.800-1.100M9 9.500v2a3 3 0 0 0 4.700 2.500M5.500 11.500a6.500 6.500 0 0 0 10.900 4.800M18.500 11.500c0 .800-.100 1.500-.400 2.200M12 18v3M4.500 4.500l15 15"/>',
   del:'<path d="M9 5h11v14H9l-6-7z"/><path d="m12 9.500 5 5M17 9.500l-5 5"/>',
   big: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+  pause: '<path d="M8.500 5.500v13M15.500 5.500v13"/>',
+  hush: '<path d="M4 9.500v5h3.600L12.500 19V5L7.600 9.500z"/><path d="m16.500 9.500 5 5M21.500 9.500l-5 5"/>',
+  zh: '<path d="M12 3.500v17M5.500 7.500h13v7h-13z"/>',
 };
 export const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 export const pic = k => PIC[k] ? `<svg class="pi" viewBox="0 0 256 256" aria-hidden="true">${PIC[k]}</svg>` : '';
@@ -80,8 +83,8 @@ export function closeSheet() {
 }
 
 // ---- 課程資料 ----
-// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 怎麼講才禮貌的課、501～ 文法的課
-const DATA = {}, LATER = {};
+// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 怎麼講才禮貌的課、501～ 文法的課、601～ 讀故事
+const DATA = {}, LATER = {}, TALE = {};
 // 可以跳著上的課是哪一組（不是的話是空的）
 const KIND = { 4: '怎麼講才禮貌', 5: '文法' };
 export const kindOf = no => KIND[Math.floor(no / 100)] || '';
@@ -96,6 +99,12 @@ function put(d, levels) {
   }
 }
 const read = async f => { const r = await fetch(`data/${f}.json`); if (!r.ok) throw new Error('課程讀不到'); return r.json(); };
+// 另外打包的那幾份，不出聲排句子、音標、比對用的詞典都併進同一份課程
+function join(d, p) {
+  Object.assign(d.tiles, p.tiles);
+  Object.assign(d.kk ||= {}, p.kk);
+  for (const k in p.lex) d.lex[k] = d.lex[k] ? `${d.lex[k]}|${p.lex[k]}` : p.lex[k];
+}
 // 進階的場合另外打包（data/ja2.json、ja3.json），一打開不用等它，用到或閒著的時候才抓，抓來併進同一份課程。抓不到（沒網路）會丟錯誤，下次再試
 export function later(lang = st().lang) {
   const d = DATA[lang];
@@ -104,14 +113,22 @@ export function later(lang = st().lang) {
     for (const p of ps) {
       put(d, p.levels);
       d.levels.push(...p.levels);
-      Object.assign(d.tiles, p.tiles);
       Object.assign(d.boss, p.boss);
-      Object.assign(d.kk ||= {}, p.kk);
-      for (const k in p.lex) d.lex[k] = d.lex[k] ? `${d.lex[k]}|${p.lex[k]}` : p.lex[k];
+      join(d, p);
     }
     d.all = true;
     if (st().lang === lang) learn(lang);
   }).catch(e => { LATER[lang] = null; throw e; });
+}
+// 讀故事也是另外一包（data/ja_s.json），用到或閒著的時候才抓
+export function tales(lang = st().lang) {
+  const d = DATA[lang];
+  return TALE[lang] ||= read(lang + '_s').then(p => {
+    for (const s of p.story) for (const x of [s.title, s.tip, ...s.new, ...s.say, ...s.pages.flatMap(g => g.x), ...s.asks.flatMap(q => [q, ...q.opts])]) x.no = s.no;
+    d.sby = Object.fromEntries(p.story.map(s => [s.no, s]));
+    join(d, p);
+    if (st().lang === lang) learn(lang);
+  }).catch(e => { TALE[lang] = null; throw e; });
 }
 const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, Object.values(d.zby).flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
 const usedLater = lang => Object.keys(st()[lang].lv).some(n => stageOf(+n));
@@ -125,6 +142,7 @@ export async function course(lang = st().lang) {
     d.more ||= [];
     d.all = !d.more.length;
     d.zero ||= [];                                                       // 從零開始的課
+    d.story ||= [];                                                      // 讀故事的目錄，一本一本
     d.man ||= [];                                                        // 怎麼講才禮貌、文法的課：走法跟從零開始一樣，只是可以跳著上
     d.zby = Object.fromEntries([...d.zero, ...d.man].map(l => [l.no, l]));
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
@@ -133,6 +151,7 @@ export async function course(lang = st().lang) {
   }
   learn(lang);
   if (!DATA[lang].all && usedLater(lang)) await later(lang).catch(() => {});      // 上過進階的：複習、查句子都用得到，先抓好
+  if (!DATA[lang].sby && Object.keys(st()[lang].item).some(id => id[0] === 'r')) await tales(lang).catch(() => {});      // 故事講過一遍的句子也會回來複習
   return DATA[lang];
 }
 export const C = () => DATA[st().lang];
@@ -143,11 +162,12 @@ export const pickA = x => url(x.a[Math.floor(Math.random() * x.a.length)]);
 export const urls = l => [...new Set(linesOf(l).flatMap(x => x.a.map(url)))];
 
 // ---- 放聲音 ----
-// 聲音念到哪，字就亮到哪：box 裡有 data-w（幾拍）、data-g（後面停多久）的東西照順序亮
-function follow(box) {
-  const els = $$('[data-w]', box), at = [];
-  let t = 0;
-  for (const e of els) { const w = +e.dataset.w; at.push([t, t + w]); t += w + (+e.dataset.g || 0); }
+// 聲音念到哪，字就亮到哪：box 裡有 data-w（幾拍）、data-g（後面停多久）的東西照順序亮；整句寫在一起的（.w），拍數自己算
+export function follow(box) {
+  const at = [], lang = st().lang;
+  let els = $$('[data-w]:not(.w)', box), t = 0;
+  if (!els.length) els = $$('.w', box);
+  for (const e of els) { const [w, g] = e.classList.contains('w') ? beat(lang, e.dataset.w) : [+e.dataset.w, +e.dataset.g || 0]; at.push([t, t + w]); t += w + g; }
   const end = at.length ? at[at.length - 1][1] : 1;
   const long = box.scrollHeight > box.clientHeight + 4 && box.classList.contains('hintbox');      // 答案太長要捲的，念到哪捲到哪
   return p => els.forEach((e, i) => { const on = p >= 0 && p <= 1.02 && p * end >= at[i][0] - .1 && p * end < at[i][1] + .1; if (on && long && !e.classList.contains('on')) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); e.classList.toggle('on', on); });
@@ -187,6 +207,17 @@ function whomSheet(x) {
 export function hearBtns(x) { const r = reg(x); return `<div class="hb"><button data-play="${r}">${ico('play')}再聽一次</button><button data-slow="${r}">${ico('slow')}放慢聽</button></div>`; }
 export const lineOf = (x, o) => line(st().lang, x, o);
 export const hideTip = () => { $('#tip').classList.remove('on'); $$('.w.at').forEach(x => x.classList.remove('at')); };
+// 故事裡的字：打包的時候就查好了，照著顯示。好幾個字才是一個意思的（いっしょ に、pick up），整塊一起亮
+function tale(w, ln, gl) {
+  const [t, k, zh, n] = gl[+w.dataset.z], all = $$('.w', w.closest('.fo')), z = x => x?.dataset.z === w.dataset.z;
+  let a = all.indexOf(w), b;
+  const at = a;
+  while (z(all[a - 1])) a--;
+  a = at - (at - a) % n;                                                   // 同一塊連著出現兩次：只亮他點的那一次
+  b = a + n;
+  const near = x => x ? x.dataset.w.toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '') : undefined;
+  return { w: t, k: k || t, zh, p: near(all[a - 1]), n: near(all[b]), els: all.slice(a, b) };
+}
 
 document.addEventListener('click', e => {
   if (e.target.closest('#sheet [data-close]')) { closeSheet(); return; }
@@ -210,11 +241,12 @@ document.addEventListener('click', e => {
   hideTip();
   if (!w || was || w.closest('[data-o]')) return;                        // 選項裡的字不查，免得選答案時跳出來
   const ln = w.closest('[data-lang]')?.dataset.lang || st().lang, d = C(), own = d?.by[w.closest('[data-no]')?.dataset.no];
-  let g = own ? gloss(ln, w, { ...d.common, ...own.word }) : {};
+  const s = w.dataset.z && d?.sby?.[w.closest('[data-no]')?.dataset.no];
+  let g = s ? tale(w, ln, s.gl) : own ? gloss(ln, w, { ...d.common, ...own.word }) : {};
   if (!g.zh) g = gloss(ln, w, d?.dict || {});
   if (!g.zh) return;
   const tip = $('#tip'), kk = ln === 'en' ? kkOf(g.w, g.p, g.n) : g.k !== g.w ? g.k : '';
-  w.classList.add('at');
+  (g.els || [w]).forEach(x => x.classList.add('at'));
   tip.innerHTML = `<b lang="${ln}">${esc(g.w)}${kk ? ` <i>${ln === 'en' ? `[${esc(kk)}]` : esc(kk)}</i>` : ''}</b>${esc(g.zh)}`;
   tip.style.left = tip.style.top = '0px';
   tip.classList.add('on');

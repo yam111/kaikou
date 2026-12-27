@@ -15,22 +15,22 @@ const L = () => st().lang;
 const src = h => `audio/${L()}/${h}.mp3`;
 const NAME = () => L() === 'ja' ? '日文' : '英文';
 
-// 這一句配的圖。複習的句子看它是哪一課的；場合的句子只配看得到的東西
-const art = (s, cs, c) => { const [t, no] = (s.rid || '').split(':'); return illOf(L(), cs, { t: s.t, no: t === 'z' ? +no : c.no, fresh: s.show, noun: t === 's' || !!c.noun }); };
+// 這一句配的圖。複習的句子看它是哪一課的；場合的句子只配看得到的東西；故事的句子有自己的圖
+const art = (s, cs, c) => { if (s.art) return [s.art]; const [t, no] = (s.rid || '').split(':'); return illOf(L(), cs, { t: s.t, no: t === 'z' ? +no : c.no, fresh: s.show, noun: t === 's' || !!c.noun }); };
 let P = new Map(), T = new Map();                                          // 這次每一句念得多準（最好的一次）；不出聲的排得怎樣（2 一次就對、1 第二次、0 還不熟）
-const expect = v => { window.__ok = v; };                                  // 自動測試用：現在的正確答案
+export const expect = v => { window.__ok = v; };                                  // 自動測試用：現在的正確答案
 
 // ---- 畫面：上面進度，中間一件事，下面一顆最該按的按鈕 ----
-function scr(box, tag, mid, foot, cls = '') {
+export function scr(box, tag, mid, foot, cls = '') {
   const d = document.createElement('div');
   d.className = 'scr in ' + cls;
   d.innerHTML = `<div class="tag">${tag}</div><div class="mid hl">${mid}</div><div class="foot">${foot}</div>`;
   box.replaceChildren(d);
   return d;
 }
-const setTag = (d, t, cls = '') => { const e = $('.tag', d); e.innerHTML = t; e.className = 'tag ' + cls; };
-const setFoot = (d, h) => { const f = $('.foot', d); f.innerHTML = h; f.classList.remove('up'); void f.offsetWidth; f.classList.add('up'); };
-const next = (t = '下一步', a = 'next') => `<div class="stack"><button class="cta" data-a="${a}">${t}</button></div>`;
+export const setTag = (d, t, cls = '') => { const e = $('.tag', d); e.innerHTML = t; e.className = 'tag ' + cls; };
+export const setFoot = (d, h) => { const f = $('.foot', d); f.innerHTML = h; f.classList.remove('up'); void f.offsetWidth; f.classList.add('up'); };
+export const next = (t = '下一步', a = 'next') => `<div class="stack"><button class="cta" data-a="${a}">${t}</button></div>`;
 // 下面的麥克風：左邊是幫忙（提示、再聽一次），右邊永遠是跳過。不出聲模式（先聽、先看的那一頁）換成一顆大按鈕
 const micFoot = (label, { help = [], rest = false, msg = '', skip = '跳過' } = {}) => {
   const left = `<span>${help.filter(Boolean).map(([a, t]) => `<button class="lk" data-a="${a}">${t}</button>`).join('')}</span>`, right = `<span><button class="lk dim" data-a="skip">${skip}</button></span>`;
@@ -262,7 +262,7 @@ const covers = (left, way) => async (v, rate) => {
 };
 
 // 不要這樣講的那句：外語、羅馬拼音、字面的意思、對方聽起來怎樣
-const plainLine = x => `<span class="ln" data-lang="${L()}"><span class="fo" lang="${L()}">${L() === 'ja' ? x.t.split(/\s+/).map(rubyHtml).join('') : esc(x.t)}</span>${x.r ? `<span class="ro">${esc(x.r)}</span>` : ''}</span>`;
+export const plainLine = x => `<span class="ln" data-lang="${L()}"><span class="fo" lang="${L()}">${L() === 'ja' ? x.t.split(/\s+/).map(rubyHtml).join('') : esc(x.t)}</span>${x.r ? `<span class="ro">${esc(x.r)}</span>` : ''}</span>`;
 const wrong = x => `<div class="ng"><small>${ico('x')}先不要這樣講</small>${plainLine(x)}<p class="lit">「${esc(x.zh)}」</p>${para('why', x.why)}</div>`;
 
 // ---- 每一種步驟 ----

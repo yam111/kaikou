@@ -75,8 +75,8 @@ def parse(path):
             need(4, 4, '帶走一個講法「T 標題 | 內文 | 例子 | 中文」')
             d['tip'] = {'k': 'tip', 'title': p[0], 'text': p[1], 't': p[2], 'zh': p[3], 'ln': ln}
         elif tag == 'S':
-            need(2, 2, '講一遍「S 外語 | 中文」')
-            d['say'].append({'k': 'recall', 't': p[0], 'zh': p[1], 'ln': ln})
+            need(2, 3, '講一遍「S 外語 | 中文 | 圖」（圖不寫就用最像的那一頁的）')
+            d['say'].append({'k': 'recall', 't': p[0], 'zh': p[1], 'ln': ln, **({'pic': p[2].replace('-', '_')} if len(p) > 2 else {})})
         elif tag == 'W':
             for it in re.split(r'[;；]', body):
                 if '=' in it:
@@ -173,6 +173,8 @@ def norm(lang, w):
 
 STOP = re.compile('[、。！？，．,.!?;；:：…]["”\'’」』]*$')                     # 這個詞後面有標點：一塊不會跨過去（Mr. 這種縮寫不算）
 
+ENDS = re.compile('[。！？][」』]*$')
+
 
 def tap(lang, x, g, only=None):
     """點這一句的每個字會跳出什麼：[(字, 查到的那一塊, 中文, 從第幾個字開始, 幾個字)]，查不到是 (字, '', '', …)。
@@ -195,6 +197,8 @@ def tap(lang, x, g, only=None):
                 k = '」' + w
             elif w == 'です' and not stop[at - 1] and re.search('(?<!せ)(?<!れ)い$|かった$', C.kana(ks[at - 1])) and ks[at - 1] not in ('はい', 'くらい', 'ぐらい'):
                 k = 'い です' if g.get('い です') else w                            # 速い です：形容詞後面的 です 只是客氣，不是「是」
+            elif w == 'か' and stop[at] and any(re.match('(誰|何|どこ|どう|どちら|どっち|どんな|どれ|いつ|なに|なん)(?!.*[かも]$)', C.plain(y)) for y in ks[max([i + 1 for i in range(at) if ENDS.search(ws[i])] or [0]):at]):
+                k = 'どう か' if g.get('どう か') else w                            # 誰が…か：前面有疑問詞，中文是「呢」不是「嗎」
         out.append(hit or ((w, k, g[k], at, 1) if g.get(k) else (w, '', '', at, 1)))
     return out
 
@@ -329,32 +333,57 @@ def shown(t):
     return re.sub(r'(^|[.!?] )([a-z])', lambda m: m.group(1) + m.group(2).upper(), t.lower()) if t.upper() == t else t
 
 
+def heard(t, v):
+    """日文餵給合成語音的字。「ん。」整個不會發出聲音，要寫成 んんー；大山會念成 だいせん"""
+    ws = []
+    for w in t.split():
+        if re.sub('[「」『』。、…？！]', '', w) == 'ん':
+            w = w.replace('ん', 'んんー' if v[:1] == 'o' else 'んー')
+            if w.endswith('。'):                                             # 後面還有話：停短一點
+                w = w[:-1] + '、'
+        ws.append(w)
+    return C.plain(' '.join(ws)).replace('大山', 'おおやま')
+
+
+BASE = 600                                                                # 第 1 話是 601
+
+
 def pack(lang, au, pics):
-    """打包給 App：→ [一話]。au(句子, 聲音, 語速) → 聲音代號"""
+    """打包給 App：→ [一話]。au(句子, 聲音, 語速) → 聲音代號；pics 收集用到的小圖示"""
     out, com = [], known(lang)
     for d, err, _ in lint(lang):
         if err:
             print('✗ %s 有錯，跳過：%s' % (os.path.basename(d['path']), err[:3]))
             continue
         a, b = ('f', 'm') if lang == 'ja' else ('us-f', 'us-m')
-        lv, r, g, word, toks = int(d['lv']), RATE[int(d['lv'])], gloss(d, com), {}, []
+        lv, r, g, word, toks, gl = int(d['lv']), RATE[int(d['lv'])], gloss(d, com), {}, [], {}
 
-        def full(x, voices, rate=0, tap_=True):
-            for _, k, z in tap(lang, x['t'], g) if tap_ else ():           # 這一話點得到的字（跟 App 用同一套規則查）
-                if k:
-                    word[k] = z
+        def full(x, voices, rate=0, tile=False):
+            """補上念法、聲音、每個字點下去跳出什麼（g：這句第幾個字 → gl 的第幾個）"""
+            ws, ks = [w for w in x['t'].split() if re.search(r'\w', w)], []
+            for w, k, z, i, n in tap(lang, x, g, d['g1']) if tile is not None else ():      # 新字旁邊就寫著中文，不用點
+                part = [re.sub('^[「『“"(]+|[、。，．！？!?…「」『』;；“”"),]+$', '', y) for y in ws[i:i + n]]
+                part = [re.sub(r'(?<!\bMr)(?<!\bMrs)(?<!\bMs)[.:]$', '', y) for y in part]
+                t = C.plain(' '.join(part)) if lang == 'ja' else curly(' '.join(part))
+                kana = C.kana(''.join(part)) if lang == 'ja' else ''
+                ks.append(gl.setdefault((t, kana if kana != t else '', z, n), len(gl)))
+                if tile:                                                    # 講一遍那幾句要拆成一塊一塊，中文從這裡查
+                    word[('' if lang == 'ja' else ' ').join(norm(lang, y) for y in ws[i:i + n])] = z
+            if ks:
+                x['g'] = ks
             if lang == 'ja':
                 x['r'] = C.romaji(x['t'])
-            say = shown(x['t'])
-            x['a'] = [au({**x, 'say': say} if say != x['t'] else x, w, rate) for w in voices]
+            hm = lang == 'ja' and re.sub(r'[^\w]', '', x['t']) == 'ん'                  # 整句只有一聲「ん。」：念慢一點，不然太短聽不到
+            x['a'] = []
+            for w in voices:
+                say = heard(x['t'], w) if lang == 'ja' else shown(x['t'])
+                x['a'].append(au({**x, 'say': say} if say != (C.plain(x['t']) if lang == 'ja' else x['t']) else x, w, rate - 25 if hm else rate))
             if lang == 'en':
                 x['t'] = curly(x['t'])
-            x.pop('ln', None)
+            x.pop('ln', None), x.pop('id', None)
             return x
         for x in d['new']:
-            if lang == 'ja':
-                x['m'] = [Z.beats(w) for w in x['t'].split()]
-            full(x, (a, b))
+            full(x, (a, b), 0, None)
             if x['pic']:
                 pics.add(x['pic'])
             for f in ('note', 'pic', 'k'):
@@ -363,7 +392,7 @@ def pack(lang, au, pics):
         for p in d['pages']:
             for x in p['x']:
                 if x.get('paper') == 1:
-                    x.pop('ln')
+                    x.pop('ln'), x.pop('id')
                     continue
                 toks += [norm(lang, w) for w in x['t'].split() if re.search(r'\w', w)]
                 full(x, (d['cast'][x['who']]['v'] if x.get('who') else d['voice'],), r)
@@ -377,17 +406,35 @@ def pack(lang, au, pics):
             for o in q['opts']:
                 if o.get('t'):
                     full(o, (a,), r)
-            q.pop('ln', None), q.pop('k')
-        full(d['tip'], (a,)).pop('k')
+                o.pop('ln', None), o.pop('id', None)
+            q.pop('ln', None), q.pop('k'), q.pop('id', None)
+        full(d['tip'], (a,), 0).pop('k')
         for x in d['say']:
-            full(x, (a, b)).pop('k')
+            full(x, (a, b), 0, True).pop('k')
+        scenes(lang, d)
         title = full({'t': d['title'], 'zh': d['zh']}, (d['voice'],), r)
         out.append({'no': BASE + int(d['no']), 'lv': lv, 'title': title, 'sum': d['sum'], 'cast': {k: v['zh'] for k, v in d['cast'].items()},
-                    'new': d['new'], 'pages': d['pages'], 'asks': d['asks'], 'tip': d['tip'], 'say': d['say'], 'word': word, 'toks': list(dict.fromkeys(toks))})
+                    'new': d['new'], 'pages': d['pages'], 'asks': d['asks'], 'tip': d['tip'], 'say': d['say'],
+                    'gl': [list(k) for k in gl], 'word': word, 'toks': list(dict.fromkeys(toks))})
     return out
 
 
-BASE = 600                                                                # 第 1 話是 601
+def scenes(lang, d):
+    """講一遍的每一句配哪一張圖：故事裡哪一頁跟它最像（一樣的字越多越像，到處都有的字不算），就用那一頁的。S 後面寫了圖就照寫的"""
+    at, pages, num = '', [], {}
+    for p in d['pages']:
+        at = p.get('pic') or at                                             # 沒有圖的那一頁，算在前一張圖裡
+        for x in p['x']:
+            ws = {lemma(lang, norm(lang, w)) for w in x['t'].split() if re.search(r'\w', w)}
+            pages.append((at, ws))
+            for w in ws:
+                num[w] = num.get(w, 0) + 1
+    last = 0
+    for x in d['say']:
+        ws = {lemma(lang, norm(lang, w)) for w in x['t'].split() if re.search(r'\w', w)}
+        best = max(range(len(pages)), key=lambda i: (sum(1 / num[w] for w in ws & pages[i][1]) + (.12 if i >= last else 0), -i))      # 講的順序跟故事一樣，一樣像就選後面還沒講到的
+        last = best
+        x['pic'] = x.get('pic') or pages[best][0]
 
 
 def books(lang, ss):
@@ -399,9 +446,16 @@ def books(lang, ss):
         ls = [by[n] for n in range(b['from'], b['to'] + 1) if n in by]
         if ls:
             first = lambda s: next((p['pic'] for p in s['pages'] if p.get('pic')), '')
-            out.append({'title': {'t': b['title'], 'zh': b['zh'], **({'r': C.romaji(b['title'])} if lang == 'ja' else {})}, 'sub': b['sub'], 'pic': b['pic'],
+            out.append({'t': b['title'], 'zh': b['zh'], **({'r': C.romaji(b['title'])} if lang == 'ja' else {}), 'sub': b['sub'], 'pic': b['pic'], 'lvs': b['lvs'],
                         'list': [{'no': s['no'], 'lv': s['lv'], 'zh': s['title']['zh'], 'sum': s['sum'], 'pic': first(s)} for s in ls]})
     return out
+
+
+def art(lang=None):
+    """故事用到的插圖：{代號}"""
+    import json
+    bs = json.load(open(os.path.join(C.ROOT, 'content', 'stories.json'), encoding='utf-8'))
+    return {g['pic'].replace('-', '_') for l in ([lang] if lang else ['ja', 'en']) for d in load(l) for g in d['pages'] if g['pic']} | {b['pic'] for l in bs for b in bs[l]}
 
 
 # ---------- 這一話有幾個字、學過幾個 ----------
@@ -411,7 +465,8 @@ sat=sit stood=stand heard=hear held=hold wore=wear brought=bring bought=buy made
 sent=send met=meet kept=keep threw=throw fell=fall broke=break drove=drive drew=draw flew=fly grew=grow hid=hide hung=hang laid=lay lit=light rode=ride rose=rise shook=shake shut=shut woke=wake won=win
 better=good best=good worse=bad worst=bad men=man women=woman children=child feet=foot people=person me=i my=i mine=i us=we our=we him=he his=he her=she them=they their=they your=you its=it these=this those=that
 can't=can couldn't=can could=can don't=do doesn't=do didn't=do won't=will i'll=will i'm=i i've=i it's=it that's=that he's=he she's=she they're=they we're=we you're=you what's=what where's=where there's=there
-isn't=be aren't=be wasn't=be weren't=be let's=let here's=here how's=how who's=who"""
+isn't=be aren't=be wasn't=be weren't=be let's=let here's=here how's=how who's=who hers=she theirs=they ours=we yours=you does=do news=news yes=yes
+bigger=big smaller=small older=old younger=young faster=fast louder=loud harder=hard colder=cold longer=long later=late nicer=nice closer=close stronger=strong"""
 IRR = dict(x.split('=') for x in IRR.split())
 _lem = {}
 
@@ -434,7 +489,9 @@ def lemma(lang, w):
 def forms(w):
     """英文規則變化可能的原形"""
     out = [w]
-    for a, b in (('ies', 'y'), ('ied', 'y'), ('es', ''), ('s', ''), ('ed', ''), ('ed', 'e'), ('ing', ''), ('ing', 'e'), ('er', ''), ('er', 'e'), ("'s", '')):
+    if w in IRR:
+        return [w, IRR[w]]
+    for a, b in (('ies', 'y'), ('ied', 'y'), ('es', ''), ('s', ''), ('ed', ''), ('ed', 'e'), ('ing', ''), ('ing', 'e'), ("'s", '')):
         if w.endswith(a) and len(w) - len(a) >= 2:
             x = w[:-len(a)] + b
             out += [x] + ([x[:-1]] if not b and len(x) > 3 and x[-1] == x[-2] else [])

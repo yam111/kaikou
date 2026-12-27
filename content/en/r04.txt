@@ -68,7 +68,7 @@ Q 小琳上台以後，有什麼問題？ | 不知道什麼時候要打鈴鼓 | 
 T 喬在開玩笑 | 馬庫斯只說了一聲 Hi，喬卻說 That's a lot（好多喔），是故意講反話。很熟才這樣開玩笑，剛認識先不要。 | He doesn't talk a lot. | 他話不多。
 
 S My phone rings five times. | 我的電話響了五次。
-S I can't play the drums. | 我不會打鼓。
+S I can't play the drums. | 我不會打鼓。 | en-r04-1
 S But I have two hands. | 可是我有兩隻手。
 S The music starts. | 音樂開始了。
 S I don't know when! | 我不知道什麼時候打！
