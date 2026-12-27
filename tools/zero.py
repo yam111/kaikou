@@ -243,6 +243,24 @@ def sents(d):
                     yield x['who'], x
 
 
+def lit_roma(t):
+    """食[た]べ<ました> → tabe<mashita>：拼音上要亮的那一截"""
+    out = []
+    for w in t.split():
+        r = C.romaji(re.sub('[<>]', '', w))
+        m = re.match(r'(.*)<(.+)>([^<>]*)$', w)
+        if not m:
+            out.append(r)
+            continue
+        a, b = C.romaji(m.group(1)) if m.group(1) else '', C.romaji(m.group(2) + m.group(3)) if m.group(1) else r
+        at = len(r) - len(b)
+        if m.group(1) and r != a + b:                                      # 切開來念的跟整個念的不一樣（っ、長音）：整個詞都亮
+            a, b, at = '', r, 0
+        tail = re.search(r'[,.?!]*$', b).group(0)
+        out.append(r[:at] + '<' + b[:len(b) - len(tail)] + '>' + tail)
+    return ' '.join(out)
+
+
 def learn(lang, x, com, into):
     """教了一塊：整塊記下來，日文裡面的每個詞也記（いくら です か → いくら、です、か）"""
     into[key(lang, x['t'])] = x['zh']
@@ -301,19 +319,19 @@ def lint(lang, ds=None):
         if man and sum(s['k'] == 'pick' for s in d['steps']) < 2:
             E(0, '怎麼講才禮貌的課，至少要兩題 P')
         if gram:
-            old = {key(lang, x['t']) for o in ds if o['base'] == 100 for _, x in sents(o)}
+            old = {key(lang, x['t']) for o in ds if o['base'] == 100 or (gram and o['base'] == 500 and int(o['no']) < int(d['no'])) for _, x in sents(o)}
             ks = [s['k'] for s in d['steps'] if s['k'] != 'ok']
             if ks[0] != 'spot':
                 E(0, '文法的課，第一步要是「看出來」S')
             if ks.count('pick') < 2:
                 E(0, '文法的課，至少要兩題 P')
-            for k in ('src', 'term', 'after'):
+            for k in ('src', 'term'):
                 if not d.get(k):
                     E(0, '少了 @%s' % k)
             for s in d['steps']:
                 for x in s['items'] if s['k'] == 'spot' else ():
                     if key(lang, x['t']) not in old:
-                        E(x['ln'], '「看出來」要用基礎 20 課學過的句子，這句沒學過：%s' % x['t'])
+                        E(x['ln'], '「看出來」要用基礎 20 課、前面文法課學過的句子，這句沒學過：%s' % x['t'])
         if d.get('src') and not re.search(r' \| https://\S+$', d['src']):
             E(0, '@src 要寫成「說明 | https://網址」')
         before = (taught, gloss)
@@ -501,6 +519,8 @@ def pack(lang, au, pics):
             elif k == 'spot':
                 for x in s['items']:
                     full(x, (a, b))
+                    if lang == 'ja':
+                        x['hr'] = lit_roma(x['hi'])
                 strip(s)
             elif k == 'change':                                            # 錯的只給看，不給聲音
                 for x in s['items']:
@@ -542,7 +562,7 @@ def pack(lang, au, pics):
             strip(s, 'k')
         pics.add(d['pic'])
         src = [x.strip() for x in d['src'].split(' | ')] if d.get('src') else None
-        out.append({'no': d['base'] + int(d['no']), **({'src': src} if src else {}), **({'term': d['term'], 'after': int(d['after'])} if d.get('term') else {}), 'title': d['title'], 'pic': d['pic'], 'can': d['can'], 'who': d['who'], 'steps': steps, 'more': d['more'], 'wx': {key(lang, k): z for k, z in d['xword'].items()}, 'word': {**{k: v for k, v in words.items() if v}, **own}})
+        out.append({'no': d['base'] + int(d['no']), **({'src': src} if src else {}), **({'term': d['term'], 'after': int(d.get('after') or 20)} if d.get('term') else {}), 'title': d['title'], 'pic': d['pic'], 'can': d['can'], 'who': d['who'], 'steps': steps, 'more': d['more'], 'wx': {key(lang, k): z for k, z in d['xword'].items()}, 'word': {**{k: v for k, v in words.items() if v}, **own}})
     return out
 
 

@@ -1,6 +1,5 @@
 @no 1
 @title は：先說在講什麼
-@after 19
 @term 助詞「は」
 @pic puzzle-piece
 @can 我明天放假。星期六要上班。

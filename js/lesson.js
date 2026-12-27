@@ -453,9 +453,8 @@ const DO = {
 
   // 看出來（文法）：學過的句子排在一起，要看的地方亮著。先自己想，按了才看答案
   async spot(box, s, c) {
-    const ja = L() === 'ja', lit = (w, h) => (w[0] === '<' ? `<mark>${h}</mark>` : h);
-    const fo = x => (ja ? x.hi.split(/\s+/).map(w => lit(w, rubyHtml(w.replace(/[<>]/g, '')))).join('') : esc(x.hi).replace(/&lt;(.+?)&gt;/g, '<mark>$1</mark>'));
-    const ro = x => { const at = x.hi.split(/\s+/); return x.r ? `<span class="ro">${x.r.split(' ').map((w, i) => lit(at[i] || '', esc(w))).join(' ')}</span>` : ''; };
+    const lit = (t, html) => t.split(/(<[^>]+>)/).map(p => (p[0] === '<' ? `<mark>${html(p.slice(1, -1))}</mark>` : html(p))).join('');
+    const fo = x => (L() === 'ja' ? x.hi.split(/\s+/).map(w => lit(w, rubyHtml)).join('') : lit(x.hi, esc)), ro = x => (x.hr ? `<span class="ro">${lit(x.hr, esc)}</span>` : '');
     const d = scr(box, '先看一看', `${para('ask', s.title)}<div class="rows">${s.items.map(x => `<div class="it hl"><span class="ln" data-lang="${L()}"><span class="fo" lang="${L()}">${fo(x)}</span>${ro(x)}<span class="zh">${esc(x.zh)}</span></span>${btns(x)}</div>`).join('')}</div>`, next('看答案', 'see'), 'list spot');
     if (await choose(d) === null) return null;
     $('.rows', d).insertAdjacentHTML('beforebegin', `<div class="got">${para('say', s.text)}</div>`);

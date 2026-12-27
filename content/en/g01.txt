@@ -1,13 +1,12 @@
 @no 1
 @title am、is、are 不能省
-@after 15
 @term be 動詞
 @pic puzzle-piece
 @can 我好累。她人很好。我不餓。
 @win 成功！跟新同事聊起來了
 @who 同事 Mia
 @voice us-f
-@src 英國文化協會 LearnEnglish：Present simple of 'to be' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-to-be
+@src 英國文化協會 LearnEnglish：Present simple: 'to be' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be
 
 S 這幾句你都學過。中文沒有、英文有的，是哪一小塊？ | 'm 就是 am，'s 就是 is。中文說「真的很好吃」，沒有這個字；英文一定要有，不然句子是斷的。 | I<'m> from Taiwan.=我從台灣來。; It<'s> really good.=真的很好吃。; It<'s> cold.=好冷。
 T 看你在講誰 | 講自己用 am。講一個人、一樣東西，用 is。講「你」，還有兩個以上，用 are。平常講話會跟前面的字黏在一起。
