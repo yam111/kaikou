@@ -174,7 +174,7 @@ def main():
             out['kk'] = json.load(open(kk, encoding='utf-8'))
         json.dump(out, open(os.path.join(C.ROOT, 'data', lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         n = sum(len(k['s']) for l in ds.values() for d in l for k in d['say'])
-        print('%s：從零開始 %d 課、怎麼講才禮貌 %d 課、場合 %d 個、句型句 %d、檔案 %.0f KB' % (lang, len(zs), len(ms), sum(map(len, ds.values())), n, os.path.getsize(os.path.join(C.ROOT, 'data', lang + '.json')) / 1024))
+        print('%s：從零開始 %d 課、怎麼講才禮貌 %d 課、文法 %d 課、場合 %d 個、句型句 %d、檔案 %.0f KB' % (lang, len(zs), sum(m['no'] < 500 for m in ms), sum(m['no'] >= 500 for m in ms), sum(map(len, ds.values())), n, os.path.getsize(os.path.join(C.ROOT, 'data', lang + '.json')) / 1024))
     pics.main(names)
     json.dump(voices, open(os.path.join(C.ROOT, 'tools', 'voice_list.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('需要的聲音 %d 個' % len(voices))
