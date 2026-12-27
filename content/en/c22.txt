@@ -43,7 +43,7 @@ L Just give me a shout if you need anything. | 需要什麼，叫我一聲就好
 [講清楚]
 O 主人帶你看完房子，想知道你這幾天的安排。你晚上十一點左右才回來，會很小聲，不吵醒別人。你早上想用廚房，出門以前會全部收拾乾淨。星期天早上六點就要走，你想知道鑰匙放哪裡好。把這些講給她聽。
 N So, that's the whole house. Any questions? | 整間房子就是這樣了，有什麼想問的嗎？ | -
-P Do you mind if I come back around eleven? | 我十一點左右回來，可以嗎？ | 晚上十一點左右才回來，可以嗎 | eleven/11 | ~T2951752
+P Do you mind if I come back around eleven? | 我十一點左右回來，可以嗎？ | 十一點左右才回來，可以嗎 | eleven/11 | ~T2951752
 ? Will you be out late? | 你會很晚回來嗎？
 P I'll be quiet, so I won't wake anyone up. | 我會很小聲，不會吵醒別人。 | 會很小聲，不吵醒別人 | quiet/wake | ~T2549714
 ? What if the other guests are asleep? | 別的客人在睡的話呢？
@@ -51,7 +51,7 @@ P Do you mind if I use the kitchen in the morning? | 我早上用一下廚房，
 ? What about breakfast? | 那早餐呢？
 P Before I go out, I'll clean everything up. | 出門以前，我會全部收拾乾淨。 | 出門以前，會收拾乾淨 | clean/wash | ~T11842201
 ? What about the dishes? | 那碗盤呢？
-P I'm leaving at six on Sunday morning. Where should I put the key? | 我星期天早上六點走，鑰匙要放哪裡？ | 星期天早上六點走，鑰匙放哪裡 | key/sunday | -
+P I'm leaving at six on Sunday morning. Where should I put the key? | 我星期天早上六點走，鑰匙要放哪裡？ | 星期天六點走，鑰匙放哪裡 | key/sunday | -
 ? When are you leaving? | 你什麼時候走？
 Z No worries. Just leave the key in the mailbox. | 沒問題，鑰匙放在信箱裡就好。
 

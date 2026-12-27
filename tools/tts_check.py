@@ -102,7 +102,8 @@ def ear():
     import torch
     from transformers import HubertForCTC
     voc = {v: k for k, v in json.load(open(MODEL + '/vocab.json')).items()}
-    m = HubertForCTC.from_pretrained(MODEL).cuda().eval()
+    dev = 'cpu' if os.environ.get('KK_CPU') else 'cuda'                    # KK_CPU=1：顯示卡有別人在用，改用處理器
+    m = HubertForCTC.from_pretrained(MODEL).to(dev).eval()
     rng = np.random.default_rng(0)
 
     def dec(y, n, pad):
@@ -110,7 +111,7 @@ def ear():
         z = np.concatenate([np.zeros(pad), y * (.05 / max(1e-6, np.sqrt((y ** 2).mean()))), np.zeros(pad)])
         z += rng.standard_normal(len(z)) * n
         with torch.inference_mode():
-            ids = m(torch.from_numpy(z.astype(np.float32)).cuda()[None]).logits[0].argmax(-1).tolist()
+            ids = m(torch.from_numpy(z.astype(np.float32)).to(dev)[None]).logits[0].argmax(-1).tolist()
         return [voc[k] for j, k in enumerate(ids) if k > 3 and (j == 0 or ids[j - 1] != k)]
 
     def listen(y, r):
@@ -132,7 +133,8 @@ def ja():
     with ThreadPoolExecutor(8) as ex:
         for i, (h, y) in enumerate(zip(todo, ex.map(lambda h: wav(path(h)), todo))):
             done[h] = listen(y, V[h]['r'])[1]
-            if i % 500 == 499:
+            if i % 100 == 99:
+                save('ja', done)                                       # 中途被停掉，下次從這裡接
                 print(i + 1, flush=True)
     save('ja', done)
     show('ja', 1)
@@ -225,14 +227,15 @@ def en():
     os.add_dll_directory(lib)
     os.environ['PATH'] = lib + os.pathsep + os.environ['PATH']
     from faster_whisper import WhisperModel
-    m = WhisperModel('medium', device='cuda', compute_type='int8_float16')
+    # KK_CPU=1：顯示卡有別人在用，改用處理器慢慢聽
+    m = WhisperModel('medium', device='cpu', compute_type='int8', cpu_threads=5) if os.environ.get('KK_CPU') else WhisperModel('medium', device='cuda', compute_type='int8_float16')
     done = load('en')
     todo = [h for h, x in V.items() if x['lang'] == 'en' and h not in done]
     print('要聽 %d 個' % len(todo), flush=True)
     for i, h in enumerate(todo):
         seg, _ = m.transcribe(path(h), language='en', beam_size=5, condition_on_previous_text=False)
         done[h] = ' '.join(s.text.strip() for s in seg)
-        if i % 200 == 199:
+        if i % 100 == 99:
             print(i + 1, len(todo), flush=True)
             save('en', done)
     save('en', done)

@@ -122,7 +122,10 @@ def hear():
     miss = m.load_state_dict(sd, strict=False)
     print('沒對上的', miss.missing_keys[:5], miss.unexpected_keys[:5], flush=True)
     del sd
-    m = m.half().cuda().eval()
+    cpu = os.environ.get('KK_CPU')                                         # 顯示卡有別人在用，改用處理器慢慢聽
+    if cpu:
+        torch.set_num_threads(5)
+    m = m.float().eval() if cpu else m.half().cuda().eval()
     done = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     todo = [h for h in E if h not in done]
     print('要聽 %d 個' % len(todo), flush=True)
@@ -135,7 +138,8 @@ def hear():
         z = np.concatenate([np.zeros(pad, np.float32), y, np.zeros(pad, np.float32)])
         z = (z - z.mean()) / (z.std() + 1e-7)
         with torch.inference_mode():
-            ids = m(torch.from_numpy(z).half().cuda()[None]).logits[0].float().argmax(-1).tolist()
+            t = torch.from_numpy(z)[None]
+            ids = m(t if cpu else t.half().cuda()).logits[0].float().argmax(-1).tolist()
         return ' '.join(voc[k] for j, k in enumerate(ids) if k > 3 and (j == 0 or ids[j - 1] != k))
     with ThreadPoolExecutor(6) as ex:
         for i, (h, y) in enumerate(zip(todo, ex.map(wav, todo))):
@@ -143,7 +147,7 @@ def hear():
             if best(E[h]['text'], flat(a[0].split()))[0] > 0:                 # 第一次就對的不用再聽
                 a += [dec(y, 12000), dec(y, 0)]
             done[h] = list(dict.fromkeys(a))
-            if i % 1000 == 999:
+            if i % 200 == 199:
                 print(i + 1, flush=True)
                 json.dump(done, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     json.dump(done, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

@@ -181,7 +181,7 @@ def tells(lang, part):
             until(p, '(%s)||(%s)' % (IDLE, END), '有結果', 30000)
             got = p.evaluate("document.querySelectorAll('.tellbox .bub.me').length")
             pts = p.evaluate("[...document.querySelectorAll('.tellbox .bub.me')].map(b=>b.querySelector('.mn b')?.textContent||'-').join(' ')")
-            log = p.evaluate("(x=>[x.alts,x.fit])(JSON.parse(localStorage.KKEAR||'[{}]')[0])")
+            log = p.evaluate("(x=>[x.alts,x.fit,x.info])(JSON.parse(localStorage.KKEAR||'[{}]')[0])")
             ok = got == n
             bad += not ok
             late.append(ms)
