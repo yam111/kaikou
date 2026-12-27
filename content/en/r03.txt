@@ -1,0 +1,70 @@
+@no 3
+@title I Have Monday
+@zh 星期一在我這裡
+@sum 電話裡的人說「星期一在我這裡」。可是今天是星期四。
+@lv 1
+@voice us-f
+@cast the woman=us-f2; Rose=us-of
+
+B Monday | 星期一 |
+B Thursday | 星期四 |
+B your cat | 你的貓 |
+B her place | 她家 | 跟朋友講「我家」常說 my place。
+B a big bag | 一個大袋子 |
+
+P en-r03-1
+- It's Thursday morning. | 星期四早上。
+- My phone rings. It's a woman. | 我的電話響了。是一個女人。
+> the woman | "I have Monday." | 「星期一在我這裡。」
+- "Sorry," I say. "Today is Thursday." | 「不好意思，」我說，「今天是星期四。」
+> the woman | "No. I have MONDAY." | 「不是。星期一，在我這裡。」
+- "...OK. I have Thursday." | 「……好。我這裡是星期四。」
+
+P en-r03-2
+> the woman | "Your CAT, Danny! Monday is your cat!" | 「你的貓啊，丹尼！星期一是你的貓！」
+- "I don't have a cat," I say. | 「我沒有貓，」我說。
+> the woman | "You do now. Can you come today?" | 「你現在有了。你今天可以過來嗎？」
+
+P en-r03-3
+- I go to her place. | 我去了她家。
+- It's on the third floor. There's no elevator. | 在三樓，沒有電梯。
+- She opens the door. | 她開了門。
+> the woman | "You're not Danny." | 「你不是丹尼。」
+- "No!" I say. "Thank you! I'm not Danny!" | 「不是！」我說，「謝謝你！我不是丹尼！」
+- I'm so happy. | 我好開心。
+
+P en-r03-4
+> the woman | "Danny said, 'Can you take my cat? Just one week.'" | 「丹尼說：『可以幫我顧貓嗎？一個星期就好。』」
+> the woman | "That was in June." | 「那是六月的事。」
+- It's November now. | 現在是十一月。
+- "Where is Danny?" I ask. | 「丹尼在哪裡？」我問。
+> the woman | "In New York! He plays music there." | 「在紐約啊！他在那裡玩音樂。」
+
+P en-r03-5
+- She gives me a big bag. | 她給我一個大袋子。
+- The bag says, "Meow." | 袋子說：「喵。」
+> the woman | "Bye, Monday! Have fun!" | 「再見，星期一！好好玩！」
+- She closes the door. | 她把門關上了。
+- "Excuse me!" I say. "I'm not Danny!" | 「不好意思！」我說，「我不是丹尼！」
+
+P en-r03-6
+- Monday is big. Monday is orange. | 星期一很大隻，是橘色的。
+- He looks at my bed. | 牠看著我的床。
+- Now it's his bed. | 現在是牠的床了。
+- At eight o'clock, my phone rings. | 八點，我的電話響了。
+> Rose | "Danny! Did you eat?" | 「丹尼！你吃了沒？」
+- "Yes," I say. | 「吃了，」我說。
+- "Meow," Monday says. | 「喵，」星期一說。
+> Rose | "Good! And Monday ate, too!" | 「很好！星期一也吃了！」
+
+Q 「I have Monday」是什麼意思？ | 丹尼的貓在她那裡 | 她星期一有空 | 今天是星期一 | 2-1
+Q 小琳聽到「你不是丹尼」，為什麼那麼開心？ | 終於有人知道她不是丹尼 | 因為不用爬樓梯了 | 因為她喜歡貓 | 3-4
+Q 丹尼把貓寄放了多久？ | 說一個星期，結果好幾個月 | 一天 | 剛好一個星期 | 4-2
+Q 丹尼現在在哪裡？ | 她說他在紐約 | 在披薩店 | 在小琳家 | 4-5
+
+T 請人幫忙，用 Could you | 丹尼說 Can you take my cat?，對很熟的人可以。對不熟的人，換成 Could you 比較客氣。 | Could you take my cat? Just one week. | 可以請你幫我顧貓嗎？一個星期就好。
+
+S She has Danny's cat. | 她那裡有丹尼的貓。
+S I go to her place. | 我去了她家。
+S She gives me a big bag. | 她給我一個大袋子。
+S Now I have a cat. | 現在我有一隻貓了。

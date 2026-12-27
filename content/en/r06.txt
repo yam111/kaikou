@@ -1,0 +1,92 @@
+@no 6
+@title Eight O'Clock
+@zh 八點
+@sum 每天晚上八點，電話一定會響。可是有一天，沒有響。
+@lv 2
+@voice us-f
+@cast Rose=us-of
+
+B every night | 每天晚上 |
+B her neighbor | 她的鄰居 |
+B a church | 教堂 |
+B soup | 湯 |
+B broken | 壞掉的 |
+
+P en-r06-1
+- Rose calls me every night at eight. | 蘿絲每天晚上八點打電話給我。
+- She always asks the same thing. "Did you eat?" | 她每次都問同樣的話：「你吃了沒？」
+- I always say yes, and I tell her what I ate. | 我每次都說吃了，然後告訴她我吃了什麼。
+- Sometimes it's only toast, so I say, "Toast with vegetables." | 有時候只有吐司，所以我就說：「吐司加蔬菜。」
+- She tells me about her neighbor, her church, and her bad knee. | 她會跟我說鄰居、教堂，還有她不舒服的膝蓋。
+- I don't understand every word, but I like her voice. | 我不是每個字都聽得懂，可是我喜歡她的聲音。
+- I still say, "I'm not Danny." She still says, "Good, good." | 我還是會說「我不是丹尼」，她還是會說「很好，很好」。
+
+P en-r06-2
+- It's Tuesday. It's eight o'clock. | 星期二，八點了。
+- I'm ready. I ate soup tonight. Real soup! | 我準備好了。我今天喝了湯，真的湯喔！
+- But the phone doesn't ring. | 可是電話沒響。
+- Eight oh five. Eight ten. | 八點五分。八點十分。
+- I look at my phone. It's working. | 我看看手機，沒有壞。
+- I call her, but no one picks up. | 我打給她，可是沒有人接。
+- Monday sits next to the phone. He's waiting, too. | 星期一坐在電話旁邊，牠也在等。
+- "Rose," I say to the phone. "Did YOU eat?" | 「蘿絲，」我對著電話說，「那你吃了沒？」
+
+P -
+- I don't know her address, but I know some things. | 我不知道她的地址，可是我知道一些事。
+- She lives next to a church, because I can hear the bell. | 她住在教堂旁邊，因為我聽得到鐘聲。
+- Her neighbor has a small dog. Its name is Mr. President. | 她鄰居有一隻小狗，名字叫總統先生。
+- There are two churches near the river, so I go to both. | 河邊有兩間教堂，所以我兩間都去。
+- At the first church, it's very quiet. | 第一間教堂，非常安靜。
+- At the second church, I shout, "Mr. President!" | 到了第二間，我大喊：「總統先生！」
+- A small dog comes out and looks at me. | 一隻小狗跑出來，看著我。
+- "Thank you, sir," I say. | 「謝謝您，先生，」我說。
+
+P en-r06-3
+- There's a light in the house next door. | 隔壁的房子裡有燈光。
+- I knock on the door. I'm scared. | 我敲了門。我好怕。
+- An old woman opens it. She's small, and she's wearing two sweaters. | 一位老太太開了門。她個子小小的，穿著兩件毛衣。
+- I don't know what to say. | 我不知道該說什麼。
+- So I say, "Did you eat?" | 所以我說：「你吃了沒？」
+- She looks at me for a long time. Then she laughs. | 她看了我好久，然後笑了。
+> Rose | "My phone is broken, honey. Come in. It's cold!" | 「我的電話壞了，親愛的。進來吧，外面好冷！」
+
+P -
+- Her kitchen is warm. There are pictures of a boy on every wall. | 她的廚房很溫暖，每一面牆上都有一個男孩的照片。
+- The boy with a cake. The boy with a cat. The boy with six pots and two spoons. | 男孩跟蛋糕、男孩跟貓、男孩跟六個鍋子和兩支湯匙。
+- She gives me some soup. It's better than my soup. | 她給我一碗湯，比我煮的好喝。
+- I have to say it now. | 我現在一定要說了。
+- "Rose, I'm sorry. I'm not Danny." | 「蘿絲，對不起。我不是丹尼。」
+- She gives me more soup. | 她又給我加湯。
+> Rose | "I know, honey." | 「我知道啊，親愛的。」
+- "You... know?" | 「你……知道？」
+> Rose | "Danny never says thank you." | 「丹尼從來不說謝謝。」
+
+P en-r06-4
+- "When did you know?" I ask. | 「你什麼時候知道的？」我問。
+> Rose | "The second night. You said, 'I ate vegetables.'" | 「第二天晚上。你說你吃了蔬菜。」
+- "But... you can't hear very well." | 「可是……你不是聽不太清楚嗎？」
+> Rose | "I hear what I want to hear." | 「我想聽的，就聽得到。」
+- "Then why do you call me every night?" | 「那你為什麼每天晚上都打給我？」
+- She looks at the boy on the wall. | 她看著牆上的男孩。
+> Rose | "I called Danny for five months. He never picked up." | 「我打給丹尼打了五個月，他都沒接。」
+> Rose | "You always pick up." | 「你每次都接。」
+
+P -
+- I eat three bowls of soup. I can't stop. | 我喝了三碗湯，停不下來。
+- At the door, she gives me a warm hat. It's Danny's. | 在門口，她給我一頂暖和的帽子。是丹尼的。
+> Rose | "When you see Danny, tell him to eat." | 「你看到丹尼的時候，叫他要吃飯。」
+- "But I don't know Danny." | 「可是我不認識丹尼。」
+> Rose | "You have his number, honey." | 「你有他的號碼啊，親愛的。」
+
+q Why is Lin worried on Tuesday? | 星期二，小琳為什麼擔心？ | Rose doesn't call at eight=蘿絲八點沒有打來 | Her soup is bad=她的湯很難喝 | Monday is sick=星期一生病了 | 2-3
+q How does Lin find the house? | 小琳怎麼找到房子的？ | She calls the neighbor's dog=她叫了鄰居的狗的名字 | She asks Danny=她問丹尼 | She looks at a map=她看地圖 | 3-6
+q When did Rose know that Lin isn't Danny? | 蘿絲什麼時候知道小琳不是丹尼？ | The second night=第二天晚上 | Tonight=今天晚上 | Five months ago=五個月前 | 6-2
+q Why does Rose call Lin every night? | 蘿絲為什麼每天晚上打給小琳？ | Because Lin always picks up=因為小琳每次都會接 | Because she wants pizza=因為她想吃披薩 | Because her phone is broken=因為她的電話壞了 | 6-8
+
+T honey 不是每個人都能叫 | 蘿絲年紀大，叫晚輩 honey 很親切。你不要這樣叫同事或陌生人，對方會覺得不被尊重。叫不認識的人，用 Excuse me。 | Excuse me, is this your dog? | 不好意思，這是你的狗嗎？
+
+S Rose calls me every night at eight. | 蘿絲每天晚上八點打給我。
+S But on Tuesday, the phone doesn't ring. | 可是星期二，電話沒有響。
+S I go to her house, and she gives me soup. | 我去她家，她給我喝湯。
+S She knows I'm not Danny. | 她知道我不是丹尼。
+S She calls me because I always pick up. | 她打給我，是因為我每次都接。

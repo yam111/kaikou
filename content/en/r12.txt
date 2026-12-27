@@ -1,0 +1,95 @@
+@no 12
+@title Is This Lin?
+@zh 請問是小琳嗎？
+@sum 我把號碼還給丹尼，可是他不收。
+@lv 3
+@voice us-f
+@cast Danny=us-m; Rose=us-of; Mom=us-f2; a young woman=us-f2
+
+B I'm giving it back | 我要還給你 |
+B Keep it | 留著吧、你拿著就好 |
+B afraid | 害怕 | 跟 scared 差不多。
+B I counted | 我數了數 |
+B Take your time | 慢慢來、不用急 |
+
+P en-r12-1
+- On Monday, I took Monday back to Danny. | 星期一，我把「星期一」帶回去還給丹尼。
+- The first one is a day. The second one is a cat. English is hard. | 第一個是日子，第二個是貓。英文好難。
+- Danny lived in his old room again, at Rose's house. | 丹尼又住回他以前的房間，在蘿絲家。
+- Monday came out of the bag and looked at Danny's bed. | 星期一從袋子裡出來，看著丹尼的床。
+- Now it was his bed. | 現在是牠的床了。
+- He didn't say goodbye to me. He's a cat. | 牠沒有跟我說再見。貓就是這樣。
+- He only ate my food and slept on my face, I told myself. | 我跟自己說：牠也只是吃我的東西、睡在我臉上而已。
+- I looked at the bag for a long time. | 我看著那個袋子，看了很久。
+
+P -
+- "There's one more thing," I said, and I took out my phone. | 「還有一件事，」我說，然後拿出手機。
+- "This is your number. I'm giving it back." | 「這是你的號碼，我要還給你。」
+- "Everyone you know is in it. Your grandma, Jo, Marcus, the pizza man, and the library." | 「你認識的人都在裡面：你奶奶、喬、馬庫斯、披薩店老闆，還有圖書館。」
+- Danny looked at the phone, but he didn't take it. | 丹尼看著手機，可是沒有拿。
+> Danny | "When I had this number, I was afraid of it. Every time it rang, I was afraid." | 「我用這個號碼的時候很怕它。每次一響，我就怕。」
+- "I was afraid, too!" I said. "My English was terrible!" | 「我也怕啊！」我說，「我那時候英文超爛的！」
+> Danny | "But you picked up." | 「可是你接了。」
+
+P en-r12-2
+- He pushed the phone back to me. | 他把手機推回來給我。
+> Danny | "Keep it. Everyone YOU know is in it, too." | 「留著吧。你認識的人，也都在裡面。」
+- I opened my mouth, and then I closed it. | 我張開嘴，又閉上。
+- That night, I counted. | 那天晚上，我數了數。
+- In November, there was only one name in my phone. It was Mom. | 十一月的時候，我手機裡只有一個名字：媽媽。
+- Now there were fourteen. | 現在有十四個。
+- One of them was a dog. Rose's neighbor gave me his number, for Mr. President. | 其中一個是狗。蘿絲的鄰居把電話給了我，說是總統先生的。
+
+P -
+- So I kept the number, and Danny got a new one. | 所以號碼我留下了，丹尼換了一個新的。
+- It was almost the same as mine. Only the last number was different. | 新號碼跟我的幾乎一樣，只差最後一個數字。
+- He thought it was funny. | 他覺得這樣很好玩。
+- It was not funny. | 一點都不好玩。
+- Now people called me for Danny, and people called Danny for me. | 現在要找丹尼的人打給我，要找我的人打給丹尼。
+- But the band was happy. Danny was on the drums, and I was on the tambourine. | 不過樂團很開心。丹尼打鼓，我打鈴鼓。
+- Last Saturday, nineteen people came. | 上個星期六，來了十九個人。
+
+P en-r12-3
+- At eight o'clock, my phone still rings. | 到了八點，我的電話還是會響。
+> Rose | "Danny is here. He's eating. I'm not worried about him. Did YOU eat?" | 「丹尼在這裡，他在吃飯，我不擔心他。你吃了沒？」
+- After that, I call my mom. It's nine in the morning in Taiwan. | 講完之後，我打給我媽。台灣那時候是早上九點。
+- She always asks me the same thing, too. | 她每次也都問同樣的話。
+> Mom | "Did you eat?" | 「你吃了沒？」
+- "Yes," I say. "I ate vegetables." | 「吃了，」我說，「我吃了蔬菜。」
+> Mom | "Vegetables? You?" | 「蔬菜？你？」
+> Mom | "...Are you OK?" | 「……你還好嗎？」
+
+P en-r12-4
+- One night in March, the phone rang, and I didn't know the number. | 三月的一個晚上，電話響了，是我不認識的號碼。
+- "Hello?" I said. | 「喂？」我說。
+- It was a young woman. She spoke slowly, and very carefully. | 是一個年輕的女生。她說得很慢，很小心。
+> a young woman | "Hi. I'm sorry. My English is not very good." | 「你好，不好意思，我的英文不太好。」
+- "That's OK," I said. "Take your time." | 「沒關係，」我說，「慢慢來。」
+> a young woman | "I'm new here. I saw a paper at the library." | 「我剛來這裡。我在圖書館看到一張紙。」
+> a young woman | "It says, 'Do you want to practice English? Call this number.'" | 「上面寫：『想練習英文嗎？請打這個號碼。』」
+- I put that paper there last week. I printed it at work. | 那張紙是我上個星期貼的，在上班的地方印的。
+- Then she asked me something. | 然後，她問了我一句話。
+
+P en-r12-5
+> a young woman | "Is this Lin?" | 「請問是小琳嗎？」
+- No one ever asked me that before. | 以前從來沒有人這樣問過我。
+- Everyone who called this number wanted Danny. | 打這個號碼的人，每一個都是要找丹尼。
+- I sat down on my bed. It was my bed again. | 我在床上坐下來。這張床，又是我的了。
+- "Yes," I said. "This is Lin." | 「是，」我說，「我就是小琳。」
+- I could hear a bus on her street, and I could hear that she was cold. | 我聽到她那邊有公車的聲音，也聽得出來她很冷。
+- I knew what to say. | 我知道要說什麼。
+- "Did you eat?" | 「你吃了沒？」
+
+q Why is the first sentence hard to understand? | 第一句為什麼很難懂？ | Monday is a day, and it's also the cat's name=Monday 是星期一，也是貓的名字 | Lin's English is bad=小琳的英文不好 | Danny isn't home=丹尼不在家 | 1-2
+q Why did Danny say, "Keep it"? | 丹尼為什麼說「留著吧」？ | Because Lin's friends are in that phone, too=因為小琳的朋友也都在裡面 | Because the phone is old=因為手機很舊 | Because he doesn't like phones=因為他不喜歡手機 | 3-2
+q Why does Lin's mom say, "Are you OK?" | 小琳的媽媽為什麼說「你還好嗎」？ | Lin doesn't usually eat vegetables=小琳平常不吃蔬菜 | Lin is crying=小琳在哭 | It's nine in the morning=因為是早上九點 | 5-6
+q How did the young woman get Lin's number? | 那個女生怎麼會有小琳的號碼？ | From a paper at the library=從圖書館貼的一張紙 | From Danny=丹尼給的 | From a pizza box=披薩盒上寫的 | 6-6
+q What is different about the last call? | 最後這通電話，跟以前有什麼不一樣？ | The caller wants Lin, not Danny=打來的人要找的是小琳，不是丹尼 | It comes at eight o'clock=是八點打來的 | No one says anything=沒有人說話 | 7-3
+
+T 電話裡的「我就是」 | 對方問 Is this Lin?，是問「請問是小琳嗎」。你回答 This is Lin，就是「我就是」。 | Yes, this is Lin. | 對，我就是小琳。
+
+S I wanted to give the number back to Danny. | 我想把號碼還給丹尼。
+S But he said, "Keep it." | 可是他說：「留著吧。」
+S Rose still calls me at eight. | 蘿絲還是八點打給我。
+S One night, a young woman called and asked, "Is this Lin?" | 有一天晚上，一個女生打來問：「請問是小琳嗎？」
+S I asked her, "Did you eat?" | 我問她：「你吃了沒？」

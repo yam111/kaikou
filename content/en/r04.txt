@@ -1,0 +1,74 @@
+@no 4
+@title We Start at Nine
+@zh 我們九點開始
+@sum 樂團九點要上台，他們少一個人。你有兩隻手嗎？
+@lv 1
+@voice us-f
+@cast Jo=us-f2; Marcus=us-m2
+
+B the drums | 鼓 |
+B Can you play the drums? | 你會打鼓嗎？ |
+B two hands | 兩隻手 |
+B late | 遲到、晚了 |
+B the music starts | 音樂開始了 |
+
+P en-r04-1
+- It's Saturday night. | 星期六晚上。
+- My phone rings five times. | 我的電話響了五次。
+> Jo | "DANNY! Where are you?" | 「丹尼！你在哪裡？」
+- There's a lot of noise. I can't hear her. | 那邊好吵，我聽不清楚她說什麼。
+- "I'M NOT DANNY!" I say. | 「我不是丹尼！」我說。
+
+P en-r04-2
+> Jo | "OK, Not Danny. Can you play the drums?" | 「好，『不是丹尼』。你會打鼓嗎？」
+- "No." | 「不會。」
+> Jo | "Do you have two hands?" | 「你有兩隻手嗎？」
+- I look at my hands. | 我看了看我的手。
+- "...Yes." | 「……有。」
+> Jo | "Great! We start at nine. The Blue Door, on Main Street." | 「太好了！我們九點開始。『藍門』，在緬因街上。」
+
+P en-r04-3
+- It's eight thirty now. | 現在八點半。
+- I don't know them. | 我不認識他們。
+- I can't play the drums. | 我不會打鼓。
+- I want to stay home. | 我想待在家裡。
+- Monday looks at me. | 星期一看著我。
+- Then he looks at the door. | 然後牠看著門。
+- "OK, OK," I say. | 「好啦，好啦，」我說。
+
+P en-r04-4
+- The Blue Door is small and loud. | 「藍門」很小，很吵。
+- There's a woman with a guitar. | 有一個拿著吉他的女人。
+- "Hi," I say. "I'm not Danny." | 「嗨，」我說，「我不是丹尼。」
+> Jo | "I know. Danny is always late." | 「我知道。丹尼每次都遲到。」
+> Jo | "I'm Jo. This is Marcus. He doesn't talk a lot." | 「我是喬。這是馬庫斯，他話不多。」
+> Marcus | "Hi." | 「嗨。」
+> Jo | "Wow. That's a lot, Marcus." | 「哇。馬庫斯，你今天話很多耶。」
+
+P en-r04-5
+- Jo gives me something. It's small and round. | 喬給我一個東西，小小的、圓圓的。
+- "What is this?" I ask. | 「這是什麼？」我問。
+> Jo | "It's a tambourine. Hit it with your hand." | 「鈴鼓。用手打它。」
+- "When?" | 「什麼時候打？」
+> Jo | "You'll know." | 「到時候你就知道了。」
+
+P en-r04-6
+- It's nine o'clock. | 九點了。
+- The lights are hot. | 燈光很熱。
+- Eleven people look at me. | 十一個人看著我。
+- The music starts. | 音樂開始了。
+- I don't know. | 我不知道。
+- I don't know when! | 我不知道什麼時候打！
+
+Q 喬為什麼打電話來？ | 樂團要上台，少一個人 | 想買鼓 | 想找她的貓 | 2-6
+Q 喬問小琳有沒有什麼？ | 兩隻手 | 一把吉他 | 一台車 | 2-3
+Q 喬說「馬庫斯，你今天話很多」，為什麼好笑？ | 他只說了一聲「嗨」 | 他一直講不停 | 他根本不在那裡 | 4-6
+Q 小琳上台以後，有什麼問題？ | 不知道什麼時候要打鈴鼓 | 忘了帶鈴鼓 | 一個客人都沒有 | 6-6
+
+T 喬在開玩笑 | 馬庫斯只說了一聲 Hi，喬卻說 That's a lot（好多喔），是故意講反話。很熟才這樣開玩笑，剛認識先不要。 | He doesn't talk a lot. | 他話不多。
+
+S My phone rings five times. | 我的電話響了五次。
+S I can't play the drums. | 我不會打鼓。
+S But I have two hands. | 可是我有兩隻手。
+S The music starts. | 音樂開始了。
+S I don't know when! | 我不知道什麼時候打！

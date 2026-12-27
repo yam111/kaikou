@@ -1,0 +1,96 @@
+@no 7
+@title You Have Until Friday
+@zh 給你到星期五
+@sum 電話裡的男人聲音很可怕。他說：「你拿了我們的東西。」
+@lv 2
+@voice us-f
+@cast the man=us-om; Jo=us-f2; Marcus=us-m2
+
+B until Friday | 到星期五為止 |
+B he hangs up | 他掛電話 |
+B scared | 害怕 |
+B a library | 圖書館 |
+B heavy | 很重 |
+
+P en-r07-1
+- I work at a small copy shop. We make copies, photos, and big posters. | 我在一家小影印店上班。我們印文件、照片和大海報。
+- On Monday, my phone rings at work. | 星期一上班的時候，我的電話響了。
+> the man | "Daniel Reed." | 「丹尼爾・里德。」
+- His voice is low and slow. He sounds like a bad man in a movie. | 他的聲音又低又慢，聽起來像電影裡的壞人。
+- "He's not here," I say. | 「他不在這裡，」我說。
+> the man | "You have something of ours, Daniel." | 「你拿了我們的東西，丹尼爾。」
+> the man | "It's been three years." | 「已經三年了。」
+> the man | "You have until Friday." | 「給你到星期五。」
+- He hangs up. My coffee is cold now. | 他掛掉了。我的咖啡都冷了。
+
+P -
+- That night, I tell Jo and Marcus. | 那天晚上，我告訴喬和馬庫斯。
+> Jo | "Three years? He owes someone money. It's always money." | 「三年？他欠人家錢。每次都是錢的問題。」
+- "How much money?" | 「多少錢？」
+> Jo | "A lot! That's why he left town!" | 「很多！所以他才跑掉啊！」
+- Marcus thinks for a long time. | 馬庫斯想了很久。
+> Marcus | "Run." | 「快跑。」
+- Thank you, Marcus. | 謝謝你喔，馬庫斯。
+- I can't sleep, but Monday sleeps very well. | 我睡不著，不過星期一睡得很好。
+
+P en-r07-2
+- On Wednesday, he calls again. | 星期三，他又打來了。
+> the man | "Two more days, Daniel." | 「還有兩天，丹尼爾。」
+- "What do you want?" I ask. My voice is very small. | 「你要什麼？」我問，聲音小小的。
+> the man | "You know what you took." | 「你自己知道你拿了什麼。」
+- "Is it money? How much is it?" | 「是錢嗎？多少錢？」
+- He doesn't say anything. I can hear some paper. | 他沒說話。我聽到翻紙的聲音。
+> the man | "Four dollars and fifty cents." | 「四塊五。」
+- "...Sorry, can you say that again?" | 「……不好意思，可以再說一次嗎？」
+
+P -
+- "Who are you?" I ask. | 「你是誰？」我問。
+> the man | "This is Mr. Bell, from the Main Street Library." | 「我是緬因街圖書館的貝爾。」
+- I sit down on the floor, and I laugh for one minute. | 我坐到地上，笑了一分鐘。
+> the man | "This is not funny, Daniel. Eight children are waiting for that book." | 「這不好笑，丹尼爾。有八個小朋友在等那本書。」
+- "I'm so sorry," I say. "What's the name of the book?" | 「真的很對不起，」我說，「那本書叫什麼名字？」
+> the man | "Drums for Beginners." | 「《第一次打鼓》。」
+
+P en-r07-3
+- I look in my room, but I only have my books. | 我找遍了房間，可是只有我自己的書。
+- Then I look at Monday. He's sleeping on the big bag. | 然後我看著星期一，牠睡在那個大袋子上。
+- The bag came with him, so it was Danny's, too. | 袋子是跟牠一起來的，所以也是丹尼的。
+- "Excuse me," I say to Monday. He doesn't move. | 「不好意思，」我對星期一說。牠動都不動。
+- So I move him. He's very heavy. | 所以我把牠搬開。牠好重。
+- There's a small pocket on the bag, and the book is in it. | 袋子上有一個小口袋，書就在裡面。
+- It's old, and there's orange hair all over it. | 書舊舊的，上面全是橘色的毛。
+- I open it. Page one says, "Do you have two hands? Great! Let's start." | 我翻開來。第一頁寫著：「你有兩隻手嗎？太好了！我們開始吧。」
+
+P en-r07-4
+- On Friday, I take the book to the library. | 星期五，我把書拿去圖書館。
+- Mr. Bell is a small man in a yellow sweater. | 貝爾先生是個穿黃色毛衣的小個子。
+- His voice is bigger than he is. | 他的聲音比他的人還大。
+> the man | "Daniel." | 「丹尼爾。」
+- "No," I say. "I'm Lin. But here's your book." | 「不是，」我說，「我是小琳。不過，書在這裡。」
+- He opens the book, and a piece of paper falls out. | 他翻開書，一張紙掉了出來。
+* SLEEP KING BEDS　Daniel Reed　May 1 - May 15　$612.40 | 睡眠之王床店　丹尼爾・里德　5 月 1 日～15 日　612.40 元
+- It's from a job. Danny's job. | 是薪水單。丹尼的。
+
+P -
+- "He sells beds?" I say. "But everyone says he plays the drums!" | 「他在賣床？」我說，「可是大家都說他在打鼓！」
+> the man | "You can do two things." | 「一個人可以做兩件事啊。」
+- "Is it far from here?" | 「離這裡遠嗎？」
+> the man | "Take the number 7 bus. It's twenty minutes." | 「搭 7 號公車，二十分鐘。」
+- Then he looks at me and says, in his very scary voice: | 然後他看著我，用他那個很可怕的聲音說：
+> the man | "Would you like a library card?" | 「你要辦一張借書證嗎？」
+- "Yes, please," I say. | 「好，麻煩你，」我說。
+- He gives me a small blue card. It says LIN. | 他給我一張藍色的小卡片，上面寫著 LIN。
+- Not Danny. Lin. | 不是丹尼，是小琳。
+
+q Who does Jo think the man is? | 喬覺得那個男人是誰？ | Someone who wants his money back=來要錢的人 | Danny's father=丹尼的爸爸 | A drummer=鼓手 | 2-2
+q What does the man really want? | 那個人其實要什麼？ | An old library book=一本很久沒還的書 | Danny's cat=丹尼的貓 | A new bed=一張新的床 | 4-4
+q Where is the book? | 書在哪裡？ | In the bag that came with the cat=在跟貓一起來的袋子裡 | In the copy shop=在影印店 | At Rose's house=在蘿絲家 | 5-6
+q Why is Lin happy about the card? | 小琳拿到卡片為什麼開心？ | It has her own name on it=上面是她自己的名字 | It's free=因為免費 | It's blue=因為是藍色的 | 7-8
+
+T 問人「要不要」 | 貝爾先生問 Would you like…?，比 Do you want…? 客氣，對客人、長輩都能用。要就說 Yes, please，不要就說 No, thank you。 | Would you like a library card? | 你要辦一張借書證嗎？
+
+S A man with a scary voice calls me. | 一個聲音很可怕的男人打給我。
+S He wants an old library book. | 他要一本很舊的圖書館的書。
+S The book is in the cat's bag. | 書在貓的袋子裡。
+S Danny worked at a bed store. | 丹尼在一家床店上過班。
+S Now I have a library card. | 現在我有借書證了。

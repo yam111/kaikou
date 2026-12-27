@@ -10,11 +10,13 @@ import zero
 
 # 聲音：代號 → (edge-tts 聲音, 音高, 語速)
 VOICE = {
-    'ja': {'f': ('ja-JP-NanamiNeural', 0, 0), 'm': ('ja-JP-KeitaNeural', 0, 0), 'of': ('ja-JP-NanamiNeural', -22, -8), 'om': ('ja-JP-KeitaNeural', -14, -8)},
+    'ja': {'f': ('ja-JP-NanamiNeural', 0, 0), 'm': ('ja-JP-KeitaNeural', 0, 0), 'of': ('ja-JP-NanamiNeural', -22, -8), 'om': ('ja-JP-KeitaNeural', -14, -8),
+           'f2': ('ja-JP-NanamiNeural', 14, 6), 'k': ('ja-JP-NanamiNeural', 38, 2)},                                                                    # 後面這兩個是故事裡的人：美紀、小孩
     'en': {'us-f': ('en-US-AvaNeural', 0, 0), 'us-m': ('en-US-AndrewNeural', 0, 0), 'us-f2': ('en-US-EmmaNeural', 0, 0), 'us-m2': ('en-US-BrianNeural', 0, 0),
            'uk-f': ('en-GB-HollieNeural', 0, 0), 'uk-m': ('en-GB-OliverNeural', 0, 0), 'au-f': ('en-AU-NatashaNeural', 0, 0), 'au-m': ('en-AU-WilliamMultilingualNeural', 0, 0),
            'in-f': ('en-IN-NeerjaNeural', 0, 0), 'in-m': ('en-IN-PrabhatNeural', 0, 0), 'sg-f': ('en-SG-LunaNeural', 0, 0), 'sg-m': ('en-SG-WayneNeural', 0, 0),
-           'ie-m': ('en-IE-ConnorNeural', 0, 0), 'ca-f': ('en-CA-ClaraNeural', 0, 0)},
+           'ie-m': ('en-IE-ConnorNeural', 0, 0), 'ca-f': ('en-CA-ClaraNeural', 0, 0),
+           'us-of': ('en-US-MichelleNeural', -14, -8), 'us-om': ('en-US-ChristopherNeural', -12, -8)},                                                  # 故事裡的奶奶、聲音很低的圖書館員
 }
 MODEL = {'ja': ('f', 'm'), 'en': ('us-f', 'us-m')}               # 他要學的句子：兩個人各念一次
 FIX = os.path.join(C.ROOT, 'tools', 'tts_fix.json')                # 合成語音會念錯的句子，改餵這個寫法

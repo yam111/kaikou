@@ -1,0 +1,81 @@
+@no 8
+@title The King
+@zh 國王
+@sum 二十分鐘的公車，一家賣床的店，還有一個站在路邊的國王。
+@lv 2
+@voice us-f
+@cast Jo=us-f2; Danny=us-m
+
+B a bed | 床 |
+B a sign | 牌子、招牌 |
+B he throws it | 他把它丟起來 |
+B he runs | 他跑 |
+B a crown | 王冠 |
+
+P en-r08-1
+- On Saturday, we take the number 7 bus. | 星期六，我們搭 7 號公車。
+- Jo has her guitar, because she always has her guitar. | 喬帶著吉他，因為她去哪裡都帶著。
+- Marcus has three sandwiches. He gives one to Jo and one to me. | 馬庫斯帶了三個三明治，一個給喬，一個給我。
+- It's snowing a little. | 外面下著一點雪。
+- After twenty minutes, we get off. | 二十分鐘後，我們下了車。
+- There's a big road, a gas station, and a bed store. | 有一條大馬路、一間加油站，還有一家賣床的店。
+* SLEEP KING BEDS　GO BIG! KING SIZE! | 睡眠之王床店　要睡就睡大的！特大床！
+- In front of the store, there's a king. | 店門口，站著一個國王。
+
+P en-r08-2
+- He has a gold crown, a long red coat, and a big white beard. | 他戴著金色的王冠，穿著長長的紅大衣，留著一把白色大鬍子。
+- He's holding a big sign, but he doesn't just hold it. | 他拿著一塊大牌子，可是他不只是拿著。
+- He throws it, turns around, and catches it. | 他把牌子丟起來，轉一圈，再接住。
+- The cars go by, and no one looks. | 車子一台一台開過去，沒有人看他。
+- But we look. | 可是我們在看。
+- Then he hits the sign with his fingers. | 然後，他用手指敲那塊牌子。
+* tap, tap-tap, tap | 噠、噠噠、噠
+- Jo stops walking. | 喬停了下來。
+> Jo | "That's our song." | 「那是我們的歌。」
+
+P -
+- She's right. It's the fast one, with the quiet part. | 她說得沒錯，就是很快的那首，中間有安靜的地方。
+- Jo takes out her guitar. She plays it, very quietly. | 喬拿出吉他，輕輕地彈起來。
+- She closes her eyes. The king's fingers stop. | 她閉上眼睛，國王的手指停了。
+- She opens her eyes. | 她睜開眼睛。
+* TAP! | 噠！
+- The king knows when. | 國王知道什麼時候要敲。
+- Then he sees us. | 然後，他看到我們了。
+
+P en-r08-3
+- He looks at us. We look at him. | 他看著我們，我們看著他。
+- "Danny?" I say. | 「丹尼？」我說。
+> Danny | "I'm not Danny." | 「我不是丹尼。」
+- I know that line. That's MY line! | 這句我很熟。那是我的台詞！
+- Then he runs. | 然後他就跑了。
+- He runs past the gas station, and he runs around a truck. | 他跑過加油站，又繞過一台卡車。
+- But kings can't run fast, because their coats are too long. | 可是國王跑不快，因為大衣太長了。
+- His crown falls off. Marcus picks it up. | 他的王冠掉了，馬庫斯撿起來。
+
+P -
+- "Stop!" I say. "I have your cat!" | 「別跑！」我說，「你的貓在我那裡！」
+- He stops. | 他停下來了。
+> Danny | "...Monday?" | 「……星期一？」
+- "Yes! And your number, and your library book, and your grandma!" | 「對！還有你的號碼、你跟圖書館借的書，還有你奶奶！」
+- He turns around. His beard is on his ear. | 他轉過身來，鬍子掛在耳朵上。
+- He's young, and he looks very tired. | 他很年輕，看起來好累。
+
+P en-r08-4
+> Danny | "Who ARE you?" | 「你到底是誰啊？」
+- That's a good question. | 這個問題問得好。
+- I think about the pizza, the cat, and the tambourine. | 我想到披薩、貓，還有鈴鼓。
+- I think about "Did you eat?" at eight o'clock every night. | 我想到每天晚上八點的那句「你吃了沒」。
+- So I take out my phone, and I show him the number. | 所以我拿出手機，給他看號碼。
+- "I'm you," I say. | 「我就是你，」我說。
+
+q What is the king's job? | 國王的工作是什麼？ | He holds a sign for a bed store=幫賣床的店舉牌子 | He plays in a movie=在演電影 | He drives a bus=開公車 | 2-2
+q How does Jo know it's Danny? | 喬怎麼知道他是丹尼？ | He plays their song with his fingers=他用手指敲他們的歌 | She sees his face=她看到他的臉 | He says her name=他叫了她的名字 | 2-9
+q Why does the king stop running? | 國王為什麼不跑了？ | Lin says she has his cat=小琳說他的貓在她那裡 | He sees his crown=他看到王冠 | The truck is too big=卡車太大了 | 5-1
+q Why does Lin say, "I'm you"? | 小琳為什麼說「我就是你」？ | She has his number, so everyone calls her Danny=她用他的號碼，大家都叫她丹尼 | She wants to be a king=她想當國王 | They have the same coat=他們穿一樣的大衣 | 6-5
+
+T Who are you? 很衝 | 丹尼嚇到了才這樣講，意思是「你到底是誰」。平常想知道對方叫什麼，換成這句。 | Sorry, what's your name? | 不好意思，請問你叫什麼名字？
+
+S We take the number 7 bus. | 我們搭 7 號公車。
+S There's a king in front of the store. | 店門口有一個國王。
+S The king plays our song with his fingers. | 國王用手指敲我們的歌。
+S He runs, but I have his cat. | 他跑了，可是他的貓在我這裡。

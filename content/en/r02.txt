@@ -1,0 +1,72 @@
+@no 2
+@title Did You Eat?
+@zh 你吃了沒？
+@sum 晚上八點，電話又響了。這次是一位聽不清楚的老太太。
+@lv 1
+@voice us-f
+@cast Rose=us-of
+
+B Did you eat? | 你吃了沒？ |
+B an old woman | 一位老太太 |
+B I ate | 我吃了 | eat 的過去式。
+B vegetables | 蔬菜 |
+B Good night | 晚安 | 睡覺前、晚上要說再見的時候講。
+
+P en-r02-1
+- It's eight o'clock at night. | 晚上八點。
+- My phone rings again. | 我的電話又響了。
+- I don't know this number. | 我不認識這個號碼。
+- It's an old woman. | 是一位老太太。
+> Rose | "Danny! Did you eat?" | 「丹尼！你吃了沒？」
+
+P en-r02-2
+- "Sorry," I say. "I'm not Danny." | 「不好意思，」我說，「我不是丹尼。」
+> Rose | "Good, good! What did you eat?" | 「很好，很好！你吃了什麼？」
+- "No, no. I'm NOT Danny." | 「不是，不是。我不是丹尼。」
+> Rose | "What?" | 「什麼？」
+- "You have the wrong number!" | 「您打錯號碼了！」
+> Rose | "Yes, yes. I have your number, Danny." | 「對，對。我有你的號碼啊，丹尼。」
+
+P en-r02-3
+- She can't hear me. | 她聽不到我說的話。
+- But she's very happy. | 可是她很開心。
+> Rose | "So, what did you eat?" | 「所以你吃了什麼？」
+- I look at the big box. | 我看著那個大盒子。
+- "...Pizza," I say. | 「……披薩。」我說。
+> Rose | "Pizza again! With pineapple?" | 「又是披薩！加鳳梨的？」
+- "...Yes. With pineapple." | 「……對，加鳳梨的。」
+
+P en-r02-4
+> Rose | "You and your pineapple! Eat some vegetables, OK?" | 「你跟你的鳳梨喔！吃點蔬菜，好不好？」
+- "OK." | 「好。」
+> Rose | "It's cold. Do you have a coat?" | 「天氣很冷，你有外套嗎？」
+- "Yes, I have a coat." | 「有，我有外套。」
+> Rose | "Good. Good night, Danny!" | 「好。晚安，丹尼！」
+
+P en-r02-5
+- My mom asks me that, too. | 我媽媽也會這樣問我。
+- "Did you eat?" | 「你吃了沒？」
+- But my mom is in Taiwan. | 可是我媽媽在台灣。
+- I like this old woman. | 我喜歡這位老太太。
+- But I'm not Danny. | 可是我不是丹尼。
+
+P en-r02-6
+- It's the next night. It's eight o'clock. | 第二天晚上，八點。
+- My phone rings. | 我的電話響了。
+> Rose | "Danny! Did you eat?" | 「丹尼！你吃了沒？」
+- "Yes," I say. "I ate vegetables!" | 「吃了，」我說，「我吃了蔬菜！」
+> Rose | "Vegetables? You?" | 「蔬菜？你？」
+> Rose | "...Are you OK, Danny?" | 「……你還好嗎，丹尼？」
+
+Q 老太太打電話來問什麼？ | 吃了沒 | 披薩多少錢 | 小琳住哪裡 | 1-5
+Q 小琳說「您打錯號碼了」，老太太怎麼回？ | 說她有丹尼的號碼 | 說對不起 | 馬上掛電話 | 2-6
+Q 小琳為什麼想到媽媽？ | 媽媽也會問她「吃了沒」 | 媽媽也喜歡鳳梨 | 媽媽也打錯電話 | 5-1
+Q 小琳說她吃了蔬菜，老太太為什麼覺得怪？ | 丹尼平常不吃蔬菜 | 蔬菜很貴 | 她聽不到小琳說什麼 | 6-5
+
+T 「吃飽沒」不是英文的打招呼 | 我們見面會問吃了沒，英文不會。說 Did you eat?，對方會以為你真的要問，或想約他吃飯。平常打招呼用這句。 | Hi! How are you? | 嗨！你好嗎？
+
+S It's an old woman. | 是一位老太太。
+S She asks, "Did you eat?" | 她問：「你吃了沒？」
+S I'm not Danny. | 我不是丹尼。
+S But she can't hear me. | 可是她聽不到我說的話。
+S My mom asks me that, too. | 我媽媽也會這樣問我。

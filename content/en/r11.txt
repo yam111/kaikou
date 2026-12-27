@@ -1,0 +1,114 @@
+@no 11
+@title Dinner at Six
+@zh 晚餐六點
+@sum 大家都到了，只有一張椅子還是空的。
+@lv 3
+@voice us-f
+@cast Rose=us-of; Danny=us-m; the pizza man=us-m; Mr. Bell=us-om; the woman=us-f2
+
+B a pillow | 枕頭 |
+B I was waiting | 我在等 |
+B an empty chair | 一張空的椅子 |
+B she hugged him | 她抱住他 |
+B even | 連…都 | 連平常不會的都算進來：even the pineapple＝連鳳梨都。
+
+P en-r11-1
+- Rose cooked all afternoon, and I cut the vegetables. | 蘿絲煮了一個下午，我負責切菜。
+- I cut a lot of vegetables before I asked her. | 我切了好多菜，才敢問她。
+- "How long did you know?" I said. "About New York." | 「你知道多久了？」我說，「紐約的事。」
+> Rose | "Since July." | 「從七月就知道了。」
+- I almost cut my finger. "July?" | 我差點切到手。「七月？」
+> Rose | "I needed a new pillow, so I took the number 7 bus." | 「我想買個新枕頭，所以搭了 7 號公車。」
+> Rose | "There was a king in front of the store. He was throwing a sign." | 「店門口有一個國王，在丟一塊牌子。」
+> Rose | "He was very good." | 「他丟得很好。」
+- "Did he see you?" | 「他有看到你嗎？」
+> Rose | "No. I stood behind the bus stop and watched him for an hour." | 「沒有。我站在公車站後面，看了他一個小時。」
+
+P -
+- She put the potatoes in the water. | 她把馬鈴薯放進水裡。
+> Rose | "I went back the next week. And the next week." | 「下個星期我又去了，再下個星期也去了。」
+- "Why didn't you say anything?" | 「你為什麼都不說？」
+> Rose | "It was his story. He had to tell it." | 「那是他的故事，要由他來講。」
+> Rose | "I'm eighty, honey. I'm good at waiting." | 「我八十歲了，親愛的。我很會等。」
+- I looked at the chair by the window. There were three new pillows on it. | 我看了看窗邊的椅子，上面有三個新枕頭。
+
+P en-r11-2
+- At six o'clock, people started to come. | 六點，大家開始來了。
+- Jo brought flowers, and Marcus brought the hair dryer. No one asked him why. | 喬帶了花，馬庫斯帶了吹風機。沒有人問他為什麼。
+- The woman from the third floor came, too. She stopped at the door. | 住三樓的那個女人也來了，她停在門口。
+> the woman | "Happy birthday, Rose! But I'm NOT taking the cat." | 「生日快樂，蘿絲！可是我不要再顧那隻貓了。」
+- Then the pizza man came in with a big box. | 接著，披薩店老闆抱著一個大盒子進來。
+> the pizza man | "One big pizza, extra pineapple. It's paid." | 「一個大披薩，鳳梨加量。已經付過了。」
+- I looked at the box. I remembered that box. | 我看著那個盒子。我記得那個盒子。
+- "Who pays for it?" I asked him. | 「是誰付的錢？」我問他。
+> the pizza man | "Rose does. Every week. She says, 'Call Danny. Maybe he's hungry.'" | 「蘿絲啊，每個星期都付。她說：『打給丹尼，他說不定餓了。』」
+
+P -
+- Mr. Bell came last, in his yellow sweater. | 最後到的是貝爾先生，穿著他的黃色毛衣。
+- He put a book on the table. It was called More Drums. | 他把一本書放在桌上，書名叫《打鼓第二本》。
+> Mr. Bell | "This is for Daniel. He has three weeks. NOT three years." | 「這是給丹尼爾的。可以借三個星期，不是三年。」
+- We all sat down. There was one empty chair. | 大家都坐下了，還有一張空的椅子。
+- At six thirty, it was still empty. | 六點半，還是空的。
+- The soup was getting cold, but no one ate. | 湯都要涼了，可是沒有人開動。
+- Rose looked at the clock, and then she looked at the door. | 蘿絲看看時鐘，又看看門。
+- Then my phone rang. | 然後，我的電話響了。
+
+P en-r11-3
+> Danny | "Hi. It's Danny." | 「嗨，我是丹尼。」
+- "Where are you?" I asked. | 「你在哪裡？」我問。
+> Danny | "I'm outside." | 「我在外面。」
+- "Outside where?" | 「哪裡的外面？」
+> Danny | "Outside the door. I've been here for thirty minutes." | 「門外面。我在這裡站了三十分鐘了。」
+- "Come in! It's cold!" | 「進來啊！外面很冷！」
+> Danny | "I don't know what to say to her." | 「我不知道要跟她說什麼。」
+- I thought about my first night at that door. | 我想起我第一次站在那扇門前面的晚上。
+- "I know what to say," I told him. "It's easy. It's only three words." | 「我知道要說什麼，」我跟他說，「很簡單，只有三個字。」
+
+P en-r11-4
+- The doorbell rang, and Rose opened the door. | 門鈴響了，蘿絲開了門。
+- Danny stood there in the snow. He had no crown and no beard. | 丹尼站在雪裡，沒有王冠，也沒有鬍子。
+- He opened his mouth, and then he closed it. He looked at me. | 他張開嘴，又閉上。他看著我。
+> Danny | "...Did you eat?" | 「……你吃了沒？」
+- Rose looked at him for a long time. | 蘿絲看了他好久。
+> Rose | "No. I was waiting for you." | 「沒有，我在等你。」
+- She hit him with a kitchen towel. | 她用擦碗布打了他一下。
+- Then she hugged him. | 然後抱住他。
+- Then she hit him again. | 然後又打了他一下。
+
+P -
+> Danny | "Grandma, I'm not in New York." | 「奶奶，我不在紐約。」
+> Rose | "I know, honey." | 「我知道啊，親愛的。」
+> Danny | "I hold a sign for a bed store." | 「我在幫一家賣床的店舉牌子。」
+> Rose | "I know. I have three of your pillows." | 「我知道。你們的枕頭，我買了三個。」
+> Danny | "You... what?" | 「你……什麼？」
+> Rose | "They're very good pillows." | 「很好睡的枕頭。」
+- Danny looked at the pillows. He looked at the pizza. He looked at the soup. | 丹尼看看枕頭，看看披薩，再看看那鍋湯。
+> Danny | "Thank you." | 「謝謝。」
+- Rose put her hand to her ear. | 蘿絲把手放到耳朵旁邊。
+> Rose | "What? I can't hear you." | 「什麼？我聽不到。」
+- Her ears were fine. I knew that. He knew that, too. | 她的耳朵好得很。我知道，他也知道。
+> Danny | "THANK YOU, GRANDMA!" | 「謝謝你，奶奶！」
+
+P en-r11-5
+- We ate everything. We even ate the pineapple. | 我們全部吃光了，連鳳梨都吃了。
+- After dinner, Danny found six pots and two spoons. | 吃完飯，丹尼找出六個鍋子和兩支湯匙。
+- Jo got her guitar. Marcus used the kitchen table. | 喬去拿吉他，馬庫斯拿廚房的桌子當樂器。
+- I didn't have my tambourine, but I had two hands. | 我沒帶鈴鼓，可是我有兩隻手。
+- The music started. | 音樂開始了。
+- Jo closed her eyes, and I waited. | 喬閉上眼睛，我等著。
+- She opened them. | 她睜開眼睛。
+- I knew when. | 我知道就是現在。
+
+q How did Rose know about the bed store? | 蘿絲怎麼知道床店的事？ | She went there for a pillow and saw Danny=她去買枕頭，看到了丹尼 | Lin told her=小琳告訴她的 | Danny called her=丹尼打電話跟她說的 | 1-7
+q Who paid for the pizza? | 披薩是誰付的錢？ | Rose, every week=蘿絲，每個星期都付 | The pizza man=披薩店老闆 | Danny, from New York=丹尼從紐約付的 | 3-9
+q What are the "three words"? | 「三個字」是哪三個字？ | "Did you eat?"=「你吃了沒？」 | "I am sorry."=「對不起。」 | "Where are you?"=「你在哪裡？」 | 6-4
+q Why did Rose say, "I can't hear you"? | 蘿絲為什麼說「我聽不到」？ | She wanted to hear "thank you" again=她想再聽一次「謝謝」 | Her ears are bad=她耳朵不好 | The music was too loud=音樂太大聲 | 7-10
+q At the end, Lin says, "I knew when." What does she mean? | 最後小琳說「I knew when」，是什麼意思？ | She knows when to clap=她知道什麼時候要拍手了 | She knows when to go home=她知道該回家了 | She knows when dinner starts=她知道幾點吃飯 | 8-8
+
+T 拿禮物給人 | 去別人家吃飯，帶花、甜點都可以。拿給主人的時候，就說 This is for you。 | This is for you. Happy birthday! | 這個送你，生日快樂！
+
+S Rose knew about the bed store since July. | 蘿絲從七月就知道床店的事了。
+S She paid for the pizza every week. | 披薩的錢是她每個星期付的。
+S Danny was outside for thirty minutes. | 丹尼在外面站了三十分鐘。
+S He said, "Did you eat?" and she hugged him. | 他說「你吃了沒？」，她抱住了他。
+S We ate everything. | 我們全部吃光了。

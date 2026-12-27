@@ -1,0 +1,71 @@
+@no 1
+@title Extra Pineapple
+@zh 鳳梨加量
+@sum 剛換新號碼，沒有人知道。可是電話響了。
+@lv 1
+@voice us-f
+@cast the pizza man=us-m
+
+B a phone number | 電話號碼 |
+B ready | 好了、準備好了 |
+B says | 說 | 故事裡「他說、我說」都用這個字：he says、I say。
+B a big box | 一個大盒子 |
+B hungry | 肚子餓 |
+
+P en-r01-1
+- Hi. I'm Lin. I'm from Taiwan. | 嗨，我叫小琳，從台灣來。
+- My English is not very good. | 我的英文不太好。
+- So I write short sentences. | 所以我寫短的句子。
+
+P en-r01-2
+- I have a new phone. | 我有一支新手機。
+- I have a new phone number, too. | 號碼也是新的。
+- No one knows my number. | 沒有人知道我的號碼。
+- But my phone rings. | 可是我的電話響了。
+
+P en-r01-3
+> the pizza man | "Hi, Danny!" | 「嗨，丹尼！」
+- Danny? | 丹尼？
+- "Sorry," I say. "I'm not Danny." | 「不好意思，」我說，「我不是丹尼。」
+> the pizza man | "Your pizza is ready!" | 「你的披薩好了！」
+- "Sorry, can you say that again?" | 「不好意思，可以再說一次嗎？」
+> the pizza man | "Your pizza! It's ready! See you!" | 「你的披薩！好了！等你喔！」
+
+P en-r01-4
+- I don't want a pizza. | 我不想要披薩。
+- But the pizza place is near my home. | 可是那家披薩店就在我家附近。
+- So I go there. | 所以我去了。
+- "Excuse me," I say. "I'm not Danny." | 「不好意思，」我說，「我不是丹尼。」
+> the pizza man | "OK, OK." | 「好，好。」
+- He looks at his computer. | 他看了看電腦。
+> the pizza man | "Danny. One big pizza. Extra pineapple." | 「丹尼。一個大披薩。鳳梨加量。」
+- He gives me a big box. | 他給我一個大盒子。
+
+P en-r01-5
+- "But I don't like pineapple," I say. | 「可是我不喜歡鳳梨，」我說。
+> the pizza man | "Very funny, Danny." | 「很好笑喔，丹尼。」
+- "How much is it?" | 「多少錢？」
+> the pizza man | "It's OK. It's paid!" | 「不用，已經付過了！」
+- Paid? Who paid? | 付過了？誰付的？
+
+P en-r01-6
+- I go home with a big box. | 我帶著一個大盒子回家。
+- I'm not Danny. | 我不是丹尼。
+- This is not my pizza. | 這不是我的披薩。
+- But I'm hungry. | 可是我肚子餓。
+- I eat one slice. | 我吃了一片。
+- I don't like pineapple. | 我不喜歡鳳梨。
+- I eat eight slices. | 我吃了八片。
+
+Q 電話打來的時候，對方以為小琳是誰？ | 丹尼 | 披薩店的老闆 | 小琳的朋友 | 3-1
+Q 小琳為什麼去披薩店？ | 去說她不是丹尼 | 因為她想吃鳳梨披薩 | 因為她在那裡上班 | 4-4
+Q 披薩多少錢？ | 不用付，已經有人付過了 | 小琳付了錢 | 老闆請客 | 5-4
+Q 小琳最後怎麼處理那個披薩？ | 說不喜歡鳳梨，還是全部吃完 | 拿回去還 | 送給丹尼 | 6-7
+
+T 沒聽清楚怎麼說 | 只說 What? 會有點衝。先說 Sorry，再請對方講一次。 | Sorry, can you say that again? | 不好意思，可以再說一次嗎？
+
+S I have a new phone number. | 我有一個新號碼。
+S But my phone rings. | 可是我的電話響了。
+S I'm not Danny. | 我不是丹尼。
+S He gives me a big box. | 他給我一個大盒子。
+S I eat eight slices. | 我吃了八片。

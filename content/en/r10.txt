@@ -1,0 +1,106 @@
+@no 10
+@title Live from New York
+@zh 紐約現場連線
+@sum 蘿絲八十歲生日，只想看看丹尼的臉。可是丹尼不在紐約。
+@lv 3
+@voice us-f
+@cast Jo=us-f2; Danny=us-m; Rose=us-of
+
+B her birthday | 她的生日 |
+B I printed it | 我把它印出來 |
+B the screen | 螢幕 |
+B the wind | 風 |
+B it fell down | 它掉下來了 |
+
+P en-r10-1
+- "Don't pick up!" Danny said. | 「不要接！」丹尼說。
+- "Pick up!" Jo said. | 「接！」喬說。
+- I picked up. I always pick up. | 我接了。我每次都會接。
+> Rose | "Hi, honey. Did you eat?" | 「嗨，親愛的。你吃了沒？」
+- "Yes. I'm with some friends." | 「吃了。我跟幾個朋友在一起。」
+> Rose | "Good! Listen. Next Sunday is my birthday. I'll be eighty." | 「很好！跟你說，下個星期天是我生日。我要八十歲了。」
+> Rose | "I only want one thing. I want to see Danny's face." | 「我只要一樣東西。我想看看丹尼的臉。」
+> Rose | "You're young. You can do that on your phone, right?" | 「你是年輕人，用手機就可以吧？」
+- On the bed, Danny shook his head. No, no, no. | 床上的丹尼一直搖頭。不行，不行，不行。
+- "OK," I said. | 「好啊，」我說。
+- Sometimes my mouth is faster than my English. | 有時候，我的嘴巴比我的英文還快。
+
+P en-r10-2
+> Danny | "She wants to see me in New York! I'm not in New York!" | 「她想看到我在紐約！我又不在紐約！」
+> Jo | "Then we need New York." | 「那我們就需要一個紐約。」
+- I put up my hand. "I work at a copy shop," I said. | 我舉起手。「我在影印店上班，」我說。
+- On Saturday night, I printed New York. | 星期六晚上，我把紐約印了出來。
+- It was ten feet wide, and it took four hours. | 有三公尺寬，印了四個小時。
+- It took all the blue in the machine, because it was New York at night. | 機器裡的藍色全部用光了，因為是晚上的紐約。
+- One building was a little crooked. | 有一棟大樓有點歪。
+> Jo | "It's fine. New York is like that." | 「沒關係，紐約就是那樣。」
+
+P -
+- On Sunday, they put New York on the wall of the bed store. | 星期天，他們把紐約貼在床店的牆上。
+- Marcus was the wind. He had a hair dryer. | 馬庫斯負責當風，他有一支吹風機。
+- Jo was the cars. She practiced all morning. | 喬負責當車子，她練習了一整個早上。
+- Danny wore a nice black jacket on top, and his king pants below. | 丹尼上面穿著帥氣的黑外套，下面穿著國王的褲子。
+- Monday was there, too, because he missed Danny. | 星期一也在，因為牠想念丹尼。
+- That was our mistake. | 這就是我們犯的錯。
+
+P en-r10-3
+- I went to Rose's house with a cake and my phone. | 我帶著蛋糕和手機，去了蘿絲家。
+- At two o'clock, I called Danny. | 兩點，我打給丹尼。
+- And there he was on the screen, with New York behind him. | 他就在螢幕上，背後是紐約。
+> Rose | "DANNY! You're so thin! Did you eat?" | 「丹尼！你好瘦喔！你吃了沒？」
+> Danny | "Yes, Grandma. I ate... a bagel." | 「吃了，奶奶。我吃了……貝果。」
+> Rose | "What time is it there?" | 「你那邊幾點？」
+- Danny looked at his watch. | 丹尼看了看手錶。
+> Danny | "It's... the same time, Grandma." | 「跟……跟你一樣啊，奶奶。」
+> Rose | "And it's so dark?" | 「天就這麼黑了？」
+- I looked at the screen. Then I looked out the window. It was a sunny afternoon. | 我看看螢幕，又看看窗外。外面是出大太陽的下午。
+> Danny | "The buildings here are very tall." | 「這裡的大樓很高。」
+
+P -
+> Rose | "It looks windy." | 「風好像很大。」
+- Marcus turned up the wind, and Danny's hair went crazy. | 馬庫斯把風開大，丹尼的頭髮亂成一團。
+- Somewhere in New York, a car said, "Beep beep." | 紐約的某個地方，有一台車說：「叭叭。」
+- It sounded a lot like Jo. | 聽起來很像喬。
+- "It's a big city!" Danny said. He was almost shouting. | 「這是大城市嘛！」丹尼幾乎是用喊的。
+- Rose smiled. I smiled, too. It was going well. | 蘿絲笑了，我也笑了。一切都很順利。
+- Then something orange walked into New York. | 然後，有個橘色的東西走進了紐約。
+
+P en-r10-4
+- It was as big as a building. | 牠跟一棟大樓一樣大。
+- It sat down in the middle of the city and washed its foot. | 牠在城市的正中央坐下來，開始舔腳。
+> Rose | "Is that Monday?" | 「那是星期一嗎？」
+> Danny | "No." | 「不是。」
+- "Meow," said Monday. | 「喵，」星期一說。
+- Danny tried to push him away, very slowly, with one foot. | 丹尼用一隻腳，慢慢地想把牠推開。
+- Monday didn't like that, so he jumped. | 星期一不喜歡，所以牠跳了起來。
+- He jumped on New York. | 牠跳到紐約上面。
+- First, the sky fell down. Then the tall buildings fell down. | 先是天空掉了下來，然後高樓也掉了下來。
+- Behind New York, there was a white wall with a big sign on it. | 紐約的後面，是一面白色的牆，牆上有一塊大招牌。
+* BUY ONE BED, GET ONE PILLOW FREE! | 買一張床，送一個枕頭！
+
+P -
+- No one said anything. | 沒有人說話。
+- The wind was still blowing. | 風還在吹。
+> Rose | "Marcus, honey. You can stop now." | 「馬庫斯，親愛的。你可以停了。」
+- The wind stopped. | 風停了。
+- Danny's face was red. | 丹尼的臉紅了。
+> Danny | "Grandma, I..." | 「奶奶，我……」
+> Rose | "Dinner is at six. Bring everybody. Bring the cat." | 「晚餐六點開始。大家都帶來，貓也帶來。」
+> Danny | "But, Grandma, how did you..." | 「可是，奶奶，你怎麼……」
+> Rose | "And Danny? I like your pants." | 「還有，丹尼？你的褲子我很喜歡。」
+- She ended the call by herself, with one finger. | 她自己用一根手指，把視訊關掉了。
+- I looked at her. She knew how to do it. | 我看著她。她根本就會用。
+
+q What does Rose want for her birthday? | 蘿絲生日想要什麼？ | To see Danny's face=看看丹尼的臉 | To go to New York=去紐約 | A new phone=一支新手機 | 1-7
+q Where did "New York" come from? | 「紐約」是哪裡來的？ | Lin printed it at work=小琳在上班的地方印的 | Jo bought it=喬買的 | It was on the wall of the store=本來就在店裡的牆上 | 2-4
+q Rose asks, "And it's so dark?" What is wrong? | 蘿絲問「天就這麼黑了？」是哪裡不對？ | It's afternoon, but the picture is New York at night=明明是下午，圖卻是晚上的紐約 | Her phone is broken=她的手機壞了 | Danny is wearing black=丹尼穿黑色的衣服 | 4-10
+q What was the "wind"? | 「風」是什麼？ | Marcus with a hair dryer=馬庫斯拿著吹風機 | A big truck=一台大卡車 | An open window=開著的窗戶 | 3-2
+q How do we know Rose can use a phone very well? | 從哪裡看得出來，蘿絲其實很會用手機？ | She ended the call by herself=她自己把視訊關掉了 | She called Danny=她打給丹尼 | She bought a new one=她買了一支新的 | 7-10
+
+T 不要說別人瘦了、胖了 | 蘿絲是奶奶，才會說 You're so thin!。對朋友、同事講身材，就算是好意，很多人也會不舒服。換成這句。 | It's so good to see you! | 看到你真好！
+
+S Rose wanted to see Danny's face. | 蘿絲想看看丹尼的臉。
+S So I printed New York at work. | 所以我在上班的地方印了一個紐約。
+S Marcus was the wind, and Jo was the cars. | 馬庫斯當風，喬當車子。
+S Then the cat jumped on New York, and it fell down. | 然後貓跳到紐約上面，紐約就掉下來了。
+S Rose said, "Dinner is at six." | 蘿絲說：「晚餐六點開始。」
