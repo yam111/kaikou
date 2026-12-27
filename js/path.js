@@ -31,14 +31,14 @@ function early(no) {
   const n = C().first.filter(l => my().lv[l.no]?.end).length;
   return !C().zero.slice(0, 5).every(z => my().lv[z.no]?.end) ? '這裡的句子比較長。第一次學的話，先上「從零開始」會順很多。' : stageOf(no) && n < 5 ? `這裡比前面的 ${C().first.length} 個場合難。前面先上過幾個，會順很多。` : '';
 }
-// 講話不得罪人：上完再看一次，這課最該記住的那件事（第一個說明）
+// 怎麼講才禮貌：上完再看一次，這課最該記住的那件事（第一個說明）
 const keepIt = l => { const t = l.steps.find(s => s.k === 'tip'); return t ? `<div class="keep"><small>記住這件事</small><b>${esc(t.title)}</b><p>${esc(t.text)}</p></div>` : ''; };
 // 到期該複習的（課文改過、找不到的跳過）
 export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : d.by[no]; }); }
 
-// ---------- 從零開始、講話不得罪人：一課 ----------
+// ---------- 從零開始、怎麼講才禮貌：一課 ----------
 view('lesson', (root, { no }) => {
-  const l = C().zby[no], lv = level(no), n = no % 100, own = taught(no), man = isMan(no), tag = man ? `講話不得罪人　第 ${n} 課` : `第 ${n} 課`;
+  const l = C().zby[no], lv = level(no), n = no % 100, own = taught(no), man = isMan(no), tag = man ? `怎麼講才禮貌　第 ${n} 課` : `第 ${n} 課`;
   let res = {};                                                          // 這次每一句念得多準、排得怎樣
   const sayBtn = x => { const cs = chips(L(), x, own, C().dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, no }), 'tiny'), pt(res, x)); };
   (async () => {

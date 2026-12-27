@@ -189,7 +189,7 @@ Wi-Fi = wifi 3
 お酒は飲みますか = drinkq 4
 食べられないものはありますか = allergyq 4
 お味はいかがですか = tasteq 4
-// 「講話不得罪人」：只在那一課用，對得上才放
+// 「怎麼講才禮貌」：只在那一課用，對得上才放
 401:すみません、ちょっといいですか = askfavor 4
 401:お忙しいところ、すみません = askfavor 4
 402:すみません、写真を撮ってもらえますか = photo_us 4
@@ -387,7 +387,7 @@ it closes at eight tonight = t8 4
 201:driver = driver 1
 207:taiwan = taipei 1
 241:taiwan = taipei 1
-// 「講話不得罪人」：只在那一課用，對得上才放
+// 「怎麼講才禮貌」：只在那一課用，對得上才放
 401:where's the station = lookfor 3
 401:sorry to bother you. do you have a second = askfavor 4
 401:I'm looking for the restroom = toilet 4
@@ -433,16 +433,17 @@ en112 = snap
 en118 = check
 == group
 聽不懂怎麼辦 = pardon
-認識人 = shake
-吃喝 = burger
+認識新朋友 = shake
+吃東西 = burger
 買東西 = bought
-移動 = station
+坐車、問路 = station
+交通 = station
 住宿和機場 = hotel
-身體 = nurse
-約人 = letsgo
+看醫生、買藥 = nurse
+約朋友 = letsgo
 聊天 = chat
 住宿 = hotel
-出事了 = g_trouble
+遇到麻煩 = g_trouble
 工作 = g_work
 全部用上 = g_all
 == scene
@@ -728,7 +729,7 @@ en342 = s342
 en343 = s343
 en344 = s344
 en345 = s345
-// 「講話不得罪人」的現場：都用現成的圖，挑過人物性別和聲音對得上的
+// 「怎麼講才禮貌」的現場：都用現成的圖，挑過人物性別和聲音對得上的
 ja401 = ja16
 ja402 = ja17
 ja403 = ja8

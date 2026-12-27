@@ -250,7 +250,7 @@ h2.sec .lk{margin:-12px -14px -12px auto;color:var(--lamp);font-weight:600;flex:
 .grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .grp button{display:grid;justify-items:center;align-content:center;gap:1px;padding:15px 6px 13px;border-radius:18px;background:var(--wall);border:1px solid var(--line);text-align:center}
 .grp button:active{background:var(--plate)}
-.grp .pi{font-size:34px;color:var(--lamp);margin-bottom:6px}.grp b{font-size:15.5px;font-weight:600;line-height:1.4}.grp small{color:var(--dim);font-size:13px}
+.grp .pi{font-size:34px;color:var(--lamp);margin-bottom:6px}.grp b{font-size:15.5px;font-weight:600;line-height:1.4;text-wrap:balance}.grp small{color:var(--dim);font-size:13px}
 .warn{margin:0 0 16px;padding:13px 16px;border-radius:15px;background:var(--wall);border-left:3px solid var(--lamp);font-size:15.5px}
 .ttl+.scn{font-size:16px}
 #view .path{margin-top:8px}
@@ -508,7 +508,7 @@ u{text-decoration:none}
 .more .mid{-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),#0000 calc(100% - 14px));mask-image:linear-gradient(#000 calc(100% - 64px),#0000 calc(100% - 14px))}
 .more .foot{position:relative}.more .foot::before{content:"往下滑，還有";position:absolute;left:0;right:0;bottom:calc(100% - 4px);text-align:center;font-size:14px;font-weight:600;line-height:1.4;color:var(--lamp);pointer-events:none}
 
-/* 講話不得罪人：先不要這樣講的那句、選一句、這些先不要講、記住這件事 */
+/* 怎麼講才禮貌：先不要這樣講的那句、選一句、這些先不要講、記住這件事 */
 .ng{width:100%;text-align:left;padding:15px 18px 16px;border-radius:18px;background:#2b2325;border-left:4px solid #ff9f85}
 .ng small,.nos small,.keep small{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;line-height:1.5;color:#ffb39e;margin-bottom:5px}
 .ng small svg{width:15px;height:15px;stroke-width:2.8}

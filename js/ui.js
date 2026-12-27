@@ -80,7 +80,7 @@ export function closeSheet() {
 }
 
 // ---- 課程資料 ----
-// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 講話不得罪人的課
+// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 怎麼講才禮貌的課
 const DATA = {}, LATER = {};
 export const isMan = no => no > 400 && no < 500, isZero = no => (no > 100 && no < 200) || isMan(no), stageOf = no => no > 200 && no < 400 ? Math.floor(no / 100) : 0;
 // 一個場合裡所有的句子
@@ -120,7 +120,7 @@ export async function course(lang = st().lang) {
     d.more ||= [];
     d.all = !d.more.length;
     d.zero ||= [];                                                       // 從零開始的課
-    d.man ||= [];                                                        // 講話不得罪人的課：走法跟從零開始一樣，只是可以跳著上
+    d.man ||= [];                                                        // 怎麼講才禮貌的課：走法跟從零開始一樣，只是可以跳著上
     d.zby = Object.fromEntries([...d.zero, ...d.man].map(l => [l.no, l]));
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
     for (const l of Object.values(d.zby)) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;

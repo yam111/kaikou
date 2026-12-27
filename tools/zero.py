@@ -1,4 +1,4 @@
-# 「從零開始」的課（content/ja|en/aNN.txt，101～）和「講話不得罪人」的課（mNN.txt，401～）：讀取、檢查、打包。格式寫在 content/ZERO.md。
+# 「從零開始」的課（content/ja|en/aNN.txt，101～）和「怎麼講才禮貌」的課（mNN.txt，401～）：讀取、檢查、打包。格式寫在 content/ZERO.md。
 #   python tools/zero.py lint [ja|en] [課…]      檢查
 #   python tools/zero.py show ja 1               把一課印成一步一步的樣子，念一遍用
 # 最重要的一條：要他開口講的每一塊，前面（這一課或更早）一定教過，不然就是錯。
@@ -268,9 +268,9 @@ def lint(lang, ds=None):
                 E(0, '少了 @%s' % k)
         man = d['base'] == 400
         if man and sum(s['k'] == 'versus' for s in d['steps']) != 1:
-            E(0, '講話不得罪人的課，要剛好一個對比 V')
+            E(0, '怎麼講才禮貌的課，要剛好一個對比 V')
         if man and sum(s['k'] == 'pick' for s in d['steps']) < 2:
-            E(0, '講話不得罪人的課，至少要兩題 P')
+            E(0, '怎麼講才禮貌的課，至少要兩題 P')
         if d.get('src') and not re.search(r' \| https://\S+$', d['src']):
             E(0, '@src 要寫成「說明 | https://網址」')
         before = (taught, gloss)

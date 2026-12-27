@@ -35,17 +35,17 @@ view('hello', root => {
 });
 
 // ---------- 首頁：現在該上的那一課，再來是全部的課 ----------
-const GPIC = { 出事了: 'lifebuoy', 住宿: 'bed', 工作: 'users-three', 全部用上: 'flag-checkered', 聽不懂怎麼辦: 'lifebuoy', 認識人: 'hand-waving', 吃喝: 'bowl-food', 買東西: 'shopping-bag', 移動: 'train', 住宿和機場: 'bed', 身體: 'first-aid', 約人: 'phone', 聊天: 'chats-circle' };
+const GPIC = { 遇到麻煩: 'lifebuoy', 住宿: 'bed', 工作: 'users-three', 全部用上: 'flag-checkered', 聽不懂怎麼辦: 'lifebuoy', 認識新朋友: 'hand-waving', 吃東西: 'bowl-food', 買東西: 'shopping-bag', '坐車、問路': 'train', 交通: 'train', 住宿和機場: 'bed', '看醫生、買藥': 'first-aid', 約朋友: 'phone', 聊天: 'chats-circle' };
 // 整個課程有幾段、現在在哪一段：一打開就看得到，不用滑到最下面才知道後面還有什麼
 function road(ends) {
   const d = C(), on = nos => nos.filter(x => state(x) === 'on').length, n = on(d.first.map(l => l.no)), a = ends >= d.zero.length, b = n >= d.first.length, more = moreNos(), m = on(more);
   const stop = (k, i, t, sub, cls) => `<button data-to="${k}" class="${cls}"><i>${cls === 'ok' ? ico('ok') : i}</i><b>${t}</b><small>${sub}</small></button>`;
   return `<div class="road">${stop('zero', 1, '從零開始', `${ends}／${d.zero.length} 課`, a ? 'ok' : 'now')}${stop('scene', 2, `${d.first.length} 個場合`, n ? `初階，上完 ${n} 個` : '初階', b ? 'ok' : a ? 'now' : '')}${more.length ? stop('more', 3, '進階場合', m ? `上完 ${m}／${more.length} 個` : `${more.length} 個`, m >= more.length ? 'ok' : a && b ? 'now' : '') : ''}</div>`;
 }
-// 講話不得罪人：上過第一課就放在上面，還沒上過課的放在「從零開始」下面，不跟第一課搶
+// 怎麼講才禮貌：上過第一課就放在上面，還沒上過課的放在「從零開始」下面，不跟第一課搶
 function manRow() {
   const S = C().man, n = S.filter(l => my().lv[l.no]?.end).length;
-  return S.length ? `<button class="row1" data-tab="manners">${pic('chats-circle')}<span><b>講話不得罪人</b><small>${n ? `上完 ${n}／${S.length} 課` : `怎麼講，對方聽了舒服。${S.length} 課`}</small></span>${ico('next')}</button>` : '';
+  return S.length ? `<button class="row1" data-tab="manners">${pic('chats-circle')}<span><b>怎麼講才禮貌</b><small>${n ? `上完 ${n}／${S.length} 課` : `哪句太直接，換成哪一句。${S.length} 課`}</small></span>${ico('next')}</button>` : '';
 }
 const moreNos = () => C().more.flatMap(s => s.groups.flatMap(g => g.nos));
 // 一段場合照主題分組，一組一格。s：第幾段（0 初階）
@@ -96,11 +96,11 @@ view('group', (root, { i, s }) => {
   root.onclick = e => { const b = e.target.closest('[data-no]'); if (b) go('level', { no: +b.dataset.no }); };
 });
 
-// ---------- 講話不得罪人：可以從頭上，也可以挑最常遇到的 ----------
+// ---------- 怎麼講才禮貌：可以從頭上，也可以挑最常遇到的 ----------
 view('manners', root => {
   const S = C().man, z = nextMan();
-  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>講話不得罪人</h1><span class="ic"></span></div>
-    <p class="secp mn">話沒講錯，對方聽了還是可能不舒服。這裡一課講一種情況：哪一句先不要講、對方聽起來是什麼感覺、換成哪一句就好。照順序上，或挑你最常遇到的都可以。</p>
+  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>怎麼講才禮貌</h1><span class="ic"></span></div>
+    <p class="secp mn">話沒講錯，對方聽了還是可能不舒服。每一課講一種情況：哪一句先不要講，換成哪一句。照順序上，或挑最常遇到的都可以。</p>
     <div class="path">${S.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no % 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>`;
   root.onclick = e => { const b = e.target.closest('[data-z]'); if (b) go('lesson', { no: +b.dataset.z }); };
 });

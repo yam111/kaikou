@@ -68,7 +68,7 @@ def walk(a, name, shots=True, miss=(), limit=140, look=None):
           const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent && !e.disabled);
           if (document.querySelector('.yes')) return '等';
           const ok = window.__ok, o = v('.opts [data-a]').find(e => e.innerText.trim() === ok) || v('.pick [data-a]').find(e => e.dataset.a === ok || e.innerText.trim() === ok);
-          const x = window.__bad && (v('.foot [data-a=zh]')[0] || v('.pick.say [data-a]').find(e => e.dataset.a !== ok));      // 講話不得罪人：先看中文、每一句錯的都按過，再按對的
+          const x = window.__bad && (v('.foot [data-a=zh]')[0] || v('.pick.say [data-a]').find(e => e.dataset.a !== ok));      // 怎麼講才禮貌：先看中文、每一句錯的都按過，再按對的
           if (x && v('.pick.say')[0]) { window.__hit = x; return '選錯的'; }
           if (o) { window.__hit = o; return '選 ' + ok; }
           if (v('.opts [data-a],.pick [data-a]').length) return '選項裡沒有正確答案：' + ok;
