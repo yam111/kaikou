@@ -186,6 +186,8 @@ def wrong(lang, x):
             bad.append('沒標讀音：' + left)
         if re.search(r'[A-Za-z]', C.RUBY.sub('', t)):
             bad.append('混到英文字母')
+        if re.search(r'[、。？！](?=[^\s、。？！…」』）])', t):
+            bad.append('標點後面要空一格（不然羅馬拼音會黏在一起）')
         if len(C.plain(t)) > 34:
             bad.append('太長（%d 字）' % len(C.plain(t)))
     elif len(t.split()) > 15:
