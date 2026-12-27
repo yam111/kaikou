@@ -1,7 +1,7 @@
 // 上課：一個畫面只做一件事，照順序一步一步走。沒教過的不會考。每一步都停著等他按，不會自己往下跳。
 // 從零開始的課、每個場合的句子、複習，全部都是同一種走法，只是步驟不同（步驟從 steps.js 或課文來）。
 // 出聲：按麥克風講，手機聽。不出聲：用點的把句子一塊一塊排出來，按「對答案」（tiles.js）。兩種都是 App 說對不對，不是他自己猜。
-import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
+import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, whom, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
 import { st, save } from './store.js';
 import { verdict, missing, romaOf, plain, hit, musing, repair, NEAR } from './match.js';
 import { preload, play } from './voice.js';
@@ -284,7 +284,7 @@ const DO = {
   async join(box, s, c) {
     const cs = chips(L(), s, c.own, c.dict);
     for (;;) {
-      const d = scr(box, '先聽', `${ill(art(s, cs, c))}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${s.note ? `${para('note', s.note)}` : ''}${hearBtns(s)}`, micFoot('按一下，念整句', { rest: true }));
+      const d = scr(box, '先聽', `${ill(art(s, cs, c))}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}${s.note ? `${para('note', s.note)}` : ''}${hearBtns(s)}`, micFoot('按一下，念整句', { rest: true }));
       $('.tag', d).classList.add('pre');
       const r = await follow(d, s, cs, '按一下，念整句', quiet() ? '看著念，嘴巴動就好' : '換你，念一整句');
       if (r === null) return null;
@@ -292,7 +292,7 @@ const DO = {
       if (s.read && r !== 'redo') return r === 'said' ? 'ok' : r;          // 補念：看著念一次就好
       if (r !== 'redo') break;
     }
-    return DO.recall(box, { ...s, k: 'recall', tag: `${NAME()}蓋起來，再講一次`, cue: '', note: '' }, c);
+    return DO.recall(box, { ...s, k: 'recall', tag: `${NAME()}蓋起來，再講一次`, cue: '', note: '', u: 0 }, c);      // u：能對誰講，前一頁寫過了
   },
 
   // 換一個詞：新的那個看得到，其他的只留中文，自己拼
@@ -309,7 +309,7 @@ const DO = {
     for (let miss = 0; ;) {
       if (quiet()) {
         const nu = cs.filter(x => show.has(x.k) && x.zh);                  // 還沒學過的那一塊：先告訴他是什麼意思
-        const z = await lay(box, s, c, { tag, top: `${im}${s.cue ? para('scene', s.cue) : ''}${para('ask', s.zh)}${nu.length && nu.length < cs.length ? chipsHtml(nu) : ''}`, view: `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}`, note: proud });
+        const z = await lay(box, s, c, { tag, top: `${im}${s.cue ? para('scene', s.cue) : ''}${para('ask', s.zh)}${nu.length && nu.length < cs.length ? chipsHtml(nu) : ''}`, view: `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}`, note: proud });
         if (z === 'redo') continue;
         return z === 'skip' ? 'miss' : z;
       }
@@ -337,7 +337,7 @@ const DO = {
       if (r.a === 'skip') { got = 0; break; }
       if (r.lv && !full) {
         got = peek ? 0 : 1;
-        const e = scr(box, '', `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${proud()}`, '');
+        const e = scr(box, '', `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}${proud()}`, '');
         speak(s, { v: 1, box: $('.hl', e) });
         const z = await settle(e, s, cs, r, undefined, r.n < 60 && r.n !== null ? '句子對了，發音再練一下' : r.lv === 2 || r.n >= 75 ? '講對了' : '對方聽得懂');
         if (z === null) return null;
@@ -365,7 +365,7 @@ const DO = {
 
   // 考一考：講一次，不給提示。手機沒聽出來的，看了答案自己說會不會（同一個意思常常不只一種講法）
   async check(box, s, c) {
-    const cs = chips(L(), s, c.own, c.dict), im = ill(art(s, cs, c)), ans = chipsHtml(cs, { big: true, one: true }) + para('mean', s.zh) + hearBtns(s);
+    const cs = chips(L(), s, c.own, c.dict), im = ill(art(s, cs, c)), ans = chipsHtml(cs, { big: true, one: true }) + para('mean', s.zh) + whom(s) + hearBtns(s);
     for (;;) {
       const top = im + para('ask', s.zh), q = quiet();
       let r = null, ok = false;
@@ -418,7 +418,7 @@ const DO = {
     const top = para('say cue', s.cue) + ill(art(s, cs, c));                // 兩頁上面一樣：情況沒變，只有講的那句換掉
     let d = scr(box, '先看這個情況', `${top}${wrong(s.bad[0])}`, next('那要怎麼講？'));
     if (await choose(d) === null) return null;
-    d = scr(box, '這樣講就好', `${top}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${s.note ? para('note', s.note) : ''}${hearBtns(s)}`, next('知道了'));
+    d = scr(box, '這樣講就好', `${top}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}${s.note ? para('note', s.note) : ''}${hearBtns(s)}`, next('知道了'));
     $('.tag', d).classList.add('g');
     speak(s, { v: 0, box: $('.hl', d) });
     if (await choose(d) === null) return null;

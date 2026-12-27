@@ -11,8 +11,8 @@ W = 'C:/tmp/kaikou/check/'
 ASK = 'C:/tmp/lang_method/test/ask.py'
 DB = os.path.join(C.ROOT, 'tools', 'tone.json')                            # 句子 → {模型: [對店員, 對主管, 換成哪句, 為什麼]}
 lock = threading.Lock()
-# 課文故意教「只對朋友講」的，不算太直接（課裡有講是跟朋友）
 TRAP = '提醒用的句子'
+# 課文故意教「只對朋友講」的，不算太直接（課裡有講是跟朋友）
 FRIEND = {'ごめん、明日はちょっと…。', 'お水、飲む？', '歌、上手！', 'ありがとう。'}
 
 HEAD = {
@@ -86,7 +86,7 @@ def code(lang, s):
 
 def rows(lang):
     """[(場合說明, [(代號, 句子, 中文, 情境)])]，一模一樣的句子只留第一次出現的。情境是 TRAP 的：提醒用的（多半是對方會講的），不用標能對誰講"""
-    seen, out = set(), []
+    seen, out, trap = set(), [], []
 
     def pack(head, ls):
         got = []
@@ -119,8 +119,11 @@ def rows(lang):
         for t in d['sim']['turns']:
             q = zi(lang, t['npc'][0]['t']) if t['npc'] else ''
             ls += [(a['t'], a['zh'], '對方剛說「%s」' % q if q else t['cue']) for a in t['ans']]
-        ls += [(x['t'], x.get('zh') or '', TRAP) for x in d['trap']]
-        pack('%s：%s。對方是%s' % (no, d['title'], d['npc']), ls)
+        head = '%s：%s。對方是%s' % (no, d['title'], d['npc'])
+        trap.append((head, [(x['t'], x.get('zh') or '', TRAP) for x in d['trap']]))
+        pack(head, ls)
+    for x in trap:                                                         # 提醒句放最後：同一句別的地方有教他講的，就照教的那次算
+        pack(*x)
     return out
 
 

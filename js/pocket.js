@@ -1,5 +1,5 @@
 // 查句子：查一句、聽不懂時講的、聽數字、五十音、身邊的東西、收藏。
-import { $, C, ico, btns, lineOf, speak, esc, url, hush, head, sid, choose } from './ui.js';
+import { $, C, ico, btns, lineOf, whom, speak, esc, url, hush, head, sid, choose } from './ui.js';
 import { st, my } from './store.js';
 import { play, preload } from './voice.js';
 import { bare, rubyHtml } from './text.js';
@@ -8,7 +8,7 @@ import { view, go } from './nav.js';
 
 const showBtn = `<button data-show aria-label="放大給對方看">${ico('big')}</button>`;
 const SHOW = new Map(); let n = 0;
-const item = (x, id) => { const k = 's' + (++n % 3000); SHOW.set(k, x); return `<div class="it" data-x="${k}">${lineOf(x)}${btns(x, id, showBtn)}</div>`; };
+const item = (x, id) => { const k = 's' + (++n % 3000); SHOW.set(k, x); return `<div class="it" data-x="${k}">${lineOf(x)}${whom(x)}${btns(x, id, showBtn)}</div>`; };
 document.addEventListener('click', e => {                                    // 放大：整個畫面一句話，拿給對方看
   const b = e.target.closest('[data-show]');
   if (!b) return;

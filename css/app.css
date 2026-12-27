@@ -294,6 +294,14 @@ h1.big{font-size:31px;line-height:1.35;text-wrap:balance}
 .ask{font-size:clamp(21px,calc((100vw - 44px)/var(--n,1)),29px);font-weight:700;line-height:1.5}.solo .ask{font-size:clamp(21px,calc((100vw - 44px)/var(--n,1)),33px)}.ask.sm{font-size:19px;color:var(--dim)}
 .scene{font-size:17px;line-height:1.65;color:var(--dim);text-wrap:pretty}
 .hb{display:flex;gap:10px;flex-wrap:wrap}
+/* 這一句能對誰講：平常淡淡一行，要換一句的才亮起來、可以點 */
+.whom{font-size:14.5px;line-height:1.5;color:var(--dim)}
+button.whom{display:inline-flex;align-items:center;gap:2px;min-height:44px;color:var(--lamp);font-weight:600}.whom svg{width:16px;height:16px}
+.scr .mid>.whom{margin-top:-9px}.scr .mid>button.whom{margin:-14px 0 -8px}
+@media (max-height:500px){.scr .mid>p.whom{display:none}}      /* 很小的手機：先讓出位子給「再聽一次」 */
+.rated .mid>.whom{margin-top:-4px}.rated.tight .mid>p.whom{display:none}      /* 裝不下的時候，結果那一頁先不寫「都可以」；要換一句的還是要看得到 */
+.it .whom{margin-top:7px}.it button.whom{margin:0 0 -8px}
+#sheet .it{display:block;padding:12px 0 14px;margin-bottom:12px}#sheet .it .pb{margin-top:10px}#sheet .it .fo{font-size:23px}#sheet .was{margin:8px 0 18px;font-size:15.5px;line-height:1.65;color:var(--dim)}
 .hb button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:14px;background:var(--plate);font-size:16px;font-weight:600}
 .hb button:active{background:var(--edge)}.hb svg{width:20px;height:20px;color:var(--lamp)}
 .heard .in{color:var(--lamp);font-weight:600}
@@ -400,6 +408,7 @@ h1.big{font-size:31px;line-height:1.35;text-wrap:balance}
   .turn.sp{padding:6px 8px 6px 12px}.turn.sp p{font-size:16.5px;line-height:1.35}.turn .re{min-height:42px}
 }
 @media (max-height:600px){.talkbox:has(.bank)>.tag,.wave+.note:has(+.lk){display:none}.wave+.lk{margin-top:-8px}}
+@media (max-height:500px){.talkbox .foot{min-height:100px}.talkbox .lamp{width:60px;height:60px;border-width:9px}.talkbox .lamphint{margin-top:-2px}.talkbox .heard:empty{display:none}}
 @media (max-height:500px){.scr:has(.bank)>.tag,.turn.sp:not(.bad) small{display:none}.scr:has(.bank)>.foot{padding-top:3px;gap:5px}.lrow>.cta{min-height:42px}}
 .lay .heard,.talkbox .foot:has(.bank) .heard{min-height:25px;font-size:16px;padding-bottom:0}
 .lay .mid .cp{display:flex;align-items:center;gap:10px;padding:5px 13px}.lay .mid .cp .fo{font-size:19px}.lay .mid .cp em{margin:0;font-size:16px}      /* 新的那個詞，一行寫完 */
@@ -494,7 +503,7 @@ u{text-decoration:none}
 /* 停一下：剛剛學的一列一列 */
 .list .rows{width:100%}.list .it{padding:9px 0}.list .it:last-child{border:0}.list .ln{text-align:left}.list .it .ln .fo{line-height:1.5}.list .slow{display:none}.list .ln[data-lang=ja] .w{display:inline-block}.list .ro{text-wrap:balance}.list .ill.tiny{width:92px;height:74px}
 .path.rd div{display:flex;align-items:center;gap:15px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line)}.path.rd div:not(.ok) b{color:var(--dim);font-weight:500}.path.rd .now b{color:var(--text)!important;font-weight:600!important}
-@media (max-height:700px){.rated .mid .ill{height:84px}}
+@media (max-height:700px){.rated .mid .ill{height:84px}.rated.tight .mid .ill{display:none}}      /* 結果那一頁裝不下：先收圖，中文要看得到 */
 @media (max-height:600px){.rated .mid .ill{display:none}}
 @media (prefers-reduced-motion:reduce){.ill *{animation:none!important}}
 /* 裝不下（fit.js）：字和間距縮小；還是裝不下就用捲的，下緣淡掉、寫「往下滑，還有」 */

@@ -4,6 +4,7 @@ import course as C
 import extra
 import pics
 import tiles
+import tone
 import zero
 
 # 聲音：代號 → (edge-tts 聲音, 音高, 語速)
@@ -21,6 +22,37 @@ FIX = os.path.join(C.ROOT, 'tools', 'tts_fix.json')                # 合成語�
 def speak_text(lang, t, fix):
     s = C.plain(t) if lang == 'ja' else re.sub(r'[<>]', '', t).strip()
     return fix.get(s, s).replace('あはは', 'アハハ')              # 平假名會被念成 a wa wa
+
+
+def whom(lang, zs, ds, au):
+    """每一句標上能對誰講：u 是 1 對誰都可以、2 對長輩主管客戶要換一句、3 先不要對他們講、4 只對熟的朋友講。
+    回傳 {第幾段: {句子: 換成的那句}}，跟那一段的課文放在同一包"""
+    ok, sw = tone.judge(lang)
+    out = {i: {} for i in ds}
+
+    def put(x, i):
+        s = tone.zi(lang, x['t'])
+        w = sw.get(s)
+        if not w:
+            if s in ok:
+                x['u'] = 1
+            return
+        x['u'] = 3 if w.get('no') else 4 if s in tone.FRIEND else 2
+        if s not in out[i]:
+            y = out[i][s] = {k: w[k] for k in ('t', 'zh', 'why') if w.get(k)}
+            if y.get('t'):
+                y['a'] = [au(y, MODEL[lang][0])]
+                if lang == 'ja':
+                    y['r'] = C.romaji(y['t'])
+    for l in zs:
+        for s in l['steps'] + l.get('more', []):
+            for x in [s] if s.get('k') in ('join', 'swap', 'recall', 'versus', 'pick') else [x for x in s.get('lines', []) if x['who'] == 'me']:
+                put(x, 0)
+    for i, ls in ds.items():
+        for d in ls:
+            for x in [s for k in d['say'] for s in k['s']] + (d['tell']['pts'] if d.get('tell') else []) + [a for t in d['sim']['turns'] for a in t['ans']]:
+                put(x, i)
+    return out
 
 
 def main():
@@ -102,6 +134,7 @@ def main():
                 d.pop(k, None)
             ds[no // 100].append(d)
         zs = zero.pack(lang, au, names)                                   # 從零開始的課、怎麼講才禮貌的課
+        bs = whom(lang, zs, ds, au)
         zs, ms = [z for z in zs if z['no'] < 400], [z for z in zs if z['no'] > 400]
         lex = C.lexicon(ds[0]) if lang == 'ja' else {}
         if lang == 'ja':
@@ -110,7 +143,7 @@ def main():
         if lang == 'ja' and os.path.exists(more):
             for k, v in json.load(open(more, encoding='utf-8')).items():
                 lex[k] = '|'.join(dict.fromkeys((lex[k].split('|') if k in lex else []) + v.split('|')))
-        out = {'lang': lang, 'groups': groups, 'common': C.common(lang), 'lex': lex, 'zero': zs, 'man': ms, 'levels': ds[0]}
+        out = {'lang': lang, 'groups': groups, 'common': C.common(lang), 'lex': lex, 'zero': zs, 'man': ms, 'levels': ds[0], 'boss': bs[0]}
         have = {d['no'] for i in (2, 3) for d in ds[i]}                  # 首頁先看得到有哪幾組、各幾個；課文在另外那兩包
         out['more'] = [{**s, 'groups': [{**g, 'nos': [n for n in g['nos'] if n in have]} for g in s['groups'] if have & set(g['nos'])]} for s in later if ds[s['id']]]
         # 隨身：聽數字（每題換一個人念）、五十音
@@ -131,7 +164,7 @@ def main():
             f = os.path.join(C.ROOT, 'data', '%s%d.json' % (lang, i))
             if ds[i]:
                 lx = C.lexicon(ds[i]) if lang == 'ja' else {}
-                p = {'levels': ds[i], 'tiles': {k: v for k, v in tl.items() if own.get(k) == i}, 'lex': {k: v for k, v in lx.items() if v not in lex.get(k, '').split('|')}}
+                p = {'levels': ds[i], 'boss': bs[i], 'tiles': {k: v for k, v in tl.items() if own.get(k) == i}, 'lex': {k: v for k, v in lx.items() if v not in lex.get(k, '').split('|')}}
                 json.dump(p, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
                 print('%s：進階第 %d 段 %d 個場合、檔案 %.0f KB' % (lang, i - 1, len(ds[i]), os.path.getsize(f) / 1024))
             elif os.path.exists(f):

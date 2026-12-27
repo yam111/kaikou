@@ -2,7 +2,7 @@
 import { st, my, save, star, addTalk, addSaid } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
-import { esc, line, gloss, words, chips, chipsHtml } from './text.js';
+import { esc, line, gloss, words, chips, chipsHtml, bare } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
@@ -102,6 +102,7 @@ export function later(lang = st().lang) {
       put(d, p.levels);
       d.levels.push(...p.levels);
       Object.assign(d.tiles, p.tiles);
+      Object.assign(d.boss, p.boss);
       for (const k in p.lex) d.lex[k] = d.lex[k] ? `${d.lex[k]}|${p.lex[k]}` : p.lex[k];
     }
     d.all = true;
@@ -165,7 +166,19 @@ export function btns(x, id, more = '') {
   return `<span class="pb"><button data-play="${r}" aria-label="放聲音">${ico('play')}</button><button class="slow" data-slow="${r}" aria-label="放慢">慢</button>${id ? `<button class="st" data-star="${id}" aria-pressed="${on}" aria-label="收藏">${ico('star')}</button>` : ''}${more}</span>`;
 }
 // 一句一列：外語、圖、中文、放聲音
-export const item = (x, cs, art, more = '', id) => `<div class="it hl">${chipsHtml(cs)}<div class="itb">${art}<p>${esc(x.zh)}${more}</p>${btns(x, id)}</div></div>`;
+export const item = (x, cs, art, more = '', id) => `<div class="it hl">${chipsHtml(cs)}<div class="itb">${art}<p>${esc(x.zh)}${more}</p>${btns(x, id)}</div>${whom(x)}</div>`;
+// 這一句能對誰講（tools/build.py 標的 u）：1 對誰都可以、2 對長輩主管客戶要換一句、3 先不要對他們講、4 只對熟的朋友講。後面三種點開看怎麼換、為什麼
+const WHOM = { 1: '對誰講都可以', 2: '對長輩、主管、客戶要換一句', 3: '對長輩、主管、客戶先不要講', 4: '只對熟的朋友講' };
+export const whom = x => !x.u ? '' : x.u === 1 ? `<p class="whom">${WHOM[1]}</p>` : `<button class="whom" data-whom="${reg(x)}">${WHOM[x.u]}${ico('next')}</button>`;
+function whomSheet(x) {
+  const L = st().lang, b = C().boss[bare(L, x.t)];
+  if (!b) return;
+  sheet(`<h2>${b.t ? '對長輩、主管、客戶，這樣講' : '這一句，先不要對長輩、主管、客戶講'}</h2>
+    <div class="it">${line(L, b.t ? b : x)}${btns(b.t ? b : x)}</div>
+    <p class="note">${esc(b.why)}${/[。！？]$/.test(b.why) ? '' : '。'}</p>
+    <p class="was">${x.u === 4 ? '你學的這句，只對熟的朋友、家人講。跟店員、剛認識的人，也用上面那句。' : b.t ? '你學的這句不用改，對店員、朋友、剛認識的人講剛剛好。' : '對店員、朋友、剛認識的人講沒關係。'}</p>
+    <button class="cta" data-close>知道了</button>`);
+}
 // 上課用的大按鈕：有寫字，看得懂是做什麼的
 export function hearBtns(x) { const r = reg(x); return `<div class="hb"><button data-play="${r}">${ico('play')}再聽一次</button><button data-slow="${r}">${ico('slow')}放慢聽</button></div>`; }
 export const lineOf = (x, o) => line(st().lang, x, o);
@@ -173,6 +186,8 @@ export const hideTip = () => { $('#tip').classList.remove('on'); $$('.w.at').for
 
 document.addEventListener('click', e => {
   if (e.target.closest('#sheet [data-close]')) { closeSheet(); return; }
+  const wb = e.target.closest('[data-whom]');
+  if (wb) { const x = REG.get(wb.dataset.whom); if (x) whomSheet(x); return; }
   const b = e.target.closest('[data-play],[data-slow],[data-star]');
   if (b) {
     if (b.dataset.star) {
