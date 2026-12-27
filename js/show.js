@@ -16,8 +16,8 @@ const L = () => st().lang, FO = t => (L() === 'ja' ? rubyHtml(t) : esc(t));
 const face = (s, w) => ill(s.face[w], 'av');
 // 教的是哪一種講法：[標題, 完整的那句叫什麼, 這種講法叫什麼]
 const KIND = { '': ['講快會變成這樣', '分開講', '講快'], 口語: ['朋友之間常這樣講', '一般講法', '口語'], 熟人: ['跟熟人會這樣講', '客氣一點', '對熟人'], 客氣: ['廣播、店員會換成客氣的字', '平常講', '廣播'], 新聞: ['新聞常用的話', '', '新聞'] };
-// 說明裡的日文，上面標念法：{見てる|miteru}（打包的時候就標好了）
-const noted = t => `<p class="say nt">${t.split(/(\{[^}]+\})/).map(p => { const m = /^\{(.+)\|(.+)\}$/.exec(p); return m ? `<ruby class="jr" lang="ja">${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>` : zhHtml(p); }).join('')}</p>`;
+// 說明裡的日文，上面標念法：{見てる|miteru}（打包的時候就標好了。前後的引號、標點跟它綁在一起，不會掉到下一行）
+const noted = t => `<p class="say nt">${t.split(/([「『（]*\{[^}]+\}[，。？！、：；」』）…]*)/).map(p => { const m = /^([^{]*)\{(.+)\|(.+)\}(.*)$/.exec(p); return m ? `<span class="nb">${m[1]}<ruby class="jr" lang="ja">${esc(m[2])}<rt>${esc(m[3])}</rt></ruby>${m[4]}</span>${m[4] ? '<wbr>' : ''}` : zhHtml(p); }).join('')}</p>`;
 
 view('play', (root, { no }) => {
   const e = epOf(no);

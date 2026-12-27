@@ -80,14 +80,17 @@ export async function play(url, { rate = 1, onLevel, onProg, from = 0, len = 0, 
   el.defaultPlaybackRate = rate;
   const jump = () => { if (from && Math.abs(el.currentTime - from) > .3) el.currentTime = from; };      // 還沒讀到長度就先跟它說從哪裡開始；讀到了再確認一次
   el.onloadedmetadata = from ? jump : null;
+  el.onpause = null;                                                     // 上一段被停下來的通知可能現在才到，不要算到這一段頭上
   jump();
   return new Promise(res => {
     let raf = 0, guard = 0;
     const done = ok => { cancelAnimationFrame(raf); clearTimeout(guard); el.onended = el.onerror = el.onpause = el.onloadedmetadata = null; onLevel?.(0); onProg?.(-1); res(ok); };
     el.onended = () => done(my === token);
     el.onerror = () => done(false);
-    el.onpause = () => { if (my !== token || (onTime && !el.ended)) done(false); };
     const tick = () => { if (my !== token) return done(false); onTime?.(el.currentTime); if (o.env) onLevel?.(o.env[Math.floor(el.currentTime * 30)] || 0); if (o.on && onProg) onProg((el.currentTime - o.on[0]) / (o.on[1] - o.on[0])); raf = requestAnimationFrame(tick); };
-    el.play().then(() => { if (onLevel || onProg || onTime) tick(); guard = setTimeout(() => done(my === token), (((len || el.duration || 8) - from) / rate + 2.5) * 1000); }, () => done(false));
+    el.play().then(() => {
+      if (my !== token) return done(false);
+      el.onpause = () => { if (my !== token || (onTime && !el.ended)) done(false); };
+      if (onLevel || onProg || onTime) tick(); guard = setTimeout(() => done(my === token), (((len || el.duration || 8) - from) / rate + 2.5) * 1000); }, () => done(false));
   });
 }

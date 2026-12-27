@@ -43,12 +43,23 @@ export function line(lang, x, opts = {}) {
 }
 export const bare = (lang, t) => lang === 'ja' ? t.replace(RUBY, '$1').replace(/[<>\s]/g, '') : t.replace(/[<>]/g, '');
 
+// 日文「見て います」：接在「て」後面的 います 不是「在、有」，是正在做、一直是這個樣子。ください 也不是「給我」，是「請」
+const TE = { います: '（正在…、…著）', いる: '（正在…、…著）', いるんです: '（正在…、…著）', いて: '（正在…、…著）', いました: '（那時候在…、…著）', いた: '（那時候在…、…著）', いません: '（沒在…、還沒…）', いない: '（沒在…、還沒…）', いないんです: '（沒在…、還沒…）', いませんでした: '（那時候沒在…）', あります: '（已經…好了、…著）', ある: '（已經…好了、…著）', ください: '請…' };
+const te = (z, k, was = '') => {
+  const on = /[てで]$/.test(was) && was !== 'で', two = /^([^（].*?)[，、]?(（〜て[^）]*）)$/.exec(z || '');      // 兩種意思都寫了的（在，（〜ている＝正在…））：看前面是不是「て」，只留這一句用的那個
+  if (two && /^い|^あ/.test(k)) return on ? two[2] : two[1];
+  return on && TE[k] && /^(在|有|不在|沒有|請給我|請、請給我)/.test(z || '') ? TE[k] : z;
+};
+
 // 點一個詞 → 中文。英文先找包含這個字的片語（to go＝外帶）。
+// 前一個詞；中間有標點就不算接在一起。「しない で」連著看
+const before = (ws, i) => { const w = ws[i - 1]; return !w || /[、。，！？!?…」]$/.test(w) ? '' : (clean(w) === 'で' && /ない$/.test(ws[i - 2] || '') ? 'ない' : '') + clean(w).replace(RUBY, '$1'); };
 const clean = w => w.replace(/[<>]/g, '').replace(/[、。，．！？!?…「」『』・:：;；"“”]/g, '');
 export function gloss(lang, el, dict) {
   const w = clean(el.dataset.w);
-  if (lang === 'ja') return { w: w.replace(RUBY, '$1'), k: w.replace(RUBY, '$2'), zh: dict[w] ?? dict[w.replace(/[-’']/g, '')] };
-  const sibs = [...el.parentElement.querySelectorAll('.w')], at = sibs.indexOf(el), norm = s => clean(s).toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '').replace(/\.$/, '').replace(/s'$/, 's');
+  const sibs = [...el.parentElement.querySelectorAll('.w')], at = sibs.indexOf(el);
+  if (lang === 'ja') return { w: w.replace(RUBY, '$1'), k: w.replace(RUBY, '$2'), zh: te(dict[w] ?? dict[w.replace(/[-’']/g, '')], w, before(sibs.map(s => s.dataset.w), at)) };
+  const norm = s => clean(s).toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '').replace(/\.$/, '').replace(/s'$/, 's');
   const ws = sibs.map(s => norm(s.dataset.w));
   for (let n = 5; n > 1; n--) for (let i = Math.max(0, at - n + 1); i <= at && i + n <= ws.length; i++) { const k = ws.slice(i, i + n).join(' '); if (dict[k]) return { w: k, zh: dict[k], p: ws[i - 1], n: ws[i + n] }; }
   return { w: ws[at], zh: dict[ws[at]], p: ws[at - 1], n: ws[at + 1] };
@@ -67,7 +78,36 @@ const put = (z, s) => z.endsWith(s) ? z : z.replace(/(（[^）]*）)?$/, s + '$1
 const JOIN = (z, k, m) => k === 'の' ? /^的/.test(m) ? put(z, '的') : z : k === 'から' ? /^因為/.test(m) ? '因為' + z : m === '從……' ? '從' + z : z : k === 'も' ? /^(竟|居)然有/.test(m) ? '竟然有' + z : m === '也' ? put(z, '也') : z : k === 'と' ? /^和/.test(m) ? put(z, '和') : z : ADD[k](z, '');
 // 格子裡只放得下短的：是、好、（接電話）喂 → 是、好；不好意思（叫人、借過）→ 不好意思。長的說明，點那個字才看得到
 const brief = z => { if (z[0] === '（') return z; const s = z.replace(/、（[^）]*）[^、]*$/, ''); return s.length > 9 ? s.replace(/(.)（[^）]+）$/, '$1') : s; };
-const ADD = { の: z => /的$/.test(z) ? z : z + '的', から: z => '從' + z, まで: z => '到' + z, も: z => z + '也', と: z => z + '和', か: ask, でしょうか: ask, ね: isnt, よね: isnt };
+const ADD = { まで: z => '到' + z, か: ask, でしょうか: ask, ね: isnt, よね: isnt };
+// 沒有一句一句標的課：看前面那個詞是東西、地方、時間（n），還是動詞、だ、ない（v）、形容詞（a）、て（t）。結尾的假名就分得出來，會認錯的寫在 NOUN。例子在 test/join.mjs
+const NOUN = /(近く|多く|遠く|早く|遅く|向こう|[くぐ]らい|[一二三四五六七八九]つ|いくつ|違い|匂い|手伝い|向かい|扱い|思い|払い|祝い|使い|見舞い|願い|占い|沿い|付き添い|付き合い|誘い|酔い|いつ|ほう|あなた|きれい|おととい|^ただ|ふつう|きのう|ありがとう|おはよう|あさって|焼きたて)$/;
+const kind = k => { const s = k.replace(RUBY, '$1'); return NOUN.test(s) || !/[ぁ-ん]$/.test(s) ? 'n' : /[てで]$/.test(s) ? 't' : /い$/.test(s) ? /(た|[^く]な|たくな)い$|^ない$/.test(s) ? 'v' : 'a' : /([うくぐすつぬぶむるただ]|ません)$/.test(s) ? 'v' : 'n'; };
+const SAID = /^(思|言|伝|呼|考|頼|答|書|感|申|分かっ|聞(?!こ)|いう|いい[またん]|いっ[てた]|いえ[なばる]|な[るっり]|する|し[てたま]|され|させ)/;      // と 後面接這些：前面是說的、想的內容
+const SOME = { 何か: '什麼、某個', 誰か: '某個人', どこか: '某個地方', どちらか: '其中一個', どっちか: '其中一個', いつか: '有一天', どうか: '（是不是、有沒有）', どっちも: '兩個都', どちらも: '兩個都', どれも: '每個都' };
+const ALONE = { で: '那、然後', は: '（結巴，話還沒講出來）' };      // 自己一格、後面停一下的小字：で、何 食べる？
+const plus = (z, s) => /^（[^）]*）$/.test(z) || z.endsWith(s) ? z : /＝[^）]*）$/.test(z) ? put(z, s) : z + s;      // 媽媽（母の日＝母親節）→ 媽媽的（母の日＝母親節）
+const HOW = /^[一二三四五六七八九十百何0-9０-９]+(回|枚|個|本|人|つ|時間|週間|年|か月|ヶ月|日間|分間)$/;      // 多少：二回まで＝最多兩次、三年も＝三年這麼久
+// c：前面那一塊，k：小字（raw 連標點），next：下一個詞，x：整句
+const bit = (c, k, raw, next, x) => {
+  const z = c.zh, a = c.keys[0].replace(RUBY, '$1'), one = c.keys.length === 1, was = c.keys[c.keys.length - 1], t = kind(a), end = !next || /[。？！?!…]/.test(raw), n = next.replace(RUBY, '$1');
+  if (!z) return z;
+  if (one && !end && SOME[a + k]) return SOME[a + k];
+  if (k === 'か' || k === 'でしょうか') return one && k === 'か' && !end && /^どう/.test(n) ? z : one && t === 'n' && !end && kind(n) === 'n' && !/^(ど|な$)/.test(n) ? plus(z, '或') : ask(z);
+  if (k === 'ね' || k === 'よね') return /對|是吧|是嗎/.test(x.zh || '') ? isnt(z, c.keys.join('')) : z;
+  if (k === 'に') return was === 'まで' && c.keys.length === 2 ? HOW.test(a) ? z : plus(z.replace(/^到/, ''), '以前') : z;      // 明日までに＝明天以前
+  if (k === 'から') return one ? t === 'n' ? '從' + z : t === 't' ? plus(z, '之後') : '因為' + z : /(です|でした|ます)$/.test(was) ? '因為' + z : z;
+  if (!one) return z;
+  if (k === 'まで') return (HOW.test(a) ? '最多' : '到') + z;
+  if (k === 'も') return /^何[^か]/.test(a) ? z.replace(/^幾/, '好幾') : HOW.test(a) && !/人$/.test(a) && !(a[0] === '一' && /ない|ません/.test(x.t)) ? z + (/[年間月日分]$/.test(a) ? '這麼久' : '這麼多') : plus(z, '也');
+  if (k === 'の') return t === 'v' || (t === 'a' && end) ? /[？?]/.test(raw) ? ask(z) : z : plus(z, '的');
+  if (k === 'と') {
+    if (SAID.test(n)) return z;
+    if (t !== 'n') return t === 't' ? z : plus(z, '的話');      // 押すと痛い＝按的話會痛
+    const h = z.split(/[、，（]/)[0], w = (x.zh || '').replace(/[與跟]/g, '和');
+    return w.includes('和' + h) || (!w.includes(h + '和') && (kind(n) !== 'n' || /^(同じ|一緒|別|違|似|[二三]人)/.test(n))) ? '和' + z : plus(z, '和');      // 友達と 行く＝和朋友、お茶と コーヒー＝茶和
+  }
+  return z;
+};
 const enKey = s => clean(s).toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '');
 const kanaLen = w => [...w.replace(RUBY, '$2')].filter(c => /[ぁ-んァ-ヶー]/.test(c) && !/[ゃゅょャュョぁぃぅぇぉァィゥェォ]/.test(c)).length;
 const sylls = w => Math.max(1, (w.toLowerCase().replace(/e\b/, '').match(/[aeiouy]+/g) || []).length);
@@ -86,16 +126,17 @@ export function chips(lang, x, own = {}, dict = {}) {
       if (!ks[i]) { if (last) { last.h += esc(ws[i]); last.n++; } i++; continue; }
       let n = Math.min(at ? at[i][3] : 5, ws.length - i);      // 教過的一整塊（もう 一度、予約 して います）先比長的
       for (; n > 1 && !at; n--) if (own[ks.slice(i, i + n).join('')] !== undefined && !ws.slice(i, i + n - 1).some(gap) && ks.slice(i, i + n).every(Boolean)) break;
-      const m = at?.[i][2], part = ws.slice(i, i + n), k = ks.slice(i, i + n).join(''), r = part.map(() => rs.shift() || '').join(' '), h = part.map(rubyHtml).join(''), w = part.reduce((a, y) => a + kanaLen(y), 0), g = gap(part[n - 1]);
+      const m = at?.[i][2], was = before(ws, i), part = ws.slice(i, i + n), k = ks.slice(i, i + n).join(''), r = part.map(() => rs.shift() || '').join(' '), h = part.map(rubyHtml).join(''), w = part.reduce((a, y) => a + kanaLen(y), 0), g = gap(part[n - 1]);
       i += n;
       if (n === 1 && last && !last.g && (STICK.has(k) || TAIL.has(k))) {
+        if (!at) last.zh = bit(last, k, part[0], ks.slice(i).find(y => y && !STICK.has(y)) || '', x);
         last.h += h; last.r += ' ' + r; last.w += w; last.g = g; last.n++; last.keys.push(k);
-        if (ADD[k] && last.zh && (last.keys.length === 2 || TAIL.has(k))) last.zh = at ? JOIN(last.zh, k, m) : ADD[k](last.zh, last.keys.slice(0, -1).join(''));
+        if (at && (ADD[k] || /^(の|から|も|と)$/.test(k)) && last.zh && (last.keys.length === 2 || TAIL.has(k))) last.zh = JOIN(last.zh, k, m);
         continue;
       }
-      out.push({ keys: [k], h, r, zh: m ?? look(k), w: w || 1, g, n });
+      out.push({ keys: [k], h, r, zh: m ?? ((g && ALONE[k]) || te(look(k), k, was)), w: w || 1, g, n });
     }
-    return out.map(c => { const j = c.keys.join(''); return { ...c, k: c.keys[0], j, zh: at ? c.zh : own[j] ?? c.zh }; });
+    return out.map(c => { const j = c.keys.join(''); return { ...c, k: c.keys[0], j, zh: at || c.keys.length === 1 ? c.zh : own[j] ?? c.zh }; });
   }
   const ks = ws.map(enKey);
   let art = null;

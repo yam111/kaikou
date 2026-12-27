@@ -19,7 +19,9 @@ LOG = """() => { window.__cap = []; window.__mo?.disconnect(); (window.__mo = ne
   const c = document.querySelector('.tvs .cap'); if (!c) return;
   const x = [c.innerText.replace(/\\s+/g, ''), [...document.querySelectorAll('.fc.on')].map(e => e.dataset.w).join(), window.__el?.currentTime || 0], y = window.__cap[window.__cap.length - 1];
   if (!y || y[0] !== x[0] || y[1] !== x[1]) window.__cap.push(x);
-})).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); }"""
+})).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  window.__gap = []; let a = 0; const me = window.__lg = (window.__lg || 0) + 1;      // 瀏覽器自己頓住、兩格之間聲音跑掉一大段的地方（六倍快的時候常有，那一段不能怪字幕）
+  const f = () => { if (me !== window.__lg) return; const b = window.__el?.currentTime || 0; if (b - a > .45) window.__gap.push([a, b]); a = b; requestAnimationFrame(f); }; f(); }"""
 
 
 def main():
@@ -89,6 +91,7 @@ def main():
             tap('.foot [data-a=on]', 100)
             p.evaluate(LOG)
             tap('[data-c=zh]', 10)
+            p.evaluate("window.__gap?.push([0, window.__el?.currentTime || 0])")      # 測試自己按開字幕之前，本來就沒有字
             if not idle(PL + ".includes('先停')", 9000):
                 no_('按了開始沒有播', p.evaluate(PL))
             look()
@@ -119,15 +122,16 @@ def main():
                 p.evaluate("document.querySelector('[data-c=slow]').click()")
             if not idle(PL + ".includes('再聽一次')", 110000):
                 no_('整集沒有放完', p.evaluate(PL))
-            got, i, miss, late = p.evaluate('window.__cap'), 0, [], []
+            got, i, miss, late, gap = p.evaluate('window.__cap'), 0, [], [], p.evaluate('window.__gap')
             if n == 2:                                                     # 這次是從頭一口氣放完的：每一句都要出來過
                 for k, (z, w, t0, t1) in enumerate(s['x']):
                     j = next((j for j in range(i, len(got)) if got[j][0] == z and got[j][1] == w), None)
                     if j is None:
-                        miss.append(z)
+                        if not any(a <= t0 + .1 and t1 - .1 <= b for a, b in gap):
+                            miss.append(z)
                         continue
                     i = j
-                    if not t0 - .15 <= got[j][2] <= t0 + .75:              # 六倍快，一格大約 0.1 秒
+                    if not t0 - .15 <= got[j][2] <= max([t0 + .75] + [b + .3 for a, b in gap if a <= t0 + .1 and t0 <= b]):      # 六倍快，一格大約 0.1 秒
                         late.append([z, round(t0, 2), round(got[j][2], 2)])
                 if miss:
                     no_('字幕、亮的人漏了', miss[:4])
@@ -151,7 +155,7 @@ def main():
             p.wait_for_selector('.cov [data-a=go]', timeout=20000)
             p.wait_for_timeout(400)
             s = p.evaluate("""(()=>{const s=kk.C().sby[%d];return {p:s.pages.map(g=>g.x.filter(x=>x.t&&!x.paper).map(x=>x.t)),all:s.pages.map(g=>g.x.length),q:s.asks.map(q=>[q.opts[0].t||q.opts[0].zh,q.at,!!q.t,!!q.first]),n:s.new.length,
-              f:s.fast.map(f=>[f.ex.length,!!f.full]),me:s.me,tl:s.mix.tl,x:s.mix.tl.map(([a,b,i,k])=>{const x=s.pages[i].x[k];return [x.zh.replace(/\\s+/g,''),x.who||'',a,b]})}})()""" % no)
+              f:s.fast.map(f=>[f.ex.length,!!f.full]),me:s.me,hot:s.me.map(w=>s.pages.some(g=>g.x.some(x=>x.who===w&&x.u>1))),tl:s.mix.tl,x:s.mix.tl.map(([a,b,i,k])=>{const x=s.pages[i].x[k];return [x.zh.replace(/\\s+/g,''),x.who||'',a,b]})}})()""" % no)
             look()
             words('封面')
             tap('.cov [data-a=go]')
@@ -290,8 +294,8 @@ def main():
                     p.locator('#sheet [data-close]').first.tap()
                     p.wait_for_timeout(350)
             _, n = walk(a, '', shots=False, limit=260, look=who, end='h1.big:has-text("你演完")')
-            if not hot:
-                no_('整集沒有一句寫只對誰講')
+            if bool(hot) != s['hot'][no % len(s['me'])]:
+                no_('要對別人換一句的沒有標出來', [len(hot), s['hot']])
             if not p.evaluate("!!kk.my().lv[%d].told" % no) or not p.locator('h1.big:has-text("你演完")').count():
                 no_('演完沒有記下來')
             look()

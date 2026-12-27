@@ -46,19 +46,32 @@ def data(lang):
     return d
 
 
-# Windows 上的蘋果核心不能解 mp3（真的 iPhone 可以）：換成假的播放器，長度照檔案大小算、放得比較快，畫面的流程一樣走得完
+# Windows 上的蘋果核心不能解 mp3（真的 iPhone 可以）：換成假的播放器，長度照檔案裡寫的算、快慢照 App 設的（沒有另外加快的測試就放五倍快），畫面的流程一樣走得完
 FAKE = r"""(() => {
-  const P = HTMLMediaElement.prototype, S = new WeakMap(), FAST = 5;
-  const s = e => { let x = S.get(e); if (!x) S.set(e, x = { src: '', at: 0, on: 0, t: 0, dur: .5, ready: Promise.resolve() }); return x; };
-  const now = x => Math.min(x.dur, x.at + (x.on ? (performance.now() - x.t) / 1000 * FAST : 0));
-  const go = (e, x) => { clearTimeout(x.h); x.t = performance.now(); x.on = 1; x.h = setTimeout(() => { if (!x.on) return; x.at = x.dur; x.on = 0; e.dispatchEvent(new Event('ended')); }, (x.dur - x.at) * 1000 / FAST); };
+  const P = HTMLMediaElement.prototype, S = new WeakMap();
+  const s = e => { let x = S.get(e); if (!x) S.set(e, x = { src: '', at: 0, on: 0, t: 0, dur: .5, rate: 1, slow: 1, end: false, ready: Promise.resolve() }); return x; };
+  const v = x => x.rate >= 4 ? x.rate : x.rate * 5;
+  const now = x => Math.min(x.dur, x.at + (x.on ? (performance.now() - x.t) / 1000 * v(x) : 0));
+  const go = (e, x) => { clearTimeout(x.h); x.t = performance.now(); x.on = 1; x.end = false; x.h = setTimeout(() => { if (!x.on) return; x.at = x.dur; x.on = 0; x.end = true; e.dispatchEvent(new Event('ended')); }, (x.dur - x.at) * 1000 / v(x)); };
+  // mp3 幾秒：檔頭有寫幾格就照格數，沒寫就照位元率
+  const secs = b => {
+    let i = b[0] === 73 && b[1] === 68 && b[2] === 51 ? 10 + (b[6] << 21 | b[7] << 14 | b[8] << 7 | b[9]) : 0;
+    while (i < b.length - 4 && !(b[i] === 255 && (b[i + 1] & 224) === 224)) i++;
+    const one = (b[i + 1] >> 3 & 3) === 3, two = (b[i + 1] >> 3 & 3) === 2, hz = [44100, 48000, 32000][b[i + 2] >> 2 & 3] / (one ? 1 : two ? 2 : 4);
+    const k = (one ? [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320] : [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160])[b[i + 2] >> 4];
+    for (let j = i; j < i + 60 && j < b.length - 12; j++) { const w = String.fromCharCode(b[j], b[j + 1], b[j + 2], b[j + 3]); if ((w === 'Xing' || w === 'Info') && b[j + 7] & 1) return (b[j + 8] << 24 | b[j + 9] << 16 | b[j + 10] << 8 | b[j + 11]) * (one ? 1152 : 576) / hz; }
+    return k ? (b.length - i) * 8 / k / 1000 : b.length / 6000;
+  };
   const def = (k, get, set) => Object.defineProperty(P, k, { configurable: true, get() { return get(s(this), this); }, set(v) { set?.(s(this), v, this); } });
-  def('src', x => x.src, (x, v, e) => { clearTimeout(x.h); x.src = v; x.at = x.on = 0; x.ready = fetch(v).then(r => r.blob()).then(b => { x.dur = Math.max(.3, b.size / 6000); setTimeout(() => e.dispatchEvent(new Event('loadedmetadata')), 0); }).catch(() => {}); });
+  def('src', x => x.src, (x, v, e) => { clearTimeout(x.h); clearTimeout(x.p); x.src = v; x.at = x.on = 0; x.end = false; x.rate = x.slow; x.ready = fetch(v).then(r => r.arrayBuffer()).then(b => { x.dur = Math.max(.3, secs(new Uint8Array(b))); setTimeout(() => e.dispatchEvent(new Event('loadedmetadata')), 0); }).catch(() => {}); });      // 換檔案：還沒送出去的「停了」通知就不送了，跟真的瀏覽器一樣
   def('currentTime', now, (x, v, e) => { x.at = v; if (x.on) go(e, x); });
+  def('playbackRate', x => x.rate, (x, v, e) => { x.at = now(x); x.rate = v; if (x.on) go(e, x); });
+  def('defaultPlaybackRate', x => x.slow, (x, v) => { x.slow = v; });
   def('duration', x => x.dur);
   def('paused', x => !x.on);
+  def('ended', x => x.end);
   P.play = function () { const x = s(this); return x.ready.then(() => { if (x.at >= x.dur) x.at = 0; go(this, x); }); };
-  P.pause = function () { const x = s(this); if (!x.on) return; x.at = now(x); x.on = 0; clearTimeout(x.h); setTimeout(() => this.dispatchEvent(new Event('pause')), 0); };
+  P.pause = function () { const x = s(this); if (!x.on) return; x.at = now(x); x.on = 0; clearTimeout(x.h); x.p = setTimeout(() => this.dispatchEvent(new Event('pause')), 0); };
 })();"""
 
 
