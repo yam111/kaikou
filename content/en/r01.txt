@@ -35,7 +35,7 @@ P en-r01-4
 - I don't want a pizza. | 我不想要披薩。
 - But the pizza place is near my home. | 可是那家披薩店就在我家附近。
 - So I go there. | 所以我去了。
-- "Excuse me," I say. "I'm not Danny." | 「不好意思，」我說，「我不是丹尼。」
+- "Excuse me," I say. "You called me, but I'm not Danny." | 「不好意思，」我說，「你打給我，可是我不是丹尼。」
 > the pizza man | "OK, OK." | 「好，好。」
 - He looks at his computer. | 他看了看電腦。
 > the pizza man | "Danny. One big pizza. Extra pineapple." | 「丹尼。一個大披薩。鳳梨加量。」
@@ -59,13 +59,13 @@ P en-r01-6
 
 Q 電話打來的時候，對方以為小琳是誰？ | 丹尼 | 披薩店的老闆 | 小琳的朋友 | 3-1
 Q 小琳為什麼去披薩店？ | 去說她不是丹尼 | 因為她想吃鳳梨披薩 | 因為她在那裡上班 | 4-4
-Q 披薩多少錢？ | 不用付，已經有人付過了 | 小琳付了錢 | 老闆請客 | 5-4
-Q 小琳最後怎麼處理那個披薩？ | 說不喜歡鳳梨，還是全部吃完 | 拿回去還 | 送給丹尼 | 6-7
+Q 小琳要付披薩的錢嗎？ | 不用，已經付過了 | 要，她付了錢 | 不用，老闆請客 | 5-4
+Q 小琳最後怎麼處理那個披薩？ | 自己吃了八片 | 拿回去還 | 送給丹尼 | 6-7
 
 T 沒聽清楚怎麼說 | 只說 What? 會有點衝。先說 Sorry，再請對方講一次。 | Sorry, can you say that again? | 不好意思，可以再說一次嗎？
 
 S I have a new phone number. | 我有一個新號碼。
 S But my phone rings. | 可是我的電話響了。
 S I'm not Danny. | 我不是丹尼。
-S He gives me a big box. | 他給我一個大盒子。
+S The pizza man gives me a big box. | 披薩店的人給我一個大盒子。 | en-r01-4
 S I eat eight slices. | 我吃了八片。

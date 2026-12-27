@@ -15,11 +15,11 @@ B even | 連…都 | 連平常不會的都算進來：even the pineapple＝連�
 P en-r11-1
 - Rose cooked all afternoon, and I cut the vegetables. | 蘿絲煮了一個下午，我負責切菜。
 - I cut a lot of vegetables before I asked her. | 我切了好多菜，才敢問她。
-- "How long did you know?" I said. "About New York." | 「你知道多久了？」我說，「紐約的事。」
+- "How long have you known?" I said. "About New York." | 「你知道多久了？」我說，「紐約的事。」
 > Rose | "Since July." | 「從七月就知道了。」
 - I almost cut my finger. "July?" | 我差點切到手。「七月？」
 > Rose | "I needed a new pillow, so I took the number 7 bus." | 「我想買個新枕頭，所以搭了 7 號公車。」
-> Rose | "There was a king in front of the store. He was throwing a sign." | 「店門口有一個國王，在丟一塊牌子。」
+> Rose | "There was a king in front of the store. He was throwing a sign in the air." | 「店門口有一個國王，把一塊牌子往上丟。」
 > Rose | "He was very good." | 「他丟得很好。」
 - "Did he see you?" | 「他有看到你嗎？」
 > Rose | "No. I stood behind the bus stop and watched him for an hour." | 「沒有。我站在公車站後面，看了他一個小時。」
@@ -99,15 +99,15 @@ P en-r11-5
 - She opened them. | 她睜開眼睛。
 - I knew when. | 我知道就是現在。
 
-q How did Rose know about the bed store? | 蘿絲怎麼知道床店的事？ | She went there for a pillow and saw Danny=她去買枕頭，看到了丹尼 | Lin told her=小琳告訴她的 | Danny called her=丹尼打電話跟她說的 | 1-7
-q Who paid for the pizza? | 披薩是誰付的錢？ | Rose, every week=蘿絲，每個星期都付 | The pizza man=披薩店老闆 | Danny, from New York=丹尼從紐約付的 | 3-9
+q What did Rose see at the bed store in July? | 蘿絲七月在床店看到什麼？ | A king with a sign=一個拿牌子的國王 | A letter from New York=紐約寄來的信 | Lin and her cat=小琳和她的貓 | 1-7
+q Who paid for the pizza? | 披薩是誰付的錢？ | Rose, every week=蘿絲，每個星期都付 | The pizza man=披薩店的人 | Danny, from New York=丹尼從紐約付的 | 3-9
 q What are the "three words"? | 「三個字」是哪三個字？ | "Did you eat?"=「你吃了沒？」 | "I am sorry."=「對不起。」 | "Where are you?"=「你在哪裡？」 | 6-4
 q Why did Rose say, "I can't hear you"? | 蘿絲為什麼說「我聽不到」？ | She wanted to hear "thank you" again=她想再聽一次「謝謝」 | Her ears are bad=她耳朵不好 | The music was too loud=音樂太大聲 | 7-10
-q At the end, Lin says, "I knew when." What does she mean? | 最後小琳說「I knew when」，是什麼意思？ | She knows when to clap=她知道什麼時候要拍手了 | She knows when to go home=她知道該回家了 | She knows when dinner starts=她知道幾點吃飯 | 8-8
+q At the end, Lin says, "I knew when." What does she mean? | 最後小琳說「I knew when」，是什麼意思？ | She knows when to clap=她知道什麼時候要拍手了 | She knows when to go home=她知道什麼時候該回家 | She knows when dinner starts=她知道幾點吃飯 | 8-8
 
 T 拿禮物給人 | 去別人家吃飯，帶花、甜點都可以。拿給主人的時候，就說 This is for you。 | This is for you. Happy birthday! | 這個送你，生日快樂！
 
-S Rose knew about the bed store since July. | 蘿絲從七月就知道床店的事了。
+S Rose already knew about the bed store. | 蘿絲早就知道床店的事了。
 S She paid for the pizza every week. | 披薩的錢是她每個星期付的。
 S Danny was outside for thirty minutes. | 丹尼在外面站了三十分鐘。
 S He said, "Did you eat?" and she hugged him. | 他說「你吃了沒？」，她抱住了他。

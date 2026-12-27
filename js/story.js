@@ -151,7 +151,7 @@ async function page(box, s, p, i, at) {
   const X = p.x, says = X.map((x, k) => k).filter(k => X[k].a), who = s.lv < 3;
   // 紙上寫的、只給看的：「　」隔開的一截一截，「／」是換行
   const slip = x => { const cut = (t, f) => t.split('／').map(r => `<span class="lr">${r.split('　').map(y => `<span class="ph">${f(y)}</span>`).join(' ')}</span>`).join(''); return `<div class="ln" data-lang="${L()}"><p class="fo" lang="${L()}">${cut(x.t, L() === 'ja' ? rubyHtml : esc)}</p><p class="zh">${cut(x.zh, esc)}</p></div>`; };
-  const one = (x, k) => `<div class="sn${x.paper ? ' slip' : x.who ? ' said' : ''}" data-k="${k}">${x.who && who ? `<small class="by">${esc(s.cast[x.who] || x.who)}</small>` : ''}${x.a ? line(L(), x) : slip(x)}</div>`;
+  const one = (x, k) => `<div class="sn${x.sfx ? ' sfx' : x.paper ? ' slip' : x.who ? ' said' : ''}" data-k="${k}">${x.who && who ? `<small class="by">${esc(s.cast[x.who] || x.who)}</small>` : ''}${x.a ? line(L(), x) : slip(x)}</div>`;
   const d = scr(box, '', `${ill(p.pic, 'pl')}<div class="tx${zhOn ? ' zh1' : ''}">${X.map(one).join('')}</div>`,
     `<div class="pick1" hidden></div><div class="ctl"><button data-c="play"></button><button data-c="slow" aria-pressed="${!!st().set.slowly}">${ico('slow')}慢一點</button><button data-c="zh" aria-pressed="${zhOn}">${ico('zh')}看中文</button></div><div class="two">${at ? '<button class="sub" data-a="prev">上一頁</button>' : ''}<button class="cta" data-a="next">${i + 1 < s.pages.length ? '下一頁' : '讀完了，考考我'}</button></div>`, 'tale'), m = $('.mid', d), tx = $('.tx', d), els = $$('.sn', d), pl = $('[data-c=play]', d), pick = $('.pick1', d);
   $('.tag', d).remove();

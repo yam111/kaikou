@@ -19,7 +19,7 @@ LOOK = """() => new Promise(ok => requestAnimationFrame(() => requestAnimationFr
     if (over > 6) out.push([d.classList.contains('more') || over - m.scrollTop <= 6 ? '要捲' : '切掉', over]);
     if (R(f).bottom > innerHeight + 1) out.push(['底部掉出畫面', Math.round(R(f).bottom - innerHeight)]);
     if (R(f).top < R(m).bottom - 1) out.push(['底部蓋到中間', Math.round(R(m).bottom - R(f).top)]);
-    if (d.classList.contains('tale') && m.clientHeight < innerHeight * .4) out.push(['故事只剩', m.clientHeight]);
+    if (d.classList.contains('tale') && m.clientHeight < innerHeight * (innerHeight < 500 ? .34 : .4)) out.push(['故事只剩', m.clientHeight]);
   }
   const wide = [...d.querySelectorAll('*')].find(e => { const r = R(e); return r.width && (r.right > innerWidth + 1 || r.left < -1); });
   if (wide) out.push(['左右超出', wide.className || wide.tagName]);

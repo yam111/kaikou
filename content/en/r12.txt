@@ -38,7 +38,7 @@ P en-r12-2
 - That night, I counted. | 那天晚上，我數了數。
 - In November, there was only one name in my phone. It was Mom. | 十一月的時候，我手機裡只有一個名字：媽媽。
 - Now there were fourteen. | 現在有十四個。
-- One of them was a dog. Rose's neighbor gave me his number, for Mr. President. | 其中一個是狗。蘿絲的鄰居把電話給了我，說是總統先生的。
+- One of them was a dog. Rose's neighbor gave me Mr. President's number. | 其中一個是狗。蘿絲的鄰居把總統先生的電話給了我。
 
 P -
 - So I kept the number, and Danny got a new one. | 所以號碼我留下了，丹尼換了一個新的。
@@ -65,9 +65,9 @@ P en-r12-4
 - It was a young woman. She spoke slowly, and very carefully. | 是一個年輕的女生。她說得很慢，很小心。
 > a young woman | "Hi. I'm sorry. My English is not very good." | 「你好，不好意思，我的英文不太好。」
 - "That's OK," I said. "Take your time." | 「沒關係，」我說，「慢慢來。」
-> a young woman | "I'm new here. I saw a paper at the library." | 「我剛來這裡。我在圖書館看到一張紙。」
+> a young woman | "I'm new here. I saw a flyer at the library." | 「我剛來這裡。我在圖書館看到一張傳單。」
 > a young woman | "It says, 'Do you want to practice English? Call this number.'" | 「上面寫：『想練習英文嗎？請打這個號碼。』」
-- I put that paper there last week. I printed it at work. | 那張紙是我上個星期貼的，在上班的地方印的。
+- I put up that flyer last week. I printed it at work. | 那張傳單是我上個星期貼的，在上班的地方印的。
 - Then she asked me something. | 然後，她問了我一句話。
 
 P en-r12-5
@@ -82,8 +82,8 @@ P en-r12-5
 
 q Why is the first sentence hard to understand? | 第一句為什麼很難懂？ | Monday is a day, and it's also the cat's name=Monday 是星期一，也是貓的名字 | Lin's English is bad=小琳的英文不好 | Danny isn't home=丹尼不在家 | 1-2
 q Why did Danny say, "Keep it"? | 丹尼為什麼說「留著吧」？ | Because Lin's friends are in that phone, too=因為小琳的朋友也都在裡面 | Because the phone is old=因為手機很舊 | Because he doesn't like phones=因為他不喜歡手機 | 3-2
-q Why does Lin's mom say, "Are you OK?" | 小琳的媽媽為什麼說「你還好嗎」？ | Lin doesn't usually eat vegetables=小琳平常不吃蔬菜 | Lin is crying=小琳在哭 | It's nine in the morning=因為是早上九點 | 5-6
-q How did the young woman get Lin's number? | 那個女生怎麼會有小琳的號碼？ | From a paper at the library=從圖書館貼的一張紙 | From Danny=丹尼給的 | From a pizza box=披薩盒上寫的 | 6-6
+q Why does Lin's mom say, "Are you OK?" | 小琳的媽媽為什麼說「你還好嗎」？ | Lin doesn't usually eat vegetables=小琳平常不吃蔬菜 | Lin is crying=小琳在哭 | It's nine in the morning=因為是早上九點 | 5-7
+q How did the young woman get Lin's number? | 那個女生怎麼會有小琳的號碼？ | From a flyer at the library=從圖書館貼的傳單 | From Danny=丹尼給的 | From a pizza box=披薩盒上寫的 | 6-6
 q What is different about the last call? | 最後這通電話，跟以前有什麼不一樣？ | The caller wants Lin, not Danny=打來的人要找的是小琳，不是丹尼 | It comes at eight o'clock=是八點打來的 | No one says anything=沒有人說話 | 7-3
 
 T 電話裡的「我就是」 | 對方問 Is this Lin?，是問「請問是小琳嗎」。你回答 This is Lin，就是「我就是」。 | Yes, this is Lin. | 對，我就是小琳。
@@ -93,3 +93,5 @@ S But he said, "Keep it." | 可是他說：「留著吧。」
 S Rose still calls me at eight. | 蘿絲還是八點打給我。
 S One night, a young woman called and asked, "Is this Lin?" | 有一天晚上，一個女生打來問：「請問是小琳嗎？」 | en-r12-5
 S I asked her, "Did you eat?" | 我問她：「你吃了沒？」 | en-r12-5
+
+W 6-8 put up=貼

@@ -92,10 +92,10 @@ P -
 - I looked at her. She knew how to do it. | 我看著她。她根本就會用。
 
 q What does Rose want for her birthday? | 蘿絲生日想要什麼？ | To see Danny's face=看看丹尼的臉 | To go to New York=去紐約 | A new phone=一支新手機 | 1-7
-q Where did "New York" come from? | 「紐約」是哪裡來的？ | Lin printed it at work=小琳在上班的地方印的 | Jo bought it=喬買的 | It was on the wall of the store=本來就在店裡的牆上 | 2-4
+q Where did "New York" come from? | 「紐約」是哪裡來的？ | Lin printed it=小琳印出來的 | Jo bought it=喬買的 | Danny took a photo there=丹尼去那裡拍的 | 2-4
 q Rose asks, "And it's so dark?" What is wrong? | 蘿絲問「天就這麼黑了？」是哪裡不對？ | It's afternoon, but the picture is New York at night=明明是下午，圖卻是晚上的紐約 | Her phone is broken=她的手機壞了 | Danny is wearing black=丹尼穿黑色的衣服 | 4-10
 q What was the "wind"? | 「風」是什麼？ | Marcus with a hair dryer=馬庫斯拿著吹風機 | A big truck=一台大卡車 | An open window=開著的窗戶 | 3-2
-q How do we know Rose can use a phone very well? | 從哪裡看得出來，蘿絲其實很會用手機？ | She ended the call by herself=她自己把視訊關掉了 | She called Danny=她打給丹尼 | She bought a new one=她買了一支新的 | 7-10
+q What did Rose do at the end of the call? | 視訊最後，蘿絲做了什麼？ | She ended it by herself=她自己把視訊關掉了 | She asked Lin for help=她請小琳幫忙 | She dropped the phone=她把手機弄掉了 | 7-10
 
 T 不要說別人瘦了、胖了 | 蘿絲是奶奶，才會說 You're so thin!。對朋友、同事講身材，就算是好意，很多人也會不舒服。換成這句。 | It's so good to see you! | 看到你真好！
 
@@ -104,3 +104,5 @@ S So I printed New York at work. | 所以我在上班的地方印了一個紐約
 S Marcus was the wind, and Jo was the cars. | 馬庫斯當風，喬當車子。 | en-r10-4
 S Then the cat jumped on New York, and it fell down. | 然後貓跳到紐約上面，紐約就掉下來了。
 S Rose said, "Dinner is at six." | 蘿絲說：「晚餐六點開始。」 | en-r10-3
+
+W q5 call=通話

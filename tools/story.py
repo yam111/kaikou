@@ -59,12 +59,12 @@ def parse(path):
             d['new'].append({'k': 'block', 't': p[0], 'zh': p[1], 'note': p[2] if len(p) > 2 else '', 'pic': p[3] if len(p) > 3 else '', 'ln': ln})
         elif tag == 'P':
             d['pages'].append({'k': 'page', 'pic': '' if body == '-' else body, 'x': [], 'ln': ln})
-        elif tag in '->*=':
+        elif tag in '->*=~':
             if not d['pages']:
                 raise Bad('第 %d 行：前面要先有一頁 P：%s' % (ln, l))
-            need(3 if tag == '>' else 2, 3 if tag == '>' else 2, '「- 旁白 | 中文」「> 誰 | 外語 | 中文」「* 紙上的字 | 中文」「= 紙上的字，會念 | 中文」')
+            need(3 if tag == '>' else 2, 3 if tag == '>' else 2, '「- 旁白 | 中文」「> 誰 | 外語 | 中文」「* 紙上的字 | 中文」「= 紙上的字，會念 | 中文」「~ 聲音 | 中文」')
             x = {'t': p[1], 'zh': p[2], 'who': p[0]} if tag == '>' else {'t': p[0], 'zh': p[1]}
-            d['pages'][-1]['x'].append({**x, **({'paper': 1} if tag == '*' else {'paper': 2} if tag == '=' else {}), 'ln': ln})      # paper：紙條、招牌上的字。1 只給看（棋譜、聲音），2 旁白會念、也能點字
+            d['pages'][-1]['x'].append({**x, **({'paper': 1} if tag == '*' else {'paper': 2} if tag == '=' else {'paper': 1, 'sfx': 1} if tag == '~' else {}), 'ln': ln})      # paper：紙條、招牌上的字。1 只給看（棋譜），2 旁白會念、也能點字；sfx：電話響、敲東西的聲音，也只給看
         elif tag == 'Q':
             need(5, 5, '中文題「Q 題目 | 對的 | 錯的 | 錯的 | 頁-句」')
             d['asks'].append({'k': 'ask', 'zh': p[0], 'opts': [{'zh': o} for o in p[1:4]], 'at': p[4], 'ln': ln})

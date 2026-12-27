@@ -15,15 +15,15 @@ B comfortable | 舒服的 |
 P en-r09-1
 - Mr. Bell gave me a book. It was a real novel, with no pictures. | 貝爾先生給了我一本書。是真正的小說，沒有圖。
 - On page one, I noticed something. | 看到第一頁，我就發現一件事。
-- The people in the book didn't say "I go" or "she says." | 書裡的人不說「I go」「she says」。
-- They said "I went" and "she said." | 他們說「I went」「she said」。
-- It already happened. That's why it's a story. | 事情已經發生過了，所以才叫故事。
+- The book didn't say "I go" or "she says." | 書裡寫的不是「I go」「she says」。
+- It said "I went" and "she said." | 寫的是「I went」「she said」。
+- Everything in it already happened. That's why. | 因為裡面的事，都已經發生過了。
 - So from now on, I'm going to write like that, too. | 所以從現在開始，我也要這樣寫。
 - Here I go. | 開始囉。
 
 P en-r09-2
 - There were four of us on one bed. | 我們四個人坐在一張床上。
-- It was a king size bed in the back of the store, and it was very comfortable. | 那是店裡最後面的一張特大號床，非常舒服。
+- It was a king-size bed in the back of the store, and it was very comfortable. | 那是店裡最後面的一張特大號床，非常舒服。
 - No one wanted to talk first. | 沒有人想先開口。
 - Danny's boss thought we were customers, so he brought us hot chocolate. | 丹尼的老闆以為我們是客人，端了熱巧克力來。
 - Danny held his crown in both hands. | 丹尼兩隻手捧著他的王冠。
@@ -70,7 +70,7 @@ P en-r09-4
 - Then Danny laughed, and then everyone did. | 然後丹尼笑了，接著大家都笑了。
 - Jo stopped first. | 喬第一個停下來。
 > Jo | "You should have told us. We played without a drummer for five months." | 「你應該跟我們說的。我們有五個月都沒有鼓手。」
-> Jo | "We played with a tambourine!" | 「我們只有鈴鼓！」
+> Jo | "We had to use a tambourine!" | 「我們只好用鈴鼓！」
 - "Hey," I said. | 「喂，」我說。
 > Jo | "It was a very good tambourine." | 「是非常好的鈴鼓啦。」
 - Danny said "sorry" three times. Once to Jo, once to Marcus, and once to me. | 丹尼說了三次「對不起」。一次對喬，一次對馬庫斯，一次對我。
@@ -88,16 +88,18 @@ P -
 - Then my phone rang. | 然後，我的電話響了。
 - It was eight o'clock. | 八點了。
 
-q Why does Lin start to write "I went" and "she said"? | 小琳為什麼開始寫「I went」「she said」？ | Stories tell things that already happened=故事講的是已經發生的事 | Mr. Bell told her to=是貝爾先生叫她寫的 | It's shorter=比較短 | 1-5
+q Why does Lin start to write "I went" and "she said"? | 小琳為什麼開始寫「I went」「she said」？ | Everything in the book already happened=書裡的事都已經發生過了 | Mr. Bell told her to=是貝爾先生叫她寫的 | It's shorter=比較短 | 1-5
 q What was Danny's first lie? | 丹尼的第一個謊話是什麼？ | He said it was "good"=他說結果「很好」 | He said he had no cat=他說他沒有貓 | He said he was sick=他說他生病了 | 3-8
-q Where did Danny get off the bus? | 丹尼在哪裡下車？ | At the next stop=就在下一站 | In New York=在紐約 | At Rose's house=在蘿絲家 | 4-9
+q Where did Danny get off the bus in June? | 六月那次，丹尼在哪裡下車？ | At the next stop=就在下一站 | In New York=在紐約 | At Rose's house=在蘿絲家 | 4-9
 q Why did Danny change his number? | 丹尼為什麼換號碼？ | He didn't want to lie to his grandma every night=不想每天晚上對奶奶說謊 | His phone was broken=他的手機壞了 | He didn't pay for it=他沒付錢 | 5-9
 q What does "king size" mean here? | 這裡的「king size」是在說什麼？ | The lie is very big now=謊話已經變得很大了 | The bed is too small=床太小了 | Danny likes his job=丹尼喜歡他的工作 | 5-10
 
 T 講過去的事，動詞要換 | 從這一話開始，寫的是已經發生的事，所以 go 變 went，say 變 said。跟人講昨天的事，也要這樣換。 | I went to the library yesterday. | 我昨天去了圖書館。
 
-S Danny went to New York for one day. | 丹尼去紐約只待了一天。 | en-r09-2
+S In the spring, Danny went to New York, but he came back. | 春天的時候，丹尼去了紐約，可是又回來了。 | en-r09-2
 S He played for two minutes, and they said, "Next!" | 他打了兩分鐘，人家就說「下一位！」
 S He told his grandma a small lie. | 他對奶奶說了一個小小的謊。
 S But the lie got bigger every day. | 可是那個謊話一天比一天大。
 S So he changed his number. | 所以他換了號碼。
+
+W 1-6 like that=像那樣; 4-5 with=裡面裝著; 5-7 it=（指後面說的事）

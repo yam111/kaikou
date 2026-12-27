@@ -13,7 +13,7 @@ B a library | 圖書館 |
 B heavy | 很重 |
 
 P en-r07-1
-- I work at a small copy shop. We make copies, photos, and big posters. | 我在一家小影印店上班。我們印文件、照片和大海報。
+- I work at a small copy shop. We make copies, and we print photos and big posters. | 我在一家小影印店上班。我們印文件、照片和大海報。
 - On Monday, my phone rings at work. | 星期一上班的時候，我的電話響了。
 > the man | "Daniel Reed." | 「丹尼爾・里德。」
 - His voice is low and slow. He sounds like a bad man in a movie. | 他的聲音又低又慢，聽起來像電影裡的壞人。
@@ -39,7 +39,7 @@ P en-r07-2
 - "What do you want?" I ask. My voice is very small. | 「你要什麼？」我問，聲音小小的。
 > the man | "You know what you took." | 「你自己知道你拿了什麼。」
 - "Is it money? How much is it?" | 「是錢嗎？多少錢？」
-- He doesn't say anything. I can hear some paper. | 他沒說話。我聽到翻紙的聲音。
+- He doesn't say anything. I can hear him turning pages. | 他沒說話。我聽到翻紙的聲音。
 > the man | "Four dollars and fifty cents." | 「四塊五。」
 - "...Sorry, can you say that again?" | 「……不好意思，可以再說一次嗎？」
 
@@ -69,7 +69,7 @@ P en-r07-4
 - "No," I say. "I'm Lin. But here's your book." | 「不是，」我說，「我是小琳。不過，書在這裡。」
 - He opens the book, and a piece of paper falls out. | 他翻開書，一張紙掉了出來。
 * SLEEP KING BEDS／Daniel Reed／May 1 - May 15／$612.40 | 睡眠之王床店／丹尼爾・里德／5 月 1 日～15 日／612.40 元
-- It's from a job. Danny's job. | 是薪水單。丹尼的。
+- It's a pay stub. It's Danny's. | 是薪水單。丹尼的。
 
 P -
 - "He sells beds?" I say. "But everyone says he plays the drums!" | 「他在賣床？」我說，「可是大家都說他在打鼓！」
@@ -83,14 +83,16 @@ P -
 - Not Danny. Lin. | 不是丹尼，是小琳。
 
 q Who does Jo think the man is? | 喬覺得那個男人是誰？ | Someone who wants his money back=來要錢的人 | Danny's father=丹尼的爸爸 | A drummer=鼓手 | 2-2
-q What does the man really want? | 那個人其實要什麼？ | An old library book=一本很久沒還的書 | Danny's cat=丹尼的貓 | A new bed=一張新的床 | 4-4
+q What does the man really want? | 那個人其實要什麼？ | A library book that Danny never gave back=一本丹尼一直沒還的書 | Danny's cat=丹尼的貓 | A new bed=一張新的床 | 4-4
 q Where is the book? | 書在哪裡？ | In the bag that came with the cat=在跟貓一起來的袋子裡 | In the copy shop=在影印店 | At Rose's house=在蘿絲家 | 5-6
 q Why is Lin happy about the card? | 小琳拿到卡片為什麼開心？ | It has her own name on it=上面是她自己的名字 | It's free=因為免費 | It's blue=因為是藍色的 | 7-8
 
-T 問人「要不要」 | 貝爾先生問 Would you like…?，比 Do you want…? 客氣，對客人、長輩都能用。要就說 Yes, please，不要就說 No, thank you。 | Would you like a library card? | 你要辦一張借書證嗎？
+T 問人「要不要」 | 貝爾先生用 Would you like 來問，比 Do you want 客氣，對客人、長輩都能用。要就說 Yes, please，不要就說 No, thank you。 | Would you like a library card? | 你要辦一張借書證嗎？
 
 S A man with a scary voice calls me. | 一個聲音很可怕的男人打給我。 | en-r07-2
-S He wants an old library book. | 他要一本很舊的圖書館的書。
+S He wants a library book back. | 他要討回一本圖書館的書。
 S The book is in the cat's bag. | 書在貓的袋子裡。
 S Danny worked at a bed store. | 丹尼在一家床店上過班。
 S Now I have a library card. | 現在我有借書證了。 | en-r07-4
+
+W 2-2 someone=某個人; s3 back=回來

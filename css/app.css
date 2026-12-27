@@ -586,6 +586,8 @@ u{text-decoration:none}
 /* 紙條、招牌：淺色的一張紙，故事裡真的寫在紙上的 */
 .sn.slip{justify-self:center;max-width:100%;padding:13px 20px 14px;border-radius:4px;background:#efe6d0;color:#2a2318;box-shadow:0 8px 22px #0007;transform:rotate(-.7deg);text-align:center}
 .slip rt{color:#6b5f48}.slip .ro{color:#6b5f48}.slip .zh,.zh1 .slip .zh{display:block;color:#5c513d;font-size:14.5px}.slip .w.on{color:#9a4a10}.slip .w.at{background:#d9a64766}
+/* 電話響、敲東西的聲音：不是寫在紙上的，斜斜地浮在那裡 */
+.sn.sfx{justify-self:center;text-align:center;transform:rotate(-2.2deg)}.sn.sfx .ln .fo{font-size:21px;font-weight:700;letter-spacing:.07em;color:var(--lamp)}.sfx .zh,.zh1 .sfx .zh{display:block;color:#a9b2c2;font-size:14.5px}
 /* 下面：點到的那一句、聽、慢、中文 */
 .tale .foot{flex:none;gap:9px;padding-top:8px}
 .ctl{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;width:100%}
