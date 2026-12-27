@@ -1,0 +1,28 @@
+@no 8
+@title 東西有問題，不要像在罵人
+@pic fork-knife
+@can 不好意思，我點的好像是雞肉。
+@win 成功！店員馬上幫你換
+@who 服務生
+@voice us-f
+
+V 服務生端來的不是你點的。 | I didn't order this. | 「我沒點這個。」單獨講有點直，前面加一句 Sorry 會客氣很多 | Sorry, I think I ordered the chicken. | 不好意思，我點的好像是雞肉。
+T 用 I think 給對方台階下 | 就算你很確定沒點錯，也可以先說 Sorry，再說 I think，口氣會柔和很多。
+B I think | 我覺得、好像 | 
+B I ordered | 我點的是 | 
+B the chicken | 雞肉 | 
++ sorry
+J Sorry, I think I ordered the chicken. | 不好意思，我點的好像是雞肉。
+B Could you check on | 可以幫我看一下…嗎 | 
+B our food | 我們的餐點 | 
++ excuse me
+J Excuse me, could you check on our food? | 不好意思，可以幫我們看一下餐點好了沒嗎？ | 等很久都沒來，這樣問就好。
+P 等了四十分鐘，菜還沒來。 | Excuse me, could you check on our food? | 不好意思，可以幫我們看一下餐點好了沒嗎？ | Where's my food? | 「我的菜呢？」像在發脾氣 | Why is it so slow? | 「為什麼這麼慢？」像在罵人
+P 飯店房間的冷氣不冷。 | Sorry, I think the AC isn't working. | 不好意思，冷氣好像壞了。 | The AC is broken. Fix it. | 「冷氣壞了，來修。」這是命令
++ thank you
+D 你在餐廳，服務生把菜端來了。
+> Here's your fish! | 您的魚來了！
+< Sorry, I think I ordered the chicken. | 送錯了，你點的是雞肉 | 不好意思，我點的好像是雞肉。
+> Oh, I'm so sorry! I'll fix that right away. | 喔，真的很抱歉！我馬上處理。
+< Thank you. | 道謝 | 謝謝。
+W sorry=不好意思; excuse me=不好意思; the ac=冷氣; isn't working=壞了、不能用; thank you=謝謝; here's your fish=您的魚來了; oh=喔; i'm so sorry=真的很抱歉; i'll fix that right away=我馬上處理

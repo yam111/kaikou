@@ -69,7 +69,7 @@ R please | Hi, Alex. I'm afraid she's not at her desk. | 你好，Alex。不好�
 R ask | Hi, Alex. Sorry, she just stepped out. | 你好，Alex。不好意思，她剛離開位子。
 # back
 C 她不在。問他 Emma 什麼時候回來。
-A ask | Do you know when she'll be back? | 你知道她什麼時候會回來嗎？ | when/back/what time/how long
+A ask | Do you know when Emma will be back? | 你知道 Emma 什麼時候會回來嗎？ | when/back/what time/how long
 I She should be back around four. | 她應該四點左右回來。 | 四點左右
 I She'll be back in about thirty minutes. | 她大概三十分鐘後回來。 | 三十分鐘後左右
 I She's seeing a client, so maybe after five. | 她去見客戶，可能要五點以後。 | 去見客戶，可能五點以後
@@ -132,3 +132,4 @@ good afternoon=午安; design team=設計部; how can i help you=有什麼可以
 alex=Alex（名字）; emma=Emma（名字）; meeting=見面、會議; same=一樣的; place=地方; call=打電話
 i got the package=包裹我收到了; land=降落; be done=忙完; be home=在家; get here=到這裡; turn down the music=把音樂關小聲; put you on hold=請你在電話上等一下; for a second=一下子; i'm afraid=不好意思、恐怕; at her desk=在她的位子上; speak to=跟…講電話; she'll=她會; bring anything=帶什麼東西
 where is it=在哪裡; it's at three=是三點
+will=會

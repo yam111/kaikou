@@ -1,0 +1,26 @@
+@no 12
+@title 回答主管、客戶
+@pic briefcase
+@can 好的，我來處理。
+@win 成功！客戶放心交給你了
+@who 客戶
+@voice uk-m
+
+V 主管請你把檔案寄給客戶。 | Yeah, yeah. | 「好啦好啦。」聽起來很不耐煩 | Sure, I'll take care of it. | 好的，我來處理。
+T 英文沒有日文那種敬語 | 客不客氣，看的是用字和口氣。主管、客戶交代事情，只回一個 Yeah，聽起來有點敷衍。
+B Sure | 好的 | 
+B I'll take care of it | 我來處理 | 人家交代事情，回這句最讓人放心。
+J Sure, I'll take care of it. | 好的，我來處理。
+B Let me check | 我確認一下 | 
+B and get back to you | 再回覆您 | 
+J Let me check and get back to you. | 我確認一下再回覆您。
+B Do you have a minute? | 您有空一下嗎？ | 要找主管講話，先問這句。
+P 客戶問你一件你不確定的事。 | Let me check and get back to you. | 我確認一下再回覆您。 | I don't know. | 「我不知道。」只講到這裡，客戶會覺得你沒有要幫他查 | I have no idea. | 「我完全不知道。」客戶會擔心
+P 早上在電梯裡遇到客戶。 | Good morning! How are you? | 早安！您好嗎？ | What's up, man? | 「嘿，老兄！」很隨興的招呼，對客戶太隨便了
+D 客戶打電話來，講合約的事。
+> Could you send me the contract today? | 可以今天把合約寄給我嗎？
+< Sure, I'll take care of it. | 答應他 | 好的，我來處理。
+> Great. And when can we start? | 太好了。那我們什麼時候可以開始？
+< Let me check and get back to you. | 你不確定，要先確認 | 我確認一下再回覆您。
+> Sounds good. Thanks! | 好，謝謝！
+W good morning=早安; how are you=您好嗎; could you send me the contract today=可以今天把合約寄給我嗎; great=太好了; and=那; when can we start=我們什麼時候可以開始; sounds good=好; thanks=謝謝

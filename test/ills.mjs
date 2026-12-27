@@ -5,7 +5,7 @@ const { illOf, sceneOf } = await import('../js/ill.js'), { chips, bare } = await
 const lang = process.argv[2] || 'ja', only = process.argv.slice(3).map(Number);
 const d = pack(lang), own = {}, none = new Map();
 let n = 0, bad = 0;
-for (const z of d.zero) {
+for (const z of [...d.zero, ...d.man]) {
   Object.assign(own, z.word);
   if (only.length && !only.includes(z.no)) continue;
   console.log(`\n${z.no} ${z.title}　現場：${sceneOf(lang, z.no) || '✗ 沒有'}`);

@@ -1,0 +1,27 @@
+@no 6
+@title 給建議，不要說 You'd better
+@pic first-aid
+@can 也許你該去看個醫生。
+@win 成功！朋友覺得你很關心他
+@who 朋友
+@voice us-m
+@src 美國之音英語教學：had better 比 should 強，帶著「不這樣做會有麻煩」的意思 | https://learningenglish.voanews.com/a/everyday-grammar-you-had-better-learn-modals/2865365.html
+
+V 朋友咳嗽咳了一個禮拜。 | You'd better see a doctor. | 「你最好去看醫生。」聽起來有點像警告：不去會出事 | Maybe you should see a doctor. | 也許你該去看個醫生。
+T You'd better 比較重 | 它常常有「不這樣做會有麻煩」的意思。平常給朋友建議，用 Maybe 開頭，口氣會柔和很多。
+B Maybe | 也許 | 
+B you should | 你該 | 前面加 Maybe，口氣更柔和。
+B see a doctor | 去看醫生 | 
+J Maybe you should see a doctor. | 也許你該去看個醫生。
+B get some rest | 休息一下 | 
+X Maybe you should get some rest. | 也許你該休息一下。 | 朋友連續加班好幾天
+P 朋友要一個人走夜路回飯店，你有點擔心。 | Maybe you should take a taxi. | 也許你該坐計程車。 | You'd better take a taxi. | 「你最好坐計程車。」口氣比較重，像在警告他 | You must take a taxi. | 「你一定要坐計程車。」像在下命令
+P 朋友試穿一件紅外套，你覺得藍色比較好看。 | How about the blue one? | 藍色那件怎麼樣？ | Don't buy it. | 「不要買。」很直接，像替他決定好了 | It's ugly. | 「很醜。」會傷到人
+B Oh no | 天啊、糟糕 | 聽到不好的消息，先說這句。
+D 朋友早上來找你，一直打噴嚏。
+> I don't feel very good today. | 我今天不太舒服。
+< Oh no. Maybe you should see a doctor. | 建議他去看醫生 | 天啊，也許你該去看個醫生。
+> Yeah, but I have to work. | 對啊，可是我要上班。
+< Maybe you should get some rest. | 建議他休息一下 | 也許你該休息一下。
+> You're right. Thanks. | 你說得對，謝啦。
+W take a taxi=坐計程車; how about=…怎麼樣; the blue one=藍色那件; i don't feel very good today=我今天不太舒服; yeah=對啊; but i have to work=可是我要上班; you're right=你說得對; thanks=謝啦

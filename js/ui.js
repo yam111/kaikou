@@ -80,9 +80,9 @@ export function closeSheet() {
 }
 
 // ---- 課程資料 ----
-// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合
+// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 講話不得罪人的課
 const DATA = {}, LATER = {};
-export const isZero = no => no > 100 && no < 200, stageOf = no => no > 200 ? Math.floor(no / 100) : 0;
+export const isMan = no => no > 400 && no < 500, isZero = no => (no > 100 && no < 200) || isMan(no), stageOf = no => no > 200 && no < 400 ? Math.floor(no / 100) : 0;
 // 一個場合裡所有的句子
 const linesOf = l => [l.say.map(k => k.s), l.hear, l.trap, l.generic, l.sim.end, l.tell ? [l.tell.ask, l.tell.end, ...l.tell.pts, ...l.tell.pts.map(p => p.q)] : [], l.sim.turns.map(t => [t.npc, t.ans, t.info, Object.values(t.react).flat(), t.easy || []].flat())].flat(2);
 function put(d, levels) {
@@ -108,8 +108,8 @@ export function later(lang = st().lang) {
     if (st().lang === lang) learn(lang);
   }).catch(e => { LATER[lang] = null; throw e; });
 }
-const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, d.zero.flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
-const usedLater = lang => Object.keys(st()[lang].lv).some(n => n > 200);
+const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, Object.values(d.zby).flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
+const usedLater = lang => Object.keys(st()[lang].lv).some(n => stageOf(+n));
 export async function course(lang = st().lang) {
   if (!DATA[lang]) {
     const d = await read(lang);
@@ -120,9 +120,10 @@ export async function course(lang = st().lang) {
     d.more ||= [];
     d.all = !d.more.length;
     d.zero ||= [];                                                       // 從零開始的課
-    d.zby = Object.fromEntries(d.zero.map(l => [l.no, l]));
+    d.man ||= [];                                                        // 講話不得罪人的課：走法跟從零開始一樣，只是可以跳著上
+    d.zby = Object.fromEntries([...d.zero, ...d.man].map(l => [l.no, l]));
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
-    for (const l of d.zero) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
+    for (const l of Object.values(d.zby)) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
     DATA[lang] = d;
   }
   learn(lang);
@@ -131,7 +132,7 @@ export async function course(lang = st().lang) {
 }
 export const C = () => DATA[st().lang];
 // 上到第 no 課為止教過的字典
-export function taught(no = 999, more) { const o = {}; for (const l of C().zero) if (l.no <= no) Object.assign(o, l.word); return Object.assign(o, more); }
+export function taught(no = 999, more) { const o = {}; for (const l of C().zero) if (l.no <= no) Object.assign(o, l.word); return Object.assign(o, isMan(no) ? C().zby[no]?.word : null, more); }
 export const url = h => `audio/${st().lang}/${h}.mp3`;
 export const pickA = x => url(x.a[Math.floor(Math.random() * x.a.length)]);
 export const urls = l => [...new Set(linesOf(l).flatMap(x => x.a.map(url)))];
@@ -221,7 +222,7 @@ export function nextNo(skip = 0) {
   return 0;
 }
 // 從零開始：下一課是哪一課（全部上完是 undefined）
-export const nextZero = () => C().zero.find(l => !my().lv[l.no]?.end);
+export const nextZero = () => C().zero.find(l => !my().lv[l.no]?.end), nextMan = () => C().man.find(l => !my().lv[l.no]?.end);
 // 這個場合的招牌。live：跟著對方的聲音亮
 export const board = (l, cls = '') => `<div class="board ${cls}" style="--sc:${l.sg?.c || '#1b1812'};--w:${l.sg?.w || 4}"><b class="${l.sg?.f || ''}" lang="${st().lang}">${esc(l.sign)}</b></div>`;
 

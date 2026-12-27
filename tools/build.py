@@ -101,7 +101,8 @@ def main():
             for k in ('lang', 'persona'):
                 d.pop(k, None)
             ds[no // 100].append(d)
-        zs = zero.pack(lang, au, names)                                   # 從零開始的課
+        zs = zero.pack(lang, au, names)                                   # 從零開始的課、講話不得罪人的課
+        zs, ms = [z for z in zs if z['no'] < 400], [z for z in zs if z['no'] > 400]
         lex = C.lexicon(ds[0]) if lang == 'ja' else {}
         if lang == 'ja':
             zero.lexicon(lex)
@@ -109,7 +110,7 @@ def main():
         if lang == 'ja' and os.path.exists(more):
             for k, v in json.load(open(more, encoding='utf-8')).items():
                 lex[k] = '|'.join(dict.fromkeys((lex[k].split('|') if k in lex else []) + v.split('|')))
-        out = {'lang': lang, 'groups': groups, 'common': C.common(lang), 'lex': lex, 'zero': zs, 'levels': ds[0]}
+        out = {'lang': lang, 'groups': groups, 'common': C.common(lang), 'lex': lex, 'zero': zs, 'man': ms, 'levels': ds[0]}
         have = {d['no'] for i in (2, 3) for d in ds[i]}                  # 首頁先看得到有哪幾組、各幾個；課文在另外那兩包
         out['more'] = [{**s, 'groups': [{**g, 'nos': [n for n in g['nos'] if n in have]} for g in s['groups'] if have & set(g['nos'])]} for s in later if ds[s['id']]]
         # 隨身：聽數字（每題換一個人念）、五十音
@@ -140,7 +141,7 @@ def main():
             out['kk'] = json.load(open(kk, encoding='utf-8'))
         json.dump(out, open(os.path.join(C.ROOT, 'data', lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         n = sum(len(k['s']) for l in ds.values() for d in l for k in d['say'])
-        print('%s：從零開始 %d 課、場合 %d 個、句型句 %d、檔案 %.0f KB' % (lang, len(zs), sum(map(len, ds.values())), n, os.path.getsize(os.path.join(C.ROOT, 'data', lang + '.json')) / 1024))
+        print('%s：從零開始 %d 課、講話不得罪人 %d 課、場合 %d 個、句型句 %d、檔案 %.0f KB' % (lang, len(zs), len(ms), sum(map(len, ds.values())), n, os.path.getsize(os.path.join(C.ROOT, 'data', lang + '.json')) / 1024))
     pics.main(names)
     json.dump(voices, open(os.path.join(C.ROOT, 'tools', 'voice_list.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('需要的聲音 %d 個' % len(voices))

@@ -76,7 +76,7 @@ def to_say(a, no=101, sel='.lamp'):
 def main():
     d = json.load(open('data/ja.json', encoding='utf-8'))
     m = {}
-    for l in d['zero']:
+    for l in d['zero'] + d['man']:
         for s in l['steps']:
             for x in s.get('lines') or s.get('items') or [s]:
                 if x.get('t') and x.get('a'):

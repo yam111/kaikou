@@ -1,0 +1,31 @@
+@no 10
+@title 剛認識，先別問這些
+@pic chats-circle
+@can 你平常喜歡做什麼？
+@win 成功！聊到一樣的興趣了
+@who 剛認識的人
+@voice ca-f
+@src 麻省理工學院（MIT）給國際學生的建議：跟剛認識的人，先聊天氣、運動、電視節目這種輕鬆的 | https://iso.mit.edu/?p=352
+
+V 剛認識的人，你想多聊一點。 | How old are you? | 「你幾歲？」剛認識就問，有些人會覺得太私人 | What do you do for fun? | 你平常喜歡做什麼？
+T 這些先不要問 | 年紀、薪水、體重、結婚了沒、信什麼教、選舉投給誰。對方自己提起，再聊就好。
+B What do you do | 你做什麼 | 
+B for fun | 為了好玩 | 
+J What do you do for fun? | 你平常喜歡做什麼？
+B Have you been here | 你來過這裡嗎 | 
+B before | 以前 | 
+J Have you been here before? | 你以前來過這裡嗎？
+T 被問到不想講的 | 笑著說這一句，再換個話題，就不會失禮。 | I'd rather not say. | 我不太想說。
+P 新同事的桌上放著小孩的照片。 | Cute photo! | 照片好可愛！要不要往下聊，讓他自己決定 | Are you married? | 「你結婚了嗎？」可能剛好問到他不想講的 | Are you going to have more kids? | 「你還要再生嗎？」很多人覺得這太私人了
+P 旁邊的人說他是護理師。 | Oh, nice! Do you like it? | 喔，不錯耶！你喜歡這份工作嗎？ | How much do you make? | 「你薪水多少？」在美國，問剛認識的人這個很失禮
+B Oh, nice | 喔，不錯耶 | 
+B I like movies | 我喜歡看電影 | 
++ yes
+D 你去參加一個活動，旁邊的人跟你打招呼。
+> Hi! Is this your first time here? | 嗨！你第一次來嗎？
+< Yes. Have you been here before? | 說對，再反問她 | 對，你以前來過這裡嗎？
+> Yeah, I come every month. | 有啊，我每個月都來。
+< Oh, nice! What do you do for fun? | 問她平常喜歡做什麼 | 喔，不錯耶！你平常喜歡做什麼？
+> I love hiking. How about you? | 我很喜歡爬山，你呢？
+< I like movies. | 你喜歡看電影 | 我喜歡看電影。
+W cute photo=照片好可愛; do you like it=你喜歡嗎; yes=對; is this your first time here=你第一次來嗎; yeah=有啊、對啊; i come every month=我每個月都來; i love hiking=我很喜歡爬山; how about you=你呢; hi=嗨

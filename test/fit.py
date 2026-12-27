@@ -63,7 +63,7 @@ def main():
 
         p.set_viewport_size({'width': SIZES[0][0], 'height': SIZES[0][1]})
         p.evaluate("import('./js/ui.js').then(m=>m.later())")
-        for l in p.evaluate('sc=>kk.C()[sc?"levels":"zero"].map(l=>[l.no,l.say?.length||0,!!l.tell])', sc):
+        for l in p.evaluate('sc=>(sc?kk.C().levels:[...kk.C().zero,...kk.C().man]).map(l=>[l.no,l.say?.length||0,!!l.tell])', sc):
             if not int(lo) <= l[0] <= int(hi or lo):
                 continue
             for q in ['s%d' % i for i in range(l[1])] + ['hear'] + ['tell'] * l[2] if sc else ['']:

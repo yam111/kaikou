@@ -99,7 +99,7 @@ if __name__ == '__main__' and sys.argv[1] == 'all':                       # 每�
         lo, _, hi = (part or '0-999').partition('-')
         a = App(lang, ear=FAST + EAR, state={'v': 1, 'lang': lang, 'set': {'zi': True, 'quiet': quiet}, 'seen': {'hi': 1, 'how': 1}})
         a.p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
-        for no in [n for n in a.p.evaluate('kk.C().zero.map(l=>l.no)') if int(lo) <= n <= int(hi)]:
+        for no in [n for n in a.p.evaluate('[...kk.C().zero,...kk.C().man].map(l=>l.no)') if int(lo) <= n <= int(hi)]:
             a.p.evaluate('kk.go("lesson",{no:%d})' % no)
             _, n = walk(a, '', shots=False, limit=260)
             print(lang, no, '不出聲' if quiet else '', '畫面', n, '會講', a.p.locator('.mine .it').count(), '句', a.err[:3], flush=True)

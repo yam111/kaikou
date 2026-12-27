@@ -261,6 +261,10 @@ const covers = (left, way) => async (v, rate) => {
   return { got, pro };
 };
 
+// 不要這樣講的那句：外語、羅馬拼音、字面的意思、對方聽起來怎樣
+const plainLine = x => `<span class="ln" data-lang="${L()}"><span class="fo" lang="${L()}">${L() === 'ja' ? x.t.split(/\s+/).map(rubyHtml).join('') : esc(x.t)}</span>${x.r ? `<span class="ro">${esc(x.r)}</span>` : ''}</span>`;
+const wrong = x => `<div class="ng"><small>${ico('x')}先不要這樣講</small>${plainLine(x)}<p class="lit">「${esc(x.zh)}」</p>${para('why', x.why)}</div>`;
+
 // ---- 每一種步驟 ----
 const DO = {
   // 新的詞：聽 → 跟著念。不出聲：聽 → 蓋起來，日文一個音一個音排、英文挑出那個字
@@ -404,6 +408,44 @@ const DO = {
     const d = scr(box, '', `${cs && ill(art(s, cs, c), 'sm') || `<div class="pic sm">${pic('lightbulb')}</div>`}${para('ask', s.title)}${para('say', s.text)}${cs ? chipsHtml(cs) + `${para('mean sm', s.zh)}` + hearBtns(s) : ''}`, next('知道了'));
     if (cs) speak(s, { v: 0, box: $('.hl', d) });
     if (await choose(d) === null) return null;
+    hush();
+    return 'ok';
+  },
+
+  // 對比：這種情況很容易這樣講 → 對方聽起來怎樣 → 那要怎麼講。不好的那句不放聲音，免得耳朵記到錯的
+  async versus(box, s, c) {
+    const cs = chips(L(), s, c.own, c.dict);
+    let d = scr(box, '先看這個情況', `${para('say cue', s.cue)}${wrong(s.bad[0])}`, next('那要怎麼講？'));
+    if (await choose(d) === null) return null;
+    d = scr(box, '這樣講就好', `${para('say cue', s.cue)}${ill(art(s, cs, c))}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${s.note ? para('note', s.note) : ''}${hearBtns(s)}`, next('知道了'));
+    $('.tag', d).classList.add('g');
+    speak(s, { v: 0, box: $('.hl', d) });
+    if (await choose(d) === null) return null;
+    hush();
+    return 'ok';
+  },
+
+  // 選一句：這種情況會怎麼講。選錯了寫對方聽起來怎樣，可以再選；選對了停在結果，把別句為什麼不行列出來
+  async pick(box, s, c) {
+    const cs = chips(L(), s, c.own, c.dict), opts = shuffle([{ ...s, ok: 1 }, ...s.bad]);
+    let bad = 0;
+    expect('ok');
+    const d = scr(box, '你會怎麼講？', `${para('ask cue', s.cue)}<div class="opts pick say">${opts.map((o, i) => `<button data-a="${o.ok ? 'ok' : i}">${plainLine(o)}<em class="lit" hidden>「${esc(o.zh)}」</em>${o.ok ? '' : `<em class="why" hidden>${esc(o.why)}</em>`}</button>`).join('')}</div>`, `<div class="stack"><button class="lk" data-a="zh">看不懂？顯示中文</button></div>`);
+    for (;;) {
+      const a = await choose(d);
+      if (a === null) return null;
+      if (a === 'ok') break;
+      if (a === 'zh') { $$('.lit', d).forEach(e => { e.hidden = false; }); $('[data-a=zh]', d).hidden = true; continue; }
+      const b = $(`.pick [data-a="${a}"]`, d);
+      bad++;
+      b.classList.add('nope');
+      b.disabled = true;
+      $$('em', b).forEach(e => { e.hidden = false; });
+    }
+    const e = scr(box, bad ? '是這一句' : '選對了', `${para('say cue', s.cue)}${ill(art(s, cs, c))}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${s.note ? para('note', s.note) : ''}${hearBtns(s)}<div class="nos"><small>這些先不要講</small>${s.bad.map(x => `<p><b lang="${L()}">${L() === 'ja' ? x.t.split(/\s+/).map(rubyHtml).join('') : esc(x.t)}</b>「${esc(x.zh)}」${esc(x.why)}</p>`).join('')}</div>`, next());
+    $('.tag', e).classList.toggle('g', !bad);
+    speak(s, { v: 0, box: $('.hl', e) });
+    if (await choose(e) === null) return null;
     hush();
     return 'ok';
   },

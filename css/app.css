@@ -507,3 +507,26 @@ u{text-decoration:none}
 .tight.list h1{display:none}.tight.list .it{padding:4px 0}.tight.list .it .ln .fo{font-size:17px;line-height:1.4}.tight.list .ro{font-size:13.5px;line-height:1.35}.tight.list .zh{font-size:15px;line-height:1.4;margin:0}.tight.list .ill.tiny{width:76px;height:58px}
 .more .mid{-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),#0000 calc(100% - 14px));mask-image:linear-gradient(#000 calc(100% - 64px),#0000 calc(100% - 14px))}
 .more .foot{position:relative}.more .foot::before{content:"往下滑，還有";position:absolute;left:0;right:0;bottom:calc(100% - 4px);text-align:center;font-size:14px;font-weight:600;line-height:1.4;color:var(--lamp);pointer-events:none}
+
+/* 講話不得罪人：先不要這樣講的那句、選一句、這些先不要講、記住這件事 */
+.ng{width:100%;text-align:left;padding:15px 18px 16px;border-radius:18px;background:#2b2325;border-left:4px solid #ff9f85}
+.ng small,.nos small,.keep small{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;line-height:1.5;color:#ffb39e;margin-bottom:5px}
+.ng small svg{width:15px;height:15px;stroke-width:2.8}
+.ng .ln,.opts.say .ln{display:block}.ng .ln span,.opts.say .ln span{display:block}
+.ng .ln .fo{font-size:22px}
+.ng .lit{font-size:16.5px;color:var(--dim);margin-top:3px}
+.ng .why{font-size:18px;line-height:1.6;margin-top:8px}
+.scr .cue.say{font-size:16.5px;line-height:1.6}
+.opts.say button{text-align:left;padding:11px 18px 12px}
+.opts.say em{display:block;font-style:normal;font-weight:400;font-size:15.5px;line-height:1.5;color:var(--dim)}
+.opts.say .why{color:#ffc3b2;margin-top:3px}
+.opts.say .nope{opacity:1;text-decoration:none;background:#2b2325}
+.opts.say .nope .ln{opacity:.6}
+.nos{width:100%;text-align:left;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.nos p{font-size:15.5px;line-height:1.6;color:var(--dim)}.nos p+p{margin-top:5px}.nos b{font:600 16.5px/1.6 var(--fo);color:var(--text);margin-right:2px}
+.keep{padding:14px 18px 15px;margin:4px 0 14px;border-radius:18px;background:var(--wall);border:1px solid var(--line)}
+.keep small{color:var(--lamp)}.keep b{display:block;font-size:18px;line-height:1.5}.keep p{font-size:16px;line-height:1.65;color:var(--dim);margin-top:3px}
+.secp.mn{margin:10px 0 6px}
+.scr .cue,.ng .why,.ng .lit,.opts.say em,.nos p,.keep b,.keep p{overflow-wrap:anywhere}
+.tight .ng{padding:10px 14px 11px}.tight .ng .ln .fo{font-size:19px;line-height:1.6}.tight .ng .why{font-size:16.5px;margin-top:4px}.tight .nos p{font-size:14.5px;line-height:1.5}.tight .nos{padding-top:8px}
+.tight .opts.say{gap:7px}.tight .opts.say button{padding:7px 14px 8px;min-height:50px}.tight .opts.say .ln .fo{font-size:16.5px;line-height:1.7}

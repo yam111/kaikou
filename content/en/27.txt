@@ -105,11 +105,11 @@ R hear | Oh, sorry! Let me go outside. Okay, that's better. | 喔，抱歉！我
 N Hey, do you have a minute? I'm planning a surprise party for Emma. | 嘿，你有空講一下嗎？我在幫 Emma 準備驚喜派對。 | -
 N So, got a minute? I need help with Emma's surprise party. | 對了，有空講一下嗎？Emma 的驚喜派對想請你幫忙。 | -
 E Can you talk now? It's about a surprise party. | 你現在能講電話嗎？是驚喜派對的事。
-W busy 你現在不方便講電話，問他你能不能等一下回電
+W busy 你臨時有事，問他你能不能等一下回電
 W ok 你現在有空，跟他說可以講
-A busy | Sorry, I can't talk right now. Can I call you back? | 不好意思，我現在不方便講電話。我等一下回電給你，好嗎？ | can't/call you back/call back/call you later/busy/have to/not
+A busy | Sorry, something just came up. Can I call you back? | 不好意思，我臨時有事。我等一下回電給你，好嗎？ | can't/call you back/call back/call you later/busy/have to/not/came up
 A ok | Sure, I have a minute. | 好啊，我有空。 | sure/yes/yeah/okay/of course/go ahead/i have/i'm free/no problem
-A busy | Sorry, now's a bad time. Can we talk later? | 不好意思，現在不太方便。我們晚點再聊好嗎？ | ^no/sorry i/bad time/later
+A busy | That sounds fun! Can we talk about it later? | 聽起來好好玩！我們晚點再聊這個好嗎？ | ^no/sorry i/bad time/later
 R busy | No problem! Just don't tell Emma, okay? | 沒關係！不要跟 Emma 說喔，好嗎？
 R ok | Awesome, thank you! | 太棒了，謝謝你！
 G ok > come
@@ -149,6 +149,7 @@ Z All right, have a good one! Bye! | 好，祝你有美好的一天！掰掰！
 ! Is this Emma? | 打電話時想確認接的人是不是本人，可以用 Is this 加名字。Are you Emma? 通常是當面認人時問的。
 
 [字]
+fun=好玩
 call you back=回電給你; call you right back=馬上回電給你; call=打電話; called=打過電話; call back=回電; talk to=跟…講話; talk=講話、聊; tom=湯姆（人名）; leave a message=留言; take a message=幫忙留話; manager=經理; tomorrow=明天; tomorrow morning=明天早上; ask=問; who's calling=是誰打來的; number=號碼
 train=火車; right now=現在、馬上; at work=在上班; driving=在開車; in a meeting=在開會; eating dinner=在吃晚餐; airport=機場; a little=有一點; busy=忙; not home=不在家
 hear=聽到; very well=很清楚、很好; find=找、找到; phone=手機、電話; restaurant=餐廳; tonight=今天晚上
@@ -160,3 +161,4 @@ can't make it=去不了; i'll be there=我會去; maybe=也許; come=來; thanks
 put you on speaker=開擴音; use=用; speaker=擴音、喇叭; that's fine=可以啊; cool=很酷、太好了; making dinner=在做晚餐; talk to you later=下次再聊; bye=再見; all right=好; have a good one=祝你有美好的一天
 sounds=聽起來
 speak=講話; now's=現在是; bad=不好; time=時候; bad time=不方便的時候
+something=有件事; came=（came up＝臨時冒出來）; something just came up=臨時有事

@@ -7,7 +7,7 @@
 @voice us-m
 
 G 最常要找的地方 | 大家都知道是哪一個的地方，前面加 the。 | the restroom=洗手間; the station=車站; the exit=出口; the elevator=電梯; the front desk=飯店櫃台; the bus stop=公車站
-B Where's | …在哪裡 | where 是「哪裡」。問路人的時候，前面一定先說 Excuse me。
+B Where's | …在哪裡 | where 是「哪裡」。問路人的時候，前面先說 Excuse me 比較有禮貌。
 J Excuse me, where's the restroom? | 不好意思，洗手間在哪裡？
 X Excuse me, where's the station? | 不好意思，車站在哪裡？
 X Excuse me, where's the exit? | 不好意思，出口在哪裡？

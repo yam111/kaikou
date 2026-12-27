@@ -62,7 +62,7 @@ def cases():
     import numpy as np
     rng = np.random.default_rng(3)
     d = json.load(open('data/ja.json', encoding='utf-8'))
-    A = {re.sub(r'\[[^\]]*\]|[<>。、？]|\s', '', x['t']): x['a'] for l in d['zero'] for s in l['steps'] for x in (s.get('lines') or s.get('items') or [s]) if x.get('t') and x.get('a')}
+    A = {re.sub(r'\[[^\]]*\]|[<>。、？]|\s', '', x['t']): x['a'] for l in d['zero'] + d['man'] for s in l['steps'] for x in (s.get('lines') or s.get('items') or [s]) if x.get('t') and x.get('a')}
 
     def w(t, v=0):
         x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/ja/%s.mp3' % A[t][v], '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout, np.float32)
@@ -100,7 +100,7 @@ def cases():
     bad = 0
     for name, x, t, want in C:
         r = a.p.evaluate("""async ([b, ts]) => { const t = ts[0], u = Uint8Array.from(atob(b), c => c.charCodeAt(0)); window.__say = () => ({ pcm: Float32Array.from(new Int16Array(u.buffer), v => v / 32768) }); window.__gain = 1;
-          const t0 = performance.now(), r = await E.listen({ lang: 'ja', wants: ts }).result, own = Object.assign({}, ...kk.C().zero.map(l => l.word)), v = r.alts.length ? M.verdict('ja', { t }, X.chips('ja', { t }, own, kk.C().common), r.alts, { fit: r.fit[0], as: r.as[0] }).level : -1;
+          const t0 = performance.now(), r = await E.listen({ lang: 'ja', wants: ts }).result, own = Object.assign({}, ...kk.C().zero.map(l => l.word), ...kk.C().man.map(l => l.word)), v = r.alts.length ? M.verdict('ja', { t }, X.chips('ja', { t }, own, kk.C().common), r.alts, { fit: r.fit[0], as: r.as[0] }).level : -1;
           return { v, alts: r.alts.slice(0, 2), fit: r.fit?.[0], silent: r.silent, some: r.some, err: r.err, 秒: +((performance.now() - t0) / 1000).toFixed(1), 過了講完: Math.round(performance.now() - window.__endAt) }; }""", [base64.b64encode((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()).decode(), t if isinstance(t, list) else [t]])
         got = '沒聲音' if r['v'] < 0 else '對' if r['v'] else '不對'
         bad += got != want
@@ -121,7 +121,7 @@ def saying(lang, d):
         if isinstance(x, list):
             for y in x:
                 dig(y)
-    dig([d['zero'], d['levels']])
+    dig([d['zero'], d['man'], d['levels']])
     # 「從頭講到完」：正確答案是好幾句接起來，把每一句的錄音接成一段
     return """window.__map=%s;window.__say=async()=>{const m=window.__map,ok=window.__ok||'',f=k=>'audio/%s/'+m[k]+'.mp3';if(m[ok])return f(ok);
       const ks=Object.keys(m).sort((a,b)=>b.length-a.length),l=[];let s=ok;while(s){const k=ks.find(k=>s===k||s.startsWith(k+' '));if(!k)return null;l.push(k);s=s.slice(k.length+1)}
@@ -232,7 +232,7 @@ elif __name__ == '__main__':
     a.p.set_default_timeout(120000)
     print(a.p.evaluate("""async l => { const E = await import('./js/ear.js'), t = performance.now(); E.warm(l); await new Promise(r => { const f = () => { if (['ok', 'bad'].includes(E.EAR.s)) r(); }; E.onEar(f); f(); }); window.E = E; return { ...E.EAR, 花了: Math.round(performance.now() - t) }; }""", lang))
     d = data(lang)
-    L = list({s['t']: s for l in d['levels'] if int(say[0]) <= l['no'] <= int(say[-1]) for s in [x for k in l['say'] for x in k['s']] + [x for t in l['sim']['turns'] for x in t['ans']] + l.get('tell', {}).get('pts', [])}.values()) if say else list({s['t']: s for l in d['zero'] for s in l['steps'] if s['k'] in ('block', 'join', 'swap')}.values())
+    L = list({s['t']: s for l in d['levels'] if int(say[0]) <= l['no'] <= int(say[-1]) for s in [x for k in l['say'] for x in k['s']] + [x for t in l['sim']['turns'] for x in t['ans']] + l.get('tell', {}).get('pts', [])}.values()) if say else list({s['t']: s for l in d['zero'] + d['man'] for s in l['steps'] if s['k'] in ('block', 'join', 'swap')}.values())
     random.seed(4)
     ok = 0
     for s in (L[:4] + random.sample(L[4:], n - 4)) if n < len(L) else L:

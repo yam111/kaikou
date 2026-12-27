@@ -1,0 +1,29 @@
+@no 4
+@title 說「不用」，不要只丟一個 No
+@pic hand-palm
+@can 不用了，謝謝，我這樣就好。
+@win 成功！對方笑著說好
+@who 朋友
+@voice us-f
+
+V 朋友問你要不要再來一塊蛋糕。 | No. | 「不要。」只有一個字，口氣一硬就顯得冷淡 | No, thanks. I'm good. | 不用了，謝謝，我這樣就好。
+T 人家好意問你，多說幾個字 | No, thanks 就很有禮貌了，再加一句 I'm good，聽起來更親切。
+B No, thanks | 不用了，謝謝 | 
+B I'm good | 我這樣就好 | 在這裡不是「我很好」，是「我不用了」。
+J No, thanks. I'm good. | 不用了，謝謝，我這樣就好。
+B I'd love to | 我很想 | 有人約你，先說你很想去。
+B but I can't | 可是我沒辦法 | 
+J I'd love to, but I can't. | 我很想，可是沒辦法。
+B tonight | 今天晚上 | 
+X I'd love to, but I can't tonight. | 我很想，可是今天晚上沒辦法。 | 同事約你下班去吃飯
+P 同事約你星期六去爬山，你那天有事。 | I'd love to, but I can't. | 我很想，可是沒辦法。 | No, I can't. | 「不行，我不能去。」有點直接，他聽不出你其實很想去 | I don't want to. | 「我不想。」會傷到人
+P 店員走過來問你需不需要幫忙，你只是逛逛。 | I'm just looking, thanks. | 我只是看看，謝謝。 | No. | 「不用。」冷冷的 | I don't need help. | 「我不需要幫忙。」像在趕人走
+B Thanks for dinner | 謝謝你的晚餐 | 在人家家裡吃完飯，這樣道謝。
+D 你在朋友家吃完晚餐。
+> Do you want more cake? | 要再來點蛋糕嗎？
+< No, thanks. I'm good. | 吃不下了 | 不用了，謝謝，我這樣就好。
+> OK! We're watching a movie tonight. Do you want to stay? | 好！我們今天晚上要看電影，要不要留下來看？
+< I'd love to, but I can't tonight. | 想看，可是等一下有事 | 我很想，可是今天晚上沒辦法。
+> No problem. Next time! | 沒關係，下次吧！
+< Thanks for dinner! | 謝謝她請你吃晚餐 | 謝謝你的晚餐！
+W i'm just looking=我只是看看; thanks=謝謝; more cake=再來點蛋糕; we're watching a movie=我們要看電影; do you want to stay=要不要留下來; no problem=沒關係; next time=下次; do you want=你要…嗎; ok=好

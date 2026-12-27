@@ -1,0 +1,27 @@
+@no 11
+@title 遲到、出錯，先道歉
+@pic clock-countdown
+@can 不好意思，我會晚十分鐘，可以嗎？
+@win 成功！對方說慢慢來沒關係
+@who 朋友
+@voice us-f
+
+V 約好七點，你會晚十分鐘。 | I'm late. | 「我遲到了。」沒有道歉，也沒說要讓人等多久 | Sorry, I'm running ten minutes late. | 不好意思，我會晚十分鐘。
+T 先道歉，再說會晚多久 | 塞車這種原因可以一起講，可是不要只講原因，忘了道歉。最後再問一聲可不可以。
+B I'm running late | 我會晚到 | 整塊一起記：會比約好的時間晚。
+B ten minutes | 十分鐘 | 放在 running 和 late 的中間。
++ sorry i'm running late
+J Sorry, I'm running ten minutes late. | 不好意思，我會晚十分鐘。
+B Is that okay? | 這樣可以嗎？ | 
+B I'm so sorry | 真的很對不起 | 弄壞東西、讓人等很久，想好好道歉，就用這句。
+B I'm late | 我遲到了 | 
+J I'm so sorry I'm late. | 真的很對不起，我遲到了。 | 人已經到了，讓對方等了很久，這樣講。
+P 你不小心踩到陌生人的腳。 | I'm so sorry! Are you okay? | 真的很對不起！你還好嗎？ | Oops! | 「哎呀！」聽起來沒有要道歉 | Excuse me. | 「不好意思。」輕輕碰到人會這樣講，踩到腳的話，道歉的份量不太夠
+P 客戶在等檔案，你今天來不及給。 | I'm so sorry. Can I send it tomorrow? | 真的很對不起，可以明天寄給您嗎？ | I was busy. | 「我那時候很忙。」只講理由，沒有道歉 | It's not my fault. | 「不是我的錯。」像在推卸責任
++ thank you
+D 你跟朋友約七點，路上塞車，你打給她。
+> Hey, where are you? | 嘿，你在哪裡？
+< Sorry, I'm running ten minutes late. Is that okay? | 先道歉，說會晚多久 | 不好意思，我會晚十分鐘，這樣可以嗎？
+> Oh, no problem! Take your time. | 喔，沒關係！慢慢來。
+< Thank you. | 謝謝她 | 謝謝。
+W sorry=不好意思; i'm running=我會（晚到）; late=晚到; are you okay=你還好嗎; can i send it=可以寄給您嗎; tomorrow=明天; thank you=謝謝; hey=嘿; where are you=你在哪裡; oh=喔; no problem=沒關係; take your time=慢慢來

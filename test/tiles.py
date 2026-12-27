@@ -58,7 +58,7 @@ R = p.evaluate("""async()=>{
     if(q.more.some(m=>q.want.some(t=>t.h===m.h)))out.push(where+' 多的跟要用的一樣：'+x.t);
     for(const s of q.seqs)if([...s].sort().join(' ')!==[...q.seqs[0]].sort().join(' '))out.push(where+' 另一種排法的塊不一樣：'+s.join(' '));
     if(!q.more.length)none++;return q};
-  for(const l of d.zero){const o={own:U.taught(l.no),dict:d.dict};
+  for(const l of [...d.zero,...d.man]){const o={own:U.taught(l.no),dict:d.dict};
     for(const s of l.steps){if(['block','join','swap','recall'].includes(s.k))look(s,o,l.no+'');if(s.k==='talk')s.lines.filter(x=>x.who==='me').forEach(x=>look(x,o,l.no+' 對話'));
       if(s.k==='block'&&kk.st().lang==='ja'){snd++;const q=T.sounds(s,l.no,o),r=q.want.map(t=>t.r).join('').replace(/[,.?! ]/g,'');if(r!==s.r.replace(/[,.?! ]/g,''))out.push(l.no+' 照音拆念法不對：'+s.t+' '+r+' ｜ '+s.r);if(q.want.length>9)out.push(l.no+' 音太多：'+s.t+' '+q.want.length);if(q.want.some(t=>t.beats&&t.beats.length===1&&!t.a))out.push(l.no+' 有音沒有聲音：'+s.t+' '+q.want.filter(t=>!t.a).map(t=>t.h));if(q.sound&&!q.more.length)out.push(l.no+' 沒有多的音：'+s.t)}}
     for(const m of l.more||[])m.lines.filter(x=>x.who==='me').forEach(x=>look(x,o,l.no+' 情境'))}
@@ -67,7 +67,7 @@ R = p.evaluate("""async()=>{
 print('看了 %d 句，照音拆 %d 個詞；沒有多的塊 %d 句；超過 8 塊的 %s' % (R['n'], R['snd'], R['none'], R['big'] or '沒有'))
 ok('每一句都拆得開、拼得回來、念法對得上 %s' % R['out'][:6], not R['out'])
 
-Z = p.evaluate("kk.C().zero.flatMap(l=>l.steps.filter(s=>['join','swap','recall'].includes(s.k)).map(s=>({...s,no:l.no,k:'recall',tag:'用'+(kk.st().lang==='ja'?'日文':'英文')+'講講看',cue:''})))")
+Z = p.evaluate("[...kk.C().zero,...kk.C().man].flatMap(l=>l.steps.filter(s=>['join','swap','recall'].includes(s.k)).map(s=>({...s,no:l.no,k:'recall',tag:'用'+(kk.st().lang==='ja'?'日文':'英文')+'講講看',cue:''})))")
 D = p.evaluate('kk.C().tiles')
 key = lambda s: p.evaluate("async s=>(await import('./js/tiles.js')).pieces(s,{}).seqs[0].join(' ')", s)
 size = lambda s: len(key(s).split())
@@ -164,7 +164,7 @@ a.tap('.foot [data-a=again]', 500)
 ok('按了就是排的', count('.bank .tl') > 0)
 
 # 新詞：日文一個音一個音排、英文挑出那個字
-B = p.evaluate("kk.C().zero.flatMap(l=>l.steps.filter(s=>s.k==='block').map(s=>({...s,no:l.no})))")
+B = p.evaluate("[...kk.C().zero,...kk.C().man].flatMap(l=>l.steps.filter(s=>s.k==='block').map(s=>({...s,no:l.no})))")
 p.evaluate("""async s=>{const m=await import('./js/lesson.js'),u=await import('./js/ui.js');document.querySelector('#nav').hidden=true;document.querySelector('.pg').remove();const r=document.createElement('div');r.className='pg';document.querySelector('#view').append(r);m.runSteps(r,[s],{own:u.taught(s.no),dict:kk.C().dict,no:s.no})}""", B[4])
 p.wait_for_timeout(900); shot('新詞_先看')
 ok('新詞先看：「%s」' % text('.foot .cta'), text('.foot .cta') == '記住了，考考我')

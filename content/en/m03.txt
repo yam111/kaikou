@@ -1,0 +1,30 @@
+@no 3
+@title 只加 please，還是有點硬
+@pic hand-heart
+@can 不好意思，可以幫我們拍張照嗎？
+@win 成功！對方很開心幫你們拍
+@who 路人
+@voice us-f2
+
+V 你想請路人幫你們拍照。 | Please take a photo of us. | 「請幫我們拍照。」對陌生人這樣講，還是有點直接 | Excuse me, could you take a photo of us? | 不好意思，可以幫我們拍張照嗎？
+T Please 後面直接接動作 | 聽起來比較像在交代事情。請陌生人幫忙，用 Could you 來問，他比較好決定要不要幫。
++ excuse me
+B Could you | 可以請你…嗎 | 跟 Can you 一樣意思，再客氣一點。
+B take a photo of us | 幫我們拍照 | 
+J Excuse me, could you take a photo of us? | 不好意思，可以幫我們拍張照嗎？
+B take a look at this | 看一下這個 | 
+X Excuse me, could you take a look at this? | 不好意思，可以幫我看一下這個嗎？ | 手機上有一句英文看不懂，問旁邊的人
+B Would you mind | 你介意…嗎 | 想講得更客氣，就用這句開頭。
+B waiting a minute | 等一下 | 接在 Would you mind 後面，動作要加 ing。
+J Would you mind waiting a minute? | 你介意等我一下嗎？
+L Not at all. | 沒問題。 | 字面是「一點都不介意」，就是答應你了，不是拒絕。
+P 你想請同事幫你看一封信。 | Could you take a look at this? | 可以幫我看一下這個嗎？ | Please check this. | 「請檢查這個。」像主管在交代工作 | Check this for me. | 「幫我檢查這個。」這是命令
+P 飯店櫃台的人很忙，你想請他等一下打電話給你。 | Could you call me when you have time? | 可以請你有空的時候打給我嗎？ | Call me later. | 「晚點打給我。」對家人、熟人可以，對櫃台像在交代他做事
++ sure
+D 你跟朋友在橋上，想拍合照。
+< Excuse me, could you take a photo of us? | 請路人幫你們拍照 | 不好意思，可以幫我們拍張照嗎？
+> Sure! Can you move a little closer? | 好啊！你們可以靠近一點嗎？
+: 對方拍好了，把手機還給你。
+> Here you go. Could you take one of me, too? | 來，給你。也可以幫我拍一張嗎？
+< Sure! | 答應她 | 好啊！
+W excuse me=不好意思; call me=打給我; when you have time=有空的時候; not at all=沒問題; can you move a little closer=你們可以靠近一點嗎; here you go=來，給你; could you take one of me=可以幫我拍一張嗎; too=也; sure=好啊

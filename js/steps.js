@@ -10,7 +10,7 @@ const size = s => s.t.split(/\s+/).length;
 // 他已經學過的每一塊（上完的課才算）
 export function knownSet() {
   const k = new Set();
-  for (const l of C().zero) if (my().lv[l.no]?.end) for (const w in l.word) k.add(w);
+  for (const l of Object.values(C().zby)) if (my().lv[l.no]?.end) for (const w in l.word) k.add(w);
   return k;
 }
 
@@ -35,13 +35,13 @@ export function zeroSteps(l) {
   return half(out);
 }
 // 上到一半停一下：找最中間、剛好講完一句的地方，把前面學的列出來看一看、聽一聽
-const LONG = { block: 2, join: 4, swap: 2, recall: 2, listen: 1, quiz: 2, grid: 8, kana: 4, tip: 1, talk: 8 };
+const LONG = { block: 2, join: 4, swap: 2, recall: 2, listen: 1, quiz: 2, grid: 8, kana: 4, tip: 1, talk: 8, versus: 2, pick: 2 };
 function half(S) {
   const len = s => s.free ? 1 : LONG[s.k], all = S.reduce((a, s) => a + len(s), 0);
   let at = 0, best = 1, sum = 0;
   S.forEach((s, i) => {
     const off = Math.abs(sum / all - .5) + (s.k === 'tip' ? .1 : 0);
-    if (i && i < S.length - 2 && ['join', 'swap', 'recall'].includes(S[i - 1].k) && ['block', 'grid', 'listen', 'quiz', 'kana', 'tip'].includes(s.k) && off < best) { best = off; at = i; }
+    if (i && i < S.length - 2 && ['join', 'swap', 'recall'].includes(S[i - 1].k) && ['block', 'grid', 'listen', 'quiz', 'kana', 'tip', 'pick'].includes(s.k) && off < best) { best = off; at = i; }
     sum += len(s);
   });
   if (!at) return S;
@@ -112,7 +112,7 @@ export function hearSteps(l) {
 // 每課開頭先講幾句之前學的（隔幾課再想一次，比當下多念幾次更記得住）：到期的先，再從前 1、2、4、8 課各挑一句，一共四句。
 // 挑哪一句：裡面有「教完之後就沒再講過」的那塊的先，再來是講過最少次的、最不準的、最長的
 export function oldZero(no, due) {
-  const d = C(), it = id => my().item[id] || {}, ks = (l, s) => chips(lang(), s, taught(l.no), d.dict).map(c => c.k), done = d.zero.filter(l => l.no !== no && my().lv[l.no]?.end), back = new Set(), got = [], said = new Set();
+  const d = C(), it = id => my().item[id] || {}, ks = (l, s) => chips(lang(), s, taught(l.no), d.dict).map(c => c.k), done = Object.values(d.zby).filter(l => l.no !== no && my().lv[l.no]?.end), back = new Set(), got = [], said = new Set();
   const take = (id, l, s) => { got.push(id); said.add(plain(lang(), s.t)); ks(l, s).forEach(k => back.add(k)); };
   for (const l of done) zeroSents(l).forEach((s, i) => ks(l, s).forEach(k => { if (it(`z:${l.no}:${i}`).n || !(k in l.word)) back.add(k); }));
   for (const id of due.filter(x => x[0] === 'z')) { const [, n, i] = id.split(':'), l = d.zby[n], s = l && zeroSents(l)[+i]; if (s && got.length < 3 && +n !== no && !said.has(plain(lang(), s.t))) take(id, l, s); }
@@ -149,7 +149,7 @@ const ASK = /[?？]|か。/;
 function asks(skip) {
   const out = [], late = my().qa || [];
   const add = (id, s) => s.lines.forEach((x, i) => { const y = s.lines[i + 1]; if (x.who === 'npc' && y?.who === 'me' && ASK.test(x.t)) out.push({ ...s, id: `${id}:${i}`, lines: [x, y], t0: x.t }); });
-  for (const l of C().zero) {
+  for (const l of Object.values(C().zby)) {
     if (!my().lv[l.no]?.end) continue;
     l.steps.filter(s => s.k === 'talk').forEach(s => add(`z${l.no}`, { k: 'talk', open: s.open, who: l.who, no: l.no, own: taught(l.no), lines: s.lines }));
     (l.more || []).forEach((s, i) => { if (!skip.has(moreId(l, i))) add(`m${moreId(l, i)}`, moreStep(l, i)); });

@@ -25,7 +25,7 @@ S I'd like a room <with two beds>. | 我想要有兩張床的房間。 | 你跟�
 S I'd like a room <on a high floor>. | 我想要高樓層的房間。 | 櫃台給你二樓，外面就是馬路，你想住上面一點。 | ~T318353
 S I'd like a room <with a good view>. | 我想要風景好的房間。 | 你想一拉開窗簾就看到海。 | T277908
 S I'd like <an extra key>. | 我想多要一張房卡。 | 朋友跟你同一間，兩個人會分開出門，卻只有一張卡。 | ~T5588333
-S I'd like <a different room>, if possible. Mine smells bad. | 可以的話，我想換一間房。我那間味道很重。 | 一進房間全是霉味，你回櫃台說不想住這間。 | ~T5588333
+S I'd like <a different room>, if possible. There's a musty smell in mine. | 可以的話，我想換一間房。我那間有霉味。 | 一進房間全是霉味，你回櫃台說不想住這間。 | ~T5588333
 = What time is 〇〇? | 問幾點 | what time/when
 S What time is <checkout>? | 幾點要退房？ | 最後一天你想睡晚一點，問最晚什麼時候要走。 | T7113772
 S What time is <check-in>? | 幾點可以入住？ | 你中午就到了，房間還不能進去，問什麼時候可以。 | ~T7113772
@@ -140,6 +140,7 @@ Z You're all set. Enjoy your stay! | 都好了。祝你住得愉快！
 ! What's the card for? | 就算房錢付過了，櫃台通常還是會要一張信用卡做預授權：先圈住一部分額度，用來付客房服務這類雜費（incidentals）。沒有額外消費的話，退房後會解除，可能要等幾個工作天。不清楚就問這一句。
 
 [字]
+musty=有霉味的; smell=味道
 reservation=訂房; tonight=今晚; nights=晚; two nights=兩晚; under=登記在…名下; lin=林（姓）; confirmation number=訂房編號; passport=護照; suitcases=行李箱; a lot of=很多; luggage=行李; check in=辦入住; checking in=辦入住; check-in=入住; checkout=退房; checking out=退房; quiet=安靜的; room=房間; rooms=房間; non-smoking=禁菸的; beds=床; high floor=高樓層; view=風景; extra=多的; key=房卡、鑰匙; keys=房卡、鑰匙; different=不一樣的; what time=幾點; breakfast=早餐; last=最後的; shuttle=接駁車; train=電車、火車; tour=導覽
 hi there=嗨; what name=什麼名字; last name=姓; id=證件; credit card=信用卡; king bed=特大床; queens=大床（比特大床小一號）; four twelve=412; fourth=第四; floor=樓; six thirty=六點半; ten thirty=十點半; nine thirty=九點半; elevators=電梯; right around the corner=轉個彎就到; good evening=晚安（晚上見面的招呼）; let me=讓我; pull that up=在電腦上查一下; perfect=很好; second=秒、第二; have you down for=資料上寫你是; sunday=星期天; got it=知道了; incidentals=房錢以外的雜費; photo id=有照片的證件; hold=預授權（先圈住額度）; charge=扣款; here you go=給你、拿去; of course=當然; preferences=要求、喜好; what kind of=哪一種; put=排、放; end of the hall=走廊最裡面; no problem=沒問題; i've got=我有; let's see=我看看; eighteenth=第十八; anything is fine=都可以; sounds good=好啊
 right here=就在這裡; lobby=大廳; starts=開始; goes until=到…為止; eleven=十一; noon=中午十二點; be out by=在…以前離開; anytime=隨時; fine=可以; parking=停車; parking a car=停一輛車; car=車; twenty=二十; dollars=美元; a night=一晚; rental car=租來的車; help=幫忙; bags=行李、包包; heavy=重; i'm good=我不用了; all right=好的; you got it=好的; you're all set=都好了; enjoy your stay=祝你住得愉快; card=卡

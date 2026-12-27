@@ -128,7 +128,7 @@ E We'll check the cameras tomorrow. Is that okay? | 我們明天看監視器，�
 W ok 可以，請他再打電話給你
 W boston 你明天要去波士頓，先跟他說
 A boston | I'll be in Boston tomorrow. Can you call me? | 我明天會在波士頓，可以打電話給我嗎？ | boston/won't/leaving
-A ok | Sure. Could you call me when you have an update? | 可以，有消息的時候可以打電話給我嗎？ | call/sure/okay/^yes/fine
+A ok | That's fine. Could you call me when you know more? | 沒關係，有消息的時候可以打電話給我嗎？ | call/sure/okay/^yes/fine
 R boston | No problem. We can call you or email you. | 沒關係，我們可以打電話或寄電子郵件給你。
 R ok | We will, as soon as we know something. | 會的，一有消息就打給你。
 # insurance ! >next
@@ -161,3 +161,5 @@ were you doing=你在做什麼; off my chair=從我椅子上; while i was orderi
 call=打電話
 unfortunately=說來無奈
 scared=害怕; alone=一個人; update=新的消息
+know=知道; more=更多; when you know more=有消息的時候
+fine=可以、沒關係

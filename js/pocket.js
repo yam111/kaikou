@@ -26,7 +26,7 @@ function index() {
   if (IDX[L]?.all === all) return IDX[L];                                  // 進階的場合載進來之後重算一次
   const seen = new Set(), out = [];
   const add = (x, id, l, more = '') => { const k = bare(L, x.t); if (seen.has(k)) return; seen.add(k); out.push({ x, id, s: `${x.zh} ${x.cue || ''} ${l.title} ${more} ${k} ${L === 'ja' ? kanaOf(x.t) + ' ' + (x.r || '') : ''}`.toLowerCase() }); };
-  C().zero.forEach(l => l.steps.filter(x => ['join', 'swap', 'recall'].includes(x.k)).forEach(x => add(x, '', l)));
+  Object.values(C().zby).forEach(l => l.steps.filter(x => ['join', 'swap', 'recall', 'versus', 'pick'].includes(x.k)).forEach(x => add(x, '', l)));
   C().levels.forEach(l => l.say.forEach((k, i) => k.s.forEach((s, j) => add(s, sid(l, i, j), l, k.use))));
   C().levels.forEach(l => l.tell?.pts.forEach(p => add(p, '', l, p.o)));
   C().levels.forEach(l => l.sim.turns.forEach(t => t.ans.forEach(a => add(a, '', l))));
