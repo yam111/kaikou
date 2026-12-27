@@ -12,6 +12,7 @@ ASK = 'C:/tmp/lang_method/test/ask.py'
 DB = os.path.join(C.ROOT, 'tools', 'tone.json')                            # 句子 → {模型: [對店員, 對主管, 換成哪句, 為什麼]}
 lock = threading.Lock()
 # 課文故意教「只對朋友講」的，不算太直接（課裡有講是跟朋友）
+TRAP = '提醒用的句子'
 FRIEND = {'ごめん、明日はちょっと…。', 'お水、飲む？', '歌、上手！', 'ありがとう。'}
 
 HEAD = {
@@ -84,7 +85,7 @@ def code(lang, s):
 
 
 def rows(lang):
-    """[(場合說明, [(代號, 句子, 中文, 情境)])]，一模一樣的句子只留第一次出現的"""
+    """[(場合說明, [(代號, 句子, 中文, 情境)])]，一模一樣的句子只留第一次出現的。情境是 TRAP 的：提醒用的（多半是對方會講的），不用標能對誰講"""
     seen, out = set(), []
 
     def pack(head, ls):
@@ -110,7 +111,7 @@ def rows(lang):
                     if x['who'] not in ('act', 'npc'):
                         zh = x['zh'] or next((y['zh'] for y in d['steps'] if y.get('t') and Z.key(lang, y['t']) == Z.key(lang, x['t']) and y.get('zh')), '')
                         ls.append((x['t'], zh, '對方剛說「%s」' % prev if prev else s['open']))
-        pack('%s第 %s 課：%s。對方是%s' % ('講話不得罪人　' if d.get('base') == 400 else '', d['no'], d['title'], d['who']), ls)
+        pack('%s第 %s 課：%s。對方是%s' % ('怎麼講才禮貌　' if d.get('base') == 400 else '', d['no'], d['title'], d['who']), ls)
     for no, f in C.scenes(lang):
         d = C.parse(f)
         ls = [(s['t'], s['zh'], s['cue']) for sk in d['say'] for s in sk['s']]
@@ -118,7 +119,7 @@ def rows(lang):
         for t in d['sim']['turns']:
             q = zi(lang, t['npc'][0]['t']) if t['npc'] else ''
             ls += [(a['t'], a['zh'], '對方剛說「%s」' % q if q else t['cue']) for a in t['ans']]
-        ls += [(x['t'], x.get('zh') or '', '提醒用的句子') for x in d['trap']]
+        ls += [(x['t'], x.get('zh') or '', TRAP) for x in d['trap']]
         pack('%s：%s。對方是%s' % (no, d['title'], d['npc']), ls)
     return out
 
@@ -153,7 +154,7 @@ def path(lang):
 
 
 def boss(lang):
-    """原句（沒有讀音、空格）→ {t, zh, why}。寫「原句 | =」的是查過、照原句講就可以的 → None"""
+    """原句（沒有讀音、空格）→ {t, zh, why}。「原句 | =」是查過、照原句講就可以的 → None；「原句 | x | 為什麼」是這件事先不要對他們講 → {no, why}"""
     out = {}
     for i, l in enumerate(open(path(lang), encoding='utf-8-sig') if os.path.exists(path(lang)) else [], 1):
         l = l.strip()
@@ -162,15 +163,19 @@ def boss(lang):
         p = [x.strip() for x in l.split('|')]
         if len(p) == 2 and p[1] == '=':
             out[p[0]] = None
+        elif len(p) == 3 and p[1] == 'x':
+            out[p[0]] = {'no': 1, 'why': p[2], 'ln': i}
         elif len(p) == 4:
             out[p[0]] = {'t': p[1], 'zh': p[2], 'why': p[3], 'ln': i}
         else:
-            sys.exit('_boss.txt 第 %d 行：要寫「原句 | 換成 | 中文 | 差在哪裡」：%s' % (i, l))
+            sys.exit('_boss.txt 第 %d 行：要寫「原句 | 換成 | 中文 | 差在哪裡」或「原句 | x | 為什麼」：%s' % (i, l))
     return out
 
 
 def wrong(lang, x):
     """這一句的寫法有沒有問題"""
+    if x.get('no'):
+        return [] if x['why'] and len(x['why']) < 40 and not re.search(r'[ぁ-んァ-ヶ]', x['why']) else ['說明有問題']
     t, bad = x['t'], []
     if lang == 'ja':
         left = re.sub(r'[ぁ-んァ-ヶー、。，．！？!?…「」\s・0-9〜～A-Za-z]', '', C.RUBY.sub('', t))
@@ -195,9 +200,9 @@ def judge(lang):
     """每一句能對誰講：{句子: 1 對誰都可以}、{句子: 換成的那句}"""
     db, bs, ok, sw = load(), boss(lang), set(), {}
     for _, ls in rows(lang):
-        for k, s, _, _ in ls:
+        for k, s, _, cue in ls:
             v = db.get(k, {})
-            if len(votes(v)) < 2:
+            if len(votes(v)) < 2 or cue == TRAP:
                 continue
             if bs.get(s):
                 sw[s] = bs[s]
@@ -273,7 +278,7 @@ def run(langs):
 def write_boss(langs):
     for lang in langs:
         db, have = load(), boss(lang)
-        todo = [(head, k, s, zh, cue) for head, ls in rows(lang) for k, s, zh, cue in ls if up(db.get(k, {})) and s not in have]
+        todo = [(head, k, s, zh, cue) for head, ls in rows(lang) for k, s, zh, cue in ls if cue != TRAP and up(db.get(k, {})) and s not in have]
         print('%s 要寫 %d 句' % (lang, len(todo)), flush=True)
 
         def one(part):
@@ -299,19 +304,20 @@ def check(langs):
         bs, seen = boss(lang), set()
         for head, ls in rows(lang):
             for k, s, zh, cue in ls:
-                seen.add(s)
+                if cue != TRAP:
+                    seen.add(s)
                 v = db.get(k, {})
                 if len(votes(v)) < 2 or apart(v):
                     wait.append((head, s))
                 elif hard(v) and s not in FRIEND:
                     bad.append((head, s, [x for x in votes(v) if (x[0] or 0) >= 2]))
-                elif up(v) and s not in bs:
+                elif up(v) and s not in bs and cue != TRAP:
                     miss.append((head, s))
         for s, x in bs.items():
             if s not in seen:
                 old.append((lang, s))
             elif x and wrong(lang, x):
-                ill.append((lang, s, x['t'], wrong(lang, x)))
+                ill.append((lang, s, x.get('t', 'x'), wrong(lang, x)))
     return wait, bad, miss, ill, old
 
 

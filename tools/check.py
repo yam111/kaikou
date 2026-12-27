@@ -3,7 +3,7 @@
 #   python tools/check.py show [ja|en] [關…]     列出有人說 bad 的，和學習者的句子有三個以上說 note 的
 #   python tools/check.py run|show more          關卡以外的：身邊的東西、聽數字、對方沒聽懂時的反應
 #   python tools/check.py run|show zero [ja|en] [課…]   「從零開始」的課（外語、中文、說明都看）
-#   python tools/check.py run|show man [ja|en] [課…]    「講話不得罪人」的課
+#   python tools/check.py run|show man [ja|en] [課…]    「怎麼講才禮貌」的課
 #   python tools/check.py run|show boss [ja|en]       對主管、客戶換一句（content/<語言>/_boss.txt）
 #   python tools/check.py run new                 只問剛改過的句子，不分關卡一次問完（改很多關、每關只改一兩句的時候用，省很多次）
 #   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
@@ -92,6 +92,7 @@ BOSS = {
 2. 對主管、客戶真的會不會這樣講，聽了會不會覺得失禮。只要得體、自然就是 ok，不用要求更客氣。
 3. 中文意思對不對（台灣用語，意思一樣就好）。
 4. 說明有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講錯、會讓人學錯，才算 bad。
+開頭寫【先不要對他們講】的，意思是：這件事由學習者主動對主管、客戶講，換什麼講法都不太合適。只要檢查理由對不對、有沒有誇張。
 ''',
     'en': '''你是嚴格的英文母語老師，在美國和英國的公司上過班，知道對主管、客戶真的怎麼講。
 下面是「對主管、客戶、年紀大很多的長輩，換成這一句」的教材。學習者是台灣人，程度很初級，會照著講給英美的主管、客戶聽。他最怕的是講出去失禮，自己卻不知道。
@@ -101,6 +102,7 @@ BOSS = {
 2. 對主管、客戶真的會不會這樣講，聽了會不會覺得失禮，會不會客氣到奇怪。只要得體、自然就是 ok，不用要求更客氣。
 3. 中文意思對不對（台灣用語，意思一樣就好）。
 4. 說明有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講錯、會讓人學錯，才算 bad。
+開頭寫【先不要對他們講】的，意思是：這件事由學習者主動對主管、客戶講，換什麼講法都不太合適。只要檢查理由對不對、有沒有誇張。
 ''',
 }
 TAIL = '''
@@ -244,7 +246,7 @@ def more():
 
 
 def zero_rows(args=()):
-    """從零開始的課、講話不得罪人的課，五課一批：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])。args 有 zero 或 man 就只給那一種"""
+    """從零開始的課、怎麼講才禮貌的課，五課一批：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])。args 有 zero 或 man 就只給那一種"""
     import zero as Z
     nos = [int(a) for a in args if a.isdigit()]
     for lang, base in [(l, b) for l in [a for a in args if a in ('ja', 'en')] or ['ja', 'en'] for w, b in (('zero', 100), ('man', 400)) if w in args or not {'zero', 'man'} & set(args)]:
@@ -295,7 +297,7 @@ def boss_rows(args=()):
         ls = []
         for o, x in tone.boss(lang).items():
             if x:
-                s = '%s ＝ %s　說明：%s　（原本：%s）' % (show_t(lang, x['t']), x['zh'], x['why'], o)
+                s = '%s ＝ %s　說明：%s　（原本：%s）' % (show_t(lang, x['t']), x['zh'], x['why'], o) if x.get('t') else '【先不要對他們講】%s　說明：%s' % (o, x['why'])
                 ls.append((key('boss' + lang + s), '對主管、客戶講', s))
         yield 'boss-' + lang, lang, BOSS[lang], ls
 
