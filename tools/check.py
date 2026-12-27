@@ -4,6 +4,7 @@
 #   python tools/check.py run|show more          關卡以外的：身邊的東西、聽數字、對方沒聽懂時的反應
 #   python tools/check.py run|show zero [ja|en] [課…]   「從零開始」的課（外語、中文、說明都看）
 #   python tools/check.py run|show man [ja|en] [課…]    「講話不得罪人」的課
+#   python tools/check.py run|show boss [ja|en]       對主管、客戶換一句（content/<語言>/_boss.txt）
 #   python tools/check.py run new                 只問剛改過的句子，不分關卡一次問完（改很多關、每關只改一兩句的時候用，省很多次）
 #   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
 import concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, threading, time
@@ -82,6 +83,26 @@ MAN = '''
 - 標「這樣講」的，是要學的那一句：在這個情境對這個人講，自不自然、會不會失禮。
 - 說明裡講到「誰會覺得怎樣」「哪一國的人怎樣」，跟你知道的不一樣，就算 bad。
 '''
+BOSS = {
+    'ja': '''你是嚴格的日文母語老師，在日本的公司上過班，知道對主管、客戶真的怎麼講。
+下面是「對主管、客戶、年紀大很多的長輩，換成這一句」的教材。學習者是台灣人，程度很初級，會照著講給日本的主管、客戶聽。他最怕的是講出去失禮，自己卻不知道。
+每一條最前面是要講的那句（方括號裡是讀音）＝中文，後面是說明，最後括號裡是原本對店員、朋友講的那句。
+逐條檢查：
+1. 文法、用字、讀音有沒有錯；敬語有沒有用反（把尊敬對方的講法用在自己身上，或反過來）、客氣到奇怪。
+2. 對主管、客戶真的會不會這樣講，聽了會不會覺得失禮。只要得體、自然就是 ok，不用要求更客氣。
+3. 中文意思對不對（台灣用語，意思一樣就好）。
+4. 說明有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講錯、會讓人學錯，才算 bad。
+''',
+    'en': '''你是嚴格的英文母語老師，在美國和英國的公司上過班，知道對主管、客戶真的怎麼講。
+下面是「對主管、客戶、年紀大很多的長輩，換成這一句」的教材。學習者是台灣人，程度很初級，會照著講給英美的主管、客戶聽。他最怕的是講出去失禮，自己卻不知道。
+每一條最前面是要講的那句＝中文，後面是說明，最後括號裡是原本對店員、朋友講的那句。
+逐條檢查：
+1. 文法、用字有沒有錯。
+2. 對主管、客戶真的會不會這樣講，聽了會不會覺得失禮，會不會客氣到奇怪。只要得體、自然就是 ok，不用要求更客氣。
+3. 中文意思對不對（台灣用語，意思一樣就好）。
+4. 說明有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講錯、會讓人學錯，才算 bad。
+''',
+}
 TAIL = '''
 標記：
 ok＝正確也自然。
@@ -267,6 +288,18 @@ def zero_rows(args=()):
             yield '%s-%s-%02d' % ('man' if base == 400 else 'zero', lang, int(part[0]['no'])), lang, '%s\n這幾課是：\n%s\n' % (ZERO[lang] + (MAN if base == 400 else ''), '\n'.join('第 %s 課：%s。對方是%s。上完要會講「%s」' % (d['no'], d['title'], d['who'], d['can']) for d in part)), ls
 
 
+def boss_rows(args=()):
+    """對主管、客戶換一句：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
+    import tone
+    for lang in [a for a in args if a in ('ja', 'en')] or ['ja', 'en']:
+        ls = []
+        for o, x in tone.boss(lang).items():
+            if x:
+                s = '%s ＝ %s　說明：%s　（原本：%s）' % (show_t(lang, x['t']), x['zh'], x['why'], o)
+                ls.append((key('boss' + lang + s), '對主管、客戶講', s))
+        yield 'boss-' + lang, lang, BOSS[lang], ls
+
+
 def ask(job):
     lang, no, model, d, items = job
     name = '%s%s_%s_%s' % (lang, no, model, hashlib.sha1(''.join(k for k, _, _ in items).encode()).hexdigest()[:6])
@@ -324,13 +357,13 @@ def run(args):
         more_ = []
     else:
         more_ = None
-    if {'more', 'zero', 'man'} & set(args):
-        for name, lang, head, ls in (more_ if more_ is not None else more() if 'more' in args else zero_rows(args)):
+    if {'more', 'zero', 'man', 'boss'} & set(args):
+        for name, lang, head, ls in (more_ if more_ is not None else more() if 'more' in args else boss_rows(args) if 'boss' in args else zero_rows(args)):
             for m in MODELS:
                 todo = [x for x in ls if m not in db.get(x[0], {})]
                 for i in range(0, len(todo), 110):
                     jobs.append((lang, name, m, head, todo[i:i + 110]))
-    for lang, f in [] if {'more', 'zero', 'man'} & set(args) else files(args):
+    for lang, f in [] if {'more', 'zero', 'man', 'boss'} & set(args) else files(args):
         d, err, _ = C.lint(f)
         if err:
             print('✗ %s 還有錯，先不問' % os.path.basename(f))
@@ -358,7 +391,7 @@ def gate():
                 bad.append((where, s))
     for lang, f in files([]):
         see(lang + os.path.basename(f)[:-4], lines(C.parse(f)))
-    for name, _, _, ls in [*more(), *zero_rows()]:
+    for name, _, _, ls in [*more(), *zero_rows(), *boss_rows()]:
         see(name, ls)
     return wait, bad
 
@@ -375,8 +408,8 @@ def show_gate(args):
 
 def show(args):
     db, tot, bad, wait = load(), 0, 0, 0
-    if {'more', 'zero', 'man'} & set(args):
-        for name, lang, _, ls in (more() if 'more' in args else zero_rows(args)):
+    if {'more', 'zero', 'man', 'boss'} & set(args):
+        for name, lang, _, ls in (more() if 'more' in args else boss_rows(args) if 'boss' in args else zero_rows(args)):
             print('== ' + name)
             for k, who, s in ls:
                 r = db.get(k, {})
@@ -387,7 +420,7 @@ def show(args):
                 if b or len(n) >= 3:
                     bad += bool(b)
                     print('  %s\n%s' % (s, '\n'.join('      %s %s：%s%s' % (r[m][0], m, r[m][1], '　→ ' + r[m][2] if r[m][2] else '') for m in b + n)))
-    for lang, f in [] if {'more', 'zero', 'man'} & set(args) else files(args):
+    for lang, f in [] if {'more', 'zero', 'man', 'boss'} & set(args) else files(args):
         try:
             d = C.parse(f)
         except C.Bad as e:

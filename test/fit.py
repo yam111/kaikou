@@ -36,7 +36,7 @@ def main():
         lang, _, part = arg.partition(':')
         sc, how = part.startswith('s'), part[0] if part[0] in 'smq' else ''
         lo, _, hi = (part.lstrip('smq') or '101-105').partition('-')          # q 沒寫就練 5 輪
-        a = App(lang, ear=FAST + EAR + RATE, state={'v': 1, 'lang': lang, 'set': {'zi': True, 'quiet': bool(QUIET)}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}, **({lang: {'lv': {str(n): {'end': 1} for n in range(101, 121)}, 'item': {}, 'mine': []}} if how in ('m', 'q') else {})})
+        a = App(lang, ear=FAST + EAR + RATE + 'window.__bad=1;', state={'v': 1, 'lang': lang, 'set': {'zi': True, 'quiet': bool(QUIET)}, 'seen': {'hi': 1, 'how': 1, 'mic': 1}, **({lang: {'lv': {str(n): {'end': 1} for n in range(101, 121)}, 'item': {}, 'mine': []}} if how in ('m', 'q') else {})})
         p, at = a.p, ['']
         p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
 

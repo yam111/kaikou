@@ -280,7 +280,7 @@ h1.big{font-size:31px;line-height:1.35;text-wrap:balance}
 .can{font-size:20px;line-height:1.6;text-wrap:pretty}.can small{display:block;color:var(--dim);font-size:16px}
 .one{font:600 min(46px,calc((100vw - 64px)/var(--n,7)))/1.5 var(--fo);overflow-wrap:anywhere}.one span{display:inline-block;white-space:nowrap}
 .one rt{font-size:.36em}
-.bt span{display:inline-flex;gap:3px 7px}.bt{display:flex;flex-wrap:wrap;gap:3px 18px;margin-top:-10px;font:600 23px/1.35 var(--fo);color:var(--text)}
+.bt span{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px 7px}.bt{display:flex;flex-wrap:wrap;gap:3px 18px;margin-top:-10px;font:600 23px/1.35 var(--fo);color:var(--text)}
 .bt i{font-style:normal;padding:1px 3px;border-radius:7px;transition:color .1s,background .1s}
 .bt i.on{color:var(--ink);background:var(--lamp)}
 .kk{font:500 20px/1.4 "Helvetica Neue","Lucida Sans Unicode","Segoe UI",sans-serif;color:var(--dim);margin-top:-10px}

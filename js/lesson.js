@@ -415,9 +415,10 @@ const DO = {
   // 對比：這種情況很容易這樣講 → 對方聽起來怎樣 → 那要怎麼講。不好的那句不放聲音，免得耳朵記到錯的
   async versus(box, s, c) {
     const cs = chips(L(), s, c.own, c.dict);
-    let d = scr(box, '先看這個情況', `${para('say cue', s.cue)}${wrong(s.bad[0])}`, next('那要怎麼講？'));
+    const top = para('say cue', s.cue) + ill(art(s, cs, c));                // 兩頁上面一樣：情況沒變，只有講的那句換掉
+    let d = scr(box, '先看這個情況', `${top}${wrong(s.bad[0])}`, next('那要怎麼講？'));
     if (await choose(d) === null) return null;
-    d = scr(box, '這樣講就好', `${para('say cue', s.cue)}${ill(art(s, cs, c))}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${s.note ? para('note', s.note) : ''}${hearBtns(s)}`, next('知道了'));
+    d = scr(box, '這樣講就好', `${top}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${s.note ? para('note', s.note) : ''}${hearBtns(s)}`, next('知道了'));
     $('.tag', d).classList.add('g');
     speak(s, { v: 0, box: $('.hl', d) });
     if (await choose(d) === null) return null;

@@ -383,6 +383,21 @@
 ],
 "zh": "茶加檸檬，麻煩你。"
 },
+"en a window seat": {
+"made": {
+"alt": [],
+"x": [
+"an",
+"sit",
+"desk",
+"station"
+]
+},
+"ok": [
+"window seat"
+],
+"zh": "靠窗的位子"
+},
 "en about how much will it cost": {
 "g": {
 "how much will it cost about": {
@@ -416,6 +431,87 @@
 },
 "ok": [],
 "zh": "大概十個人。"
+},
+"en about that": {
+"made": {
+"alt": [],
+"x": [
+"with",
+"under",
+"from",
+"at"
+]
+},
+"ok": [],
+"zh": "這一點"
+},
+"en actually": {
+"made": {
+"alt": [],
+"x": [
+"yesterday",
+"today",
+"tonight",
+"again"
+]
+},
+"ok": [],
+"zh": "其實"
+},
+"en actually i think it's this way": {
+"g": {
+"actually it's this way i think": {
+"gpt": 2,
+"sonnet": 2
+},
+"i actually think it's this way": {
+"gpt": 2,
+"sonnet": 2
+},
+"i think actually it's this way": {
+"gpt": 2,
+"sonnet": 1
+},
+"i think it's actually this way": {
+"gpt": 2,
+"sonnet": 2
+},
+"i think it's this way actually": {
+"gpt": 2,
+"sonnet": 2
+},
+"it's actually this way i think": {
+"gpt": 2,
+"sonnet": 2
+},
+"it's this way actually i think": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i actually think it's this way",
+"i think actually it's this way",
+"i think it's actually this way",
+"i think it's this way actually",
+"actually it's this way i think",
+"it's actually this way i think",
+"it's this way actually i think"
+],
+"x": [
+"don't",
+"didn't",
+"can't",
+"was"
+]
+},
+"ok": [
+"i think it's this way actually",
+"i actually think it's this way",
+"i think it's actually this way"
+],
+"zh": "其實，我覺得是這邊。"
 },
 "en almond milk please": {
 "made": {
@@ -687,6 +783,21 @@
 },
 "ok": [],
 "zh": "還有，有安靜一點的位子嗎？"
+},
+"en and get back to you": {
+"made": {
+"alt": [],
+"x": [
+"me",
+"us",
+"my",
+"your"
+]
+},
+"ok": [
+"get back to you"
+],
+"zh": "再回覆您"
 },
 "en and i need to get there by noon": {
 "g": {
@@ -1097,6 +1208,19 @@
 "ok": [],
 "zh": "你跟家人一起來的嗎？"
 },
+"en before": {
+"made": {
+"alt": [],
+"x": [
+"yesterday",
+"today",
+"tonight",
+"morning"
+]
+},
+"ok": [],
+"zh": "以前"
+},
 "en but fish is fine": {
 "made": {
 "alt": [],
@@ -1109,6 +1233,19 @@
 },
 "ok": [],
 "zh": "可是魚可以。"
+},
+"en but i can't": {
+"made": {
+"alt": [],
+"x": [
+"Can",
+"Could",
+"Would",
+"I'll"
+]
+},
+"ok": [],
+"zh": "可是我沒辦法"
 },
 "en but i think this is pork": {
 "g": {
@@ -4569,6 +4706,35 @@
 "ok": [],
 "zh": "我可以換房間嗎？"
 },
+"en could i get a medium please": {
+"g": {
+"could i please get a medium": {
+"gpt": 2,
+"sonnet": 2
+},
+"please could i get a medium": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could i please get a medium",
+"please could i get a medium"
+],
+"x": [
+"Does",
+"I'm",
+"wear",
+"sizes"
+]
+},
+"ok": [
+"could i please get a medium",
+"could i get a medium"
+],
+"zh": "可以麻煩你拿一件 M 號的給我嗎？"
+},
 "en could i have a blanket": {
 "made": {
 "alt": [],
@@ -4677,6 +4843,35 @@
 "ok": [],
 "zh": "可以再給我看一下菜單嗎？"
 },
+"en could i speak with the manager please": {
+"g": {
+"could i please speak with the manager": {
+"gpt": 2,
+"sonnet": 2
+},
+"please could i speak with the manager": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could i please speak with the manager",
+"please could i speak with the manager"
+],
+"x": [
+"we",
+"she",
+"called",
+"calling"
+]
+},
+"ok": [
+"could i please speak with the manager",
+"could i speak with the manager"
+],
+"zh": "請問我可以跟經理講話嗎？"
+},
 "en could i switch to a bigger room": {
 "made": {
 "alt": [],
@@ -4754,6 +4949,19 @@
 },
 "ok": [],
 "zh": "我可以換靠走道的位子嗎？"
+},
+"en could i take your picture": {
+"made": {
+"alt": [],
+"x": [
+"took",
+"you",
+"my",
+"Her"
+]
+},
+"ok": [],
+"zh": "可以讓我拍你一張嗎？"
 },
 "en could we get separate checks please": {
 "g": {
@@ -4841,6 +5049,48 @@
 "could we have the bill"
 ],
 "zh": "麻煩買單。"
+},
+"en could you": {
+"made": {
+"alt": [],
+"x": [
+"does",
+"are",
+"was",
+"us"
+]
+},
+"ok": [],
+"zh": "可以請你…嗎"
+},
+"en could you also check on our drinks": {
+"g": {
+"also could you check on our drinks": {
+"gpt": 2,
+"sonnet": 2
+},
+"could you check on our drinks also": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"also could you check on our drinks",
+"could you check on our drinks also"
+],
+"x": [
+"rice",
+"salad",
+"soup",
+"dessert"
+]
+},
+"ok": [
+"could you check on our drinks also",
+"also could you check on our drinks"
+],
+"zh": "可以也幫我們看一下飲料好了沒嗎？"
 },
 "en could you ask her to bring the photos": {
 "made": {
@@ -5238,6 +5488,34 @@
 ],
 "zh": "可以幫我去後面找黑色的 M 號嗎？"
 },
+"en could you check on": {
+"made": {
+"alt": [],
+"x": [
+"does",
+"is",
+"are",
+"was"
+]
+},
+"ok": [
+"could you check"
+],
+"zh": "可以幫我看一下…嗎"
+},
+"en could you check on our drinks too": {
+"made": {
+"alt": [],
+"x": [
+"rice",
+"salad",
+"soup",
+"dessert"
+]
+},
+"ok": [],
+"zh": "可以也幫我們看一下飲料好了沒嗎？"
+},
 "en could you check one more time": {
 "made": {
 "alt": [],
@@ -5371,6 +5649,51 @@
 "could you hold this"
 ],
 "zh": "可以幫我拿一下這個嗎？"
+},
+"en could you make it in a separate pot": {
+"made": {
+"alt": [],
+"x": [
+"Does",
+"eat",
+"without",
+"spicy"
+]
+},
+"ok": [],
+"zh": "可以另外用一個鍋子煮嗎？"
+},
+"en could you play something a little slower please": {
+"g": {
+"could you please play something a little slower": {
+"gpt": 2,
+"sonnet": 2
+},
+"please could you play something a little slower": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you please play something a little slower",
+"please could you play something a little slower"
+],
+"x": [
+"playing",
+"taught",
+"been",
+"myself"
+]
+},
+"ok": [
+"could you please play something a little slower",
+"could you play something a little slower",
+"could you play something slower please",
+"could you please play something slower",
+"please could you play something a little slower"
+],
+"zh": "可以麻煩你彈一首慢一點的歌嗎？"
 },
 "en could you please print this": {
 "g": {
@@ -6372,6 +6695,21 @@
 "ok": [],
 "zh": "有兒童椅嗎？"
 },
+"en do you have a minute": {
+"made": {
+"alt": [],
+"x": [
+"does",
+"are",
+"an",
+"minutes"
+]
+},
+"ok": [
+"you have a minute"
+],
+"zh": "您有空一下嗎？"
+},
 "en do you have a private room": {
 "made": {
 "alt": [],
@@ -6397,6 +6735,22 @@
 },
 "ok": [],
 "zh": "有安靜一點的位子嗎？"
+},
+"en do you have a second": {
+"made": {
+"alt": [],
+"x": [
+"does",
+"are",
+"had",
+"an"
+]
+},
+"ok": [
+"you have a second",
+"have a second"
+],
+"zh": "你有空一下嗎"
 },
 "en do you have a table outside": {
 "made": {
@@ -7059,6 +7413,134 @@
 },
 "ok": [],
 "zh": "你對台灣了解多嗎？"
+},
+"en do you know when emma will be back": {
+"g": {
+"when will emma be back do you know": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"when will emma be back do you know"
+],
+"x": [
+"free",
+"done",
+"ready",
+"got"
+]
+},
+"ok": [
+"you know when emma will be back"
+],
+"zh": "你知道 Emma 什麼時候會回來嗎？"
+},
+"en do you know when she'll be back": {
+"made": {
+"alt": [],
+"x": [
+"free",
+"done",
+"ready",
+"is"
+]
+},
+"ok": [
+"you know when she'll be back"
+],
+"zh": "你知道她什麼時候會回來嗎？"
+},
+"en do you know when she'll be done": {
+"made": {
+"alt": [],
+"x": [
+"late",
+"home",
+"is",
+"got"
+]
+},
+"ok": [
+"you know when she'll be done"
+],
+"zh": "你知道她什麼時候會忙完嗎？"
+},
+"en do you know when she'll be free": {
+"made": {
+"alt": [],
+"x": [
+"late",
+"home",
+"is",
+"got"
+]
+},
+"ok": [
+"you know when she'll be free"
+],
+"zh": "你知道她什麼時候有空嗎？"
+},
+"en do you know when she'll be home": {
+"made": {
+"alt": [],
+"x": [
+"free",
+"done",
+"ready",
+"is"
+]
+},
+"ok": [
+"you know when she'll be home"
+],
+"zh": "你知道她什麼時候會到家嗎？"
+},
+"en do you know when she'll be ready": {
+"made": {
+"alt": [],
+"x": [
+"late",
+"home",
+"is",
+"got"
+]
+},
+"ok": [
+"you know when she'll be ready"
+],
+"zh": "你知道她什麼時候會準備好嗎？"
+},
+"en do you know when she'll get here": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"bring",
+"make",
+"send"
+]
+},
+"ok": [
+"you know when she'll get here"
+],
+"zh": "你知道她什麼時候會到嗎？"
+},
+"en do you know when she'll land": {
+"made": {
+"alt": [],
+"x": [
+"call",
+"meet",
+"speak",
+"wait"
+]
+},
+"ok": [
+"you know when she'll land"
+],
+"zh": "你知道她的飛機什麼時候會降落嗎？"
 },
 "en do you like": {
 "made": {
@@ -8652,6 +9134,140 @@
 "ok": [],
 "zh": "不好意思，可以幫我們拍張照嗎？"
 },
+"en excuse me could you bring us the check": {
+"made": {
+"alt": [],
+"x": [
+"drinks",
+"rice",
+"salad",
+"dessert"
+]
+},
+"ok": [
+"excuse me could you bring the check"
+],
+"zh": "不好意思，可以幫我們拿一下帳單嗎？"
+},
+"en excuse me could you check on my friend's order": {
+"made": {
+"alt": [],
+"x": [
+"ordered",
+"looks",
+"drinks",
+"dessert"
+]
+},
+"ok": [],
+"zh": "不好意思，可以幫我看一下我朋友的餐好了沒嗎？"
+},
+"en excuse me could you check on our dessert": {
+"made": {
+"alt": [],
+"x": [
+"drinks",
+"salad",
+"soup",
+"onions"
+]
+},
+"ok": [],
+"zh": "不好意思，可以幫我們看一下甜點好了沒嗎？"
+},
+"en excuse me could you check on our drinks": {
+"made": {
+"alt": [],
+"x": [
+"rice",
+"salad",
+"soup",
+"dessert"
+]
+},
+"ok": [],
+"zh": "不好意思，可以幫我們看一下飲料好了沒嗎？"
+},
+"en excuse me could you check on our food": {
+"made": {
+"alt": [],
+"x": [
+"my",
+"your",
+"table",
+"reservation"
+]
+},
+"ok": [],
+"zh": "不好意思，可以幫我們看一下餐點好了沒嗎？"
+},
+"en excuse me could you check on our salad": {
+"made": {
+"alt": [],
+"x": [
+"drinks",
+"soup",
+"dessert",
+"tea"
+]
+},
+"ok": [],
+"zh": "不好意思，可以幫我們看一下沙拉好了沒嗎？"
+},
+"en excuse me could you check on the rice": {
+"made": {
+"alt": [],
+"x": [
+"drinks",
+"salad",
+"dessert",
+"onions"
+]
+},
+"ok": [],
+"zh": "不好意思，可以幫我們看一下白飯好了沒嗎？"
+},
+"en excuse me could you take a look at this": {
+"made": {
+"alt": [],
+"x": [
+"looking",
+"does",
+"went",
+"an"
+]
+},
+"ok": [
+"excuse me could you look at this"
+],
+"zh": "不好意思，可以幫我看一下這個嗎？"
+},
+"en excuse me could you take a photo of us": {
+"made": {
+"alt": [],
+"x": [
+"bought",
+"went",
+"does",
+"an"
+]
+},
+"ok": [],
+"zh": "不好意思，可以幫我們拍張照嗎？"
+},
+"en excuse me could you take a picture of us": {
+"made": {
+"alt": [],
+"x": [
+"took",
+"I",
+"your",
+"Her"
+]
+},
+"ok": [],
+"zh": "不好意思，可以幫我們拍一張嗎？"
+},
 "en excuse me do you have a pen": {
 "made": {
 "alt": [],
@@ -8667,6 +9283,35 @@
 ],
 "zh": "不好意思，你有筆嗎？"
 },
+"en excuse me do you have a second": {
+"made": {
+"alt": [],
+"x": [
+"does",
+"are",
+"had",
+"an"
+]
+},
+"ok": [
+"excuse me you have a second",
+"excuse me have a second"
+],
+"zh": "不好意思，你有空一下嗎？"
+},
+"en excuse me do you know about how much longer it'll be": {
+"made": {
+"alt": [],
+"x": [
+"It's",
+"We're",
+"is",
+"are"
+]
+},
+"ok": [],
+"zh": "不好意思，你知道大概還要等多久嗎？"
+},
 "en excuse me do you work here": {
 "made": {
 "alt": [],
@@ -8681,6 +9326,29 @@
 "excuse me you work here"
 ],
 "zh": "不好意思，你是這裡的店員嗎？"
+},
+"en excuse me have you seen my bag it was right here": {
+"g": {
+"excuse me my bag was right here have you seen it": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"excuse me my bag was right here have you seen it"
+],
+"x": [
+"find",
+"phone",
+"wallet",
+"umbrella"
+]
+},
+"ok": [
+"excuse me my bag was right here have you seen it"
+],
+"zh": "不好意思，你有看到我的包包嗎？剛剛還在這裡。"
 },
 "en excuse me how much is that": {
 "made": {
@@ -8707,6 +9375,30 @@
 },
 "ok": [],
 "zh": "不好意思，這個多少錢？"
+},
+"en excuse me i love your outfit could i take your picture": {
+"g": {
+"excuse me could i take your picture i love your outfit": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"excuse me could i take your picture i love your outfit"
+],
+"x": [
+"took",
+"my",
+"Her",
+"us"
+]
+},
+"ok": [
+"excuse me could i take your picture i love your outfit",
+"excuse me love your outfit could i take your picture"
+],
+"zh": "不好意思，我好喜歡你這身打扮！我可以拍你嗎？"
 },
 "en excuse me i want to go to the museum": {
 "made": {
@@ -8800,6 +9492,21 @@
 "ok": [],
 "zh": "不好意思，幾點開始？"
 },
+"en excuse me what's this street called": {
+"made": {
+"alt": [],
+"x": [
+"color",
+"song",
+"dish",
+"sign"
+]
+},
+"ok": [
+"excuse me what's this street"
+],
+"zh": "不好意思，這條路叫什麼？"
+},
 "en excuse me where's the bus stop": {
 "made": {
 "alt": [],
@@ -8826,6 +9533,32 @@
 "ok": [],
 "zh": "不好意思，電梯在哪裡？"
 },
+"en excuse me where's the exit": {
+"made": {
+"alt": [],
+"x": [
+"restroom",
+"elevator",
+"coffee",
+"menu"
+]
+},
+"ok": [],
+"zh": "不好意思，出口在哪裡？"
+},
+"en excuse me where's the museum": {
+"made": {
+"alt": [],
+"x": [
+"station",
+"restroom",
+"elevator",
+"beach"
+]
+},
+"ok": [],
+"zh": "不好意思，博物館在哪裡？"
+},
 "en excuse me where's the restroom": {
 "made": {
 "alt": [],
@@ -8838,6 +9571,19 @@
 },
 "ok": [],
 "zh": "不好意思，洗手間在哪裡？"
+},
+"en excuse me where's the station": {
+"made": {
+"alt": [],
+"x": [
+"restroom",
+"elevator",
+"menu",
+"burger"
+]
+},
+"ok": [],
+"zh": "不好意思，車站在哪裡？"
 },
 "en fall is the best it's not too hot": {
 "g": {
@@ -8926,6 +9672,19 @@
 ],
 "zh": "明天早上五點半，麻煩你。"
 },
+"en for fun": {
+"made": {
+"alt": [],
+"x": [
+"from",
+"with",
+"under",
+"of"
+]
+},
+"ok": [],
+"zh": "為了好玩"
+},
 "en for here": {
 "made": {
 "alt": [],
@@ -8983,6 +9742,19 @@
 },
 "ok": [],
 "zh": "從台灣來"
+},
+"en get some rest": {
+"made": {
+"alt": [],
+"x": [
+"had",
+"bought",
+"coffee",
+"food"
+]
+},
+"ok": [],
+"zh": "休息一下"
 },
 "en go ahead and order without me": {
 "g": {
@@ -9092,6 +9864,39 @@
 ],
 "zh": "知道了，謝謝。"
 },
+"en got it thank you where's the restroom": {
+"g": {
+"got it where's the restroom thank you": {
+"gpt": 2,
+"sonnet": 1
+},
+"thank you got it where's the restroom": {
+"gpt": 2,
+"sonnet": 2
+},
+"where's the restroom got it thank you": {
+"gpt": 1,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"thank you got it where's the restroom",
+"where's the restroom got it thank you",
+"got it where's the restroom thank you"
+],
+"x": [
+"station",
+"elevator",
+"menu",
+"burger"
+]
+},
+"ok": [
+"thank you got it where's the restroom"
+],
+"zh": "知道了，謝謝。洗手間在哪裡？"
+},
 "en got it where's the restroom": {
 "made": {
 "alt": [],
@@ -9131,6 +9936,19 @@
 "ok": [],
 "zh": "好，我要兩盒。"
 },
+"en haircut": {
+"made": {
+"alt": [],
+"x": [
+"jacket",
+"T-shirt",
+"photo",
+"phone"
+]
+},
+"ok": [],
+"zh": "新髮型"
+},
 "en has anyone found a phone": {
 "made": {
 "alt": [],
@@ -9160,6 +9978,75 @@
 "anyone found a wallet"
 ],
 "zh": "有人撿到錢包嗎？"
+},
+"en has anyone turned in my wallet": {
+"g": {
+"has anyone turned my wallet in": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"has anyone turned my wallet in"
+],
+"x": [
+"find",
+"did",
+"bag",
+"hat"
+]
+},
+"ok": [],
+"zh": "有人把我的錢包送來嗎？"
+},
+"en have you been here": {
+"g": {
+"you have been here": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"you have been here"
+],
+"x": [
+"does",
+"is",
+"was",
+"went"
+]
+},
+"ok": [
+"you been here",
+"you have been here"
+],
+"zh": "你來過這裡嗎"
+},
+"en have you been here before": {
+"g": {
+"you have been here before": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"you have been here before"
+],
+"x": [
+"does",
+"is",
+"was",
+"went"
+]
+},
+"ok": [
+"you been here before",
+"you have been here before"
+],
+"zh": "你以前來過這裡嗎？"
 },
 "en have you ever been here before": {
 "made": {
@@ -9630,6 +10517,21 @@
 "ok": [],
 "zh": "牠叫 Lucky。"
 },
+"en hey i love your jacket": {
+"made": {
+"alt": [],
+"x": [
+"I'm",
+"my",
+"our",
+"T-shirt"
+]
+},
+"ok": [
+"hey love your jacket"
+],
+"zh": "嘿！我喜歡你的外套！"
+},
 "en hi": {
 "made": {
 "alt": [],
@@ -9656,6 +10558,19 @@
 "ok": [],
 "zh": "嗨，可以請 Emma 聽電話嗎？"
 },
+"en hi did anyone find my key": {
+"made": {
+"alt": [],
+"x": [
+"found",
+"turned",
+"umbrella",
+"hat"
+]
+},
+"ok": [],
+"zh": "你好，請問你們有找到我的鑰匙嗎？"
+},
 "en hi i have a reservation under lin": {
 "made": {
 "alt": [],
@@ -9668,6 +10583,36 @@
 },
 "ok": [],
 "zh": "你好，我用「林」這個姓訂房。"
+},
+"en hi i'd like to add a high chair to my reservation": {
+"made": {
+"alt": [],
+"x": [
+"change",
+"cancel",
+"move",
+"book"
+]
+},
+"ok": [
+"hi i'd like to change my reservation to add a high chair"
+],
+"zh": "你好，我的訂位想再加一張兒童椅。"
+},
+"en hi i'd like to add two people to my reservation": {
+"made": {
+"alt": [],
+"x": [
+"three",
+"four",
+"five",
+"six"
+]
+},
+"ok": [
+"hi i'd like to add two to my reservation"
+],
+"zh": "你好，我的訂位想再加兩個人。"
 },
 "en hi i'd like to book a table for saturday at seven": {
 "g": {
@@ -9705,6 +10650,32 @@
 ],
 "zh": "你好，我想訂星期六七點。"
 },
+"en hi i'd like to cancel my reservation": {
+"made": {
+"alt": [],
+"x": [
+"change",
+"move",
+"add",
+"book"
+]
+},
+"ok": [],
+"zh": "你好，我想取消訂位。"
+},
+"en hi i'd like to change my reservation": {
+"made": {
+"alt": [],
+"x": [
+"cancel",
+"book",
+"add",
+"works"
+]
+},
+"ok": [],
+"zh": "你好，我想改一下訂位。"
+},
 "en hi i'd like to check out please": {
 "made": {
 "alt": [],
@@ -9719,6 +10690,32 @@
 "hi i'd like to check out"
 ],
 "zh": "你好，我要退房。"
+},
+"en hi i'd like to move my reservation to eight": {
+"made": {
+"alt": [],
+"x": [
+"cancel",
+"book",
+"add",
+"works"
+]
+},
+"ok": [],
+"zh": "你好，我想把訂位改到八點。"
+},
+"en hi i'd like to move my reservation to sunday": {
+"made": {
+"alt": [],
+"x": [
+"cancel",
+"book",
+"add",
+"works"
+]
+},
+"ok": [],
+"zh": "你好，我想把訂位改到星期天。"
 },
 "en hi i'm alex": {
 "made": {
@@ -9979,6 +10976,54 @@
 ],
 "zh": "你好，我是 Alex。請問 Emma 在嗎？"
 },
+"en hmm i'm not sure about that": {
+"g": {
+"about that hmm i'm not sure": {
+"gpt": 1,
+"sonnet": 0
+},
+"hmm about that i'm not sure": {
+"gpt": 1,
+"sonnet": 1
+},
+"hmm that i'm not sure about": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"hmm that i'm not sure about",
+"hmm about that i'm not sure",
+"about that hmm i'm not sure"
+],
+"x": [
+"don't",
+"didn't",
+"can't",
+"was"
+]
+},
+"ok": [
+"hmm i'm not sure",
+"hmm not sure about that",
+"hmm not sure"
+],
+"zh": "嗯，我不太確定耶。"
+},
+"en how about": {
+"made": {
+"alt": [],
+"x": [
+"Where's",
+"Can",
+"Do",
+"much"
+]
+},
+"ok": [],
+"zh": "…怎麼樣"
+},
 "en how about eight": {
 "made": {
 "alt": [],
@@ -10073,6 +11118,19 @@
 },
 "ok": [],
 "zh": "下禮拜怎麼樣？"
+},
+"en how about pizza": {
+"made": {
+"alt": [],
+"x": [
+"coffee",
+"burgers",
+"Coke",
+"menu"
+]
+},
+"ok": [],
+"zh": "吃披薩怎麼樣？"
 },
 "en how about seven": {
 "made": {
@@ -11499,6 +12557,22 @@
 "ok": [],
 "zh": "你週末過得怎麼樣？"
 },
+"en how's your week going": {
+"made": {
+"alt": [],
+"x": [
+"How",
+"are",
+"does",
+"was"
+]
+},
+"ok": [
+"how was your week",
+"how's your week"
+],
+"zh": "這禮拜過得怎麼樣？"
+},
 "en i already tried a few times": {
 "g": {
 "i tried a few times already": {
@@ -12218,6 +13292,29 @@
 },
 "ok": [],
 "zh": "我什麼都沒買。"
+},
+"en i didn't catch that": {
+"g": {
+"that i didn't catch": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"that i didn't catch"
+],
+"x": [
+"does",
+"was",
+"write",
+"take"
+]
+},
+"ok": [
+"didn't catch that"
+],
+"zh": "我剛剛沒聽清楚"
 },
 "en i didn't do much yesterday": {
 "g": {
@@ -15189,6 +16286,19 @@
 ],
 "zh": "我好喜歡這個風景。"
 },
+"en i love your": {
+"made": {
+"alt": [],
+"x": [
+"I'm",
+"my",
+"our",
+"bought"
+]
+},
+"ok": [],
+"zh": "我喜歡你的"
+},
 "en i love your dog": {
 "made": {
 "alt": [],
@@ -15203,6 +16313,21 @@
 "love your dog"
 ],
 "zh": "我好喜歡你的狗。"
+},
+"en i love your haircut": {
+"made": {
+"alt": [],
+"x": [
+"I'm",
+"my",
+"our",
+"jacket"
+]
+},
+"ok": [
+"love your haircut"
+],
+"zh": "我喜歡你的新髮型！"
 },
 "en i love your jacket": {
 "made": {
@@ -15517,6 +16642,19 @@
 },
 "ok": [],
 "zh": "我只有台灣的電話，可以嗎？"
+},
+"en i ordered": {
+"made": {
+"alt": [],
+"x": [
+"I'm",
+"I'll",
+"went",
+"eat"
+]
+},
+"ok": [],
+"zh": "我點的是"
 },
 "en i ordered a small not a large": {
 "g": {
@@ -16192,6 +17330,19 @@
 "i taught myself watching videos"
 ],
 "zh": "我自己看影片學的。"
+},
+"en i think": {
+"made": {
+"alt": [],
+"x": [
+"I'm",
+"don't",
+"didn't",
+"can't"
+]
+},
+"ok": [],
+"zh": "我覺得"
 },
 "en i think there's a hair in my soup": {
 "g": {
@@ -17721,6 +18872,19 @@
 "ok": [],
 "zh": "我靠寫作過生活。"
 },
+"en i'd like": {
+"made": {
+"alt": [],
+"x": [
+"I'll",
+"I'm",
+"don't",
+"does"
+]
+},
+"ok": [],
+"zh": "我想要（客氣）"
+},
 "en i'd like a different room": {
 "made": {
 "alt": [],
@@ -17733,6 +18897,51 @@
 },
 "ok": [],
 "zh": "我想換一間房間。"
+},
+"en i'd like a different room if possible there's a musty smell in mine": {
+"g": {
+"i'd like if possible a different room there's a musty smell in mine": {
+"gpt": 2,
+"sonnet": 1
+},
+"if possible i'd like a different room there's a musty smell in mine": {
+"gpt": 2,
+"sonnet": 2
+},
+"there's a musty smell in mine i'd like a different room if possible": {
+"gpt": 2,
+"sonnet": 1
+},
+"there's a musty smell in mine i'd like if possible a different room": {
+"gpt": 2,
+"sonnet": 1
+},
+"there's a musty smell in mine if possible i'd like a different room": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"if possible i'd like a different room there's a musty smell in mine",
+"i'd like if possible a different room there's a musty smell in mine",
+"there's a musty smell in mine i'd like a different room if possible",
+"there's a musty smell in mine if possible i'd like a different room",
+"there's a musty smell in mine i'd like if possible a different room"
+],
+"x": [
+"key",
+"floor",
+"reservation",
+"view"
+]
+},
+"ok": [
+"if possible i'd like a different room there's a musty smell in mine",
+"there's a musty smell in mine i'd like a different room if possible",
+"there's a musty smell in mine if possible i'd like a different room"
+],
+"zh": "可以的話，我想換一間房。我那間有霉味。"
 },
 "en i'd like a non-smoking room": {
 "made": {
@@ -17898,6 +19107,30 @@
 },
 "ok": [],
 "zh": "我想要兩張床的房間，麻煩你。"
+},
+"en i'd like a window seat please": {
+"g": {
+"please i'd like a window seat": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"please i'd like a window seat"
+],
+"x": [
+"I'll",
+"I'm",
+"sit",
+"desk"
+]
+},
+"ok": [
+"a window seat please",
+"window seat please"
+],
+"zh": "我想要靠窗的位子，麻煩你。"
 },
 "en i'd like an extra key": {
 "made": {
@@ -18674,6 +19907,19 @@
 "ok": [],
 "zh": "我想住到星期天。"
 },
+"en i'd love to": {
+"made": {
+"alt": [],
+"x": [
+"I'll",
+"I'm",
+"went",
+"had"
+]
+},
+"ok": [],
+"zh": "我很想"
+},
 "en i'd love to but i already have plans": {
 "g": {
 "i'd love to but i have plans already": {
@@ -18741,6 +19987,52 @@
 "i can't swim well but i'd love to"
 ],
 "zh": "我很想去，可是我不太會游泳。"
+},
+"en i'd love to but i can't tonight": {
+"g": {
+"i can't tonight but i'd love to": {
+"gpt": 2,
+"sonnet": 2
+},
+"i'd love to but tonight i can't": {
+"gpt": 2,
+"sonnet": 2
+},
+"i'd love to tonight but i can't": {
+"gpt": 0,
+"sonnet": 2
+},
+"tonight i can't but i'd love to": {
+"gpt": 2,
+"sonnet": 1
+},
+"tonight i'd love to but i can't": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i'd love to but tonight i can't",
+"i'd love to tonight but i can't",
+"i can't tonight but i'd love to",
+"tonight i can't but i'd love to"
+],
+"x": [
+"I'll",
+"I'm",
+"Can",
+"Could"
+]
+},
+"ok": [
+"i'd love to but tonight i can't",
+"i'd love to tonight but i can't",
+"tonight i'd love to but i can't",
+"i can't tonight but i'd love to",
+"tonight i can't but i'd love to"
+],
+"zh": "我很想，可是今天晚上沒辦法。"
 },
 "en i'd love to but i have to get up early": {
 "made": {
@@ -19647,6 +20939,19 @@
 },
 "ok": [],
 "zh": "兩個我都要。"
+},
+"en i'll take care of it": {
+"made": {
+"alt": [],
+"x": [
+"my",
+"your",
+"our",
+"us"
+]
+},
+"ok": [],
+"zh": "我來處理"
 },
 "en i'll take it": {
 "made": {
@@ -21187,6 +22492,19 @@
 ],
 "zh": "我這個週末要試做一道新的菜。"
 },
+"en i'm good": {
+"made": {
+"alt": [],
+"x": [
+"I'll",
+"I'd",
+"was",
+"are"
+]
+},
+"ok": [],
+"zh": "我這樣就好"
+},
 "en i'm good i just moved last month": {
 "g": {
 "i just moved last month i'm good": {
@@ -21780,6 +23098,19 @@
 ],
 "zh": "我只是在等朋友。"
 },
+"en i'm late": {
+"made": {
+"alt": [],
+"x": [
+"I'll",
+"I'd",
+"It's",
+"are"
+]
+},
+"ok": [],
+"zh": "我遲到了"
+},
 "en i'm learning because i want to chat without a translation app": {
 "g": {
 "because i want to chat without a translation app i'm learning": {
@@ -22318,6 +23649,21 @@
 "ok": [],
 "zh": "我在找出口。"
 },
+"en i'm looking for the restroom": {
+"made": {
+"alt": [],
+"x": [
+"talking",
+"from",
+"elevator",
+"charger"
+]
+},
+"ok": [
+"looking for the restroom"
+],
+"zh": "我在找洗手間"
+},
 "en i'm looking for this": {
 "made": {
 "alt": [],
@@ -22475,6 +23821,21 @@
 },
 "ok": [],
 "zh": "我對運動沒什麼興趣。"
+},
+"en i'm not sure": {
+"made": {
+"alt": [],
+"x": [
+"It's",
+"I'll",
+"I'd",
+"don't"
+]
+},
+"ok": [
+"not sure"
+],
+"zh": "我不太確定"
 },
 "en i'm not sure everybody just does it": {
 "g": {
@@ -22917,6 +24278,19 @@
 ],
 "zh": "我會晚半個小時。"
 },
+"en i'm running late": {
+"made": {
+"alt": [],
+"x": [
+"I'll",
+"I'd",
+"was",
+"waiting"
+]
+},
+"ok": [],
+"zh": "我會晚到"
+},
 "en i'm running really late": {
 "g": {
 "i'm really running late": {
@@ -22954,6 +24328,29 @@
 "i'm ten minutes late"
 ],
 "zh": "我會晚十分鐘。"
+},
+"en i'm scared to go alone could you come with me": {
+"g": {
+"could you come with me i'm scared to go alone": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"could you come with me i'm scared to go alone"
+],
+"x": [
+"I'll",
+"him",
+"ago",
+"were"
+]
+},
+"ok": [
+"could you come with me i'm scared to go alone"
+],
+"zh": "我一個人去會怕，可以陪我去嗎？"
 },
 "en i'm singing on stage for the first time next month": {
 "g": {
@@ -22993,6 +24390,46 @@
 "i'm singing on stage next month for the first time"
 ],
 "zh": "下個月，我要第一次上台唱歌。"
+},
+"en i'm so sorry": {
+"made": {
+"alt": [],
+"x": [
+"I'll",
+"I'd",
+"It's",
+"That's"
+]
+},
+"ok": [
+"so sorry"
+],
+"zh": "真的很對不起"
+},
+"en i'm so sorry i'm late": {
+"g": {
+"i'm late i'm so sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'm late i'm so sorry"
+],
+"x": [
+"I'll",
+"I'd",
+"That's",
+"are"
+]
+},
+"ok": [
+"so sorry i'm late",
+"i'm late i'm so sorry",
+"i'm late so sorry"
+],
+"zh": "真的很對不起，我遲到了。"
 },
 "en i'm so sorry thanks for waiting": {
 "g": {
@@ -25886,6 +27323,19 @@
 "ok": [],
 "zh": "有含稅嗎？"
 },
+"en is that okay": {
+"made": {
+"alt": [],
+"x": [
+"are",
+"does",
+"Do",
+"have"
+]
+},
+"ok": [],
+"zh": "這樣可以嗎？"
+},
 "en is the bus always this late": {
 "made": {
 "alt": [],
@@ -27550,6 +29000,30 @@
 ],
 "zh": "有一點腫。"
 },
+"en it's a little too bright for me": {
+"g": {
+"for me it's a little too bright": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"for me it's a little too bright"
+],
+"x": [
+"expensive",
+"tight",
+"long",
+"short"
+]
+},
+"ok": [
+"it's a little bright for me",
+"for me it's a little too bright"
+],
+"zh": "對我來說，這顏色有點太亮了。"
+},
 "en it's a little too expensive for me": {
 "g": {
 "for me it's a little too expensive": {
@@ -27572,6 +29046,30 @@
 "for me it's a little too expensive"
 ],
 "zh": "對我來說有點太貴了。"
+},
+"en it's a little too expensive for my budget": {
+"g": {
+"for my budget it's a little too expensive": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"for my budget it's a little too expensive"
+],
+"x": [
+"bright",
+"long",
+"short",
+"black"
+]
+},
+"ok": [
+"it's a little expensive for my budget",
+"for my budget it's a little too expensive"
+],
+"zh": "這件有點超出我的預算了。"
 },
 "en it's a lot less crowded here": {
 "g": {
@@ -29243,6 +30741,21 @@
 ],
 "zh": "就是這一台。"
 },
+"en it's this way": {
+"made": {
+"alt": [],
+"x": [
+"Where's",
+"was",
+"are",
+"went"
+]
+},
+"ok": [
+"this way"
+],
+"zh": "是這邊"
+},
 "en it's three more stops": {
 "made": {
 "alt": [],
@@ -29532,6 +31045,19 @@
 "worse in the morning"
 ],
 "zh": "早上比較嚴重。"
+},
+"en jacket": {
+"made": {
+"alt": [],
+"x": [
+"T-shirt",
+"haircut",
+"phone",
+"card"
+]
+},
+"ok": [],
+"zh": "外套"
 },
 "en just call me ken": {
 "made": {
@@ -29869,6 +31395,32 @@
 "ok": [],
 "zh": "檸檬的就可以了。"
 },
+"en let me check": {
+"made": {
+"alt": [],
+"x": [
+"pay",
+"eat",
+"drink",
+"sit"
+]
+},
+"ok": [],
+"zh": "我確認一下"
+},
+"en let me check and get back to you": {
+"made": {
+"alt": [],
+"x": [
+"went",
+"had",
+"bought",
+"does"
+]
+},
+"ok": [],
+"zh": "我確認一下再回覆您。"
+},
 "en let me get this one": {
 "made": {
 "alt": [],
@@ -30160,6 +31712,19 @@
 "ok": [],
 "zh": "1995 年 5 月 3 號。"
 },
+"en maybe": {
+"made": {
+"alt": [],
+"x": [
+"Really",
+"Sure",
+"Yes",
+"No"
+]
+},
+"ok": [],
+"zh": "也許"
+},
 "en maybe a four it's getting better": {
 "g": {
 "a four maybe it's getting better": {
@@ -30226,6 +31791,74 @@
 "i've been learning a new song maybe later"
 ],
 "zh": "等一下好了，我最近在學一首新歌。"
+},
+"en maybe you should get some rest": {
+"g": {
+"you maybe should get some rest": {
+"gpt": 1,
+"sonnet": 1
+},
+"you should get some rest maybe": {
+"gpt": 2,
+"sonnet": 1
+},
+"you should maybe get some rest": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"you should maybe get some rest",
+"you maybe should get some rest",
+"you should get some rest maybe"
+],
+"x": [
+"went",
+"had",
+"bought",
+"didn't"
+]
+},
+"ok": [
+"you should maybe get some rest",
+"you should get some rest maybe"
+],
+"zh": "也許你該休息一下。"
+},
+"en maybe you should see a doctor": {
+"g": {
+"you maybe should see a doctor": {
+"gpt": 1,
+"sonnet": 1
+},
+"you should maybe see a doctor": {
+"gpt": 2,
+"sonnet": 1
+},
+"you should see a doctor maybe": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"you should maybe see a doctor",
+"you maybe should see a doctor",
+"you should see a doctor maybe"
+],
+"x": [
+"does",
+"didn't",
+"teacher",
+"driver"
+]
+},
+"ok": [
+"you should maybe see a doctor",
+"you should see a doctor maybe"
+],
+"zh": "也許你該去看個醫生。"
 },
 "en medium please": {
 "made": {
@@ -31361,6 +32994,29 @@
 "no three please"
 ],
 "zh": "沒有。三位，麻煩你。"
+},
+"en no allergies thank you": {
+"g": {
+"thank you no allergies": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"thank you no allergies"
+],
+"x": [
+"don't",
+"Excuse",
+"your",
+"are"
+]
+},
+"ok": [
+"thank you no allergies"
+],
+"zh": "沒有過敏，謝謝。"
 },
 "en no anything is fine": {
 "made": {
@@ -32640,6 +34296,109 @@
 ],
 "zh": "不用了，我不用袋子。"
 },
+"en no thanks i don't need a receipt": {
+"g": {
+"i don't need a receipt no thanks": {
+"gpt": 2,
+"sonnet": 1
+},
+"no i don't need a receipt thanks": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks no i don't need a receipt": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"no i don't need a receipt thanks",
+"i don't need a receipt no thanks",
+"thanks no i don't need a receipt"
+],
+"x": [
+"bag",
+"straw",
+"fork",
+"lid"
+]
+},
+"ok": [
+"i don't need a receipt thanks",
+"no i don't need a receipt thanks",
+"thanks i don't need a receipt",
+"no thanks don't need a receipt",
+"i don't need a receipt no thanks",
+"no receipt thanks"
+],
+"zh": "謝謝，我不用收據。"
+},
+"en no thanks i don't need any napkins": {
+"g": {
+"i don't need any napkins no thanks": {
+"gpt": 2,
+"sonnet": 1
+},
+"napkins i don't need any no thanks": {
+"gpt": 1,
+"sonnet": 0
+},
+"napkins no i don't need any thanks": {
+"gpt": 1,
+"sonnet": 1
+},
+"napkins no thanks i don't need any": {
+"gpt": 1,
+"sonnet": 1
+},
+"no i don't need any napkins thanks": {
+"gpt": 2,
+"sonnet": 2
+},
+"no napkins i don't need any thanks": {
+"gpt": 2,
+"sonnet": 1
+},
+"no napkins thanks i don't need any": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks no i don't need any napkins": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"no i don't need any napkins thanks",
+"i don't need any napkins no thanks",
+"thanks no i don't need any napkins",
+"napkins no thanks i don't need any",
+"napkins no i don't need any thanks",
+"napkins i don't need any no thanks",
+"no napkins thanks i don't need any",
+"no napkins i don't need any thanks"
+],
+"x": [
+"batteries",
+"dollars",
+"fork",
+"lid"
+]
+},
+"ok": [
+"no thanks i don't need napkins",
+"i don't need any napkins thanks",
+"i don't need napkins thanks",
+"no i don't need any napkins thanks",
+"thanks i don't need any napkins",
+"no thanks don't need any napkins",
+"i don't need any napkins no thanks",
+"no napkins thanks"
+],
+"zh": "謝謝，我不用餐巾紙。"
+},
 "en no thanks i don't need it": {
 "g": {
 "i don't need it no thanks": {
@@ -33757,6 +35516,63 @@
 ],
 "zh": "喔，還有，在台灣，夜市會開到半夜十二點。"
 },
+"en oh i think i booked three nights": {
+"g": {
+"oh i booked three nights i think": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"oh i booked three nights i think"
+],
+"x": [
+"two",
+"beds",
+"reservation",
+"check-in"
+]
+},
+"ok": [
+"i think i booked three nights",
+"oh i booked three nights i think",
+"i booked three nights i think"
+],
+"zh": "喔，我記得我訂的是三晚。"
+},
+"en oh i'm actually from taiwan": {
+"g": {
+"oh actually i'm from taiwan": {
+"gpt": 2,
+"sonnet": 2
+},
+"oh i'm from taiwan actually": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"oh actually i'm from taiwan",
+"oh i'm from taiwan actually"
+],
+"x": [
+"Canada",
+"in",
+"went",
+"are"
+]
+},
+"ok": [
+"oh actually i'm from taiwan",
+"oh i'm from taiwan actually",
+"i'm actually from taiwan",
+"actually i'm from taiwan",
+"i'm from taiwan actually"
+],
+"zh": "喔，其實我是台灣人。"
+},
 "en oh nice": {
 "made": {
 "alt": [],
@@ -33830,6 +35646,29 @@
 ],
 "zh": "喔，不錯耶。你做什麼工作？"
 },
+"en oh nice what do you do for fun": {
+"g": {
+"oh nice for fun what do you do": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"oh nice for fun what do you do"
+],
+"x": [
+"does",
+"didn't",
+"was",
+"went"
+]
+},
+"ok": [
+"nice what do you do for fun"
+],
+"zh": "喔，不錯耶！你平常喜歡做什麼？"
+},
 "en oh nice what kind of games do you like": {
 "made": {
 "alt": [],
@@ -33872,6 +35711,19 @@
 ],
 "zh": "喔，不錯耶。你從哪裡來？"
 },
+"en oh no": {
+"made": {
+"alt": [],
+"x": [
+"Yes",
+"don't",
+"didn't",
+"can't"
+]
+},
+"ok": [],
+"zh": "天啊、糟糕"
+},
 "en oh no i left my hat on the train": {
 "g": {
 "i left my hat on the train oh no": {
@@ -33892,6 +35744,40 @@
 },
 "ok": [],
 "zh": "糟糕，我把帽子忘在車上了。"
+},
+"en oh no maybe you should see a doctor": {
+"g": {
+"oh no you maybe should see a doctor": {
+"gpt": 1,
+"sonnet": 1
+},
+"oh no you should maybe see a doctor": {
+"gpt": 2,
+"sonnet": 1
+},
+"oh no you should see a doctor maybe": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"oh no you should maybe see a doctor",
+"oh no you maybe should see a doctor",
+"oh no you should see a doctor maybe"
+],
+"x": [
+"does",
+"was",
+"teacher",
+"designer"
+]
+},
+"ok": [
+"oh no you should maybe see a doctor",
+"oh no you should see a doctor maybe"
+],
+"zh": "天啊，也許你該去看個醫生。"
 },
 "en oh sorry about that": {
 "made": {
@@ -34387,6 +36273,19 @@
 "ok": [],
 "zh": "還是要看別部電影？"
 },
+"en our food": {
+"made": {
+"alt": [],
+"x": [
+"my",
+"your",
+"us",
+"reservation"
+]
+},
+"ok": [],
+"zh": "我們的餐點"
+},
 "en outside is fine": {
 "made": {
 "alt": [],
@@ -34533,6 +36432,45 @@
 "call the police please"
 ],
 "zh": "請幫我報警！"
+},
+"en please don't push there are people in front of us": {
+"g": {
+"don't push please there are people in front of us": {
+"gpt": 2,
+"sonnet": 2
+},
+"there are people in front of us don't push please": {
+"gpt": 2,
+"sonnet": 2
+},
+"there are people in front of us please don't push": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"don't push please there are people in front of us",
+"there are people in front of us please don't push",
+"there are people in front of us don't push please"
+],
+"x": [
+"run",
+"open",
+"stairs",
+"bags"
+]
+},
+"ok": [
+"there are people in front of us please don't push",
+"don't push please there are people in front of us",
+"there are people in front of us don't push please",
+"please don't push there are people in front",
+"there are people in front please don't push",
+"don't push please there are people in front",
+"there are people in front don't push please"
+],
+"zh": "請不要推，前面還有人。"
 },
 "en please help me": {
 "g": {
@@ -34735,6 +36673,32 @@
 "say again"
 ],
 "zh": "再說一次"
+},
+"en say that one more time": {
+"made": {
+"alt": [],
+"x": [
+"two",
+"three",
+"minute",
+"second"
+]
+},
+"ok": [],
+"zh": "再說一次"
+},
+"en see a doctor": {
+"made": {
+"alt": [],
+"x": [
+"teacher",
+"designer",
+"cook",
+"driver"
+]
+},
+"ok": [],
+"zh": "去看醫生"
 },
 "en see you": {
 "made": {
@@ -35102,6 +37066,27 @@
 "ok": [],
 "zh": "我們要先買票嗎？"
 },
+"en should we come back later": {
+"g": {
+"we should come back later": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we should come back later"
+],
+"x": [
+"order",
+"pay",
+"sit",
+"us"
+]
+},
+"ok": [],
+"zh": "我們應該晚一點再來嗎？"
+},
 "en should we get going": {
 "made": {
 "alt": [],
@@ -35171,6 +37156,69 @@
 "ok": [],
 "zh": "要不要點兩份小籠包？"
 },
+"en should we leave our bags here": {
+"g": {
+"we should leave our bags here": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we should leave our bags here"
+],
+"x": [
+"us",
+"names",
+"photos",
+"pay"
+]
+},
+"ok": [],
+"zh": "我們應該把包包放在這裡嗎？"
+},
+"en should we line up here": {
+"g": {
+"we should line up here": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we should line up here"
+],
+"x": [
+"pay",
+"order",
+"sit",
+"us"
+]
+},
+"ok": [],
+"zh": "我們應該排在這裡嗎？"
+},
+"en should we line up outside": {
+"g": {
+"we should line up outside": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we should line up outside"
+],
+"x": [
+"inside",
+"pay",
+"order",
+"us"
+]
+},
+"ok": [],
+"zh": "我們應該在外面排隊嗎？"
+},
 "en should we order dessert": {
 "made": {
 "alt": [],
@@ -35183,6 +37231,82 @@
 },
 "ok": [],
 "zh": "要不要點個甜點？"
+},
+"en should we order first": {
+"g": {
+"we should order first": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we should order first"
+],
+"x": [
+"pay",
+"sit",
+"leave",
+"us"
+]
+},
+"ok": [],
+"zh": "我們應該先點餐嗎？"
+},
+"en should we pay at the counter": {
+"g": {
+"we should pay at the counter": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we should pay at the counter"
+],
+"x": [
+"order",
+"sit",
+"wait",
+"us"
+]
+},
+"ok": [],
+"zh": "我們應該到櫃台付錢嗎？"
+},
+"en should we put our names down here": {
+"g": {
+"should we put down our names here": {
+"gpt": 2,
+"sonnet": 2
+},
+"we should put down our names here": {
+"gpt": 1,
+"sonnet": 1
+},
+"we should put our names down here": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"should we put down our names here",
+"we should put our names down here",
+"we should put down our names here"
+],
+"x": [
+"us",
+"bags",
+"photos",
+"pay"
+]
+},
+"ok": [
+"should we put down our names here",
+"should we put our names here"
+],
+"zh": "我們應該把名字寫在這裡嗎？"
 },
 "en should we share some soup dumplings": {
 "made": {
@@ -35250,6 +37374,27 @@
 },
 "ok": [],
 "zh": "要不要拍張照？"
+},
+"en should we wait outside": {
+"g": {
+"we should wait outside": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we should wait outside"
+],
+"x": [
+"inside",
+"order",
+"pay",
+"us"
+]
+},
+"ok": [],
+"zh": "我們應該在外面等嗎？"
 },
 "en show me": {
 "made": {
@@ -36625,6 +38770,186 @@
 "ok": [],
 "zh": "不好意思，可以寫下來嗎？"
 },
+"en sorry could i stay till noon instead": {
+"g": {
+"could i stay till noon instead sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry could i instead stay till noon": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry instead could i stay till noon": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"sorry could i instead stay till noon",
+"sorry instead could i stay till noon",
+"could i stay till noon instead sorry"
+],
+"x": [
+"Ten",
+"tonight",
+"morning",
+"night"
+]
+},
+"ok": [
+"sorry could i stay till noon"
+],
+"zh": "不好意思，我可以待到中午再搬嗎？"
+},
+"en sorry could you explain how this works": {
+"g": {
+"could you explain how this works sorry": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you explain how this works sorry"
+],
+"x": [
+"means",
+"spell",
+"hear",
+"didn't"
+]
+},
+"ok": [],
+"zh": "不好意思，可以跟我說一下這個怎麼用嗎？"
+},
+"en sorry could you explain that another way": {
+"g": {
+"could you explain that another way sorry": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you explain that another way sorry"
+],
+"x": [
+"hear",
+"catch",
+"means",
+"works"
+]
+},
+"ok": [],
+"zh": "不好意思，可以換個方式再說一次嗎？"
+},
+"en sorry could you explain the question": {
+"g": {
+"could you explain the question sorry": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you explain the question sorry"
+],
+"x": [
+"word",
+"sign",
+"number",
+"spell"
+]
+},
+"ok": [],
+"zh": "不好意思，可以解釋一下這題在問什麼嗎？"
+},
+"en sorry could you explain this part": {
+"g": {
+"could you explain this part sorry": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you explain this part sorry"
+],
+"x": [
+"sign",
+"name",
+"number",
+"spell"
+]
+},
+"ok": [],
+"zh": "不好意思，可以解釋一下這段嗎？"
+},
+"en sorry could you explain this sign": {
+"g": {
+"could you explain this sign sorry": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you explain this sign sorry"
+],
+"x": [
+"word",
+"question",
+"number",
+"spell"
+]
+},
+"ok": [],
+"zh": "不好意思，可以解釋一下這張告示的意思嗎？"
+},
+"en sorry could you explain this word": {
+"g": {
+"could you explain this word sorry": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you explain this word sorry"
+],
+"x": [
+"sign",
+"question",
+"number",
+"spell"
+]
+},
+"ok": [],
+"zh": "不好意思，可以解釋一下這個字的意思嗎？"
+},
+"en sorry could you explain what this means": {
+"g": {
+"could you explain what this means sorry": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you explain what this means sorry"
+],
+"x": [
+"works",
+"spell",
+"hear",
+"didn't"
+]
+},
+"ok": [],
+"zh": "不好意思，可以解釋一下這是什麼意思嗎？"
+},
 "en sorry could you say that again": {
 "g": {
 "could you say that again sorry": {
@@ -36666,6 +38991,39 @@
 },
 "ok": [],
 "zh": "不好意思，可以講慢一點嗎？"
+},
+"en sorry could you turn the music down a little": {
+"g": {
+"could you turn down the music a little sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"could you turn the music down a little sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry could you turn down the music a little": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry could you turn down the music a little",
+"could you turn the music down a little sorry",
+"could you turn down the music a little sorry"
+],
+"x": [
+"off",
+"does",
+"is",
+"was"
+]
+},
+"ok": [
+"sorry could you turn down the music a little"
+],
+"zh": "不好意思，可以把音樂調小聲一點嗎？"
 },
 "en sorry i already have plans": {
 "g": {
@@ -36724,6 +39082,73 @@
 "sorry can't"
 ],
 "zh": "不好意思，沒辦法。"
+},
+"en sorry i can't call you tonight can we talk tomorrow": {
+"g": {
+"can we talk tomorrow i can't call you tonight sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"can we talk tomorrow sorry i can't call you tonight": {
+"gpt": 2,
+"sonnet": 2
+},
+"can we talk tomorrow sorry tonight i can't call you": {
+"gpt": 2,
+"sonnet": 1
+},
+"can we talk tomorrow tonight i can't call you sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"i can't call you tonight sorry can we talk tomorrow": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry can we talk tomorrow i can't call you tonight": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry can we talk tomorrow tonight i can't call you": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry tonight i can't call you can we talk tomorrow": {
+"gpt": 2,
+"sonnet": 1
+},
+"tonight i can't call you sorry can we talk tomorrow": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"sorry tonight i can't call you can we talk tomorrow",
+"i can't call you tonight sorry can we talk tomorrow",
+"tonight i can't call you sorry can we talk tomorrow",
+"can we talk tomorrow sorry i can't call you tonight",
+"can we talk tomorrow sorry tonight i can't call you",
+"can we talk tomorrow i can't call you tonight sorry",
+"can we talk tomorrow tonight i can't call you sorry",
+"sorry can we talk tomorrow i can't call you tonight",
+"sorry can we talk tomorrow tonight i can't call you"
+],
+"x": [
+"called",
+"calling",
+"she",
+"her"
+]
+},
+"ok": [
+"sorry i can't call tonight can we talk tomorrow",
+"sorry tonight i can't call you can we talk tomorrow",
+"i can't call you tonight sorry can we talk tomorrow",
+"sorry can we talk tomorrow i can't call you tonight",
+"can we talk tomorrow sorry i can't call you tonight"
+],
+"zh": "不好意思，我今天晚上沒辦法打給你。我們明天再聊好嗎？"
 },
 "en sorry i can't have that either": {
 "g": {
@@ -36826,6 +39251,98 @@
 "i can't stay long sorry"
 ],
 "zh": "不好意思，我不能待太久。"
+},
+"en sorry i can't talk right now can i call you back": {
+"g": {
+"can i call you back i can't talk right now sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"can i call you back right now i can't talk sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"can i call you back sorry i can't talk right now": {
+"gpt": 2,
+"sonnet": 2
+},
+"can i call you back sorry right now i can't talk": {
+"gpt": 2,
+"sonnet": 2
+},
+"can i call you right back i can't talk now sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"can i call you right back sorry i can't talk now": {
+"gpt": 2,
+"sonnet": 1
+},
+"i can't talk now sorry can i call you right back": {
+"gpt": 2,
+"sonnet": 1
+},
+"i can't talk right now sorry can i call you back": {
+"gpt": 2,
+"sonnet": 2
+},
+"right now i can't talk sorry can i call you back": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry can i call you back i can't talk right now": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry can i call you back right now i can't talk": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry can i call you right back i can't talk now": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry i can't talk now can i call you right back": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry right now i can't talk can i call you back": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry right now i can't talk can i call you back",
+"i can't talk right now sorry can i call you back",
+"right now i can't talk sorry can i call you back",
+"can i call you back sorry i can't talk right now",
+"can i call you back sorry right now i can't talk",
+"can i call you back i can't talk right now sorry",
+"can i call you back right now i can't talk sorry",
+"sorry can i call you back i can't talk right now",
+"sorry can i call you back right now i can't talk",
+"sorry i can't talk now can i call you right back",
+"i can't talk now sorry can i call you right back",
+"can i call you right back sorry i can't talk now",
+"can i call you right back i can't talk now sorry",
+"sorry can i call you right back i can't talk now"
+],
+"x": [
+"called",
+"calling",
+"she",
+"her"
+]
+},
+"ok": [
+"sorry i can't talk now can i call you back",
+"sorry right now i can't talk can i call you back",
+"i can't talk right now sorry can i call you back",
+"sorry can i call you back i can't talk right now",
+"can i call you back sorry i can't talk right now"
+],
+"zh": "不好意思，我現在不方便講電話。我等一下回電給你，好嗎？"
 },
 "en sorry i didn't catch that": {
 "g": {
@@ -37012,6 +39529,55 @@
 "i don't eat meat sorry"
 ],
 "zh": "不好意思，我不吃肉。"
+},
+"en sorry i don't have a mask could i get one there": {
+"g": {
+"could i get a mask there i don't have one sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"could i get a mask there sorry i don't have one": {
+"gpt": 2,
+"sonnet": 2
+},
+"could i get one there sorry i don't have a mask": {
+"gpt": 1,
+"sonnet": 1
+},
+"i don't have a mask sorry could i get one there": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry could i get a mask there i don't have one": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry could i get one there i don't have a mask": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i don't have a mask sorry could i get one there",
+"sorry could i get a mask there i don't have one",
+"could i get a mask there sorry i don't have one",
+"could i get a mask there i don't have one sorry"
+],
+"x": [
+"had",
+"I've",
+"I'd",
+"started"
+]
+},
+"ok": [
+"sorry i don't have a mask could i get one there",
+"sorry could i get one there i don't have a mask",
+"i don't have a mask sorry could i get one there",
+"could i get one there sorry i don't have a mask"
+],
+"zh": "不好意思，我沒有口罩。可以到你們那邊拿一個嗎？"
 },
 "en sorry i don't have instagram": {
 "g": {
@@ -37230,6 +39796,153 @@
 ],
 "zh": "不好意思，我有約了。"
 },
+"en sorry i have to finish some work maybe next time": {
+"g": {
+"i have some work to finish maybe next time sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i have some work to finish next time maybe sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"i have some work to finish sorry maybe next time": {
+"gpt": 2,
+"sonnet": 2
+},
+"i have some work to finish sorry next time maybe": {
+"gpt": 2,
+"sonnet": 1
+},
+"i have to finish some work maybe next time sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i have to finish some work next time maybe sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"i have to finish some work sorry maybe next time": {
+"gpt": 2,
+"sonnet": 2
+},
+"i have to finish some work sorry next time maybe": {
+"gpt": 2,
+"sonnet": 1
+},
+"maybe next time i have some work to finish sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"maybe next time i have to finish some work sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"maybe next time sorry i have some work to finish": {
+"gpt": 2,
+"sonnet": 2
+},
+"maybe next time sorry i have to finish some work": {
+"gpt": 2,
+"sonnet": 2
+},
+"next time maybe i have some work to finish sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"next time maybe i have to finish some work sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"next time maybe sorry i have some work to finish": {
+"gpt": 2,
+"sonnet": 1
+},
+"next time maybe sorry i have to finish some work": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry i have some work to finish maybe next time": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i have some work to finish next time maybe": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry i have to finish some work next time maybe": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry maybe next time i have some work to finish": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry maybe next time i have to finish some work": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry next time maybe i have some work to finish": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry next time maybe i have to finish some work": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"sorry i have some work to finish maybe next time",
+"i have to finish some work sorry maybe next time",
+"i have some work to finish sorry maybe next time",
+"i have to finish some work maybe next time sorry",
+"i have some work to finish maybe next time sorry",
+"sorry maybe next time i have to finish some work",
+"sorry maybe next time i have some work to finish",
+"maybe next time sorry i have to finish some work",
+"maybe next time sorry i have some work to finish",
+"maybe next time i have to finish some work sorry",
+"maybe next time i have some work to finish sorry",
+"sorry i have to finish some work next time maybe",
+"sorry i have some work to finish next time maybe",
+"i have to finish some work sorry next time maybe",
+"i have some work to finish sorry next time maybe",
+"i have to finish some work next time maybe sorry",
+"i have some work to finish next time maybe sorry",
+"sorry next time maybe i have to finish some work",
+"sorry next time maybe i have some work to finish",
+"next time maybe sorry i have to finish some work",
+"next time maybe sorry i have some work to finish",
+"next time maybe i have to finish some work sorry",
+"next time maybe i have some work to finish sorry"
+],
+"x": [
+"we",
+"is",
+"meet",
+"appointment"
+]
+},
+"ok": [
+"sorry i have some work to finish maybe next time",
+"sorry i have to finish work maybe next time",
+"sorry i have work to finish maybe next time",
+"sorry maybe next time i have to finish some work",
+"sorry maybe next time i have some work to finish",
+"sorry maybe next time i have to finish work",
+"sorry maybe next time i have work to finish",
+"maybe next time sorry i have to finish some work",
+"maybe next time sorry i have some work to finish",
+"maybe next time sorry i have to finish work",
+"maybe next time sorry i have work to finish",
+"sorry i have to finish some work next time",
+"sorry i have some work to finish next time",
+"sorry i have to finish work next time",
+"sorry i have work to finish next time"
+],
+"zh": "不好意思，我還有工作要做完。下次好嗎？"
+},
 "en sorry i have to go": {
 "g": {
 "i have to go sorry": {
@@ -37370,6 +40083,360 @@
 ],
 "zh": "不好意思，我還沒看到。"
 },
+"en sorry i ordered a small but this looks like a large": {
+"g": {
+"i ordered a small but this looks like a large sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i ordered a small this looks like a large": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but this looks like a large i ordered a small": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry this looks like a large but i ordered a small": {
+"gpt": 2,
+"sonnet": 2
+},
+"this looks like a large but i ordered a small sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry this looks like a large but i ordered a small",
+"sorry but i ordered a small this looks like a large",
+"sorry but this looks like a large i ordered a small",
+"i ordered a small but this looks like a large sorry",
+"this looks like a large but i ordered a small sorry"
+],
+"x": [
+"two",
+"thirty",
+"we're",
+"been"
+]
+},
+"ok": [
+"sorry but i ordered a small this looks like a large",
+"sorry this looks like a large but i ordered a small"
+],
+"zh": "不好意思，我點的是小杯，可是這杯看起來像大杯。"
+},
+"en sorry i ordered chicken curry but i think this is pork": {
+"g": {
+"i ordered chicken curry but i think this is pork sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i ordered curry chicken but i think this is pork sorry": {
+"gpt": 1,
+"sonnet": 1
+},
+"i think this is pork but i ordered chicken curry sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i think this is pork but i ordered curry chicken sorry": {
+"gpt": 1,
+"sonnet": 1
+},
+"sorry but i ordered chicken curry i think this is pork": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i ordered curry chicken i think this is pork": {
+"gpt": 1,
+"sonnet": 1
+},
+"sorry but i think this is pork i ordered chicken curry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i think this is pork i ordered curry chicken": {
+"gpt": 1,
+"sonnet": 1
+},
+"sorry i ordered chicken curry but this is pork i think": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i ordered curry chicken but i think this is pork": {
+"gpt": 1,
+"sonnet": 1
+},
+"sorry i ordered curry chicken but this is pork i think": {
+"gpt": 1,
+"sonnet": 1
+},
+"sorry i think this is pork but i ordered chicken curry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i think this is pork but i ordered curry chicken": {
+"gpt": 1,
+"sonnet": 1
+},
+"sorry this is pork i think but i ordered chicken curry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry this is pork i think but i ordered curry chicken": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"sorry i ordered chicken curry but this is pork i think",
+"sorry i think this is pork but i ordered chicken curry",
+"sorry this is pork i think but i ordered chicken curry",
+"sorry but i ordered chicken curry i think this is pork",
+"sorry but i think this is pork i ordered chicken curry",
+"i ordered chicken curry but i think this is pork sorry",
+"i think this is pork but i ordered chicken curry sorry",
+"sorry i ordered curry chicken but i think this is pork",
+"sorry i ordered curry chicken but this is pork i think",
+"sorry i think this is pork but i ordered curry chicken",
+"sorry this is pork i think but i ordered curry chicken",
+"sorry but i ordered curry chicken i think this is pork",
+"sorry but i think this is pork i ordered curry chicken",
+"i ordered curry chicken but i think this is pork sorry",
+"i think this is pork but i ordered curry chicken sorry"
+],
+"x": [
+"beef",
+"looks",
+"we're",
+"been"
+]
+},
+"ok": [
+"sorry but i ordered chicken curry i think this is pork",
+"sorry i think this is pork but i ordered chicken curry"
+],
+"zh": "不好意思，我點的是雞肉咖哩，可是這個好像是豬肉。"
+},
+"en sorry i ordered hot tea but this looks like iced tea": {
+"g": {
+"i ordered hot tea but this looks like iced tea sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i ordered hot tea this looks like iced tea": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but this looks like iced tea i ordered hot tea": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry this looks like iced tea but i ordered hot tea": {
+"gpt": 2,
+"sonnet": 2
+},
+"this looks like iced tea but i ordered hot tea sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry this looks like iced tea but i ordered hot tea",
+"sorry but i ordered hot tea this looks like iced tea",
+"sorry but this looks like iced tea i ordered hot tea",
+"i ordered hot tea but this looks like iced tea sorry",
+"this looks like iced tea but i ordered hot tea sorry"
+],
+"x": [
+"soup",
+"rice",
+"salad",
+"dessert"
+]
+},
+"ok": [
+"sorry but i ordered hot tea this looks like iced tea",
+"sorry this looks like iced tea but i ordered hot tea"
+],
+"zh": "不好意思，我點的是熱茶，可是這杯看起來像冰茶。"
+},
+"en sorry i ordered just one but we got two": {
+"g": {
+"i just ordered one but we got two sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i ordered just one but we got two sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i just ordered one we got two": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i ordered just one we got two": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but we got two i just ordered one": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but we got two i ordered just one": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i just ordered one but we got two": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry we got two but i just ordered one": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry we got two but i ordered just one": {
+"gpt": 2,
+"sonnet": 2
+},
+"we got two but i just ordered one sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"we got two but i ordered just one sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry i just ordered one but we got two",
+"sorry we got two but i ordered just one",
+"sorry we got two but i just ordered one",
+"sorry but i ordered just one we got two",
+"sorry but i just ordered one we got two",
+"sorry but we got two i ordered just one",
+"sorry but we got two i just ordered one",
+"i ordered just one but we got two sorry",
+"i just ordered one but we got two sorry",
+"we got two but i ordered just one sorry",
+"we got two but i just ordered one sorry"
+],
+"x": [
+"thirty",
+"been",
+"will",
+"looks"
+]
+},
+"ok": [
+"sorry i just ordered one but we got two",
+"sorry but i ordered just one we got two",
+"sorry but i just ordered one we got two",
+"sorry we got two but i ordered just one",
+"sorry we got two but i just ordered one"
+],
+"zh": "不好意思，我只點了一份，可是送來了兩份。"
+},
+"en sorry i ordered the chicken but i think this is pork": {
+"g": {
+"i ordered chicken but i think this is the pork sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i ordered the chicken but i think this is pork sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i think this is pork but i ordered the chicken sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i think this is the pork but i ordered chicken sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i ordered chicken i think this is the pork": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i ordered the chicken i think this is pork": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i think this is pork i ordered the chicken": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry but i think this is the pork i ordered chicken": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i ordered chicken but i think this is the pork": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i ordered chicken but this is the pork i think": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i ordered the chicken but this is pork i think": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i think this is pork but i ordered the chicken": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i think this is the pork but i ordered chicken": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry this is pork i think but i ordered the chicken": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry this is the pork i think but i ordered chicken": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry i ordered chicken but i think this is the pork",
+"sorry i ordered the chicken but this is pork i think",
+"sorry i ordered chicken but this is the pork i think",
+"sorry i think this is pork but i ordered the chicken",
+"sorry i think this is the pork but i ordered chicken",
+"sorry this is pork i think but i ordered the chicken",
+"sorry this is the pork i think but i ordered chicken",
+"sorry but i ordered the chicken i think this is pork",
+"sorry but i ordered chicken i think this is the pork",
+"sorry but i think this is pork i ordered the chicken",
+"sorry but i think this is the pork i ordered chicken",
+"i ordered the chicken but i think this is pork sorry",
+"i ordered chicken but i think this is the pork sorry",
+"i think this is pork but i ordered the chicken sorry",
+"i think this is the pork but i ordered chicken sorry"
+],
+"x": [
+"beef",
+"looks",
+"we're",
+"been"
+]
+},
+"ok": [
+"sorry i ordered chicken but i think this is pork",
+"sorry but i ordered the chicken i think this is pork",
+"sorry i think this is pork but i ordered the chicken"
+],
+"zh": "不好意思，我點的是雞肉，可是這個好像是豬肉。"
+},
 "en sorry i ordered the chicken curry": {
 "g": {
 "i ordered the chicken curry sorry": {
@@ -37393,6 +40460,64 @@
 "i ordered the chicken curry sorry"
 ],
 "zh": "不好意思，我點的是雞肉咖哩。"
+},
+"en sorry i ordered this without onions": {
+"g": {
+"i ordered this without onions sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i ordered this without onions sorry"
+],
+"x": [
+"chicken",
+"pork",
+"beef",
+"rice"
+]
+},
+"ok": [],
+"zh": "不好意思，我點這道的時候有說不要洋蔥。"
+},
+"en sorry i think i ordered the chicken": {
+"g": {
+"i ordered the chicken i think sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"i think i ordered the chicken sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i ordered the chicken i think": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry i ordered the chicken i think",
+"i think i ordered the chicken sorry",
+"i ordered the chicken i think sorry"
+],
+"x": [
+"went",
+"eat",
+"burger",
+"cheese"
+]
+},
+"ok": [
+"i think i ordered the chicken sorry",
+"sorry i ordered the chicken i think",
+"sorry i think i ordered chicken",
+"i think i ordered chicken sorry",
+"sorry i ordered chicken i think"
+],
+"zh": "不好意思，我點的好像是雞肉。"
 },
 "en sorry i think this is the wrong order": {
 "g": {
@@ -37462,6 +40587,73 @@
 ],
 "zh": "不好意思，我有點忙。"
 },
+"en sorry i'm a little busy right now can we talk later": {
+"g": {
+"can we talk later i'm a little busy right now sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"can we talk later right now i'm a little busy sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"can we talk later sorry i'm a little busy right now": {
+"gpt": 2,
+"sonnet": 2
+},
+"can we talk later sorry right now i'm a little busy": {
+"gpt": 2,
+"sonnet": 2
+},
+"i'm a little busy right now sorry can we talk later": {
+"gpt": 2,
+"sonnet": 2
+},
+"right now i'm a little busy sorry can we talk later": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry can we talk later i'm a little busy right now": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry can we talk later right now i'm a little busy": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry right now i'm a little busy can we talk later": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry right now i'm a little busy can we talk later",
+"i'm a little busy right now sorry can we talk later",
+"right now i'm a little busy sorry can we talk later",
+"can we talk later sorry i'm a little busy right now",
+"can we talk later sorry right now i'm a little busy",
+"can we talk later i'm a little busy right now sorry",
+"can we talk later right now i'm a little busy sorry",
+"sorry can we talk later i'm a little busy right now",
+"sorry can we talk later right now i'm a little busy"
+],
+"x": [
+"she",
+"is",
+"called",
+"sounds"
+]
+},
+"ok": [
+"sorry i'm a little busy now can we talk later",
+"sorry right now i'm a little busy can we talk later",
+"i'm a little busy right now sorry can we talk later",
+"sorry can we talk later i'm a little busy right now",
+"can we talk later sorry i'm a little busy right now"
+],
+"zh": "不好意思，我現在有點忙。我們晚點再聊好嗎？"
+},
 "en sorry i'm a little scared of dogs": {
 "g": {
 "i'm a little scared of dogs sorry": {
@@ -37484,6 +40676,29 @@
 "i'm a little scared of dogs sorry"
 ],
 "zh": "抱歉，我有點怕狗。"
+},
+"en sorry i'm about to leave": {
+"g": {
+"i'm about to leave sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'm about to leave sorry"
+],
+"x": [
+"I've",
+"I'd",
+"It's",
+"that's"
+]
+},
+"ok": [
+"i'm about to leave sorry"
+],
+"zh": "不好意思，我正要走了。"
 },
 "en sorry i'm busy on friday": {
 "g": {
@@ -37570,6 +40785,257 @@
 ],
 "zh": "抱歉，我遲到了。"
 },
+"en sorry i'm not really into photos": {
+"g": {
+"i'm not really into photos sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i'm sorry not really into photos": {
+"gpt": 1,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"i'm not really into photos sorry",
+"i'm sorry not really into photos"
+],
+"x": [
+"scared",
+"full",
+"dogs",
+"snacks"
+]
+},
+"ok": [
+"i'm not really into photos sorry",
+"sorry i'm not into photos",
+"i'm not into photos sorry"
+],
+"zh": "不好意思，我不太喜歡拍照。"
+},
+"en sorry i'm running a few minutes late": {
+"g": {
+"i'm running a few minutes late sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'm running a few minutes late sorry"
+],
+"x": [
+"half",
+"hour",
+"short",
+"waiting"
+]
+},
+"ok": [
+"i'm running a few minutes late sorry"
+],
+"zh": "不好意思，我會晚幾分鐘。"
+},
+"en sorry i'm running a little late": {
+"g": {
+"i'm running a little late sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'm running a little late sorry"
+],
+"x": [
+"few",
+"short",
+"waiting",
+"stuck"
+]
+},
+"ok": [
+"i'm running a little late sorry"
+],
+"zh": "不好意思，我會晚一點到。"
+},
+"en sorry i'm running about an hour late": {
+"g": {
+"i'm running about an hour late sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i'm running late about an hour sorry": {
+"gpt": 1,
+"sonnet": 1
+},
+"sorry i'm running late about an hour": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i'm running about an hour late sorry",
+"sorry i'm running late about an hour",
+"i'm running late about an hour sorry"
+],
+"x": [
+"half",
+"thirty",
+"minutes",
+"stuck"
+]
+},
+"ok": [
+"i'm running about an hour late sorry"
+],
+"zh": "不好意思，我會晚一個小時左右。"
+},
+"en sorry i'm running about twenty minutes late": {
+"g": {
+"i'm running about twenty minutes late sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"i'm running late about twenty minutes sorry": {
+"gpt": 1,
+"sonnet": 1
+},
+"sorry i'm running late about twenty minutes": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i'm running about twenty minutes late sorry",
+"sorry i'm running late about twenty minutes",
+"i'm running late about twenty minutes sorry"
+],
+"x": [
+"thirty",
+"half",
+"hour",
+"few"
+]
+},
+"ok": [
+"i'm running about twenty minutes late sorry"
+],
+"zh": "不好意思，我會晚二十分鐘左右。"
+},
+"en sorry i'm running half an hour late": {
+"g": {
+"i'm running half an hour late sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'm running half an hour late sorry"
+],
+"x": [
+"minutes",
+"twenty",
+"few",
+"waiting"
+]
+},
+"ok": [
+"i'm running half an hour late sorry"
+],
+"zh": "不好意思，我會晚半個小時。"
+},
+"en sorry i'm running really late": {
+"g": {
+"i'm really running late sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"i'm running really late sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i'm really running late": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i'm running really late sorry",
+"sorry i'm really running late",
+"i'm really running late sorry"
+],
+"x": [
+"few",
+"short",
+"stuck",
+"waiting"
+]
+},
+"ok": [
+"i'm running really late sorry",
+"sorry i'm really running late",
+"i'm really running late sorry"
+],
+"zh": "不好意思，我會晚很多。"
+},
+"en sorry i'm running ten minutes late": {
+"g": {
+"i'm running ten minutes late sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'm running ten minutes late sorry"
+],
+"x": [
+"minute",
+"twelve",
+"fifteen",
+"thirty"
+]
+},
+"ok": [
+"i'm running ten minutes late sorry"
+],
+"zh": "不好意思，我會晚十分鐘。"
+},
+"en sorry i'm running ten minutes late is that okay": {
+"g": {
+"i'm running ten minutes late is that okay sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"i'm running ten minutes late sorry is that okay": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'm running ten minutes late sorry is that okay",
+"i'm running ten minutes late is that okay sorry"
+],
+"x": [
+"minute",
+"twelve",
+"fifteen",
+"does"
+]
+},
+"ok": [
+"i'm running ten minutes late sorry is that okay"
+],
+"zh": "不好意思，我會晚十分鐘，這樣可以嗎？"
+},
 "en sorry i'm still on the highway": {
 "g": {
 "i'm on the highway still sorry": {
@@ -37649,6 +41115,52 @@
 "it's at my hotel sorry"
 ],
 "zh": "不好意思，放在飯店了。"
+},
+"en sorry just to make sure we can't get it to go": {
+"g": {
+"sorry we can't get it to go just to make sure": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"sorry we can't get it to go just to make sure"
+],
+"x": [
+"us",
+"sit",
+"pay",
+"put"
+]
+},
+"ok": [
+"sorry we can't get it to go just to make sure"
+],
+"zh": "不好意思，我確認一下，這個不能外帶，對嗎？"
+},
+"en sorry just to make sure we can't sit here": {
+"g": {
+"sorry we can't sit here just to make sure": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"sorry we can't sit here just to make sure"
+],
+"x": [
+"us",
+"pay",
+"order",
+"leave"
+]
+},
+"ok": [
+"sorry we can't sit here just to make sure"
+],
+"zh": "不好意思，我確認一下，我們不能坐這裡，對嗎？"
 },
 "en sorry maybe next time": {
 "g": {
@@ -37764,6 +41276,52 @@
 ],
 "zh": "抱歉，護照在飯店。"
 },
+"en sorry my phone's about to die could we keep this short": {
+"g": {
+"could we keep this short my phone's about to die sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"could we keep this short sorry my phone's about to die": {
+"gpt": 2,
+"sonnet": 2
+},
+"my phone's about to die could we keep this short sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"my phone's about to die sorry could we keep this short": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry could we keep this short my phone's about to die": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry could we keep this short my phone's about to die",
+"could we keep this short sorry my phone's about to die",
+"could we keep this short my phone's about to die sorry",
+"my phone's about to die sorry could we keep this short",
+"my phone's about to die could we keep this short sorry"
+],
+"x": [
+"push",
+"reschedule",
+"running",
+"waiting"
+]
+},
+"ok": [
+"sorry could we keep this short my phone's about to die",
+"my phone's about to die sorry could we keep this short",
+"could we keep this short sorry my phone's about to die",
+"could we keep this short my phone's about to die sorry"
+],
+"zh": "不好意思，我手機快沒電了，可以簡短講一下嗎？"
+},
 "en sorry my phone's almost dead": {
 "g": {
 "my phone's almost dead sorry": {
@@ -37841,6 +41399,107 @@
 "ok": [],
 "zh": "不好意思，有一張還在房間裡。"
 },
+"en sorry something just came up can i call you back": {
+"g": {
+"can i call you back something just came up sorry": {
+"gpt": 2,
+"sonnet": 2
+},
+"can i call you back sorry something just came up": {
+"gpt": 2,
+"sonnet": 2
+},
+"can i just call you back something came up sorry": {
+"gpt": 0,
+"sonnet": 1
+},
+"can i just call you back sorry something came up": {
+"gpt": 0,
+"sonnet": 1
+},
+"something came up sorry can i just call you back": {
+"gpt": 0,
+"sonnet": 1
+},
+"something just came up sorry can i call you back": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry can i call you back something just came up": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry can i just call you back something came up": {
+"gpt": 0,
+"sonnet": 1
+},
+"sorry something came up can i just call you back": {
+"gpt": 0,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"something just came up sorry can i call you back",
+"can i call you back sorry something just came up",
+"can i call you back something just came up sorry",
+"sorry can i call you back something just came up",
+"sorry something came up can i just call you back",
+"something came up sorry can i just call you back",
+"can i just call you back sorry something came up",
+"can i just call you back something came up sorry",
+"sorry can i just call you back something came up"
+],
+"x": [
+"called",
+"calling",
+"sounds",
+"she"
+]
+},
+"ok": [
+"sorry something came up can i call you back",
+"something just came up sorry can i call you back",
+"sorry can i call you back something just came up",
+"can i call you back sorry something just came up"
+],
+"zh": "不好意思，我臨時有事。我等一下回電給你，好嗎？"
+},
+"en sorry the website says there's one left would you mind checking again": {
+"g": {
+"sorry would you mind checking again the website says there's one left": {
+"gpt": 2,
+"sonnet": 2
+},
+"the website says there's one left sorry would you mind checking again": {
+"gpt": 2,
+"sonnet": 2
+},
+"would you mind checking again sorry the website says there's one left": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry would you mind checking again the website says there's one left",
+"would you mind checking again sorry the website says there's one left",
+"the website says there's one left sorry would you mind checking again"
+],
+"x": [
+"Does",
+"stores",
+"sizes",
+"price"
+]
+},
+"ok": [
+"sorry would you mind checking again the website says there's one left",
+"the website says there's one left sorry would you mind checking again",
+"would you mind checking again sorry the website says there's one left"
+],
+"zh": "不好意思，網站上寫還有一件，可以麻煩你再查一次嗎？"
+},
 "en sorry three burgers": {
 "g": {
 "three burgers sorry": {
@@ -37876,6 +41535,33 @@
 },
 "ok": [],
 "zh": "抱歉，打擾你一下。"
+},
+"en sorry to bother you do you have a second": {
+"g": {
+"do you have a second sorry to bother you": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"do you have a second sorry to bother you"
+],
+"x": [
+"does",
+"is",
+"had",
+"an"
+]
+},
+"ok": [
+"do you have a second sorry to bother you",
+"sorry to bother you you have a second",
+"sorry to bother you have a second",
+"you have a second sorry to bother you",
+"have a second sorry to bother you"
+],
+"zh": "不好意思打擾了，你有空一下嗎？"
 },
 "en sorry to keep you waiting": {
 "made": {
@@ -37945,6 +41631,106 @@
 ],
 "zh": "不好意思，我們只點了一份咖哩。"
 },
+"en sorry we ordered thirty minutes ago could you check for us": {
+"g": {
+"could you check for us sorry we ordered thirty minutes ago": {
+"gpt": 2,
+"sonnet": 1
+},
+"could you check for us we ordered thirty minutes ago sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"sorry could you check for us we ordered thirty minutes ago": {
+"gpt": 2,
+"sonnet": 2
+},
+"we ordered thirty minutes ago sorry could you check for us": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"sorry could you check for us we ordered thirty minutes ago",
+"could you check for us sorry we ordered thirty minutes ago",
+"we ordered thirty minutes ago sorry could you check for us",
+"could you check for us we ordered thirty minutes ago sorry"
+],
+"x": [
+"one",
+"two",
+"been",
+"looks"
+]
+},
+"ok": [
+"sorry we ordered thirty minutes ago could you check",
+"sorry could you check for us we ordered thirty minutes ago"
+],
+"zh": "不好意思，我們三十分鐘前點的，可以幫我們查一下嗎？"
+},
+"en sorry what's this i don't think we ordered it": {
+"g": {
+"i don't think we ordered it sorry what's this": {
+"gpt": 2,
+"sonnet": 2
+},
+"sorry i don't think we ordered it what's this": {
+"gpt": 2,
+"sonnet": 2
+},
+"what's this i don't think we ordered it sorry": {
+"gpt": 2,
+"sonnet": 1
+},
+"what's this sorry i don't think we ordered it": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"what's this sorry i don't think we ordered it",
+"what's this i don't think we ordered it sorry",
+"sorry i don't think we ordered it what's this",
+"i don't think we ordered it sorry what's this"
+],
+"x": [
+"Does",
+"do",
+"Can",
+"Could"
+]
+},
+"ok": [
+"what's this sorry i don't think we ordered it"
+],
+"zh": "不好意思，這是什麼？我們好像沒點這個。"
+},
+"en sorry what's your name again": {
+"g": {
+"what's your name again sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"what's your name again sorry"
+],
+"x": [
+"Where",
+"are",
+"food",
+"number"
+]
+},
+"ok": [
+"what's your name again sorry"
+],
+"zh": "不好意思，你剛剛說你叫什麼名字？"
+},
 "en sounds good": {
 "made": {
 "alt": [],
@@ -38012,6 +41798,19 @@
 },
 "ok": [],
 "zh": "湯，麻煩你。"
+},
+"en sure": {
+"made": {
+"alt": [],
+"x": [
+"No",
+"Sorry",
+"Bye",
+"Excuse"
+]
+},
+"ok": [],
+"zh": "好啊！"
 },
 "en sure add me i'm usually on at night": {
 "g": {
@@ -38353,6 +42152,27 @@
 "ok": [],
 "zh": "好啊，我看看。"
 },
+"en sure i'll take care of it": {
+"g": {
+"i'll take care of it sure": {
+"gpt": 1,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"i'll take care of it sure"
+],
+"x": [
+"went",
+"had",
+"bought",
+"does"
+]
+},
+"ok": [],
+"zh": "好的，我來處理。"
+},
 "en sure i'll take out a book": {
 "g": {
 "i'll take a book out sure": {
@@ -38409,6 +42229,29 @@
 "sure if you help me with english"
 ],
 "zh": "好啊，你也教我英文的話。"
+},
+"en sure if you're quick": {
+"g": {
+"if you're quick sure": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"if you're quick sure"
+],
+"x": [
+"late",
+"stuck",
+"She",
+"They"
+]
+},
+"ok": [
+"if you're quick sure"
+],
+"zh": "可以啊，動作快一點就來得及。"
 },
 "en sure just water please": {
 "made": {
@@ -38759,6 +42602,21 @@
 ],
 "zh": "台灣，很晚了還買得到好吃的。"
 },
+"en take a look at this": {
+"made": {
+"alt": [],
+"x": [
+"looking",
+"went",
+"bought",
+"an"
+]
+},
+"ok": [
+"look at this"
+],
+"zh": "看一下這個"
+},
 "en take a photo": {
 "made": {
 "alt": [],
@@ -38810,6 +42668,19 @@
 },
 "ok": [],
 "zh": "十點可以。"
+},
+"en ten minutes": {
+"made": {
+"alt": [],
+"x": [
+"minute",
+"twelve",
+"thirteen",
+"thirty"
+]
+},
+"ok": [],
+"zh": "十分鐘"
 },
 "en thank you": {
 "made": {
@@ -39070,6 +42941,31 @@
 ],
 "zh": "謝謝，你也是。"
 },
+"en thanks but i don't eat beef": {
+"g": {
+"i don't eat beef but thanks": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i don't eat beef but thanks"
+],
+"x": [
+"chicken",
+"salmon",
+"shrimp",
+"cheese"
+]
+},
+"ok": [
+"i don't eat beef but thanks",
+"thanks i don't eat beef",
+"i don't eat beef thanks"
+],
+"zh": "謝謝，不過我不吃牛肉。"
+},
 "en thanks for coming": {
 "made": {
 "alt": [],
@@ -39173,6 +43069,127 @@
 },
 "ok": [],
 "zh": "謝謝你的幫忙。"
+},
+"en thanks i already tried that but it didn't seem to work": {
+"g": {
+"i already tried it but that didn't seem to work thanks": {
+"gpt": 2,
+"sonnet": 1
+},
+"i already tried it thanks but that didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"i already tried it that didn't seem to work but thanks": {
+"gpt": 2,
+"sonnet": 2
+},
+"i already tried that but it didn't seem to work thanks": {
+"gpt": 2,
+"sonnet": 1
+},
+"i already tried that it didn't seem to work but thanks": {
+"gpt": 2,
+"sonnet": 2
+},
+"i already tried that thanks but it didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"i tried it already but that didn't seem to work thanks": {
+"gpt": 2,
+"sonnet": 1
+},
+"i tried it already thanks but that didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"i tried it already that didn't seem to work but thanks": {
+"gpt": 2,
+"sonnet": 2
+},
+"i tried that already but it didn't seem to work thanks": {
+"gpt": 2,
+"sonnet": 1
+},
+"i tried that already it didn't seem to work but thanks": {
+"gpt": 2,
+"sonnet": 2
+},
+"i tried that already thanks but it didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks but i already tried it that didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks but i already tried that it didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks but i tried it already that didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks but i tried that already it didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks i already tried it but that didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks i tried it already but that didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"thanks i tried that already but it didn't seem to work": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"thanks i tried that already but it didn't seem to work",
+"thanks i already tried it but that didn't seem to work",
+"thanks i tried it already but that didn't seem to work",
+"i already tried that thanks but it didn't seem to work",
+"i tried that already thanks but it didn't seem to work",
+"i already tried it thanks but that didn't seem to work",
+"i tried it already thanks but that didn't seem to work",
+"i already tried that but it didn't seem to work thanks",
+"i tried that already but it didn't seem to work thanks",
+"i already tried it but that didn't seem to work thanks",
+"i tried it already but that didn't seem to work thanks",
+"thanks but i already tried that it didn't seem to work",
+"thanks but i tried that already it didn't seem to work",
+"thanks but i already tried it that didn't seem to work",
+"thanks but i tried it already that didn't seem to work",
+"i already tried that it didn't seem to work but thanks",
+"i tried that already it didn't seem to work but thanks",
+"i already tried it that didn't seem to work but thanks",
+"i tried it already that didn't seem to work but thanks"
+],
+"x": [
+"is",
+"been",
+"will",
+"smells"
+]
+},
+"ok": [
+"thanks i tried that already but it didn't seem to work",
+"thanks but i already tried that it didn't seem to work",
+"thanks but i tried that already it didn't seem to work",
+"thanks i already tried that it didn't seem to work",
+"thanks i tried that already it didn't seem to work",
+"i already tried that thanks but it didn't seem to work",
+"i tried that already thanks but it didn't seem to work",
+"i already tried that but it didn't seem to work thanks",
+"i tried that already but it didn't seem to work thanks"
+],
+"zh": "謝謝，那個我已經試過了，不過好像沒用。"
 },
 "en thanks i don't remember where i got them": {
 "g": {
@@ -39419,6 +43436,60 @@
 ],
 "zh": "聽起來很好玩。"
 },
+"en that sounds fun can we talk about it later": {
+"g": {
+"can we talk about it later that sounds fun": {
+"gpt": 2,
+"sonnet": 2
+},
+"can we talk about that later it sounds fun": {
+"gpt": 2,
+"sonnet": 2
+},
+"can we talk later about it that sounds fun": {
+"gpt": 1,
+"sonnet": 1
+},
+"can we talk later about that it sounds fun": {
+"gpt": 2,
+"sonnet": 1
+},
+"it sounds fun can we talk about that later": {
+"gpt": 2,
+"sonnet": 2
+},
+"it sounds fun can we talk later about that": {
+"gpt": 2,
+"sonnet": 1
+},
+"that sounds fun can we talk later about it": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"that sounds fun can we talk later about it",
+"it sounds fun can we talk about that later",
+"it sounds fun can we talk later about that",
+"can we talk about it later that sounds fun",
+"can we talk later about it that sounds fun",
+"can we talk about that later it sounds fun",
+"can we talk later about that it sounds fun"
+],
+"x": [
+"she",
+"her",
+"called",
+"came"
+]
+},
+"ok": [
+"sounds fun can we talk about it later",
+"can we talk about it later that sounds fun"
+],
+"zh": "聽起來好好玩！我們晚點再聊這個好嗎？"
+},
 "en that sounds like a lot of work": {
 "made": {
 "alt": [],
@@ -39536,6 +43607,33 @@
 },
 "ok": [],
 "zh": "沒關係。"
+},
+"en that's fine could you call me when you know more": {
+"g": {
+"that's fine when you know more could you call me": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"that's fine when you know more could you call me"
+],
+"x": [
+"him",
+"my",
+"He",
+"tall"
+]
+},
+"ok": [
+"that's fine when you know more could you call me",
+"that's fine could you call me when you know",
+"that's fine when you know could you call me",
+"that's fine could you call when you know more",
+"that's fine when you know more could you call"
+],
+"zh": "沒關係，有消息的時候可以打電話給我嗎？"
 },
 "en that's fine i can wait": {
 "g": {
@@ -39993,6 +44091,21 @@
 ],
 "zh": "帳單"
 },
+"en the chicken": {
+"made": {
+"alt": [],
+"x": [
+"burger",
+"pizza",
+"cheese",
+"onions"
+]
+},
+"ok": [
+"chicken"
+],
+"zh": "雞肉"
+},
 "en the closest one please": {
 "g": {
 "please the closest one": {
@@ -40064,6 +44177,43 @@
 "we have to leave the fire alarm's going off"
 ],
 "zh": "火警警報在響，我們得離開。"
+},
+"en the ground's freezing let's put our shoes on": {
+"g": {
+"let's put on our shoes the ground's freezing": {
+"gpt": 2,
+"sonnet": 2
+},
+"let's put our shoes on the ground's freezing": {
+"gpt": 2,
+"sonnet": 2
+},
+"the ground's freezing let's put on our shoes": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"the ground's freezing let's put on our shoes",
+"let's put our shoes on the ground's freezing",
+"let's put on our shoes the ground's freezing"
+],
+"x": [
+"take",
+"coat",
+"off",
+"bags"
+]
+},
+"ok": [
+"let's put our shoes on the ground's freezing",
+"the ground's freezing let's put on our shoes",
+"let's put on our shoes the ground's freezing",
+"the ground's freezing let's put shoes on",
+"let's put shoes on the ground's freezing"
+],
+"zh": "外面地上很冰，我們把鞋子穿上吧。"
 },
 "en the heater isn't working": {
 "made": {
@@ -41312,6 +45462,19 @@
 "ok": [],
 "zh": "明天早上可以。"
 },
+"en tonight": {
+"made": {
+"alt": [],
+"x": [
+"yesterday",
+"morning",
+"last",
+"night"
+]
+},
+"ok": [],
+"zh": "今天晚上"
+},
 "en try the bubble tea you can choose how sweet it is": {
 "g": {
 "you can choose how sweet the bubble tea is try it": {
@@ -41564,6 +45727,19 @@
 },
 "ok": [],
 "zh": "借洗手間"
+},
+"en waiting a minute": {
+"made": {
+"alt": [],
+"x": [
+"looking",
+"talking",
+"an",
+"three"
+]
+},
+"ok": [],
+"zh": "等一下"
 },
 "en water no ice please": {
 "g": {
@@ -45811,6 +49987,47 @@
 "ok": [],
 "zh": "不要糖，麻煩你。"
 },
+"en would you mind": {
+"made": {
+"alt": [],
+"x": [
+"Could",
+"does",
+"are",
+"was"
+]
+},
+"ok": [],
+"zh": "你介意…嗎"
+},
+"en would you mind opening it a little later": {
+"made": {
+"alt": [],
+"x": [
+"Can",
+"should",
+"having",
+"going"
+]
+},
+"ok": [
+"would you mind opening it later"
+],
+"zh": "你介意晚一點再打開嗎？"
+},
+"en would you mind waiting a minute": {
+"made": {
+"alt": [],
+"x": [
+"Could",
+"does",
+"an",
+"went"
+]
+},
+"ok": [],
+"zh": "你介意等我一下嗎？"
+},
 "en wow where is this": {
 "g": {
 "where is this wow": {
@@ -47488,6 +51705,30 @@
 ],
 "zh": "對，兩位。"
 },
+"en yes have you been here before": {
+"g": {
+"yes you have been here before": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"yes you have been here before"
+],
+"x": [
+"No",
+"does",
+"is",
+"went"
+]
+},
+"ok": [
+"yes you been here before",
+"yes you have been here before"
+],
+"zh": "對，你以前來過這裡嗎？"
+},
 "en yes here you go": {
 "made": {
 "alt": [],
@@ -48780,6 +53021,31 @@
 "ok": [],
 "zh": "你可以扶著我。"
 },
+"en you look a little tired are you okay": {
+"g": {
+"are you okay you look a little tired": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"are you okay you look a little tired"
+],
+"x": [
+"busy",
+"happy",
+"relaxed",
+"different"
+]
+},
+"ok": [
+"are you okay you look a little tired",
+"you look a little tired you okay",
+"you okay you look a little tired"
+],
+"zh": "你看起來有點累，還好嗎？"
+},
 "en you look busy": {
 "made": {
 "alt": [],
@@ -48805,6 +53071,31 @@
 },
 "ok": [],
 "zh": "你看起來不太一樣。"
+},
+"en you look different i love your hair": {
+"g": {
+"i love your hair you look different": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i love your hair you look different"
+],
+"x": [
+"glasses",
+"cat",
+"bike",
+"trip"
+]
+},
+"ok": [
+"i love your hair you look different",
+"you look different love your hair",
+"love your hair you look different"
+],
+"zh": "你看起來不太一樣耶！我好喜歡你的髮型！"
 },
 "en you look great": {
 "made": {
@@ -48884,6 +53175,19 @@
 },
 "ok": [],
 "zh": "你看起來很累。"
+},
+"en you should": {
+"made": {
+"alt": [],
+"x": [
+"I",
+"me",
+"us",
+"does"
+]
+},
+"ok": [],
+"zh": "你該"
 },
 "en you should bring a friend": {
 "made": {
@@ -49532,6 +53836,65 @@
 ],
 "zh": "可以用 Wi-Fi 嗎？"
 },
+"ja あ ごめんなさい まだ 見[み]て いません": {
+"g": {
+"あ ごめんなさい 見[み]て いません まだ": {
+"gpt": 1,
+"sonnet": 1
+},
+"あ まだ 見[み]て いません ごめんなさい": {
+"gpt": 2,
+"sonnet": 2
+},
+"あ 見[み]て いません まだ ごめんなさい": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"あ まだ 見[み]て いません ごめんなさい",
+"あ ごめんなさい 見[み]て いません まだ",
+"あ 見[み]て いません まだ ごめんなさい"
+],
+"x": [
+"見[み]ました",
+"見[み]に",
+"いました",
+"寝[ね]て"
+]
+},
+"ok": [
+"あ まだ 見[み]て いません ごめんなさい",
+"ごめんなさい まだ 見[み]て いません",
+"まだ 見[み]て いません ごめんなさい"
+],
+"zh": "啊，不好意思，我還沒看。"
+},
+"ja あ まだ 準備中[じゅんびちゅう] という こと です か": {
+"g": {
+"あ 準備中[じゅんびちゅう] という こと です か まだ": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"あ 準備中[じゅんびちゅう] という こと です か まだ"
+],
+"x": [
+"お休[やす]み",
+"無料[むりょう]",
+"いらない",
+"同[おな]じ"
+]
+},
+"ok": [
+"あ まだ 準備中 という こと か",
+"あ まだ 準備中 という こと"
+],
+"zh": "啊，意思是還在準備中嗎？"
+},
 "ja あ まだ 見[み]て ないです": {
 "g": {
 "あ 見[み]て ないです まだ": {
@@ -49597,6 +53960,22 @@
 "あ 今日 水曜日 です ね いい お店 ほか に あります か"
 ],
 "zh": "啊，今天就是星期三耶，還有別間不錯的店嗎？"
+},
+"ja あ 持[も]って ない です": {
+"made": {
+"alt": [],
+"x": [
+"あります",
+"もらえます",
+"いただけます",
+"ください"
+]
+},
+"ok": [
+"あ 持[も]って ない",
+"あ ない です"
+],
+"zh": "啊，我沒有。"
 },
 "ja あ 電車[でんしゃ] に 帽子[ぼうし] を 忘[わす]れました": {
 "g": {
@@ -50037,6 +54416,35 @@
 ],
 "zh": "還有，我想要收據。"
 },
+"ja あと 飲[の]み物[もの] も まだ 来[き]て いないんです が": {
+"g": {
+"あと まだ 飲[の]み物[もの] も 来[き]て いないんです が": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"あと まだ 飲[の]み物[もの] も 来[き]て いないんです が"
+],
+"x": [
+"デザート",
+"サラダ",
+"いるんです",
+"違[ちが]うんです"
+]
+},
+"ok": [
+"あと 飲み物 も まだ 来て いないんです",
+"あと まだ 飲み物 も 来て いないんです が",
+"あと まだ 飲み物 も 来て いないんです",
+"飲み物 も まだ 来て いないんです が",
+"飲み物 も まだ 来て いないんです",
+"まだ 飲み物 も 来て いないんです が",
+"まだ 飲み物 も 来て いないんです"
+],
+"zh": "還有，飲料也還沒來。"
+},
 "ja あと 飲[の]み物[もの] も まだ 来[き]て いません": {
 "g": {
 "あと まだ 飲[の]み物[もの] も 来[き]て いません": {
@@ -50216,6 +54624,12 @@
 "zh": "謝謝，跟你聊天很開心。"
 },
 "ja ありがとう ございました 助[たす]かりました": {
+"g": {
+"助[たす]かりました ありがとう ございました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "助[たす]かりました ありがとう ございました"
@@ -50372,6 +54786,69 @@
 ],
 "zh": "謝謝您，那就麻煩了。"
 },
+"ja ありがとう ございます できれば テーブル席[せき] が いい ん ですが": {
+"g": {
+"ありがとう ございます テーブル席[せき] が いい ん ですが できれば": {
+"gpt": 1,
+"sonnet": 1
+},
+"できれば テーブル席[せき] が いい ん ですが ありがとう ございます": {
+"gpt": 2,
+"sonnet": 1
+},
+"テーブル席[せき] が いい ん ですが できれば ありがとう ございます": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"ありがとう ございます テーブル席[せき] が いい ん ですが できれば",
+"できれば テーブル席[せき] が いい ん ですが ありがとう ございます",
+"テーブル席[せき] が いい ん ですが できれば ありがとう ございます"
+],
+"x": [
+"カウンター",
+"個室[こしつ]",
+"窓際[まどぎわ]",
+"奥[おく]"
+]
+},
+"ok": [],
+"zh": "謝謝，可以的話，我們想坐桌位。"
+},
+"ja ありがとう ございます でも 今[いま] お腹[なか] が いっぱい で": {
+"g": {
+"ありがとう ございます でも お腹[なか] が いっぱい で 今[いま]": {
+"gpt": 1,
+"sonnet": 1
+},
+"ありがとう ございます でも お腹[なか] が 今[いま] いっぱい で": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"ありがとう ございます でも お腹[なか] が 今[いま] いっぱい で",
+"ありがとう ございます でも お腹[なか] が いっぱい で 今[いま]"
+],
+"x": [
+"準備中[じゅんびちゅう]",
+"売[う]り切[き]れ",
+"貸切[かしきり]",
+"割引[わりびき]"
+]
+},
+"ok": [
+"ありがとう でも 今[いま] お腹[なか] が いっぱい で",
+"ありがとう ございます でも 今[いま] お腹[なか] いっぱい で",
+"ありがとう でも 今[いま] お腹[なか] いっぱい で",
+"ありがとう でも 今[いま] お腹[なか] いっぱい",
+"ありがとう でも 今[いま] お腹[なか] が いっぱい"
+],
+"zh": "謝謝，不過我現在很飽……"
+},
 "ja ありがとう ございます でも 大丈夫[だいじょうぶ] です": {
 "made": {
 "alt": [],
@@ -50393,6 +54870,20 @@
 "zh": "謝謝，不過不用了。"
 },
 "ja ありがとう ございます もう お腹[なか] が いっぱい です": {
+"g": {
+"ありがとう ございます お腹[なか] が もう いっぱい です": {
+"gpt": 2,
+"sonnet": 2
+},
+"お腹[なか] が もう いっぱい です ありがとう ございます": {
+"gpt": 2,
+"sonnet": 2
+},
+"もう お腹[なか] が いっぱい です ありがとう ございます": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "ありがとう ございます お腹[なか] が もう いっぱい です",
@@ -50466,7 +54957,52 @@
 ],
 "zh": "謝謝。廁所在哪裡？"
 },
+"ja ありがとう ございます 外[そと] で 食[た]べる ので 大丈夫[だいじょうぶ] です": {
+"g": {
+"ありがとう ございます 大丈夫[だいじょうぶ] です 外[そと] で 食[た]べる ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"外[そと] で 食[た]べる ので 大丈夫[だいじょうぶ] です ありがとう ございます": {
+"gpt": 2,
+"sonnet": 2
+},
+"大丈夫[だいじょうぶ] です 外[そと] で 食[た]べる ので ありがとう ございます": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"外[そと] で 食[た]べる ので 大丈夫[だいじょうぶ] です ありがとう ございます",
+"ありがとう ございます 大丈夫[だいじょうぶ] です 外[そと] で 食[た]べる ので",
+"大丈夫[だいじょうぶ] です 外[そと] で 食[た]べる ので ありがとう ございます"
+],
+"x": [
+"払[はら]います",
+"見[み]える",
+"かからない",
+"ある"
+]
+},
+"ok": [
+"ありがとう 外 で 食べる ので 大丈夫 です",
+"ありがとう 外 で 食べる ので 大丈夫",
+"ありがとう ございます 大丈夫 です 外 で 食べる ので",
+"ありがとう 大丈夫 です 外 で 食べる ので",
+"外 で 食べる ので 大丈夫 です ありがとう ございます",
+"外 で 食べる ので 大丈夫 です ありがとう",
+"大丈夫 です ありがとう ございます 外 で 食べる ので"
+],
+"zh": "謝謝，我會去外面吃，就不用了。"
+},
 "ja ありがとう ございます 大丈夫[だいじょうぶ] です": {
+"g": {
+"大丈夫[だいじょうぶ] です ありがとう ございます": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "大丈夫[だいじょうぶ] です ありがとう ございます"
@@ -50486,6 +55022,46 @@
 "大丈夫 ありがとう"
 ],
 "zh": "謝謝，不用了。"
+},
+"ja ありがとう ございます 持[も]って いる ので 大丈夫[だいじょうぶ] です": {
+"g": {
+"ありがとう ございます 大丈夫[だいじょうぶ] です 持[も]って いる ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"大丈夫[だいじょうぶ] です 持[も]って いる ので ありがとう ございます": {
+"gpt": 1,
+"sonnet": 1
+},
+"持[も]って いる ので 大丈夫[だいじょうぶ] です ありがとう ございます": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"持[も]って いる ので 大丈夫[だいじょうぶ] です ありがとう ございます",
+"ありがとう ございます 大丈夫[だいじょうぶ] です 持[も]って いる ので",
+"大丈夫[だいじょうぶ] です 持[も]って いる ので ありがとう ございます"
+],
+"x": [
+"働[はたら]いて",
+"教[おし]えて",
+"お借[か]りします",
+"帰[かえ]ります"
+]
+},
+"ok": [
+"持[も]って いる ので 大丈夫[だいじょうぶ] です ありがとう ございます",
+"ありがとう 持[も]って いる ので 大丈夫[だいじょうぶ] です",
+"持[も]って いる ので 大丈夫[だいじょうぶ] です ありがとう",
+"ありがとう 持[も]って いる ので 大丈夫[だいじょうぶ]",
+"持[も]って いる ので 大丈夫[だいじょうぶ] ありがとう",
+"ありがとう ございます 大丈夫[だいじょうぶ] です 持[も]って いる ので",
+"ありがとう 大丈夫[だいじょうぶ] です 持[も]って いる ので",
+"大丈夫[だいじょうぶ] です 持[も]って いる ので ありがとう ございます"
+],
+"zh": "謝謝，我有帶，所以不用了。"
 },
 "ja ありがとう ございます 朝[あさ] は 混[こ]みます か": {
 "g": {
@@ -50520,6 +55096,44 @@
 "ありがとう 朝[あさ] は 混[こ]みます か"
 ],
 "zh": "謝謝。早上人多嗎？"
+},
+"ja ありがとう ございます 空港[くうこう] で 食[た]べる ので 大丈夫[だいじょうぶ] です": {
+"g": {
+"ありがとう ございます 大丈夫[だいじょうぶ] です 空港[くうこう] で 食[た]べる ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"大丈夫[だいじょうぶ] です ありがとう ございます 空港[くうこう] で 食[た]べる ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"大丈夫[だいじょうぶ] です 空港[くうこう] で 食[た]べる ので ありがとう ございます": {
+"gpt": 1,
+"sonnet": 1
+},
+"空港[くうこう] で 食[た]べる ので 大丈夫[だいじょうぶ] です ありがとう ございます": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"空港[くうこう] で 食[た]べる ので 大丈夫[だいじょうぶ] です ありがとう ございます",
+"ありがとう ございます 大丈夫[だいじょうぶ] です 空港[くうこう] で 食[た]べる ので",
+"大丈夫[だいじょうぶ] です 空港[くうこう] で 食[た]べる ので ありがとう ございます",
+"大丈夫[だいじょうぶ] です ありがとう ございます 空港[くうこう] で 食[た]べる ので"
+],
+"x": [
+"ロビー",
+"電車[でんしゃ]",
+"飛行機[ひこうき]",
+"見[み]る"
+]
+},
+"ok": [
+"空港 で 食べる ので 大丈夫 です ありがとう ございます"
+],
+"zh": "謝謝您，我們到機場再吃，就不用麻煩了。"
 },
 "ja ありがとう ございます 行[い]って みます": {
 "g": {
@@ -50732,6 +55346,12 @@
 "zh": "好啊，加個好友吧。"
 },
 "ja いい です ね 佐藤[さとう]さん は どう 思[おも]います か": {
+"g": {
+"いい です ね どう 思[おも]います か 佐藤[さとう]さん は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "いい です ね どう 思[おも]います か 佐藤[さとう]さん は"
@@ -52117,6 +56737,21 @@
 "ok": [],
 "zh": "不是，我自己吃。"
 },
+"ja いえ 自分用[じぶんよう] なんです": {
+"made": {
+"alt": [],
+"x": [
+"友達[ともだち]",
+"割引[わりびき]",
+"貸切[かしきり]",
+"売[う]り切[き]れ"
+]
+},
+"ok": [
+"いえ 自分用[じぶんよう]"
+],
+"zh": "不是，是買給自己吃的。"
+},
 "ja いえ 見[み]て いません": {
 "made": {
 "alt": [],
@@ -52287,6 +56922,21 @@
 ],
 "zh": "他說草莓蛋糕已經賣完了。"
 },
+"ja いつ ごろ 動[うご]きそう です か": {
+"made": {
+"alt": [],
+"x": [
+"どこ",
+"どの",
+"どう",
+"何番線[なんばんせん]"
+]
+},
+"ok": [
+"いつ 動[うご]きそう です か"
+],
+"zh": "大概什麼時候會恢復行駛呢？"
+},
 "ja いつ なら 空[あ]いて います か": {
 "made": {
 "alt": [],
@@ -52431,6 +57081,57 @@
 "おいしい"
 ],
 "zh": "好吃"
+},
+"ja おいしい です ピリッ と してて 好[す]き な 味[あじ] です": {
+"g": {
+"おいしい です 好[す]き な 味[あじ] です ピリッ と してて": {
+"gpt": 1,
+"sonnet": 1
+},
+"ピリッ と してて おいしい です 好[す]き な 味[あじ] です": {
+"gpt": 2,
+"sonnet": 2
+},
+"ピリッ と してて 好[す]き な 味[あじ] です おいしい です": {
+"gpt": 2,
+"sonnet": 2
+},
+"好[す]き な 味[あじ] です おいしい です ピリッ と してて": {
+"gpt": 1,
+"sonnet": 1
+},
+"好[す]き な 味[あじ] です ピリッ と してて おいしい です": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"ピリッ と してて 好[す]き な 味[あじ] です おいしい です",
+"ピリッ と してて おいしい です 好[す]き な 味[あじ] です",
+"好[す]き な 味[あじ] です ピリッ と してて おいしい です",
+"おいしい です 好[す]き な 味[あじ] です ピリッ と してて",
+"好[す]き な 味[あじ] です おいしい です ピリッ と してて"
+],
+"x": [
+"おいしそう",
+"匂[にお]い",
+"眺[なが]め",
+"気持[きも]ち"
+]
+},
+"ok": [
+"おいしい ピリッ と してて 好[す]き な 味[あじ] です",
+"おいしい です ピリッ と してて 好[す]き な 味[あじ]",
+"ピリッ と してて おいしい です 好[す]き な 味[あじ] です",
+"ピリッ と してて おいしい 好[す]き な 味[あじ] です",
+"ピリッ と してて おいしい です 好[す]き な 味[あじ]",
+"ピリッ と してて 好[す]き な 味[あじ] です おいしい です",
+"ピリッ と してて 好[す]き な 味[あじ] です おいしい",
+"好[す]き な 味[あじ] です ピリッ と してて おいしい です",
+"好[す]き な 味[あじ] です ピリッ と してて おいしい"
+],
+"zh": "好好吃！微微帶辣，是我喜歡的味道。"
 },
 "ja おいしかった です": {
 "made": {
@@ -52757,6 +57458,12 @@
 "zh": "你放假都做些什麼？"
 },
 "ja お休[やす]み の 日[ひ] は 何[なに] を して います か": {
+"g": {
+"何[なに] を して います か お休[やす]み の 日[ひ] は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "何[なに] を して います か お休[やす]み の 日[ひ] は"
@@ -53275,6 +57982,12 @@
 "zh": "在您忙的時候"
 },
 "ja お忙[いそが]しい ところ すみません": {
+"g": {
+"すみません お忙[いそが]しい ところ": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "すみません お忙[いそが]しい ところ"
@@ -53547,6 +58260,12 @@
 "zh": "辛苦了"
 },
 "ja お疲[つか]れ様[さま] です お先[さき] に 失礼[しつれい] します": {
+"g": {
+"お先[さき] に 失礼[しつれい] します お疲[つか]れ様[さま] です": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "お先[さき] に 失礼[しつれい] します お疲[つか]れ様[さま] です"
@@ -53737,6 +58456,12 @@
 "zh": "茶"
 },
 "ja お茶[ちゃ] いかが です か": {
+"g": {
+"いかが です か お茶[ちゃ]": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "いかが です か お茶[ちゃ]"
@@ -54068,6 +58793,12 @@
 "zh": "我不喝酒。"
 },
 "ja お酒[さけ] は 飲[の]めません": {
+"g": {
+"飲[の]めません お酒[さけ] は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "飲[の]めません お酒[さけ] は"
@@ -55281,6 +60012,56 @@
 "ここ 押[お]す と 痛[いた]い"
 ],
 "zh": "按這裡會痛。"
+},
+"ja こちら に 引[ひ]っ越[こ]して きた の は 何[なに] か きっかけ が あったんです か": {
+"g": {
+"きっかけ が 何[なに] か あったんです か こちら に 引[ひ]っ越[こ]して きた の は": {
+"gpt": 1,
+"sonnet": 1
+},
+"こちら に 引[ひ]っ越[こ]して きた の は きっかけ が あったんです か 何[なに] か": {
+"gpt": 1,
+"sonnet": 1
+},
+"こちら に 引[ひ]っ越[こ]して きた の は きっかけ が 何[なに] か あったんです か": {
+"gpt": 2,
+"sonnet": 2
+},
+"何[なに] か きっかけ が あったんです か こちら に 引[ひ]っ越[こ]して きた の は": {
+"gpt": 1,
+"sonnet": 1
+},
+"何[なに] か こちら に 引[ひ]っ越[こ]して きた の は きっかけ が あったんです か": {
+"gpt": 1,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"こちら に 引[ひ]っ越[こ]して きた の は きっかけ が 何[なに] か あったんです か",
+"何[なに] か こちら に 引[ひ]っ越[こ]して きた の は きっかけ が あったんです か",
+"何[なに] か きっかけ が あったんです か こちら に 引[ひ]っ越[こ]して きた の は",
+"きっかけ が 何[なに] か あったんです か こちら に 引[ひ]っ越[こ]して きた の は",
+"こちら に 引[ひ]っ越[こ]して きた の は きっかけ が あったんです か 何[なに] か"
+],
+"x": [
+"始[はじ]めたんです",
+"選[えら]んだんです",
+"行[い]きました",
+"してるんです"
+]
+},
+"ok": [
+"何[なに] か きっかけ が あったんです か こちら に 引[ひ]っ越[こ]して きた の は",
+"こちら に 引[ひ]っ越[こ]して きた の は 何[なに] か きっかけ あったんです か",
+"こちら に 引[ひ]っ越[こ]して きた の 何[なに] か きっかけ が あったんです か",
+"こちら に 引[ひ]っ越[こ]して きた の 何[なに] か きっかけ あったんです か",
+"こちら に 引[ひ]っ越[こ]して きた の は きっかけ が 何[なに] か あったんです か",
+"こちら に 引[ひ]っ越[こ]して きた きっかけ は 何[なに] か あったんです か",
+"こちら に 引[ひ]っ越[こ]して きた きっかけ が 何[なに] か あったんです か",
+"何[なに] か こちら に 引[ひ]っ越[こ]して きた きっかけ が あったんです か"
+],
+"zh": "你搬來這裡，是有什麼契機嗎？"
 },
 "ja こっち に します": {
 "made": {
@@ -60171,6 +64952,77 @@
 ],
 "zh": "不好意思，有 Wi-Fi 嗎？"
 },
+"ja すみません あと 一[ひと]つ まだ 来[き]て いないんです が": {
+"g": {
+"あと すみません まだ 一[ひと]つ 来[き]て いないんです が": {
+"gpt": 1,
+"sonnet": 1
+},
+"あと すみません 一[ひと]つ まだ 来[き]て いないんです が": {
+"gpt": 1,
+"sonnet": 1
+},
+"すみません あと まだ 一[ひと]つ 来[き]て いないんです が": {
+"gpt": 1,
+"sonnet": 1
+},
+"すみません あと 一[ひと]つ が まだ 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません が あと まだ 一[ひと]つ 来[き]て いないんです": {
+"gpt": 1,
+"sonnet": 1
+},
+"すみません が あと 一[ひと]つ まだ 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません が まだ あと 一[ひと]つ 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません まだ あと 一[ひと]つ が 来[き]て いないんです": {
+"gpt": 1,
+"sonnet": 1
+},
+"すみません まだ あと 一[ひと]つ 来[き]て いないんです が": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません まだ あと 一[ひと]つ 来[き]て いないんです が",
+"すみません あと まだ 一[ひと]つ 来[き]て いないんです が",
+"すみません が あと 一[ひと]つ まだ 来[き]て いないんです",
+"すみません が まだ あと 一[ひと]つ 来[き]て いないんです",
+"すみません が あと まだ 一[ひと]つ 来[き]て いないんです",
+"すみません あと 一[ひと]つ が まだ 来[き]て いないんです",
+"すみません まだ あと 一[ひと]つ が 来[き]て いないんです",
+"あと すみません 一[ひと]つ まだ 来[き]て いないんです が",
+"あと すみません まだ 一[ひと]つ 来[き]て いないんです が"
+],
+"x": [
+"二[ふた]つ",
+"いるんです",
+"冷[つめ]たいんです",
+"違[ちが]うんです"
+]
+},
+"ok": [
+"すみません あと 一つ まだ 来て いないんです",
+"すみません まだ あと 一つ 来て いないんです が",
+"すみません まだ あと 一つ 来て いないんです",
+"すみません 一つ まだ 来て いないんです が",
+"すみません 一つ まだ 来て いないんです",
+"すみません まだ 一つ 来て いないんです が",
+"すみません まだ 一つ 来て いないんです",
+"すみません あと 一つ 来て いないんです が",
+"すみません あと 一つ 来て いないんです"
+],
+"zh": "不好意思，還有一道沒來。"
+},
 "ja すみません あれ 何[なん] です か": {
 "g": {
 "あれ すみません 何[なん] です か": {
@@ -60232,6 +65084,65 @@
 ],
 "zh": "不好意思，有烏龍麵嗎？"
 },
+"ja すみません おなか が 痛[いた]い ので 明日[あした] に しても いい です か": {
+"g": {
+"おなか が 痛[いた]い ので すみません 明日[あした] に しても いい です か": {
+"gpt": 1,
+"sonnet": 1
+},
+"おなか が 痛[いた]い ので 明日[あした] に しても いい です か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"おなか 痛[いた]い ので すみません が 明日[あした] に しても いい です か": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません が おなか 痛[いた]い ので 明日[あした] に しても いい です か": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません が 明日[あした] に しても いい です か おなか 痛[いた]い ので": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません 明日[あした] に しても いい です か おなか が 痛[いた]い ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"明日[あした] に しても いい です か おなか が 痛[いた]い ので すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"明日[あした] に しても いい です か すみません おなか が 痛[いた]い ので": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"おなか が 痛[いた]い ので 明日[あした] に しても いい です か すみません",
+"おなか が 痛[いた]い ので すみません 明日[あした] に しても いい です か",
+"すみません 明日[あした] に しても いい です か おなか が 痛[いた]い ので",
+"明日[あした] に しても いい です か おなか が 痛[いた]い ので すみません",
+"明日[あした] に しても いい です か すみません おなか が 痛[いた]い ので",
+"すみません が おなか 痛[いた]い ので 明日[あした] に しても いい です か",
+"おなか 痛[いた]い ので すみません が 明日[あした] に しても いい です か",
+"すみません が 明日[あした] に しても いい です か おなか 痛[いた]い ので"
+],
+"x": [
+"熱[ねつ]",
+"終[お]わらない",
+"かけ直[なお]しても",
+"来[こ]ない"
+]
+},
+"ok": [
+"おなか が 痛い ので 明日 に しても いい です か すみません",
+"すみません 明日 に しても いい です か おなか が 痛い ので"
+],
+"zh": "不好意思，我肚子痛，可以改成明天嗎？"
+},
 "ja すみません お会計[かいけい] を お願[ねが]いします": {
 "g": {
 "お会計[かいけい] を お願[ねが]いします すみません": {
@@ -60261,6 +65172,20 @@
 "zh": "不好意思，麻煩結帳。"
 },
 "ja すみません お名前[なまえ] を 聞[き]いて も いい です か": {
+"g": {
+"お名前[なまえ] を 聞[き]いて も いい です か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません いい です か お名前[なまえ] を 聞[き]いて も": {
+"gpt": 1,
+"sonnet": 1
+},
+"すみません 聞[き]いて も いい です か お名前[なまえ] を": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "すみません 聞[き]いて も いい です か お名前[なまえ] を",
@@ -60408,6 +65333,24 @@
 "zh": "不好意思，酒我有點不行…。"
 },
 "ja すみません お酒[さけ] は 飲[の]めません": {
+"g": {
+"お酒[さけ] は すみません 飲[の]めません": {
+"gpt": 1,
+"sonnet": 1
+},
+"お酒[さけ] は 飲[の]めません すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません 飲[の]めません お酒[さけ] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"飲[の]めません お酒[さけ] は すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "お酒[さけ] は 飲[の]めません すみません",
@@ -60451,6 +65394,53 @@
 "すみません お釣り 出て きません"
 ],
 "zh": "不好意思，找的錢沒有出來。"
+},
+"ja すみません お風呂[ふろ] に 入[はい]りたい ので 早[はや]め に 見[み]て もらえます か": {
+"g": {
+"お風呂[ふろ] に 入[はい]りたい ので すみません 早[はや]め に 見[み]て もらえます か": {
+"gpt": 2,
+"sonnet": 1
+},
+"お風呂[ふろ] に 入[はい]りたい ので 早[はや]め に 見[み]て もらえます か すみません": {
+"gpt": 2,
+"sonnet": 1
+},
+"すみません 早[はや]め に 見[み]て もらえます か お風呂[ふろ] に 入[はい]りたい ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"早[はや]め に 見[み]て もらえます か お風呂[ふろ] に 入[はい]りたい ので すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"早[はや]め に 見[み]て もらえます か すみません お風呂[ふろ] に 入[はい]りたい ので": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"すみません 早[はや]め に 見[み]て もらえます か お風呂[ふろ] に 入[はい]りたい ので",
+"お風呂[ふろ] に 入[はい]りたい ので すみません 早[はや]め に 見[み]て もらえます か",
+"お風呂[ふろ] に 入[はい]りたい ので 早[はや]め に 見[み]て もらえます か すみません",
+"早[はや]め に 見[み]て もらえます か すみません お風呂[ふろ] に 入[はい]りたい ので",
+"早[はや]め に 見[み]て もらえます か お風呂[ふろ] に 入[はい]りたい ので すみません"
+],
+"x": [
+"見[み]に",
+"持[も]って",
+"替[か]えて",
+"開[あ]けて"
+]
+},
+"ok": [
+"すみません お風呂 入りたい ので 早め に 見て もらえます か",
+"お風呂 に 入りたい ので すみません 早め に 見て もらえます か",
+"お風呂 入りたい ので すみません 早め に 見て もらえます か",
+"すみません 早め に 見て もらえます か お風呂 に 入りたい ので",
+"すみません 早め に 見て もらえます か お風呂 入りたい ので"
+],
+"zh": "不好意思，我想洗澡，可以早點幫我看一下嗎？"
 },
 "ja すみません ここ いい です か": {
 "g": {
@@ -60514,6 +65504,24 @@
 "zh": "不好意思，請寫在這裡。"
 },
 "ja すみません ここ に 書[か]いて もらえます か": {
+"g": {
+"ここ に すみません 書[か]いて もらえます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"ここ に 書[か]いて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません 書[か]いて もらえます か ここ に": {
+"gpt": 1,
+"sonnet": 1
+},
+"書[か]いて もらえます か ここ に すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "ここ に すみません 書[か]いて もらえます か",
@@ -60532,6 +65540,46 @@
 "すみません ここ 書いて もらえます か"
 ],
 "zh": "不好意思，可以幫我寫在這裡嗎？"
+},
+"ja すみません ここ に 置[お]いて もらえます か": {
+"g": {
+"ここ に すみません 置[お]いて もらえます か": {
+"gpt": 1,
+"sonnet": 0
+},
+"ここ に 置[お]いて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 1
+},
+"すみません 置[お]いて もらえます か ここ に": {
+"gpt": 1,
+"sonnet": 1
+},
+"置[お]いて もらえます か ここ に すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"すみません 置[お]いて もらえます か ここ に",
+"ここ に 置[お]いて もらえます か すみません",
+"ここ に すみません 置[お]いて もらえます か",
+"置[お]いて もらえます か ここ に すみません"
+],
+"x": [
+"温[あたた]めて",
+"取[と]って",
+"一膳[いちぜん]",
+"二膳[にぜん]"
+]
+},
+"ok": [
+"すみません ここ 置[お]いて もらえます か",
+"すみません ここ に 置[お]いて もらえます",
+"すみません ここ 置[お]いて もらえます"
+],
+"zh": "不好意思，可以幫我放這裡嗎？"
 },
 "ja すみません ここ 空[あ]いてます か": {
 "g": {
@@ -60563,6 +65611,75 @@
 },
 "ok": [],
 "zh": "不好意思，這裡有人坐嗎？"
+},
+"ja すみません この 機械[きかい] の 使[つか]い方[かた] が わからなくて": {
+"g": {
+"この 機械[きかい] の 使[つか]い方[かた] が わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"この 機械[きかい] の 使[つか]い方[かた] が わからなくて すみません"
+],
+"x": [
+"買[か]い方[かた]",
+"読[よ]み方[かた]",
+"意味[いみ]",
+"漢字[かんじ]"
+]
+},
+"ok": [
+"この 機械 の 使い方 が わからなくて すみません"
+],
+"zh": "不好意思，我不知道這台機器怎麼用……"
+},
+"ja すみません この 漢字[かんじ] の 読[よ]み方[かた] が わからなくて": {
+"g": {
+"この 漢字[かんじ] の 読[よ]み方[かた] が わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"この 漢字[かんじ] の 読[よ]み方[かた] が わからなくて すみません"
+],
+"x": [
+"意味[いみ]",
+"使[つか]い方[かた]",
+"買[か]い方[かた]",
+"言葉[ことば]"
+]
+},
+"ok": [
+"この 漢字 の 読み方 が わからなくて すみません"
+],
+"zh": "不好意思，我不知道這個漢字怎麼念……"
+},
+"ja すみません この 言葉[ことば] の 意味[いみ] が わからなくて": {
+"g": {
+"この 言葉[ことば] の 意味[いみ] が わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"この 言葉[ことば] の 意味[いみ] が わからなくて すみません"
+],
+"x": [
+"読[よ]み方[かた]",
+"使[つか]い方[かた]",
+"買[か]い方[かた]",
+"漢字[かんじ]"
+]
+},
+"ok": [
+"この 言葉 の 意味 が わからなくて すみません"
+],
+"zh": "不好意思，我不太懂這個詞的意思……"
 },
 "ja すみません この 近[ちか]く に トイレ は あります か": {
 "g": {
@@ -60862,6 +65979,45 @@
 ],
 "zh": "不好意思，這個跟我點的不一樣。"
 },
+"ja すみません ご飯[はん] が まだ 来[き]て いないんです が": {
+"g": {
+"すみません が ご飯[はん] が まだ 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません が まだ ご飯[はん] が 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません まだ ご飯[はん] が 来[き]て いないんです が": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません まだ ご飯[はん] が 来[き]て いないんです が",
+"すみません が ご飯[はん] が まだ 来[き]て いないんです",
+"すみません が まだ ご飯[はん] が 来[き]て いないんです"
+],
+"x": [
+"飲[の]み物[もの]",
+"デザート",
+"いるんです",
+"生[なま]なんです"
+]
+},
+"ok": [
+"すみません ご飯 が まだ 来て いないんです",
+"すみません ご飯 まだ 来て いないんです が",
+"すみません ご飯 まだ 来て いないんです",
+"すみません まだ ご飯 が 来て いないんです が",
+"すみません まだ ご飯 が 来て いないんです",
+"すみません まだ ご飯 来て いないんです が",
+"すみません まだ ご飯 来て いないんです"
+],
+"zh": "不好意思，白飯還沒來。"
+},
 "ja すみません それ は ちょっと": {
 "g": {
 "すみません ちょっと それ は": {
@@ -60958,6 +66114,24 @@
 "zh": "不好意思，請給我看那個。"
 },
 "ja すみません それ を 見[み]せて もらえます か": {
+"g": {
+"すみません 見[み]せて もらえます か それ を": {
+"gpt": 1,
+"sonnet": 1
+},
+"それ を すみません 見[み]せて もらえます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"それ を 見[み]せて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"見[み]せて もらえます か それ を すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "それ を すみません 見[み]せて もらえます か",
@@ -61012,6 +66186,24 @@
 "zh": "不好意思，可以打擾一下嗎？"
 },
 "ja すみません ちょっと 待[ま]って もらえます か": {
+"g": {
+"すみません 待[ま]って もらえます か ちょっと": {
+"gpt": 1,
+"sonnet": 1
+},
+"ちょっと すみません 待[ま]って もらえます か": {
+"gpt": 1,
+"sonnet": 0
+},
+"ちょっと 待[ま]って もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"待[ま]って もらえます か ちょっと すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "ちょっと すみません 待[ま]って もらえます か",
@@ -61093,6 +66285,138 @@
 "ちょっと 通して ください すみません"
 ],
 "zh": "不好意思，借我過一下。"
+},
+"ja すみません ちょっと 遅[おく]れそう です": {
+"g": {
+"ちょっと 遅[おく]れそう です すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"ちょっと 遅[おく]れそう です すみません"
+],
+"x": [
+"遅[おく]れます",
+"来[こ]ない",
+"動[うご]けない",
+"切[き]れそうです"
+]
+},
+"ok": [
+"ちょっと 遅れそう です すみません"
+],
+"zh": "不好意思，我可能會晚一點到。"
+},
+"ja すみません できれば テーブル席[せき] が いい ん ですが": {
+"g": {
+"すみません テーブル席[せき] が いい ん ですが できれば": {
+"gpt": 1,
+"sonnet": 1
+},
+"できれば すみません テーブル席[せき] が いい ん ですが": {
+"gpt": 1,
+"sonnet": 0
+},
+"できれば テーブル席[せき] が いい ん ですが すみません": {
+"gpt": 2,
+"sonnet": 1
+},
+"テーブル席[せき] が いい ん ですが できれば すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"すみません テーブル席[せき] が いい ん ですが できれば",
+"できれば すみません テーブル席[せき] が いい ん ですが",
+"できれば テーブル席[せき] が いい ん ですが すみません",
+"テーブル席[せき] が いい ん ですが できれば すみません"
+],
+"x": [
+"カウンター",
+"個室[こしつ]",
+"窓際[まどぎわ]",
+"奥[おく]"
+]
+},
+"ok": [],
+"zh": "不好意思，可以的話，我們想坐桌位。"
+},
+"ja すみません なんて 答[こた]えたら いい か ちょっと わからなくて": {
+"g": {
+"すみません ちょっと なんて 答[こた]えたら いい か わからなくて": {
+"gpt": 2,
+"sonnet": 2
+},
+"ちょっと なんて 答[こた]えたら いい か わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"なんて 答[こた]えたら いい か ちょっと わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません ちょっと なんて 答[こた]えたら いい か わからなくて",
+"なんて 答[こた]えたら いい か ちょっと わからなくて すみません",
+"ちょっと なんて 答[こた]えたら いい か わからなくて すみません"
+],
+"x": [
+"できます",
+"もらえます",
+"いただけます",
+"もらえません"
+]
+},
+"ok": [
+"すみません ちょっと なんて 答えたら いい か わからなくて",
+"なんて 答えたら いい か ちょっと わからなくて すみません",
+"ちょっと なんて 答えたら いい か わからなくて すみません"
+],
+"zh": "不好意思，我有點不知道該怎麼回答……"
+},
+"ja すみません ひらがな で 書[か]いて もらえます か": {
+"g": {
+"すみません 書[か]いて もらえます か ひらがな で": {
+"gpt": 1,
+"sonnet": 1
+},
+"ひらがな で 書[か]いて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 1
+},
+"書[か]いて もらえます か すみません ひらがな で": {
+"gpt": 1,
+"sonnet": 0
+},
+"書[か]いて もらえます か ひらがな で すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"ひらがな で 書[か]いて もらえます か すみません",
+"すみません 書[か]いて もらえます か ひらがな で",
+"書[か]いて もらえます か ひらがな で すみません",
+"書[か]いて もらえます か すみません ひらがな で"
+],
+"x": [
+"漢字[かんじ]",
+"読[よ]んで",
+"指[ゆび]さして",
+"言[い]います"
+]
+},
+"ok": [
+"すみません ひらがな で 書[か]いて もらえます"
+],
+"zh": "不好意思，可以幫我用平假名寫嗎？"
 },
 "ja すみません まだ 新宿[しんじゅく] に います": {
 "g": {
@@ -61194,7 +66518,60 @@
 ],
 "zh": "不好意思，請再慢慢說一次。"
 },
+"ja すみません もう 一度[いちど] ゆっくり 言[い]って もらえます か": {
+"g": {
+"すみません ゆっくり もう 一度[いちど] 言[い]って もらえます か": {
+"gpt": 2,
+"sonnet": 2
+},
+"もう 一度[いちど] ゆっくり 言[い]って もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"ゆっくり もう 一度[いちど] 言[い]って もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません ゆっくり もう 一度[いちど] 言[い]って もらえます か",
+"もう 一度[いちど] ゆっくり 言[い]って もらえます か すみません",
+"ゆっくり もう 一度[いちど] 言[い]って もらえます か すみません"
+],
+"x": [
+"書[か]いて",
+"歩[ある]いて",
+"待[ま]って",
+"答[こた]えたら"
+]
+},
+"ok": [
+"すみません ゆっくり もう 一度 言って もらえます か",
+"すみません もう 一度 ゆっくり 言って もらえます",
+"すみません ゆっくり もう 一度 言って もらえます"
+],
+"zh": "不好意思，可以再慢慢說一次嗎？"
+},
 "ja すみません もう 一度[いちど] 教[おし]えて もらえます か": {
+"g": {
+"すみません 教[おし]えて もらえます か もう 一度[いちど]": {
+"gpt": 1,
+"sonnet": 1
+},
+"もう 一度[いちど] すみません 教[おし]えて もらえます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"もう 一度[いちど] 教[おし]えて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"教[おし]えて もらえます か もう 一度[いちど] すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "もう 一度[いちど] すみません 教[おし]えて もらえます か",
@@ -61212,7 +66589,48 @@
 "ok": [],
 "zh": "不好意思，可以再告訴我一次嗎？"
 },
+"ja すみません もう 一度[いちど] 見[み]せて もらえます か": {
+"g": {
+"もう 一度[いちど] 見[み]せて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"もう 一度[いちど] 見[み]せて もらえます か すみません"
+],
+"x": [
+"言[い]って",
+"歩[ある]いて",
+"待[ま]って",
+"答[こた]えたら"
+]
+},
+"ok": [
+"すみません もう 一度 見せて もらえます"
+],
+"zh": "不好意思，可以再給我看一次嗎？"
+},
 "ja すみません もう 一度[いちど] 言[い]って もらえます か": {
+"g": {
+"すみません 言[い]って もらえます か もう 一度[いちど]": {
+"gpt": 1,
+"sonnet": 1
+},
+"もう 一度[いちど] すみません 言[い]って もらえます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"もう 一度[いちど] 言[い]って もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"言[い]って もらえます か もう 一度[いちど] すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "すみません 言[い]って もらえます か もう 一度[いちど]",
@@ -61269,6 +66687,29 @@
 "もう 少[すこ]し ゆっくり お願[ねが]いします すみません"
 ],
 "zh": "不好意思，請再慢一點。"
+},
+"ja すみません もう 少[すこ]し 長[なが]く いられます か": {
+"g": {
+"もう 少[すこ]し 長[なが]く いられます か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"もう 少[すこ]し 長[なが]く いられます か すみません"
+],
+"x": [
+"待[ま]ちます",
+"入[はい]れます",
+"かかります",
+"来[き]ます"
+]
+},
+"ok": [
+"すみません もう 少し いられます か"
+],
+"zh": "不好意思，可以再多坐一會兒嗎？"
 },
 "ja すみません もうちょっと 待[ま]って もらえます か": {
 "g": {
@@ -61435,6 +66876,39 @@
 ],
 "zh": "不好意思，我聽不懂。"
 },
+"ja すみません カード しか 持[も]って いない んですが どう したら いい です か": {
+"g": {
+"すみません どう したら いい です か カード しか 持[も]って いない んですが": {
+"gpt": 1,
+"sonnet": 1
+},
+"カード しか 持[も]って いない んですが すみません どう したら いい です か": {
+"gpt": 2,
+"sonnet": 1
+},
+"カード しか 持[も]って いない んですが どう したら いい です か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"カード しか 持[も]って いない んですが すみません どう したら いい です か",
+"カード しか 持[も]って いない んですが どう したら いい です か すみません",
+"すみません どう したら いい です か カード しか 持[も]って いない んですが"
+],
+"x": [
+"現金[げんきん]",
+"払[はら]います",
+"使[つか]うと",
+"いくら"
+]
+},
+"ok": [
+"すみません どう したら いい です か カード しか 持[も]って いない んですが"
+],
+"zh": "不好意思，我只帶了卡，請問該怎麼辦？"
+},
 "ja すみません カード しか 持[も]って いません": {
 "g": {
 "カード しか 持[も]って いません すみません": {
@@ -61484,6 +66958,45 @@
 ],
 "zh": "不好意思，便利商店在哪裡？"
 },
+"ja すみません サラダ が まだ 来[き]て いないんです が": {
+"g": {
+"すみません が まだ サラダ が 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません が サラダ が まだ 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません まだ サラダ が 来[き]て いないんです が": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません まだ サラダ が 来[き]て いないんです が",
+"すみません が サラダ が まだ 来[き]て いないんです",
+"すみません が まだ サラダ が 来[き]て いないんです"
+],
+"x": [
+"ご飯[はん]",
+"デザート",
+"いるんです",
+"違[ちが]うんです"
+]
+},
+"ok": [
+"すみません サラダ が まだ 来て いないんです",
+"すみません サラダ まだ 来て いないんです が",
+"すみません サラダ まだ 来て いないんです",
+"すみません まだ サラダ が 来て いないんです が",
+"すみません まだ サラダ が 来て いないんです",
+"すみません まだ サラダ 来て いないんです が",
+"すみません まだ サラダ 来て いないんです"
+],
+"zh": "不好意思，沙拉還沒來。"
+},
 "ja すみません チキンカレー を 頼[たの]んだんです が": {
 "g": {
 "チキンカレー を 頼[たの]んだんです が すみません": {
@@ -61508,6 +67021,45 @@
 "すみません チキンカレー 頼[たの]んだんです"
 ],
 "zh": "不好意思，我點的是雞肉咖哩。"
+},
+"ja すみません デザート が まだ 来[き]て いないんです が": {
+"g": {
+"すみません が まだ デザート が 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません が デザート が まだ 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません まだ デザート が 来[き]て いないんです が": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません まだ デザート が 来[き]て いないんです が",
+"すみません が デザート が まだ 来[き]て いないんです",
+"すみません が まだ デザート が 来[き]て いないんです"
+],
+"x": [
+"サラダ",
+"飲[の]み物[もの]",
+"いるんです",
+"冷[つめ]たいんです"
+]
+},
+"ok": [
+"すみません デザート が まだ 来て いないんです",
+"すみません デザート まだ 来て いないんです が",
+"すみません デザート まだ 来て いないんです",
+"すみません まだ デザート が 来て いないんです が",
+"すみません まだ デザート が 来て いないんです",
+"すみません まだ デザート 来て いないんです が",
+"すみません まだ デザート 来て いないんです"
+],
+"zh": "不好意思，甜點還沒來。"
 },
 "ja すみません トイレ は どこ です か": {
 "g": {
@@ -61536,6 +67088,78 @@
 "すみません トイレ どこ です か"
 ],
 "zh": "不好意思，廁所在哪裡？"
+},
+"ja すみません トランク を 開[あ]けて もらえます か": {
+"g": {
+"トランク を 開[あ]けて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"トランク を 開[あ]けて もらえます か すみません"
+],
+"x": [
+"エアコン",
+"止[と]めて",
+"降[お]ろして",
+"曲[ま]がって"
+]
+},
+"ok": [
+"すみません トランク 開[あ]けて もらえます か"
+],
+"zh": "不好意思，可以幫我開一下後車廂嗎？"
+},
+"ja すみません バス が 来[こ]ない ので タクシー で 行[い]きます": {
+"g": {
+"すみません が バス 来[こ]ない ので タクシー で 行[い]きます": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません タクシー で 行[い]きます バス が 来[こ]ない ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"タクシー で 行[い]きます すみません バス が 来[こ]ない ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"タクシー で 行[い]きます バス が 来[こ]ない ので すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"バス が 来[こ]ない ので すみません タクシー で 行[い]きます": {
+"gpt": 1,
+"sonnet": 1
+},
+"バス が 来[こ]ない ので タクシー で 行[い]きます すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"バス が 来[こ]ない ので タクシー で 行[い]きます すみません",
+"バス が 来[こ]ない ので すみません タクシー で 行[い]きます",
+"すみません タクシー で 行[い]きます バス が 来[こ]ない ので",
+"タクシー で 行[い]きます バス が 来[こ]ない ので すみません",
+"タクシー で 行[い]きます すみません バス が 来[こ]ない ので",
+"すみません が バス 来[こ]ない ので タクシー で 行[い]きます"
+],
+"x": [
+"電車[でんしゃ]",
+"終[お]わらない",
+"休[やす]みます",
+"います"
+]
+},
+"ok": [
+"バス が 来ない ので タクシー で 行きます すみません",
+"すみません タクシー で 行きます バス が 来ない ので"
+],
+"zh": "不好意思，公車一直不來，我坐計程車去。"
 },
 "ja すみません バス停[てい] は どこ です か": {
 "g": {
@@ -61611,6 +67235,31 @@
 ],
 "zh": "不好意思，在飯店。"
 },
+"ja すみません ホテル に 忘[わす]れて きて しまいました": {
+"g": {
+"ホテル に 忘[わす]れて きて しまいました すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"ホテル に 忘[わす]れて きて しまいました すみません"
+],
+"x": [
+"落[お]として",
+"落[お]としました",
+"間違[まちが]えました",
+"切符[きっぷ]"
+]
+},
+"ok": [
+"すみません ホテル に 忘れて しまいました",
+"ホテル に 忘れて きて しまいました すみません",
+"ホテル に 忘れて しまいました すみません"
+],
+"zh": "不好意思，我把護照忘在飯店了。"
+},
 "ja すみません ホテル に 置[お]いて きました": {
 "g": {
 "ホテル に 置[お]いて きました すみません": {
@@ -61633,6 +67282,75 @@
 "ホテル に 置いて きました すみません"
 ],
 "zh": "不好意思，我放在飯店了。"
+},
+"ja すみません マスク が ないんです が いただけます か": {
+"g": {
+"マスク が ないんです が いただけます か すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"マスク が ないんです が すみません いただけます か": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"マスク が ないんです が すみません いただけます か",
+"マスク が ないんです が いただけます か すみません"
+],
+"x": [
+"いません",
+"体温計[たいおんけい]",
+"診察券[しんさつけん]",
+"保険証[ほけんしょう]"
+]
+},
+"ok": [
+"すみません マスク ないんです が いただけます か",
+"すみません マスク が ないんです いただけます か",
+"すみません マスク ないんです いただけます か",
+"すみません ないんです が マスク いただけます か",
+"マスク が ないんです が すみません いただけます か",
+"マスク ないんです が すみません いただけます か",
+"すみません マスク いただけます か ないんです が"
+],
+"zh": "不好意思，我沒有口罩，可以給我一個嗎？"
+},
+"ja すみません メール を 見[み]て もらえます か": {
+"g": {
+"すみません 見[み]て もらえます か メール を": {
+"gpt": 1,
+"sonnet": 1
+},
+"メール を すみません 見[み]て もらえます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"メール を 見[み]て もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"メール を すみません 見[み]て もらえます か",
+"メール を 見[み]て もらえます か すみません",
+"すみません 見[み]て もらえます か メール を"
+],
+"x": [
+"手紙[てがみ]",
+"荷物[にもつ]",
+"送[おく]って",
+"受[う]け取[と]って"
+]
+},
+"ok": [
+"すみません メール 見て もらえます か",
+"すみません メール を 見て もらえます",
+"すみません メール 見て もらえます"
+],
+"zh": "不好意思，可以幫我看一下電子郵件嗎？"
 },
 "ja すみません ラーメン お願[ねが]いします": {
 "g": {
@@ -61659,6 +67377,32 @@
 },
 "ok": [],
 "zh": "不好意思，拉麵，麻煩你。"
+},
+"ja すみません 一緒[いっしょ] に 来[き]て もらえません か": {
+"g": {
+"すみません 来[き]て もらえません か 一緒[いっしょ] に": {
+"gpt": 1,
+"sonnet": 1
+},
+"一緒[いっしょ] に 来[き]て もらえません か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません 来[き]て もらえません か 一緒[いっしょ] に",
+"一緒[いっしょ] に 来[き]て もらえません か すみません"
+],
+"x": [
+"待[ま]って",
+"呼[よ]んで",
+"止[と]めて",
+"電話[でんわ]して"
+]
+},
+"ok": [],
+"zh": "不好意思，可以陪我一起去嗎？"
 },
 "ja すみません 中国語[ちゅうごくご] の メニュー は あります か": {
 "g": {
@@ -62012,6 +67756,24 @@
 "zh": "不好意思，這次有點不方便…。"
 },
 "ja すみません 今日[きょう] は ちょっと": {
+"g": {
+"すみません ちょっと 今日[きょう] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"ちょっと 今日[きょう] は すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"今日[きょう] は すみません ちょっと": {
+"gpt": 1,
+"sonnet": 1
+},
+"今日[きょう] は ちょっと すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "すみません ちょっと 今日[きょう] は",
@@ -62032,6 +67794,193 @@
 "今日 ちょっと すみません"
 ],
 "zh": "不好意思，今天有點不方便……"
+},
+"ja すみません 仕事[しごと] が 終[お]わらない ので 先[さき] に 始[はじ]めて ください": {
+"g": {
+"すみません が 仕事[しごと] 終[お]わらない ので 先[さき] に 始[はじ]めて ください": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません が 先[さき] に 始[はじ]めて ください 仕事[しごと] 終[お]わらない ので": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません 先[さき] に 始[はじ]めて ください 仕事[しごと] が 終[お]わらない ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"仕事[しごと] が 終[お]わらない ので すみません 先[さき] に 始[はじ]めて ください": {
+"gpt": 2,
+"sonnet": 1
+},
+"仕事[しごと] が 終[お]わらない ので 先[さき] に 始[はじ]めて ください すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"仕事[しごと] 終[お]わらない ので すみません が 先[さき] に 始[はじ]めて ください": {
+"gpt": 1,
+"sonnet": 0
+},
+"先[さき] に 始[はじ]めて ください すみません 仕事[しごと] が 終[お]わらない ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"先[さき] に 始[はじ]めて ください 仕事[しごと] が 終[お]わらない ので すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"仕事[しごと] が 終[お]わらない ので 先[さき] に 始[はじ]めて ください すみません",
+"仕事[しごと] が 終[お]わらない ので すみません 先[さき] に 始[はじ]めて ください",
+"すみません 先[さき] に 始[はじ]めて ください 仕事[しごと] が 終[お]わらない ので",
+"先[さき] に 始[はじ]めて ください 仕事[しごと] が 終[お]わらない ので すみません",
+"先[さき] に 始[はじ]めて ください すみません 仕事[しごと] が 終[お]わらない ので",
+"すみません が 仕事[しごと] 終[お]わらない ので 先[さき] に 始[はじ]めて ください",
+"仕事[しごと] 終[お]わらない ので すみません が 先[さき] に 始[はじ]めて ください",
+"すみません が 先[さき] に 始[はじ]めて ください 仕事[しごと] 終[お]わらない ので"
+],
+"x": [
+"来[こ]ない",
+"待[ま]って",
+"頼[たの]んで",
+"休[やす]みます"
+]
+},
+"ok": [
+"仕事 が 終わらない ので 先 に 始めて ください すみません",
+"すみません 先 に 始めて ください 仕事 が 終わらない ので"
+],
+"zh": "不好意思，我工作還沒做完，你們先開始吧。"
+},
+"ja すみません 仕事[しごと] で 少[すこ]し 遅[おく]れそう です": {
+"g": {
+"すみません 少[すこ]し 遅[おく]れそう です 仕事[しごと] で": {
+"gpt": 1,
+"sonnet": 1
+},
+"仕事[しごと] で すみません 少[すこ]し 遅[おく]れそう です": {
+"gpt": 1,
+"sonnet": 1
+},
+"仕事[しごと] で 少[すこ]し 遅[おく]れそう です すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"少[すこ]し 遅[おく]れそう です 仕事[しごと] で すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"仕事[しごと] で 少[すこ]し 遅[おく]れそう です すみません",
+"仕事[しごと] で すみません 少[すこ]し 遅[おく]れそう です",
+"すみません 少[すこ]し 遅[おく]れそう です 仕事[しごと] で",
+"少[すこ]し 遅[おく]れそう です 仕事[しごと] で すみません"
+],
+"x": [
+"電車[でんしゃ]",
+"バス",
+"熱[ねつ]",
+"遅[おく]れます"
+]
+},
+"ok": [
+"仕事 で 少し 遅れそう です すみません"
+],
+"zh": "不好意思，因為工作的關係，我可能會晚一點到。"
+},
+"ja すみません 会議[かいぎ] に 遅[おく]れそう です": {
+"g": {
+"会議[かいぎ] に 遅[おく]れそう です すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"会議[かいぎ] に 遅[おく]れそう です すみません"
+],
+"x": [
+"仕事[しごと]",
+"予約[よやく]",
+"遅[おく]れます",
+"来[こ]ない"
+]
+},
+"ok": [
+"会議 に 遅れそう です すみません"
+],
+"zh": "不好意思，我開會可能會遲到。"
+},
+"ja すみません 体温計[たいおんけい] は 持[も]って いません どう したら いいです か": {
+"g": {
+"すみません どう したら いいです か 体温計[たいおんけい] は 持[も]って いません": {
+"gpt": 2,
+"sonnet": 1
+},
+"体温計[たいおんけい] は 持[も]って いません すみません どう したら いいです か": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"体温計[たいおんけい] は 持[も]って いません すみません どう したら いいです か",
+"すみません どう したら いいです か 体温計[たいおんけい] は 持[も]って いません"
+],
+"x": [
+"います",
+"診察券[しんさつけん]",
+"保険証[ほけんしょう]",
+"マスク"
+]
+},
+"ok": [
+"すみません 体温計 持って いません どう したら いいです か",
+"すみません どう したら いいです か 体温計 は 持って いません",
+"すみません どう したら いいです か 体温計 持って いません",
+"体温計 は 持って いません すみません どう したら いいです か",
+"体温計 持って いません すみません どう したら いいです か"
+],
+"zh": "不好意思，我沒有體溫計，該怎麼辦呢？"
+},
+"ja すみません 使[つか]い方[かた] を 教[おし]えて もらえます か": {
+"g": {
+"すみません 教[おし]えて もらえます か 使[つか]い方[かた] を": {
+"gpt": 1,
+"sonnet": 1
+},
+"使[つか]い方[かた] を すみません 教[おし]えて もらえます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"使[つか]い方[かた] を 教[おし]えて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"使[つか]い方[かた] を すみません 教[おし]えて もらえます か",
+"使[つか]い方[かた] を 教[おし]えて もらえます か すみません",
+"すみません 教[おし]えて もらえます か 使[つか]い方[かた] を"
+],
+"x": [
+"場所[ばしょ]",
+"都合[つごう]",
+"直[なお]して",
+"受[う]け取[と]って"
+]
+},
+"ok": [
+"すみません 使い方 教えて もらえます か",
+"すみません 使い方 を 教えて もらえます",
+"すみません 使い方 教えて もらえます"
+],
+"zh": "不好意思，可以教我怎麼用嗎？"
 },
 "ja すみません 充電[じゅうでん] が 切[き]れそうです": {
 "g": {
@@ -62080,6 +68029,41 @@
 "充電器[じゅうでんき] 忘[わす]れました すみません"
 ],
 "zh": "不好意思，我忘了拿充電器。"
+},
+"ja すみません 入口[いりぐち] は こちら です よね": {
+"g": {
+"すみません こちら です よね 入口[いりぐち] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"すみません こちら は 入口[いりぐち] です よね": {
+"gpt": 2,
+"sonnet": 1
+},
+"すみません 入口[いりぐち] です よね こちら は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"すみません こちら は 入口[いりぐち] です よね",
+"すみません こちら です よね 入口[いりぐち] は",
+"すみません 入口[いりぐち] です よね こちら は"
+],
+"x": [
+"北口[きたぐち]",
+"乗[の]り場[ば]",
+"トイレ",
+"二階[にかい]"
+]
+},
+"ok": [
+"すみません 入口 こちら です よね",
+"すみません こちら は 入口 です よね",
+"すみません こちら 入口 です よね"
+],
+"zh": "不好意思，入口是這邊，對吧？"
 },
 "ja すみません 全部[ぜんぶ] で いくら です か": {
 "g": {
@@ -62181,6 +68165,29 @@
 ],
 "zh": "不好意思，我找不到出口。"
 },
+"ja すみません 出口[でぐち] が わからなくて": {
+"g": {
+"出口[でぐち] が わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"出口[でぐち] が わからなくて すみません"
+],
+"x": [
+"切符[きっぷ]",
+"機械[きかい]",
+"電話番号[でんわばんごう]",
+"お名前[なまえ]"
+]
+},
+"ok": [
+"出口 が わからなくて すみません"
+],
+"zh": "不好意思，我找不到出口……"
+},
 "ja すみません 分[わ]かりません": {
 "g": {
 "分[わ]かりません すみません": {
@@ -62204,6 +68211,29 @@
 ],
 "zh": "不好意思，我不知道。"
 },
+"ja すみません 切符[きっぷ] の 買[か]い方[かた] が わからなくて": {
+"g": {
+"切符[きっぷ] の 買[か]い方[かた] が わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"切符[きっぷ] の 買[か]い方[かた] が わからなくて すみません"
+],
+"x": [
+"使[つか]い方[かた]",
+"読[よ]み方[かた]",
+"意味[いみ]",
+"機械[きかい]"
+]
+},
+"ok": [
+"切符 の 買い方 が わからなくて すみません"
+],
+"zh": "不好意思，我不知道怎麼買車票……"
+},
 "ja すみません 切符[きっぷ] 落[お]としました よ": {
 "g": {
 "すみません 落[お]としました よ 切符[きっぷ]": {
@@ -62226,6 +68256,20 @@
 "zh": "不好意思，你車票掉了。"
 },
 "ja すみません 十分[じゅっぷん] ぐらい 遅[おく]れそう です": {
+"g": {
+"すみません 遅[おく]れそう です 十分[じゅっぷん] ぐらい": {
+"gpt": 1,
+"sonnet": 1
+},
+"十分[じゅっぷん] ぐらい 遅[おく]れそう です すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"遅[おく]れそう です 十分[じゅっぷん] ぐらい すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "十分[じゅっぷん] ぐらい 遅[おく]れそう です すみません",
@@ -62273,6 +68317,24 @@
 "zh": "不好意思，我不知道名字。"
 },
 "ja すみません 土曜日[どようび] は ちょっと": {
+"g": {
+"すみません ちょっと 土曜日[どようび] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"ちょっと 土曜日[どようび] は すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"土曜日[どようび] は すみません ちょっと": {
+"gpt": 1,
+"sonnet": 1
+},
+"土曜日[どようび] は ちょっと すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "すみません ちょっと 土曜日[どようび] は",
@@ -62319,6 +68381,102 @@
 ],
 "zh": "不好意思，我睡著，坐過頭了。"
 },
+"ja すみません 少[すこ]し でも だめ なんです": {
+"g": {
+"すみません だめ なんです 少[すこ]し でも": {
+"gpt": 1,
+"sonnet": 1
+},
+"だめ なんです 少[すこ]し でも すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"少[すこ]し でも だめ なんです すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"少[すこ]し でも だめ なんです すみません",
+"すみません だめ なんです 少[すこ]し でも",
+"だめ なんです 少[すこ]し でも すみません"
+],
+"x": [
+"食[た]べられます",
+"できます",
+"もらえます",
+"います"
+]
+},
+"ok": [
+"少し でも だめ なんです すみません"
+],
+"zh": "不好意思，連一點點都不行。"
+},
+"ja すみません 少[すこ]し 延長[えんちょう] できます か": {
+"g": {
+"すみません 延長[えんちょう] 少[すこ]し できます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"少[すこ]し 延長[えんちょう] できます か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"すみません 延長[えんちょう] 少[すこ]し できます か",
+"少[すこ]し 延長[えんちょう] できます か すみません"
+],
+"x": [
+"変更[へんこう]",
+"確認[かくにん]",
+"キャンセル",
+"予約[よやく]"
+]
+},
+"ok": [
+"すみません 延長 少し できます か"
+],
+"zh": "不好意思，用餐時間可以延長一點嗎？"
+},
+"ja すみません 少[すこ]し 遅[おく]れそうなんです が 大丈夫[だいじょうぶ]です か": {
+"g": {
+"すみません 大丈夫[だいじょうぶ]です か 少[すこ]し 遅[おく]れそうなんです が": {
+"gpt": 1,
+"sonnet": 1
+},
+"少[すこ]し 遅[おく]れそうなんです が すみません 大丈夫[だいじょうぶ]です か": {
+"gpt": 2,
+"sonnet": 1
+},
+"少[すこ]し 遅[おく]れそうなんです が 大丈夫[だいじょうぶ]です か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"少[すこ]し 遅[おく]れそうなんです が すみません 大丈夫[だいじょうぶ]です か",
+"少[すこ]し 遅[おく]れそうなんです が 大丈夫[だいじょうぶ]です か すみません",
+"すみません 大丈夫[だいじょうぶ]です か 少[すこ]し 遅[おく]れそうなんです が"
+],
+"x": [
+"痛[いた]いんです",
+"払[はら]いたいんです",
+"昨日[きのう]",
+"何時[なんじ]"
+]
+},
+"ok": [
+"すみません 少し 遅れそうなんです 大丈夫です か",
+"少し 遅れそうなんです が すみません 大丈夫です か",
+"すみません 大丈夫です か 少し 遅れそうなんです が"
+],
+"zh": "不好意思，我可能會晚一點到，可以嗎？"
+},
 "ja すみません 待[ま]ってて くれて ありがとう ございます": {
 "g": {
 "待[ま]ってて くれて ありがとう ございます すみません": {
@@ -62363,6 +68521,90 @@
 ],
 "zh": "不好意思，我忘了帶。"
 },
+"ja すみません 忘[わす]れ物[もの] を した ので 先[さき] に 行[い]って ください": {
+"g": {
+"すみません 先[さき] に 行[い]って ください 忘[わす]れ物[もの] を した ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"先[さき] に 行[い]って ください すみません 忘[わす]れ物[もの] を した ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"先[さき] に 行[い]って ください 忘[わす]れ物[もの] を した ので すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"忘[わす]れ物[もの] を した ので すみません 先[さき] に 行[い]って ください": {
+"gpt": 1,
+"sonnet": 1
+},
+"忘[わす]れ物[もの] を した ので 先[さき] に 行[い]って ください すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"忘[わす]れ物[もの] を した ので 先[さき] に 行[い]って ください すみません",
+"忘[わす]れ物[もの] を した ので すみません 先[さき] に 行[い]って ください",
+"すみません 先[さき] に 行[い]って ください 忘[わす]れ物[もの] を した ので",
+"先[さき] に 行[い]って ください 忘[わす]れ物[もの] を した ので すみません",
+"先[さき] に 行[い]って ください すみません 忘[わす]れ物[もの] を した ので"
+],
+"x": [
+"予約[よやく]",
+"充電[じゅうでん]",
+"待[ま]って",
+"始[はじ]めて"
+]
+},
+"ok": [
+"忘れ物 を した ので 先 に 行って ください すみません",
+"すみません 忘れ物 した ので 先 に 行って ください",
+"すみません 先 に 行って ください 忘れ物 を した ので"
+],
+"zh": "不好意思，我忘了東西，請你先去。"
+},
+"ja すみません 急[いそ]いでる ん です が すぐ できる もの は あります か": {
+"g": {
+"すぐ できる もの は あります か すみません 急[いそ]いでる ん です が": {
+"gpt": 1,
+"sonnet": 1
+},
+"すみません すぐ できる もの は あります か 急[いそ]いでる ん です が": {
+"gpt": 1,
+"sonnet": 1
+},
+"急[いそ]いでる ん です が すみません すぐ できる もの は あります か": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"すみません すぐ できる もの は あります か 急[いそ]いでる ん です が",
+"急[いそ]いでる ん です が すみません すぐ できる もの は あります か",
+"すぐ できる もの は あります か すみません 急[いそ]いでる ん です が"
+],
+"x": [
+"空[あ]いてる",
+"小[ちい]さい",
+"同[おな]じ",
+"席[せき]"
+]
+},
+"ok": [
+"すみません 急いでる ん です が すぐ できる もの あります か",
+"すみません 急いでる ん です すぐ できる もの は あります か",
+"すみません 急いでる ん です すぐ できる もの あります か",
+"すみません すぐ できる もの は あります か 急いでる ん です が",
+"すみません すぐ できる もの あります か 急いでる ん です が",
+"すみません すぐ できる もの は あります か 急いでる ん です",
+"すみません すぐ できる もの あります か 急いでる ん です"
+],
+"zh": "不好意思，我有點趕時間，有什麼可以馬上做好的嗎？"
+},
 "ja すみません 教[おし]えて ください": {
 "g": {
 "教[おし]えて ください すみません": {
@@ -62385,6 +68627,12 @@
 "zh": "不好意思，請教我。"
 },
 "ja すみません 教[おし]えて もらえます か": {
+"g": {
+"教[おし]えて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "教[おし]えて もらえます か すみません"
@@ -62398,6 +68646,41 @@
 },
 "ok": [],
 "zh": "不好意思，可以教我嗎？"
+},
+"ja すみません 日本語[にほんご] が あまり わからなくて": {
+"g": {
+"あまり 日本語[にほんご] が わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません あまり 日本語[にほんご] が わからなくて": {
+"gpt": 2,
+"sonnet": 2
+},
+"日本語[にほんご] が あまり わからなくて すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません あまり 日本語[にほんご] が わからなくて",
+"日本語[にほんご] が あまり わからなくて すみません",
+"あまり 日本語[にほんご] が わからなくて すみません"
+],
+"x": [
+"漢字[かんじ]",
+"読[よ]み方[かた]",
+"使[つか]い方[かた]",
+"電話番号[でんわばんごう]"
+]
+},
+"ok": [
+"すみません あまり 日本語 が わからなくて",
+"日本語 が あまり わからなくて すみません",
+"あまり 日本語 が わからなくて すみません"
+],
+"zh": "不好意思，我不太懂日文……"
 },
 "ja すみません 日本語[にほんご] が あまり わかりません": {
 "g": {
@@ -62432,6 +68715,75 @@
 "すみません 日本語 あまり わかりません"
 ],
 "zh": "不好意思，我不太懂日文。"
+},
+"ja すみません 明日[あした] の 朝[あさ] 起[お]こして もらえます か": {
+"g": {
+"すみません 起[お]こして もらえます か 明日[あした] の 朝[あさ]": {
+"gpt": 1,
+"sonnet": 1
+},
+"明日[あした] の 朝[あさ] すみません 起[お]こして もらえます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"明日[あした] の 朝[あさ] 起[お]こして もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"明日[あした] の 朝[あさ] すみません 起[お]こして もらえます か",
+"明日[あした] の 朝[あさ] 起[お]こして もらえます か すみません",
+"すみません 起[お]こして もらえます か 明日[あした] の 朝[あさ]"
+],
+"x": [
+"昨日[きのう]",
+"直[なお]して",
+"送[おく]って",
+"休[やす]む"
+]
+},
+"ok": [
+"すみません 明日 朝 起こして もらえます か",
+"すみません 明日 の 朝 起こして もらえます",
+"すみません 明日 朝 起こして もらえます"
+],
+"zh": "不好意思，明天早上可以叫我起床嗎？"
+},
+"ja すみません 曲[ま]がる の は どちら でした か": {
+"g": {
+"すみません どちら でした か 曲[ま]がる の は": {
+"gpt": 1,
+"sonnet": 1
+},
+"曲[ま]がる の は すみません どちら でした か": {
+"gpt": 1,
+"sonnet": 1
+},
+"曲[ま]がる の は どちら でした か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"曲[ま]がる の は すみません どちら でした か",
+"曲[ま]がる の は どちら でした か すみません",
+"すみません どちら でした か 曲[ま]がる の は"
+],
+"x": [
+"行[い]けば",
+"あります",
+"もらえます",
+"ございます"
+]
+},
+"ok": [
+"すみません 曲[ま]がる の は どちら でした",
+"すみません 曲[ま]がる の どちら でした か"
+],
+"zh": "不好意思，剛剛您說要往哪邊轉？"
 },
 "ja すみません 来週[らいしゅう] は ちょっと": {
 "g": {
@@ -62490,6 +68842,107 @@
 ],
 "zh": "不好意思，我要點餐。"
 },
+"ja すみません 熱[ねつ] が ある ので 今日[きょう] は 休[やす]みます": {
+"g": {
+"すみません が 今日[きょう] は 休[やす]みます 熱[ねつ] ある ので": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません が 今日[きょう] は 熱[ねつ] ある ので 休[やす]みます": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません が 熱[ねつ] ある ので 今日[きょう] は 休[やす]みます": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません 今日[きょう] は 休[やす]みます 熱[ねつ] が ある ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"すみません 今日[きょう] は 熱[ねつ] が ある ので 休[やす]みます": {
+"gpt": 2,
+"sonnet": 2
+},
+"今日[きょう] は すみません 休[やす]みます 熱[ねつ] が ある ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"今日[きょう] は すみません 熱[ねつ] が ある ので 休[やす]みます": {
+"gpt": 1,
+"sonnet": 1
+},
+"今日[きょう] は 休[やす]みます すみません 熱[ねつ] が ある ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"今日[きょう] は 休[やす]みます 熱[ねつ] が ある ので すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"今日[きょう] は 熱[ねつ] ある ので すみません が 休[やす]みます": {
+"gpt": 1,
+"sonnet": 0
+},
+"今日[きょう] は 熱[ねつ] が ある ので すみません 休[やす]みます": {
+"gpt": 1,
+"sonnet": 1
+},
+"今日[きょう] は 熱[ねつ] が ある ので 休[やす]みます すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"熱[ねつ] ある ので すみません が 今日[きょう] は 休[やす]みます": {
+"gpt": 1,
+"sonnet": 0
+},
+"熱[ねつ] が ある ので すみません 今日[きょう] は 休[やす]みます": {
+"gpt": 1,
+"sonnet": 1
+},
+"熱[ねつ] が ある ので 今日[きょう] は すみません 休[やす]みます": {
+"gpt": 1,
+"sonnet": 1
+},
+"熱[ねつ] が ある ので 今日[きょう] は 休[やす]みます すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"熱[ねつ] が ある ので 今日[きょう] は 休[やす]みます すみません",
+"熱[ねつ] が ある ので すみません 今日[きょう] は 休[やす]みます",
+"熱[ねつ] が ある ので 今日[きょう] は すみません 休[やす]みます",
+"すみません 今日[きょう] は 熱[ねつ] が ある ので 休[やす]みます",
+"今日[きょう] は 熱[ねつ] が ある ので 休[やす]みます すみません",
+"今日[きょう] は すみません 熱[ねつ] が ある ので 休[やす]みます",
+"今日[きょう] は 熱[ねつ] が ある ので すみません 休[やす]みます",
+"すみません 今日[きょう] は 休[やす]みます 熱[ねつ] が ある ので",
+"今日[きょう] は 休[やす]みます 熱[ねつ] が ある ので すみません",
+"今日[きょう] は 休[やす]みます すみません 熱[ねつ] が ある ので",
+"今日[きょう] は すみません 休[やす]みます 熱[ねつ] が ある ので",
+"すみません が 熱[ねつ] ある ので 今日[きょう] は 休[やす]みます",
+"すみません が 今日[きょう] は 熱[ねつ] ある ので 休[やす]みます",
+"熱[ねつ] ある ので すみません が 今日[きょう] は 休[やす]みます",
+"今日[きょう] は 熱[ねつ] ある ので すみません が 休[やす]みます",
+"すみません が 今日[きょう] は 休[やす]みます 熱[ねつ] ある ので"
+],
+"x": [
+"明日[あした]",
+"痛[いた]い",
+"行[い]きます",
+"遅[おく]れます"
+]
+},
+"ok": [
+"熱 が ある ので 今日 は 休みます すみません",
+"すみません 熱 が ある ので 今日 休みます",
+"すみません 今日 は 熱 が ある ので 休みます",
+"すみません 今日 は 休みます 熱 が ある ので"
+],
+"zh": "不好意思，我發燒了，今天要請假。"
+},
 "ja すみません 犬[いぬ] は ちょっと": {
 "g": {
 "すみません ちょっと 犬[いぬ] は": {
@@ -62528,6 +68981,59 @@
 ],
 "zh": "不好意思，狗我有點不太行…。"
 },
+"ja すみません 現金[げんきん] は あまり 持[も]って いません どう したら いいです か": {
+"g": {
+"あまり 現金[げんきん] は 持[も]って いません すみません どう したら いいです か": {
+"gpt": 2,
+"sonnet": 1
+},
+"すみません あまり 現金[げんきん] は 持[も]って いません どう したら いいです か": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません どう したら いいです か あまり 現金[げんきん] は 持[も]って いません": {
+"gpt": 2,
+"sonnet": 1
+},
+"すみません どう したら いいです か 現金[げんきん] は あまり 持[も]って いません": {
+"gpt": 2,
+"sonnet": 1
+},
+"現金[げんきん] は あまり 持[も]って いません すみません どう したら いいです か": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"すみません あまり 現金[げんきん] は 持[も]って いません どう したら いいです か",
+"現金[げんきん] は あまり 持[も]って いません すみません どう したら いいです か",
+"あまり 現金[げんきん] は 持[も]って いません すみません どう したら いいです か",
+"すみません どう したら いいです か 現金[げんきん] は あまり 持[も]って いません",
+"すみません どう したら いいです か あまり 現金[げんきん] は 持[も]って いません"
+],
+"x": [
+"います",
+"カード",
+"保険証[ほけんしょう]",
+"診察券[しんさつけん]"
+]
+},
+"ok": [
+"すみません 現金 あまり 持って いません どう したら いいです か",
+"すみません あまり 現金 は 持って いません どう したら いいです か",
+"すみません あまり 現金 持って いません どう したら いいです か",
+"すみません どう したら いいです か 現金 は あまり 持って いません",
+"すみません どう したら いいです か 現金 あまり 持って いません",
+"すみません どう したら いいです か あまり 現金 は 持って いません",
+"すみません どう したら いいです か あまり 現金 持って いません",
+"現金 は あまり 持って いません すみません どう したら いいです か",
+"現金 あまり 持って いません すみません どう したら いいです か",
+"あまり 現金 は 持って いません すみません どう したら いいです か",
+"あまり 現金 持って いません すみません どう したら いいです か"
+],
+"zh": "不好意思，我沒帶多少現金，該怎麼辦呢？"
+},
 "ja すみません 知[し]りませんでした": {
 "g": {
 "知[し]りませんでした すみません": {
@@ -62550,6 +69056,117 @@
 "知りませんでした すみません"
 ],
 "zh": "不好意思，我不知道。"
+},
+"ja すみません 私[わたし] の 分[ぶん] が まだ 来[き]て いないんです が": {
+"g": {
+"すみません が まだ 私[わたし] の 分[ぶん] が 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません が 私[わたし] の 分[ぶん] が まだ 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません まだ 私[わたし] の 分[ぶん] が 来[き]て いないんです が": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません まだ 私[わたし] の 分[ぶん] が 来[き]て いないんです が",
+"すみません が 私[わたし] の 分[ぶん] が まだ 来[き]て いないんです",
+"すみません が まだ 私[わたし] の 分[ぶん] が 来[き]て いないんです"
+],
+"x": [
+"隣[となり]",
+"席[せき]",
+"いるんです",
+"違[ちが]うんです"
+]
+},
+"ok": [
+"すみません 私 の 分 が まだ 来て いないんです",
+"すみません 私 の 分 まだ 来て いないんです が",
+"すみません 私 の 分 まだ 来て いないんです",
+"すみません まだ 私 の 分 が 来て いないんです が",
+"すみません まだ 私 の 分 が 来て いないんです",
+"すみません まだ 私 の 分 来て いないんです が",
+"すみません まだ 私 の 分 来て いないんです",
+"すみません 私 の が まだ 来て いないんです が",
+"すみません 私 の が まだ 来て いないんです",
+"すみません 私 の まだ 来て いないんです が",
+"すみません 私 の まだ 来て いないんです",
+"すみません まだ 私 の が 来て いないんです が",
+"すみません まだ 私 の が 来て いないんです"
+],
+"zh": "不好意思，我的那份還沒來。"
+},
+"ja すみません 空港[くうこう] へ の 行[い]き方[かた] を 教[おし]えて いただけます か": {
+"g": {
+"空港[くうこう] へ の 行[い]き方[かた] を すみません 教[おし]えて いただけます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"空港[くうこう] へ の 行[い]き方[かた] を 教[おし]えて いただけます か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"空港[くうこう] へ の 行[い]き方[かた] を すみません 教[おし]えて いただけます か",
+"空港[くうこう] へ の 行[い]き方[かた] を 教[おし]えて いただけます か すみません"
+],
+"x": [
+"使[つか]い方[かた]",
+"消[け]し方[かた]",
+"パスワード",
+"何時[なんじ]"
+]
+},
+"ok": [
+"すみません 空港[くうこう] へ の 行[い]き方[かた] 教[おし]えて いただけます か",
+"すみません 空港[くうこう] の 行[い]き方[かた] を 教[おし]えて いただけます か",
+"すみません 空港[くうこう] の 行[い]き方[かた] 教[おし]えて いただけます か"
+],
+"zh": "不好意思，可以告訴我怎麼去機場嗎？"
+},
+"ja すみません 空港[くうこう] へ の 行[い]き方[かた] を 教[おし]えて もらえます か": {
+"g": {
+"すみません 教[おし]えて もらえます か 空港[くうこう] へ の 行[い]き方[かた] を": {
+"gpt": 1,
+"sonnet": 1
+},
+"空港[くうこう] へ の 行[い]き方[かた] を すみません 教[おし]えて もらえます か": {
+"gpt": 1,
+"sonnet": 0
+},
+"空港[くうこう] へ の 行[い]き方[かた] を 教[おし]えて もらえます か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"空港[くうこう] へ の 行[い]き方[かた] を すみません 教[おし]えて もらえます か",
+"空港[くうこう] へ の 行[い]き方[かた] を 教[おし]えて もらえます か すみません",
+"すみません 教[おし]えて もらえます か 空港[くうこう] へ の 行[い]き方[かた] を"
+],
+"x": [
+"水族館[すいぞくかん]",
+"交番[こうばん]",
+"行[い]けば",
+"曲[ま]がる"
+]
+},
+"ok": [
+"すみません 空港[くうこう] の 行[い]き方[かた] を 教[おし]えて もらえます か",
+"すみません 空港[くうこう] へ の 行[い]き方[かた] 教[おし]えて もらえます か",
+"すみません 空港[くうこう] の 行[い]き方[かた] 教[おし]えて もらえます か",
+"すみません 空港[くうこう] へ の 行[い]き方[かた] を 教[おし]えて もらえます"
+],
+"zh": "不好意思，可以告訴我怎麼去機場嗎？"
 },
 "ja すみません 聞[き]こえませんでした": {
 "g": {
@@ -62605,7 +69222,48 @@
 ],
 "zh": "不好意思，煙火幾點開始？"
 },
+"ja すみません 荷物[にもつ] を 受[う]け取[と]って もらえます か": {
+"g": {
+"すみません 受[う]け取[と]って もらえます か 荷物[にもつ] を": {
+"gpt": 1,
+"sonnet": 1
+},
+"荷物[にもつ] を すみません 受[う]け取[と]って もらえます か": {
+"gpt": 1,
+"sonnet": 1
+},
+"荷物[にもつ] を 受[う]け取[と]って もらえます か すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"荷物[にもつ] を すみません 受[う]け取[と]って もらえます か",
+"荷物[にもつ] を 受[う]け取[と]って もらえます か すみません",
+"すみません 受[う]け取[と]って もらえます か 荷物[にもつ] を"
+],
+"x": [
+"手紙[てがみ]",
+"資料[しりょう]",
+"送[おく]って",
+"届[とど]きます"
+]
+},
+"ok": [
+"すみません 荷物 受け取って もらえます か",
+"すみません 荷物 を 受け取って もらえます",
+"すみません 荷物 受け取って もらえます"
+],
+"zh": "不好意思，可以幫我收包裹嗎？"
+},
 "ja すみません 荷物[にもつ] 持[も]ちましょう か": {
+"g": {
+"すみません 持[も]ちましょう か 荷物[にもつ]": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "すみません 持[も]ちましょう か 荷物[にもつ]"
@@ -62681,6 +69339,99 @@
 ],
 "zh": "抱歉，我來晚了。"
 },
+"ja すみません 道[みち] が 混[こ]んで いる ので 遅[おく]れそう です": {
+"g": {
+"すみません が 道[みち] 混[こ]んで いる ので 遅[おく]れそう です": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません 遅[おく]れそう です 道[みち] が 混[こ]んで いる ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"遅[おく]れそう です すみません 道[みち] が 混[こ]んで いる ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"遅[おく]れそう です 道[みち] が 混[こ]んで いる ので すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"道[みち] が 混[こ]んで いる ので すみません 遅[おく]れそう です": {
+"gpt": 1,
+"sonnet": 1
+},
+"道[みち] が 混[こ]んで いる ので 遅[おく]れそう です すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"道[みち] が 混[こ]んで いる ので 遅[おく]れそう です すみません",
+"道[みち] が 混[こ]んで いる ので すみません 遅[おく]れそう です",
+"すみません 遅[おく]れそう です 道[みち] が 混[こ]んで いる ので",
+"遅[おく]れそう です 道[みち] が 混[こ]んで いる ので すみません",
+"遅[おく]れそう です すみません 道[みち] が 混[こ]んで いる ので",
+"すみません が 道[みち] 混[こ]んで いる ので 遅[おく]れそう です"
+],
+"x": [
+"電車[でんしゃ]",
+"お店[みせ]",
+"終[お]わらない",
+"休[やす]みます"
+]
+},
+"ok": [
+"道 が 混んで いる ので 遅れそう です すみません",
+"すみません 遅れそう です 道 が 混んで いる ので"
+],
+"zh": "不好意思，路上塞車，我可能會晚到。"
+},
+"ja すみません 道[みち] に 迷[まよ]った ので ちょっと 遅[おく]れそう です": {
+"g": {
+"すみません ちょっと 遅[おく]れそう です 道[みち] に 迷[まよ]った ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"ちょっと 遅[おく]れそう です すみません 道[みち] に 迷[まよ]った ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"ちょっと 遅[おく]れそう です 道[みち] に 迷[まよ]った ので すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"道[みち] に 迷[まよ]った ので すみません ちょっと 遅[おく]れそう です": {
+"gpt": 1,
+"sonnet": 1
+},
+"道[みち] に 迷[まよ]った ので ちょっと 遅[おく]れそう です すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"道[みち] に 迷[まよ]った ので ちょっと 遅[おく]れそう です すみません",
+"道[みち] に 迷[まよ]った ので すみません ちょっと 遅[おく]れそう です",
+"すみません ちょっと 遅[おく]れそう です 道[みち] に 迷[まよ]った ので",
+"ちょっと 遅[おく]れそう です 道[みち] に 迷[まよ]った ので すみません",
+"ちょっと 遅[おく]れそう です すみません 道[みち] に 迷[まよ]った ので"
+],
+"x": [
+"混[こ]んで",
+"止[と]まって",
+"終[お]わらない",
+"休[やす]みます"
+]
+},
+"ok": [
+"道 に 迷った ので ちょっと 遅れそう です すみません",
+"すみません ちょっと 遅れそう です 道 に 迷った ので"
+],
+"zh": "不好意思，我迷路了，可能會晚一點到。"
+},
 "ja すみません 間違[まちが]えました": {
 "g": {
 "間違[まちが]えました すみません": {
@@ -62727,6 +69478,181 @@
 ],
 "zh": "不好意思，我要下車。"
 },
+"ja すみません 電車[でんしゃ] が 止[と]まって いて まだ 新宿[しんじゅく] なんです": {
+"g": {
+"すみません まだ 新宿[しんじゅく] なんです 電車[でんしゃ] が 止[と]まって いて": {
+"gpt": 1,
+"sonnet": 1
+},
+"まだ 新宿[しんじゅく] なんです すみません 電車[でんしゃ] が 止[と]まって いて": {
+"gpt": 1,
+"sonnet": 1
+},
+"まだ 新宿[しんじゅく] なんです 電車[でんしゃ] が 止[と]まって いて すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"電車[でんしゃ] が 止[と]まって いて すみません まだ 新宿[しんじゅく] なんです": {
+"gpt": 1,
+"sonnet": 1
+},
+"電車[でんしゃ] が 止[と]まって いて まだ 新宿[しんじゅく] なんです すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"電車[でんしゃ] が 止[と]まって いて まだ 新宿[しんじゅく] なんです すみません",
+"電車[でんしゃ] が 止[と]まって いて すみません まだ 新宿[しんじゅく] なんです",
+"すみません まだ 新宿[しんじゅく] なんです 電車[でんしゃ] が 止[と]まって いて",
+"まだ 新宿[しんじゅく] なんです 電車[でんしゃ] が 止[と]まって いて すみません",
+"まだ 新宿[しんじゅく] なんです すみません 電車[でんしゃ] が 止[と]まって いて"
+],
+"x": [
+"バス",
+"タクシー",
+"終[お]わらない",
+"休[やす]みます"
+]
+},
+"ok": [
+"電車 が 止まって いて まだ 新宿 なんです すみません",
+"すみません まだ 新宿 なんです 電車 が 止まって いて"
+],
+"zh": "不好意思，電車停了，我還在新宿。"
+},
+"ja すみません 電車[でんしゃ] が 止[と]まって いる ので 遅[おく]れそう です": {
+"g": {
+"すみません が 電車[でんしゃ] 止[と]まって いる ので 遅[おく]れそう です": {
+"gpt": 1,
+"sonnet": 0
+},
+"すみません 遅[おく]れそう です 電車[でんしゃ] が 止[と]まって いる ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"遅[おく]れそう です すみません 電車[でんしゃ] が 止[と]まって いる ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"遅[おく]れそう です 電車[でんしゃ] が 止[と]まって いる ので すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"電車[でんしゃ] が 止[と]まって いる ので すみません 遅[おく]れそう です": {
+"gpt": 1,
+"sonnet": 1
+},
+"電車[でんしゃ] が 止[と]まって いる ので 遅[おく]れそう です すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"電車[でんしゃ] が 止[と]まって いる ので 遅[おく]れそう です すみません",
+"電車[でんしゃ] が 止[と]まって いる ので すみません 遅[おく]れそう です",
+"すみません 遅[おく]れそう です 電車[でんしゃ] が 止[と]まって いる ので",
+"遅[おく]れそう です 電車[でんしゃ] が 止[と]まって いる ので すみません",
+"遅[おく]れそう です すみません 電車[でんしゃ] が 止[と]まって いる ので",
+"すみません が 電車[でんしゃ] 止[と]まって いる ので 遅[おく]れそう です"
+],
+"x": [
+"バス",
+"タクシー",
+"終[お]わらない",
+"休[やす]みます"
+]
+},
+"ok": [
+"電車 が 止まって いる ので 遅れそう です すみません",
+"すみません 遅れそう です 電車 が 止まって いる ので"
+],
+"zh": "不好意思，電車停了，我可能會晚到。"
+},
+"ja すみません 飛行機[ひこうき] に 遅[おく]れそう で 少[すこ]し 急[いそ]いで もらえます か": {
+"g": {
+"すみません 少[すこ]し 急[いそ]いで もらえます か 飛行機[ひこうき] に 遅[おく]れそう で": {
+"gpt": 1,
+"sonnet": 1
+},
+"少[すこ]し 急[いそ]いで もらえます か すみません 飛行機[ひこうき] に 遅[おく]れそう で": {
+"gpt": 1,
+"sonnet": 1
+},
+"少[すこ]し 急[いそ]いで もらえます か 飛行機[ひこうき] に 遅[おく]れそう で すみません": {
+"gpt": 1,
+"sonnet": 1
+},
+"飛行機[ひこうき] に 遅[おく]れそう で すみません 少[すこ]し 急[いそ]いで もらえます か": {
+"gpt": 2,
+"sonnet": 1
+},
+"飛行機[ひこうき] に 遅[おく]れそう で 少[すこ]し 急[いそ]いで もらえます か すみません": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"飛行機[ひこうき] に 遅[おく]れそう で すみません 少[すこ]し 急[いそ]いで もらえます か",
+"飛行機[ひこうき] に 遅[おく]れそう で 少[すこ]し 急[いそ]いで もらえます か すみません",
+"すみません 少[すこ]し 急[いそ]いで もらえます か 飛行機[ひこうき] に 遅[おく]れそう で",
+"少[すこ]し 急[いそ]いで もらえます か すみません 飛行機[ひこうき] に 遅[おく]れそう で",
+"少[すこ]し 急[いそ]いで もらえます か 飛行機[ひこうき] に 遅[おく]れそう で すみません"
+],
+"x": [
+"車[くるま]",
+"信号[しんごう]",
+"止[と]めて",
+"曲[ま]がって"
+]
+},
+"ok": [
+"すみません 少[すこ]し 急[いそ]いで もらえます か 飛行機[ひこうき] に 遅[おく]れそう で"
+],
+"zh": "不好意思，我快趕不上飛機了，可以麻煩您稍微快一點嗎？"
+},
+"ja すみません 飲[の]み物[もの] が まだ 来[き]て いないんです が": {
+"g": {
+"すみません が まだ 飲[の]み物[もの] が 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません が 飲[の]み物[もの] が まだ 来[き]て いないんです": {
+"gpt": 2,
+"sonnet": 2
+},
+"すみません まだ 飲[の]み物[もの] が 来[き]て いないんです が": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"すみません まだ 飲[の]み物[もの] が 来[き]て いないんです が",
+"すみません が 飲[の]み物[もの] が まだ 来[き]て いないんです",
+"すみません が まだ 飲[の]み物[もの] が 来[き]て いないんです"
+],
+"x": [
+"ご飯[はん]",
+"サラダ",
+"いるんです",
+"冷[つめ]たいんです"
+]
+},
+"ok": [
+"すみません 飲み物 が まだ 来て いないんです",
+"すみません 飲み物 まだ 来て いないんです が",
+"すみません 飲み物 まだ 来て いないんです",
+"すみません まだ 飲み物 が 来て いないんです が",
+"すみません まだ 飲み物 が 来て いないんです",
+"すみません まだ 飲み物 来て いないんです が",
+"すみません まだ 飲み物 来て いないんです"
+],
+"zh": "不好意思，飲料還沒來。"
+},
 "ja すみません 駅[えき] は どこ です か": {
 "g": {
 "すみません どこ です か 駅[えき] は": {
@@ -62754,6 +69680,83 @@
 "すみません 駅[えき] どこ です か"
 ],
 "zh": "不好意思，車站在哪裡？"
+},
+"ja ぜひ 来[き]て ください 煙[けむり] は すごい です けど 楽[たの]しい です よ": {
+"g": {
+"ぜひ 来[き]て ください よ 楽[たの]しい です 煙[けむり] は すごい です けど": {
+"gpt": 1,
+"sonnet": 1
+},
+"ぜひ 来[き]て ください よ 煙[けむり] は すごい です けど 楽[たの]しい です": {
+"gpt": 2,
+"sonnet": 1
+},
+"ぜひ 来[き]て ください 楽[たの]しい です よ 煙[けむり] は すごい です けど": {
+"gpt": 1,
+"sonnet": 1
+},
+"来[き]て ください ぜひ 煙[けむり] は すごい です けど 楽[たの]しい です よ": {
+"gpt": 1,
+"sonnet": 1
+},
+"来[き]て ください よ ぜひ 煙[けむり] は すごい です けど 楽[たの]しい です": {
+"gpt": 1,
+"sonnet": 1
+},
+"楽[たの]しい です よ 煙[けむり] は すごい です けど ぜひ 来[き]て ください": {
+"gpt": 1,
+"sonnet": 1
+},
+"楽[たの]しい です 煙[けむり] は すごい です けど ぜひ 来[き]て ください よ": {
+"gpt": 1,
+"sonnet": 1
+},
+"煙[けむり] は すごい です けど 楽[たの]しい です ぜひ 来[き]て ください よ": {
+"gpt": 2,
+"sonnet": 1
+},
+"煙[けむり] は すごい です けど 楽[たの]しい です よ ぜひ 来[き]て ください": {
+"gpt": 2,
+"sonnet": 2
+},
+"煙[けむり] は すごい です けど 楽[たの]しい です よ 来[き]て ください ぜひ": {
+"gpt": 1,
+"sonnet": 1
+},
+"煙[けむり] は すごい です けど 楽[たの]しい です 来[き]て ください よ ぜひ": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"煙[けむり] は すごい です けど 楽[たの]しい です よ ぜひ 来[き]て ください",
+"ぜひ 来[き]て ください よ 煙[けむり] は すごい です けど 楽[たの]しい です",
+"煙[けむり] は すごい です けど 楽[たの]しい です ぜひ 来[き]て ください よ",
+"ぜひ 来[き]て ください 楽[たの]しい です よ 煙[けむり] は すごい です けど",
+"楽[たの]しい です よ 煙[けむり] は すごい です けど ぜひ 来[き]て ください",
+"ぜひ 来[き]て ください よ 楽[たの]しい です 煙[けむり] は すごい です けど",
+"楽[たの]しい です 煙[けむり] は すごい です けど ぜひ 来[き]て ください よ",
+"来[き]て ください ぜひ 煙[けむり] は すごい です けど 楽[たの]しい です よ",
+"煙[けむり] は すごい です けど 楽[たの]しい です よ 来[き]て ください ぜひ",
+"来[き]て ください よ ぜひ 煙[けむり] は すごい です けど 楽[たの]しい です",
+"煙[けむり] は すごい です けど 楽[たの]しい です 来[き]て ください よ ぜひ"
+],
+"x": [
+"甘[あま]い",
+"長[なが]い",
+"丸[まる]い",
+"分[わ]かりません"
+]
+},
+"ok": [
+"煙[けむり] は すごい です けど 楽[たの]しい です よ ぜひ 来[き]て ください",
+"ぜひ 来[き]て ください 楽[たの]しい です よ 煙[けむり] は すごい です けど",
+"ぜひ 来[き]て ください 煙[けむり] すごい です けど 楽[たの]しい です よ",
+"ぜひ 来[き]て ください 煙[けむり] は すごい けど 楽[たの]しい です よ",
+"ぜひ 来[き]て ください 煙[けむり] は すごい です けど 楽[たの]しい です"
+],
+"zh": "一定要來喔！雖然煙很大，不過很好玩喔。"
 },
 "ja そう です か": {
 "made": {
@@ -62936,6 +69939,37 @@
 ],
 "zh": "那間店在哪裡？"
 },
+"ja その 写真[しゃしん] ちょっと 見[み]せて もらえます か": {
+"g": {
+"ちょっと その 写真[しゃしん] 見[み]せて もらえます か": {
+"gpt": 2,
+"sonnet": 2
+},
+"ちょっと 見[み]せて もらえます か その 写真[しゃしん]": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"ちょっと その 写真[しゃしん] 見[み]せて もらえます か",
+"ちょっと 見[み]せて もらえます か その 写真[しゃしん]"
+],
+"x": [
+"読[よ]んで",
+"書[か]いて",
+"指[ゆび]さして",
+"教[おし]えて"
+]
+},
+"ok": [
+"ちょっと その 写真[しゃしん] 見[み]せて もらえます か",
+"その 写真[しゃしん] 見[み]せて もらえます か",
+"その 写真[しゃしん] ちょっと 見[み]せて もらえます",
+"ちょっと その 写真[しゃしん] 見[み]せて もらえます"
+],
+"zh": "可以讓我看一下那張照片嗎？"
+},
 "ja その 写真[しゃしん] 送[おく]って もらえます か": {
 "g": {
 "送[おく]って もらえます か その 写真[しゃしん]": {
@@ -63067,6 +70101,12 @@
 "zh": "那個多少錢？"
 },
 "ja それ は 内緒[ないしょ] です": {
+"g": {
+"内緒[ないしょ] です それ は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "内緒[ないしょ] です それ は"
@@ -63110,6 +70150,31 @@
 ],
 "zh": "那真的很辛苦耶。"
 },
+"ja それ も いい です けど 別[べつ] の 映画[えいが] は どう です か": {
+"g": {
+"それ も いい です けど どう です か 別[べつ] の 映画[えいが] は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"それ も いい です けど どう です か 別[べつ] の 映画[えいが] は"
+],
+"x": [
+"どんな",
+"どこ",
+"何時[なんじ]",
+"カラオケ"
+]
+},
+"ok": [
+"それ も いい けど 別 の 映画 は どう です か",
+"それ も いい です けど 別 の 映画 どう です か",
+"それ も いい けど 別 の 映画 どう です か"
+],
+"zh": "這樣也不錯，不過要不要看別部電影？"
+},
 "ja それ を 見[み]せて ください": {
 "g": {
 "見[み]せて ください それ を": {
@@ -63134,6 +70199,12 @@
 "zh": "請給我看那個。"
 },
 "ja それ を 見[み]せて もらえます か": {
+"g": {
+"見[み]せて もらえます か それ を": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "見[み]せて もらえます か それ を"
@@ -63292,6 +70363,12 @@
 "zh": "有點不方便"
 },
 "ja ちょっと いい です か": {
+"g": {
+"いい です か ちょっと": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "いい です か ちょっと"
@@ -63525,6 +70602,12 @@
 "zh": "請等一下。"
 },
 "ja ちょっと 待[ま]って もらえます か": {
+"g": {
+"待[ま]って もらえます か ちょっと": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "待[ま]って もらえます か ちょっと"
@@ -63584,6 +70667,41 @@
 },
 "ok": [],
 "zh": "有點累。"
+},
+"ja ちょっと 眠[ねむ] そう です けど 少[すこ]し 休[やす]みません か": {
+"g": {
+"ちょっと 休[やす]みません か 少[すこ]し 眠[ねむ] そう です けど": {
+"gpt": 2,
+"sonnet": 1
+},
+"少[すこ]し 休[やす]みません か ちょっと 眠[ねむ] そう です けど": {
+"gpt": 2,
+"sonnet": 1
+},
+"少[すこ]し 眠[ねむ] そう です けど ちょっと 休[やす]みません か": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"少[すこ]し 眠[ねむ] そう です けど ちょっと 休[やす]みません か",
+"少[すこ]し 休[やす]みません か ちょっと 眠[ねむ] そう です けど",
+"ちょっと 休[やす]みません か 少[すこ]し 眠[ねむ] そう です けど"
+],
+"x": [
+"忙[いそが]し",
+"楽[たの]し",
+"うれし",
+"眠[ねむ]れない"
+]
+},
+"ok": [
+"少し 眠 そう です けど ちょっと 休みません か",
+"少し 休みません か ちょっと 眠 そう です けど",
+"ちょっと 休みません か 少し 眠 そう です けど"
+],
+"zh": "你看起來有點睏，要不要休息一下？"
 },
 "ja ちょっと 考[かんが]えます": {
 "g": {
@@ -63745,6 +70863,27 @@
 "低[ひく]く して もらえます か ちょっと 高[たか]い ので"
 ],
 "zh": "有點高，可以幫我調低嗎？"
+},
+"ja できれば テーブル席[せき] が いい ん ですが": {
+"g": {
+"テーブル席[せき] が いい ん ですが できれば": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"テーブル席[せき] が いい ん ですが できれば"
+],
+"x": [
+"カウンター",
+"個室[こしつ]",
+"窓際[まどぎわ]",
+"奥[おく]"
+]
+},
+"ok": [],
+"zh": "可以的話，我們想坐桌位。"
 },
 "ja できれば 乗[の]り換[か]え は 一回[いっかい] まで に したいです": {
 "g": {
@@ -63945,6 +71084,36 @@
 "ok": [],
 "zh": "可以的話，我想坐著過去。"
 },
+"ja できれば 海[うみ] が 見[み]える 部屋[へや] を お願[ねが]いします": {
+"g": {
+"海[うみ] が 見[み]える 部屋[へや] を お願[ねが]いします できれば": {
+"gpt": 1,
+"sonnet": 1
+},
+"海[うみ] が 見[み]える 部屋[へや] を できれば お願[ねが]いします": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"海[うみ] が 見[み]える 部屋[へや] を できれば お願[ねが]いします",
+"海[うみ] が 見[み]える 部屋[へや] を お願[ねが]いします できれば"
+],
+"x": [
+"予約[よやく]しました",
+"泊[と]まります",
+"持[も]ちます",
+"来[き]ました"
+]
+},
+"ok": [
+"海 が 見える 部屋 を できれば お願いします",
+"できれば 海 が 見える 部屋 お願いします",
+"海 が 見える 部屋 できれば お願いします"
+],
+"zh": "可以的話，麻煩給我看得到海的房間。"
+},
 "ja できれば 海[うみ] が 見[み]える 電車[でんしゃ] に 乗[の]りたいです": {
 "g": {
 "海[うみ] が 見[み]える 電車[でんしゃ] に できれば 乗[の]りたいです": {
@@ -64016,6 +71185,27 @@
 },
 "ok": [],
 "zh": "可以的話，想坐安靜一點的位子。"
+},
+"ja できれば 静[しず]か な 席[せき] が いい ん ですが": {
+"g": {
+"静[しず]か な 席[せき] が いい ん ですが できれば": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"静[しず]か な 席[せき] が いい ん ですが できれば"
+],
+"x": [
+"カウンター",
+"個室[こしつ]",
+"窓際[まどぎわ]",
+"長[なが]く"
+]
+},
+"ok": [],
+"zh": "可以的話，我們想坐安靜一點的位子。"
 },
 "ja できれば 静[しず]かな 席[せき] に 座[すわ]りたいです": {
 "g": {
@@ -65161,6 +72351,34 @@
 "はい ありがとう"
 ],
 "zh": "好，謝謝。"
+},
+"ja はい ありがとう ございます どちら です か": {
+"g": {
+"どちら です か はい ありがとう ございます": {
+"gpt": 0,
+"sonnet": 0
+},
+"はい どちら です か ありがとう ございます": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"はい どちら です か ありがとう ございます",
+"どちら です か はい ありがとう ございます"
+],
+"x": [
+"何時[なんじ]",
+"十分[じゅっぷん]",
+"行[い]きます",
+"止[と]まります"
+]
+},
+"ok": [
+"はい ありがとう どちら です か"
+],
+"zh": "要，謝謝您。請問在哪裡？"
 },
 "ja はい あります": {
 "g": {
@@ -66495,6 +73713,34 @@
 "はい 会社 へ の お土産 を 探して います"
 ],
 "zh": "對，我在找要送公司同事的伴手禮。"
+},
+"ja はい 何[なに]か 分[わ]かったら お電話[でんわ] いただけます か": {
+"g": {
+"はい お電話[でんわ] いただけます か 何[なに]か 分[わ]かったら": {
+"gpt": 1,
+"sonnet": 1
+},
+"はい お電話[でんわ] 何[なに]か 分[わ]かったら いただけます か": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"はい お電話[でんわ] いただけます か 何[なに]か 分[わ]かったら",
+"はい お電話[でんわ] 何[なに]か 分[わ]かったら いただけます か"
+],
+"x": [
+"いえ",
+"いません",
+"いました",
+"でした"
+]
+},
+"ok": [
+"はい 分かったら お電話 いただけます か"
+],
+"zh": "好，有消息的話，可以打電話給我嗎？"
 },
 "ja はい 何[なに]か 分[わ]かったら 電話[でんわ]して ください": {
 "made": {
@@ -68043,6 +75289,41 @@
 ],
 "zh": "還有哪些常用的詞？"
 },
+"ja ほか に 空[あ]いて いる 日[ひ] は あります か": {
+"g": {
+"ほか に は 空[あ]いて いる 日[ひ] あります か": {
+"gpt": 1,
+"sonnet": 1
+},
+"空[あ]いて いる 日[ひ] は ほか に あります か": {
+"gpt": 2,
+"sonnet": 2
+},
+"空[あ]いて いる 日[ひ] ほか に は あります か": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"空[あ]いて いる 日[ひ] は ほか に あります か",
+"ほか に は 空[あ]いて いる 日[ひ] あります か",
+"空[あ]いて いる 日[ひ] ほか に は あります か"
+],
+"x": [
+"います",
+"忙[いそが]しい",
+"土曜日[どようび]",
+"日曜日[にちようび]"
+]
+},
+"ok": [
+"空[あ]いて いる 日[ひ] は ほか に あります か",
+"ほか に 空[あ]いて いる 日[ひ] あります か",
+"空[あ]いて いる 日[ひ] は まだ"
+],
+"zh": "還有哪天有空嗎？"
+},
 "ja ほか の 写真[しゃしん] も 見[み]せて もらえます か": {
 "g": {
 "見[み]せて もらえます か ほか の 写真[しゃしん] も": {
@@ -68343,6 +75624,12 @@
 "zh": "又痛起來的話怎麼辦？"
 },
 "ja また 誘[さそ]って ください": {
+"g": {
+"誘[さそ]って ください また": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "誘[さそ]って ください また"
@@ -68831,6 +76118,12 @@
 "zh": "我頭暈。"
 },
 "ja もう お腹[なか] が いっぱい です": {
+"g": {
+"お腹[なか] が もう いっぱい です": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "お腹[なか] が もう いっぱい です"
@@ -69008,6 +76301,12 @@
 "zh": "請再給我看一次。"
 },
 "ja もう 一度[いちど] 言[い]って": {
+"g": {
+"言[い]って もう 一度[いちど]": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "言[い]って もう 一度[いちど]"
@@ -69025,6 +76324,12 @@
 "zh": "再說一次"
 },
 "ja もう 一度[いちど] 言[い]って いただけます か": {
+"g": {
+"言[い]って いただけます か もう 一度[いちど]": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "言[い]って いただけます か もう 一度[いちど]"
@@ -69057,6 +76362,12 @@
 "zh": "請再說一次看看。"
 },
 "ja もう 一度[いちど] 言[い]って もらえます か": {
+"g": {
+"言[い]って もらえます か もう 一度[いちど]": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "言[い]って もらえます か もう 一度[いちど]"
@@ -70156,6 +77467,40 @@
 "ok": [],
 "zh": "好好休息就可以了，對吧？"
 },
+"ja よかった ん です が 夜[よる] は 少[すこ]し 音[おと] が 気[き] に なりました": {
+"g": {
+"よかった ん です が 夜[よる] は 音[おと] が 少[すこ]し 気[き] に なりました": {
+"gpt": 2,
+"sonnet": 2
+},
+"よかった ん です が 音[おと] が 夜[よる] は 少[すこ]し 気[き] に なりました": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"よかった ん です が 夜[よる] は 音[おと] が 少[すこ]し 気[き] に なりました",
+"よかった ん です が 音[おと] が 夜[よる] は 少[すこ]し 気[き] に なりました"
+],
+"x": [
+"朝[あさ]",
+"明日[あした]",
+"忘[わす]れました",
+"飲[の]みました"
+]
+},
+"ok": [
+"よかった ん です が 夜 は 音 が 少し 気 に なりました",
+"よかった です が 夜 は 少し 音 が 気 に なりました",
+"よかった です が 夜 は 音 が 少し 気 に なりました",
+"よかった ん です が 夜 少し 音 が 気 に なりました",
+"よかった ん です が 夜 音 が 少し 気 に なりました",
+"よかった です が 夜 少し 音 が 気 に なりました",
+"よかった です が 夜 音 が 少し 気 に なりました"
+],
+"zh": "住得不錯，不過晚上有點在意周遭的聲音。"
+},
 "ja よかったら": {
 "made": {
 "alt": [],
@@ -70274,7 +77619,64 @@
 ],
 "zh": "要不要去喝杯茶？"
 },
+"ja よかったら この 手紙[てがみ] の 日本語[にほんご] を 直[なお]して もらえます か": {
+"g": {
+"この 手紙[てがみ] の 日本語[にほんご] を よかったら 直[なお]して もらえます か": {
+"gpt": 2,
+"sonnet": 1
+},
+"この 手紙[てがみ] の 日本語[にほんご] を 直[なお]して もらえます か よかったら": {
+"gpt": 1,
+"sonnet": 1
+},
+"よかったら 直[なお]して もらえます か この 手紙[てがみ] の 日本語[にほんご] を": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"この 手紙[てがみ] の 日本語[にほんご] を よかったら 直[なお]して もらえます か",
+"この 手紙[てがみ] の 日本語[にほんご] を 直[なお]して もらえます か よかったら",
+"よかったら 直[なお]して もらえます か この 手紙[てがみ] の 日本語[にほんご] を"
+],
+"x": [
+"メール",
+"資料[しりょう]",
+"送[おく]って",
+"受[う]け取[と]って"
+]
+},
+"ok": [
+"よかったら この 手紙 の 日本語 直して もらえます か",
+"よかったら この 手紙 の 日本語 を 直して もらえます",
+"よかったら この 手紙 の 日本語 直して もらえます",
+"この 手紙 の 日本語 よかったら 直して もらえます か",
+"この 手紙 の 日本語 を よかったら 直して もらえます か",
+"この 手紙 よかったら 日本語 を 直して もらえます か",
+"よかったら この 手紙 日本語 を 直して もらえます か"
+],
+"zh": "方便的話，可以幫我改一下這封信的日文嗎？"
+},
 "ja よかったら タメ口[ぐち] で 話[はな]しません か": {
+"g": {
+"よかったら 話[はな]しません か タメ口[ぐち] で": {
+"gpt": 1,
+"sonnet": 1
+},
+"タメ口[ぐち] で よかったら 話[はな]しません か": {
+"gpt": 1,
+"sonnet": 0
+},
+"タメ口[ぐち] で 話[はな]しません か よかったら": {
+"gpt": 1,
+"sonnet": 1
+},
+"話[はな]しません か よかったら タメ口[ぐち] で": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "タメ口[ぐち] で よかったら 話[はな]しません か",
@@ -70448,6 +77850,44 @@
 ],
 "zh": "要不要去看電影？"
 },
+"ja よかったら 昨日[きのう] の 写真[しゃしん] を 送[おく]って もらえます か": {
+"g": {
+"よかったら 送[おく]って もらえます か 昨日[きのう] の 写真[しゃしん] を": {
+"gpt": 1,
+"sonnet": 1
+},
+"昨日[きのう] の 写真[しゃしん] を よかったら 送[おく]って もらえます か": {
+"gpt": 2,
+"sonnet": 1
+},
+"昨日[きのう] の 写真[しゃしん] を 送[おく]って もらえます か よかったら": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"昨日[きのう] の 写真[しゃしん] を よかったら 送[おく]って もらえます か",
+"昨日[きのう] の 写真[しゃしん] を 送[おく]って もらえます か よかったら",
+"よかったら 送[おく]って もらえます か 昨日[きのう] の 写真[しゃしん] を"
+],
+"x": [
+"資料[しりょう]",
+"荷物[にもつ]",
+"送[おく]った",
+"受[う]け取[と]って"
+]
+},
+"ok": [
+"よかったら 昨日 の 写真 送って もらえます か",
+"よかったら 昨日 の 写真 を 送って もらえます",
+"よかったら 昨日 の 写真 送って もらえます",
+"昨日 の 写真 よかったら 送って もらえます か",
+"昨日 の 写真 を よかったら 送って もらえます か",
+"昨日 の 写真 よかったら 送って もらえます"
+],
+"zh": "方便的話，可以把昨天的照片傳給我嗎？"
+},
 "ja よく": {
 "made": {
 "alt": [],
@@ -70529,6 +77969,12 @@
 "zh": "因為常來旅行，所以在學日文。"
 },
 "ja よく 来[く]る んです か": {
+"g": {
+"来[く]る んです か よく": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "来[く]る んです か よく"
@@ -71470,6 +78916,31 @@
 ],
 "zh": "不能刷卡，對吧。"
 },
+"ja カード は 使[つか]えない んです ね": {
+"g": {
+"使[つか]えない んです ね カード は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"使[つか]えない んです ね カード は"
+],
+"x": [
+"撮[と]れない",
+"持[も]ち込[こ]めない",
+"入[はい]れない",
+"書[か]けば"
+]
+},
+"ok": [
+"カード 使えない んです ね",
+"カード は 使えない ね",
+"カード 使えない ね"
+],
+"zh": "不能刷卡，對吧。"
+},
 "ja カード は 使[つか]えます か": {
 "g": {
 "使[つか]えます か カード は": {
@@ -71908,6 +79379,12 @@
 "zh": "咖啡請飯後再上。"
 },
 "ja コーヒー 飲[の]みます か": {
+"g": {
+"飲[の]みます か コーヒー": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "飲[の]みます か コーヒー"
@@ -73811,6 +81288,31 @@
 ],
 "zh": "我不要叉子。"
 },
+"ja フォーク は 大丈夫[だいじょうぶ] です": {
+"g": {
+"大丈夫[だいじょうぶ] です フォーク は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"大丈夫[だいじょうぶ] です フォーク は"
+],
+"x": [
+"スプーン",
+"お箸[はし]",
+"お砂糖[さとう]",
+"レシート"
+]
+},
+"ok": [
+"フォーク 大丈夫[だいじょうぶ] です",
+"フォーク は 大丈夫[だいじょうぶ]",
+"フォーク 大丈夫[だいじょうぶ]"
+],
+"zh": "叉子不用。"
+},
 "ja フォーク を ください": {
 "made": {
 "alt": [],
@@ -73981,6 +81483,40 @@
 "ペット だめ なんです ね"
 ],
 "zh": "寵物不行，對吧。"
+},
+"ja ペット は 連[つ]れて 入[はい]れない んです ね": {
+"g": {
+"ペット 連[つ]れて は 入[はい]れない んです ね": {
+"gpt": 1,
+"sonnet": 1
+},
+"連[つ]れて 入[はい]れない んです ね ペット は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"ペット 連[つ]れて は 入[はい]れない んです ね",
+"連[つ]れて 入[はい]れない んです ね ペット は"
+],
+"x": [
+"入[はい]れる",
+"撮[と]れない",
+"使[つか]えない",
+"待[ま]てば"
+]
+},
+"ok": [
+"ペット 連れて 入れない んです ね",
+"ペット は 連れて 入れない ね",
+"ペット 連れて 入れない ね",
+"ペット は 入れない んです ね",
+"ペット 入れない んです ね",
+"ペット は 入れない ね",
+"ペット 入れない ね"
+],
+"zh": "不能帶寵物進去，對吧。"
 },
 "ja ペン を お借[か]り できます か": {
 "made": {
@@ -74844,6 +82380,31 @@
 "レシート いりません"
 ],
 "zh": "我不要收據。"
+},
+"ja レシート は 大丈夫[だいじょうぶ] です": {
+"g": {
+"大丈夫[だいじょうぶ] です レシート は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"大丈夫[だいじょうぶ] です レシート は"
+],
+"x": [
+"袋[ふくろ]",
+"お箸[はし]",
+"スプーン",
+"フォーク"
+]
+},
+"ok": [
+"レシート 大丈夫[だいじょうぶ] です",
+"レシート は 大丈夫[だいじょうぶ]",
+"レシート 大丈夫[だいじょうぶ]"
+],
+"zh": "收據不用。"
 },
 "ja レシート を ください": {
 "made": {
@@ -76255,6 +83816,44 @@
 },
 "ok": [],
 "zh": "三十八度五。"
+},
+"ja 三十分[さんじゅっぷん] くらい に なります": {
+"made": {
+"alt": [],
+"x": [
+"どのくらい",
+"かかります",
+"一[ひと]つ",
+"二[ふた]つ"
+]
+},
+"ok": [],
+"zh": "差不多有三十分鐘了。"
+},
+"ja 三十分[さんじゅっぷん] くらい 待[ま]って いるんです が あと どのくらい です か": {
+"g": {
+"あと どのくらい です か 三十分[さんじゅっぷん] くらい 待[ま]って いるんです が": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"あと どのくらい です か 三十分[さんじゅっぷん] くらい 待[ま]って いるんです が"
+],
+"x": [
+"いないんです",
+"違[ちが]うんです",
+"冷[つめ]たいんです",
+"生[なま]なんです"
+]
+},
+"ok": [
+"三十分 くらい 待って いるんです あと どのくらい です か",
+"あと どのくらい です か 三十分 くらい 待って いるんです が",
+"あと どのくらい です か 三十分 くらい 待って いるんです"
+],
+"zh": "我等了三十分鐘左右，請問還要多久？"
 },
 "ja 三十分[さんじゅっぷん] くらい 待[ま]てば 入[はい]れる そうです": {
 "g": {
@@ -80576,6 +88175,12 @@
 "zh": "佐藤，你從哪裡來？"
 },
 "ja 佐藤[さとう] さん は どちら から です か": {
+"g": {
+"どちら から です か 佐藤[さとう] さん は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "どちら から です か 佐藤[さとう] さん は"
@@ -80612,6 +88217,12 @@
 "zh": "佐藤（你）"
 },
 "ja 佐藤[さとう]さん は どう 思[おも]います か": {
+"g": {
+"どう 思[おも]います か 佐藤[さとう]さん は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "どう 思[おも]います か 佐藤[さとう]さん は"
@@ -80864,6 +88475,39 @@
 },
 "ok": [],
 "zh": "按了好幾次，都沒反應。"
+},
+"ja 何度[なんど] も すみません もう 少[すこ]し 遅[おく]れそう です": {
+"g": {
+"すみません 何度[なんど] も もう 少[すこ]し 遅[おく]れそう です": {
+"gpt": 1,
+"sonnet": 1
+},
+"もう 少[すこ]し 遅[おく]れそう です すみません 何度[なんど] も": {
+"gpt": 1,
+"sonnet": 1
+},
+"もう 少[すこ]し 遅[おく]れそう です 何度[なんど] も すみません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"もう 少[すこ]し 遅[おく]れそう です 何度[なんど] も すみません",
+"すみません 何度[なんど] も もう 少[すこ]し 遅[おく]れそう です",
+"もう 少[すこ]し 遅[おく]れそう です すみません 何度[なんど] も"
+],
+"x": [
+"遅[おく]れます",
+"終[お]わらない",
+"動[うご]けない",
+"切[き]れそうです"
+]
+},
+"ok": [
+"もう 少し 遅れそう です 何度 も すみません"
+],
+"zh": "一直麻煩你，真不好意思，我可能還要再晚一點。"
 },
 "ja 何日[なんにち] ぐらい で よく なります か": {
 "made": {
@@ -81806,6 +89450,12 @@
 "zh": "老師"
 },
 "ja 先生[せんせい] とても 分[わ]かりやすかった です": {
+"g": {
+"とても 分[わ]かりやすかった です 先生[せんせい]": {
+"gpt": 2,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "とても 分[わ]かりやすかった です 先生[せんせい]"
@@ -82327,6 +89977,31 @@
 },
 "ok": [
 "写真[しゃしん] だめ なんです ね"
+],
+"zh": "不能拍照，對吧。"
+},
+"ja 写真[しゃしん] は 撮[と]れない んです ね": {
+"g": {
+"撮[と]れない んです ね 写真[しゃしん] は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"撮[と]れない んです ね 写真[しゃしん] は"
+],
+"x": [
+"使[つか]えない",
+"持[も]ち込[こ]めない",
+"入[はい]れない",
+"書[か]けば"
+]
+},
+"ok": [
+"写真 撮れない んです ね",
+"写真 は 撮れない ね",
+"写真 撮れない ね"
 ],
 "zh": "不能拍照，對吧。"
 },
@@ -83066,6 +90741,12 @@
 "zh": "學到很多"
 },
 "ja 勉強[べんきょう] に なりました ありがとう ございました": {
+"g": {
+"ありがとう ございました 勉強[べんきょう] に なりました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
 "made": {
 "alt": [
 "ありがとう ございました 勉強[べんきょう] に なりました"
@@ -83274,6 +90955,31 @@
 },
 "ok": [],
 "zh": "想分給大概十個人。"
+},
+"ja 十個[じゅっこ] くらい 欲[ほ]しい ん です が": {
+"g": {
+"欲[ほ]しい ん です が 十個[じゅっこ] くらい": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"欲[ほ]しい ん です が 十個[じゅっこ] くらい"
+],
+"x": [
+"二十個[にじゅっこ]",
+"いくら",
+"あります",
+"使[つか]います"
+]
+},
+"ok": [
+"十個 くらい 欲しい ん です",
+"十個 くらい 欲しい です",
+"十個 くらい 欲しい です が"
+],
+"zh": "我想要十個左右。"
 },
 "ja 十個[じゅっこ] くらい 欲[ほ]しいです": {
 "made": {
@@ -86663,6 +94369,117 @@
 ],
 "zh": "外面的位子不行，對吧。"
 },
+"ja 外[そと] の 席[せき] は 今日[きょう] は 使[つか]えない んです ね": {
+"g": {
+"今日[きょう] は 使[つか]えない んです ね 外[そと] の 席[せき] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"今日[きょう] は 外[そと] の 席[せき] は 使[つか]えない んです ね": {
+"gpt": 2,
+"sonnet": 2
+},
+"外[そと] の 席[せき] は 使[つか]えない んです ね 今日[きょう] は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"今日[きょう] は 外[そと] の 席[せき] は 使[つか]えない んです ね",
+"外[そと] の 席[せき] は 使[つか]えない んです ね 今日[きょう] は",
+"今日[きょう] は 使[つか]えない んです ね 外[そと] の 席[せき] は"
+],
+"x": [
+"中[なか]",
+"撮[と]れない",
+"持[も]ち込[こ]めない",
+"入[はい]れる"
+]
+},
+"ok": [
+"今日 は 外 の 席 は 使えない んです ね",
+"外 の 席 は 今日 使えない んです ね",
+"外 の 席 今日 は 使えない んです ね",
+"今日 は 外 の 席 使えない んです ね",
+"今日 外 の 席 は 使えない んです ね",
+"外 の 席 今日 使えない んです ね",
+"今日 外 の 席 使えない んです ね",
+"外 の 席 は 今日 は 使えない ね",
+"今日 は 外 の 席 は 使えない ね",
+"外 の 席 は 今日 使えない ね",
+"外 の 席 今日 は 使えない ね",
+"今日 は 外 の 席 使えない ね",
+"今日 外 の 席 は 使えない ね",
+"外 の 席 今日 使えない ね",
+"今日 外 の 席 使えない ね"
+],
+"zh": "外面的位子今天不能坐，對吧。"
+},
+"ja 外[そと] は 寒[さむ]い ので 上着[うわぎ] も 忘[わす]れない で ください ね": {
+"g": {
+"上着[うわぎ] も ね 外[そと] は 寒[さむ]い ので 忘[わす]れない で ください": {
+"gpt": 1,
+"sonnet": 1
+},
+"上着[うわぎ] も 外[そと] は 寒[さむ]い ので 忘[わす]れない で ください ね": {
+"gpt": 1,
+"sonnet": 1
+},
+"上着[うわぎ] も 忘[わす]れない で ください ね 外[そと] は 寒[さむ]い ので": {
+"gpt": 1,
+"sonnet": 1
+},
+"上着[うわぎ] も 忘[わす]れない で ください 外[そと] は 寒[さむ]い ので ね": {
+"gpt": 1,
+"sonnet": 1
+},
+"外[そと] は ね 寒[さむ]い ので 上着[うわぎ] も 忘[わす]れない で ください": {
+"gpt": 1,
+"sonnet": 1
+},
+"外[そと] は 寒[さむ]い ので ね 上着[うわぎ] も 忘[わす]れない で ください": {
+"gpt": 1,
+"sonnet": 1
+},
+"外[そと] は 寒[さむ]い ので 上着[うわぎ] も ね 忘[わす]れない で ください": {
+"gpt": 1,
+"sonnet": 1
+},
+"外[そと] は 寒[さむ]い ので 忘[わす]れない で ください ね 上着[うわぎ] も": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"外[そと] は ね 寒[さむ]い ので 上着[うわぎ] も 忘[わす]れない で ください",
+"外[そと] は 寒[さむ]い ので ね 上着[うわぎ] も 忘[わす]れない で ください",
+"外[そと] は 寒[さむ]い ので 上着[うわぎ] も ね 忘[わす]れない で ください",
+"外[そと] は 寒[さむ]い ので 忘[わす]れない で ください ね 上着[うわぎ] も",
+"上着[うわぎ] も 外[そと] は 寒[さむ]い ので 忘[わす]れない で ください ね",
+"上着[うわぎ] も ね 外[そと] は 寒[さむ]い ので 忘[わす]れない で ください",
+"上着[うわぎ] も 忘[わす]れない で ください ね 外[そと] は 寒[さむ]い ので",
+"上着[うわぎ] も 忘[わす]れない で ください 外[そと] は 寒[さむ]い ので ね"
+],
+"x": [
+"使[つか]わない",
+"走[はし]らない",
+"戻[もど]らない",
+"押[お]さない"
+]
+},
+"ok": [
+"外 は 寒い ので 上着 も 忘れない で ね",
+"外 は 寒い ので 上着 も 忘れない で ください",
+"外 は 寒い ので 上着 も 忘れない で",
+"外 寒い ので 上着 も 忘れない で ね",
+"上着 も 忘れない で ね 外 は 寒い ので",
+"上着 も 忘れない で ください ね 外 は 寒い ので",
+"上着 も 忘れない で ください 外 は 寒い ので"
+],
+"zh": "外面很冷，外套也別忘了帶喔。"
+},
 "ja 夜[よる] ちょっと うるさかった です": {
 "g": {
 "ちょっと 夜[よる] うるさかった です": {
@@ -86813,6 +94630,36 @@
 "夜 は 台湾 の ほう が 楽しい"
 ],
 "zh": "晚上是台灣比較好玩。"
+},
+"ja 夜[よる] は 夜市[よいち] が ある ので 台湾[たいわん] の ほう が 好[す]き です": {
+"g": {
+"夜[よる] は 台湾[たいわん] の ほう が 夜市[よいち] が ある ので 好[す]き です": {
+"gpt": 1,
+"sonnet": 1
+},
+"夜市[よいち] が ある ので 夜[よる] は 台湾[たいわん] の ほう が 好[す]き です": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"夜市[よいち] が ある ので 夜[よる] は 台湾[たいわん] の ほう が 好[す]き です",
+"夜[よる] は 台湾[たいわん] の ほう が 夜市[よいち] が ある ので 好[す]き です"
+],
+"x": [
+"日本[にほん]",
+"冬[ふゆ]",
+"公園[こうえん]",
+"朝[あさ]ごはん"
+]
+},
+"ok": [
+"夜市 が ある ので 夜 は 台湾 の ほう が 好き です",
+"夜 は 台湾 の ほう が 好き です 夜市 が ある ので",
+"台湾 の ほう が 好き です 夜 は 夜市 が ある ので"
+],
+"zh": "晚上我比較喜歡台灣，因為有夜市可以逛。"
 },
 "ja 夜[よる] も 降[ふ]ります か": {
 "g": {
@@ -87105,6 +94952,31 @@
 "大[おお]きい 荷物[にもつ] だめ なんです ね"
 ],
 "zh": "大行李不行，對吧。"
+},
+"ja 大[おお]きい 荷物[にもつ] は 持[も]ち込[こ]めない んです ね": {
+"g": {
+"持[も]ち込[こ]めない んです ね 大[おお]きい 荷物[にもつ] は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"持[も]ち込[こ]めない んです ね 大[おお]きい 荷物[にもつ] は"
+],
+"x": [
+"小[ちい]さい",
+"撮[と]れない",
+"使[つか]えない",
+"払[はら]えば"
+]
+},
+"ok": [
+"大きい 荷物 持ち込めない んです ね",
+"大きい 荷物 は 持ち込めない ね",
+"大きい 荷物 持ち込めない ね"
+],
+"zh": "大件行李不能帶進去，對吧。"
 },
 "ja 大[おお]きい 袋[ふくろ] みたいな もの です": {
 "g": {
@@ -89108,6 +96980,32 @@
 "ok": [],
 "zh": "你可以邊彈邊唱嗎？"
 },
+"ja 弾[ひ]きながら 歌[うた]ったり も します か": {
+"g": {
+"弾[ひ]きながら も 歌[うた]ったり します か": {
+"gpt": 0,
+"sonnet": 0
+},
+"歌[うた]ったり も します か 弾[ひ]きながら": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"弾[ひ]きながら も 歌[うた]ったり します か",
+"歌[うた]ったり も します か 弾[ひ]きながら"
+],
+"x": [
+"見[み]ながら",
+"習[なら]って",
+"弾[ひ]けます",
+"練習[れんしゅう]"
+]
+},
+"ok": [],
+"zh": "你也會邊彈邊唱嗎？"
+},
 "ja 弾[ひ]き語[がた]り を 練習[れんしゅう] して います": {
 "made": {
 "alt": [],
@@ -89137,6 +97035,33 @@
 "待ち合わせ"
 ],
 "zh": "我跟人約好了。"
+},
+"ja 待[ま]って いて くださって ありがとう ございます": {
+"g": {
+"ありがとう ございます 待[ま]って いて くださって": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"ありがとう ございます 待[ま]って いて くださって"
+],
+"x": [
+"手伝[てつだ]って",
+"教[おし]えて",
+"通[とお]して",
+"落[お]として"
+]
+},
+"ok": [
+"待って くださって ありがとう ございます",
+"待って いて くださって ありがとう",
+"待って くださって ありがとう",
+"ありがとう ございます 待って いて くださって",
+"ありがとう ございます 待って くださって"
+],
+"zh": "謝謝你等我。"
 },
 "ja 待[ま]ってて くれて ありがとう ございます": {
 "g": {
@@ -89568,6 +97493,31 @@
 },
 "ok": [
 "持[も]ち帰[かえ]り だめ なんです ね"
+],
+"zh": "不能外帶，對吧。"
+},
+"ja 持[も]ち帰[かえ]り は できない んです ね": {
+"g": {
+"できない んです ね 持[も]ち帰[かえ]り は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"できない んです ね 持[も]ち帰[かえ]り は"
+],
+"x": [
+"持[も]ち込[こ]めない",
+"撮[と]れない",
+"入[はい]れない",
+"食[た]べれば"
+]
+},
+"ok": [
+"持ち帰り できない んです ね",
+"持ち帰り は できない ね",
+"持ち帰り できない ね"
 ],
 "zh": "不能外帶，對吧。"
 },
@@ -90328,6 +98278,40 @@
 },
 "ok": [],
 "zh": "我想住到星期天。"
+},
+"ja 日曜日[にちようび] まで 泊[と]まりたいんです が 大丈夫[だいじょうぶ] です か": {
+"g": {
+"大丈夫[だいじょうぶ] です か 日曜日[にちようび] まで 泊[と]まりたいんです が": {
+"gpt": 1,
+"sonnet": 1
+},
+"日曜日[にちようび] まで 大丈夫[だいじょうぶ] です か 泊[と]まりたいんです が": {
+"gpt": 0,
+"sonnet": 0
+},
+"泊[と]まりたいんです が 日曜日[にちようび] まで 大丈夫[だいじょうぶ] です か": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"泊[と]まりたいんです が 日曜日[にちようび] まで 大丈夫[だいじょうぶ] です か",
+"大丈夫[だいじょうぶ] です か 日曜日[にちようび] まで 泊[と]まりたいんです が",
+"日曜日[にちようび] まで 大丈夫[だいじょうぶ] です か 泊[と]まりたいんです が"
+],
+"x": [
+"十二時[じゅうにじ]",
+"一週間[いっしゅうかん]",
+"払[はら]います",
+"変[か]わったんです"
+]
+},
+"ok": [
+"日曜日 まで 泊まりたいんです 大丈夫 です か",
+"大丈夫 です か 日曜日 まで 泊まりたいんです が"
+],
+"zh": "我想住到星期天，可以嗎？"
 },
 "ja 日曜日[にちようび] まで 泊[と]まります": {
 "made": {
@@ -93512,6 +101496,49 @@
 ],
 "zh": "真的很謝謝你。"
 },
+"ja 本当[ほんとう] に すみません 一時間[いちじかん] ぐらい 遅[おく]れそう です": {
+"g": {
+"すみません 本当[ほんとう] に 一時間[いちじかん] ぐらい 遅[おく]れそう です": {
+"gpt": 0,
+"sonnet": 1
+},
+"一時間[いちじかん] ぐらい 遅[おく]れそう です すみません 本当[ほんとう] に": {
+"gpt": 1,
+"sonnet": 1
+},
+"一時間[いちじかん] ぐらい 遅[おく]れそう です 本当[ほんとう] に すみません": {
+"gpt": 2,
+"sonnet": 2
+},
+"本当[ほんとう] に すみません 遅[おく]れそう です 一時間[いちじかん] ぐらい": {
+"gpt": 1,
+"sonnet": 1
+},
+"遅[おく]れそう です 一時間[いちじかん] ぐらい 本当[ほんとう] に すみません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"一時間[いちじかん] ぐらい 遅[おく]れそう です 本当[ほんとう] に すみません",
+"すみません 本当[ほんとう] に 一時間[いちじかん] ぐらい 遅[おく]れそう です",
+"一時間[いちじかん] ぐらい 遅[おく]れそう です すみません 本当[ほんとう] に",
+"本当[ほんとう] に すみません 遅[おく]れそう です 一時間[いちじかん] ぐらい",
+"遅[おく]れそう です 一時間[いちじかん] ぐらい 本当[ほんとう] に すみません"
+],
+"x": [
+"二十分[にじゅっぷん]",
+"七時[しちじ]",
+"遅[おく]れます",
+"切[き]れそうです"
+]
+},
+"ok": [
+"一時間 ぐらい 遅れそう です 本当 に すみません"
+],
+"zh": "真的很不好意思，我可能會晚一個小時左右。"
+},
 "ja 本当[ほんとう] に 好[す]き なんです ね": {
 "g": {
 "好[す]き なんです ね 本当[ほんとう] に": {
@@ -93532,6 +101559,84 @@
 },
 "ok": [],
 "zh": "你是真的很喜歡耶。"
+},
+"ja 本当[ほんとう] に 暑[あつ]い です ね 台湾[たいわん] は もっと 暑[あつ]い んです よ": {
+"g": {
+"暑[あつ]い です ね 本当[ほんとう] に もっと 暑[あつ]い んです よ 台湾[たいわん] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"暑[あつ]い です ね 本当[ほんとう] に 台湾[たいわん] は もっと 暑[あつ]い んです よ": {
+"gpt": 1,
+"sonnet": 1
+},
+"暑[あつ]い です よ ね 本当[ほんとう] に もっと 暑[あつ]い んです 台湾[たいわん] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"暑[あつ]い です よ ね 本当[ほんとう] に 台湾[たいわん] は もっと 暑[あつ]い んです": {
+"gpt": 1,
+"sonnet": 1
+},
+"暑[あつ]い んです ね 本当[ほんとう] に もっと 暑[あつ]い です よ 台湾[たいわん] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"暑[あつ]い んです ね 本当[ほんとう] に 台湾[たいわん] は もっと 暑[あつ]い です よ": {
+"gpt": 1,
+"sonnet": 1
+},
+"本当[ほんとう] に 暑[あつ]い です ね もっと 暑[あつ]い んです よ 台湾[たいわん] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"本当[ほんとう] に 暑[あつ]い です よ ね もっと 暑[あつ]い んです 台湾[たいわん] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"本当[ほんとう] に 暑[あつ]い です よ ね 台湾[たいわん] は もっと 暑[あつ]い んです": {
+"gpt": 2,
+"sonnet": 1
+},
+"本当[ほんとう] に 暑[あつ]い んです ね もっと 暑[あつ]い です よ 台湾[たいわん] は": {
+"gpt": 1,
+"sonnet": 1
+},
+"本当[ほんとう] に 暑[あつ]い んです ね 台湾[たいわん] は もっと 暑[あつ]い です よ": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"暑[あつ]い です ね 本当[ほんとう] に 台湾[たいわん] は もっと 暑[あつ]い んです よ",
+"本当[ほんとう] に 暑[あつ]い です ね もっと 暑[あつ]い んです よ 台湾[たいわん] は",
+"暑[あつ]い です ね 本当[ほんとう] に もっと 暑[あつ]い んです よ 台湾[たいわん] は",
+"本当[ほんとう] に 暑[あつ]い です よ ね 台湾[たいわん] は もっと 暑[あつ]い んです",
+"暑[あつ]い です よ ね 本当[ほんとう] に 台湾[たいわん] は もっと 暑[あつ]い んです",
+"本当[ほんとう] に 暑[あつ]い です よ ね もっと 暑[あつ]い んです 台湾[たいわん] は",
+"暑[あつ]い です よ ね 本当[ほんとう] に もっと 暑[あつ]い んです 台湾[たいわん] は",
+"本当[ほんとう] に 暑[あつ]い んです ね 台湾[たいわん] は もっと 暑[あつ]い です よ",
+"暑[あつ]い んです ね 本当[ほんとう] に 台湾[たいわん] は もっと 暑[あつ]い です よ",
+"本当[ほんとう] に 暑[あつ]い んです ね もっと 暑[あつ]い です よ 台湾[たいわん] は",
+"暑[あつ]い んです ね 本当[ほんとう] に もっと 暑[あつ]い です よ 台湾[たいわん] は"
+],
+"x": [
+"寒[さむ]い",
+"涼[すず]しい",
+"暖[あたた]かい",
+"強[つよ]い"
+]
+},
+"ok": [
+"本当 に 暑い です ね 台湾 は もっと 暑い んです",
+"本当 に 暑い です 台湾 は もっと 暑い んです よ",
+"本当 暑い です ね 台湾 は もっと 暑い んです よ",
+"暑い です ね 本当 に 台湾 は もっと 暑い んです よ",
+"本当 に 暑い ね 台湾 は もっと 暑い よ",
+"本当 暑い ね 台湾 は もっと 暑い よ"
+],
+"zh": "真的好熱喔，台灣還更熱呢。"
 },
 "ja 本当[ほんとう] に 楽[たの]しかった です": {
 "g": {
@@ -94426,6 +102531,41 @@
 ],
 "zh": "我喜歡唱歌。"
 },
+"ja 歌詞[かし] は 出[で]ないんです けど 一緒[いっしょ] に 歌[うた]いません か": {
+"g": {
+"一緒[いっしょ] に 歌[うた]いません か 歌詞[かし] は 出[で]ないんです けど": {
+"gpt": 1,
+"sonnet": 1
+},
+"歌[うた]いません か 一緒[いっしょ] に 歌詞[かし] は 出[で]ないんです けど": {
+"gpt": 1,
+"sonnet": 1
+},
+"歌詞[かし] は 出[で]ないんです けど 歌[うた]いません か 一緒[いっしょ] に": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"一緒[いっしょ] に 歌[うた]いません か 歌詞[かし] は 出[で]ないんです けど",
+"歌詞[かし] は 出[で]ないんです けど 歌[うた]いません か 一緒[いっしょ] に",
+"歌[うた]いません か 一緒[いっしょ] に 歌詞[かし] は 出[で]ないんです けど"
+],
+"x": [
+"歌[うた]",
+"曲[きょく]",
+"弾[ひ]けます",
+"歌[うた]いやすい"
+]
+},
+"ok": [
+"歌詞[かし] 出[で]ないんです けど 一緒[いっしょ] に 歌[うた]いません か",
+"一緒[いっしょ] に 歌[うた]いません か 歌詞[かし] は 出[で]ないんです けど",
+"一緒[いっしょ] に 歌[うた]いません か 歌詞[かし] 出[で]ないんです けど"
+],
+"zh": "沒有顯示歌詞，不過要不要一起唱？"
+},
 "ja 歌詞[かし] を 見[み]ないで 歌[うた]えます か": {
 "g": {
 "歌[うた]えます か 歌詞[かし] を 見[み]ないで": {
@@ -95158,6 +103298,29 @@
 "海 が 見える 部屋 が いい"
 ],
 "zh": "我想要看得到海的房間。"
+},
+"ja 海[うみ] が 見[み]える 部屋[へや] なら お願[ねが]いします": {
+"g": {
+"お願[ねが]いします 海[うみ] が 見[み]える 部屋[へや] なら": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"お願[ねが]いします 海[うみ] が 見[み]える 部屋[へや] なら"
+],
+"x": [
+"窓[まど]",
+"ベッド",
+"かからない",
+"食[た]べる"
+]
+},
+"ok": [
+"お願いします 海 が 見える 部屋 なら"
+],
+"zh": "看得到海的房間的話，就麻煩你。"
 },
 "ja 海[うみ] が 見[み]える 部屋[へや] に 替[か]えて もらえます か": {
 "made": {
@@ -96396,6 +104559,20 @@
 "zh": "非常抱歉"
 },
 "ja 申[もう]し訳[わけ] ありません 十分[じゅっぷん] ぐらい 遅[おく]れそう です": {
+"g": {
+"十分[じゅっぷん] ぐらい 遅[おく]れそう です 申[もう]し訳[わけ] ありません": {
+"gpt": 2,
+"sonnet": 2
+},
+"申[もう]し訳[わけ] ありません 遅[おく]れそう です 十分[じゅっぷん] ぐらい": {
+"gpt": 1,
+"sonnet": 1
+},
+"遅[おく]れそう です 十分[じゅっぷん] ぐらい 申[もう]し訳[わけ] ありません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "十分[じゅっぷん] ぐらい 遅[おく]れそう です 申[もう]し訳[わけ] ありません",
@@ -96935,6 +105112,37 @@
 },
 "ok": [],
 "zh": "是我要吃的。"
+},
+"ja 私[わたし] に は ちょっと 派手[はで] かも しれません": {
+"g": {
+"ちょっと 派手[はで] かも しれません 私[わたし] に は": {
+"gpt": 1,
+"sonnet": 1
+},
+"ちょっと 私[わたし] に は 派手[はで] かも しれません": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"ちょっと 私[わたし] に は 派手[はで] かも しれません",
+"ちょっと 派手[はで] かも しれません 私[わたし] に は"
+],
+"x": [
+"ゆるい",
+"重[おも]い",
+"小[ちい]さい",
+"予算[よさん]オーバー"
+]
+},
+"ok": [
+"ちょっと 私[わたし] に は 派手[はで] かも しれません",
+"私[わたし] に は ちょっと 派手[はで] かも",
+"ちょっと 私[わたし] に は 派手[はで] かも",
+"ちょっと 派手[はで] かも しれません 私[わたし] に は"
+],
+"zh": "對我來說，可能有點太花俏了。"
 },
 "ja 私[わたし] の 傘[かさ] は 見[み]つかりました か": {
 "made": {
@@ -97832,6 +106040,31 @@
 ],
 "zh": "我不太敢吃藥粉，藥丸比較好。"
 },
+"ja 粉薬[こなぐすり] は 苦手[にがて]な ので 錠剤[じょうざい] に して いただけます か": {
+"g": {
+"錠剤[じょうざい] に して いただけます か 粉薬[こなぐすり] は 苦手[にがて]な ので": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"錠剤[じょうざい] に して いただけます か 粉薬[こなぐすり] は 苦手[にがて]な ので"
+],
+"x": [
+"薬局[やっきょく]",
+"必要[ひつよう]な",
+"飲[の]んで",
+"なりました"
+]
+},
+"ok": [
+"錠剤 に して いただけます か 粉薬 は 苦手な ので",
+"粉薬 苦手な ので 錠剤 に して いただけます か",
+"錠剤 に して いただけます か 粉薬 苦手な ので"
+],
+"zh": "我不太敢吃藥粉，可以麻煩您改開藥丸嗎？"
+},
 "ja 紅茶[こうちゃ] と チーズケーキ を ください": {
 "g": {
 "チーズケーキ と 紅茶[こうちゃ] を ください": {
@@ -98007,6 +106240,12 @@
 "zh": "我想不用翻譯軟體直接聊天，所以在學。"
 },
 "ja 聞[き]いて も いい です か": {
+"g": {
+"いい です か 聞[き]いて も": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "いい です か 聞[き]いて も"
@@ -98997,6 +107236,12 @@
 "zh": "行李"
 },
 "ja 荷物[にもつ] お持[も]ち しましょう か": {
+"g": {
+"お持[も]ち しましょう か 荷物[にもつ]": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "お持[も]ち しましょう か 荷物[にもつ]"
@@ -99267,6 +107512,12 @@
 "zh": "可以幫我保管行李嗎？"
 },
 "ja 荷物[にもつ] 持[も]ちましょう か": {
+"g": {
+"持[も]ちましょう か 荷物[にもつ]": {
+"gpt": 1,
+"sonnet": 1
+}
+},
 "made": {
 "alt": [
 "持[も]ちましょう か 荷物[にもつ]"
@@ -100815,6 +109066,31 @@
 ],
 "zh": "請告訴我附近好吃的店。"
 },
+"ja 追加料金[ついかりょうきん] が かからない よう なら お願[ねが]いします": {
+"g": {
+"お願[ねが]いします 追加料金[ついかりょうきん] が かからない よう なら": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"お願[ねが]いします 追加料金[ついかりょうきん] が かからない よう なら"
+],
+"x": [
+"値段[ねだん]",
+"五千円[ごせんえん]",
+"ある",
+"見[み]える"
+]
+},
+"ok": [
+"追加料金 が かからない なら お願いします",
+"お願いします 追加料金 が かからない よう なら",
+"お願いします 追加料金 が かからない なら"
+],
+"zh": "如果不用另外加錢的話，就麻煩你了。"
+},
 "ja 送料[そうりょう] は いくら です か": {
 "g": {
 "いくら です か 送料[そうりょう] は": {
@@ -101273,6 +109549,36 @@
 },
 "ok": [],
 "zh": "在郵局隔壁。"
+},
+"ja 都合[つごう] が よければ 一緒[いっしょ] に 来[き]て もらえます か": {
+"g": {
+"一緒[いっしょ] に 来[き]て もらえます か 都合[つごう] が よければ": {
+"gpt": 1,
+"sonnet": 1
+},
+"都合[つごう] が よければ 来[き]て もらえます か 一緒[いっしょ] に": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"一緒[いっしょ] に 来[き]て もらえます か 都合[つごう] が よければ",
+"都合[つごう] が よければ 来[き]て もらえます か 一緒[いっしょ] に"
+],
+"x": [
+"来[き]ます",
+"行[い]きます",
+"戻[もど]られます",
+"約束[やくそく]"
+]
+},
+"ok": [
+"都合 よければ 一緒 に 来て もらえます か",
+"都合 が よければ 一緒 に 来て もらえます",
+"都合 よければ 一緒 に 来て もらえます"
+],
+"zh": "時間方便的話，可以陪我一起去嗎？"
 },
 "ja 酔[よ]い止[ど]め の 薬[くすり] は あります か": {
 "made": {
@@ -103027,6 +111333,31 @@
 ],
 "zh": "不能帶飲料進去，對吧。"
 },
+"ja 飲[の]み物[もの] は 持[も]ち込[こ]めない んです ね": {
+"g": {
+"持[も]ち込[こ]めない んです ね 飲[の]み物[もの] は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"持[も]ち込[こ]めない んです ね 飲[の]み物[もの] は"
+],
+"x": [
+"持[も]ち帰[かえ]り",
+"撮[と]れない",
+"使[つか]えない",
+"食[た]べれば"
+]
+},
+"ok": [
+"飲み物 持ち込めない んです ね",
+"飲み物 は 持ち込めない ね",
+"飲み物 持ち込めない ね"
+],
+"zh": "不能帶飲料進去，對吧。"
+},
 "ja 飲[の]み物[もの] は 私[わたし] が 頼[たの]みます ね": {
 "g": {
 "私[わたし] が 頼[たの]みます ね 飲[の]み物[もの] は": {
@@ -103055,6 +111386,31 @@
 "飲み物 私 が 頼みます ね"
 ],
 "zh": "飲料我來點喔。"
+},
+"ja 飲[の]み物[もの] も まだ 来[き]て いないんです が": {
+"g": {
+"まだ 飲[の]み物[もの] も 来[き]て いないんです が": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"まだ 飲[の]み物[もの] も 来[き]て いないんです が"
+],
+"x": [
+"サラダ",
+"ご飯[はん]",
+"いるんです",
+"冷[つめ]たいんです"
+]
+},
+"ok": [
+"飲み物 も まだ 来て いないんです",
+"まだ 飲み物 も 来て いないんです が",
+"まだ 飲み物 も 来て いないんです"
+],
+"zh": "飲料也還沒來。"
 },
 "ja 飲[の]み物[もの] も まだ 来[き]て いません": {
 "g": {
