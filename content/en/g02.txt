@@ -9,7 +9,7 @@
 @src 英國文化協會 LearnEnglish：Present simple | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple
 
 S 這幾句裡面，有 am 嗎？ | 沒有。am 是講「怎麼樣、是什麼」：好累、是學生。喜歡、喝、住這種是動作，直接接在 I 後面。 | <I like> music.=我喜歡音樂。; <I love> coffee.=我超喜歡咖啡。; <I don't drink>.=我不喝酒。
-T 兩個只能選一個 | 一句話裡，am 和動作不能一起放。「我好累」用 am，「我喜歡」直接講 I like。
+T 講平常的事，動作前面不放 am | 「我好累」用 am，「我喜歡」直接講 I like。正在做的事才會兩個一起出現（I'm working），第 12 課會講。
 B I live | 我住 |
 B in Taipei | 在台北 |
 J I live in Taipei. | 我住在台北。
@@ -19,14 +19,16 @@ X I work at a hotel. | 我在飯店上班。
 T 說「不」，用 don't | 動作前面放 don't。am not 是跟「怎麼樣」一起用的：I'm not hungry。
 B drink coffee | 喝咖啡 |
 X I don't drink coffee. | 我不喝咖啡。
-V 朋友放了一首歌，你很喜歡。 | I'm like this song. | 「我長得像這首歌。」like 前面多了 am，意思變成「像」 | I like this song. | 我喜歡這首歌。like 是動作，I 後面直接接
+B tea | 茶 |
+X I like tea. | 我喜歡茶。
+V 朋友放了一首歌，你很喜歡。 | I'm like this song. | 「我跟這首歌很像。」like 前面多了 am，意思變成「像」 | I like this song. | 我喜歡這首歌。like 是動作，I 後面直接接
 P 朋友說這家店最好吃，你也這樣覺得。 | I agree. | 我同意。 | I'm agree. | 「我是同意。」agree 是動作，前面不能有 am
 P 朋友問你要不要點麻辣鍋。你不吃辣。 | I don't eat spicy food. | 我不吃辣。 | I'm not eat spicy food. | 「我不是吃辣。」說動作的「不」，用 don't | I no eat spicy food. | 「我不吃辣。」聽得懂，可是 no 不能直接接動作
 D 下班的時候，同事 Mia 跟你一起等電梯。
 > So, where do you live? | 那你住哪裡？
 < I live in Taipei. How about you? | 住在台北，問她呢 | 我住在台北，你呢？
 > I live near here. Do you want to get coffee? | 我住這附近。要去喝杯咖啡嗎？
-< Sorry, I don't drink coffee. | 你不喝咖啡 | 不好意思，我不喝咖啡。
-> No problem! How about tea? | 沒關係！那喝茶呢？
+< Sorry, I don't drink coffee. How about tea? | 你不喝咖啡，問她喝茶怎麼樣 | 不好意思，我不喝咖啡。喝茶怎麼樣？
+> Sure! There's a nice place near here. | 好啊！這附近有一家不錯的店。
 < Sounds good! | 說好 | 好啊！
-W where=哪裡; do you live=你住; live=住; do you want to=你想不想; get coffee=去喝杯咖啡; no problem=沒關係; tea=茶; this song=這首歌; agree=同意; i agree=我同意; eat=吃; spicy food=辣的東西; hungry=餓; not=不
+W where=哪裡; do you live=你住; live=住; do you want to=你想不想; get coffee=去喝杯咖啡; tea=茶; this song=這首歌; agree=同意; i agree=我同意; eat=吃; spicy food=辣的東西; hungry=餓; not=不; sure=好啊; there's=有; a nice place=一家不錯的店; near here=這附近; how about=…怎麼樣

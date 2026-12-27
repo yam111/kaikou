@@ -13,7 +13,7 @@ DB = os.path.join(C.ROOT, 'tools', 'tone.json')                            # 句
 lock = threading.Lock()
 TRAP = '提醒用的句子'
 # 課文故意教「只對朋友講」的，不算太直接（課裡有講是跟朋友）
-FRIEND = {'ごめん、明日はちょっと…。', 'お水、飲む？', '歌、上手！', 'ありがとう。'}
+FRIEND = {'ごめん、明日はちょっと…。', 'お水、飲む？', '歌、上手！', 'ありがとう。', 'ラーメン食べる？', 'うん、食べる。', '昨日は行かなかった。', '行かなかった。', 'うん！'}
 
 HEAD = {
     'ja': '''你是日文母語者，也專門教外國人「看場合講話」。你很清楚哪些話日本人聽了會覺得失禮、被命令、被質問、被瞧不起，或覺得太隨便。
@@ -111,7 +111,7 @@ def rows(lang):
                     if x['who'] not in ('act', 'npc'):
                         zh = x['zh'] or next((y['zh'] for y in d['steps'] if y.get('t') and Z.key(lang, y['t']) == Z.key(lang, x['t']) and y.get('zh')), '')
                         ls.append((x['t'], zh, '對方剛說「%s」' % prev if prev else s['open']))
-        pack('%s第 %s 課：%s。對方是%s' % ('怎麼講才禮貌　' if d.get('base') == 400 else '', d['no'], d['title'], d['who']), ls)
+        pack('%s第 %s 課：%s。對方是%s' % ({400: '怎麼講才禮貌　', 500: '文法　'}.get(d.get('base'), ''), d['no'], d['title'], d['who']), ls)
     for no, f in C.scenes(lang):
         d = C.parse(f)
         ls = [(s['t'], s['zh'], s['cue']) for sk in d['say'] for s in sk['s']]

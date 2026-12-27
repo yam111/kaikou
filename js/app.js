@@ -103,10 +103,11 @@ view('group', (root, { i, s }) => {
 
 // ---------- 怎麼講才禮貌、文法：可以從頭上，也可以挑著上 ----------
 view('manners', (root, { k = '怎麼講才禮貌' }) => {
-  const S = C().man.filter(l => kindOf(l.no) === k), z = nextMan(k), early = l => l.after && !my().lv[100 + l.after]?.end;
+  const S = C().man.filter(l => kindOf(l.no) === k), z = nextMan(k), early = S[0]?.after && !my().lv[100 + S[0].after]?.end;
   root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>${k}</h1><span class="ic"></span></div>
-    <p class="secp mn">${KINDS[k][2]}</p>
-    <div class="path">${S.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no % 100}</i><span><b>${esc(l.title)}</b><small>${early(l) ? `「從零開始」上完第 ${l.after} 課再來最順` : esc(l.can)}</small></span></button>`; }).join('')}</div>`;
+    <p class="secp mn">${KINDS[k][2]}</p>${early ? `
+    <p class="secp">例句都是從「從零開始」那 ${S[0].after} 課來的，先上完那邊再來最順。</p>` : ''}
+    <div class="path">${S.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no % 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>`;
   root.onclick = e => { const b = e.target.closest('[data-z]'); if (b) go('lesson', { no: +b.dataset.z }); };
 });
 

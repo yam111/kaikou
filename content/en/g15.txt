@@ -16,7 +16,7 @@ B tonight | 今天晚上 |
 J I'm going to stay home tonight. | 我今晚要待在家。
 B I'll help you | 我來幫你 |
 X I'll help you! | 我來幫你！ | 同事搬著一個大箱子
-T 已經約好的，也可以用 ing | 排進行程裡的事，像明天要搬家、星期五要跟誰吃飯，常常直接用 ing 講。
+T 已經約好的，也可以用 ing | 排進行程裡的事，像明天要搬家、星期五要跟誰吃飯，也常常用 am、is、are 加 ing 講：I'm moving tomorrow。
 B What are you doing | 你…要做什麼 |
 B tomorrow | 明天 |
 X What are you doing tomorrow? | 你明天要做什麼？

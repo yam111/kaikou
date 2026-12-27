@@ -8,9 +8,9 @@
 @voice us-f2
 @src 英國文化協會 LearnEnglish：Prepositions of place: 'in', 'on', 'at' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/prepositions-place
 
-S 中文都是「在」。英文這三個字，差在哪裡？ | in 是在裡面，on 是貼在上面或靠在一邊，at 是在那個點。 | Yes, there's one <in> the lobby.=有，大廳就有一台。; It's <on> your left, over there.=在你的左手邊，那邊。; I'm a cook. I work <at> a pizza place.=我是廚師，在披薩店工作。
-C 前面放哪一個 | 先聽一遍，整組記起來。 | 前面放哪一個？ | Taipei > in Taipei = 在台北 ~ on Taipei; the second floor > on the second floor = 在二樓 ~ in the second floor; the bus > on the bus = 在公車上 ~ at the bus; my car > in my car = 在我車上 ~ at my car; home > at home = 在家 ~ in home ~ on home
-B They're | 它們、他們 |
+S 中文都是「在」。英文這三個字，差在哪裡？ | in 是在裡面，on 是在上面、在哪一邊，at 是在那個地點。 | Yes, there's one <in> the lobby.=有，大廳就有一台。; It's <on> your left, over there.=在你的左手邊，那邊。; I'm a cook. I work <at> a pizza place.=我是廚師，在披薩店工作。
+C 前面放哪一個 | 先聽一遍，整組記起來。 | 前面放哪一個？ | Taipei > in Taipei = 在台北 ~ on Taipei; the second floor > on the second floor = 在二樓 ~ in the second floor; my left > on my left = 在我的左手邊 ~ in my left ~ at my left; my car > in my car = 在我的車裡 ~ on my car; home > at home = 在家 ~ in home ~ on home
+B They're | 它們 | 就是 they are 黏在一起。鑰匙有好幾支，所以用 they。
 B in my bag | 在我的包包裡 |
 J They're in my bag. | 在我的包包裡。
 B on the table | 在桌上 |
@@ -18,17 +18,17 @@ X It's on the table. | 在桌上。
 B at the bus stop | 在公車站 |
 X I'm at the bus stop. | 我在公車站。
 T 坐車的時候，兩種都有 | 公車、火車、飛機可以站起來走動，用 on。自己的車、計程車坐進去就不能走動，用 in。
-V 朋友打電話問你到哪裡了。你在公車上。 | I'm in the bus. | 「我在公車裡面。」聽得懂，可是大家都說 on the bus | I'm on the bus. | 我在公車上。
-P 朋友問你人在哪裡。你在家。 | I'm at home. | 我在家。 | I'm in home. | 「我在家的裡面。」home 前面固定用 at
-P 你的手機忘在計程車上，要打電話給車行。 | I left my phone in the taxi. | 我把手機忘在計程車上了。 | I left my phone on the taxi. | 「我把手機忘在計程車的車頂上了。」計程車用 in
+V 朋友打電話問你到哪裡了。你在公車上。 | I'm in the bus. | 「我在公車裡面。」聽得懂，可是通常說 on the bus | I'm on the bus. | 我在公車上。
+P 朋友問你人在哪裡。你在家。 | I'm at home. | 我在家。只說 I'm home 也可以 | I'm in home. | 「我在家的裡面。」home 前面用 at，不用 in
+P 你的手機忘在計程車上，要打電話給車行。 | I left my phone in the taxi. | 我把手機忘在計程車上了。 | I left my phone on the taxi. | 「我把手機忘在計程車外面了。」像放在車頂上。計程車用 in
 D 你跟艾瑪準備出門，要去搭公車。
 > Where are the keys? | 鑰匙在哪裡？
 < They're in my bag. | 在你的包包裡 | 在我的包包裡。
 > Great! And my phone? | 太好了！那我的手機呢？
 < It's on the table. | 在桌上 | 在桌上。
-> Thanks! You go first. I need my shoes. | 謝謝！你先走，我找一下鞋子。
+> Thanks! You go ahead. I need to find my shoes. | 謝謝！你先走，我找一下鞋子。
 : 五分鐘後，艾瑪打電話來。
 > Hey, where are you? | 欸，你在哪裡？
 < I'm at the bus stop. | 你在公車站 | 我在公車站。
 > OK, I'm coming! | 好，我來了！
-W taipei=台北; the second floor=二樓; the bus=公車; my car=我的車; home=家; where are=…在哪裡; the keys=鑰匙; great=太好了; and my phone=那我的手機呢; you go first=你先走; i need=我需要; my shoes=我的鞋子; hey=欸; where are you=你在哪裡; i'm coming=我來了; i left my phone=我把手機忘在; the taxi=計程車; in the taxi=在計程車上; on the taxi=在計程車頂上; in the bus=在公車裡面; on the bus=在公車上; at home=在家; in home=在家裡面; there's one=有一個; the lobby=大廳; in=在…裡; on=在…上; at=在（那個點）; your left=你的左邊; over there=那邊; a cook=廚師; a pizza place=披薩店; i work=我工作; thanks=謝謝
+W taipei=台北; the second floor=二樓; the bus=公車; my car=我的車; home=家; where are=…在哪裡; the keys=鑰匙; great=太好了; and my phone=那我的手機呢; my shoes=我的鞋子; hey=欸; where are you=你在哪裡; i'm coming=我來了; i left my phone=我把手機忘在; the taxi=計程車; in the taxi=在計程車上; in the bus=在公車裡面; on the bus=在公車上; at home=在家; in home=在家裡面; there's one=有一個; the lobby=大廳; in=在…裡; on=在…上; at=在（那個點）; your left=你的左邊; over there=那邊; a cook=廚師; a pizza place=披薩店; i work=我工作; thanks=謝謝; my left=我的左邊; you go ahead=你先走; i need to find=我要找; on the taxi=在計程車外面

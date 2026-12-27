@@ -2,32 +2,32 @@
 @title can、should 後面，動作不變
 @term 情態助動詞
 @pic puzzle-piece
-@can 你可以試試這家店。我得走了。
+@can 我們可以試試這家店。我得走了。
 @win 成功！明天約好吃飯了
 @who 同事 Mia
 @voice us-f
 @src Perfect English Grammar：Modal verbs | https://www.perfect-english-grammar.com/modal-verbs.html
 
-S can 後面的動作，樣子有變嗎？ | 沒有，都是原來的樣子。can、should 後面直接接動作：不加 to，不加 s，不加 ing。 | Can I <sit> here?=我可以坐這裡嗎？; Can I <pay> with a card?=可以刷卡嗎？; Sorry, can you <say> that again?=不好意思，可以再說一次嗎？
-B You should | 你可以、你應該 |
+S can 後面的動作，樣子有變嗎？ | 沒有，都是原來的樣子。can 後面直接接動作：不加 to，不加 s，不加 ing。 | Can I <sit> here?=我可以坐這裡嗎？; Can I <pay> with a card?=可以刷卡嗎？; Sorry, can you <say> that again?=不好意思，可以再說一次嗎？
+B We should | 我們可以、我們應該 |
 B try this place | 試試這家店 |
-J You should try this place. | 你可以試試這家店。
+J We should try this place. | 我們可以試試這家店。
 B I have to | 我得、我一定要 |
 B go now | 現在走 |
 X I have to go now. | 我得走了。
 B I can't | 我沒辦法、我不能 |
 B tonight | 今天晚上 |
 X Sorry, I can't tonight. | 不好意思，我今晚沒辦法。
-T 三個輕重不一樣 | can 是可以。should 是建議，跟朋友推薦餐廳很常講；對長輩、主管、客戶說 You should，聽起來像在教他做事。have to 是一定要，You have to 聽起來像命令。
-V 你想說你會游泳。 | I can to swim. | 「我會去游泳。」can 後面不放 to，直接接動作 | I can swim. | 我會游泳。
-P 有人問你朋友會不會說日文。她會。 | She can speak Japanese. | 她會說日文。講她，speak 也不加 s | She can speaks Japanese. | 「她會說日文。」can 後面永遠用原來的樣子，不加 s | She cans speak Japanese. | 「她會說日文。」can 自己也不加 s
+T 三個意思不一樣 | can 是可以、會。should 是「這樣比較好」。have to 是得、一定要。跟朋友推薦餐廳，You should try、You have to try 都很常講。對長輩、主管、客戶，兩個聽起來都像在教他做事，先不要用。
+V 你想說你會游泳。 | I can to swim. | 「我會游泳。」聽得懂，可是 can 後面不放 to，直接接動作 | I can swim. | 我會游泳。
+P 有人問你朋友會不會說日文。她會。 | She can speak Japanese. | 她會說日文。講她，speak 也不加 s | She can speaks Japanese. | 「她會說日文。」can 後面用原來的樣子，不加 s | She cans speak Japanese. | 「她會說日文。」can 自己也不加 s
 P 朋友要來你家吃飯，問要帶什麼。你想說不用帶。 | You don't have to bring anything. | 你不用帶東西來。 | You must not bring anything. | 「你絕對不准帶東西來。」must not 是禁止，不是「不用」 | You shouldn't bring anything. | 「你不該帶東西來。」聽起來像在怪他
 D 下班前，同事 Mia 過來找你。
 > Hey! Do you want to get dinner tonight? | 欸！今晚要一起吃晚餐嗎？
 < Sorry, I can't tonight. | 今晚沒辦法 | 不好意思，我今晚沒辦法。
 > No problem! How about tomorrow? | 沒關係！那明天呢？
-< Sounds good! You should try this place. | 說好，給她看手機，推薦這家店 | 好啊！你可以試試這家店。
+< Sounds good! We should try this place. | 說好，給她看手機，說可以去試試這家店 | 好啊！我們可以試試這家店。
 > Wow, it looks great! | 哇，看起來好棒！
-< I have to go now. See you! | 你得走了，說再見 | 我得走了，再見！
+< Sorry, I have to go now. See you! | 不好意思，你得走了，說再見 | 不好意思，我得走了，再見！
 > See you tomorrow! | 明天見！
 W can i=我可以…嗎; sit=坐; pay=付錢; with a card=用卡; say=說; that again=那個再一次; can you=你可以…嗎; can=可以、會; swim=游泳; speak japanese=說日文; speak=說; japanese=日文; she can=她會; you don't have to=你不用; bring=帶; anything=任何東西; you must not=你絕對不准; you shouldn't=你不該; hey=欸; do you want to=你想不想; get dinner=吃晚餐; no problem=沒關係; how about tomorrow=那明天呢; wow=哇; it looks great=看起來好棒; see you=再見; tomorrow=明天; i can=我會; to=（連接用）; here=這裡

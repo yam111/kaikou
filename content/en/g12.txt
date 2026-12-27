@@ -10,25 +10,25 @@
 
 S 這幾句是「現在正在做」，還是「平常都這樣」？ | 平常都這樣。動作直接講，就是平常的事。要說現在正在做，樣子要換。 | <I work> at a hotel.=我在飯店上班。; <I don't drink> coffee.=我不喝咖啡。; <She lives> near here.=她住這附近。
 T 正在做：am、is、are 加上 ing | 兩個都要有，少一個就不對：I'm working。這時候 am 和動作可以一起放，因為動作加了 ing。
-C 加 ing 的樣子 | 多半直接加。e 結尾的，先拿掉 e。run、sit 這種短的，最後一個字母寫兩次。 | 「正在…」是哪一個？ | eat > eating = 吃 ~ eatting ~ eatign; make > making = 做 ~ makeing ~ makking; take > taking = 拿、拍 ~ takeing ~ takking; run > running = 跑 ~ runing ~ runeing; sit > sitting = 坐 ~ siting ~ siteing
+C 加 ing 的樣子 | 多半直接加。make、take 最後的 e 不發音，先拿掉。run、sit 這種「一個母音加一個子音」結尾的短字，最後一個字母寫兩次。 | 「正在…」是哪一個？ | eat > eating = 吃 ~ eatting ~ eatign; make > making = 做 ~ makeing ~ makking; take > taking = 拿、拍 ~ takeing ~ takking; run > running = 跑 ~ runing ~ runeing; sit > sitting = 坐 ~ siting ~ siteing
 B I'm working | 我正在工作 |
 B right now | 現在 |
 J I'm working right now. | 我現在正在工作。
-B What are you | 你…什麼 |
-B doing | 正在做 |
-X What are you doing? | 你在做什麼？
+B Are you | 你…嗎 | 要問的時候，把 are 搬到最前面。
+B working | 在工作 |
+X Are you working? | 你在工作嗎？ | 朋友傳訊息說他還在公司
 B I'm looking for | 我在找 |
 B a gift | 禮物 |
 X I'm looking for a gift. | 我在找禮物。
-V 朋友打電話來，你正在吃晚餐。 | I eat dinner. | 「我平常會吃晚餐。」朋友會覺得奇怪，怎麼突然講這個 | I'm eating dinner. | 我正在吃晚餐。現在正在做，用 I'm 加 ing
-P 朋友打電話來，你正在開車。 | I'm driving. | 我在開車。 | I driving. | 「我開車中。」少了 am，句子是斷的 | I drive. | 「我會開車。」變成在講你平常開車
-P 朋友問你現在想吃什麼。 | I want pizza. | 我想吃披薩。想要、喜歡、知道，不加 ing | I'm wanting pizza. | 「我正在想要披薩。」想要、喜歡、知道是心裡的事，不用 ing
+V 朋友打電話來，你正在吃晚餐。 | I eat dinner. | 「我平常會吃晚餐。」變成在講平常的事，沒說你現在正在吃 | I'm eating dinner. | 我正在吃晚餐。現在正在做，用 I'm 加 ing
+P 朋友打電話來，你正在開車。 | I'm driving. | 我在開車。 | I driving. | 「我開車中。」少了 am，句子是斷的 | I drive. | 「我平常開車。」變成在講平常的事，沒說你現在正在開
+P 朋友給你看一家店的照片，你知道這家店。 | I know this place. | 我知道這家店。知道、喜歡、想要，平常不加 ing | I'm knowing this place. | 「我正在知道這家店。」「知道」不是正在做的動作，直接說 I know
 D 你在百貨公司挑禮物，艾瑪打電話來。
-> Hi, Alex! What are you doing? | 嗨，艾力克斯！你在做什麼？
-< I'm looking for a gift. | 你在找禮物 | 我在找禮物。
+> Hi, Alex! Are you at home? | 嗨，艾力克斯！你在家嗎？
+< No, I'm looking for a gift. | 不在，你在找禮物 | 沒有，我在找禮物。
 > Nice! How about a T-shirt? | 真好！T 恤怎麼樣？
-< Sounds good! What are you doing? | 說不錯，換你問她在做什麼 | 不錯耶！你在做什麼？
-> I'm working right now. I have so much to do! | 我正在工作，事情好多！
-< OK. See you at seven! | 說好，七點見 | 好，七點見！
+< Sounds good! Are you working? | 說不錯，問她是不是在工作 | 不錯耶！你在工作嗎？
+> Yes, I'm working right now. I'll be done at six. | 對，我正在工作，六點會做完。
+< OK! See you at seven! | 說好，七點見 | 好！七點見！
 > See you! | 到時候見！
-W eat=吃; make=做; take=拿、拍; run=跑; sit=坐; dinner=晚餐; i'm eating=我正在吃; i eat=我吃; i'm driving=我正在開車; driving=開車; i drive=我開車; i want=我想要; wanting=想要; nice=真好; so much to do=好多事要做; i have=我有; alex=艾力克斯; pizza=披薩; i work=我上班; at a hotel=在飯店; drink coffee=喝咖啡; she lives=她住; i=我
+W eat=吃; make=做; take=拿、拍; run=跑; sit=坐; dinner=晚餐; i'm eating=我正在吃; i eat=我吃; i'm driving=我正在開車; driving=開車; i drive=我開車; nice=真好; alex=艾力克斯; i work=我上班; at a hotel=在飯店; drink coffee=喝咖啡; she lives=她住; i=我; at home=在家; at seven=七點; i know=我知道; knowing=知道; this place=這家店; see you=…見; i'll be done=我會做完; at six=六點

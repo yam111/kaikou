@@ -5,11 +5,11 @@
 @can 這個比較便宜。有大一點的嗎？
 @win 成功！買到剛剛好的衣服了
 @who 店員
-@voice us-m2
+@voice us-f
 @src 英國文化協會 LearnEnglish：Comparative adjectives | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/comparative-adjectives
 
-S 這幾句都在講「怎麼樣」。要說「比較冷、比較漂亮」，要怎麼變？ | 短的字後面加 er：colder。長的字前面放 more：more beautiful。good 最特別，整個換成 better。 | It's <cold>.=好冷。; It's <beautiful>.=好漂亮。; It's really <good>.=真的很好。
-C 「比較…」的樣子 | y 結尾換成 ier。big 這種短的，最後一個字母寫兩次。 | 「比較…」是哪一個？ | cheap > cheaper = 比較便宜 ~ more cheap ~ cheapper; big > bigger = 比較大 ~ more big ~ biger; easy > easier = 比較簡單 ~ easyer ~ more easier; expensive > more expensive = 比較貴 ~ expensiver ~ more expensiver; good > better = 比較好 ~ gooder ~ more good
+S 這三個「怎麼樣」的字，哪一個特別長？ | beautiful。要說「比較漂亮」，長的字前面放 more：more beautiful。短的字後面加 er：colder。good 最特別，整個換成 better。 | It's <cold>.=好冷。; It's <beautiful>.=好漂亮。; It's really <good>.=真的很好。
+C 「比較…」的樣子 | y 結尾換成 ier。big 這種「一個母音加一個子音」結尾的短字，最後一個字母寫兩次。 | 「比較…」是哪一個？ | cheap > cheaper = 比較便宜 ~ more cheap ~ cheapper; big > bigger = 比較大 ~ more big ~ biger; easy > easier = 比較簡單 ~ easyer ~ more easier; expensive > more expensive = 比較貴 ~ expensiver ~ more expensiver; good > better = 比較好 ~ gooder ~ more good
 B This one is | 這個 |
 B cheaper | 比較便宜 |
 J This one is cheaper. | 這個比較便宜。
@@ -18,9 +18,9 @@ B than that one | 比那個 |
 X This one is cheaper than that one. | 這個比那個便宜。
 B a bigger size | 大一點的尺寸 |
 X Do you have a bigger size? | 有大一點的嗎？ | 你試穿一件衣服，有點緊
-V 朋友問你哪一件好，你想說這件比較便宜。 | This one is more cheap. | 「這個更多便宜。」短的字不用 more，後面直接加 er | This one is cheaper. | 這個比較便宜。
+V 朋友問你哪一件好，你想說這件比較便宜。 | This one is more cheap. | 「這個更多便宜。」cheap 是短的字，後面加 er 就好，不用 more | This one is cheaper. | 這個比較便宜。
 P 朋友問你要搭公車還是火車。火車比較快。 | The train is faster. | 火車比較快。 | The train is more faster. | 「火車更比較快。」more 和 er 只能選一個 | The train is more fast. | 「火車更多快。」fast 是短的字，加 er
-P 你走出門，發現今天比昨天冷。 | It's colder than yesterday. | 比昨天冷。 | It's cold than yesterday. | 「冷，比昨天。」有 than，前面的 cold 也要變成 colder | It's than yesterday colder. | 「比昨天，更冷。」照中文的順序排了，than 要放最後面
+P 你走出門，發現今天比昨天冷。 | It's colder than yesterday. | 比昨天冷。 | It's cold than yesterday. | 「冷，比昨天。」有 than，前面的 cold 也要變成 colder | It's than yesterday colder. | 「比昨天，更冷。」照中文的順序排了。先說 colder，than yesterday 整組放後面
 D 你在服飾店試穿一件衣服，走出試衣間。
 > Hi! How does it fit? | 你好！合身嗎？
 < Do you have a bigger size? | 問有沒有大一點的 | 有大一點的嗎？

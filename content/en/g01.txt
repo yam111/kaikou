@@ -20,9 +20,9 @@ J She's really nice. | 她人很好。
 B they're | 他們 |
 X They're really nice. | 他們人很好。
 B not hungry | 不餓 | 說「不」，就在 am、is、are 後面加 not。
-X I'm not hungry. | 我不餓。 | 同事找你吃午餐，你剛吃過
-P 你跟朋友逛街，看到一件外套貴得嚇人。 | It's so expensive. | 好貴喔。東西用 it，後面接 's | It so expensive. | 「它好貴。」少了 is，句子是斷的 | Is so expensive. | 「好貴。」少了前面的 it。中文可以不說「它」，英文不行
-P 有人問你爸媽在哪裡。他們在日本。 | They're in Japan. | 他們在日本。兩個人，用 are | They in Japan. | 「他們在日本。」少了 are | They's in Japan. | 「他們在日本。」兩個以上不能用 is
+X I'm not hungry. | 我不餓。 | 朋友問你餓不餓，你剛吃過
+P 你跟朋友逛街，看到一件外套貴得嚇人。 | It's so expensive. | 好貴喔。東西用 it，後面接 's | It so expensive. | 「它好貴。」少了 is，句子是斷的 | Is so expensive. | 「好貴。」有 is，前面就要有 it。聊天的時候只說 So expensive! 也可以
+P 有人問你爸媽在哪裡。他們在日本。 | They're in Japan. | 他們在日本。兩個人，用 are | They in Japan. | 「他們在日本。」標準的英文，中間要有 are | They's in Japan. | 「他們在日本。」兩個以上不能用 is
 D 新同事 Mia 第一天上班，午休時跟你聊天。
 > Hi, I'm Mia. I'm new here. | 嗨，我是 Mia，我是新來的。
 < Hi, I'm Alex. Nice to meet you. | 說你的名字，很高興認識她 | 嗨，我是艾力克斯，很高興認識你。

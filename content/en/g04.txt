@@ -8,7 +8,7 @@
 @voice us-m
 @src 英國文化協會 LearnEnglish：Articles: 'a', 'an', 'the' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the
 
-S 中文沒有、英文有的，是哪個小字？ | a，意思是「一個」。講到一個人、一樣東西，英文前面一定要放。 | I'm <a> designer.=我是設計師。; I'm <a> student.=我是學生。; Can I get <a> coffee?=可以給我一杯咖啡嗎？
+S 中文沒有、英文有的，是哪個小字？ | a，意思是「一個」。介紹自己的職業、點一杯咖啡，這種數得出一個兩個的，前面要放。 | I'm <a> designer.=我是設計師。; I'm <a> student.=我是學生。; Can I get <a> coffee?=可以給我一杯咖啡嗎？
 T 有時候是 an | 看後面的字怎麼念。開頭是 a、e、i、o、u 那種音，就用 an，念起來才接得順。看的是聲音，不是拼字。
 C a 還是 an | 點一點，聽聽看接起來的樣子。hour 的 h 不發音，university 開頭念起來像 you。 | 前面放哪一個？ | egg > an egg = 一顆蛋 ~ a egg; umbrella > an umbrella = 一把雨傘 ~ a umbrella; hour > an hour = 一個小時 ~ a hour; bag > a bag = 一個包包 ~ an bag; university > a university = 一間大學 ~ an university
 B a teacher | 老師 |
@@ -18,7 +18,7 @@ X I'm an engineer. | 我是工程師。
 B an umbrella | 一把雨傘 |
 X Do you have an umbrella? | 你有雨傘嗎？ | 要走的時候，外面下雨了
 T 這些不用 a | 數不出一個兩個的，像 music、water、meat，還有前面已經有 my、this 的，都不放 a。 | I like music. | 我喜歡音樂。
-V 有人問你做什麼工作。 | I'm teacher. | 「我是老師。」少了 a。聽得懂，可是一聽就知道漏了一個字 | I'm a teacher. | 我是老師。講自己的工作，前面一定要有 a
+V 有人問你做什麼工作。 | I'm teacher. | 「我是老師。」少了 a。聽得懂，可是一聽就知道漏了一個字 | I'm a teacher. | 我是老師。講自己的工作，前面放 a 或 an
 P 你在飯店，想跟櫃台借雨傘。 | Do you have an umbrella? | 你們有雨傘嗎？ | Do you have umbrella? | 「你們有雨傘嗎？」少了 an | Do you have a umbrella? | 「你們有雨傘嗎？」umbrella 開頭的音要用 an，不然兩個音會撞在一起
 P 朋友問你平常喜歡什麼。你喜歡音樂。 | I like music. | 我喜歡音樂。音樂數不出一個兩個，不放 a | I like a music. | 「我喜歡一個音樂。」音樂不能一個一個數
 D 朋友的聚會快結束了，隔壁的 Jake 跟你聊天。
