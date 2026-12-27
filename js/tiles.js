@@ -4,7 +4,7 @@
 import { $, C, esc, shuffle, choose, onFlip } from './ui.js';
 import { st } from './store.js';
 import { play } from './voice.js';
-import { chips, rubyHtml, roma } from './text.js';
+import { chips, rubyHtml, roma, quo } from './text.js';
 
 const L = () => st().lang, MAX = 8;                                       // 一次最多幾塊。再多就把教過的整塊併起來（Can I get）
 
@@ -108,7 +108,7 @@ function judge(q, T) {
   const off = mine.filter(t => !keep.includes(t)), u = q.sound ? '個音' : '塊', rest = left.length ? `，還差 ${left.length} ${u}` : '';
   if (more.length) {
     const [x] = more, y = more.length === 1 && left.length === 1 && left[0];
-    return { bad: more, text: more.length > 1 ? `紅框的這裡用不到` : q.sound ? `這裡沒有 ${name(x)} 這個音` : x.zh && y?.zh ? `${name(x)} 是「${esc(x.zh)}」，這裡要的是「${esc(y.zh)}」` : x.zh ? `${name(x)} 是「${esc(x.zh)}」，這裡用不到` : `${name(x)} 這裡用不到` };
+    return { bad: more, text: more.length > 1 ? `紅框的這裡用不到` : q.sound ? `這裡沒有 ${name(x)} 這個音` : quo(x) && y && quo(y) ? `${name(x)} 是「${esc(quo(x))}」，這裡要的是「${esc(quo(y))}」` : quo(x) ? `${name(x)} 是「${esc(quo(x))}」，這裡用不到` : `${name(x)} 這裡用不到` };
   }
   if (off.length) return { bad: off, text: left.length ? `紅框的放錯位置${rest}` : `${q.sound ? '音' : '詞'}都對了，紅框的換個位置` };
   let gap = 0;

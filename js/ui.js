@@ -2,7 +2,7 @@
 import { st, my, save, star, addTalk, addSaid } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
-import { esc, line, gloss, words, chips, chipsHtml, bare, kkAt, beat } from './text.js';
+import { esc, line, gloss, fitAt, words, chips, chipsHtml, bare, kkAt, beat } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
@@ -248,12 +248,14 @@ document.addEventListener('click', e => {
   if (!w || was || w.closest('[data-o]')) return;                        // 選項裡的字不查，免得選答案時跳出來
   const ln = w.closest('[data-lang]')?.dataset.lang || st().lang, d = C(), own = d?.by[w.closest('[data-no]')?.dataset.no];
   const s = w.dataset.z && d?.sby?.[w.closest('[data-no]')?.dataset.no];
-  let g = s ? tale(w, ln, s.gl) : own ? gloss(ln, w, { ...d.common, ...own.word }) : {};
+  const cz = !s && d && w.closest('.ln')?.dataset.cz, z = d?.zby?.[w.closest('[data-no]')?.dataset.no];
+  let g = s ? tale(w, ln, s.gl) : cz ? fitAt(ln, w, JSON.parse(cz), own ? taught(999, own.word) : z ? taught(z.no, z.word) : taught(), own ? d.common : d.dict) : {};      // 這個字在這一句的意思；沒有另外寫的就查字典
+  if (!g.zh && own) g = gloss(ln, w, { ...d.common, ...own.word });
   if (!g.zh) g = gloss(ln, w, d?.dict || {});
   if (!g.zh) return;
   const tip = $('#tip'), kk = ln === 'en' ? kkOf(g.w, g.p, g.n) : g.k !== g.w ? g.k : '';
   (g.els || [w]).forEach(x => x.classList.add('at'));
-  tip.innerHTML = `<b lang="${ln}">${esc(g.w)}${kk ? ` <i>${ln === 'en' ? `[${esc(kk)}]` : esc(kk)}</i>` : ''}</b>${esc(g.zh)}`;
+  tip.innerHTML = `<b lang="${ln}">${esc(g.w)}${kk ? ` <i>${ln === 'en' ? `[${esc(kk)}]` : esc(kk)}</i>` : ''}</b>${esc(g.zh)}${g.was ? `<small>平常是「${esc(g.was)}」</small>` : ''}`;
   tip.style.left = tip.style.top = '0px';
   tip.classList.add('on');
   const r = w.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;

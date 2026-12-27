@@ -5,7 +5,7 @@ import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait
 import { st, save } from './store.js';
 import { verdict, missing, romaOf, plain, hit, musing, repair, NEAR } from './match.js';
 import { preload, play } from './voice.js';
-import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para } from './text.js';
+import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para, quo, czAt } from './text.js';
 import { phones } from './phones.js';
 import { points, whole, word, paint, wipe, advice, card, compare, wire, mini } from './rate.js';
 import { ill, illOf, load, sceneOf, eventOf } from './ill.js';
@@ -81,7 +81,7 @@ function lost(d, cs, r) {
   const m = missing(cs, r), n = m.filter(Boolean).length, el = $$('.hl .cp', d);
   if (cs.length < 2 || !n || n === cs.length) return near(r) || '跟著聲音慢慢念就好';
   if (el.length === cs.length) el.forEach((e, i) => e.classList.toggle('ms', m[i]));
-  const zh = cs.filter((c, i) => m[i] && c.zh).map(c => `「${esc(c.zh)}」`);
+  const zh = cs.filter((c, i) => m[i] && quo(c)).map(c => `「${esc(quo(c))}」`);
   return zh.length === n && n < 3 ? `${zh.join('')}這裡沒聽清楚` : '框起來的地方沒聽清楚';
 }
 
@@ -297,7 +297,7 @@ export const DO = {
 
   // 換一個詞：新的那個看得到，其他的只留中文，自己拼
   async swap(box, s, c) {
-    const nu = chips(L(), s, c.own, c.dict).filter(x => s.show?.includes(x.k) && x.zh);
+    const nu = chips(L(), s, c.own, c.dict).filter(x => s.show?.includes(x.k) && quo(x));
     return DO.recall(box, { ...s, tag: nu.length === 1 ? `換成「${esc(nu[0].zh)}」，用${NAME()}講講看` : `自己拼一句，用${NAME()}講講看`, hint: 1, swap: true }, c);
   },
 
@@ -455,7 +455,7 @@ export const DO = {
   async spot(box, s, c) {
     const lit = (t, html) => t.split(/(<[^>]+>)/).map(p => (p[0] === '<' ? `<mark>${html(p.slice(1, -1))}</mark>` : html(p))).join('');
     const fo = x => (L() === 'ja' ? x.hi.split(/\s+/).map(w => lit(w, rubyHtml)).join('') : lit(x.hi, esc)), ro = x => (x.hr ? `<span class="ro">${lit(x.hr, esc)}</span>` : '');
-    const d = scr(box, '先看一看', `${para('ask', s.title)}<div class="rows">${s.items.map(x => `<div class="it hl"><span class="ln" data-lang="${L()}"><span class="fo" lang="${L()}">${fo(x)}</span>${ro(x)}<span class="zh">${esc(x.zh)}</span></span>${btns(x)}</div>`).join('')}</div>`, next('看答案', 'see'), 'list spot');
+    const d = scr(box, '先看一看', `${para('ask', s.title)}<div class="rows">${s.items.map(x => `<div class="it hl"><span class="ln" data-lang="${L()}"${czAt(x)}><span class="fo" lang="${L()}">${fo(x)}</span>${ro(x)}<span class="zh">${esc(x.zh)}</span></span>${btns(x)}</div>`).join('')}</div>`, next('看答案', 'see'), 'list spot');
     if (await choose(d) === null) return null;
     $('.rows', d).insertAdjacentHTML('beforebegin', `<div class="got">${para('say', s.text)}</div>`);
     d.classList.add('seen');

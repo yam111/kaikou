@@ -2,6 +2,7 @@
 import hashlib, json, os, re, subprocess, sys
 import course as C
 import extra
+import gloss
 import kk
 import pics
 import story
@@ -153,6 +154,7 @@ def main():
         ts = show.pack(lang, au, lambda d, pages: mix.ask(lang, d, pages, voices), lambda x, r: mix.both(lang, [au(x, v, r) for v in ('oyama', 'kawashima')], voices))      # 聽短劇：自成一包
         bs = whom(lang, zs, ds, au, ts)
         zs, ms = [z for z in zs if z['no'] < 400], [z for z in zs if z['no'] > 400]
+        print('%s：格子的中文照句子換過的 %d 句' % (lang, gloss.pack(lang, zs, ms, *ds.values())))
         ss = story.pack(lang, au, names)                                  # 讀故事：自成一包，用到才下載
         story.learned(lang, ss, {k for z in zs + ms for k in z['word']} | {story.norm(lang, w) for l in ds.values() for d in l for k in d['say'] for s in k['s'] for w in s['t'].split()})
         lex = C.lexicon(ds[0]) if lang == 'ja' else {}

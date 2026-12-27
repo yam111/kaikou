@@ -29,6 +29,7 @@
 - `python tools/check.py run ja 11`、`show ja 11`：四個 AI 各自檢查每一句，有人說錯就要改。紀錄在 `tools/checked.json`。
 - `python tools/check.py gate`：上線前要是 0 句沒問完、0 句有人說錯（`run more` 是「身邊的東西」、聽數字和通用句）。
 - `node test/talks.mjs ja 11`：把一關的上場印成幾場對話來念；`python tools/flow_check.py run ja 11`、`show ja 11`：請兩個 AI 找接不起來的地方。
+- `python tools/gloss.py run`、`second`、`gate`：句子拆成格子以後，每一格下面的中文在那一句對不對。字典一個字只寫一種意思（when＝什麼時候），放到句子裡常常不合（when you called＝…的時候），所以一句一句問 GPT，不對的只換那一句的那一格，換過的再請第二個 AI 看一次；結果在 `tools/gloss.json`，打包時掛到那一句的 `cz`。改了課文或 `_common.txt` 就要再跑一次（只問變了的句子）。`same` 是把同一個字的不同寫法統一成一種。
 - `python tools/tiles.py run ja`、`show ja zero`、`gate`：不出聲用點的排句子，每一句先查好「換個順序也對的排法」和「多放幾塊用不到的」。GPT 出題、Claude 不看答案自己排一次；換個順序的排法兩邊再各打一次分數，都說「老師會直接打勾」才算對（倒裝、問句順序不對都不算）。改了課文，`build` 之前要跑，`gate` 要是 0 句沒問完。結果在 `tools/tiles.json`。
 - `python tools/course.py build`：打包成 `data/*.json`；`python tools/tts.py`：補還沒有的聲音（`--clean` 刪掉沒用到的）；`python tools/credits.py`：例句作者名單。
 - `python tools/tts_check.py ja`、`en`：真的把每個聲音檔聽一次，找念錯的字。日文念錯的跑 `python tools/tts_check.py fix`，會自動試別的寫法、聽對了才寫進 `tools/tts_fix.json`，再重跑 build、tts。重音高低查不出來。
@@ -64,6 +65,7 @@
   - `python test/still.py ja 101 [quiet]`、`ja scene 11 [quiet]`：每個結果頁放著不管都不會自己往下，按「再念一次」真的能再念。
   - `python test/mode.py ja`：右上角換出聲／不出聲，換了留在同一步。
   - `python test/tiles.py ja`：不出聲排句子。每一句都拆得開、拼得回來；排對、多一塊、少一塊、順序錯、換個順序也對、提示、跳過、補念，說的話都要對。
+  - `python test/word.py ja`、`node test/join.mjs`：每一個換過中文的字點下去，跳出來的是那一句的意思；小字（と、から、の…）併進前一格以後的中文。
   - `python test/talk.py ja`：練口說。分頁、每一段課後情境、練一輪，都從頭講到尾。
   - `python test/fit.py [quiet] ja:101-107`、`ja:s1-8`（s＝場合、m＝課後情境、q＝練一輪）：每個畫面用六種手機大小量一次，有沒有字被切掉、被擋住、按不到。
   - `python test/check.py ja`：開頭先講舊的、停一下、先休息再接著上、考一考。

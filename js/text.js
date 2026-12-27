@@ -37,9 +37,10 @@ export function words(lang, t, opts = {}) {
   }
   return parts.map(p => p.html).join(lang === 'ja' ? '' : ' ');
 }
+export const czAt = x => x.cz ? ` data-cz="${esc(JSON.stringify(x.cz))}"` : '';
 // 一句話的完整顯示
 export function line(lang, x, opts = {}) {
-  return `<div class="ln${opts.big ? ' big' : ''}" data-lang="${lang}"${x.no ? ` data-no="${x.no}"` : ''}><p class="fo" lang="${lang}">${words(lang, x.t, { g: x.g, ...opts })}</p>${lang === 'ja' && x.r ? `<p class="ro">${esc(x.r)}</p>` : ''}${opts.zh === false ? '' : `<p class="zh">${esc(x.zh)}</p>`}</div>`;
+  return `<div class="ln${opts.big ? ' big' : ''}" data-lang="${lang}"${x.no ? ` data-no="${x.no}"` : ''}${czAt(x)}><p class="fo" lang="${lang}">${words(lang, x.t, { g: x.g, ...opts })}</p>${lang === 'ja' && x.r ? `<p class="ro">${esc(x.r)}</p>` : ''}${opts.zh === false ? '' : `<p class="zh">${esc(x.zh)}</p>`}</div>`;
 }
 export const bare = (lang, t) => lang === 'ja' ? t.replace(RUBY, '$1').replace(/[<>\s]/g, '') : t.replace(/[<>]/g, '');
 
@@ -108,11 +109,17 @@ const bit = (c, k, raw, next, x) => {
   }
   return z;
 };
+// 這一格的中文可不可以拿來講（「你的」這裡沒聽清楚）：括號裡寫的是它在做什麼，不是意思，就不拿來講
+export const quo = c => /^（/.test(c.zh || '') ? '' : c.zh || '';
 const enKey = s => clean(s).toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '');
 const kanaLen = w => [...w.replace(RUBY, '$2')].filter(c => /[ぁ-んァ-ヶー]/.test(c) && !/[ゃゅょャュョぁぃぅぇぉァィゥェォ]/.test(c)).length;
 const sylls = w => Math.max(1, (w.toLowerCase().replace(/e\b/, '').match(/[aeiouy]+/g) || []).length);
 const gap = w => /[、。，．,.？！?!]$/.test(w) ? 1.6 : 0;
 export const beat = (lang, w) => [lang === 'ja' ? kanaLen(w) || 1 : sylls(w), /[、。，．,.？！?!…—:;][」』”’"]*$/.test(w) ? 1.6 : 0];      // 一個字念幾拍、後面停多久
+// 一格的名字，存「這一句的這一格是什麼意思」用的：日文拿掉假名注音，同一句裡第二次出現的加 #2
+export const tileKeys = cs => { const n = {}; return cs.map(c => { const k = c.j.replace(RUBY, '$1'); return (n[k] = (n[k] || 0) + 1) > 1 ? `${k}#${n[k]}` : k; }); };
+// x.cz：字典給的中文在這一句不對的，那幾格換成什麼（tools/gloss.py 一句一句問過的）
+const fit = (cs, m) => { if (m) tileKeys(cs).forEach((k, i) => { if (m[k] !== undefined) { cs[i].zh = m[k]; cs[i].cz = true; } }); return cs; };
 // x.gl：短劇的句子，哪幾個詞是一塊、那一塊在這一句是什麼意思，打包的時候就一句一句標好了，直接照那個拆
 export function chips(lang, x, own = {}, dict = {}) {
   const ws = x.t.replace(/[<>]/g, '').split(/\s+/).filter(Boolean), out = [];      // n：這一格是句子裡的幾個詞
@@ -136,7 +143,7 @@ export function chips(lang, x, own = {}, dict = {}) {
       }
       out.push({ keys: [k], h, r, zh: m ?? ((g && ALONE[k]) || te(look(k), k, was)), w: w || 1, g, n });
     }
-    return out.map(c => { const j = c.keys.join(''); return { ...c, k: c.keys[0], j, zh: at || c.keys.length === 1 ? c.zh : own[j] ?? c.zh }; });
+    return fit(out.map(c => { const j = c.keys.join(''); return { ...c, k: c.keys[0], j, zh: at || c.keys.length === 1 ? c.zh : own[j] ?? c.zh }; }), x.cz);
   }
   const ks = ws.map(enKey);
   let art = null;
@@ -150,7 +157,22 @@ export function chips(lang, x, own = {}, dict = {}) {
     out.push({ n: art ? n + 1 : n, keys: art ? [enKey(art), k] : [k], k, j: (art ? enKey(art) + ' ' : '') + k, h: each(t), r: '', zh: m ?? own[k] ?? dict[k] ?? '', w: part.reduce((a, w) => a + sylls(w), art ? .6 : 0), g: gap(part[part.length - 1]) });
     art = null;
   }
-  return out;
+  return fit(out, x.cz);
+}
+// 點一個字，這個字在這一句的那一格換過中文：用那一句的。後面幾格寫「跟前面一起」的，整組一起講：Is there → 有…嗎。was：這一格平常的意思
+export const WITH = '（跟前面一起）';
+export function fitAt(lang, el, cz, own, dict) {
+  const ws = [...el.closest('.fo').querySelectorAll('.w')], x = { t: ws.map(e => e.dataset.w.replace(/[<>]/g, '')).join(' '), zh: '' };
+  const cs = chips(lang, { ...x, cz }, own, dict), at = ws.indexOf(el), i = cs.findIndex((c, j) => at < cs.slice(0, j + 1).reduce((n, y) => n + y.n, 0));
+  if (i < 0) return {};
+  let a = i, b = i;
+  while (a > 0 && cs[a].zh === WITH) a--;
+  if (a < i && !cs[a].cz && lang !== 'ja') a = i;                        // pick you up 的 up：前面那格是 you，不是一組的（日文一定是接著的）
+  if (cs[a].zh !== WITH) while (cs[b + 1]?.zh === WITH) b++;
+  if (!cs.slice(a, b + 1).some(c => c.cz)) return {};
+  const n = cs.slice(0, a).reduce((s, c) => s + c.n, 0), els = ws.slice(n, n + cs.slice(a, b + 1).reduce((s, c) => s + c.n, 0)), raw = els.map(e => clean(e.dataset.w)), t = raw.join(lang === 'ja' ? '' : ' ');
+  const was = a === b ? chips(lang, x, own, dict)[a] : null;
+  return { w: t.replace(RUBY, '$1'), k: t.replace(RUBY, '$2'), zh: cs[a].zh, was: was && quo(was) !== cs[a].zh ? quo(was) : '', els, p: clean(ws[n - 1]?.dataset.w || ''), n: clean(ws[n + els.length]?.dataset.w || '') };
 }
 // 羅馬拼音照音節分開：onegaishimasu → o ne ga i shi ma su，詞和詞中間隔大一點
 const V = 'aiueoāīūēō', SYL = new RegExp(`[^${V}']*[${V}]|[^${V}']+'?`, 'g');
