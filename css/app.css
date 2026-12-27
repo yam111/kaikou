@@ -408,7 +408,7 @@ button.whom{display:inline-flex;align-items:center;gap:2px;min-height:44px;color
   .turn.sp{padding:6px 8px 6px 12px}.turn.sp p{font-size:16.5px;line-height:1.35}.turn .re{min-height:42px}
 }
 @media (max-height:600px){.talkbox:has(.bank)>.tag,.wave+.note:has(+.lk){display:none}.wave+.lk{margin-top:-8px}}
-@media (max-height:500px){.talkbox .foot{min-height:100px}.talkbox .lamp{width:60px;height:60px;border-width:9px}.talkbox .lamphint{margin-top:-2px}.talkbox .heard:empty{display:none}}
+@media (max-height:500px){.talkbox .foot{min-height:100px}.talkbox .lamp{width:60px;height:60px;border-width:9px}.talkbox .lamphint{margin-top:-2px}.talkbox .heard:empty,.talkbox>.tag{display:none}}
 @media (max-height:500px){.scr:has(.bank)>.tag,.turn.sp:not(.bad) small{display:none}.scr:has(.bank)>.foot{padding-top:3px;gap:5px}.lrow>.cta{min-height:42px}}
 .lay .heard,.talkbox .foot:has(.bank) .heard{min-height:25px;font-size:16px;padding-bottom:0}
 .lay .mid .cp{display:flex;align-items:center;gap:10px;padding:5px 13px}.lay .mid .cp .fo{font-size:19px}.lay .mid .cp em{margin:0;font-size:16px}      /* 新的那個詞，一行寫完 */
