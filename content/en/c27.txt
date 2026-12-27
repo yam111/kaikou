@@ -48,7 +48,7 @@ P The power's out at the hotel, so we can't go back. | 飯店停電，所以我�
 ? What's going on at the hotel? | 飯店那邊怎麼了？
 P One of us hurt her foot, and she can't walk. | 我們有一個人腳受傷，走不動。 | 有人腳受傷，走不動 | foot/hurt/can't walk | ~T12729375
 ? Is everyone okay? | 大家都還好嗎？
-P We need some blankets and water. | 我們需要幾條毯子和一些水。 | 需要毯子和水 | blanket/water | ~T10598470
+P Could we get some blankets and water, please? | 可以給我們幾條毯子和一些水嗎？ | 需要毯子和水 | blanket/water | ~T2885431
 ? What do you need right now? | 你們現在需要什麼？
 P Do you know where I can charge my phone? | 你知道我可以在哪裡充手機嗎？ | 哪裡可以給手機充電 | charge/phone | ~T10700604
 ? Anything else I can help with? | 還有什麼我可以幫忙的嗎？
@@ -75,7 +75,7 @@ N What do you need right now? | 你們現在需要什麼？ | -
 N Do you folks need anything? | 你們有需要什麼嗎？ | -
 E What can I get you? | 我可以拿什麼給你們？
 W blanket 需要毯子和水
-A blanket | We need some blankets and water. | 我們需要幾條毯子和一些水。 | blanket/water
+A blanket | Could we get some blankets and water, please? | 可以給我們幾條毯子和一些水嗎？ | blanket/water
 R blanket | You got it. I'll bring enough for four. | 沒問題，我拿四個人的份來。
 # news
 C 問她，火車什麼時候會開。
@@ -103,7 +103,7 @@ W no 沒有看到，說要幫忙找
 W yes 剛才在門口附近看到
 A no | No, but do you want me to help you look? | 沒有，要不要我幫你找？ | ^no/help you/haven't/didn't see
 A yes | Yeah, he was by the door a minute ago. | 有，他剛才在門口旁邊。 | door/^yes/^yeah/minute ago/entrance
-R no | Yes, please. I'll go check upstairs. | 好，麻煩你，我去樓上看看。
+R no | Yes, please. If you see him, just let me know. | 好，麻煩你，看到他就跟我說一聲。
 R yes | By the door? Oh, thank goodness. Thank you. | 在門口？喔，太好了，謝謝你。
 Z If you need anything, just come and find me. | 需要什麼，過來找我就好。
 Z Try to get some sleep tonight, okay? | 今天晚上盡量睡一下，好嗎？
@@ -117,3 +117,4 @@ water=水
 trains=火車; running=（車）行駛; stay=待; open=開著的; ask=問; going=（what's going on＝發生什麼事）; needs=需要; wheelchair=輪椅; find=找; medicine=藥; speak=說話; english=英文; baby=小孩、寶寶; fell=跌倒了; outside=外面; wants=想要; talk=講話; carry=拿、提; call=叫; chinese=中文; wait=等; write=寫; names=名字; list=名單; blanket=毯子; per=每一; person=人; today=今天; hand=（hand out＝發）; morning=早上; charge=充電; phone=手機; thirty=三十; minutes=分鐘; use=用; put=貼、放; news=消息; door=門; help=幫忙; folks=各位（親切的稱呼）; staying=住、待; hotel=飯店; everyone=大家; else=別的; table=桌子; station=車站; hurt=弄傷、受傷; foot=腳; walk=走路; people=人; nurse=護理師; send=傳、寄; away=（right away＝馬上）; got=（you got it＝沒問題）; bring=拿來; enough=夠; more=更多; tomorrow=明天; noon=中午; nobody=沒有人; yet=還（沒）; keep=（keep an eye on＝留意）; eye=眼睛; only=只; speaks=會講; huge=超大; said=說了; dinner's=晚餐…了; cold=冷; tonight=今晚; grab=拿; extra=多的; seen=看到; little=小的; boy=男生; red=紅色的; hat=帽子; looking=（looking for＝在找）; check=看看; upstairs=樓上; look=找; minute=分鐘; ago=…前; try=試著; sleep=睡覺
 what's going on=發生什麼事; hand out=發（東西）; you got it=沒問題; keep an eye on=留意; looking for=在找; help you look=幫你找; airport's=機場（現在…）; formula=嬰兒奶粉; baby formula=嬰兒奶粉; bathrooms=廁所; board=公告板; power's=電（現在…）; the power's out=停電了; the power's out there=那邊停電了; blankets=毯子; knows=知道; lady=太太、女士; translate=翻譯; thank=謝; thank goodness=太好了、謝天謝地; goodness=（thank goodness＝太好了）; four of us=我們四個人; four of you=你們四個人; one of us=我們其中一個人; come on in=快進來; go back=回去; how long=多久; by noon=中午以前; right away=馬上; a huge help=幫了大忙; per person=每個人; by the station=車站旁邊; by the door=門口旁邊; what's it like=情況怎麼樣; there's someone=有人; anything else=還有別的; get cold=變冷; at six=六點
 son=兒子; group=一群人; coat=外套、大衣
+let me know=跟我說一聲

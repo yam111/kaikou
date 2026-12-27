@@ -96,12 +96,12 @@ A much | I'm not so sure about that. It sounds tiring. | 這我不太認同，�
 R much | Right? That's not a holiday. That's a job. | 對吧？那不是度假，是上班。
 R talk | Good idea. I'll text him tonight. | 好主意，我今晚傳訊息給他。
 # upset ! >why <half
-N Come on, you worry too much. That's no fun. | 拜託，你想太多了，這樣不好玩耶。 | -
-E You worry too much. | 你想太多啦。
+N Wait, so now you want to plan everything? That's no fun. | 等等，所以你現在想全部先排好？這樣不好玩耶。 | -
+E You want to plan everything? | 你想全部都先排好？
 W sorry 說不好意思，你只是想讓大家玩得開心
 A sorry | Sorry. I just want us to have a good time. | 不好意思，我只是想讓大家玩得開心。 | sorry/good time/have fun
 R sorry | No, no, that's on me. You're just being careful. | 沒有沒有，是我不好，你只是比較小心。
-Z Let's talk more over dinner. | 吃晚餐的時候再聊吧。
+Z Okay, I'm starving. Let's go get some dinner. | 好，我快餓死了，先去吃晚餐吧。
 
 [地雷]
 ! I agree. | agree 自己就是動詞，前面不用加 am。講成 I'm agree，對方聽得懂，但文法不對。
@@ -112,3 +112,4 @@ think=覺得
 less=比較不; crowded=人很多、很擠; morning=早上; way=（way too＝實在太…、either way＝怎樣都）; far=遠; walk=走路; rain=下雨; tomorrow=明天; bags=袋子、行李; heavy=重; lot=（a lot＝…很多）; cheaper=比較便宜; starving=餓死了; point=想法、道理; gets=變得; weekends=週末; much=多; time=時間; reservation=訂位; freezing=冷死了; night=晚上; pretty=滿、相當; station=車站; probably=大概; closed=關閉; worth=（worth it＝值得）; idea=主意; work=行得通; ticket=票; early=早; needs=需要; plan=計畫; fair=（fair point＝有道理）; meet=（meet in the middle＝各退一步）; middle=（meet in the middle＝各退一步）; either=（either way＝怎樣都）; more=更多; fun=好玩; being=（是…的樣子）; free=自由; show=（show up＝直接出現）; anywhere=任何地方; ever=曾經; gone=去過、（gone wrong＝出問題）; wrong=（gone wrong＝出問題）; else=別的; nice=真好; popular=熱門的; places=地方、店; fill=（fill up＝滿了）; fast=快; last=（last time＝上次）; took=花了（時間）; hour=小時; find=找; hotel=飯店; book=訂; first=先; decide=決定; rest=（the rest＝其他的、剩下的）; next=下一個; trip=旅行; getting=變得; lost=迷路; half=一半; always=一直; found=找到; around=（walk around＝隨便走走）; somewhere=某個地方; booked=訂好的; trouble=麻煩; ouch=哎唷; ah=啊; food=食物、吃的; day=一天; let=讓; sleep=（sleep on it＝想一個晚上）; other=別的; friend=朋友; wants=想要; every=每一個; single=（every single＝每一個）; holiday=度假、假期; job=工作; text=傳訊息; tonight=今晚; talk=講話、聊; together=一起; sounds=聽起來; worry=擔心; careful=小心; dinner=晚餐
 wing=（wing it＝走一步算一步）; trips=旅行; booking=先訂; tiring=很累人; agree=同意
 freedom=自由
+wait=等等

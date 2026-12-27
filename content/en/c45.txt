@@ -44,7 +44,7 @@ N Thanks for calling. How can I help you? | 感謝您的來電，有什麼需要
 P My flight to Taiwan is at three today. | 我回台灣的飛機是今天三點。 | 回台灣的飛機今天三點 | flight/taiwan/at three | -
 ? Which flight are you on today? | 您今天搭哪一班呢？
 P But a wheel just came off my suitcase, and I can't roll it. | 可是行李箱的一個輪子剛剛掉了，拖不動。 | 行李箱輪子掉了，拖不動 | wheel/suitcase | ~T10159641
-? Do you have any bags to check? | 您有行李要託運嗎？
+? Are you having trouble with your luggage? | 您的行李有什麼問題嗎？
 P And now my train just stopped. | 然後現在，我的電車剛剛也停了。 | 電車也停了 | train | ~T11936479
 ? Can you get to the airport right away? | 您可以馬上到機場嗎？
 P I'm three stops away from the airport. | 我在離機場三站的地方。 | 在離機場三站的地方 | stops/away from/station | -
@@ -124,3 +124,4 @@ Z Thanks for calling. Have a safe trip! | 感謝您的來電，祝您一路平�
 suitcase=行李箱; broke=壞了; phone=手機; died=沒電了; flight=班機; got=（got canceled＝被取消了）; canceled=取消了; train=電車、火車; stopped=停了; taxi=計程車; gate=登機門; changed=改了; way=辦法; later=晚一點的; hold=保留; seat=座位; check=查、託運（行李）; online=網路上; faster=比較快; fix=修; refund=退錢; still=還; last=最後的; check-in=報到; o'clock=點鐘; bus=公車; start=開始、開場; show=表演; name=名字; number=號碼; let=讓; pull=（pull up＝調出資料）; booking=訂位; closes=收、關; twenty=二十; minutes=分鐘; flight's=（那一班）班機; full=客滿; put=排進、放; delay=誤點; calling=打電話來; help=幫忙; today=今天; luggage=行李; airport=機場; away=（stops away＝離…幾站）; questions=問題; taiwan=台灣; came=（came off＝掉下來）; stops=站; latest=最晚; happened=發生; stressful=壓力很大; time=時間; leave=起飛、離開; look=（take a look＝看一下）; far=遠; pretty=滿、相當; close=近; forty-five=四十五; checking=託運; bags=行李、包包; problem=問題; tonight=今晚; tomorrow=明天; morning=早上; today's=今天是; seats=位子; sunday=星期天; straight=直接; counter=櫃台; welcome=（you're welcome＝不客氣）; soon=很快; much=非常、很; call=（call back＝回電）; phone's=手機（phone is 縮短）; die=（about to die＝快沒電了）; idea=主意; safe=安全; trip=旅行
 wheel=輪子; connection=轉機; waitlist=候補名單; roll=滾、拖; time's=時間是; forty=四十
 shuttle=接駁車
+having trouble=遇到問題; trouble=問題、麻煩

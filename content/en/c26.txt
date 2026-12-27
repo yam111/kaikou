@@ -86,16 +86,16 @@ A two | Two people, but I'm not sure if they took it. | 有兩個人，可是是
 R two | Okay. We'll check with the restaurant, too. | 好，我們也會去問餐廳。
 # paper
 C 她給你一張報案的單子。問她這張要怎麼用。
-A ask | What do I do with this? | 這個我要怎麼處理？ | do with/this paper/this for/what's this
+A ask | Could you tell me what I should do with this? | 可以跟我說這張要怎麼處理嗎？ | do with/this paper/this for/what's this
 I Give this number to your insurance company. | 請把這個號碼告訴你的保險公司。 | 把號碼告訴保險公司
 I If we find your phone, bring this with you. | 找到手機的話，來的時候帶這張。 | 手機找到的時候帶來
-I Take a picture of it, so you have a copy. | 先拍張照，自己留一份。 | 先拍照，自己留一份
+I Keep it somewhere safe. You'll need it when you call us. | 請收好，打電話來問的時候會用到。 | 收好，打電話來問會用到
 Q 這張單子要怎麼處理？
 # news
 C 問她，大概什麼時候會有消息。
 A ask | When do you think I'll hear something? | 你覺得什麼時候會有消息？ | hear/how long/when/news
-R ask | I can't say when, but we'll call if we find it. | 沒辦法說時間，不過找到了會打給你。
-R ask | It could take a while. We have your number, so we'll call. | 可能要一陣子，我們有你的電話，會打給你。
+R ask | I can't say when, but we'll let you know if we find it. | 沒辦法說時間，不過找到了會通知你。
+R ask | It could take a while. We'll email you if we find it. | 可能要一陣子，找到了會寄信給你。
 # find ! >notice <paper
 N Have you tried tracking your phone? | 你有試著查手機的位置嗎？ | -
 E Do you know where your phone is now? | 你知道手機現在在哪裡嗎？
@@ -110,7 +110,7 @@ N Can you check the time and place for me? | 你幫我看一下時間和地點�
 E Is this right? | 這樣對嗎？
 W ok 沒有寫錯
 W time 時間寫錯了，是晚上八點
-A time | The time is wrong. It was eight at night. | 時間不對，是晚上八點。 | wrong/eight/not right
+A time | Sorry, I think the time is wrong. It was eight at night. | 不好意思，時間好像不對，是晚上八點。 | wrong/eight/not right
 A ok | Yes, that's all correct. | 對，都沒有錯。 | ^yes/^yeah/correct/right/looks good
 R time | Oh, sorry about that. Eight at night. Fixed it. | 啊，不好意思，晚上八點，我改好了。
 R ok | Great. Then please sign right here. | 好，那請在這裡簽名。
@@ -127,3 +127,4 @@ paying=付錢; wallet=錢包; gone=不見了; getting=（getting off＝下車）
 getting off=下車; around eight=八點左右; got home=到家; got there=到那裡; got to=到了; had left=已經走了; last night=昨天晚上; last see=最後一次看到; file a report=報案做紀錄; case number=案件號碼; look this over=把這個看一遍; find out=發現; took it=拿走了它; next to me=在我旁邊; check with=去問; insurance company=保險公司; take a picture=拍張照; take a while=要一陣子; hear something=有消息; by yourself=你自己一個人; comes back on=又開機; take care=保重; anything else=別的什麼; by the time=等到…的時候; take your time=慢慢來; noticed=發現了; packing=收行李; ordering=點餐; brushing=刷; teeth=牙齒; turned=轉; turned around=轉過頭; turned off=關機了; dark=暗、天黑; locked=鎖上了; correct=對的; beginning=開頭; turns=（turns up＝找到了、出現了）; turns up=找到了、出現了; pocket=口袋; looked=看了; notice=發現; company=公司; fixed=改好了; it was all over=都結束了; i see=我懂了; give us a call=打電話給我們; right before=就在…之前; not sure=不確定
 pay=付錢; happened=發生了; copy=影本、一份; says=（it says＝上面顯示）
 realize=發現、意識到
+keep=收著; somewhere=某個地方; safe=安全的; email=寄信給

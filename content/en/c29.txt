@@ -88,7 +88,7 @@ R bag | Sure, go ahead. Okay, thanks. Here you go. | 可以，你拿。好，謝
 C 客氣地問他，為什麼叫住你。
 A why | Can I ask what this is about? | 我可以問是什麼事嗎？ | what this is/about/why/wrong/what happened/going on
 I Somebody's been stealing bikes around here. | 有人一直在這附近偷腳踏車。 | 附近有人在偷腳踏車
-I It gets really dark down there, so stick to the main street. | 前面那邊會很暗，走大馬路比較好。 | 前面很暗，改走大馬路
+I A few car windows got smashed last night, so we're asking around. | 昨晚有幾台車的車窗被砸，所以我們到處問一下。 | 昨晚有車窗被砸，到處問一下
 I You looked a little lost, so I thought I'd check on you. | 你看起來有點像迷路，我就過來看一下。 | 以為你迷路了
 Q 他為什麼叫住你？
 # bag ! >id <why
@@ -128,3 +128,4 @@ waiting=等; friend=朋友; going=去; walk=走路; looking=（looking for＝在
 going for a walk=去散步; looking for=在找; taking pictures=在拍照; getting some food=去買吃的; on my way home=正在回家的路上; the other way=反方向; around here=在這附近; right around the corner=就在轉角那邊; got a minute=有空一下嗎; free to go=可以走了; where are you headed=你要去哪裡; go ahead=你請、去吧; take your time=慢慢來; close by=就在附近; my bad=抱歉，是我的錯; more slowly=慢一點; stay safe=路上小心; get it out=拿出來; got here=到這裡; on you=在你身上; back there=回那裡; what are you up to=你在做什麼; what this is about=這是怎麼回事; you're good=沒問題了; take everything out=全部拿出來; get here=到這裡; passport's=護照（現在…）; backpack=後背包; somebody's=有人（一直…）; stealing=偷; hanging=（hanging around＝晃來晃去）; hanging around=晃來晃去; acting=（acting strange＝怪怪的）; acting strange=舉動怪怪的; strange=奇怪的; out there=在外面; in town=在這個城市
 station=車站; reservation=訂房、訂位; question=問題; gets=變得; stick=（stick to＝就走…那邊）; looked=看起來; little=一點; check=（check on you＝看看你有沒有事）; seen=看到; problem=問題
 suspicious=可疑的
+car=車子; windows=車窗; smashed=砸破; last night=昨天晚上; asking around=到處問

@@ -60,7 +60,7 @@ O 你剛到民宿，主人帶你看完房子。你晚上十一點左右才回來
 # back
 N By the way, I lock the front door at ten. | 對了，我十點會鎖大門。 | -
 N Are you going to be out late tonight? | 你今天晚上會很晚回來嗎？ | -
-E Will you be back after ten? | 你會十點以後才回來嗎？
+E I lock the door at ten. Is that okay? | 我十點會鎖門，這樣可以嗎？
 W eleven 晚上十一點左右回來，問可不可以
 A eleven | Do you mind if I come back around eleven? | 我十一點左右回來，可以嗎？ | eleven/11
 R eleven | Not at all. I'll leave the front door unlocked. | 不介意啊，大門我不會鎖。

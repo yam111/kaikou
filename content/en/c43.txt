@@ -88,7 +88,7 @@ W send 說你等一下把影片寄給他
 A share | Sure, let me share my screen. | 好，我分享一下我的畫面。 | share/screen
 A send | I'll email you the video later. | 我等一下把影片寄給你。 | email/send
 R share | Ah, I can see it now. Yes, that part. | 啊，現在看到了。對，就是那段。
-R send | Perfect. I'll watch it right away. | 太好了，我會馬上看。
+R send | Okay, I'll watch it when I get it. | 好，我收到再看。
 # sum
 N So when can I see the new version? | 那我什麼時候可以看到新的版本？ | -
 N Okay, so what's the next step? | 好，那下一步是什麼？ | -
@@ -108,9 +108,9 @@ E Is it too noisy? | 會不會太吵？
 W ok 說沒關係，聽得到他
 W loud 有一點吵，請他講大聲一點
 A ok | It's fine. I can hear you. | 沒關係，我聽得到你。 | fine/i can hear/^no/okay
-A loud | A little. Could you speak up? | 有一點，可以講大聲一點嗎？ | a little/speak up/louder
+A loud | A little, sorry. Would you mind speaking up a bit? | 有一點，不好意思，可以請你講大聲一點嗎？ | a little/speak up/speaking up/louder
 R ok | Good. Then I'll keep going. | 那好，我繼續講。
-R loud | Sure. Let me close the window, too. | 好，我也把窗戶關起來。
+R loud | No problem. Let me close the window, too. | 沒問題，我也把窗戶關起來。
 Z Okay, let's stop here before we get cut off again! | 好，趁還沒又斷線，今天先到這裡！
 
 [地雷]
@@ -122,3 +122,4 @@ mute=靜音
 frozen=卡住不動; quiet=安靜; little=一點; bit=一點點; let=讓; call=打電話、通話; turn=（turn … off＝關掉）; camera=鏡頭; share=分享; screen=螢幕; switch=換; phone=手機; leave=離開; put=（put … on＝戴上）; headphones=耳機; lose=（lose you＝聽不到你）; video=影片; stop=停; start=開始; last=上次、最後; time=時間; hear=聽到; froze=卡住了; second=一下子; getting=收到; lot=很多; noise=雜音; pretty=滿、相當; bad=不好; today=今天; drop=（drop off＝斷線、下線）; another=另一個; ah=啊; happened=發生; laptop=筆電; thing=東西; heard=聽到; cut=（get cut off＝斷線）; problem=問題; internet=網路; went=（went out＝斷掉了）; change=改、換; opening=片頭; lost=（lost you＝聽不到你了）; email=電子郵件; worries=（no worries＝沒關係）; happens=發生; speak=（speak up＝講大聲一點）; missed=錯過了; important=重要; part=部分; music=音樂; more=更; words=字、話; bigger=大一點的; seconds=秒; shorter=短一點; hard=難; explain=解釋; look=（look at＝看）; together=一起; while=…的時候; talk=講話、聊; show=給…看; perfect=太好了; watch=看; away=（right away＝馬上）; later=晚一點; new=新的; version=版本; next=下一個; step=步驟; ready=好了; friday=星期五; works=（works for me＝我可以）; fix=改好; send=傳、寄; talking=聊天; sound=聲音; loud=大聲; clear=清楚; road=路; outside=外面; noisy=吵; keep=（keep going＝繼續）; going=進行; close=關; window=窗戶; fine=沒問題
 breaking=（breaking up＝聲音斷斷續續）; fixing=在修; connection's=網路（是）; click=按、點; echoing=有回音; blurry=模糊; background=背景; disappeared=不見了; cheerful=輕快
 said=說過
+would you mind=可以請你…嗎; mind=介意; speaking up=講大聲一點; speaking=講話

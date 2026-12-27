@@ -96,7 +96,7 @@ C 問她人大概多久會到。
 A long | How long will it take? | 要多久？ | how long/when/what time
 I Someone will be there in thirty minutes. | 三十分鐘就會有人到。 | 三十分鐘
 I There's a lot of traffic, so about an hour. | 路上塞車，所以大概一個小時。 | 塞車，大概一個小時
-I We'll bring you another car around four. | 我們四點左右會開另一台車過去給您。 | 四點左右，開另一台車來
+I We can have someone there around four. They'll call you first. | 四點左右會有人到，到之前會先打給您。 | 四點左右，會先打電話來
 Q 什麼時候會有人來？
 # spare ! >where <long
 N Is there a spare in the trunk? | 後車廂有備胎嗎？ | -
@@ -129,3 +129,4 @@ dent=凹痕; parked=停著車; tire=輪胎; covered=（保險）有包含; tow=�
 pick=（pick up＝去拿）
 pick up=去拿; towing=拖車
 additional=另外加的; additional driver=另外加的駕駛人
+first=先

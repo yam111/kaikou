@@ -86,12 +86,12 @@ A one | By the time I got home, it was one in the morning. | 等我到家，已�
 R one | One in the morning? You must be so tired today. | 凌晨一點？你今天一定很累吧。
 R one | Wow, that's late. I hope you get some rest tonight. | 哇，好晚。希望你今晚能好好休息。
 # you
-C 換你問對方：有沒有遇過這種事？
-A you | Has that ever happened to you? | 你有遇過這種事嗎？ | happened to you/have you/did you/you ever/what about you/how about you
-I Yeah, I left my wallet on a train. I got it back, though. | 有啊，我把錢包忘在火車上，不過後來拿回來了。 | 錢包忘在火車上，後來拿回來
-I Yeah, I was looking for my phone, and it was in my hand. | 有啊，我一直在找手機，結果就拿在手上。 | 一直找手機，結果拿在手上
+C 換你問對方：有沒有像這樣弄丟過鑰匙？
+A you | Have you ever lost your keys like that? | 你有像這樣弄丟過鑰匙嗎？ | happened to you/have you/did you/you ever/what about you/how about you
+I No, but I left my wallet on a train once. I got it back. | 沒有，不過我有一次把錢包忘在火車上，後來拿回來了。 | 錢包忘在火車上，後來拿回來
+I No, but I looked everywhere for my phone once. It was in my hand. | 沒有，不過我有一次到處找手機，結果就拿在手上。 | 到處找手機，結果拿在手上
 I Yeah, I lost my house keys once. I had to climb in the window. | 有啊，我有一次弄丟家裡鑰匙，只好從窗戶爬進去。 | 弄丟家裡鑰匙，從窗戶爬進去
-Q 對方掉過什麼？後來怎麼了？
+Q 對方遇過什麼事？後來怎麼了？
 # call ! >what <you
 N You could've called me, you know. | 你可以打給我的啊。 | -
 E Why didn't you call me? | 你怎麼沒打給我？
@@ -123,3 +123,4 @@ first=先; went=去了; bank=銀行; bought=買了; tickets=車票; bags=行李�
 won=贏了; though=不過
 pouring=下大雨; could've=可以（那樣做，但是沒做）; sings=唱歌; panicked=慌了; climb=爬; sang=唱了; dropped=（dropped off＝放下）; scored=得分了; in the end=最後、結果; went back=回去; got lost=迷路了; dropped off=放下; got in=回到家; waiting up=不睡等著; the whole time=從頭到尾一直; wake me up=叫醒我; wake you up=吵醒你; one in the morning=凌晨一點; by the time=等到…的時候; no way=不會吧; got it back=拿回來了; climb in=爬進去; last night=昨天晚上; next time=下次
 hope=希望; rest=休息
+looked=找（過去）; everywhere=到處

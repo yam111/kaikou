@@ -111,7 +111,7 @@ A no | Not really. I video call my family every week. | 還好，我每個星期
 A yes | Yeah, usually when I'm hungry. | 會，通常是肚子餓的時候。 | ^yeah/^yes/hungry/sometimes
 R yes | Ha! Then let's get you some more noodles next time. | 哈！那下次再帶你多吃點麵。
 R no | Every week? That's really sweet. | 每個星期？好溫馨喔。
-Z All right, this is my street. See you tomorrow! | 好，我走這條街，明天見！
+Z All right, this is my street. See you tomorrow! | 好，我家就在這條街，明天見！
 
 [地雷]
 ! Compared to Taiwan, it's cold here. | 開頭是 compared，後面有 d。講成 compare to Taiwan，對方聽得懂，但文法不對。

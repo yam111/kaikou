@@ -89,9 +89,9 @@ R last | Perfect. We'll end the trip by the water. | 太完美了，旅行就在
 # back
 C 換你問她：車票誰來買。
 A back | Who's going to buy the train tickets? | 火車票誰來買？ | tickets/ticket/who
-I I'll get them. Can you book the hotel? | 我來買，你可以訂飯店嗎？ | 她買車票，我訂飯店
+I I'll get them tonight. I'll book the hotel, too. | 我今晚就買，飯店我也一起訂。 | 她買車票，也訂飯店
 I We can get them online. Let's do it together later. | 網路上買得到，等一下一起弄吧。 | 等一下一起上網買
-I Let's just buy them at the station that day. | 當天在車站買就好了。 | 當天到車站再買
+I I'll just buy them at the station that day. | 我當天在車站買就好。 | 她當天到車站買
 Q 車票怎麼買？
 # knee ! >day2 <add
 N Oh, but my knees are bad. That mountain might be tough. | 啊，可是我膝蓋不好，那座山可能有點吃力。 | -
@@ -122,3 +122,4 @@ plan=計畫
 day=天; walk=走路; around=（walk around＝到處走走）; old=舊的、老的; town=城鎮; mountain=山; split=（split up＝分開行動）; while=一段時間; relax=放鬆; hot=熱的; shopping=買東西; gifts=禮物; last=最後的; sleep=睡覺（sleep in＝睡晚一點）; rent=租; car=車子; beach=海邊; early=早; fish=魚; market=市場; earlier=早一點; train=火車; museum=博物館; stay=住、待; night=晚上; visit=去玩、拜訪; island=島; eat=吃; lunch=午餐; zoo=動物園; leave=放、留; bags=行李、包包; rains=下雨; instead=改成（那樣）; crowded=人很多、很擠; somewhere=某個地方; else=別的; tired=累; taxi=計程車; bus=公車; late=晚、誤點; cold=冷; wait=等; inside=裡面; full=客滿; sunday=星期天; noon=中午; stairs=樓梯; hard=吃力; pack=塞、排（pack too much in＝排太滿）; much=（too much＝太多）; care=（take care of＝處理）; hotel=飯店; little=一點; budget=預算; play=（play it by ear＝到時候再看著辦）; through=（walk me through it＝一步一步講給我聽）; first=先; later=晚一點; second=第二; bad=不好; perfect=太好了; food=食物、吃的; drop=（drop off＝放下）; afternoon=下午; watch=看; sunrise=日出; days=天; sounds=聽起來; nice=真好; easy=輕鬆; getting=（getting up＝起床）; ooh=喔; better=（I'd better＝我最好…）; set=設（鬧鐘）; though=不過; thinking=（Good thinking＝想得真周到）; least=（at least＝至少）; dry=乾的; love=很喜歡; looks=看起來; pretty=滿、相當; fit=（fit it in＝排得進去）; happy=很樂意、開心; drive=開車; end=結束; trip=旅行; water=水、海邊; book=訂; online=在網路上; together=一起; buy=買; station=車站; tickets=票; tough=辛苦、不容易; bring=帶; walking=走路; stick=（walking stick＝拐杖、登山杖）; slow=慢慢地; hundred=百; dollars=美元; call=（Good call＝說得對）; only=只; anyway=反正; fun=好玩; local=當地的; find=找; cheaper=比較便宜; dinner=晚餐; umbrella=雨傘; case=（in case＝以防萬一）
 hike=爬（山）; springs=（hot springs＝溫泉）; art=（art museum＝美術館）; temple=寺廟; saturday's=星期六（Saturday is）; knees=膝蓋; ear=（play it by ear＝到時候再看著辦）; weather's=天氣（weather is）; alarms=鬧鐘; ocean=海; lots=（lots of＝很多）; breaks=休息; uh-oh=糟糕; added=加（added it up＝加起來算）; supermarkets=超市; supermarket=超市
 morning=早上; souvenirs=紀念品
+tonight=今晚

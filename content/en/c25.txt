@@ -10,7 +10,7 @@
 [骨架]
 = She says 〇〇. | 把朋友講的話轉達給別人聽 | she says
 S She says <her stomach hurts>. | 她說她肚子痛。 | 朋友抱著肚子跟你比手勢，櫃台問怎麼了。 | ~T7405904
-S She says <she isn't hungry>. | 她說她不餓。 | 民宿老闆端湯過來，朋友搖搖頭。 | ~T7405059
+S She says <thank you, but she isn't hungry>. | 她說謝謝，可是她不餓。 | 民宿老闆特地端湯過來，朋友笑著搖搖手。 | ~T7405059
 S She says <she's a little dizzy>. | 她說她有點頭暈。 | 朋友站起來晃了一下，馬上又坐下。 | ~T7405904
 S She says <she didn't sleep last night>. | 她說她昨天晚上沒睡。 | 朋友頂著黑眼圈，醫生問休息得怎樣。 | ~T10589290
 S She says <she feels a little better>. | 她說她有好一點了。 | 躺了一個小時，朋友坐起來笑了一下，護理師過來看。 | ~T11629206
@@ -20,7 +20,7 @@ S She <doesn't speak English, so I'm here to help>. | 她不會講英文，所�
 S She <has a flight tomorrow, so she's worried>. | 她明天要搭飛機，所以很擔心。 | 她一直看手機上的登機時間，你幫她解釋。 | ~T8056682
 S She <hates needles, so she's a little scared>. | 她很怕打針，所以有點害怕。 | 護理師拿針過來，她緊緊抓住你的手。 | ~T8056682
 S She <hasn't eaten, so she's really weak>. | 她都沒吃東西，所以很虛弱。 | 她連走到門口都要人扶，醫生問怎麼會這樣。 | ~T8056682
-S She <can't eat eggs, so she can't have any cake>. | 她不能吃蛋，所以也不能吃蛋糕。 | 隔壁阿姨切了一塊點心要請她吃。 | ~T508837
+S She <can't eat eggs, so could you leave them out>? | 她不能吃蛋，可以幫她不要放嗎？ | 在餐廳幫朋友點三明治，她一吃蛋就起疹子。 | ~T2285993
 S She <just had surgery, so she can't lift anything heavy>. | 她剛開過刀，所以不能提重的。 | 搬行李的時候，大家看著她兩手空空。 | ~T508837
 = Let me ask her 〇〇. | 你不知道答案，先去問朋友 | let me ask her
 S Let me ask her <if she has any allergies>. | 我問她有沒有過敏。 | 醫生要開藥，問了一件你不確定的事。 | ~T12183320
@@ -123,7 +123,7 @@ Z Take care of her, and come back if it gets worse. | 好好照顧她，變嚴�
 Z You're a good friend. Make sure she gets some rest. | 你真是個好朋友，記得讓她多休息。
 
 [地雷]
-! She says her stomach hurts. | 中文「他、她」聽起來一樣，英文不一樣。朋友是男生，要說 He says his stomach hurts。講錯了，醫生可能會搞混你在說誰。
+! She says her stomach hurts. | 中文「他、她」聽起來一樣，英文不一樣。朋友是女生，說 She 和 her；是男生，才說 He 和 his。講錯了，醫生可能會搞混你在說誰。
 ! She's been throwing up. | throw up 是「吐」。She feels sick 只說她不舒服、想吐，對方不知道有沒有真的吐出來。
 
 [字]
@@ -131,3 +131,4 @@ friend=朋友
 says=說; stomach=肚子、胃; hurts=痛; hungry=餓; little=一點; dizzy=頭暈; sleep=睡覺; last=（last night＝昨天晚上）; night=晚上; feels=覺得; better=比較好; speak=說話; english=英文; help=幫忙; flight=班機; tomorrow=明天; worried=擔心; scared=害怕; weak=沒力氣; eat=吃; eggs=蛋; cake=蛋糕; lift=提、抬; let=讓; ask=問; allergies=過敏; started=開始; dinner=晚餐; needs=需要; bathroom=廁所、浴室; running=（running a fever＝發燒）; fever=發燒; keeping=（keep down＝吃了不吐出來）; water=水; point=指; start=開始; press=按; button=按鈕; check=（check out＝結帳）; front=前面; desk=桌子、櫃台; going=去; today=今天; wrong=不對勁; eating=吃; yesterday=昨天; questions=問題; helps=有幫助; look=看; talk=講; since=從…開始; raw=生的; lunch=午餐; wants=想要; fly=搭飛機; brings=帶…來; wow=哇; long=久; time=時間; friend's=朋友（從…一直…）; lately=最近; write=寫; glad=很高興; allergic=過敏; ahead=（go ahead＝你請）; got=知道了; put=寫、放; makes=讓; things=事情; easier=比較簡單; morning=早上; stops=停、站; room=房間; next=下一個; door=門; medicine=藥; wait=等; rest=休息; nurse=護理師; signature=簽名; sign=簽名; fine=可以; name=名字; blanket=毯子; turn=轉、調; cold=冷; care=照顧; gets=變得; worse=更嚴重
 last night=昨天晚上; running a fever=發燒; keeping any water down=喝水不會吐; point to=指出; start an IV=打點滴; check out=結帳; front desk=櫃台; what's wrong=怎麼了; what's going on=怎麼了; take a look at=看一下; talk for her=幫她講; what brings you two in=你們今天怎麼會來; go ahead=你請、去吧; got it=知道了; next door=隔壁; right in=馬上進來; turn the heat up=把暖氣調高; heat=暖氣; take care of her=照顧她; gets worse=變得更嚴重; make sure=記得、確定; hates=很討厭、很怕; needles=針; hasn't=還沒、沒有; eaten=吃過（東西）; surgery=手術; iv=點滴; drinking=喝; throwing=（throwing up＝在吐）; throwing up=在吐; stops throwing up=不再吐了; oysters=生蠔; raw oysters=生蠔; file=病歷資料; hers=她的; write that down=寫下來; allergic to=對…過敏; let me ask her=我問她一下; not sure=不確定; right here=就是這裡
 heavy=重的; ate=吃了; translate=翻譯; rough=難受、不好過; chart=病歷; prescription=處方箋
+leave them out=不要放（那樣東西）

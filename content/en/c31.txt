@@ -98,8 +98,8 @@ W same 外套和帽子都一模一樣
 A same | They had the same jacket and the same hat. | 他們的外套和帽子都一模一樣。 | same/jacket/coat/hat
 R same | Okay, then anyone would mix them up. | 好吧，那誰都會搞混。
 # mad ! >did <you
-N Did he get mad? | 他有生氣嗎？ | -
-E Was he angry with you? | 他有對你生氣嗎？
+N So did the guy you tapped get mad? | 那被你拍肩膀的人，有生氣嗎？ | -
+E Was the guy you tapped angry? | 被你拍肩膀的人有生氣嗎？
 W water 沒有，可是他嚇到把水打翻了
 W laugh 沒有，大家都笑了，連他也是
 A water | No, but he spilled his water all over the table. | 沒有，可是他把水打翻，流得整桌都是。 | spilled/water
@@ -107,7 +107,7 @@ A laugh | No, everyone laughed, even him. | 沒有，大家都笑了，連他也
 R water | He spilled his water, too? Yeah, I would've run. | 他還把水打翻喔？對，換成我也會跑。
 R laugh | Good. He sounds like a nice guy. | 那還好，他聽起來人不錯。
 Z Okay, I'm still laughing. Let me get you a drink. | 好，我還在笑。我去幫你拿杯飲料。
-Z You have to tell that one at the next party. They'll love it. | 下次聚會你一定要再講這個，大家一定愛聽。
+Z You have to tell your restaurant story at the next party. They'll love it. | 你在餐廳的那件事，下次聚會一定要再講一次，大家一定愛聽。
 
 [地雷]
 ! I was so embarrassed. | embarrassed 是「我覺得丟臉」，embarrassing 是「這件事很丟臉」。說 I was embarrassing，會變成「我那時候的樣子讓人很尷尬」。

@@ -90,8 +90,8 @@ R coffee | Oh no. I drink like five cups a day. | 慘了，我一天大概喝五
 C 換你問她：要先試哪一個。
 A back | So what are you going to try first? | 那你要先試哪一個？ | first/going to try/start
 I I'll leave my phone in the kitchen tonight. | 我今晚把手機放在廚房。 | 手機放廚房
-I Can I go walking with you tomorrow? | 明天可以跟你一起去走路嗎？ | 明天一起去走路
-I I'll cut down to two cups of coffee. | 我把咖啡減到兩杯好了。 | 咖啡減到兩杯
+I I'll get an alarm clock. Then I won't need my phone at night. | 我去買個鬧鐘，這樣晚上就不用手機了。 | 買鬧鐘，晚上不用手機
+I Both, actually! I'm starting today. | 兩個都試！我今天就開始。 | 兩個都試，今天開始
 Q 她要先做什麼？
 # fault ! >me <back
 N Do you think it's my fault? Am I just lazy? | 你覺得是我的錯嗎？我只是太懶嗎？ | -
@@ -119,3 +119,4 @@ tried=試過
 going=去; walk=走路; morning=早上; different=不一樣的; pillow=枕頭; talking=談、說話; boss=老闆; taking=（taking a day off＝請一天假）; day=天; hot=熱的; calling=打電話; wait=等; little=（a little＝一點）; longer=更久; home=家; early=早; today=今天; find=找; new=新的; job=工作; first=先; easy=（take it easy＝放輕鬆、好好休息）; weekend=週末; bed=床; midnight=半夜十二點; tired=累; finish=吃完、做完; decide=決定; smile=笑; time=時間; yourself=你自己; friends=朋友; everyone=大家; haven't=沒有; slept=睡了; weeks=禮拜; lie=躺、趴; easier=比較簡單; said=說了; done=做（easier said than done＝說比做容易）; give=（give it a shot＝試試看）; listening=聽; feel=覺得; better=比較好; already=已經; sleep=睡覺; lately=最近; got=有、買到; ever=曾經; happen=發生; still=還; drink=喝; coffee=咖啡; works=有用; start=開始; tonight=今晚; same=一樣的; problem=問題; last=（last year＝去年）; year=年; night=晚上; keep=一直放著; phone=手機; far=遠; away=離得遠（far away＝離得遠遠的）; sun=太陽; noon=中午; help=有用、幫助; doctor=醫生; only=只; hours=小時; days=天; head=頭; feels=感覺; rock=石頭; sounds=聽起來; rough=辛苦、難熬; trouble=麻煩; sleeping=睡覺; happened=發生; ugh=唉; next=（next to＝在…旁邊）; keeping=一直放著; milk=牛奶; else=別的; tea=茶; music=音樂; other=別的; ideas=主意; try=試; maybe=也許; stop=停; drinking=喝; leave=放、留; kitchen=廚房; walking=走路; tomorrow=明天; cut=（cut down＝減少）; fault=錯; hear=聽到; happens=發生; enough=（enough about me＝別再講我了）; shoes=鞋子; love=很喜歡; color=顏色; look=看起來; way=（No way＝不會吧）; brand=（brand new＝全新的）; years=年; month=月; enjoy=享受
 bath=泡澡; truth=實話; believe=相信; staring=盯著看; ceiling=天花板; shot=（give it a shot＝試試看）; tips=訣竅、好辦法; none=沒有一個; knew=知道（know 的過去式）; baths=泡澡; cups=杯; lazy=懶; needed=需要; comfy=舒服的
 heavy=重
+alarm clock=鬧鐘; both=兩個都; actually=其實; starting=開始

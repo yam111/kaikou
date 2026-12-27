@@ -95,7 +95,7 @@ R secret | Don't worry. My lips are sealed. | 別擔心，我不會說出去的�
 C 你想把房間弄得熱鬧一點。問他可不可以幫忙佈置。
 A deco | Could you decorate the room, too? | 房間也可以幫忙佈置嗎？ | decorate/decorations/balloons
 I Sure. We have some balloons, and they're free. | 可以，我們有氣球，不用錢。 | 可以，有免費的氣球
-I Sure. We can add flowers for twenty euros. | 可以，加花的話是二十歐元。 | 可以，加花要二十歐元
+I Sure. Flowers are twenty euros. Just let me know if you'd like some. | 可以，花是二十歐元，想要的話再跟我說一聲。 | 可以，加花要二十歐元
 I Sorry, you'd have to do that yourself. | 不好意思，那個要請您自己來。 | 不行，要自己佈置
 Q 飯店可以幫你佈置嗎？
 # friend ! >cake <deco
@@ -116,7 +116,7 @@ A nuts | He's allergic to peanuts. | 他對花生過敏。 | peanuts/peanut/nuts
 A none | No, he can eat anything. | 沒有，他什麼都能吃。 | anything/^no/everything
 R nuts | Okay, no peanuts. I'll make sure. | 好的，不放花生，我會確認。
 R none | Perfect. Then I'll pick some nice ones. | 太好了，那我挑一些好吃的。
-Z Leave it with us. It's going to be great. | 交給我們吧，一定會很棒的。
+Z Leave the cake with us. Your friend's going to love it. | 蛋糕就交給我們，您的朋友一定會很喜歡。
 
 [地雷]
 ! Could you have everything ready by eight? | by eight 是「八點以前」，until eight 是「一直到八點」。兩個很容易講反。
@@ -129,3 +129,4 @@ euros=歐元; lips=嘴唇; sealed=封起來的（my lips are sealed＝我不會�
 say anything=說出去
 shirt=襯衫; check=（check out＝退房）; taxi=計程車
 check out=退房
+love=很喜歡

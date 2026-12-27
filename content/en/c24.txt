@@ -62,7 +62,7 @@ N So how did you get hurt? | 你是怎麼受傷的？ | -
 E How did it happen? | 怎麼發生的？
 W fell 下樓梯的時候，踩空一階
 A fell | I was going down the stairs when I missed a step. | 我下樓梯的時候，踩空一階。 | stairs/missed/fell
-R fell | Ouch, the stairs. That sounds painful. | 唉唷，樓梯啊，聽起來好痛。
+R fell | Ouch! That sounds painful. | 唉唷，聽起來好痛。
 # where s
 N Where does it hurt? | 哪裡痛？ | -
 N Where did you hurt yourself? | 你傷到哪裡？ | -
@@ -105,9 +105,9 @@ N Do you want a wheelchair? | 你要坐輪椅嗎？ | -
 E Do you need a wheelchair? | 你需要輪椅嗎？
 W yes 好，麻煩她
 W no 不用，朋友會扶你
-A no | No, I'm okay. My friend can help me. | 不用，沒關係，我朋友會扶我。 | ^no/friend/i'm okay/i'm good/i'm fine
+A no | No, I'm okay, thank you. My friend can help me. | 不用了，謝謝，我朋友會扶我。 | ^no/friend/i'm okay/i'm good/i'm fine
 A yes | Yes, please. That would help. | 好，麻煩你，這樣會方便很多。 | ^yes/^yeah/please/^sure
-R yes | Okay, stay right there. I'll go get one. | 好，你坐著別動，我去拿。
+R yes | Okay, stay right there. I'll have someone bring you one. | 好，你坐著別動，我請人推一台過來。
 R no | All right. Just take it slow. | 好，那慢慢來就好。
 Z Try to stay off that foot, okay? | 那隻腳盡量不要踩，好嗎？
 Z If the pain gets worse, just let me know. | 更痛的話，跟我說一聲就好。
@@ -121,3 +121,4 @@ ankle=腳踝
 running=跑、趕; bus=公車; going=去; stairs=樓梯; street=街; bike=腳踏車; hit=撞到; cooking=做菜; burned=燙到; hand=手; box=箱子; hurt=弄傷、受傷; playing=玩、踢（球）; knee=膝蓋; head=頭; cut=切到; car=車子; door=門; left=左邊; walk=走路; run=跑; sit=坐; stand=站; lift=舉起來; drink=喝; feel=有感覺; move=動; press=按; look=看、看起來; broken=斷掉的; keep=保持、繼續; put=放; ice=冰塊、冰敷; seat=位子; call=叫; name=名字; happened=發生了; doing=在做; got=知道了; looking=看; phone=手機; missed=沒踩到; fell=摔下去了; way=路程; weight=重量; happen=發生; ouch=哎唷; falling=摔下來; fun=好玩; part=地方; hurts=痛; pretty=滿; swollen=腫起來; try=試著; start=開始; dizzy=頭暈; away=（right away＝馬上）; hall=走廊; room=房間; first=先; fifteen=十五; minutes=分鐘; doctor=醫生; wait=等的時間; happens=發生; taking=在吃（藥）; medicine=藥; cold=感冒; let=讓; stay=待著; slow=慢慢地; friend=朋友; help=幫忙; pain=痛; gets=變得; worse=更嚴重
 running for the bus=趕公車; going down=往下走; hit me=撞到我; got it=知道了; missed a step=踩空一階; all the way down=一路到最下面; no fun=很不好受; start to feel=開始覺得; right away=馬上; down the hall=沿著走廊走; cold medicine=感冒藥; let the doctor know=跟醫生說; stay right there=待在那裡別動; stay off=不要踩; take it slow=慢慢來; gets worse=變得更痛; tripped=絆倒了; slipped=滑倒了; crossing=過（馬路）; lifting=搬、抬; soccer=足球; twisted=扭到了; finger=手指; scraped=擦破皮了; slammed=用力夾到; arm=手臂; bend=彎; straighten=伸直; chew=嚼; wiggle=動一動; toes=腳趾; x-ray=X 光; foot=腳; step=階梯; hour's=小時的; an hour's wait=等一個小時; wheelchair=輪椅; put weight on it=踩下去、用力; have a look at=看一下; have a seat=請坐; stand up=站起來; get hurt=受傷; put some ice on it=敷冰塊; what happens now=接下來呢
 other=另一個; sounds=聽起來; painful=很痛的; yourself=你自己; hurt yourself=弄傷自己; the other one=另一隻
+bring=拿來

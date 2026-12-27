@@ -97,9 +97,9 @@ R wed | Wednesday. Got it. Let me write that down. | 星期三，知道了，我
 N So just to be sure, what did we decide? | 我確認一下，我們決定了什麼？ | -
 N Great. Could you go over it one more time? | 太好了，可以再講一次重點嗎？ | -
 E So what's the plan? | 那我們怎麼做？
-W sum 跟她確認：明亮、有趣，她星期三以前全部傳來
-A sum | Bright and fun, and you'll send everything by Wednesday. | 明亮、有趣，您星期三以前會全部傳來。 | bright/fun/wednesday
-R sum | Yep, that's it. I'm so excited! | 對，就是這樣，我好期待！
+W sum 跟她確認：明亮、有趣，再請她星期三以前全部傳來
+A sum | So, bright and fun. If you could send everything by Wednesday, that'd be great. | 那就是明亮、有趣。再麻煩您星期三以前全部傳給我。 | bright/fun/wednesday
+R sum | Will do! I'm so excited! | 好，沒問題！我好期待！
 # music ! >what <sum
 N Oh, and I know nothing about music. Can I leave that up to you? | 喔對了，音樂我完全不懂，可以交給你決定嗎？ | -
 E Can you choose the music? | 音樂可以請你選嗎？
@@ -129,3 +129,4 @@ mind=心裡（in mind＝心裡有想法）
 length=長度; music=音樂; budget=預算; bright=明亮; fun=好玩; simple=簡單的; warm=溫暖; funny=好笑; black=黑色; white=白色的; more=更多; send=傳、寄; photos=照片; shop=店; link=連結; video=影片; address=地址; menu=菜單; changes=要改的地方; email=電子郵件; honest=（to be honest＝老實說）; haven't=沒有; thought=想（haven't thought that far＝還沒想到那裡）; far=遠; going=（going for＝想要…的感覺）; feel=感覺; leave=留、交給; part=部分; huge=超大; exactly=完全、正是; tonight=今晚; run=經營、（run through＝從頭講一遍）; through=（run through＝從頭講一遍）; else=別的; perfect=太好了; ready=準備好; sixty=六十; seconds=秒; long=長; people=人; yet=還（沒）; keep=保持; wednesday=星期三; little=小小的; start=開始; nice=真好; meet=認識; first=先; short=短; show=給…看; kind=（what kind of＝什麼樣的）; nobody=沒有人; watches=看; videos=影片; thirty=三十; maybe=也許; minutes=分鐘; lot=（a lot＝很多）; next=下一個; list=清單; never=從來沒有; heard=聽說; explain=解釋; hard=難; got=有; already=已經; let=讓; write=寫; decide=決定; plan=計畫; excited=興奮、好期待; choose=選; best=最棒的; piano=鋼琴; sad=悲傷的; pick=挑; songs=歌; thing=事、東西; add=加; interview=訪問; dad=爸爸; happy=開心; forty=四十; years=年; weekend=週末; fifteen=十五; fine=沒問題; much=很多; talk=講話、聊; soon=很快
 deadline=截止日; title=標題; certain=特定的; style=風格; calm=平靜、沉穩; cozy=溫馨舒服; serious=正經、嚴肅; logo=商標; homey=像家一樣的; clips=短片; bakery=麵包店; tops=最多; who've=（who have）; describing=形容; he'll=他會（he will）; baking=烤（麵包）; film=拍攝
 filmed=拍了
+that'd=那就（that would）; will do=好，沒問題

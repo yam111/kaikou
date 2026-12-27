@@ -88,7 +88,7 @@ Q 他要你怎麼做？
 C 聽完他的話，再跟他說一次，你應該更小心的。
 A again | I should've been more careful. I'm really sorry. | 我應該更小心的，真的很對不起。 | careful/sorry
 R again | That's all right. Now sit down and have some breakfast. | 沒關係。來，坐下來吃早餐吧。
-R again | Ah, stop. It's only a cup. Will you have some tea? | 唉唷，別這樣，只是個杯子。要不要喝點茶？
+R again | Ah, stop. It's only a cup. Come and have some tea. | 唉唷，別這樣，只是個杯子。來喝點茶吧。
 # other ! >how <pay
 N Is anything else broken? | 還有別的東西壞掉嗎？ | -
 E Was it just the cup? | 只有杯子嗎？
@@ -104,12 +104,12 @@ E Is the floor wet? | 地板是濕的嗎？
 W wipe 說你馬上來清理
 A wipe | Oh, please let me clean it up. | 啊，請讓我來清理。 | clean/wipe/towel/let me
 R wipe | Thanks very much. Here's a towel. | 太謝謝你了，毛巾給你。
-Z Enjoy your day, and mind the step on your way out. | 祝你玩得開心，出去的時候小心那一階。
+Z And thanks for telling me. I really appreciate it. | 謝謝你跟我說，我很感激。
 Z If anything else happens, just come and find me. | 再有什麼事，過來找我就好。
 
 [地雷]
-! I broke one of your cups. | The cup broke 是「杯子破了」，沒有說是誰弄破的。是你弄破的，道歉就說 I broke it，表示你願意負責。
-! I broke it. | I broke it 是「我把它弄壞了」。說成 I'm broke，會變成「我沒錢了」。
+! I'm so sorry, I broke one of your cups. | The cup broke 是「杯子破了」，沒有說是誰弄破的。是你弄破的，先說對不起，再說 I broke it，表示你願意負責。
+! I'm so sorry, I broke it. | I broke it 是「我把它弄壞了」。說成 I'm broke，會變成「我沒錢了」。
 
 [字]
 cup=杯子
@@ -117,3 +117,4 @@ broke=打破了、弄壞了; plate=盤子; spilled=打翻; lost=弄丟了; key=�
 i'm broke=我沒錢了; left the window open=窗戶忘了關; clean it up=清理乾淨; watch your feet=小心腳; leave it=放著就好; is something wrong=怎麼了嗎; part of a set=一組裡的其中一個; getting a book=去拿書; got hurt=受傷了; got wet=弄濕了; cut yourself=割到自己; the same one=一樣的; next door=隔壁; a bit wet=有點濕; mind the step=小心階梯; on your way out=出去的時候; wine=葡萄酒; rug=地毯; scratched=刮到; wash=洗; told=告訴; hands=手; cups=杯子; knocked=碰到、撞到; knocked it off=把它碰下來; shelf=架子; picked=（picked up＝撿起來）; picked up=撿起來了; pieces=碎片; matter=（what's the matter＝怎麼了）; what's the matter=怎麼了; narrow=窄; cleaned=清理了; cleaned up=清理好了; it happens=難免會這樣; make it up to you=好好補償你; being honest=老實說; not so bad=不算太糟; pay for it=付這個錢
 fix=修好
 cleaning=清洗、送洗; sells=賣
+appreciate=感激

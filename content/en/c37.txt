@@ -23,7 +23,7 @@ S Apparently, <they're getting married>. | 他們好像要結婚了。 | 你在�
 S Apparently, <this dog is famous>. | 這隻狗好像很有名。 | 路上好多人停下來拍一隻柴犬，你問了旁邊的人。 | ~T4429484
 S Apparently, <it's free on Sundays>. | 星期天好像不用錢。 | 朋友嫌美術館的門票太貴，你在網路上看到別人說的。 | ~T11853593
 = It made me 〇〇. | 說你看了、聽了以後的感受 | made me
-S It made me <smile>. | 讓我笑了出來。 | 你剛看完一段影片，小狗第一次看到雪。 | T1239842
+S It made me <smile>. | 看了讓我忍不住微笑。 | 你剛看完一段影片，小狗第一次看到雪。 | T1239842
 S It made me <cry>. | 害我哭了。 | 朋友問你昨晚的電影怎麼樣，你用掉半包面紙。 | ~T8472972
 S It made me <so hungry>. | 害我肚子好餓。 | 你半夜看了一集做菜的節目，朋友問你好不好看。 | ~T2694054
 S It made me <want to go there>. | 讓我好想去那裡。 | 雜誌用六頁介紹一個小島，那裡的海是透明的。 | ~T8472972
@@ -71,7 +71,7 @@ A school | Apparently, it walked into a school nearby. | 牠好像走進附近�
 R school | A school? Oh my goodness. | 學校？我的天啊。
 # hurt s
 N Nobody got hurt, I hope? | 希望沒有人受傷吧？ | -
-N Was everyone all right? | 大家都沒事嗎？ | -
+N Did anyone get hurt? | 有沒有人受傷？ | -
 E Was anyone hurt? | 有人受傷嗎？
 W sunday 沒有，幸好那天是星期天，學校裡沒有人
 A sunday | No. Luckily, it was Sunday, so nobody was there. | 沒有，幸好那天是星期天，學校裡沒有人。 | sunday/nobody/no one

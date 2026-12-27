@@ -15,12 +15,12 @@ S I booked <an ocean view>, but <I can only see a wall>. | 我訂的是看得到
 S I booked <three nights>, but <it says two here>. | 我訂了三晚，可是這裡寫兩晚。 | 櫃台給你看入住單，數字不對。 | ~T12480163
 S I booked <a table for six>, but <there are only four chairs>. | 我訂了六個人的位子，可是只有四張椅子。 | 餐廳的人帶你們到一張小桌子。 | ~T11110990
 S I booked <an aisle seat>, but <this is by the window>. | 我訂的是靠走道的位子，可是這是靠窗的。 | 上了飛機，座位跟你選的不一樣。 | ~T243651
-S I booked <a big car>, but <this one is tiny>. | 我訂的是大車，可是這台好小。 | 去拿租的車，行李根本放不下。 | ~T12480163
+S I booked <a big car>, but <our bags won't fit in this one>. | 我訂的是大車，可是這台放不下我們的行李。 | 去拿租的車，開來的是一台小車，你們有四個大箱子。 | ~T12480163
 = In the photos, 〇〇, but 〇〇. | 說照片上是這樣，可是現場不一樣 | photos/photo/pictures/picture
 S In the photos, <there was a bathtub>, but <there's only a shower>. | 照片上有浴缸，可是只有淋浴。 | 走了一整天，你本來想泡澡。 | -
 S In the photos, <there was a window>, but <I don't see one>. | 照片上有窗戶，可是我沒看到。 | 拉開窗簾，後面是一面牆。 | -
-S In the photos, <it looked big>, but <it's really small>. | 照片上看起來很大，可是真的很小。 | 房間小到行李箱打不開。 | -
-S In the photos, <it looked clean>, but <the floor is dirty>. | 照片上看起來很乾淨，可是地板是髒的。 | 一脫鞋，襪子馬上就黑了。 | -
+S In the photos, <it looked bigger>, but <there's no space for my suitcase>. | 照片上看起來比較大，可是行李箱沒地方放。 | 門一打開就碰到床，你手上還拖著一個大箱子。 | -
+S In the photos, <there was an elevator>, but <I only see stairs>. | 照片上有電梯，可是我只看到樓梯。 | 房間在四樓，你拖著兩個大箱子。 | -
 S In the photos, <there was a fridge>, but <I can't find it>. | 照片上有冰箱，可是我找不到。 | 你買了一袋飲料回來，沒地方冰。 | -
 S In the photos, <there was a pool>, but <it's closed>. | 照片上有游泳池，可是沒開。 | 你換好泳衣下樓，門是鎖著的。 | -
 = Either 〇〇 or 〇〇 would be fine. | 給對方兩個選擇，哪一個都可以 | either
@@ -90,7 +90,7 @@ R either | Of course. Let me look for a room first. | 當然，我先找找看�
 C 她查好了。問她有沒有別的房間。
 A other | Do you have any other rooms? | 有別的房間嗎？ | other/another/rooms
 I Someone just canceled, so we have a nonsmoking room with two beds. | 剛好有人取消，所以有一間兩張床的禁菸房。 | 有人取消，換到兩張床的禁菸房
-I We're full tonight, but the hotel next door has a room. | 今晚客滿，不過隔壁的飯店有房間。 | 客滿，去隔壁的飯店
+I We don't have any others tonight, but the hotel next door has a room. | 今晚沒有別間了，不過隔壁的飯店有房間。 | 沒別間了，去隔壁的飯店
 I I can move you to a family room upstairs. | 我可以幫您換到樓上的家庭房。 | 換到樓上的家庭房
 Q 飯店要怎麼幫你？
 # money
@@ -113,10 +113,10 @@ R ok | Thank you. I'll check other rooms, too. | 謝謝您，別的房間我也�
 N There's a bigger room, but it won't be ready for an hour. | 有一間大一點的，不過要一個小時後才會好。 | -
 E Can you wait an hour? | 您可以等一個小時嗎？
 W wait 沒有別的房間的話，你可以等
-W now 太累了，想馬上休息
-A now | I'm exhausted. I'd like to rest now. | 我很累，想馬上休息。 | exhausted/tired/rest/now
+W now 太累了，問她有沒有現在就能進去的房間
+A now | I'm pretty exhausted. Is there a room that's ready now? | 我很累，有現在就能進去的房間嗎？ | exhausted/tired/rest/now
 A wait | I can wait if there's nothing else. | 沒有別的的話，我可以等。 | wait/nothing else/^sure/^yes
-R now | I understand. Let me find something ready right now. | 我了解，我找找看現在就好了的房間。
+R now | I understand. Let me see what's ready right now. | 我了解，我看看現在有哪些房間可以進去。
 R wait | Thank you. I'll check other rooms, too. | 謝謝您，別的房間我也看看。
 Z I'll take you there right now. Sorry again. | 我現在就帶您過去，真的很抱歉。
 
@@ -130,3 +130,4 @@ booked=訂了（fully booked＝訂滿了）; beds=床; only=只、只有; room=�
 smells=聞起來; smell=味道; chairs=椅子; bathtub=浴缸; dirty=髒的; pool=游泳池; smoking=吸菸; upgrade=幫…升等; confirmation=確認信; nonsmoking=禁菸的
 little=一點; while=一下子
 a little while=一下子; nothing else=沒有別的
+bags=行李; fit=放得下; space=空間、位子; suitcase=行李箱; elevator=電梯; stairs=樓梯; others=別的（房間）; pretty=滿、相當

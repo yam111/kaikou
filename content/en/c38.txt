@@ -78,8 +78,8 @@ A sleep | I always fell asleep in class, so my teachers yelled at me. | 我上�
 R sleep | Math after lunch, right? Nobody survives that. | 午餐後的數學課，對吧？沒有人撐得住。
 # still s
 N So do you still see your friends from back then? | 那你還會跟那時候的朋友見面嗎？ | -
-N Do you still keep in touch with those guys? | 你跟他們還有聯絡嗎？ | -
-E Are you still friends? | 你們現在還是朋友嗎？
+N Do you still keep in touch with your old bandmates? | 你跟以前的團員還有聯絡嗎？ | -
+E Are you still friends with your old bandmates? | 你跟以前的團員還是朋友嗎？
 W yes 還是啊，幾乎每個星期都聊天
 A yes | Yeah, we still talk almost every week. | 是啊，我們幾乎每個星期都聊天。 | still talk/almost every week/in touch/still friends
 R yes | That's awesome. Friends like that are hard to find. | 太棒了，這種朋友很難得。
@@ -112,10 +112,11 @@ Z Come on, the show's about to start in the gym. | 走吧，體育館的表演�
 
 [地雷]
 ! I used to play in a band. | used to 是「以前常常這樣，現在沒有了」，後面的動詞不用變化。不要順口加上 am，I'm used to 是另一句，意思是「我習慣了」。
-! I wish I'd studied harder. | 已經來不及改的事，用 I wish I'd。hope 是還不知道結果、希望會順利的時候才用的。
+! I wish I'd studied harder. | 後悔以前沒做的事，用 I wish I'd，後面接過去分詞（studied）。hope 是希望某件事會發生，不能拿來講這種後悔。
 
 [字]
 wish=希望、但願
 high=（high school＝高中）; school=學校; used=（used to＝以前常…）; play=玩; band=樂團; college=大學; stay=（stay up＝熬夜）; night=晚上; middle=（middle school＝國中）; draw=畫; days=日子（those days＝那時候）; eat=吃; time=時間; shy=害羞; run=跑步; every=每一個; morning=早上; sleep=睡覺; class=課; video=（video games＝電動）; games=遊戲; work=工作; burger=漢堡; place=地方; lie=躺、趴; beach=海邊; study=念書; complain=抱怨; harder=更認真; taken=拍（taken pictures＝拍照）; more=更多; pictures=照片; started=開始了; sooner=早一點; kept=保持; everyone=大家; cook=煮菜; such=（such a…＝真是個…）; teacher=老師; man=天啊、老兄; brings=（brings back memories＝勾起回憶）; kind=（kind of＝有點）; lost=失去（lost touch＝沒聯絡了）; student=學生; still=還; guys=那些人; regrets=後悔的事; same=一樣的; tried=努力過; day=天; always=一直; fell=（fell asleep＝睡著了）; asleep=睡著; talk=講話、聊; friends=朋友; ha=哈; never=從來沒有; keep=一直、保持; looking=看; guitar=吉他; ever=曾經; trouble=（get in trouble＝惹麻煩、被罵）; least=（at least＝至少）; awake=醒著; math=數學; lunch=午餐; nobody=沒有人; awesome=太棒了; hard=難; find=找; almost=幾乎; week=禮拜; honestly=老實說; total=完全的、徹底的; lived=住（lived in the library＝整天泡在圖書館）; library=圖書館; worked=工作過; pizza=披薩; aw=噢; true=真的; rock=搖滾; music=音樂; told=告訴; old=以前的、舊的; wait=等; hair=頭髮; bad=（too bad＝好可惜）; wanted=想要; look=看; show's=表演（show is）; start=開始
 comics=漫畫; elementary=（elementary school＝小學）; twenties=二十幾歲; exams=考試; studied=念書（過去）; listened=聽（過去）; teachers=老師; touch=聯絡（in touch＝有聯絡）; learned=學會; nerd=書呆子; homeroom=（homeroom teacher＝班導）; strict=嚴格; memories=回憶; graduation=畢業; heartbeat=心跳（in a heartbeat＝馬上、毫不猶豫）; classes=課; hated=討厭（過去）; studying=念書; practiced=練習（過去）; yelled=大聲罵（yelled at me＝罵我）; languages=語言; classroom=教室; would've=（would have）; guessed=猜到; clubs=社團; survives=撐得過去; baseball=棒球; team=隊; crush=（have a crush on＝暗戀）; spoken=說（speak 的過去分詞）; star=明星; gym=體育館
 seriously=認真地
+bandmates=樂團團員

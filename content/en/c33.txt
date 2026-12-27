@@ -97,9 +97,9 @@ Q 對方喜歡什麼樣的歌？
 # slow ! >why <you
 N To be honest, slow songs aren't really my thing. | 老實說，慢歌不太是我的菜。 | -
 E I don't usually like slow songs. | 我平常不太喜歡慢歌。
-W night 跟她說你睡不著的時候會聽，叫她晚上聽聽看
-A night | I listen to this one when I can't sleep. Try it at night. | 這首我睡不著的時候會聽，你晚上聽聽看。 | sleep/night
-R night | Hmm, maybe I will. I never sleep well. | 嗯，也許可以喔，我老是睡不好。
+W night 先說可以理解，再說你睡不著的時候會聽這首
+A night | Fair enough. I listen to this one when I can't sleep. | 可以理解。這首我都是睡不著的時候聽。 | sleep/night
+R night | Oh, really? Maybe I'll try that. I never sleep well. | 喔，真的嗎？那我也來試試看，我老是睡不好。
 # sing ! >since <you
 N Go on, sing a bit for me. | 來嘛，唱一點給我聽。 | -
 E Can you sing one line for me? | 可以唱一句給我聽嗎？
@@ -122,3 +122,4 @@ reminds=（reminds me of＝讓我想起）; high=（high school＝高中）; sch
 voice=聲音; focus=專心; taste=品味; remind=讓（人）想起、提醒; dad's=爸爸的; quietly=小聲地; high school=高中; reminds me of=讓我想起; back in school=學生的時候; good taste=品味好; my thing=我的菜; slows down=慢下來; feeling down=心情不好; wake up=醒來、起床; looked up=查了; my school days=我的學生時代; on your own=自己一個人; at all=完全（不）; me neither=我也不會; made my day=讓我今天很開心; right away=馬上; used to play=以前彈過
 trip=旅行; beach=海邊; bed=床; across=（come across＝碰巧知道）; student=學生; understand=聽懂、看懂; along=（sing along＝跟著一起唱）
 music's=音樂是
+fair enough=可以理解、有道理

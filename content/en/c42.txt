@@ -108,10 +108,10 @@ R photo | Really? Just the photos would be a huge help. | 真的嗎？光是照�
 # receipt ! >price <back
 N Oh, and could I get a receipt for this? | 喔對了，這個可以開收據給我嗎？ | -
 E Can I get a receipt? | 可以給我收據嗎？
-W yes 可以，付款以後寄給她
+W yes 可以，收到款項以後就寄給她
 W name 說好，再問她抬頭要寫什麼
 A name | Sure. What name should I put on it? | 好，抬頭要寫什麼？ | name
-A yes | Sure, I'll email it after you pay. | 可以，您付款以後我會寄給您。 | ^sure/^yes/email/after you pay
+A yes | Sure, I'll email it as soon as the payment comes through. | 可以，收到款項以後，我馬上寄給您。 | ^sure/^yes/email/payment
 R yes | Perfect. Thank you. | 太好了，謝謝你。
 R name | Just our shop's name, please. | 寫我們的店名就好。
 Z Thanks for explaining everything. Talk to you soon! | 謝謝你全部跟我說明，再聯絡！
@@ -125,3 +125,4 @@ quote=報價單
 hundred=百; dollars=美元; video=影片; videos=影片; subtitles=字幕; thirty=三十; seconds=秒; month=月; changes=修改; fifty=五十; round=一次、一輪; include=包含; music=音樂; phones=手機; charge=收費; hour=小時; done=（have it done＝做好）; tomorrow=明天; photos=照片; friday=星期五; send=傳、寄; today=今天; next=下一個; week=禮拜; tonight=今晚; only=只; thursday=星期四; end=（the end of the month＝月底）; wiggle=（wiggle room＝商量的空間）; room=（wiggle room＝商量的空間）; price=價錢; little=一點; budget=預算; let=讓; run=（run it by＝先問過…）; dad=爸爸; first=先; put=寫、放（put that in writing＝寫下來）; sounds=聽起來; work=（How does it work?＝怎麼算）; ask=問; even=還要、更; more=更多; happens=發生; talk=講話、聊; days=天; other=（the other day＝前幾天）; day=天（the other day＝前幾天）; sixty=六十; got=（got it＝知道了）; change=修改; later=晚一點; plenty=很夠; faster=比較快; thought=想、以為; hate=（I hate to ask＝不好意思開口）; cheaper=比較便宜; makes=（makes sense＝有道理）; sense=（makes sense＝有道理）; fair=合理; best=最好的; start=開始; goes=（see how it goes＝看狀況怎麼樣）; crazy=誇張的、瘋狂的; question=問題; worries=（no worries＝沒關係）; worth=（worth a try＝值得試試看）; try=試; huge=超大; help=幫忙; receipt=收據; perfect=太好了; name=名字; email=電子郵件; pay=付錢; soon=很快
 it'd=（it would，講得比較客氣）; sixty-second=六十秒的; eighty=八十; thousand=千; includes=包含; rounds=次、輪; version=版本; song's=歌（song is）; writing=（in writing＝寫下來）; pricing=收費方式; files=檔案; shop's=店的; explaining=說明
 vertical=直的
+payment=款項; comes through=進來、入帳

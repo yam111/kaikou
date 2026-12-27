@@ -103,7 +103,7 @@ E We're almost there. | 我們快到了。
 W bye 跟他說聊得很開心
 A bye | It was really nice talking to you. | 跟你聊天真開心。 | nice/great/fun/enjoyed/good talking
 R bye | You too! That was the best part of my flight. | 我也是！這是我這趟飛機最開心的一段。
-# drink ! >trip <food
+# drink ! >trip <photo
 N Oh, here comes the drink cart again. Want another one? | 喔，飲料車又來了，要再來一杯嗎？ | -
 E Want another drink? | 要再來一杯嗎？
 W coffee 說要一杯咖啡
@@ -112,7 +112,7 @@ A coffee | Yes, a coffee, please. | 好，我要一杯咖啡。 | coffee
 A no | No, thanks. I'm good. | 不用了，謝謝。 | ^no/i'm good/i'm fine/i'm okay
 R coffee | Here you go. Careful, it's hot. | 來，給你。小心，很燙。
 R no | Okay. I'll have some water. | 好，那我喝點水。
-# taiwan ! >trip <food
+# taiwan ! >trip <photo
 N I've always wanted to go to Taiwan. What should I do there? | 我一直很想去台灣，去那裡該做什麼？ | -
 E What should I do in Taiwan? | 我去台灣該做什麼？
 W market 推薦他去逛夜市
@@ -126,7 +126,7 @@ N Sorry, I'm getting a little sleepy. | 不好意思，我有點想睡了。 | -
 E I'm a little sleepy. | 我有點想睡。
 W rest 請他好好休息
 A rest | No problem. Get some rest. | 沒關係，你休息一下。 | rest/sleep/nap/no problem/go ahead
-R rest | Thanks. Just for a few minutes. | 謝謝，我瞇幾分鐘就好。
+R rest | Thanks, but I can sleep later. This is more fun! | 謝謝，不過晚點再睡就好，跟你聊天比較好玩！
 Z Have a great trip! | 祝你旅途愉快！
 
 [地雷]
@@ -137,3 +137,4 @@ Z Have a great trip! | 祝你旅途愉快！
 play=彈（樂器）; guitar=吉他; taking=拍（照）; pictures=照片; cat=貓; hate=討厭; flying=搭飛機; work=工作; home=家; live=住; alone=一個人; reminds=讓…想起; trip=旅行; buy=買; gift=禮物; lunch=午餐; yet=（問句）…了沒; took=拍了; photos=照片; today=今天; coffee=咖啡; shop=店; hot=熱的; springs=（hot springs＝溫泉）; taiwan=台灣; nice=真好; talking=聊天; meeting=認識; seeing=見到; working=工作; having=（having you here＝有你在）; hearing=聽到; family=家人; first=第一; time=次、時間; living=住; studying=學（英文）; english=英文; close=閉上; eyes=眼睛; bit=（for a bit＝一下子）; enjoy=享受; rest=休息、剩下的; yourself=你自己; headed=要去; fun=好玩; fast=快; months=個月; doing=做、表現; videos=影片; third=第三; going=去; north=北邊; snow=雪; love=很喜歡; singing=唱歌; playing=彈; only=只; studied=學了; talk=講話、聊; slowly=慢慢地; view=風景; vacation=度假; look=看; mountains=山; way=（all the way＝大老遠）; plenty=很多; meet=認識; new=新的; grandson=孫子; mom's=媽媽的; birthday=生日; fishing=釣魚; old=舊的、老的; friends=朋友; free=有空的; movie=電影; wish=希望、但願; watch=看; lot=很多; movies=電影; mostly=大部分; always=總是、一直; bring=帶; camera=相機; even=連…都; food=食物、吃的; salmon=鮭魚; fresh=新鮮的、現做的; pie=派; every=每一個; little=小的、一點; diner=小餐館; perfect=最適合; cold=冷; day=天; eat=吃; looks=看起來; almost=快要; went=過去了; best=最好的; part=部分; flight=班機; comes=來; drink=喝; another=再一個; careful=小心; water=水; wanted=想要; seen=看到; tv=電視; night=晚上; market=市場; try=試; getting=變得; sleepy=想睡; few=幾個; minutes=分鐘; problem=問題
 flies=飛（time flies＝時間過得很快）; apple=蘋果; clam=蛤蜊; chowder=濃湯; cart=推車
 learning=學; visiting=來玩
+sleep=睡覺; later=晚一點; more=更
