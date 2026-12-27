@@ -1,7 +1,8 @@
 # 做聲音：照 tools/voice_list.json 把缺的補齊到 audio/<語言>/<代號>.mp3；沒用到的列出來（加 --clean 才刪）。
 # 一條連線念很多句（每句都重新連線會被擋、也慢），同時只開幾條。
-import asyncio, json, os, random, sys, time
+import asyncio, json, os, random, subprocess, sys, time
 import aiohttp
+import numpy as np
 from edge_tts import communicate as E
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +33,21 @@ async def say(ws, x):
     return buf
 
 
+def trim(buf, sr=24000):
+    """「飴からね。」→ 只留「飴」：最後一段沒聲音的地方（か 前面閉住那一下）剪開，尾巴收掉"""
+    ff = lambda i, o, b: subprocess.run(['ffmpeg', '-v', 'error', *i, '-i', '-', *o, '-'], input=b, capture_output=True, check=True, creationflags=0x08000000).stdout
+    raw = ['-f', 'f32le', '-ac', '1', '-ar', str(sr)]
+    y, w = np.frombuffer(ff([], raw, buf), np.float32), sr // 200
+    on = np.array([np.sqrt((y[i:i + w] ** 2).mean()) for i in range(0, len(y) - w, w)])
+    on = np.where(on > .06 * on.max())[0]
+    k = [a for a, b in zip(on, on[1:]) if b - a > 5 and on[-1] - b > 22]          # 沒聲音 0.025 秒以上，後面還有 0.11 秒以上的聲音
+    if not k:
+        raise RuntimeError('找不到剪的地方')
+    z = y[:(k[-1] + 1) * w].copy()
+    z[-sr // 50:] *= np.linspace(1, 0, sr // 50)
+    return ff(raw, ['-b:a', '48k', '-f', 'mp3'], np.concatenate([z, np.zeros(sr // 8, np.float32)]).tobytes())
+
+
 async def worker(q, stat, ses):
     """q 裡是 (存到哪, 聲音設定, 第幾次)"""
     wait = 1
@@ -42,7 +58,7 @@ async def worker(q, stat, ses):
                 while not q.empty():
                     p, x, k = q.get_nowait()
                     try:
-                        buf = await say(ws, x)
+                        buf = trim(await say(ws, {**x, 'text': x['cut']})) if x.get('cut') else await say(ws, x)
                     except Exception:
                         if k < 8:
                             q.put_nowait((p, x, k + 1))
@@ -96,4 +112,7 @@ def main():
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    main()
+    if sys.argv[1:] and sys.argv[1].endswith('.json'):                       # 只念這張清單 [[存到哪, {v, rate, pitch, text}]]（accent.py 試寫法用）
+        asyncio.run(make([tuple(x) for x in json.load(open(sys.argv[1], encoding='utf-8'))]))
+    else:
+        main()

@@ -2,6 +2,7 @@
 #   python test/exam.py drill [題型…]   每一種從說明頁走到結果頁：第一題答錯、第二題跳過、其他答對
 #   python test/exam.py mock [第幾回]   三段走完：中間離開再回來、留幾題沒寫、時間到了、成績跟自己算的一樣
 #   python test/exam.py kana [第幾組…]  假名一組練完，記錄對不對
+#   python test/exam.py words [組的代號…]  會考的字：每一組的每個字點開看例句；挑幾組從先看一遍走到結果（答錯一題、看答案一題）、記錄和複習對不對
 #   （什麼都不寫＝全部）
 # 看這些：每一頁六種手機大小都裝得下、標點不掉到下一行；聽力放完、放的時候哪一句亮；對完答案每個字點下去都有中文；記錄存得對
 import collections, json, sys
@@ -281,6 +282,134 @@ def kana(sets):
     t.close()
 
 
+
+ROWS = "()=>{document.querySelectorAll('#view .wr').forEach(b=>b.click());document.querySelectorAll('#view .wm').forEach(m=>{m.hidden=!m.innerHTML});return [document.querySelectorAll('#view .wr').length,document.querySelectorAll('#view .wm .wx').length]}"
+# 選項：每個字都湊得到三個錯的，中文、念法、寫法都不一樣
+PICKS = """async () => {
+  const { others } = await import('./js/words.js'), out = [], S = kk.C().x.words, yomi = t => t.replace(/[^ \\[\\]]+?\\[([^\\]]+)\\]/g, '$1'), zs = z => z.split(/[、（）]/).filter(Boolean);
+  for (const s of S) for (let i = 0; i < s.ws.length; i++) for (let r = 0; r < 3; r++) {
+    const w = s.ws[i], ws = s.ws.slice(i - i % 8, i - i % 8 + 8), o = others(w, ws), all = [w, ...o];
+    if (o.length < 3 || new Set(all.map(x => x.zh)).size < 4 || new Set(all.map(x => x.t)).size < 4 || o.some(x => zs(x.zh).some(z => zs(w.zh).includes(z)))) out.push([w.i, ...o.map(x => x.i + x.zh)]);
+  }
+  return out;
+}"""
+
+
+def words(ids):
+    t = T()
+    wd = lambda: t.p.evaluate("kk.my().wd||{}")
+    t.p.evaluate("kk.go('jlpt')")
+    t.idle("!!document.querySelector('.bk.ex')", 9000)
+    t.p.wait_for_timeout(420)
+    t.tap('[data-words]', 500)
+    t.at = '會考的字'
+    t.look()
+    r = t.p.evaluate(PICKS)
+    if r:
+        t.no('湊不到選項、或有兩個答案都對', r[:6])
+    S = t.p.evaluate("kk.C().x.words.map(s=>[s.id,s.t,s.ws.length,s.ws.filter(w=>w.x).length])")
+    for i, name, n, ex in S:
+        t.at = '單字 ' + name
+        t.p.evaluate("id=>kk.go('wset',{id})", i)
+        t.p.wait_for_timeout(450)
+        a, b = t.p.evaluate(ROWS)
+        if (a, b) != (n, ex):
+            t.no('字數或例句數不對', [a, n, b, ex])
+        t.look()
+        m, bad1 = t.p.evaluate("""() => { const tip = document.querySelector('#tip'), bad = []; let n = 0;
+          for (const w of document.querySelectorAll('#view .wx .w')) { n++; w.click(); const r = tip.getBoundingClientRect(); if (!tip.classList.contains('on') || !/[一-鿿]/.test(tip.innerText) || r.left < 0 || r.right > innerWidth + 1) bad.push(w.innerText + '→' + tip.innerText); }
+          document.body.click(); return [n, bad]; }""")
+        if ex and (bad1 or not m):
+            t.no('例句點字', bad1[:4] or '一個字都沒有')
+        k = t.p.evaluate("[...document.querySelectorAll('#view .wx')].filter(x=>x.querySelectorAll('.key').length!==1).map(x=>x.innerText.slice(0,30))")
+        if k:
+            t.no('例句裡沒有剛好亮一塊', k[:4])
+        t.p.evaluate("kk.back()")
+        t.p.wait_for_timeout(250)
+    print('會考的字', len(S), '組', sum(s[2] for s in S), '個，每一組都看過', flush=True)
+    for i, name, n, ex in S:
+        if ids and i not in ids or not ids and i not in '0AWV':
+            continue
+        t.at = '認字 ' + name
+        for r in range(2):                                                 # 一組走兩輪：第一輪每一頁都看，答錯一題、看答案一題
+            was = wd()
+            t.p.evaluate("id=>kk.go('wquiz',{id})", i)
+            t.p.wait_for_timeout(450)
+            if r == 0:
+                t.look()
+                t.tap('.wr[data-i="1"]', 300)
+                t.look()
+                t.tap('[data-all]', 600)
+                if t.p.evaluate("document.querySelector('[data-all]').innerText") != '停':
+                    t.no('從頭念一次：按了沒有開始')
+                t.tap('[data-all]', 700)
+                if t.p.evaluate("document.querySelector('[data-all]').innerText") == '停':
+                    t.no('從頭念一次：按停沒有停')
+            t.tap('[data-a=go]')
+            c = want = got = 0
+            seen, kinds = [], set()
+            while t.p.locator('.res').count() == 0 and c < 60:
+                c += 1
+                ok, tag, o = t.p.evaluate("[window.__ok, document.querySelector('.tag').innerText, [...document.querySelectorAll('.wo button')].map(b=>b.innerText.trim())]")
+                kinds.add(tag)
+                if len(o) != 4 or len(set(o)) != 4 or not o[int(ok)]:
+                    t.no('選項不對', o)
+                if r == 0:
+                    t.look()
+                miss = r == 0 and c in (2, 5)
+                again = c > 2 and r == 0 and False
+                t.tap('[data-a=skip]' if miss and c == 5 else '.wo [data-a="%d"]' % ((int(ok) + 1) % 4 if miss else int(ok)))
+                a = t.p.evaluate("[document.querySelector('.tag').innerText, document.querySelectorAll('.wo .yes').length, document.querySelectorAll('.wo .nope').length, !!document.querySelector('.wt b')]")
+                if a != (['不是這個', 1, 1, True] if miss and c == 2 else ['是這個', 1, 0, True] if miss else ['對了', 1, 0, True]):
+                    t.no('答完寫錯', a)
+                if r == 0:
+                    t.look()
+                    if t.p.locator('.wx').count():
+                        t.words('例句')
+                t.tap('.foot [data-a=next]')
+            t.look()
+            h, now = t.p.evaluate("document.querySelector('.res h1')?.innerText"), wd()
+            new = [k for k in now if now[k] != was.get(k)]
+            good = sum(now[k][0] > 1 for k in new)
+            p = t.p.evaluate("document.querySelector('.res p')?.innerText")
+            if '這 %d 個，會了 %d 個' % (len(new), good) not in p:
+                t.no('結果寫錯', [p, len(new), good])
+            if r == 0 and ('對了' not in h or good < len(new) - 2 or good == len(new) and c < len(new) + 2):
+                t.no('錯的沒有再考一次，或記錄不對', [h, good, len(new), c])
+            if r and h != '%d 題全對' % c:
+                t.no('全部答對，結果沒有寫全對', [h, c])
+            t.p.evaluate("kk.back()")
+            t.p.wait_for_timeout(300)
+        print('認字', name, h, '｜', p.replace('\n', ' '), sorted(kinds), flush=True)
+    # 快忘的：把三個排到昨天，複習的時候忘掉一個
+    ks = [k for k, v in wd().items() if v[0] > 1][:3]
+    t.at = '複習單字'
+    t.p.evaluate("ks=>{ks.forEach(k=>{kk.my().wd[k]=[2,Date.now()-864e5]})}", ks)
+    t.p.evaluate("kk.go('review')")
+    t.p.wait_for_timeout(500)
+    t.look()
+    if '3 個快忘了' not in t.p.evaluate("document.querySelector('#view').innerText"):
+        t.no('複習那一頁沒有寫單字')
+    t.p.evaluate("kk.go('words')")
+    t.p.wait_for_timeout(450)
+    t.look()
+    t.tap('[data-rev]', 600)
+    for c in range(8):
+        if t.p.locator('.res').count():
+            break
+        ok = int(t.p.evaluate('window.__ok'))
+        t.tap('.wo [data-a="%d"]' % ((ok + 1) % 4 if c == 0 else ok))
+        t.tap('.foot [data-a=next]')
+    t.look()
+    p, now = t.p.evaluate("document.querySelector('.res p')?.innerText"), wd()
+    if '3 個裡，2 個還記得' not in (p or '') or sorted(now[k][0] for k in ks) != [1, 3, 3]:
+        t.no('複習完記錄不對', [p, [now[k] for k in ks]])
+    if not all(2.9 < (now[k][1] / 1000 - t.p.evaluate('Date.now()') / 1000) / 86400 < 10.1 for k in ks if now[k][0] == 3):
+        t.no('下次什麼時候考排錯了', [now[k] for k in ks])
+    print('複習', p)
+    t.close()
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a or a[0] == 'drill':
@@ -289,4 +418,6 @@ if __name__ == '__main__':
         mock(int(a[1]) - 1 if len(a) > 1 else 0)
     if not a or a[0] == 'kana':
         kana([int(x) for x in a[1:]] or [0, 6, 14])
+    if not a or a[0] == 'words':
+        words(a[1:])
     print(tot, '個畫面 × 6 種大小 ｜要捲的：', dict(roll), '｜', dict(bad) or '全部沒問題')

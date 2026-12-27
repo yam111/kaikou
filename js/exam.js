@@ -22,8 +22,8 @@ const lk = (a, t) => `<button class="lk" data-a="${a}">${t}</button>`;
 
 // ---------- 一題怎麼畫 ----------
 const jp = t => t.split(' ').filter(Boolean).map(rubyHtml).join(' ');      // 考卷的寫法：詞和詞中間空一格
-// 一句話。hide：劃線的詞先不標假名；fill：空格放進去的字；tap：每個字點得開
-function tx(s, { hide = false, fill = [], tap = false } = {}) {
+// 一句話。hide：劃線的詞先不標假名；fill：空格放進去的字；tap：每個字點得開；key：第幾塊要亮起來
+export function tx(s, { hide = false, fill = [], tap = false, key = -1 } = {}) {
   let z = 0;
   return s.t.split(' ').filter(Boolean).map((w, i) => {
     const g = /[\p{L}\p{N}]|（/u.test(w) ? s.g?.[z++] : undefined, put = m => fill[m[1].trim() ? '１２３４'.indexOf(m[1].trim()) : 0];
@@ -33,7 +33,7 @@ function tx(s, { hide = false, fill = [], tap = false } = {}) {
       return m ? `<span class="bl${f ? ' on' : ''}">${f ? jp(f) : m[1].trim() ? '１２３４'.indexOf(m[1].trim()) + 1 : ''}</span>` : rubyHtml(p);
     }).join('');
     const word = w.replace(/[{}]/g, '').replace(/（([１-４　]*)）/g, (a, b) => (put([a, b]) || '').replace(/ /g, ''));
-    return `${i && /^[A-DＡ-Ｄ]「/.test(w) ? '<br>' : ''}<span class="${tap && g !== undefined ? `w" data-w="${esc(word)}" data-z="${g}` : 'wd'}">${h}</span>`;
+    return `${i && /^[A-DＡ-Ｄ]「/.test(w) ? '<br>' : ''}<span class="${tap && g !== undefined ? `w${z - 1 === key ? ' key' : ''}" data-w="${esc(word)}" data-z="${g}` : 'wd'}">${h}</span>`;
   }).join(' ');
 }
 const lit = (zh, on) => `<p class="lit"${on ? '' : ' hidden'}>${zhHtml(zh)}</p>`;
@@ -366,12 +366,14 @@ view('jlpt', root => {
   const mk = no => { const r = rec().m[no]; if (over(r)) { const M = marks(no), s = M.reduce((a, m) => a + m.ok, 0), n = M.reduce((a, m) => a + m.n, 0); return [`${n} 題對了 ${s} 題`, 'ok']; } return r && Object.keys(r.a).length ? [`考到第 ${r.end.filter(Boolean).length + 1} 段，接著考`, 'now'] : ['67 題，90 分鐘。可以分三次考', '']; };
   root.innerHTML = head('考日檢 N5') + `<section class="bk ex"><h1>日檢 N5</h1><p>${zhHtml('五級裡最基本的一級，看得懂、聽得懂簡單的日文就能考。全部用選的，不考開口講。')}</p><ul>${x.secs.map((s, i) => `<li><b>${s.min} 分</b>${esc(s.name)}<small>${x.kinds.filter(k => k.sec === i).reduce((a, k) => a + k.n, 0)} 題</small></li>`).join('')}</ul>
       <button class="cta" data-k="${(nx || x.kinds[0]).k}">${nx === x.kinds[0] ? '從第一種題目開始' : nx ? `接著練：${esc(nx.name)}` : '再練一輪'}</button></section>
-    <button class="row1" data-kana>${pic('translate') || pic('book-open-text')}<span><b>先看得懂假名</b><small>${kanaSum()}</small></span>${ico('next')}</button>
+    <h2 class="sec">先會這兩樣</h2>
+    <button class="row1" data-kana>${pic('translate')}<span><b>看得懂假名</b><small>${kanaSum()}</small></span>${ico('next')}</button>
+    <button class="row1" data-words>${pic('book-open-text')}<span><b>會考的字</b><small>${wordRow()}</small></span>${ico('next')}</button>
     ${x.secs.map((s, i) => `<h2 class="sec">${esc(s.name)}<i>${s.min} 分鐘</i></h2><div class="path">${x.kinds.filter(k => k.sec === i).map((k, j) => { const [n, g, all] = did(k.k); return `<button data-k="${k.k}" class="${n && g >= Math.min(all, k.n * 2) ? 'ok' : k === nx ? 'now' : ''}"><i>${n && g >= Math.min(all, k.n * 2) ? ico('ok') : j + 1}</i><span><b>${esc(k.name)}</b><small>${kn(k)}</small></span></button>`; }).join('')}</div>`).join('')}
     <h2 class="sec">模擬考<i>${x.mock.length} 回</i></h2><p class="secp">題數、時間都照真的考試。</p>
     <div class="path">${x.mock.map((m, i) => { const [t, c] = mk(i); return `<button data-m="${i}" class="${c}"><i>${c === 'ok' ? ico('ok') : i + 1}</i><span><b>第 ${i + 1} 回</b><small>${t}</small></span></button>`; }).join('')}</div>
     <p class="src">題數和時間照<a href="https://jlpt.jp/e/topics/202009091599642827.html" target="_blank" rel="noopener">官網 2020 年 12 月起的公告</a>，真的考試每次可能差一兩題。題目是自己出的，不是考古題。</p>`;
-  root.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) go('jdrill', { k: b.dataset.k }); else if (b.dataset.m) go('mock', { no: +b.dataset.m }); else if (b.hasAttribute('data-kana')) go('kanas'); };
+  root.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) go('jdrill', { k: b.dataset.k }); else if (b.dataset.m) go('mock', { no: +b.dataset.m }); else if (b.hasAttribute('data-kana')) go('kanas'); else if (b.hasAttribute('data-words')) go('words'); };
 });
-let kanaSum = () => '';
-export const setKana = f => { kanaSum = f; };
+let kanaSum = () => '', wordRow = () => '';
+export const setKana = f => { kanaSum = f; }, setWordRow = f => { wordRow = f; };

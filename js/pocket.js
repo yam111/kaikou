@@ -10,7 +10,7 @@ const showBtn = `<button data-show aria-label="放大給對方看">${ico('big')}
 const SHOW = new Map(); let n = 0;
 const item = (x, id) => { const k = 's' + (++n % 3000); SHOW.set(k, x); return `<div class="it" data-x="${k}">${lineOf(x)}${whom(x)}${btns(x, id, showBtn)}</div>`; };
 document.addEventListener('click', e => {                                    // 放大：整個畫面一句話，拿給對方看
-  const b = e.target.closest('[data-show]');
+  const b = e.target.closest('[data-x] [data-show]');                   // 首頁「聽短劇」那一列也有 data-show，不是這個
   if (!b) return;
   const x = SHOW.get(b.closest('[data-x]').dataset.x), d = document.createElement('div');
   d.className = 'show';

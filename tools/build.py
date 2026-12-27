@@ -31,6 +31,7 @@ VOICE = {
 }
 MODEL = {'ja': ('f', 'm'), 'en': ('us-f', 'us-m')}               # 他要學的句子：兩個人各念一次
 FIX = os.path.join(C.ROOT, 'tools', 'tts_fix.json')                # 合成語音會念錯的句子，改餵這個寫法
+CUT = os.path.join(C.ROOT, 'tools', 'tts_cut.json')                # 單獨念音調怎麼寫都不對的字（飴 會念成 雨）：放進這句裡念，再把前面那個字剪出來。{"聲音|字": "句子"}
 
 
 def speak_text(lang, t, fix):
@@ -76,6 +77,7 @@ def whom(lang, zs, ds, au, plays=()):
 def main():
     os.makedirs(os.path.join(C.ROOT, 'data'), exist_ok=True)
     fix = json.load(open(FIX, encoding='utf-8')) if os.path.exists(FIX) else {}
+    cut = json.load(open(CUT, encoding='utf-8'))
     groups = json.load(open(os.path.join(C.ROOT, 'content', 'groups.json'), encoding='utf-8'))
     later = json.load(open(os.path.join(C.ROOT, 'content', 'more.json'), encoding='utf-8'))      # 進階場合分兩段，各自一包，用到才下載
     voices, stat, names = {}, [], set()
@@ -88,8 +90,9 @@ def main():
             """這句用這個聲音念 → 聲音檔代號"""
             name, pitch, r = VOICE[lang][v]
             text = fix.get(x['say'], x['say']) if x.get('say') else speak_text(lang, x['t'], fix)
-            h = hashlib.sha1(('%s|%d|%d|%s' % (name, pitch, r + rate, text)).encode()).hexdigest()[:10]
-            voices[h] = {'lang': lang, 'v': name, 'pitch': pitch, 'rate': r + rate, 'text': text}
+            by = cut.get(name[6:-6] + '|' + text)
+            h = hashlib.sha1(('%s|%d|%d|%s%s' % (name, pitch, r + rate, text, '|' + by if by else '')).encode()).hexdigest()[:10]
+            voices[h] = {'lang': lang, 'v': name, 'pitch': pitch, 'rate': r + rate, 'text': text, **({'cut': by} if by else {})}
             if lang == 'ja':
                 voices[h]['r'] = x.get('r') or C.romaji(x['t'])       # 該怎麼念、原句：tts_check 拿來對有沒有念錯字
                 voices[h]['src'] = x['say'] if x.get('say') else re.sub(r'[<>]', '', x['t'])

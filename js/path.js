@@ -189,14 +189,16 @@ function used(s, r) {
   if (s.use !== undefined) { const it = my().item[s.rid]; it.u = s.left > 1 ? [...(it.u || []), s.use] : [s.use]; save(); }
 }
 view('review', root => {
-  const ids = dueItems(), n = Math.min(ids.length, 12);
+  const ids = dueItems(), n = Math.min(ids.length, 12), wn = Object.values(my().wd || {}).filter(v => v[0] > 1 && v[1] <= Date.now()).length;      // wn：會考的字，有幾個快忘了
+  const row = wn ? `<button class="row1" data-words>${pic('book-open-text')}<span><b>會考的字，${wn} 個快忘了</b><small>看字、聽聲音，選意思</small></span>${ico('next')}</button>` : '';
+  root.onclick = e => { if (e.target.closest('[data-words]')) go('words'); };
   if (!ids.length) {
     const next = Object.values(my().item).map(x => x.due).sort((a, b) => a - b)[0], d = next ? Math.max(1, Math.ceil((next - Date.now()) / 86400000)) : 0;
-    root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${ill('cal_tomorrow')}<b>${next ? '今天沒有要複習的' : '還沒有東西可以複習'}</b><p>${next ? `上過的句子，${d <= 1 ? '明天' : `${d} 天後`}會回來考你。` : `上完第 1 課，隔天這裡就會考你${NAME()}怎麼講。`}</p><button class="sub" data-go>去上課</button></div>`;
+    root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${ill('cal_tomorrow')}<b>${wn ? '句子今天沒有要複習的' : next ? '今天沒有要複習的' : '還沒有東西可以複習'}</b><p>${next ? `上過的句子，${d <= 1 ? '明天' : `${d} 天後`}會回來考你。` : `上完第 1 課，隔天這裡就會考你${NAME()}怎麼講。`}</p><button class="sub" data-go>去上課</button></div>${row}`;
     $('[data-go]', root).onclick = () => go('home');
     return;
   }
-  root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${ill('cal_today')}<b>有 ${ids.length} 句快忘了</b><p>看中文，用${NAME()}講出來。講不出來可以看提示。${ids.slice(0, n).some(id => id[0] === 'f') ? '短劇裡的講法，聽一次、選意思就好。' : ''}</p><button class="cta" data-go>${ids.length > n ? `先複習 ${n} 句` : '開始複習'}</button></div>`;
+  root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${ill('cal_today')}<b>有 ${ids.length} 句快忘了</b><p>看中文，用${NAME()}講出來。講不出來可以看提示。${ids.slice(0, n).some(id => id[0] === 'f') ? '短劇裡的講法，聽一次、選意思就好。' : ''}</p><button class="cta" data-go>${ids.length > n ? `先複習 ${n} 句` : '開始複習'}</button></div>${row}`;
   $('[data-go]', root).onclick = () => go('exam');
 });
 view('exam', root => {

@@ -14,6 +14,7 @@ import { nextEp } from './story.js';
 import './show.js';
 import './exam.js';
 import './kana.js';
+import './words.js';
 import { watch } from './fit.js';
 
 // ---------- 第一次打開：只問一件事 ----------
