@@ -1,0 +1,134 @@
+@no 312
+@title 問細節再決定
+@sign Headphones
+@goal 買電器不後悔：講清楚自己怎麼用、現在的哪裡不好，再問出兩款差在哪
+@npc 店員，電器行耳機區，二十幾歲男生，自己有五副耳機，講話隨性又實在，不會硬推貴的
+@voice us-m
+@scene 星期六下午的電器行，你站在耳機的展示架前面，店員走過來招呼你
+@persona 你是電器行耳機區的店員，二十六歲，自己就有五副耳機，講話隨性又實在，常用 gonna、wanna。會先問客人買來做什麼用、現在的那副怎麼了、預算多少，再拿兩副出來比。被問到差別會老實說優缺點，不會硬推貴的，也會提到保固和特價到哪天。
+
+[骨架]
+= What's the difference between 〇〇 and 〇〇? | 兩樣放在一起，問差在哪裡 | difference
+S What's the difference between <this and that>? | 這個和那個差在哪裡？ | 你手上拿一款，店員手上也有一款，外表幾乎一樣。 | T10349744
+S What's the difference between <these two>? | 這兩個差在哪裡？ | 挑到剩最後兩款，你拿去問店員。 | T1495739
+S What's the difference between <the old one and the new one>? | 舊的和新的差在哪裡？ | 新款剛出來，舊款還有在賣，而且便宜很多。 | ~T10349744
+S What's the difference between <this one and the cheaper one>? | 這個和比較便宜的那個差在哪裡？ | 同一個牌子的耳機，你想知道比較貴的貴在哪。 | ~T10349744
+S What's the difference between <the local and the express>? | 慢車和快車差在哪裡？ | 在地鐵站，兩種車都到你要去的地方，不知道搭哪種。 | ~T10349744
+S What's the difference between <a queen and a king>? | 大床和特大床差在哪裡？ | 訂飯店的時候，兩種床的房間價錢不一樣。 | ~T10349744
+= Does it still work if 〇〇? | 問特別的情況下還能不能用 | still work
+S Does it still work if <it gets wet>? | 弄濕了還能用嗎？ | 你想買小喇叭，帶去海邊聽音樂。 | ~T3393155
+S Does it still work if <I drop it>? | 摔到了還能用嗎？ | 你常常手滑，手機一個月掉三次，想先問清楚。 | ~T3393155
+S Does it still work if <there's no internet>? | 沒有網路還能用嗎？ | 店員介紹翻譯機，你下星期要去山上。 | ~T3393155
+S Does it still work if <it's really cold>? | 天氣很冷的時候還能用嗎？ | 你要去滑雪，怕相機在雪地裡開不了機。 | ~T3393155
+S Does it still work if <my phone's old>? | 我的手機很舊，還能用嗎？ | 你想買智慧手錶，可是手機用了六年都沒換。 | ~T3393155
+S Does it still work if <I take it to Taiwan>? | 帶到台灣還能用嗎？ | 你想買吹風機帶回去，怕插座和電壓不一樣。 | ~T3393155
+= It depends on 〇〇. | 還不能決定，說要看什麼 | depends
+S It depends on <the price>. | 要看價錢。 | 店員問你要不要兩個一起買，太貴你就不要。 | ~T456087
+S It depends on <the weather>. | 要看天氣。 | 朋友問你明天去不去爬山，下雨你就不去。 | T456087
+S It depends on <the size>. | 要看大小。 | 店員問你要不要買行李箱，放不進車廂你就不要。 | ~T2213079
+S It depends on <my mood>. | 看我的心情。 | 朋友問你早餐都吃什麼，你每天想吃的都不一樣。 | T4853367
+S It depends on <how far it is>. | 要看有多遠。 | 朋友問你想走路去還是搭車去。 | ~T1689876
+S It depends on <how much I use it>. | 要看我用得多不多。 | 朋友問你，手機充一次電可以用多久。 | ~T1689876
+
+[聽]
+L What are you gonna use them for? | 你買來要做什麼用？ | use them for | -
+L What's your price range? | 你的預算大概抓多少？ | price range | -
+L These last eight hours on one charge. | 這副充一次電可以用八小時。 | eight hours | -
+L They block out a lot of noise. | 它可以隔掉很多噪音。 | block out | -
+L They come with a one-year warranty. | 附一年保固。 | one-year warranty | ~T9029484
+L They're on sale through Sunday. | 特價到星期天。 | on sale | -
+L Wanna try them on? | 要不要戴戴看？ | try them on | -
+
+[講清楚]
+O 你想買新的耳機，大部分是搭火車的時候用。現在的那副大概兩個小時就沒電，而且你耳朵小，一直掉。預算大概一百美元。你的手機很舊，也想知道還能不能用。把這些講給店員聽。
+N Hey there. Looking for headphones? | 嗨，在找耳機嗎？ | -
+P Yeah, I mostly use them on the train. | 對，我大部分是搭火車的時候用。 | 搭火車的時候用 | train/commute/subway | -
+? So when do you use them the most? | 你最常在什麼時候用？
+P The ones I have now die after two hours. | 我現在那副，兩個小時就沒電了。 | 現在的兩小時就沒電 | two hours/2 hours/die/battery | ~T3732315
+? What's wrong with the ones you have now? | 你現在那副怎麼了？
+P I have small ears, so they keep falling out. | 我耳朵小，所以一直掉出來。 | 耳朵小，一直掉 | ears/falling/fall | ~T12319244
+? Do they fit you okay? | 戴起來合嗎？
+P I don't want to spend more than a hundred dollars. | 我不想花超過一百美元。 | 預算一百美元 | hundred/100/budget | -
+? How much are you looking to spend? | 你打算花多少？
+P My phone's pretty old. Will they still work with it? | 我的手機很舊，還可以搭配著用嗎？ | 手機很舊，問能不能用 | phone/phones/work with | -
+? Anything else you wanna ask me? | 還有什麼想問我的嗎？
+Z Okay, I've got two pairs in mind. Hang on. | 好，我想到兩副適合你的，等一下。
+
+[上場]
+O 星期六下午，你在電器行看耳機。大部分是搭火車的時候用。現在那副大概兩個小時就沒電，你耳朵小，又一直掉。預算大概一百美元。
+# use
+N Hey, how's it going? What are you gonna use them for? | 嗨，你好。耳機你要做什麼用？ | -
+N Hi there. Need some headphones? Where do you usually use them? | 嗨，要找耳機嗎？你平常都在哪裡用？ | -
+E Where do you use them? | 你都在哪裡用？
+W train 大部分是搭火車的時候用
+A train | I mostly use them on the train. | 我大部分是搭火車的時候用。 | train/commute/subway/bus
+R train | Oh yeah, trains are so loud. | 喔對，火車上真的很吵。
+# bad s
+N What's wrong with the ones you have now? | 你現在那副怎麼了？ | -
+N So what's the problem with your old ones? | 那舊的那副有什麼問題？ | -
+E Are your old ones broken? | 舊的壞了嗎？
+W battery 兩個小時就沒電了
+A battery | They die after two hours. | 兩個小時就沒電了。 | two hours/2 hours/die/battery
+R battery | Two hours? Yeah, that's rough. | 兩個小時？那真的很慘。
+# budget s
+N What's your price range? | 你的預算大概抓多少？ | -
+N How much are you looking to spend? | 你打算花多少？ | -
+E How much do you want to spend? | 你想花多少錢？
+W hundred 不想花超過一百美元
+A hundred | I don't want to spend more than a hundred dollars. | 我不想花超過一百美元。 | hundred/100
+R hundred | No problem. Check out these two. | 沒問題，你看看這兩副。
+# diff
+C 店員拿了兩副給你看，外表很像。問他差在哪裡。
+A diff | What's the difference between these two? | 這兩副差在哪裡？ | difference/different
+I This pair lasts longer, but that one's a lot lighter. | 這副電力比較久，不過那副輕很多。 | 一副電力久，一副比較輕
+I They sound the same, but only this pair is waterproof. | 聲音一樣，不過只有這副防水。 | 只有一副防水
+I The ones on the left block out noise. The other ones don't. | 左邊那副可以隔掉噪音，另外那副不行。 | 只有左邊那副能隔噪音
+Q 兩副差在哪裡？
+# back
+C 你下星期就回台灣了。問他回去以後，保固還有沒有用。
+A fix | Is the warranty still good if I go back to Taiwan? | 我回台灣以後，保固還有用嗎？ | warranty/taiwan/still good
+I Yeah, it's good worldwide for one year. | 有，全世界都有效，一年。 | 全世界都有效，一年
+I Sorry, it's only good in the US. | 抱歉，只有在美國有效。 | 只有在美國有效
+I Yeah, but you'd have to mail them back to us. | 有，不過你得寄回來給我們。 | 有，但是要寄回來
+Q 回台灣以後，保固怎麼辦？
+# decide
+N So, what do you think? | 那你覺得怎麼樣？ | -
+N So, which pair are you gonna go with? | 那你要選哪一副？ | -
+E Which ones do you want? | 你要哪一副？
+W this 決定買手上這副
+W color 要看顏色，問他有沒有黑色的
+A color | It depends on the color. Do you have black? | 要看顏色。有黑色的嗎？ | color/black
+A this | I'll take these. | 我要這副。 | take/these/this/buy/want
+R color | Yep, they both come in black. | 有，兩副都有黑色。
+R this | Good choice. I'll go grab you a new box. | 選得好，我去拿一盒新的給你。
+# sale ! >budget
+N Oh, and this pair's twenty dollars off, but only today. Interested? | 喔對了，這副便宜二十美元，不過只有今天。有興趣嗎？ | -
+E This pair is on sale today. Want it? | 這副今天特價，想要嗎？
+W sound 要看聲音好不好，問能不能試聽
+W show 有興趣，請他拿給你看
+A sound | It depends on the sound. Can I try them? | 要看聲音。我可以試試看嗎？ | sound/try/listen
+A show | Sure, can I see them? | 好啊，可以給我看看嗎？ | see/look/^sure/^yes/^yeah
+R sound | Of course. Put on any song you like. | 當然，你想聽什麼就放什麼。
+R show | Yeah, here you go. | 好，給你。
+# try ! >budget
+N Wanna try a pair on? | 要不要試戴一副看看？ | -
+E Want to try them? | 要試試看嗎？
+W small 你耳朵小，問他會不會掉
+W yes 好，跟他說謝謝
+A small | I have small ears. Will they fall out? | 我耳朵小，會不會掉出來？ | ears/fall/small
+A yes | Sure, thank you. | 好啊，謝謝。 | ^sure/^yes/^yeah/thank/thanks/please
+R small | They come with three sizes, so one should fit. | 裡面附三種大小的耳塞套，總有一種合的。
+R yes | Here you go. Take your time. | 給你，慢慢來。
+Z All right, I'm right over there if you need me. | 好，有需要的話，我就在那邊。
+
+[地雷]
+! It depends on the price. | 後面接東西的時候要有 on：It depends on the price. 單講 It depends. 也可以，意思是「不一定，看情況」。
+! What's the difference between these two? | 兩樣分開講的時候，中間用 and：between this and that。問的是差在哪裡，不是問哪一個比較好。問哪個比較好，是 Which one is better?
+
+[字]
+headphones=耳機
+between=…之間; old=舊的、老的; new=新的; cheaper=比較便宜; local=慢車（每站停）; express=快車; still=還; work=（機器）能用; gets=變得; wet=濕的; drop=掉到地上; cold=冷; phone's=手機; taiwan=台灣; depends=不一定、要看; price=價錢; weather=天氣; size=尺寸、尺碼; mood=心情; far=遠; use=用; last=可以用（多久）; hours=小時; charge=充電; block=擋住; lot=很多; noise=噪音; sale=特價; sunday=星期天; try=試試看; looking=看; most=最; wrong=有問題; fit=合、剛好; spend=花（錢）; else=別的; ask=問; got=有; mind=想法; hang=等; mostly=大部分; train=火車; small=小的; keep=一直; more=更多; hundred=百; dollars=美元; going=進行; usually=平常; trains=火車; loud=吵; problem=問題; broken=壞掉; rough=慘、難受; check=看看; pair=一副; lasts=可以用（多久）; longer=更久; one's=那副; lighter=比較輕; sound=聲音; same=一樣的; only=只有; left=左邊; other=另外的; year=年; both=兩個都; black=黑色; choice=選擇; grab=拿; box=盒子; color=顏色; twenty=二十; today=今天; course=當然; put=放; song=歌; sizes=尺寸; time=時間; fall=掉
+difference=差別; the difference between=…和…的差別; a queen=一張大床; a king=一張特大床; queen=大床; king=特大床; still work=還能用; gets wet=弄濕; drop it=把它摔到地上; my phone's=我的手機; take it to=帶去; depends on=要看…; my mood=我的心情; how far=多遠; price range=預算範圍; range=範圍; lasts longer=用得比較久; on one charge=充一次電; block out=隔掉; a lot of=很多; a lot lighter=輕很多; come with=附有; one-year warranty=一年保固; one-year=一年的; warranty=保固; on sale=特價中; through sunday=到星期天為止; through=一直到; try them on=試戴看看; try a pair on=試戴一副; gonna=打算、要; wanna=要不要、想; looking for=在找; looking to spend=打算花; the most=最常; on the train=在火車上; what's wrong with=…怎麼了; two pairs=兩副; pairs=副; this pair=這一副; die=沒電; small ears=小耳朵; ears=耳朵; keep falling out=一直掉出來; falling out=掉出來; falling=掉; fall out=掉出來; fit you=合你; more than=超過; a hundred dollars=一百美元; anything else=還有別的; I've got=我有; in mind=想到了; hang on=等一下; how's it going=你好、最近怎麼樣; so loud=好吵; that's rough=真慘; check out=看看; sound the same=聲音一樣; waterproof=防水; on the left=左邊的; other ones=另外那副; go back to=回去; it's good=有效; worldwide=全世界; one year=一年; mail them back=寄回來; mail=寄; go with=選; come in black=有黑色的; good choice=選得好; go grab you=去拿給你; a new box=新的一盒; twenty dollars off=便宜二十美元; interested=有興趣; of course=當然; put on=放（音樂）; any song=哪首歌都行; pair's=這副; three sizes=三種尺寸; should fit=應該合; take your time=慢慢來; right over there=就在那邊; here you go=給你; no problem=沒問題; in the us=在美國; old ones=舊的那副; use them for=拿來做…用; you'd have to=你得
+internet=網路
+how much I use it=我用得多不多; still good=還有效
+pretty=滿…的

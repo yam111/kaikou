@@ -1,0 +1,131 @@
+@no 341
+@title 問客戶要什麼
+@sign Video Call
+@goal 接案的時候問清楚：影片多長、給誰看、要什麼感覺、素材什麼時候給，最後跟對方確認一次
+@npc 客戶，四十幾歲女生，自己開一間小麵包店，第一次找人做影片，講話親切
+@voice us-f
+@scene 晚上在家裡的書桌前，筆電開著視訊會議，旁邊是你畫好小格子的筆記本和一個碼表，客戶想請你做一支短影片
+@persona 你是四十三歲的美國女生，跟爸爸一起開一間小麵包店，第一次找人做影片，不知道要準備什麼。今天跟台灣的影片剪輯師開線上會議。講話親切、直接，不懂的地方會老實說。對方問什麼就答什麼，一次只講一件事，句子不要太長，不講專業術語。
+
+[骨架]
+= Do you have 〇〇 in mind? | 問對方心裡有沒有想法 | in mind
+S Do you have <a length> in mind? | 影片長度，您心裡有想法嗎？ | 客戶說想做影片，你想知道是三十秒還是三分鐘。 | ~T25052
+S Do you have <a deadline> in mind? | 截止日，您心裡有想法嗎？ | 客戶說想早點拿到，你打開行事曆要排時間。 | ~T25052
+S Do you have <any music> in mind? | 音樂，您心裡有想法嗎？ | 你要開始剪了，客戶還沒說要放什麼歌。 | ~T280519
+S Do you have <a budget> in mind? | 預算，您心裡有想法嗎？ | 客戶問你能做到什麼程度，你要先知道他打算花多少。 | ~T25052
+S Do you have <a title> in mind? | 標題，您心裡有想法嗎？ | 你要做開頭的大字，客戶只給了你店名。 | ~T25052
+S Do you have <a certain style> in mind? | 風格，您心裡有想法嗎？ | 客戶說隨便你做，可是你給他看的每一支他都搖頭。 | ~T280519
+= Do you want it 〇〇? | 問對方想要什麼樣的感覺 | do you want it/you want it
+S Do you want it <bright and fun>? | 您想要明亮、有趣的嗎？ | 客戶的店裡都是小朋友，牆壁刷成黃色的。 | ~T2012900
+S Do you want it <calm and simple>? | 您想要沉穩、簡單的嗎？ | 客戶賣的是老茶，店裡只放很慢的鋼琴曲。 | ~T2012900
+S Do you want it <warm and cozy>? | 您想要溫暖、舒服的嗎？ | 客戶賣手工毛衣，照片裡都是壁爐和貓。 | ~T2012900
+S Do you want it <funny or serious>? | 您想要好笑的，還是正經的？ | 客戶賣鞋子，說兩種廣告他都看過，都不錯。 | ~T2011636
+S Do you want it <in black and white>? | 您想要黑白的嗎？ | 客戶開的是老相館，說想要很久以前的感覺。 | ~T2012900
+S Do you want it <more like this one>? | 您想要比較像這支的嗎？ | 客戶講了半天你還是不懂，你分享螢幕，放一支作品給他看。 | ~T2012900
+= Could you send me 〇〇? | 客氣地請對方傳東西給你 | could you send me/can you send me/send me
+S Could you send me <some photos of the shop>? | 可以傳一些店裡的照片給我嗎？ | 你還沒去過客戶那裡，想先看看長什麼樣子。 | ~T10160643
+S Could you send me <your logo>? | 可以傳你們的商標給我嗎？ | 影片最後要放店的標誌，你手上只有一張模糊的截圖。 | ~T4759496
+S Could you send me <a link to that video>? | 可以傳那支影片的連結給我嗎？ | 客戶說看過一支很棒的，可是講不出名字。 | ~T4759495
+S Could you send me <the address>? | 可以傳地址給我嗎？ | 下個星期你要過去拍，還不知道在哪裡。 | ~T28396
+S Could you send me <your menu>? | 可以傳你們的菜單給我嗎？ | 你要在畫面上打出每一種麵包的名字，怕打錯字。 | ~T28396
+S Could you send me <the changes by email>? | 可以用電子郵件把要改的地方傳給我嗎？ | 客戶在電話裡一口氣講了十項，你來不及記。 | ~T2951201
+
+[聽]
+L To be honest, I haven't thought that far. | 老實說，我還沒想到那裡。 | haven't thought that far | -
+L We're going for a warm, homey feel. | 我們想要溫暖、像家一樣的感覺。 | going for | -
+L I'll leave that part up to you. | 那個部分就交給你決定。 | up to you | -
+L We don't have a huge budget. | 我們的預算不多。 | a huge budget | -
+L That's exactly what I had in mind. | 跟我想的一模一樣。 | had in mind | ~T9159330
+L I'll send everything over tonight. | 我今晚會全部傳過去。 | send everything over | -
+
+[講清楚]
+O 會議最後，你跟客戶確認整理好的內容。影片大概六十秒。是給還不認識這家店的人看的。你會做得明亮、有趣。照片和影片，請她星期三以前傳給你。如果有喜歡的影片，也請她傳給你。
+N Before we go, could you run through everything one more time? | 結束之前，可以把全部再講一次嗎？ | -
+P The video will be about sixty seconds long. | 影片大概六十秒。 | 影片大概六十秒 | sixty/seconds | -
+? So how long will it be? | 那影片會是多長？
+P It's for people who don't know your shop yet. | 是給還不認識您的店的人看的。 | 給不認識店的人看 | people who/don't know/your shop | -
+? And who's it for again? | 再說一次，是給誰看的？
+P I'll keep it bright and fun. | 我會做得明亮、有趣。 | 做得明亮、有趣 | bright/fun | -
+? What's it going to feel like? | 會是什麼樣的感覺？
+P Could you send me the photos and clips by Wednesday? | 照片和短片，可以在星期三以前傳給我嗎？ | 素材請她星期三以前傳 | wednesday/photos/clips | ~T4759495
+? When do you need everything from us? | 你什麼時候需要我們的東西？
+P And if there's a video you like, please send me that, too. | 如果有您喜歡的影片，也請傳給我。 | 有喜歡的影片也請她傳 | you like/there's a video | -
+? Is there anything else we should send? | 還有什麼我們該傳的嗎？
+Z Perfect. I'll get all of that ready. | 太好了，我會全部準備好。
+
+[上場]
+O 晚上，你在家裡的書桌前跟客戶開視訊會議。她開一間小麵包店，想請你做一支短影片。你要問清楚：想做什麼樣的影片、多長、給誰看、要什麼感覺。再請她星期三以前，把照片和短片傳給你。
+# what
+N Hi! We run a little bakery. So, where do we start? | 嗨！我們開一間小麵包店。那要從哪裡開始？ | -
+N Hi, nice to meet you! So, what do you need to know first? | 嗨，很高興認識你！你要先知道什麼？ | -
+E What do you need to know first? | 你要先知道什麼？
+W what 問她想做什麼樣的影片
+A what | What kind of video do you want to make? | 您想做什麼樣的影片？ | what kind/what do you want/what video
+R what | Just something short, to show people our shop. | 短短的就好，讓大家看看我們的店。
+# long
+C 換你問她：影片長度，她心裡有沒有想法。
+A long | Do you have a length in mind? | 影片長度，您心裡有想法嗎？ | length/how long/minutes/seconds
+I About sixty seconds. Nobody watches long videos. | 六十秒左右，太長沒有人要看。 | 六十秒左右
+I Thirty seconds, tops. | 最多三十秒。 | 最多三十秒
+I Maybe two minutes. We have a lot to show. | 兩分鐘吧，我們有很多想給大家看的。 | 兩分鐘
+Q 影片要多長？
+# who
+N Okay, great. What else do you need to know? | 好，太好了。你還需要知道什麼？ | -
+N Okay! What's next on your list? | 好！你清單上的下一項是什麼？ | -
+E What's next? | 接下來是什麼？
+W who 問她這支影片是給誰看的
+A who | Who is the video for? | 這支影片是給誰看的？ | who/what kind of people
+R who | People who've never heard of our shop. | 沒聽過我們店的人。
+# feel
+N I'm not very good at describing the style I want. | 我不太會形容我想要的風格。 | -
+N As for the style, I don't really know how to explain it. | 至於風格，我不太知道怎麼說明。 | -
+E The style is hard to explain. | 風格很難說明。
+W bright 問她是不是想要明亮、有趣的
+W show 放一支影片給她看，問她是不是想要比較像這支
+A bright | Do you want it bright and fun? | 您想要明亮、有趣的嗎？ | bright/fun
+A show | Do you want it more like this one? | 您想要比較像這支的嗎？ | like this/this one
+R bright | Yes, exactly! Bright and fun, like our shop. | 對，沒錯！明亮又有趣，就像我們的店。
+R show | Oh, yes! That's exactly what I had in mind. So bright! | 喔，對！跟我想的一模一樣，好明亮喔！
+# when s
+N I've got some photos and clips already. When do you need them? | 我已經有一些照片和短片了，你什麼時候要？ | -
+N So when should I send you the photos and clips? | 那我什麼時候要傳照片和短片給你？ | -
+E When do you need the photos? | 你什麼時候要照片？
+W wed 請她星期三以前傳給你
+A wed | Could you send them by Wednesday? | 可以在星期三以前傳給我嗎？ | wednesday
+R wed | Wednesday. Got it. Let me write that down. | 星期三，知道了，我寫下來。
+# sum
+N So just to be sure, what did we decide? | 我確認一下，我們決定了什麼？ | -
+N Great. Could you go over it one more time? | 太好了，可以再講一次重點嗎？ | -
+E So what's the plan? | 那我們怎麼做？
+W sum 跟她確認：明亮、有趣，她星期三以前全部傳來
+A sum | Bright and fun, and you'll send everything by Wednesday. | 明亮、有趣，您星期三以前會全部傳來。 | bright/fun/wednesday
+R sum | Yep, that's it. I'm so excited! | 對，就是這樣，我好期待！
+# music ! >what <sum
+N Oh, and I know nothing about music. Can I leave that up to you? | 喔對了，音樂我完全不懂，可以交給你決定嗎？ | -
+E Can you choose the music? | 音樂可以請你選嗎？
+W yes 說好，你會選兩首傳給她
+W ask 問她喜歡什麼樣的音樂
+A ask | What kind of music do you like? | 您喜歡什麼樣的音樂？ | kind of music/do you like
+A yes | Sure, I'll pick two songs and send them to you. | 好，我選兩首傳給您。 | ^sure/^yes/pick/songs
+R yes | You're the best. Thank you! | 你最棒了，謝謝！
+R ask | Piano, maybe. Just nothing too sad. | 鋼琴吧，只要不要太悲傷就好。
+# father ! >who <sum
+N Oh, one more thing. Can we add a short interview with my dad? | 喔，還有一件事，可以加一段我爸爸的訪問嗎？ | -
+E Can we add my dad, too? | 也可以加我爸爸嗎？
+W yes 可以，十五秒左右沒問題
+W ask 問她拍好了沒
+A ask | Sure. Have you filmed it yet? | 可以啊，已經拍好了嗎？ | film/filmed/shoot/shot/already/video of him
+A yes | Sure, about fifteen seconds is fine. | 可以，十五秒左右沒問題。 | ^sure/^yes/fifteen/fine
+R yes | He'll be so happy. He's been baking for forty years. | 他一定很開心，他烤麵包烤了四十年。
+R ask | Not yet. We'll do it this weekend. | 還沒，我們這個週末會拍。
+Z Thanks so much. Talk to you soon! | 太謝謝你了，再聯絡！
+
+[地雷]
+! Could you send them by Wednesday? | by Wednesday 是「最晚星期三」，星期三當天也可以。until 是「一直到那時候」，請人什麼時候以前交東西，不能用 until。
+! Do you have a budget in mind? | 想知道客戶的預算，這樣問很自然。直接問 How much money do you have? 會很失禮。
+
+[字]
+mind=心裡（in mind＝心裡有想法）
+length=長度; music=音樂; budget=預算; bright=明亮; fun=好玩; simple=簡單的; warm=溫暖; funny=好笑; black=黑色; white=白色的; more=更多; send=傳、寄; photos=照片; shop=店; link=連結; video=影片; address=地址; menu=菜單; changes=要改的地方; email=電子郵件; honest=（to be honest＝老實說）; haven't=沒有; thought=想（haven't thought that far＝還沒想到那裡）; far=遠; going=（going for＝想要…的感覺）; feel=感覺; leave=留、交給; part=部分; huge=超大; exactly=完全、正是; tonight=今晚; run=經營、（run through＝從頭講一遍）; through=（run through＝從頭講一遍）; else=別的; perfect=太好了; ready=準備好; sixty=六十; seconds=秒; long=長; people=人; yet=還（沒）; keep=保持; wednesday=星期三; little=小小的; start=開始; nice=真好; meet=認識; first=先; short=短; show=給…看; kind=（what kind of＝什麼樣的）; nobody=沒有人; watches=看; videos=影片; thirty=三十; maybe=也許; minutes=分鐘; lot=（a lot＝很多）; next=下一個; list=清單; never=從來沒有; heard=聽說; explain=解釋; hard=難; got=有; already=已經; let=讓; write=寫; decide=決定; plan=計畫; excited=興奮、好期待; choose=選; best=最棒的; piano=鋼琴; sad=悲傷的; pick=挑; songs=歌; thing=事、東西; add=加; interview=訪問; dad=爸爸; happy=開心; forty=四十; years=年; weekend=週末; fifteen=十五; fine=沒問題; much=很多; talk=講話、聊; soon=很快
+deadline=截止日; title=標題; certain=特定的; style=風格; calm=平靜、沉穩; cozy=溫馨舒服; serious=正經、嚴肅; logo=商標; homey=像家一樣的; clips=短片; bakery=麵包店; tops=最多; who've=（who have）; describing=形容; he'll=他會（he will）; baking=烤（麵包）; film=拍攝
+filmed=拍了

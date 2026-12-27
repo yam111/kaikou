@@ -1,0 +1,139 @@
+@no 344
+@title 十分鐘的聊天
+@sign Window Seat
+@goal 跟坐隔壁的人從自我介紹聊到興趣、旅行和吃的，接得住對方的話，也會換你問，最後好好道別
+@npc 鄰座乘客，六十幾歲男生，坐在你隔壁，愛聊天，笑瞇瞇的，講話溫和
+@voice us-m2
+@scene 飛機上，靠窗的兩個位子，窗外是雲和一片雪山，桌板上有兩個塑膠杯、摺好的毯子和一副耳機
+@persona 你是六十五歲的美國男生，一個人搭飛機往北邊飛，隔壁坐了一位台灣來的旅客，你看他很親切，就跟他聊起來。你喜歡拍照，尤其是山和吃的東西，沒去過台灣，很想去。講話溫和、輕鬆，用短句，一次只講一兩句。
+
+[骨架]
+= Oh, you 〇〇? Me too! | 聽到對方跟你一樣，馬上接話 | me too
+S Oh, you <play the guitar>? Me too! | 喔，你會彈吉他？我也會！ | 朋友介紹的人背著一個很大的琴袋，你家裡也有一把。 | ~T3957542
+S Oh, you <like taking pictures>? Me too! | 喔，你喜歡拍照？我也是！ | 隔壁的人拿著很大的相機，一直對著窗外按快門。 | ~T3957542
+S Oh, you <have a cat>? Me too! | 喔，你有養貓？我也有！ | 對方給你看手機裡那團毛茸茸的，你家也有一隻。 | ~T3957542
+S Oh, you <hate flying>? Me too! | 喔，你討厭搭飛機？我也是！ | 起飛的時候，隔壁的人緊緊抓著扶手，你手心也在流汗。 | ~T3957542
+S Oh, you <work from home>? Me too! | 喔，你在家工作？我也是！ | 對方說他從床走到電腦前面只要五秒，你跟他一樣。 | ~T3957542
+S Oh, you <live alone>? Me too! | 喔，你一個人住？我也是！ | 對方說他家裡只有他和一盆仙人掌，你跟他一樣。 | ~T3957542
+= That reminds me, 〇〇. | 從對方講到的東西，想到另一件事 | reminds me
+S That reminds me, <how was your trip>? | 說到這個，你的旅行好玩嗎？ | 朋友提到行李箱，你才想起他上禮拜剛從日本回來。 | ~T1120424
+S That reminds me, <I need to buy a gift>. | 說到這個，我得去買個禮物。 | 同事聊到媽媽，你才想到你媽的生日就在這禮拜。 | ~T1120424
+S That reminds me, <have you had lunch yet>? | 說到這個，你吃午餐了嗎？ | 你們聊到昨天那家餐廳，你一看時間，已經一點了。 | ~T1120424
+S That reminds me, <I took some great photos today>. | 說到這個，我今天拍了幾張很棒的照片。 | 朋友聊到天氣很好，你想給他看手機裡的山和海。 | ~T1120424
+S That reminds me, <do you know a good coffee shop>? | 說到這個，你知道哪裡有好喝的咖啡店嗎？ | 當地人聊到早上起不來，你也正好想喝一杯提神。 | ~T1120424
+S That reminds me, <we have hot springs in Taiwan, too>. | 說到這個，台灣也有溫泉。 | 對方說他最愛去山上泡熱水，你想跟他介紹你住的地方。 | ~T1120424
+= It was really nice 〇〇. | 要分開的時候，好好道別 | nice
+S It was really nice <talking to you>. | 跟你聊天真開心。 | 你們在旅館大廳聊了一個小時，他要回房間睡了。 | ~T3182008
+S It was really nice <meeting you>. | 很高興認識你。 | 朋友帶來的人今天第一次見面，現在他要先走了。 | T1897732
+S It was really nice <seeing you again>. | 能再見到你真開心。 | 你跟十年沒見的同學吃完飯，在車站要分開了。 | ~T71080
+S It was really nice <working with you>. | 跟你一起工作很愉快。 | 兩個月的案子做完了，今天是最後一次開會。 | ~T8581050
+S It was really nice <having you here>. | 你能來真好。 | 國外的朋友來你家住了一個禮拜，今天要去機場。 | ~T10292533
+S It was really nice <hearing about your family>. | 很開心聽你聊你的家人。 | 民宿的爺爺給你看了好多孫子的照片，你要去睡了。 | ~T3182008
+
+[聽]
+L Excuse me, can I just get by? | 不好意思，可以借過一下嗎？ | get by | -
+L Is this your first time here? | 你是第一次來嗎？ | first time | ~T11351987
+L So what do you do for a living? | 那你是做什麼工作的？ | for a living | ~T410785
+L How long have you been studying English? | 你學英文多久了？ | How long | -
+L I'm going to close my eyes for a bit. | 我要閉一下眼睛休息。 | close my eyes | -
+L Well, enjoy the rest of your trip! | 那麼，祝你接下來玩得開心！ | enjoy the rest | -
+
+[講清楚]
+O 飛機上，隔壁的人跟你打招呼，你用一分鐘介紹自己。你從台灣來，做的是影片的工作。這是你第三次來。這次你要去北邊看雪。你很喜歡唱歌，也喜歡彈吉他。英文才學三個月，所以請他講慢一點。
+N Hi there! So, tell me about yourself. | 你好！來，跟我聊聊你自己吧。 | -
+P I'm from Taiwan, and I make videos for a living. | 我從台灣來，做影片的工作。 | 從台灣來，做影片的工作 | taiwan/videos/video | ~T10080610
+? Where are you from? And what do you do? | 你從哪裡來？做什麼工作？
+P This is my third time here. | 這是我第三次來這裡。 | 第三次來 | third | T11351987
+? Is this your first time here? | 你是第一次來嗎？
+P This time, I'm going up north to see the snow. | 這次我要去北邊看雪。 | 這次要去北邊看雪 | snow/north | -
+? So where are you headed this time? | 那你這次要去哪裡？
+P I love singing and playing the guitar. | 我很喜歡唱歌和彈吉他。 | 喜歡唱歌和彈吉他 | guitar/singing/sing | -
+? What do you do for fun? | 你平常有什麼興趣？
+P I've only been learning English for three months, so could you talk slowly? | 我英文才學三個月，可以請你講慢一點嗎？ | 英文學三個月，請他講慢 | three months/slowly/slow | -
+? Am I talking too fast for you? | 我會不會講太快？
+Z Three months? You're doing great! | 才三個月？你講得很好！
+
+[上場]
+O 你在飛機上，要去北邊看雪。窗外看得到一片雪山，隔壁坐了一位六十幾歲的男生。桌板上放著飲料，他笑著跟你打招呼，你們就聊起來了。
+# trip
+N Great view, isn't it? Are you on vacation? | 風景真好，對吧？你是來度假的嗎？ | -
+N Look at those mountains! Are you here on vacation? | 你看那些山！你是來度假的嗎？ | -
+E Are you on vacation? | 你是來度假的嗎？
+W snow 從台灣來，要去看雪
+W third 從台灣來，第三次來了
+A third | Yes, I'm visiting from Taiwan. It's my third time. | 對，我從台灣來玩，這是第三次了。 | third
+A snow | Yes, I'm visiting from Taiwan. I want to see the snow. | 對，我從台灣來玩，想看雪。 | snow/taiwan/^yes
+R third | Third time! You must really like it here. | 第三次！你一定很喜歡這裡。
+R snow | All the way from Taiwan! Well, you'll see plenty of snow. | 大老遠從台灣來！那你會看到很多雪的。
+# you
+C 換你問他：那他呢？也是去度假嗎？
+A you | How about you? Are you on vacation, too? | 那你呢？你也是去度假嗎？ | about you/vacation/and you/you too
+I I'm going to meet my new grandson. | 我要去看我剛出生的孫子。 | 去看孫子
+I I'm going home for my mom's birthday. | 我要回家幫我媽過生日。 | 回家幫媽媽過生日
+I I'm going fishing with some old friends. | 我要跟幾個老朋友去釣魚。 | 跟老朋友去釣魚
+Q 他要去做什麼？
+# hobby
+N So what do you do for fun? | 那你平常有什麼興趣？ | T266094
+N So what do you like to do in your free time? | 那你有空的時候喜歡做什麼？ | -
+E What do you do for fun? | 你平常有什麼興趣？
+W music 喜歡唱歌和彈吉他
+W movie 常常看電影
+A movie | I watch a lot of movies. | 我常常看電影。 | movie/movies
+A music | I love singing and playing the guitar. | 我很喜歡唱歌和彈吉他。 | guitar/singing/sing
+R movie | Nice! I love a good movie. | 不錯耶！我也很愛看好電影。
+R music | Nice! I wish I could play something. | 不錯耶！我也好想會彈個什麼。
+# photo
+N Me, I love taking pictures. Mostly mountains. | 我的話，很喜歡拍照，大多是拍山。 | -
+N I like taking pictures. I always bring my camera. | 我喜歡拍照，總是帶著相機。 | -
+E I love taking pictures. | 我很喜歡拍照。
+W same 說你也喜歡
+A same | Oh, you like taking pictures? Me too! | 喔，你喜歡拍照？我也是！ | me too/i do too/so do i/i like/i love
+R same | Really? I even take pictures of my food! | 真的？我連吃的都會拍！
+# food
+C 他提到吃的。換你接著問他：北邊有什麼好吃的？
+A food | That reminds me, what's good to eat up north? | 說到這個，北邊有什麼好吃的？ | eat/food/try/recommend/restaurant
+I The salmon. It's really fresh up there. | 鮭魚，那邊的很新鮮。 | 鮭魚
+I The apple pie. Every little diner has one. | 蘋果派，每家小餐館都有。 | 蘋果派
+I The clam chowder. It's perfect on a cold day. | 蛤蜊濃湯，冷天喝最棒。 | 蛤蜊濃湯
+Q 他推薦什麼？
+# bye
+N Well, looks like we're almost there. That went fast! | 看來快到了，時間過得真快！ | -
+N Oh, we're almost there. Time really flies! | 喔，我們快到了，時間過得好快！ | -
+E We're almost there. | 我們快到了。
+W bye 跟他說聊得很開心
+A bye | It was really nice talking to you. | 跟你聊天真開心。 | nice/great/fun/enjoyed/good talking
+R bye | You too! That was the best part of my flight. | 我也是！這是我這趟飛機最開心的一段。
+# drink ! >trip <food
+N Oh, here comes the drink cart again. Want another one? | 喔，飲料車又來了，要再來一杯嗎？ | -
+E Want another drink? | 要再來一杯嗎？
+W coffee 說要一杯咖啡
+W no 說不用了，謝謝
+A coffee | Yes, a coffee, please. | 好，我要一杯咖啡。 | coffee
+A no | No, thanks. I'm good. | 不用了，謝謝。 | ^no/i'm good/i'm fine/i'm okay
+R coffee | Here you go. Careful, it's hot. | 來，給你。小心，很燙。
+R no | Okay. I'll have some water. | 好，那我喝點水。
+# taiwan ! >trip <food
+N I've always wanted to go to Taiwan. What should I do there? | 我一直很想去台灣，去那裡該做什麼？ | -
+E What should I do in Taiwan? | 我去台灣該做什麼？
+W market 推薦他去逛夜市
+W spring 推薦他去泡溫泉
+A market | You should go to a night market. | 你應該去逛夜市。 | market
+A spring | You should try the hot springs. | 你應該去泡泡看溫泉。 | hot spring/hot springs/springs
+R market | Oh, I've seen those on TV! | 喔，我在電視上看過！
+R spring | Hot springs! My back would love that. | 溫泉！我的背一定很開心。
+# sleepy ! >food <bye
+N Sorry, I'm getting a little sleepy. | 不好意思，我有點想睡了。 | -
+E I'm a little sleepy. | 我有點想睡。
+W rest 請他好好休息
+A rest | No problem. Get some rest. | 沒關係，你休息一下。 | rest/sleep/nap/no problem/go ahead
+R rest | Thanks. Just for a few minutes. | 謝謝，我瞇幾分鐘就好。
+Z Have a great trip! | 祝你旅途愉快！
+
+[地雷]
+! It was really nice talking to you. | 聊完、要分開的時候這樣說。第一次見面打招呼，說的是 It's nice to meet you。
+! Me too! | 對方說一件事，你也一樣，就接 Me too。可是對方說 I don't like it 這種「不」的句子，你也不喜歡，要接 Me neither。
+
+[字]
+play=彈（樂器）; guitar=吉他; taking=拍（照）; pictures=照片; cat=貓; hate=討厭; flying=搭飛機; work=工作; home=家; live=住; alone=一個人; reminds=讓…想起; trip=旅行; buy=買; gift=禮物; lunch=午餐; yet=（問句）…了沒; took=拍了; photos=照片; today=今天; coffee=咖啡; shop=店; hot=熱的; springs=（hot springs＝溫泉）; taiwan=台灣; nice=真好; talking=聊天; meeting=認識; seeing=見到; working=工作; having=（having you here＝有你在）; hearing=聽到; family=家人; first=第一; time=次、時間; living=住; studying=學（英文）; english=英文; close=閉上; eyes=眼睛; bit=（for a bit＝一下子）; enjoy=享受; rest=休息、剩下的; yourself=你自己; headed=要去; fun=好玩; fast=快; months=個月; doing=做、表現; videos=影片; third=第三; going=去; north=北邊; snow=雪; love=很喜歡; singing=唱歌; playing=彈; only=只; studied=學了; talk=講話、聊; slowly=慢慢地; view=風景; vacation=度假; look=看; mountains=山; way=（all the way＝大老遠）; plenty=很多; meet=認識; new=新的; grandson=孫子; mom's=媽媽的; birthday=生日; fishing=釣魚; old=舊的、老的; friends=朋友; free=有空的; movie=電影; wish=希望、但願; watch=看; lot=很多; movies=電影; mostly=大部分; always=總是、一直; bring=帶; camera=相機; even=連…都; food=食物、吃的; salmon=鮭魚; fresh=新鮮的、現做的; pie=派; every=每一個; little=小的、一點; diner=小餐館; perfect=最適合; cold=冷; day=天; eat=吃; looks=看起來; almost=快要; went=過去了; best=最好的; part=部分; flight=班機; comes=來; drink=喝; another=再一個; careful=小心; water=水; wanted=想要; seen=看到; tv=電視; night=晚上; market=市場; try=試; getting=變得; sleepy=想睡; few=幾個; minutes=分鐘; problem=問題
+flies=飛（time flies＝時間過得很快）; apple=蘋果; clam=蛤蜊; chowder=濃湯; cart=推車
+learning=學; visiting=來玩

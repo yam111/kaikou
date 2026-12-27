@@ -1,0 +1,119 @@
+@no 328
+@title 弄壞別人東西
+@sign Guest House
+@goal 弄壞了別人的東西，先好好道歉，再講清楚怎麼弄壞的、收好了沒、要怎麼賠，也聽懂對方的意思
+@npc 民宿老闆，愛爾蘭鄉下，六十幾歲男生，愛開玩笑，很會照顧客人
+@voice ie-m
+@scene 民宿的客廳，早上你從架子上拿書，手碰到旁邊的杯子，掉下來破了，老闆剛好走進來
+@persona 你是愛爾蘭鄉下民宿的老闆，六十六歲，愛開玩笑、很會照顧客人。客人不小心把你架子上的杯子打破了，來跟你道歉。你會先關心有沒有受傷，再問怎麼破的，不會兇，也不會故意讓對方難過。要不要賠，照當下的情況講清楚。對方聽不懂就換短一點的講法。
+
+[骨架]
+= I'm so sorry, I 〇〇. | 弄壞、弄髒別人的東西，好好道歉 | so sorry
+S I'm so sorry, <I broke a plate>. | 真的很對不起，我打破了一個盤子。 | 在朋友家幫忙洗碗，手一滑，匡啷一聲。 | ~T2539732
+S I'm so sorry, <I spilled wine on the rug>. | 真的很對不起，我把酒灑在地毯上了。 | 舉杯的時候撞到旁邊的人，紅紅的一大片。 | ~T13247238
+S I'm so sorry, <I lost the key>. | 真的很對不起，我把鑰匙弄丟了。 | 去海邊玩了一天，口袋裡只剩沙子。 | ~T2544094
+S I'm so sorry, <I scratched the table>. | 真的很對不起，我刮到桌子了。 | 把行李箱放上去，拿下來才看到一條線。 | ~T2539732
+S I'm so sorry, <I left the window open>. | 真的很對不起，我窗戶忘了關。 | 出門時天氣很好，下午一場大雨，床都濕了。 | ~T2361905
+S I'm so sorry, <I'm really late>. | 真的很對不起，我太晚回來了。 | 你說九點到，結果十一點才到，老闆還在等門。 | ~T11486492
+= Please let me 〇〇. | 說清楚要由你來賠、來收拾 | let me
+S Please let me <pay for it>. | 請讓我付這個錢。 | 對方說沒關係，可是你知道那個東西不便宜。 | ~T3590535
+S Please let me <clean it up>. | 請讓我來清理。 | 果汁倒在地毯上，對方已經拿抹布過來了。 | ~T9250764
+S Please let me <buy you a new one>. | 請讓我買一個新的給你。 | 朋友最喜歡的馬克杯，被你摔掉了把手。 | ~T2195215
+S Please let me <fix it for you>. | 請讓我幫你修好。 | 腳踏車的鏈子被你騎到掉下來，你自己會弄。 | ~T1336301
+S Please let me <pay for the cleaning>. | 請讓我出送洗的錢。 | 醬油濺到同事的白襯衫。 | ~T324653
+S Please let me <make it up to you>. | 請讓我好好補償你。 | 因為你遲到，害朋友錯過了電影。 | ~T64396
+= I should've 〇〇. | 後悔：早知道就應該怎樣 | should've/should have
+S I should've <been more careful>. | 我應該更小心的。 | 杯子已經碎了，你低著頭跟主人說。 | ~T2406384
+S I should've <told you sooner>. | 我應該早點跟你說的。 | 昨天就壞了，今天要退房才開口。 | ~T10356320
+S I should've <asked first>. | 我應該先問的。 | 自己亂按洗衣機，結果衣服縮水了。 | ~T2247407
+S I should've <read the instructions>. | 我應該先看說明的。 | 咖啡機冒煙了，旁邊就貼著使用方法。 | T4805514
+S I should've <closed the window>. | 我應該把窗戶關起來的。 | 半夜下大雨，窗邊的書全濕了。 | ~T6253258
+S I should've <used both hands>. | 我應該用兩隻手的。 | 一手拿手機、一手端湯，灑得到處都是。 | ~T4805514
+
+[聽]
+L Don't worry about it. It happens. | 別放在心上，難免會這樣。 | It happens | -
+L Mind your feet, now. | 小心你的腳喔。 | Mind your feet | -
+L It was a gift from my daughter. | 那是我女兒送的。 | a gift | -
+L I'm not sure they still make them. | 不知道現在還有沒有在做。 | still make them | -
+L Just leave it, I'll clean it up. | 放著就好，我來清。 | leave it | -
+L Keep your money. | 錢你收好。 | Keep your money | -
+L Thanks for telling me. | 謝謝你跟我說。 | telling me | -
+
+[講清楚]
+O 你住在民宿。早上從架子上拿書的時候，碰到旁邊的杯子，掉下來破了。你把碎片掃到紙上了，沒有人受傷。架子上還有三個一樣的，看起來是一組。老闆走進來，你去跟他道歉，把經過講清楚。
+N Morning! Oh, is something wrong? | 早安！咦，怎麼了嗎？ | -
+P I'm so sorry, I broke one of your cups. | 真的很對不起，我打破了你一個杯子。 | 打破杯子，跟他道歉 | broke/broken/break | ~T2539732
+? Did something happen? | 發生什麼事了嗎？
+P I was getting a book and knocked the cup off the shelf. | 我在拿書的時候，把杯子從架子上碰下來了。 | 拿書的時候碰到 | book/knocked/shelf | ~T3448773
+? How did it break? | 怎麼會破掉？
+P I've picked up all the pieces. | 碎片我都撿起來了。 | 碎片已經收好 | pieces/picked/cleaned | -
+? Is the floor safe to walk on? | 地板可以走嗎？
+P Nobody got hurt. | 沒有人受傷。 | 沒有人受傷 | hurt | T2996282
+? Are your hands okay? | 你的手沒事吧？
+P Please let me pay for it. How much was it? | 請讓我賠，那個多少錢？ | 說要賠，問多少錢 | pay/how much | ~T3590535
+? That cup was part of a set. | 那個杯子是一整組的。
+Z Ah, thanks for being honest with me. | 啊，謝謝你老實跟我說。
+
+[上場]
+O 早上，你在民宿的客廳拿書，手碰到架子上的杯子，掉下來破了。碎片你已經收好，沒有人受傷。架子上還有三個一樣的。老闆走進來，看到你站在那裡。
+# sorry
+N Good morning! Is everything all right? | 早安！一切都還好嗎？ | -
+N Morning! Oh, what's the matter? | 早安！咦，怎麼了？ | -
+E Is something wrong? | 怎麼了嗎？
+W sorry 跟他說你打破了一個杯子，先道歉
+A sorry | I'm so sorry, I broke one of your cups. | 真的很對不起，我打破了你一個杯子。 | broke/cup
+R sorry | Ah, one of the cups. Well, it happens. | 啊，是杯子啊。唉，難免會這樣。
+# how s
+N How did it happen? | 怎麼會這樣？ | -
+N Did you drop it? | 是你弄掉的嗎？ | -
+E How did it break? | 怎麼會破掉？
+W shelf 拿書的時候，把杯子從架子上碰下來了
+A shelf | I was getting a book and knocked the cup off the shelf. | 我在拿書的時候，把杯子從架子上碰下來了。 | book/knocked/shelf
+R shelf | Ah, that shelf. It's always been too narrow. | 啊，那個架子，一直都太窄了。
+# hurt s
+N Did anyone get hurt? | 有人受傷嗎？ | -
+N And your hands? Did you cut yourself? | 你的手呢？有沒有割到？ | -
+E Are you hurt? | 你有受傷嗎？
+W ok 沒有受傷，碎片也收好了
+A ok | Nobody got hurt, and I picked up the pieces. | 沒有人受傷，碎片我也撿好了。 | hurt/pieces/picked/didn't cut
+R ok | You cleaned up, too? You're very good. | 你還收拾好了啊？你人真好。
+# pay
+C 跟他說你要賠，問他多少錢。
+A pay | Please let me pay for it. How much was it? | 請讓我賠，那個多少錢？ | pay/how much/buy
+I It was only a cheap one. Keep your money. | 只是個便宜貨，錢你收著。 | 便宜的杯子，不用給錢
+I It was a gift from my sister, but I won't take any money. | 那是我妹妹送的，不過我不會收你的錢。 | 是妹妹送的，不收錢
+I The shop next door sells them. You can get me a new one. | 隔壁的店有賣，你可以買一個新的給我。 | 去隔壁的店買一個新的
+Q 他要你怎麼做？
+# again
+C 聽完他的話，再跟他說一次，你應該更小心的。
+A again | I should've been more careful. I'm really sorry. | 我應該更小心的，真的很對不起。 | careful/sorry
+R again | That's all right. Now sit down and have some breakfast. | 沒關係。來，坐下來吃早餐吧。
+R again | Ah, stop. It's only a cup. Will you have some tea? | 唉唷，別這樣，只是個杯子。要不要喝點茶？
+# other ! >how <pay
+N Is anything else broken? | 還有別的東西壞掉嗎？ | -
+E Was it just the cup? | 只有杯子嗎？
+W none 沒有，只有杯子
+W wet 書也有點弄濕了
+A wet | The book got a little wet, too. I'm sorry. | 書也有點弄濕了，對不起。 | wet/water
+A none | No, it was just the cup. | 沒有，只有杯子。 | ^no/just the/only
+R wet | Ah, there was tea in it. Don't worry, it'll dry. | 啊，裡面有茶。別擔心，會乾的。
+R none | Good. That's not so bad, then. | 好，那還不算太糟。
+# floor ! >how <pay
+N The floor's a bit wet here, isn't it? | 這邊地板有點濕，對吧？ | -
+E Is the floor wet? | 地板是濕的嗎？
+W wipe 說你馬上來清理
+A wipe | Oh, please let me clean it up. | 啊，請讓我來清理。 | clean/wipe/towel/let me
+R wipe | Thanks very much. Here's a towel. | 太謝謝你了，毛巾給你。
+Z Enjoy your day, and mind the step on your way out. | 祝你玩得開心，出去的時候小心那一階。
+Z If anything else happens, just come and find me. | 再有什麼事，過來找我就好。
+
+[地雷]
+! I broke one of your cups. | The cup broke 是「杯子破了」，沒有說是誰弄破的。是你弄破的，道歉就說 I broke it，表示你願意負責。
+! I broke it. | I broke it 是「我把它弄壞了」。說成 I'm broke，會變成「我沒錢了」。
+
+[字]
+cup=杯子
+broke=打破了、弄壞了; plate=盤子; spilled=打翻; lost=弄丟了; key=鑰匙; table=桌子; left=（忘了關）讓它一直…; window=窗戶; open=開著的; late=晚; let=讓; pay=付錢; clean=清理; buy=買; new=新的; towel=毛巾; should've=應該要（那樣做）; more=更多; careful=小心; sooner=早一點; asked=問; first=先; read=看、讀; instructions=說明書; closed=關上; used=用; both=兩個都; worry=擔心; happens=發生; watch=小心、注意; feet=腳（兩隻）; gift=禮物; daughter=女兒; still=還; leave=放著; keep=收著、留著; money=錢; telling=告訴; morning=早上; wrong=不對勁; happen=發生; break=破掉; floor=地板; safe=安全; walk=走路; part=部分; set=一組; ah=啊; being=（是…的樣子）; honest=老實的; getting=（getting a book＝去拿書）; book=書; already=已經; nobody=沒有人; got=（got hurt＝受傷了）; hurt=弄傷、受傷; drop=弄掉; always=一直; cut=割到; yourself=你自己; only=只; cheap=便宜; sister=姊姊、妹妹; same=同一種; shop=店; next=下一個; door=門; sit=坐; breakfast=早餐; stop=停、別這樣; tea=茶; else=別的; broken=壞掉; dry=變乾; bad=糟; little=一點; wet=濕的; floor's=地板是; bit=一點點; water=水; much=很多; enjoy=享受; day=天; mind=小心; step=階梯; way=路; find=找
+i'm broke=我沒錢了; left the window open=窗戶忘了關; clean it up=清理乾淨; watch your feet=小心腳; leave it=放著就好; is something wrong=怎麼了嗎; part of a set=一組裡的其中一個; getting a book=去拿書; got hurt=受傷了; got wet=弄濕了; cut yourself=割到自己; the same one=一樣的; next door=隔壁; a bit wet=有點濕; mind the step=小心階梯; on your way out=出去的時候; wine=葡萄酒; rug=地毯; scratched=刮到; wash=洗; told=告訴; hands=手; cups=杯子; knocked=碰到、撞到; knocked it off=把它碰下來; shelf=架子; picked=（picked up＝撿起來）; picked up=撿起來了; pieces=碎片; matter=（what's the matter＝怎麼了）; what's the matter=怎麼了; narrow=窄; cleaned=清理了; cleaned up=清理好了; it happens=難免會這樣; make it up to you=好好補償你; being honest=老實說; not so bad=不算太糟; pay for it=付這個錢
+fix=修好
+cleaning=清洗、送洗; sells=賣

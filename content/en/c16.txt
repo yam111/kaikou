@@ -1,0 +1,132 @@
+@no 316
+@title 哪種票划算
+@sign Tickets
+@goal 買票前把行程講清楚：待幾天、去哪裡、幾個人，請站員算給你聽哪一種票划算
+@npc 站員，英國火車站的售票窗口，五十幾歲男生，算錢很快，講話慢條斯理、有點幽默
+@voice uk-m
+@scene 你在英國火車站的售票窗口前，手上拿著攤開的鐵路圖，想知道買周遊券划不划算
+@persona 你是英國火車站售票窗口的站員，五十五歲，算錢很快，講話慢條斯理，會用 lovely、right 這種英國講法。客人問哪種票划算，會先問待幾天、去哪裡、幾個人，再拿計算機算給客人聽，老實說哪一種便宜，不會硬推周遊券。
+
+[骨架]
+= Is it cheaper to 〇〇 or 〇〇? | 兩種做法，問哪個便宜 | cheaper + or
+S Is it cheaper to <get a pass> or <pay each time>? | 買周遊券，還是每次付錢比較便宜？ | 你今天要搭很多次車，不知道怎麼買。 | ~T1152164
+S Is it cheaper to <book online> or <buy it here>? | 網路上訂，還是在這裡買比較便宜？ | 你在售票窗口前面，看到網站也有賣。 | ~T1152164
+S Is it cheaper to <take the bus> or <get a taxi>? | 搭公車，還是坐計程車比較便宜？ | 你們四個人要去機場，問飯店的櫃台。 | ~T1152164
+S Is it cheaper to <drive> or <take the train>? | 開車，還是搭火車比較便宜？ | 你們想去鄉下玩兩天，問當地的朋友。 | ~T1152164
+S Is it cheaper to <go now> or <wait an hour>? | 現在走，還是等一小時比較便宜？ | 聽說早上人多的時段，火車票比較貴。 | ~T1152164
+S Is it cheaper to <eat out> or <cook>? | 外面吃，還是自己煮比較便宜？ | 你租的公寓有廚房，問住在這裡的朋友。 | ~T1152164
+= If I only 〇〇, is it worth it? | 說你只用這一點點，問划不划算 | only + worth it
+S If I only <use it twice>, is it worth it? | 只用兩次的話，划得來嗎？ | 站員推薦一日票，你今天只搭來回。 | ~T3333993
+S If I only <have one day>, is it worth it? | 只有一天的話，值得去嗎？ | 朋友推薦一個很遠的地方。 | ~T3333993
+S If I only <go once a week>, is it worth it? | 一個星期只去一次的話，划得來嗎？ | 健身房的櫃台請你辦會員，你問他。 | ~T3333993
+S If I only <stay in the city>, is it worth it? | 只待在市區的話，划得來嗎？ | 周遊券可以搭到很遠，你用不太到。 | ~T3333993
+S If I only <want to see one museum>, is it worth it? | 只想看一間博物館的話，划得來嗎？ | 櫃台賣五間博物館的套票。 | ~T3333993
+S If I only <buy one thing>, is it worth it? | 只買一樣東西的話，划得來嗎？ | 店員請你辦要錢的會員卡，說買東西會打折。 | ~T3333993
+= Does the pass cover 〇〇? | 問這張票可以用在哪裡 | cover
+S Does the pass cover <the bus>? | 這張周遊券可以搭公車嗎？ | 從車站到海邊還要搭一段公車。 | ~T5270225
+S Does the pass cover <the airport train>? | 這張周遊券可以搭機場火車嗎？ | 最後一天，你想直接用周遊券去機場。 | ~T5270225
+S Does the pass cover <both of us>? | 這張周遊券可以兩個人用嗎？ | 站員只給你一張，你們有兩個人。 | ~T5270225
+S Does the pass cover <boat trips>? | 這張周遊券可以搭觀光船嗎？ | 河邊有觀光船，你也想坐坐看。 | ~T5270225
+S Does the pass cover <entry to the castle>? | 這張周遊券包含城堡的門票嗎？ | 周遊券上面印著城堡的圖。 | ~T5270225
+S Does the pass cover <the fast trains>? | 這張周遊券可以搭快車嗎？ | 月台上有慢車，也有很快的車。 | ~T5270225
+
+[聽]
+L Where are you off to? | 你們要去哪裡？ | off to | -
+L It's eighteen pounds return. | 來回十八英鎊。 | return | -
+L The pass is good for three days. | 周遊券三天內都能用。 | good for | ~T59456
+L You'd save about ten quid. | 大概可以省十英鎊。 | ten quid | -
+L It's cheaper after half nine. | 九點半以後比較便宜。 | half nine | -
+L The fast train costs extra. | 快車要另外加錢。 | costs extra | -
+L It covers trains, but not buses. | 可以搭火車，但不能搭公車。 | covers trains | -
+
+[講清楚]
+O 你在英國火車站的售票窗口。你和朋友兩個人，在這裡玩三天。明天要去海邊和城堡，兩個地方都很遠，後天只在市區走走。你想知道買周遊券划不划算。把這些講給站員聽。
+N Hello there. How can I help? | 你好，需要什麼幫忙嗎？ | -
+P We're here for three days. | 我們在這裡待三天。 | 在這裡待三天 | three/3 | -
+? How long are you here for? | 你們會待多久？
+P Tomorrow we're going to the beach and a castle. | 明天我們要去海邊和一座城堡。 | 明天去海邊和城堡 | beach/castle | ~T6436818
+? So where are you going tomorrow? | 那你們明天要去哪裡？
+P But after that, we'll stay in the city. | 不過之後，我們都待在市區。 | 之後都在市區 | city/after that | -
+? And what about the other days? | 那其他天呢？
+P It's just the two of us. | 就我們兩個人。 | 就兩個人 | two of us/just us | T3636152
+? How many of you are there? | 你們有幾個人？
+P So is it worth getting a pass? | 那買周遊券划得來嗎？ | 問周遊券划不划算 | worth/pass/cheaper | ~T3333993
+? What kind of ticket would you like? | 你想買哪一種票？
+Z Right, let me work it out for you. | 好，我幫你們算一下。
+
+[上場]
+O 你在英國火車站的售票窗口。你和朋友兩個人，在這裡玩三天。明天要去海邊和城堡，都很遠，後天只在市區。問站員哪一種票划算。
+# days
+N Hello there. How many days do you need tickets for? | 你好，你們需要幾天的票？ | -
+N Next, please. Hi. How long are you here for? | 下一位。你好，你們會待多久？ | -
+E How many days? | 幾天？
+W three 在這裡待三天
+A three | We're here for three days. | 我們在這裡待三天。 | three/3
+R three | Three days. Lovely. We do have a pass for that. | 三天，很好。我們有三天的周遊券。
+# where s
+N So where are you going tomorrow? | 那你們明天要去哪裡？ | -
+N Any plans for tomorrow? | 明天有什麼計畫嗎？ | -
+E Where do you want to go? | 你們想去哪裡？
+W far 明天要去海邊和一座城堡
+A far | Tomorrow we're going to the beach and a castle. | 明天我們要去海邊和一座城堡。 | beach/castle
+R far | Oh, lovely. They're both quite far from here. | 喔，真不錯。兩個都離這裡滿遠的。
+# people s
+N And how many of you are there? | 那你們有幾個人？ | -
+N Are there any children with you? | 有小孩一起嗎？ | -
+E How many people? | 幾個人？
+W two 就你們兩個人
+A two | It's just the two of us. | 就我們兩個人。 | two of us/just us/two people
+R two | Two adults. Right, let me work it out. | 兩個大人，好，我算一下。
+# calc
+C 只有明天要坐很遠，之後都在市區。問他這樣買周遊券划不划得來。
+A calc | If we only take one long trip, is a pass worth it? | 我們只有一趟要坐很遠，買周遊券划得來嗎？ | worth/pass/cheaper
+I Yes, you'd save ten pounds with the pass. | 划得來，買周遊券可以省十英鎊。 | 周遊券省十英鎊
+I Not really. Normal tickets are five pounds cheaper. | 不太划算，一般的票便宜五英鎊。 | 一般的票便宜五英鎊
+I Just get a day ticket for tomorrow. That's the cheapest. | 買明天的一日票就好，那樣最便宜。 | 只買明天的一日票
+Q 站員說哪一種最划算？
+# bus
+C 到了海邊那一站，還要搭一段公車。問他那張票能不能搭公車。
+A bus | Does it cover the bus, too? | 那也可以搭公車嗎？ | bus/buses
+R bus | No, the bus is extra, I'm afraid. | 公車恐怕要另外付錢。
+# decide
+N So, what would you like to do? | 那你們決定怎麼樣？ | -
+N Shall I get those tickets for you? | 要幫你們開票嗎？ | -
+E Do you want the tickets? | 票要買嗎？
+W buy 好，要兩張
+W think 想先問問看朋友
+A think | Let me ask my friend first. | 我先問一下我朋友。 | friend/ask/think
+A buy | Yes, two of those, please. | 好，那個給我兩張。 | two/2/please/^yes/^yeah/^okay
+R think | Of course. We're open till six. | 當然，我們開到六點。
+R buy | Right, here you are. Two tickets. | 好，給你們，兩張票。
+# card ! <calc
+N Do you have a railcard? | 你們有火車優惠卡嗎？ | -
+E Do you have a discount card for trains? | 你們有火車的優惠卡嗎？
+W no 沒有
+W what 沒聽過，問他那是什麼
+A what | What's a railcard? | 火車優惠卡是什麼？ | what/what's
+A no | No, we don't. | 沒有。 | ^no/don't
+R what | It's a discount card. It gives you money off train tickets. | 是打折用的卡，買火車票會比較便宜。
+R no | That's all right. | 沒關係。
+# peak ! >where <calc
+N Trains are cheaper after half nine. Can you go then? | 火車票九點半以後比較便宜，你們可以那時候走嗎？ | -
+E Can you leave after half past nine? | 你們可以九點半以後出發嗎？
+W late 可以，那就九點半以後走
+W early 不行，你們很早就要出發
+A early | No, we're leaving early. | 不行，我們很早就要出發。 | early/^no/morning
+A late | Okay, we'll go after that. | 好，那我們之後再走。 | after/^okay/^yes/^yeah/^sure/late
+R early | That's fine. It's only a few pounds more. | 沒關係，只差幾英鎊而已。
+R late | Good. That saves you a few pounds. | 很好，這樣可以省幾英鎊。
+Z Have a lovely trip! | 祝你們玩得開心！
+
+[地雷]
+! It's cheaper after half nine. | 英國人說 half nine 是「九點半」，就是 half past nine。聽到不確定，就問一句：Nine thirty?
+! If I only use it twice, is it worth it? | worth it 是「值得、划得來」，整個一起記，最後的 it 不能漏。
+
+[字]
+railcard=（英國的）火車優惠卡
+cheaper=比較便宜; pass=周遊券; pay=付錢; each=每個; time=次; book=訂; online=網路上; buy=買; bus=公車; taxi=計程車; car=車子; train=火車; wait=等; hour=小時; eat=吃; cook=自己煮; only=只; use=用; twice=兩次; worth=值得; day=天; once=一次; week=星期; stay=待; city=城市; museum=博物館; cover=包含、能用; airport=機場; both=兩個; fast=快; trains=火車; pounds=英鎊; return=來回; days=天; save=省; half=一半; extra=另外加錢; buses=公車; help=幫忙; going=去; tomorrow=明天; other=其他的; kind=種類; ticket=車票; let=讓; work=（work out＝算出來）; beach=海邊; tickets=車票; next=下一位; lovely=很好、真不錯; plans=計畫; far=遠; children=小孩; people=人; adults=大人; cheapest=最便宜的; afraid=（I'm afraid＝不好意思）; shall=（Shall I…?＝要我…嗎？）; course=（of course＝當然）; open=開著; till=到…為止; ask=問; friend=朋友; first=先; discount=折扣; card=卡; leave=出發; past=過了…; fine=沒關係; few=幾個; more=更多; early=早; trip=旅行
+get a pass=買周遊券; each time=每次; book online=網路上訂; an hour=一小時; eat out=在外面吃; worth it=划得來、值得; once a week=一個星期一次; stay in=待在; covers=包含、能用; both of us=我們兩個人; castle=城堡; fast trains=快車; eighteen=十八; quid=英鎊（口語）; good for=可以用（多久）; saves=省; half nine=九點半; costs extra=要另外加錢; costs=花（錢）; off to=要去; other days=其他天; how many of you=你們幾個人; kind of=種類; let me=讓我; work it out=算一下; quite=滿、相當; with you=跟你們一起; normal=一般的; a day ticket=一日票; i'm afraid=不好意思、恐怕; shall i=要我…嗎; open till six=開到六點; here you are=給你; discount card=優惠卡; can you go then=你們可以那時候走嗎; half past nine=九點半; a few=幾個; have a lovely trip=祝你們玩得開心; leaving=出發; getting=買; just the two of us=就我們兩個; that's all right=沒關係; after that=在那之後; the cheapest=最便宜的; not really=不太…; right=好、那麼（英國人開頭常講）
+drive=開車; thing=東西; long=遠的、久的; gives=給; money=錢
+long trip=很遠的一趟; money off=便宜一點、折價
+trips=（boat trip＝坐船遊覽）
+boat=船; entry=入場

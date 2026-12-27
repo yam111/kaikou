@@ -1,0 +1,124 @@
+@no 339
+@title 一起排旅行行程
+@sign Trip Plan
+@goal 跟朋友一天一天排行程，說怎麼安排能多去一個地方、下雨怎麼辦，再把工作分一分
+@npc 朋友，五十幾歲女生，很愛旅行，膝蓋不太好，做事情喜歡先寫在紙上
+@voice us-f2
+@scene 朋友家的地板上攤著一張大地圖，路線用紅筆畫好了，旁邊放著兩個馬克杯和一把摺傘，你們在排三天兩夜的旅行
+@persona 你是五十五歲的美國女生，跟這位台灣朋友約好一起去玩三天兩夜，今天在你家看地圖排行程。你很期待，常常想多加一個地方，可是膝蓋不好，不能走太多山路。講話溫和，一次只問一件事，句子不要太長，對方提的安排只要合理就會答應。
+
+[骨架]
+= On day 〇〇, we could 〇〇. | 一天一天提出你的安排 | we could/we can/could we
+S On <day one>, we could <walk around the old town>. | 第一天，我們可以在老城區走走。 | 你們中午才到，下午沒有別的安排。 | ~T2241064
+S On <day two>, we could <hike up the mountain>. | 第二天，我們可以去爬山。 | 朋友想從高的地方看風景，只有那天整天都有空。 | ~T8376616
+S On <day three>, we could <split up for a while>. | 第三天，我們可以分開行動一下。 | 朋友想逛街，你想去看球賽。 | ~T1893904
+S On <the second night>, we could <relax at the hot springs>. | 第二天晚上，我們可以在溫泉放鬆一下。 | 那天要走一整天的山路，腳應該會很痠。 | ~T8376616
+S On <the last morning>, we could <go shopping for souvenirs>. | 最後一天早上，我們可以去買紀念品。 | 下午就要搭車回去，要給同事的東西都還沒準備。 | ~T8376616
+S On <the last day>, we could <just sleep in>. | 最後一天，我們可以睡晚一點。 | 前幾天都是天沒亮就出門，你想好好睡一覺。 | ~T8376616
+= If we 〇〇, we can also 〇〇. | 說這樣安排，就能多去一個地方 | we can also/we could also
+S If we <rent a car>, we can also <go to the beach>. | 租車的話，我們也可以去海邊。 | 公車一天只有兩班，朋友說想吹吹海風。 | ~T274025
+S If we <get up early>, we can also <see the fish market>. | 早起的話，我們也可以去看魚市場。 | 那裡八點就收攤，旅館走過去十分鐘。 | ~T274025
+S If we <take an earlier train>, we can also <see the art museum>. | 搭早一點的火車的話，我們也可以去看美術館。 | 朋友想看畫，照現在排的時間，到的時候剛好關門。 | ~T4014992
+S If we <stay one more night>, we can also <visit the island>. | 多住一晚的話，我們也可以去小島。 | 船一天只有一班，當天回不來。 | ~T8047453
+S If we <eat lunch early>, we can also <go to the zoo>. | 午餐早點吃的話，我們也可以去動物園。 | 朋友想看大象，那裡下午三點以後就不能進去。 | ~T274025
+S If we <leave our bags here>, we can also <see the temple>. | 把行李放這裡的話，我們也可以去看寺廟。 | 門口有兩百級樓梯，你們拖著兩個大箱子。 | ~T4014992
+= If 〇〇, let's 〇〇 instead. | 先想好有狀況的時候，改成怎麼樣 | instead
+S If <it rains>, let's <go to the museum> instead. | 下雨的話，我們就改去博物館吧。 | 第二天要走山路，天氣預報還說不準。 | ~T6265872
+S If <it's too crowded>, let's <eat somewhere else> instead. | 人太多的話，我們就改去別的地方吃吧。 | 那家很紅的漢堡店，假日常常要排一個小時。 | ~T7155981
+S If <you're tired>, let's <take a taxi> instead. | 你累的話，我們就改搭計程車吧。 | 朋友擔心走太多路，晚上走不回旅館。 | ~T6265872
+S If <the bus is late>, let's <walk> instead. | 公車誤點的話，我們就改用走的吧。 | 餐廳只要走十五分鐘，那班車又常常不準時。 | ~T6265872
+S If <it's too cold>, let's <wait inside> instead. | 太冷的話，我們就改在裡面等吧。 | 天沒亮就要到山頂，上面有一間小屋。 | ~T6265872
+S If <Saturday's full>, let's <go on Sunday> instead. | 星期六客滿的話，我們就改星期天去吧。 | 朋友想參加週末的船釣，名額不多。 | ~T6265872
+
+[聽]
+L We get in around noon, right? | 我們差不多中午到，對吧？ | get in around noon | -
+L Stairs are really hard on my knees. | 樓梯對我的膝蓋很吃力。 | hard on my knees | -
+L Let's not pack too much in. | 我們不要排太滿。 | pack too much in | -
+L I'll take care of the hotel. | 飯店交給我處理。 | take care of | ~T3109054
+L I think we're a little over budget. | 我們好像有點超出預算。 | over budget | -
+L Let's just play it by ear. | 我們到時候再看著辦就好。 | play it by ear | ~T32979
+
+[講清楚]
+O 你跟朋友看著地圖，排三天兩夜的行程。第一天中午到，先去飯店放行李。下午可以在老城區走走。第二天早起看日出。下雨的話，就改去博物館。最後一天，你想留給朋友決定。把你的安排講給她聽。
+N So what's the plan? Walk me through it. | 那計畫是什麼？一步一步講給我聽。 | -
+P On day one, we get there at noon and drop off our bags. | 第一天我們中午到，先放行李。 | 第一天中午到，先放行李 | noon/bags/drop off | -
+? What do we do first on day one? | 第一天我們先做什麼？
+P In the afternoon, we could walk around the old town. | 下午我們可以在老城區走走。 | 下午在老城區走走 | afternoon/old town | ~T2241064
+? What about later that day? | 那天晚一點呢？
+P On day two, let's get up early and watch the sunrise. | 第二天，我們早起看日出吧。 | 第二天早起看日出 | sunrise/get up early/day two | ~T3171863
+? What about the second day? | 第二天呢？
+P If it rains, let's go to the museum instead. | 下雨的話，我們就改去博物館吧。 | 下雨就改去博物館 | rains/museum/rain | ~T6265872
+? And if the weather's bad? | 天氣不好的話呢？
+P I'll leave the last day up to you. | 最後一天就交給你決定。 | 最後一天讓她決定 | last day/up to you | -
+? And what about day three? | 那第三天呢？
+Z Perfect. Then the last day is all about food. | 太好了，那最後一天就專門去吃東西。
+
+[上場]
+O 你跟朋友坐在地板上，中間攤著一張大地圖，紅線是你們的路線，旁邊放著兩杯茶。你們要去三天兩夜：第一天中午到，放好行李去老城區走走。第二天早起看日出，下雨就改去博物館。
+# day1
+N Okay, three days. Let's plan this out. What do we do on day one? | 好，三天，我們來排一排。第一天要做什麼？ | -
+N So we get in around noon. What's the plan for day one? | 我們差不多中午到，第一天的計畫是什麼？ | -
+E What do we do on day one? | 第一天要做什麼？
+W walk 先放行李，再去老城區走走
+A walk | Let's drop off our bags and walk around the old town. | 我們先放行李，再去老城區走走吧。 | bags/old town/walk around
+R walk | Sounds good. Nice and easy on the first day. | 好啊，第一天就輕鬆一點。
+# day2 s
+N And day two? I'm okay with getting up early. | 那第二天呢？早起我可以喔。 | -
+N So what about day two? | 那第二天呢？ | -
+E What do we do on day two? | 第二天要做什麼？
+W sun 早起看日出
+A sun | Let's get up early and watch the sunrise. | 我們早起看日出吧。 | sunrise/get up early
+R sun | Ooh, a sunrise! I'd better set three alarms. | 哇，日出！我最好設三個鬧鐘。
+# rain s
+N But what if it rains that day? | 可是那天下雨的話怎麼辦？ | -
+N What if the weather's bad, though? | 不過天氣不好的話怎麼辦？ | -
+E What if it rains? | 下雨的話怎麼辦？
+W museum 下雨的話，就改去博物館
+A museum | If it rains, let's go to the museum instead. | 下雨的話，我們就改去博物館吧。 | museum
+R museum | Good thinking. At least we'll stay dry. | 想得真周到，至少不會淋濕。
+# add
+N You know, I'd really love to see the ocean, too. Can we? | 我也好想看海喔，可以嗎？ | -
+N Oh, this beach looks so pretty. Can we fit it in? | 喔，這個海灘看起來好漂亮，排得進去嗎？ | -
+E Can we see the ocean, too? | 我們也可以去看海嗎？
+W car 可以，租車的話就能去
+W last 可以，最後一天去
+A car | If we rent a car, we can also go to the beach. | 租車的話，我們也可以去海邊。 | rent/a car/drive
+A last | Sure. Let's go on the last day. | 可以啊，我們最後一天去吧。 | last day/day three/third day
+R car | I love it. And I'm happy to drive. | 太好了，我很樂意開車。
+R last | Perfect. We'll end the trip by the water. | 太完美了，旅行就在海邊結束。
+# back
+C 換你問她：車票誰來買。
+A back | Who's going to buy the train tickets? | 火車票誰來買？ | tickets/ticket/who
+I I'll get them. Can you book the hotel? | 我來買，你可以訂飯店嗎？ | 她買車票，我訂飯店
+I We can get them online. Let's do it together later. | 網路上買得到，等一下一起弄吧。 | 等一下一起上網買
+I Let's just buy them at the station that day. | 當天在車站買就好了。 | 當天到車站再買
+Q 車票怎麼買？
+# knee ! >day2 <add
+N Oh, but my knees are bad. That mountain might be tough. | 啊，可是我膝蓋不好，那座山可能有點吃力。 | -
+E My knees are bad. Will I be okay up there? | 我膝蓋不好，去山上沒問題嗎？
+W ride 坐車上山就好
+W slow 慢慢走就好，累了就休息
+A ride | We can drive up the mountain. | 我們可以開車上山。 | a car/drive/taxi/bus
+A slow | We can go slow and take lots of breaks. | 我們可以慢慢走，多休息幾次。 | slow/breaks/break/rest
+R ride | Oh, good. My knees thank you. | 太好了，我的膝蓋謝謝你。
+R slow | Okay, then I'll bring my walking stick. | 好，那我會帶登山杖。
+# budget ! >add
+N Uh-oh. I just added it up. We're a hundred dollars over budget. | 糟糕，我剛剛加起來，超出預算一百塊美金。 | -
+E We're a little over budget. What do we do? | 我們有點超出預算，怎麼辦？
+W hotel 找便宜一點的飯店
+W food 說有一天就在超市買晚餐
+A hotel | Let's find a cheaper hotel. | 我們找便宜一點的飯店吧。 | cheaper/hotel
+A food | Let's get dinner from the supermarket one night. | 有一天晚餐就在超市買吧。 | supermarket/groceries/cook
+R hotel | Good call. We're only there to sleep anyway. | 說得對，反正只是去睡覺的。
+R food | Fun! I love walking around local supermarkets. | 好玩！我最喜歡逛當地的超市。
+Z Okay, it's a plan! I can't wait. | 好，就這麼定了！我等不及了。
+
+[地雷]
+! If it rains, let's go to the museum instead. | 講的是以後的事，if 後面還是用 rains。常有人順口講成 If it will rain，不用加 will。
+! I'll bring an umbrella in case it rains. | in case 是「怕會下雨，先準備好」。真的下雨才改去別的地方，要用 if。
+
+[字]
+plan=計畫
+day=天; walk=走路; around=（walk around＝到處走走）; old=舊的、老的; town=城鎮; mountain=山; split=（split up＝分開行動）; while=一段時間; relax=放鬆; hot=熱的; shopping=買東西; gifts=禮物; last=最後的; sleep=睡覺（sleep in＝睡晚一點）; rent=租; car=車子; beach=海邊; early=早; fish=魚; market=市場; earlier=早一點; train=火車; museum=博物館; stay=住、待; night=晚上; visit=去玩、拜訪; island=島; eat=吃; lunch=午餐; zoo=動物園; leave=放、留; bags=行李、包包; rains=下雨; instead=改成（那樣）; crowded=人很多、很擠; somewhere=某個地方; else=別的; tired=累; taxi=計程車; bus=公車; late=晚、誤點; cold=冷; wait=等; inside=裡面; full=客滿; sunday=星期天; noon=中午; stairs=樓梯; hard=吃力; pack=塞、排（pack too much in＝排太滿）; much=（too much＝太多）; care=（take care of＝處理）; hotel=飯店; little=一點; budget=預算; play=（play it by ear＝到時候再看著辦）; through=（walk me through it＝一步一步講給我聽）; first=先; later=晚一點; second=第二; bad=不好; perfect=太好了; food=食物、吃的; drop=（drop off＝放下）; afternoon=下午; watch=看; sunrise=日出; days=天; sounds=聽起來; nice=真好; easy=輕鬆; getting=（getting up＝起床）; ooh=喔; better=（I'd better＝我最好…）; set=設（鬧鐘）; though=不過; thinking=（Good thinking＝想得真周到）; least=（at least＝至少）; dry=乾的; love=很喜歡; looks=看起來; pretty=滿、相當; fit=（fit it in＝排得進去）; happy=很樂意、開心; drive=開車; end=結束; trip=旅行; water=水、海邊; book=訂; online=在網路上; together=一起; buy=買; station=車站; tickets=票; tough=辛苦、不容易; bring=帶; walking=走路; stick=（walking stick＝拐杖、登山杖）; slow=慢慢地; hundred=百; dollars=美元; call=（Good call＝說得對）; only=只; anyway=反正; fun=好玩; local=當地的; find=找; cheaper=比較便宜; dinner=晚餐; umbrella=雨傘; case=（in case＝以防萬一）
+hike=爬（山）; springs=（hot springs＝溫泉）; art=（art museum＝美術館）; temple=寺廟; saturday's=星期六（Saturday is）; knees=膝蓋; ear=（play it by ear＝到時候再看著辦）; weather's=天氣（weather is）; alarms=鬧鐘; ocean=海; lots=（lots of＝很多）; breaks=休息; uh-oh=糟糕; added=加（added it up＝加起來算）; supermarkets=超市; supermarket=超市
+morning=早上; souvenirs=紀念品

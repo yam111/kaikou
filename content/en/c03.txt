@@ -1,0 +1,137 @@
+@no 303
+@title 插話、換話題、先走
+@sign Dinner Party
+@goal 主人很會聊的時候，不失禮地插話、換話題，最後好好道別先走
+@npc 主人，朋友的爸爸，六十歲左右，很會講故事，一直怕客人沒吃飽
+@voice us-m2
+@scene 星期六晚上，朋友家的餐桌，大家剛吃完飯，朋友的爸爸聊得正高興
+@persona 你是六十歲的爸爸，兒子帶了幾個朋友回家吃飯，其中一位是台灣人。你煮了一大鍋湯，很會講故事，話題一個接一個，一直想再端東西出來。講話爽朗、愛開玩笑。對方說要走，你會先留一下，一聽到末班車就趕快放人，還想讓他帶東西回去。一次只問一件事。
+
+[骨架]
+= Sorry to interrupt, but 〇〇. | 別人正在講話，先說這句再插話 | sorry to interrupt
+S Sorry to interrupt, but <where's the bathroom>? | 不好意思打個岔，請問洗手間在哪裡？ | 大家聊得正開心，你有點急，要問主人。 | ~T10208988
+S Sorry to interrupt, but <can I ask you something>? | 不好意思打個岔，可以問你一件事嗎？ | 兩個同事在走廊上講話，你有事要找其中一個人。 | ~T10208988
+S Sorry to interrupt, but <your phone's ringing>. | 不好意思打個岔，你的電話在響。 | 朋友講得很起勁，沒發現包包裡一直有聲音。 | ~T10208988
+S Sorry to interrupt, but <the water's boiling>. | 不好意思打個岔，水滾了。 | 主人聊到忘了廚房，你聽到水壺在叫。 | ~T10208988
+S Sorry to interrupt, but <can we take a picture>? | 不好意思打個岔，我們可以拍張照嗎？ | 大家都還坐著聊天，你想趁人都在留個紀念。 | ~T10208988
+S Sorry to interrupt, but <I have to go>. | 不好意思打個岔，我得走了。 | 大家還在喝酒聊天，你隔天要早起，得先離開。 | ~T10208988
+= Speaking of 〇〇, 〇〇. | 接著對方剛講到的東西，換到你想講的事 | speaking of
+S Speaking of <food>, <have you tried the new ramen place>? | 說到吃的，你去過那家新開的拉麵店嗎？ | 大家在聊晚餐，你想起昨天路過的那家店。 | ~T325537
+S Speaking of <travel>, <how was your trip>? | 說到旅行，你這次去玩得怎麼樣？ | 有人聊到機票好貴，你想起旁邊的朋友上個月剛出國。 | ~T325537
+S Speaking of <work>, <how's the new job>? | 說到工作，你的新工作怎麼樣？ | 大家在抱怨加班，你想起其中一個朋友剛換公司。 | ~T325537
+S Speaking of <birthdays>, <when's yours>? | 說到生日，你的是哪一天？ | 朋友講到下禮拜要幫媽媽慶祝，你想知道他的。 | ~T325537
+S Speaking of <movies>, <have you seen anything good>? | 說到電影，你最近有看到什麼好看的嗎？ | 朋友提到週末去了電影院，你剛好也想找片子看。 | ~T325537
+S Speaking of <weekends>, <are you free on Saturday>? | 說到週末，你星期六有空嗎？ | 朋友講完他上個禮拜天做了什麼，你想順便約他。 | ~T325537
+= I should probably 〇〇. | 時間差不多了，該去做某件事 | should probably
+S I should probably <get going>. | 我差不多該走了。 | 跟朋友喝咖啡，你等一下還有別的約。 | T2406355
+S I should probably <head home>. | 我差不多該回家了。 | 在朋友家待到很晚，你看了一下時鐘，準備起身。 | ~T9281718
+S I should probably <go to bed>. | 我差不多該睡了。 | 跟室友聊到半夜，你明天要早起。 | T9241744
+S I should probably <get back to work>. | 我差不多該回去工作了。 | 午休跟同事聊得很開心，已經一點了。 | T2952418
+S I should probably <check the train times>. | 我應該查一下電車的時間。 | 晚上十點了，你還在餐廳，不知道最後一班幾點開。 | ~T2406354
+S I should probably <let you go>. | 我差不多該讓你去忙了。 | 跟朋友講電話快一小時，你想結束，又不想沒禮貌。 | ~T2406355
+
+[聽]
+L Anyway, where was I? | 對了，我剛剛講到哪裡？ | where was I | -
+L Can I get you anything else? | 還要再來點什麼嗎？ | get you anything | -
+L Leaving so soon? | 這麼快就要走啦？ | so soon | -
+L Do you need a ride to the station? | 要不要載你去車站？ | a ride | -
+L Don't be shy, have some more. | 不要客氣，再多吃一點。 | have some more | -
+L You're welcome here anytime. | 隨時歡迎你來。 | welcome here anytime | -
+L It was so good to have you. | 你能來真是太好了。 | good to have you | -
+
+[講清楚]
+O 在朋友家吃完飯，你要先回去了，跟朋友的爸爸道別：今天晚上真的很開心；菜都好好吃，尤其是那個湯；可是你得趕末班車，差不多該走了；下次請他們來你家。
+N So, did you have a good time tonight? | 怎麼樣，今天晚上玩得開心嗎？ | -
+P I had such a great time tonight. | 今天晚上真的很開心。 | 今天晚上真的很開心 | great time/fun | ~T1849068
+? You weren't bored, were you? | 你不會覺得無聊吧？
+P The food was amazing, especially that soup. | 菜好好吃，尤其是那個湯。 | 菜都很好吃，尤其是湯 | food/soup | ~T2163202
+? Did you get enough to eat? | 有吃飽嗎？
+P But I have to catch the last train. | 可是我得趕末班車。 | 可是得趕末班車 | train | -
+? You can stay a little longer, right? | 你可以再待一下吧？
+P So I should probably get going. | 所以我差不多該走了。 | 差不多該走了 | get going/should probably/head home | ~T2406355
+? How about some coffee? | 要不要喝點咖啡？
+P Next time, you should all come to my place. | 下次，你們大家都來我家。 | 下次請他們來你家 | my place/next time | ~T10906730
+? So when are we gonna see you again? | 那什麼時候可以再見到你？
+Z We'd love to! Get home safe, okay? | 好啊，我們很想去！回去路上小心喔。
+
+[上場]
+O 星期六晚上，你跟幾個朋友在朋友家吃飯，菜都是朋友的爸爸煮的。大家剛吃完，他還在很高興地講故事。你看了一下牆上的鐘，已經十點多，末班車是十一點。
+# ask
+C 他正在跟大家講他兒子小時候的事。你想去洗手間，打個岔問他在哪裡。
+A toilet | Sorry to interrupt, but where's the bathroom? | 不好意思打個岔，請問洗手間在哪裡？ | bathroom/restroom/toilet
+I Down the hall, last door on the left. | 走廊走到底，左邊最後一扇門。 | 走廊走到底，左邊
+I Upstairs, first door on your right. | 樓上，右邊第一扇門。 | 樓上，右邊第一間
+I Right next to the kitchen. The light switch is outside. | 就在廚房旁邊。電燈開關在外面。 | 廚房旁邊
+Q 洗手間在哪裡？
+# topic
+N I'm so full. My wife always makes way too much. | 我好飽喔。我太太每次都煮太多。 | -
+N My wife says all I eat is pizza. And she's right! | 我太太說我每天只吃披薩。她說得沒錯！ | -
+E We eat a lot in this house, huh? | 我們家的人很會吃，對吧？
+W ramen 你想起附近新開的拉麵店，問他去過沒有
+W fest 你想起下個星期六有美食節，跟他說
+A ramen | Speaking of food, have you tried the new ramen place? | 說到吃的，你去過那家新開的拉麵店嗎？ | ramen/noodle
+A fest | Speaking of food, there's a food festival next Saturday. | 說到吃的，下個星期六有美食節喔。 | festival/saturday
+R ramen | Not yet! My son keeps telling me to go. | 還沒！我兒子一直叫我去。
+R fest | Oh yeah, I saw the poster! We should all go. | 喔對，我有看到海報！大家應該一起去。
+# leave
+C 十點半了，末班車是十一點。跟他說你差不多該走了。
+A go | Well, I should probably get going. | 那我差不多該走了。 | get going/should probably/head/have to go/leave
+R go | Already? Come on, it's still early! | 這麼快？拜託，還早耶！
+# stay
+N At least stay for some coffee. | 至少喝杯咖啡再走嘛。 | -
+N We still have pie. You want a piece before you go? | 還有派喔。走之前要不要吃一塊？ | -
+E Can't you stay a little longer? | 不能再待一下嗎？
+W train 跟他說你很想，可是得趕末班車
+W early 跟他說你很想，可是明天要早起
+A train | I'd love to, but I have to catch the last train. | 我很想，可是我得趕末班車。 | train
+A early | I'd love to, but I have to get up early tomorrow. | 我很想，可是明天要早起。 | early/tomorrow
+R train | Oh, okay. You don't want to miss that. | 喔，好。那可不能錯過。
+R early | Ugh, I know the feeling. Okay, I'll let you go. | 唉，我懂那種感覺。好啦，放你走。
+# thanks
+N So, did you have fun tonight? | 怎麼樣，今天晚上開心嗎？ | -
+N I hope you had a good time tonight. | 希望你今天晚上玩得開心。 | -
+E Did you have a good time? | 玩得開心嗎？
+W fun 跟他說今天晚上真的很開心
+W soup 跟他說菜好好吃，尤其是湯
+A soup | The food was amazing, especially that soup. | 菜好好吃，尤其是那個湯。 | food/soup
+A fun | I had such a great time tonight. | 今天晚上真的很開心。 | great time/fun/thank
+R soup | That's my grandma's recipe. I'll send it to you. | 那是我奶奶的食譜。我再傳給你。
+R fun | Aw, so did we. | 啊，我們也是。
+# next
+C 跟他說，下次換他們來你家。
+A come | Next time, you should all come to my place. | 下次，你們大家都來我家。 | my place/next time
+I We'd love that! How about next month? | 好啊，太棒了！下個月怎麼樣？ | 下個月
+I Sounds great! Let's do it in the spring, when it's warmer. | 好啊！等春天暖和一點再約吧。 | 等春天
+I Sure! Saturdays are usually good for us. | 好啊！我們通常星期六都可以。 | 星期六通常可以
+Q 他說什麼時候？
+# food ! >leave
+N Here, take some soup home. We made way too much. | 來，帶點湯回去。我們煮太多了。 | -
+N You want to take some leftovers home? | 要不要帶點剩菜回去？ | -
+E Do you want to take some home? | 要不要帶一點回去？
+W yes 收下，跟他道謝
+W no 你要搭電車，不好拿，客氣地說不用
+A no | Thanks, but I'm taking the train. | 謝謝，不過我要搭電車。 | train/but/^no/i'm good
+A yes | Are you sure? Thank you so much. | 真的可以嗎？太謝謝你了。 | sure/thank/yes/love
+R no | Oh, right. That could get messy. | 喔，對，那可能會灑得到處都是。
+R yes | Of course! And don't worry about the container. | 當然！盒子不用還我喔。
+# rain ! >leave
+N Oh, it's really coming down out there. Do you have an umbrella? | 喔，外面雨下得好大。你有雨傘嗎？ | -
+N Hey, it started raining. Did you bring an umbrella? | 欸，開始下雨了。你有帶傘嗎？ | -
+E Do you have an umbrella? | 你有雨傘嗎？
+W have 你有帶傘
+W borrow 你沒帶，跟他借一把
+A borrow | No, I don't. Could I borrow one? | 沒有。可以跟你借一把嗎？ | borrow/^no/don't
+A have | Yeah, I have one. Thanks. | 有，我有一把。謝謝。 | have one/^yes/^yeah/i do/i did
+R borrow | Sure, take any one by the door. | 好啊，門邊的隨便拿一把。
+R have | Good. Watch your step out there. | 那就好。外面小心走。
+Z Okay, get home safe. Good night! | 好，路上小心。晚安！
+
+[地雷]
+! I should probably get going. | 突然說 I'm leaving，有時候會像在生氣要走。加上 should probably，聽起來是時間差不多了，比較柔和。
+! Speaking of travel, how was your trip? | 對方剛好講到相關的事，才用 Speaking of。要換到完全不相關的話題，說 By the way 就好。
+
+[字]
+interrupt=打斷
+bathroom=洗手間; ask=問; phone's=手機（phone is 縮短）; ringing=在響; picture=照片; food=食物、吃的; tried=去過、試過; new=新的; ramen=拉麵; place=店、地方; travel=旅行; trip=旅行; work=工作; job=工作; when's=是什麼時候; movies=電影; seen=看到; weekends=週末; free=有空; saturday=星期六; probably=大概; going=（get going＝該走了）; head=（head home＝回家）; home=家; bed=床; check=查; train=火車; times=時刻; let=讓; anyway=對了、總之; else=別的; leaving=要走了; soon=快、馬上; ride=載一程; station=車站; shy=不好意思、害羞; more=多一點; welcome=歡迎; anytime=隨時; time=時間; tonight=今晚; weren't=（weren't you?＝對吧？）; enough=足夠; eat=吃; stay=待; little=（a little＝一下）; longer=更久; coffee=咖啡; love=很想、很喜歡; safe=安全; such=這麼; amazing=超讚; soup=湯; last=最後的; train's=這班車（train is 縮短）; coming=（coming up＝快到了）; next=下次、旁邊; hall=走廊; door=門; left=左邊; upstairs=樓上; first=先; kitchen=廚房; light=電燈; switch=開關; outside=外面; around=（around here＝這附近）; pretty=滿、相當; boring=無聊; huh=對吧; says=說; pizza=披薩; yet=還（沒）; telling=跟…說; saw=看到了; already=這麼快就; still=還; early=早; least=（at least＝至少）; miss=錯過; ugh=唉; feeling=感覺; tomorrow=明天; glad=很高興; came=來了; hope=希望; recipe=做法、食譜; send=傳; aw=啊（覺得感動）; month=月; sounds=聽起來; warmer=比較暖和; saturdays=星期六; usually=通常; made=煮了、做了; way=（way too much＝太多了）; much=很多; messy=弄得到處都是; course=（of course＝當然）; worry=擔心; taking=搭; umbrella=雨傘; started=開始了; bring=帶; watch=小心; step=腳步; borrow=借; night=晚上
+get going=準備要走; head home=回家; train times=電車的時間; let you go=讓你去忙; have some more=再多吃點; coming up soon=快到了; next time=下次; light switch=電燈開關; around here=這附近; come on=拜託、別這樣; at least=至少; know the feeling=懂那種感覺; way too much=太多了; watch your step=小心走; coming down=（雨）下得大; water's=水（is）; boiling=滾了; speaking of=說到; speaking=（speaking of＝說到）; birthdays=生日; bored=覺得無聊; especially=尤其是; wife=太太; son=兒子; keeps=一直; poster=海報; festival=節慶、活動; pie=派; piece=一塊; grandma's=奶奶的; spring=春天; leftovers=剩菜; container=盒子、容器; raining=下雨; get up=起床; good night=晚安; right=右邊、對; get home safe=路上小心; pick=拿
+catch=趕上、搭上; full=飽了; always=每次都; makes=煮、做; lot=很多; house=家裡; fun=好玩、開心

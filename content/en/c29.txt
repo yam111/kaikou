@@ -1,0 +1,130 @@
+@no 329
+@title 被警察問話
+@sign Bike Patrol
+@goal 走在路上被警察叫住，照實、簡短地講清楚：來做什麼、住哪裡、證件在哪，也聽懂他為什麼叫你
+@npc 巡邏警察，騎腳踏車，四十幾歲男生，客氣，講話簡短
+@voice us-m
+@scene 傍晚的路上，你正要走回飯店，騎腳踏車巡邏的警察停下來跟你說話
+@persona 你是美國的警察，四十三歲，傍晚騎腳踏車巡邏。看到一個外國旅客一個人走在路上，客氣地停下來問幾句。會問要去哪裡、住哪裡、什麼時候來的、有沒有帶證件，對方問原因就照實說。不兇、不嚇人。對方聽不懂就換短一點的講法。
+
+[骨架]
+= I'm just 〇〇. | 講你現在正在做什麼、正要去哪裡 | i'm just
+S I'm just <waiting for a friend>. | 我在等朋友。 | 站在店門口半小時了，保全過來問你。 | ~T2545367
+S I'm just <out for a walk>. | 我只是出來散步。 | 晚上十點，警察問你這麼晚在外面做什麼。 | ~T6873147
+S I'm just <looking for my hotel>. | 我在找我的飯店。 | 站在路口一直低頭看手機，有人問要不要幫忙。 | ~T2545371
+S I'm just <taking pictures>. | 我在拍照。 | 蹲在橋邊好一陣子，警察走過來看你在做什麼。 | T3821503
+S I'm just <getting some food>. | 我只是要去買點吃的。 | 晚上十一點走出飯店，對方問你要去哪，便利商店就在對面。 | ~T3821503
+S I'm just <on my way to the station>. | 我正要去車站。 | 你背著大背包走得很急，路人問你需不需要幫忙。 | ~T7927605
+= My 〇〇 is 〇〇. | 講東西放在哪裡，讓對方放心 | my + is
+S My <passport is in my backpack>. | 我的護照在後背包裡。 | 警察要看證件，你先講放在哪再動手。 | ~T10163078
+S My <wallet is in my back pocket>. | 我的錢包在後面口袋。 | 結帳的時候你一直翻包包，朋友問你錢包放哪。 | ~T10314837
+S My <hotel is right around the corner>. | 我的飯店就在轉角那邊。 | 對方問你住的地方離這裡遠不遠。 | ~T6273248
+S My <luggage is at the hotel>. | 我的行李在飯店。 | 你兩手空空，對方問你旅行怎麼沒帶東西。 | ~T6273254
+S My <friend is in that store>. | 我朋友在那家店裡。 | 你一個人站在外面，對方問你是不是一個人。 | ~T6273248
+S My <reservation is on my phone>. | 我的訂房資料在手機裡。 | 想證明你有訂房，要打開來給他看。 | ~T10163078
+= Is it okay if I 〇〇? | 想拿東西、打電話，先問對方可不可以 | is it okay if i
+S Is it okay if I <open my bag>? | 我可以打開包包嗎？ | 證件在最裡面，要翻一下才拿得到。 | ~T1035181
+S Is it okay if I <call my hotel>? | 我可以打電話給飯店嗎？ | 你講不清楚住哪裡，想請櫃台幫你說明。 | ~T3738206
+S Is it okay if I <use my phone to translate>? | 我可以用手機翻譯嗎？ | 對方講了三次你都聽不懂。 | ~T4642216
+S Is it okay if I <sit down>? | 我可以坐下來嗎？ | 走了一整天，站著講話腳很痠。 | ~T6403486
+S Is it okay if I <ask a question>? | 我可以問一個問題嗎？ | 你不知道為什麼被叫住，想客氣地問一聲。 | ~T3738206
+S Is it okay if I <go now>? | 我可以走了嗎？ | 問完了，公車再五分鐘就要開了。 | ~T6694839
+
+[聽]
+L Hey there. Got a minute? | 你好，有空一下嗎？ | Got a minute | -
+L Can I see some ID? | 可以看一下你的證件嗎？ | ID | -
+L Keep your hands where I can see them. | 手請放在我看得到的地方。 | your hands | -
+L Can I take a look in your bag? | 可以看一下你包包裡面嗎？ | in your bag | -
+L Are you here on vacation? | 你是來度假的嗎？ | on vacation | -
+L We've had some bikes stolen around here. | 這附近有幾台腳踏車被偷了。 | bikes stolen | -
+L Okay, you're free to go. | 好，你可以走了。 | free to go | -
+
+[講清楚]
+O 傍晚，你正要走回飯店，騎腳踏車巡邏的警察叫住你。你是從台灣來玩的，兩天前到，住在這附近的飯店。護照在包包裡。不用緊張，照實講、講短一點就好。
+N Evening. Can I ask you a few questions? | 晚安，可以問你幾個問題嗎？ | -
+P I'm visiting from Taiwan. | 我從台灣來玩的。 | 從台灣來玩 | visiting/taiwan | ~T8387536
+? Where are you from? | 你從哪裡來的？
+P I got here two days ago. | 我兩天前到的。 | 兩天前到的 | two days/got here | ~T2008199
+? When did you get here? | 你什麼時候到的？
+P I'm staying at a hotel near here. | 我住在這附近的飯店。 | 住在這附近的飯店 | staying/near here | ~T10776923
+? Where are you staying? | 你住在哪裡？
+P I'm just walking back there now. | 我現在正要走回去。 | 正要走回飯店 | walking/back there | ~T7927605
+? So where are you headed right now? | 那你現在要去哪裡？
+P My passport's in my bag. Is it okay if I get it out? | 我的護照在包包裡，我可以拿出來嗎？ | 護照在包包，問能不能拿 | passport/bag/get it out | ~T10163078
+? Do you have any ID on you? | 你身上有證件嗎？
+Z Sure, go ahead. Take your time. | 可以，你拿，慢慢來。
+
+[上場]
+O 傍晚，你正要走回這附近的飯店，騎腳踏車巡邏的警察停下來。你兩天前從台灣來玩，護照在包包裡。照實講、講短一點就好。
+# what
+N Evening. Where are you headed? | 晚安，你要去哪裡？ | -
+N Hi there. What are you up to tonight? | 你好，今天晚上在做什麼？ | -
+E Where are you going? | 你要去哪裡？
+W hotel 正要走回飯店
+A hotel | I'm just walking back to my hotel. | 我正要走回飯店。 | hotel/walking back/heading back/going back
+R hotel | Okay, back to the hotel. Nice night for a walk. | 好，回飯店啊，今晚很適合散步。
+# stay s
+N Where are you staying? | 你住在哪裡？ | -
+N Is your hotel around here? | 你的飯店在這附近嗎？ | -
+E Is your hotel near here? | 你的飯店離這裡近嗎？
+W near 住在這附近的飯店
+A near | I'm staying at a hotel near here. | 我住在這附近的飯店。 | near here/staying at/around the corner
+R near | All right, so you're close by. | 好，所以就在附近。
+# when s
+N When did you get here? | 你什麼時候到的？ | -
+N How long have you been in town? | 你來這裡多久了？ | -
+E What day did you get here? | 你哪一天到的？
+W two 兩天前，從台灣來玩
+A two | I got here from Taiwan two days ago. | 我兩天前從台灣來的。 | two days/got here/taiwan
+R two | From Taiwan? Welcome. That's a long flight. | 從台灣啊？歡迎，飛很久吧。
+# id s
+N Do you have any ID on you? | 你身上有證件嗎？ | -
+N Can I see some ID, please? | 可以看一下你的證件嗎？ | -
+E Do you have your passport? | 你有帶護照嗎？
+W bag 在包包裡，先問他可不可以拿出來
+A bag | It's in my bag. Is it okay if I get it out? | 在包包裡，我可以拿出來嗎？ | in my bag/get it out/passport/take it out
+R bag | Sure, go ahead. Okay, thanks. Here you go. | 可以，你拿。好，謝謝，還給你。
+# why
+C 客氣地問他，為什麼叫住你。
+A why | Can I ask what this is about? | 我可以問是什麼事嗎？ | what this is/about/why/wrong/what happened/going on
+I Somebody's been stealing bikes around here. | 有人一直在這附近偷腳踏車。 | 附近有人在偷腳踏車
+I It gets really dark down there, so stick to the main street. | 前面那邊會很暗，走大馬路比較好。 | 前面很暗，改走大馬路
+I You looked a little lost, so I thought I'd check on you. | 你看起來有點像迷路，我就過來看一下。 | 以為你迷路了
+Q 他為什麼叫住你？
+# bag ! >id <why
+N Can I take a quick look in your bag? | 可以讓我看一下你包包裡面嗎？ | -
+E Could you open your bag for me? | 可以請你打開包包嗎？
+W ok 好，給他看
+W all 問他要不要全部拿出來
+A all | Sure. Should I take everything out? | 好，要全部拿出來嗎？ | everything/should I/take it all
+A ok | Sure, go ahead. | 好，請看。 | ^sure/^yes/^yeah/^okay/go ahead
+R all | No, that's fine. Okay, you're good. Thanks. | 不用，這樣就好。好，沒問題了，謝謝。
+R ok | Thanks. Okay, you're good. | 謝謝。好，沒問題了。
+# slow ! r >what <why
+N You haven't noticed anybody hanging around here acting strange, have you? | 你應該沒看到有人在附近晃來晃去、怪怪的吧？ | -
+E Did you see anyone strange? | 你有看到奇怪的人嗎？
+W ask 他講太快，請他慢慢說
+A ask | Sorry, could you say that more slowly? | 不好意思，可以說慢一點嗎？ | slowly/slower/slow down/again/understand/catch that
+A no | No, I haven't seen anyone. | 沒有，我沒看到人。 | ^no/didn't see/haven't/nobody
+R ask | Oh, sorry about that. | 喔，不好意思。
+R no | Okay. Thanks. | 好，謝謝。
+G ask > slow2
+# slow2 ?
+N Have you seen anyone suspicious around here? | 你在這附近有看到可疑的人嗎？ | -
+E Anyone strange? Did you see anyone? | 有沒有奇怪的人？你有看到嗎？
+W no 沒有看到
+A no | No, I haven't seen anyone. | 沒有，我沒看到人。 | ^no/didn't see/haven't/nobody
+R no | Okay, no problem. Thanks. | 好，沒關係，謝謝。
+Z You're free to go. Have a good night. | 你可以走了，晚安。
+Z Thanks for your help. Stay safe out there. | 謝謝你的幫忙，路上小心。
+
+[地雷]
+! My passport's in my bag. Is it okay if I get it out? | 在美國，警察在你面前的時候，手不要突然伸進包包或口袋。先講東西在哪裡，等他說好，再慢慢拿。
+! I'm visiting from Taiwan. | visiting 是「來玩、來拜訪」，對方一聽就知道你是旅客。只說 I'm from Taiwan，他不知道你是來玩還是住在這裡。
+
+[字]
+police=警察
+waiting=等; friend=朋友; going=去; walk=走路; looking=（looking for＝在找）; hotel=飯店; taking=在拍（照）; pictures=照片; getting=（getting some food＝去買吃的）; food=食物、吃的; way=路; home=家; passport=護照; wallet=錢包; pocket=口袋; around=（around here＝這附近）; corner=轉角; luggage=行李; store=店; booking=訂房資料; phone=手機; open=打開; bag=包包; call=打電話給; use=用; translate=翻譯; sit=坐; ask=問; got=有; minute=分鐘; id=證件; keep=讓…一直; hands=手; look=看; vacation=假期; bikes=腳踏車; stolen=被偷; free=自由的; evening=晚上、傍晚; few=幾個; questions=問題; staying=住、待; headed=要去; ahead=（go ahead＝你請）; time=時間; visiting=來玩、拜訪; taiwan=台灣; days=天; ago=…前; walking=走路; tonight=今晚; nice=舒服的、好的; night=晚上; close=近; town=城鎮; day=天; welcome=歡迎; long=久; flight=班機; dark=暗、天黑; main=主要的; street=街; other=別的; thought=以為; lost=迷路; quick=很快地; fine=可以; haven't=沒有; noticed=注意到; anybody=任何人; bad=（my bad＝抱歉，是我的錯）; more=更多; slowly=慢慢地; person=人; help=幫忙; stay=保持; safe=安全
+going for a walk=去散步; looking for=在找; taking pictures=在拍照; getting some food=去買吃的; on my way home=正在回家的路上; the other way=反方向; around here=在這附近; right around the corner=就在轉角那邊; got a minute=有空一下嗎; free to go=可以走了; where are you headed=你要去哪裡; go ahead=你請、去吧; take your time=慢慢來; close by=就在附近; my bad=抱歉，是我的錯; more slowly=慢一點; stay safe=路上小心; get it out=拿出來; got here=到這裡; on you=在你身上; back there=回那裡; what are you up to=你在做什麼; what this is about=這是怎麼回事; you're good=沒問題了; take everything out=全部拿出來; get here=到這裡; passport's=護照（現在…）; backpack=後背包; somebody's=有人（一直…）; stealing=偷; hanging=（hanging around＝晃來晃去）; hanging around=晃來晃去; acting=（acting strange＝怪怪的）; acting strange=舉動怪怪的; strange=奇怪的; out there=在外面; in town=在這個城市
+station=車站; reservation=訂房、訂位; question=問題; gets=變得; stick=（stick to＝就走…那邊）; looked=看起來; little=一點; check=（check on you＝看看你有沒有事）; seen=看到; problem=問題
+suspicious=可疑的

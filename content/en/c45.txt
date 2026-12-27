@@ -1,0 +1,126 @@
+@no 345
+@title 回程的三個狀況
+@sign Check-in
+@goal 回程那天事情全擠在一起，打一通電話給機場櫃台，說清楚出了什麼事，請他幫忙，問來不來得及
+@npc 機場櫃台，三十幾歲女生，接電話的人員，做事很快，講話親切
+@voice us-f2
+@scene 車站的月台上，行李箱掉了一個輪子倒在地上，號誌燈是紅的，牆上有一個圓形的時鐘，天上有一架小小的飛機
+@persona 你是美國機場報到櫃台的人員，三十一歲女生，正在接旅客打來的電話。旅客的飛機是今天下午三點，他還在路上。你講話親切、俐落，一件事一件事問清楚，會先安撫他，再幫他想辦法。用短句，不要一次講太多。
+
+[骨架]
+= My 〇〇 just 〇〇. | 跟對方說剛剛出了什麼事 | just
+S My <suitcase> just <broke>. | 我的行李箱剛剛壞了。 | 在月台上拖到一半，有一個輪子滾走了。 | ~T2248754
+S My <phone> just <died>. | 我的手機剛剛沒電了。 | 你正要給櫃台看訂位的信，螢幕一下子全黑。 | ~T2986534
+S My <flight> just <got canceled>. | 我的班機剛剛取消了。 | 機場的大螢幕上，你那一班突然變成紅色的字。 | ~T12342083
+S My <train> just <stopped>. | 我的電車剛剛停了。 | 往機場的路上，車廂停在兩站中間，動也不動。 | ~T11936479
+S My <taxi> just <broke down>. | 我的計程車剛剛拋錨了。 | 去機場的路上引擎冒煙，司機把車停在路邊。 | ~T11936479
+S My <gate> just <changed>. | 我的登機門剛剛改了。 | 你坐了半小時，才聽到廣播說要去另一頭搭。 | ~T2248754
+= Is there any way 〇〇? | 事情卡住了，問有沒有辦法 | any way
+S Is there any way <I can take a later flight>? | 有沒有辦法讓我搭晚一點的班機？ | 時間來不及了，你想晚一點再飛。 | ~T3525128
+S Is there any way <you can hold my seat>? | 有沒有辦法幫我保留座位？ | 車子塞在路上，你怕位子被別人坐走。 | ~T8587427
+S Is there any way <to check in online>? | 有沒有辦法在網路上報到？ | 你人還在路上，可是手機還有訊號。 | ~T5735726
+S Is there any way <to get there faster>? | 有沒有辦法快一點到那裡？ | 導航說還要一個小時，你問站務員有沒有別條路。 | ~T5735726
+S Is there any way <you can fix this wheel>? | 有沒有辦法幫我修這個輪子？ | 行李箱拖不動，你把它搬到修鞋店，問老闆。 | ~T8587427
+S Is there any way <I can get a refund>? | 有沒有辦法讓我退錢？ | 車停開了，你手上還有一張沒用到的票。 | ~T3525128
+= Will I still make 〇〇? | 問還趕不趕得上 | make
+S Will I still make <my flight>? | 我還趕得上我的班機嗎？ | 路上誤點了，你打給機場的櫃台。 | ~T12596032
+S Will I still make <my connection>? | 我還趕得上轉機嗎？ | 第一班飛機晚了一個小時，你還要換另一班。 | ~T12596032
+S Will I still make <the last train>? | 我還趕得上最後一班電車嗎？ | 從機場出來已經很晚了，你問服務台。 | ~T12596032
+S Will I still make <the shuttle>? | 我還趕得上接駁車嗎？ | 飯店去機場的車再三分鐘就開，你還在房間裡。 | ~T12596032
+S Will I still make <the ten o'clock bus>? | 我還趕得上十點的公車嗎？ | 你還在飯店退房，已經九點四十五了。 | ~T12596032
+S Will I still make <the start of the show>? | 我還趕得上開場嗎？ | 你跟朋友約好看表演，可是你現在才出門。 | ~T12596032
+
+[聽]
+L Can I get your name and flight number? | 可以給我您的名字和班機號碼嗎？ | flight number | -
+L Let me pull up your booking. | 我查一下您的訂位。 | pull up your booking | -
+L You can still check in online. | 您還是可以在網路上報到。 | still check in online | -
+L The gate closes at two forty. | 登機門兩點四十分關。 | two forty | -
+L That flight's full, but I can put you on the waitlist. | 那一班滿了，不過我可以幫您排候補。 | waitlist | -
+L We're sorry for the delay. | 很抱歉，我們誤點了。 | sorry for the delay | -
+
+[講清楚]
+O 回程那天，你打電話給機場的櫃台。先說你回台灣的飛機是今天三點。可是行李箱的一個輪子剛剛掉了，拖不動。現在連電車也停了。你在離機場三站的地方。最後問你最晚幾點可以報到。
+N Thanks for calling. How can I help you? | 感謝您的來電，有什麼需要幫忙的嗎？ | -
+P My flight to Taiwan is at three today. | 我回台灣的飛機是今天三點。 | 回台灣的飛機今天三點 | flight/taiwan/at three | -
+? Which flight are you on today? | 您今天搭哪一班呢？
+P But a wheel just came off my suitcase, and I can't roll it. | 可是行李箱的一個輪子剛剛掉了，拖不動。 | 行李箱輪子掉了，拖不動 | wheel/suitcase | ~T10159641
+? Do you have any bags to check? | 您有行李要託運嗎？
+P And now my train just stopped. | 然後現在，我的電車剛剛也停了。 | 電車也停了 | train | ~T11936479
+? Can you get to the airport right away? | 您可以馬上到機場嗎？
+P I'm three stops away from the airport. | 我在離機場三站的地方。 | 在離機場三站的地方 | stops/away from/station | -
+? Where are you right now? | 您現在在哪裡？
+P What's the latest I can check in? | 我最晚幾點可以報到？ | 最晚幾點可以報到 | latest/how late/what time | ~T24562
+? Do you have any questions for me? | 您有什麼要問我的嗎？
+Z Okay, let me check that for you. | 好，我幫您查一下。
+
+[上場]
+O 回程那天，你要搭下午三點的飛機。行李箱的一個輪子掉了，電車也停了，號誌燈一直是紅的。你站在月台上，打電話給機場的櫃台。
+# what
+N Thanks for calling. How can I help you? | 感謝您的來電，有什麼需要幫忙的嗎？ | -
+N Airport check-in. What can I do for you? | 這裡是機場報到櫃台，有什麼能幫您的？ | -
+E How can I help? | 有什麼需要幫忙的嗎？
+W train 跟她說你的電車剛剛停了
+A train | Hi. My train just stopped. | 你好，我的電車剛剛停了。 | train
+R train | Oh no. That's stressful. | 喔不，那一定很急。
+# flight
+N What time is your flight? | 您的班機是幾點？ | -
+N And when does your flight leave? | 那您的班機什麼時候起飛？ | -
+E What time's your flight? | 您的班機幾點？
+W three 說是三點，問還趕不趕得上
+A three | It's at three. Will I still make it? | 三點，我還趕得上嗎？ | three/make it
+R three | Three o'clock. Let me take a look. | 三點，我看一下。
+# where s
+N Where are you right now? | 您現在在哪裡？ | -
+N And how far are you from the airport? | 那您離機場多遠？ | -
+E Where are you now? | 您現在在哪裡？
+W near 在離機場三站的地方
+A near | I'm three stops away from the airport. | 我在離機場三站的地方。 | three stops/stops away/away from
+R near | Okay, so you're pretty close. | 好，那很近了。
+# latest
+C 換你問她：最晚幾點可以報到？
+A latest | What's the latest I can check in? | 我最晚幾點可以報到？ | latest/how late/what time/check in
+I For that flight, you need to be here by two. | 那一班的話，您兩點以前要到。 | 兩點
+I You have until one forty-five. | 您最晚一點四十五分要辦好。 | 一點四十五分
+I Two ten at the latest. | 最晚兩點十分。 | 兩點十分
+Q 最晚幾點要到？
+# bag
+N Are you checking any bags today? | 您今天有要託運的行李嗎？ | -
+N Do you have any bags to check? | 您有行李要託運嗎？ | -
+E Any bags to check? | 有行李要託運嗎？
+W broken 有一個，可是輪子剛剛掉了
+A broken | Yes, one. But a wheel just came off. | 有，一個，可是輪子剛剛掉了。 | wheel/broke/broken/came off
+R broken | No problem. We'll help you when you get here. | 沒關係，您到了我們會幫您。
+# later
+C 換你問她：萬一來不及，有沒有辦法搭晚一點的班機？
+A later | Is there any way I can take a later flight? | 有沒有辦法讓我搭晚一點的班機？ | later/another flight/next flight/change
+I Yes, there's one at eight tonight. | 有，今天晚上八點有一班。 | 今天晚上八點那班
+I Yes, there's one tomorrow morning. | 有，明天早上有一班。 | 明天早上那班
+I Today's full, but there are seats on Sunday. | 今天滿了，不過星期天還有位子。 | 星期天那班
+Q 可以改搭哪一班？
+# bye
+N Okay. Just come straight to the counter. | 好，您直接到櫃台來就可以了。 | -
+N All right. We'll see you at the counter. | 好的，我們在櫃台等您。 | -
+E Come to the counter, okay? | 請到櫃台來，好嗎？
+W go 跟她道謝，說你馬上過去
+A go | Thank you so much. I'm on my way. | 非常謝謝您，我馬上過去。 | on my way/thank/thanks/coming
+R go | You're welcome. See you soon! | 不客氣，等等見！
+# battery ! >flight <latest
+N Can I call you back in ten minutes? | 我十分鐘後回電給您，可以嗎？ | -
+E Can I call you back? | 我可以回電給您嗎？
+W battery 說手機快沒電了，問她可不可以現在講
+A battery | Sorry, my phone's about to die. Can we do it now? | 不好意思，我手機快沒電了，可以現在講嗎？ | about to die/battery/dying/do it now/die
+R battery | Oh, sure. Let me check right now. | 喔，好，我現在就查。
+# taxi ! >where <bye
+C 旁邊的人也要去機場，找你一起搭計程車。跟櫃台說你會搭計程車過去。
+A taxi | I'm going to take a taxi. | 我會搭計程車過去。 | taxi/cab
+R taxi | Good idea. That'll be faster. | 好主意，那樣比較快。
+Z Thanks for calling. Have a safe trip! | 感謝您的來電，祝您一路平安！
+
+[地雷]
+! My suitcase just broke. | 東西自己壞了，講 broke 就好。講成 I broke my suitcase，會變成是你把它弄壞的。
+! Will I still make my flight? | 這裡的 make 是「趕上」，後面直接接車子、飛機，不用再加 to。
+
+[字]
+suitcase=行李箱; broke=壞了; phone=手機; died=沒電了; flight=班機; got=（got canceled＝被取消了）; canceled=取消了; train=電車、火車; stopped=停了; taxi=計程車; gate=登機門; changed=改了; way=辦法; later=晚一點的; hold=保留; seat=座位; check=查、託運（行李）; online=網路上; faster=比較快; fix=修; refund=退錢; still=還; last=最後的; check-in=報到; o'clock=點鐘; bus=公車; start=開始、開場; show=表演; name=名字; number=號碼; let=讓; pull=（pull up＝調出資料）; booking=訂位; closes=收、關; twenty=二十; minutes=分鐘; flight's=（那一班）班機; full=客滿; put=排進、放; delay=誤點; calling=打電話來; help=幫忙; today=今天; luggage=行李; airport=機場; away=（stops away＝離…幾站）; questions=問題; taiwan=台灣; came=（came off＝掉下來）; stops=站; latest=最晚; happened=發生; stressful=壓力很大; time=時間; leave=起飛、離開; look=（take a look＝看一下）; far=遠; pretty=滿、相當; close=近; forty-five=四十五; checking=託運; bags=行李、包包; problem=問題; tonight=今晚; tomorrow=明天; morning=早上; today's=今天是; seats=位子; sunday=星期天; straight=直接; counter=櫃台; welcome=（you're welcome＝不客氣）; soon=很快; much=非常、很; call=（call back＝回電）; phone's=手機（phone is 縮短）; die=（about to die＝快沒電了）; idea=主意; safe=安全; trip=旅行
+wheel=輪子; connection=轉機; waitlist=候補名單; roll=滾、拖; time's=時間是; forty=四十
+shuttle=接駁車

@@ -1,0 +1,134 @@
+@no 310
+@title 比較兩家店
+@sign Dinner Time
+@goal 跟朋友比較兩家店：各有什麼好壞，再說理由決定去哪一家
+@npc 朋友，二十幾歲，新加坡來的，沒過過這麼冷的冬天，很愛吃，肚子餓的時候沒什麼耐心
+@voice sg-f
+@scene 下雪的晚上，你跟朋友站在兩家並排的小餐廳前面，左邊門口擺了一長排等位子的椅子
+@persona 你是二十五歲的新加坡女生，跟這位台灣朋友一起在美國旅行。你很愛吃，從來沒遇過這麼冷的天氣，站在外面一直跺腳。講話直接又愛開玩笑，想到什麼就說什麼，會問對方兩家餐廳怎麼樣，也會說出自己的擔心，最後聽對方的理由一起決定。一次只問一件事。
+
+[骨架]
+= 〇〇 is 〇〇, but 〇〇. | 一句話講出一個好處、一個壞處 | but
+S <The bus> is <cheap>, but <it takes forever>. | 公車便宜，可是要坐超久。 | 朋友問你去機場怎麼走比較好，你兩種都坐過。 | ~T61147
+S <This jacket> is <nice>, but <it's a little small>. | 這件外套很好看，可是有點小。 | 你試穿出來，朋友問你要不要買。 | ~T61147
+S <That hotel> is <close>, but <it's really noisy>. | 那家飯店很近，可是很吵。 | 朋友要來玩，請你幫忙看看住哪裡好。 | ~T61147
+S <The food here> is <great>, but <it's always packed>. | 這裡的東西很好吃，可是總是擠滿人。 | 朋友在路邊看到一家店，問你有沒有來過。 | ~T9935416
+S <My apartment> is <small>, but <it's quiet>. | 我住的地方很小，可是很安靜。 | 同事問你新家住得怎麼樣。 | ~T247468
+S <This app> is <free>, but <it has too many ads>. | 這個 App 免費，可是廣告太多。 | 朋友看到你的手機畫面，問你這個好不好用。 | ~T61147
+= It's not as 〇〇 as 〇〇. | 跟另一樣比，沒有那麼… | not as/isn't as
+S It's not as <cheap> as <the one on the left>. | 沒有左邊那家便宜。 | 朋友以為兩家價錢差不多。 | ~T5939024
+S It's not as <cold> as <yesterday>. | 沒有昨天那麼冷。 | 朋友問你要不要戴手套出門。 | ~T5939024
+S It's not as <expensive> as <it looks>. | 沒有看起來那麼貴。 | 餐廳裝潢很漂亮，朋友站在門口不敢進去。 | ~T2543442
+S It's not as <spicy> as <you think>. | 沒有你想的那麼辣。 | 湯紅通通的，朋友不敢動筷子。 | ~T3518517
+S It's not as <far> as <it sounds>. | 沒有聽起來那麼遠。 | 你說走路二十分鐘，朋友臉都垮了。 | ~T667768
+S It's not as <crowded> as <last time>. | 沒有上次那麼擠。 | 朋友在電話裡問你，現在店裡人多不多。 | ~T5939024
+= Let's go with 〇〇, since 〇〇. | 提議選哪個，再說理由 | go with + since/because
+S Let's go with <hot pot>, since <it's so cold>. | 這麼冷，我們就吃火鍋吧。 | 外面在下雪，大家還在想晚餐吃什麼。 | ~T11190700
+S Let's go with <a taxi>, since <we have so many bags>. | 我們行李這麼多，就坐計程車吧。 | 三個人拖著五個箱子，站在車站出口。 | ~T11190700
+S Let's go with <the early show>, since <I work tomorrow>. | 我明天要上班，就看早一點的場次吧。 | 電影有七點和十點兩場，朋友問你要哪一場。 | ~T11190700
+S Let's go with <the blue one>, since <it's on sale>. | 藍色的在特價，就選藍色吧。 | 你跟室友在挑新沙發，兩張都很喜歡。 | ~T11190702
+S Let's go with <Saturday>, since <everybody's free>. | 大家星期六都有空，就選星期六吧。 | 群組裡在約聚餐，有三天可以選。 | ~T11190700
+S Let's go with <pizza>, since <the kids love it>. | 小朋友很愛披薩，就吃披薩吧。 | 兩家人一起過週末，大家在想晚餐要叫什麼。 | ~T11190700
+
+[聽]
+L It's about an hour wait. | 大概要等一個小時。 | hour wait | -
+L They're fully booked tonight. | 他們今天晚上都訂滿了。 | fully booked | ~T71949
+L Is the bar okay? | 坐吧台可以嗎？ | the bar | -
+L It's a bit pricey. | 有點貴。 | pricey | T3147969
+L I'm good with either one. | 哪一個我都可以。 | either one | -
+L I'm not in the mood for that. | 我現在不太想吃那個。 | in the mood | ~T2361888
+L I heard that place is really good. | 聽說那家很好吃。 | I heard | -
+L You pick. I trust you. | 你選吧，我相信你。 | You pick | -
+
+[講清楚]
+O 下雪的晚上，你跟朋友說兩家餐廳差在哪裡：左邊那家便宜，可是要排很久；右邊那家貴一點，可是可以訂位；兩家都很好吃；冷死了，你不想在外面等；所以去可以訂位的那家吧。
+N I'm starving! There are two places here. Which one? | 我快餓死了！這裡有兩家，要選哪家？ | -
+P The one on the left is cheap, but there's always a long line. | 左邊那家便宜，可是都要排很久。 | 左邊便宜，可是要排很久 | left/cheap/line | -
+? What's the one on the left like? | 左邊那家怎麼樣？
+P The one on the right is pricier, but they take reservations. | 右邊那家貴一點，可是可以訂位。 | 右邊貴一點，可是可以訂位 | right/pricier/expensive/pricey | -
+? And the one on the right? | 那右邊那家呢？
+P The food is great at both places. | 兩家的東西都很好吃。 | 兩家都很好吃 | both/food/great | -
+? Which one has better food? | 哪一家比較好吃？
+P It's freezing, and I don't want to wait outside. | 冷死了，我不想在外面等。 | 很冷，不想在外面等 | freezing/cold/outside | ~T52011
+? Are you okay with waiting outside? | 在外面等，你可以嗎？
+P So let's go with the one that takes reservations. | 所以，就去可以訂位的那家吧。 | 所以去可以訂位的那家 | go with/one that/let's do/let's pick | ~T11190700
+? So which one are we going to? | 那我們要去哪一家？
+Z Yes! I can't feel my toes anymore. | 好！我的腳趾已經沒感覺了。
+
+[上場]
+O 下雪的晚上，你跟朋友站在兩家小餐廳前面。左邊那家門口擺了一長排等位子的椅子，右邊那家的窗邊放著訂位牌。朋友冷得一直跺腳。
+# left s
+N So what's the one on the left like? | 左邊那家怎麼樣？ | -
+N Have you been to the one on the left? How is it? | 左邊那家你去過嗎？怎麼樣？ | -
+E How's the one on the left? | 左邊那家怎麼樣？
+W line 左邊那家便宜，可是要排很久
+A line | The one on the left is cheap, but there's always a long line. | 左邊那家便宜，可是都要排很久。 | line/cheap
+R line | Whoa. Look at all those chairs. | 哇，你看那一整排椅子。
+# right s
+N What about the one on the right? | 那右邊那家呢？ | -
+N And the other one? The one on the right? | 那另外一家呢？右邊那家？ | -
+E How's the one on the right? | 右邊那家怎麼樣？
+W book 右邊那家貴一點，可是可以訂位
+A book | The one on the right is pricier, but they take reservations. | 右邊那家貴一點，可是可以訂位。 | reservations/reservation/pricier/pricey/expensive
+R book | Reservations. I like the sound of that. | 可以訂位，聽起來很棒。
+# price
+N But the one on the right looks so expensive. | 可是右邊那家看起來好貴。 | -
+N Hmm, isn't the one on the right kind of expensive? | 嗯，右邊那家是不是有點貴？ | -
+E Isn't it expensive? | 不會很貴嗎？
+W price 跟她說，沒有看起來那麼貴
+W cold 跟她說冷死了，你不想在外面等
+A cold | It's freezing, and I don't want to wait outside. | 冷死了，我不想在外面等。 | freezing/cold/outside
+A price | It's not as expensive as it looks. | 沒有看起來那麼貴。 | not as/not that/isn't/^no
+R cold | Same. I can't feel my toes! | 我也是，我的腳趾都沒感覺了！
+R price | Really? Okay, that's a relief. | 真的嗎？好，那我就放心了。
+# taste s
+N Who has better food, left or right? | 哪家比較好吃，左邊還是右邊？ | -
+N So which place has better food? | 那哪一家的東西比較好吃？ | -
+E Which one is better? | 哪一家比較好？
+W both 兩家都很好吃
+A both | They're both really good. | 兩家都很好吃。 | both/the same
+R both | Okay, so we can't go wrong. | 好，那選哪家都不會錯。
+# pick s
+N Okay, so which one? | 好，那要選哪家？ | -
+N All right, where are we eating? | 好，那我們要在哪裡吃？ | -
+E Which one do you want? | 你要哪一家？
+W right 用「很冷」當理由，約她去右邊那家
+A right | Let's go with the one on the right, since it's so cold. | 這麼冷，我們就去右邊那家吧。 | go with/the right one/let's do/let's try/let's pick
+R right | Yes! Let's do it. | 好！就這麼辦。
+# ask
+C 還不知道有沒有位子。請她進去問問看。
+A seat | Could you ask if they have a table? | 你可以幫我問問看有沒有位子嗎？ | table/ask/seat/seats/room
+I Okay, I asked. They have a table at seven thirty. | 好，我問了。他們七點半有位子。 | 七點半有位子
+I Okay, I asked. We can sit at the bar right now. | 好，我問了。吧台現在就能坐。 | 吧台現在就能坐
+I Okay, I asked. They have a table upstairs right now. | 好，我問了。二樓現在有位子。 | 二樓現在有位子
+Q 店家怎麼說？
+# tacos ! >right <pick
+N You know what? Now I want tacos. | 你知道嗎？我現在想吃塔可餅了。 | -
+N Wait. How about tacos instead? | 等一下，還是改吃塔可餅？ | -
+E How about tacos? | 塔可餅怎麼樣？
+W later 約她改天再吃塔可餅
+W yest 跟她說，昨天才吃過塔可餅
+A yest | We had tacos yesterday! | 我們昨天才吃過塔可餅！ | yesterday/last night/already
+A later | Let's get tacos next time. | 塔可餅下次再吃吧。 | next time/tomorrow/another day/later/next week
+R yest | Oh, right. Those were so good, though. | 啊，對喔。不過真的很好吃嘛。
+R later | Okay, but that's a promise! | 好，不過這是約定喔！
+# full ! >pick <ask
+N Uh-oh. The one on the right looks full. | 糟糕，右邊那家看起來滿了。 | -
+N Oh no. I think the one on the right is full. | 糟糕，右邊那家好像滿了。 | -
+E I think it's full. What now? | 好像滿了，怎麼辦？
+W first 跟她說，先問問看吧
+W left 跟她說，如果滿了，就去左邊那家
+A left | If it's full, let's go with the one on the left. | 如果滿了，我們就去左邊那家。 | left/other one
+A first | Let's ask first. | 我們先問問看吧。 | ask/check
+R left | Okay. That's our plan B. | 好，那是我們的備案。
+R first | Good idea. Maybe we'll get lucky. | 好主意，說不定運氣很好。
+Z Perfect. I need something hot in my stomach! | 太好了，我肚子裡需要一點熱的東西！
+
+[地雷]
+! It's not as expensive as it looks. | 兩個 as 中間放 expensive 就好，不要說 more expensive。not as…as 就是「沒有那麼…」。
+! Let's go with this one. | go with 在這裡是「就選這個」，不是「跟它一起走」。點菜、挑衣服都可以這樣講。
+
+[字]
+left=左邊
+bus=公車; cheap=便宜; takes=要花（時間）; forever=好久、永遠; jacket=外套; nice=好看、不錯; little=一點（a little＝有點）; small=小的; hotel=飯店; close=近; noisy=吵; food=食物、東西; always=總是; packed=擠滿人; apartment=公寓; quiet=安靜; app=手機程式; free=免費; many=多; ads=廣告; cold=冷; yesterday=昨天; expensive=貴; looks=看起來; spicy=辣; far=遠; sounds=聽起來; crowded=人很多、很擠; last=上次的（last time＝上次）; time=時間; hot=熱的（hot pot＝火鍋）; pot=鍋子（hot pot＝火鍋）; since=因為; taxi=計程車; big=大; bags=行李; early=早; show=（電影）場次; work=上班; tomorrow=明天; blue=藍色; sale=特價（on sale＝特價中）; saturday=星期六; pizza=披薩; kids=小孩; love=很喜歡; hour=小時; wait=等; fully=完全; booked=訂滿了; tonight=今晚; bar=吧台; bit=（a bit＝有點）; either=兩個都可以的（either one＝哪個都行）; mood=心情（in the mood＝想要…）; heard=聽說; place=地方; pick=選; starving=快餓死; places=地方、店; better=比較好; waiting=等; outside=外面; feel=感覺; toes=腳趾; anymore=（not … anymore＝已經沒…了）; long=長; line=排隊的人（long line＝排很久）; both=兩個都; freezing=冷死了; whoa=哇; look=看; chairs=椅子; other=另外的; sound=聽起來（I like the sound of that＝聽起來很棒）; kind=（kind of＝有點）; same=一樣的; tastes=吃起來; wrong=錯（can't go wrong＝選哪個都不會錯）; eating=吃; asked=問了; table=桌位、位子; thirty=三十; sit=坐; upstairs=樓上; ask=問; tacos=墨西哥夾餅; instead=改成; though=不過; promise=約定; next=下次的（next time＝下次）; uh-oh=糟糕; full=客滿; plan=計畫; b=（plan B＝備案）; idea=主意; maybe=也許; lucky=幸運; first=先; perfect=太好了; stomach=肚子、胃
+everybody's=大家都（是）; pricey=有點貴; trust=相信; pricier=比較貴; reservations=訂位; relief=鬆一口氣; right=右邊; good=好; going=去

@@ -1,0 +1,114 @@
+@no 335
+@title 同意還是不同意
+@sign Guidebook
+@goal 同意的時候補得出理由，不同意的時候先接住對方的想法，再講你的看法
+@npc 朋友，二十幾歲男生，澳洲人，說走就走的個性，講話很直，但是肯聽別人說
+@voice au-m
+@scene 飯店大廳的桌上攤著貼滿標籤的旅遊書和地圖，你跟朋友在講下次旅行怎麼安排，他拿出一枚硬幣，說去哪裡用丟的就好
+@persona 你是二十七歲的澳洲男生，跟這位台灣朋友一起出來旅行，正在飯店大廳聊下次要怎麼玩。你喜歡說走就走，覺得先排行程很累。聽到不一樣的意見，會先「Really?」一聲，再問對方為什麼，有道理就會讓步。一次只問一件事，不會真的生氣，也不會笑人。
+
+[骨架]
+= I think so too. 〇〇. | 同意對方，後面補一句理由 | think so too/agree
+S I think so too. <It's less crowded in the morning.> | 我也這樣覺得，早上比較不擠。 | 朋友說那間博物館一早去比較好，你上次中午去，擠得動不了。 | ~T2688663
+S I think so too. <It's way too far to walk.> | 我也這樣覺得，用走的太遠了。 | 朋友說叫計程車比較好，地圖上寫走過去要五十分鐘。 | ~T2688663
+S I think so too. <It's going to rain tomorrow.> | 我也這樣覺得，明天會下雨。 | 朋友說海邊改天再去，你剛看完天氣預報。 | ~T2688663
+S I think so too. <These bags are really heavy.> | 我也這樣覺得，這些袋子很重。 | 朋友說先回飯店一趟，你兩隻手都提滿了。 | ~T2688663
+S I think so too. <It's a lot cheaper here.> | 我也這樣覺得，這裡便宜很多。 | 朋友說禮物在這間店買就好，同一盒在機場貴一倍。 | ~T2688663
+S I think so too. <I'm starving.> | 我也這樣覺得，我快餓死了。 | 朋友說先吃飯再逛，你從早上到現在只喝了一杯咖啡。 | ~T2688663
+= I see your point, but 〇〇. | 不同意時先說你懂他的意思，再講你擔心的地方 | see your point/get your point/see what you mean/get what you mean
+S I see your point, but <it gets so crowded on weekends>. | 我懂你的意思，可是週末會很擠。 | 朋友說星期六去水族館，你上次星期六去，光買票就排了兩小時。 | ~T63850
+S I see your point, but <we don't have that much time>. | 我懂你的意思，可是我們沒有那麼多時間。 | 朋友想一天跑五個地方，你算了一下，光坐車就要六小時。 | ~T63850
+S I see your point, but <I think we need a reservation>. | 我懂你的意思，可是我覺得要先訂位。 | 朋友想晚上直接去那間電視介紹過的牛排店。 | ~T63850
+S I see your point, but <it's freezing up there at night>. | 我懂你的意思，可是那上面晚上很冷。 | 朋友說半夜去山上看星星，現在是十一月，你只帶了薄外套。 | ~T63850
+S I see your point, but <it's pretty far from the station>. | 我懂你的意思，可是離車站滿遠的。 | 朋友找到一家便宜的飯店，你看地圖，旁邊全都是田。 | ~T63850
+S I see your point, but <it's probably closed by now>. | 我懂你的意思，可是現在大概已經關了。 | 朋友說現在去動物園，手錶上是傍晚六點。 | ~T63850
+= I'm not so sure 〇〇. | 覺得不太對，又不想講得太直接 | not so sure/not sure/not really sure
+S I'm not so sure <about that>. | 這我不太確定耶。 | 朋友很有把握地說，走路一定比搭車快。 | T2544125
+S I'm not so sure <it's worth it>. | 我覺得不一定值得耶。 | 朋友想花一百塊美金，坐十分鐘的遊船。 | ~T5254975
+S I'm not so sure <that's a good idea>. | 我覺得這樣不太好耶。 | 朋友說行李放在路邊就好，去買杯咖啡馬上回來。 | ~T3330434
+S I'm not so sure <that'll work>. | 我覺得這樣不一定行得通耶。 | 朋友想用膠帶把斷掉的雨傘黏回去。 | ~T12004232
+S I'm not so sure <we can get in without a ticket>. | 沒有票進不進得去，我不太確定耶。 | 朋友說看表演直接走進去就好，你們什麼都還沒買。 | ~T2544125
+S I'm not so sure <I want to get up that early>. | 要那麼早起，我不太想耶。 | 朋友說凌晨四點出門，去海邊看日出。 | ~T2014349
+
+[聽]
+L Let's just wing it. | 走一步算一步就好啦。 | wing it | -
+L Who needs a plan, right? | 誰需要計畫啊，對吧？ | needs a plan | -
+L Yeah, that's a fair point. | 嗯，你說的有道理。 | a fair point | -
+L Okay, let's meet in the middle. | 好，那我們各退一步。 | meet in the middle | -
+L I'm good either way. | 我兩個都可以。 | either way | -
+L Hmm, I don't know about that. | 嗯，這個我不太認同耶。 | don't know about that | ~T2276067
+
+[講清楚]
+O 朋友說，旅行不要先計畫比較好玩。你懂他的意思，自由很好。可是熱門的地方很快就滿了。你上次飯店找了一個小時。所以你覺得應該先訂飯店，其他的到了再決定。不要傷到他，把你的想法講清楚。
+N You know what? Trips are way more fun without a plan. | 你知道嗎？旅行不先計畫好玩多了。 | -
+P I see your point. It's nice to have that freedom. | 我懂你的意思，那樣自由自在很好。 | 懂他的意思，自由很好 | point/free/freedom/what you mean | ~T63850
+? Right? Isn't it nice to have that freedom? | 對吧？那樣自由自在，不是很好嗎？
+P But popular places fill up fast. | 可是熱門的地方很快就滿了。 | 熱門的地方很快就滿 | popular/fill up/full | -
+? Can't we just show up? | 我們不能直接去就好嗎？
+P Last time, it took me an hour to find a hotel. | 我上次找飯店找了一個小時。 | 上次飯店找了一小時 | hour/last time | -
+? Has it ever gone wrong for you? | 你有遇過不順的時候嗎？
+P So I think we should book the hotel first. | 所以我覺得應該先訂飯店。 | 應該先訂飯店 | book/first | -
+? So what do you want to do? | 那你想怎麼做？
+P We can decide the rest when we get there. | 其他的到了再決定就好。 | 其他的到了再決定 | the rest/get there/decide | -
+? And what about everything else? | 那其他的呢？
+Z Yeah, that's a fair point. Okay, let's do that. | 嗯，你說的有道理，好，就這樣。
+
+[上場]
+O 你跟朋友坐在飯店大廳，桌上攤著貼滿標籤的旅遊書和地圖，在講下次旅行要不要先計畫。你懂他想要自由，可是你上次什麼都沒訂，飯店找了一個小時。你想先訂飯店，其他的到了再決定。
+# plan
+N So next trip, let's not plan anything. Way more fun, right? | 下次旅行什麼都別計畫吧，好玩多了，對吧？ | -
+N You know what? I think trips are more fun without a plan. | 你知道嗎？我覺得旅行不先計畫比較好玩。 | -
+E No plan next time. More fun, right? | 下次不要計畫，比較好玩，對吧？
+W agree 同意，隨便走走看看很好玩
+W but 說你懂他的意思，可是熱門的地方很快就滿了
+A but | I see your point, but popular places fill up fast. | 我懂你的意思，可是熱門的地方很快就滿了。 | point/popular/fill up/what you mean
+A agree | I think so too. It's fun to just walk around. | 我也這樣覺得，隨便走走很好玩。 | think so too/agree/fun/sounds good
+R agree | Right? Getting lost is half the fun. | 對吧？迷路也是一種樂趣。
+R but | Really? I've always found something. | 真的嗎？我每次都找得到耶。
+# why s
+N But have you ever gone somewhere with nothing booked? | 可是你有什麼都沒訂就去過嗎？ | -
+N But has it ever gone wrong, not booking anything? | 可是什麼都沒先訂，有出過問題嗎？ | -
+E Have you ever gone without booking? | 你有過沒先訂就去嗎？
+W hour 有，上次飯店找了一個小時
+A hour | Yeah. Last time, it took me an hour to find a hotel. | 有，上次我飯店找了一個小時。 | hour/last time
+R hour | An hour? With all your bags? Ouch. | 一個小時？還拖著行李？好慘。
+# half s
+N Okay, so what do you think we should do? | 好，那你覺得我們該怎麼做？ | -
+N Okay, so how much do we plan? | 好，那要計畫到什麼程度？ | -
+E So what's your idea? | 那你的想法是？
+W hotel 先訂飯店就好，其他的到了再決定
+A hotel | Let's just book the hotel and decide the rest there. | 先訂飯店就好，其他的到那裡再決定。 | book/the rest/decide
+R hotel | Ah, meet in the middle. I like it. | 喔，各退一步，我喜歡。
+# back
+C 換你問他：這樣可以嗎。
+A back | Does that work for you? | 這樣你可以嗎？ | work for you/okay/sound good/think/all right
+I Yeah, all good. You book the hotel, I'll find the food. | 可以啊，你訂飯店，我來找吃的。 | 我訂飯店，他找吃的
+I Sure, but I want one day with no plan at all. | 可以，不過我想留一天完全不計畫。 | 可以，但留一天不計畫
+I Let me sleep on it. I'll tell you tomorrow. | 讓我想一個晚上，明天跟你說。 | 還要想，明天回答
+Q 他最後怎麼說？
+# third ! >plan <half
+N Oh, by the way, our other friend wants to plan every single hour. | 喔對了，我們另一個朋友想把每個小時都排好。 | -
+E Our friend wants to plan everything. What do you think? | 我們朋友想全部都先排好，你覺得呢？
+W much 不太認同，聽起來很累
+W talk 說大家一起聊聊
+A talk | Let's all talk about it together. | 我們大家一起聊聊吧。 | talk/together
+A much | I'm not so sure about that. It sounds tiring. | 這我不太認同，聽起來很累。 | not so sure/not sure/tiring/too much
+R much | Right? That's not a holiday. That's a job. | 對吧？那不是度假，是上班。
+R talk | Good idea. I'll text him tonight. | 好主意，我今晚傳訊息給他。
+# upset ! >why <half
+N Come on, you worry too much. That's no fun. | 拜託，你想太多了，這樣不好玩耶。 | -
+E You worry too much. | 你想太多啦。
+W sorry 說不好意思，你只是想讓大家玩得開心
+A sorry | Sorry. I just want us to have a good time. | 不好意思，我只是想讓大家玩得開心。 | sorry/good time/have fun
+R sorry | No, no, that's on me. You're just being careful. | 沒有沒有，是我不好，你只是比較小心。
+Z Let's talk more over dinner. | 吃晚餐的時候再聊吧。
+
+[地雷]
+! I agree. | agree 自己就是動詞，前面不用加 am。講成 I'm agree，對方聽得懂，但文法不對。
+! I see your point, but I'm not so sure. | 直接說 You're wrong 很衝，像在吵架。先說懂他的意思，再說你不太確定，對方比較聽得進去。
+
+[字]
+think=覺得
+less=比較不; crowded=人很多、很擠; morning=早上; way=（way too＝實在太…、either way＝怎樣都）; far=遠; walk=走路; rain=下雨; tomorrow=明天; bags=袋子、行李; heavy=重; lot=（a lot＝…很多）; cheaper=比較便宜; starving=餓死了; point=想法、道理; gets=變得; weekends=週末; much=多; time=時間; reservation=訂位; freezing=冷死了; night=晚上; pretty=滿、相當; station=車站; probably=大概; closed=關閉; worth=（worth it＝值得）; idea=主意; work=行得通; ticket=票; early=早; needs=需要; plan=計畫; fair=（fair point＝有道理）; meet=（meet in the middle＝各退一步）; middle=（meet in the middle＝各退一步）; either=（either way＝怎樣都）; more=更多; fun=好玩; being=（是…的樣子）; free=自由; show=（show up＝直接出現）; anywhere=任何地方; ever=曾經; gone=去過、（gone wrong＝出問題）; wrong=（gone wrong＝出問題）; else=別的; nice=真好; popular=熱門的; places=地方、店; fill=（fill up＝滿了）; fast=快; last=（last time＝上次）; took=花了（時間）; hour=小時; find=找; hotel=飯店; book=訂; first=先; decide=決定; rest=（the rest＝其他的、剩下的）; next=下一個; trip=旅行; getting=變得; lost=迷路; half=一半; always=一直; found=找到; around=（walk around＝隨便走走）; somewhere=某個地方; booked=訂好的; trouble=麻煩; ouch=哎唷; ah=啊; food=食物、吃的; day=一天; let=讓; sleep=（sleep on it＝想一個晚上）; other=別的; friend=朋友; wants=想要; every=每一個; single=（every single＝每一個）; holiday=度假、假期; job=工作; text=傳訊息; tonight=今晚; talk=講話、聊; together=一起; sounds=聽起來; worry=擔心; careful=小心; dinner=晚餐
+wing=（wing it＝走一步算一步）; trips=旅行; booking=先訂; tiring=很累人; agree=同意
+freedom=自由

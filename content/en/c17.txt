@@ -1,0 +1,130 @@
+@no 317
+@title 班機取消了
+@sign Departures
+@goal 班機取消時，在櫃台講清楚：哪一班、什麼時候以前要到、什麼可以讓步、飯店怎麼辦
+@npc 地勤人員，美國機場的航空公司櫃台，三十幾歲女生，很累但是很親切，講話直接
+@voice us-f
+@scene 你在美國的機場，出發看板上你的班機被取消了，你帶著兩個行李箱走到航空公司櫃台
+@persona 你是美國一家航空公司的地勤人員，三十五歲，今天很多班機取消，你已經忙了一整天，還是親切又直接。會先道歉，再問哪一班、什麼時候以前要到、可不可以轉機、幾個人，然後找替代的班機。飯店和餐點誰付，要看取消的原因，你會老實講清楚。
+
+[骨架]
+= My 〇〇 got canceled. | 告訴對方什麼東西取消了 | canceled/cancelled
+S My <flight home> got canceled. | 我回家的班機取消了。 | 你打電話跟公司說，明天不能上班。 | ~T3825910
+S My <three o'clock flight> got canceled. | 我三點的班機取消了。 | 櫃台人員問你，是哪一班。 | ~T3825910
+S My <connecting flight> got canceled. | 我要轉的那班取消了。 | 你在中途的機場，下一班飛不了。 | ~T3825910
+S My <friend's flight> got canceled. | 我朋友的班機取消了。 | 你在機場等朋友，到詢問處問怎麼回事。 | ~T11797781
+S My <train to Chicago> got canceled. | 我去芝加哥的火車取消了。 | 你在火車站問站員該怎麼辦。 | ~T3825910
+S My <tour tomorrow> got canceled. | 我明天的行程取消了。 | 旅行社突然傳訊息來，你跟飯店櫃台聊起來。 | ~T11797781
+= I have to be 〇〇 by 〇〇. | 說你什麼時候以前一定要到 | have to be + by
+S I have to be <home> by <Monday>. | 我最晚星期一一定要到家。 | 星期二就要上班，櫃台問你最晚哪天要到。 | ~T10819664
+S I have to be <at the airport> by <two>. | 我兩點以前一定要到機場。 | 你跟計程車司機說你在趕時間。 | ~T6967236
+S I have to be <at work> by <nine>. | 我九點以前一定要到公司。 | 朋友約你吃早餐，你不能待太久。 | ~T6967236
+S I have to be <back> by <dinner>. | 我晚餐以前一定要回來。 | 導遊問你，這個行程會不會太長。 | ~T3817967
+S I have to be <in Boston> by <Friday>. | 我最晚星期五一定要到波士頓。 | 火車停開，你在問其他的走法。 | ~T2362103
+S I have to be <there> by <noon>. | 我中午以前一定要到那裡。 | 你在路上問人，怎麼走比較快。 | ~T9709734
+= I don't mind 〇〇. | 說你可以讓步的地方 | don't mind/do not mind
+S I don't mind <a different airport>. | 不同的機場也沒關係。 | 櫃台說這個機場的班機都滿了。 | ~T4888528
+S I don't mind <sitting apart>. | 位子分開坐也沒關係。 | 櫃台說沒有兩個連在一起的位子。 | ~T2271885
+S I don't mind <an early flight>. | 一大早的班機也沒關係。 | 櫃台問你，早上六點起飛可不可以。 | ~T4888528
+S I don't mind <the middle seat>. | 坐中間的位子也沒關係。 | 你只想快點上飛機，坐哪裡都好。 | ~T4888528
+S I don't mind <a smaller room>. | 小一點的房間也沒關係。 | 臨時找飯店，櫃台說只剩小房間。 | ~T4888528
+S I don't mind <waiting>. | 等一下沒關係。 | 對方說還要一點時間，問你急不急。 | T259301
+
+[聽]
+L Flights are canceled because of the weather. | 因為天氣，班機取消了。 | because of the weather | -
+L That one's fully booked. | 那一班客滿了。 | fully booked | -
+L I can put you on the first flight tomorrow. | 我可以幫您改成明天最早的班機。 | put you on | -
+L You'd have a two-hour layover. | 您中間要轉機，等兩個小時。 | layover | -
+L We can't cover the hotel for weather. | 天氣造成的，飯店錢我們不能付。 | can't cover | -
+L Here's a voucher for the hotel. | 這是飯店的券。 | voucher | -
+L Keep your receipts, and we'll pay you back. | 收據留著，我們會把錢還您。 | receipts | -
+
+[講清楚]
+O 你在美國的機場，今天下午飛波士頓的班機取消了。你們有兩個人，明天晚上以前一定要到波士頓。要轉機也沒關係，可是希望兩個人坐同一班。你也想知道今天走不了的話，飯店怎麼辦。把這些講給櫃台聽。
+N Hi there. How can I help you? | 您好，需要什麼幫忙嗎？ | -
+P My flight to Boston this afternoon got canceled. | 我今天下午飛波士頓的班機取消了。 | 下午飛波士頓的班機取消了 | canceled/cancelled/cancel/boston | ~T3825910
+? Which flight were you on? | 您搭的是哪一班？
+P I have to be there by tomorrow night. | 我明天晚上以前一定要到。 | 明天晚上以前一定要到 | tomorrow night/have to be | ~T9709734
+? When do you need to get there? | 您什麼時候需要到？
+P I don't mind a layover. | 要轉機也沒關係。 | 要轉機也沒關係 | layover/mind/connection | ~T4888528
+? Do you need a direct flight? | 您一定要直飛嗎？
+P There are two of us, and we'd like to fly together. | 我們有兩個人，想坐同一班。 | 兩個人，想坐同一班 | together/same flight/two of us | ~T3519549
+? Are you traveling alone? | 您是一個人嗎？
+P If we can't leave today, what about a hotel? | 今天走不了的話，飯店怎麼辦？ | 今天走不了，飯店怎麼辦 | hotel | -
+? Is there anything else I can help you with? | 還有什麼需要我幫忙的嗎？
+Z Okay, let me see what I can find. | 好，我看看能找到什麼。
+
+[上場]
+O 你在美國的機場，今天下午飛波士頓的班機取消了。你們有兩個人，明天晚上以前一定要到。要轉機也沒關係，可是希望兩個人坐同一班。
+# what
+N Hi, how can I help you today? | 您好，今天需要什麼幫忙嗎？ | -
+N Next, please. Hi, what can I do for you? | 下一位。您好，有什麼可以幫您的？ | -
+E What happened? | 怎麼了嗎？
+W cancel 下午飛波士頓的班機取消了
+A cancel | My flight to Boston this afternoon got canceled. | 我今天下午飛波士頓的班機取消了。 | canceled/cancelled/cancel/boston
+R cancel | I'm so sorry. Let's find you another one. | 真的很抱歉，我們幫您找另一班。
+# when s
+N When do you need to get there? | 您什麼時候需要到？ | -
+N It'll probably be tomorrow. Is that too late? | 大概會是明天，會太晚嗎？ | -
+E Do you need to be there soon? | 您很快就要到嗎？
+W night 明天晚上以前一定要到
+A night | I have to be there by tomorrow night. | 我明天晚上以前一定要到。 | tomorrow night/have to be/night
+R night | Tomorrow night. Okay, we can do that. | 明天晚上，好，應該沒問題。
+# via s
+N Are you okay with a layover? | 要轉機可以嗎？ | -
+N Does it have to be a direct flight? | 一定要直飛嗎？ | -
+E Is it okay to change planes? | 要換飛機可以嗎？
+W ok 要轉機也沒關係
+A ok | I don't mind a layover. | 要轉機也沒關係。 | layover/mind/connection
+R ok | Great. That gives us more options. | 太好了，這樣選擇就多了。
+# people s
+N How many of you are flying? | 你們有幾位要飛？ | -
+N Is it just you today? | 今天只有您一位嗎？ | -
+E How many people? | 幾個人？
+W two 兩個人，想坐同一班
+A two | There are two of us, and we'd like to fly together. | 我們有兩個人，想坐同一班。 | together/same flight/two of us/two people/both
+R two | Got it. Two seats, same flight. | 知道了，兩個位子，同一班。
+# flight
+C 她查好了。問她你們可以改搭哪一班。
+A which | Which flight can we take? | 我們可以搭哪一班？ | which/what flight/when
+I There's a direct flight at seven a.m. | 早上七點有直飛的。 | 早上七點，直飛
+I There's one at noon, with a stop in Chicago. | 中午有一班，在芝加哥停一站。 | 中午，在芝加哥轉機
+I There's one at three, but from the other airport. | 三點有一班，不過是從另一個機場。 | 三點，從另一個機場
+Q 改成哪一班？
+# hotel
+C 今天走不了，要多住一晚。問她飯店怎麼辦。
+A hotel | What about a hotel for tonight? | 那今晚的飯店怎麼辦？ | hotel/stay/sleep
+I It's the weather, so we can't cover a hotel. Sorry. | 因為是天氣的關係，飯店我們不能付，抱歉。 | 天氣造成的，自己付
+I This one's on us. Here are hotel and meal vouchers. | 這次費用由我們負擔，這是飯店券和餐券。 | 航空公司給飯店券和餐券
+I Pay for it first, and we'll pay you back. | 請您先付，之後我們會把錢還您。 | 自己先付，之後退錢
+Q 飯店的錢誰付？
+# bag ! >what <flight
+N Did you already check your bags? | 行李已經託運了嗎？ | -
+E Did you check any bags? | 有託運行李嗎？
+W yes 已經託運了
+W no 還沒，都在手上
+A no | No, we still have them. | 還沒，都還在我們這裡。 | ^no/still/have them
+A yes | Yeah, we already checked them. | 對，已經託運了。 | checked/^yeah/^yes/already
+R no | Good. Just keep them with you. | 很好，先帶著就好。
+R yes | Okay. You can pick them up downstairs. | 好的，您可以到樓下領。
+# one ! >people <flight
+N There's one seat left tonight. Does one of you want it? | 今晚還剩一個位子，你們有一位要先走嗎？ | -
+E There's only one seat tonight. Do you want it? | 今晚只有一個位子，要嗎？
+W both 你們想兩個人一起走
+W tomorrow 說明天再走也沒關係
+A both | No, we want to go together. | 不要，我們想一起走。 | together/^no/both
+A tomorrow | We don't mind waiting until tomorrow. | 等到明天也沒關係。 | tomorrow/mind/wait
+R both | Of course. Let me check tomorrow, then. | 當然，那我查明天的。
+R tomorrow | Thank you. Let me check tomorrow, then. | 謝謝您，那我查明天的。
+Z I'm really sorry about today. Have a safe trip. | 今天真的很抱歉，祝您一路平安。
+
+[地雷]
+! I have to be there by tomorrow night. | by 是「在…以前」，until 是「一直到…」。講成 until tomorrow night，會變成「要在那裡待到明天晚上」。
+! I don't mind a layover. | I don't mind 是「我不介意、沒關係」，不是「我不想要」。對方問 Do you mind…？的時候，回答 No 才是「可以」。
+
+[字]
+departures=出發、出境
+flight=班機; home=家; got=（got canceled＝被取消了）; canceled=取消; o'clock=點; friend's=朋友的; train=火車; chicago=芝加哥; tour=導覽行程; tomorrow=明天; monday=星期一; airport=機場; work=公司、工作; dinner=晚餐; boston=波士頓; friday=星期五; noon=中午; mind=介意; different=不一樣的; sitting=坐著; apart=分開; early=很早的; middle=中間; seat=位子; smaller=小一點的; room=房間; waiting=等; flights=班機; because=因為; weather=天氣; one's=那班（one is 縮短）; fully=完全; booked=訂滿了; put=放; first=最早的、第一; two-hour=兩小時的; cover=（公司）負擔、付; hotel=飯店; keep=留著; pay=付錢; help=幫忙; traveling=旅行; alone=一個人; else=別的; let=讓; find=找; afternoon=下午; night=晚上; same=同一個; leave=離開、走; today=今天; next=下一位; happened=發生; another=另一個; probably=大概; late=晚; soon=很快; change=換; planes=飛機; more=更多; flying=搭飛機; people=人; seats=位子; m=（a.m.＝早上）; stop=停留; other=另外的; tonight=今晚; already=已經; check=查、託運; bags=行李、包包; pick=（pick up＝領）; downstairs=樓下; still=還; checked=託運了; left=剩下; only=只有; course=（of course＝當然）; together=一起; safe=安全; trip=旅程
+got canceled=取消了; connecting flight=要轉搭的班機; connecting=轉接的; at work=在公司; sitting apart=分開坐; the middle seat=中間的位子; fully booked=客滿; put you on=把您換到（某班）; layover=轉機等待; voucher=兌換券; vouchers=兌換券; meal vouchers=餐券; meal=餐; receipts=收據; pay you back=把錢還您; direct flight=直飛的班機; direct=直達的; anything else=還有別的; let me=讓我; get there=到那裡; what about=…怎麼辦、…呢; what happened=怎麼了; find you another one=幫您找另一班; too late=太晚; change planes=轉機、換飛機; gives=給; options=選擇; got it=知道了; on us=由我們負責; with a stop in=中間在…停; check your bags=託運行李; check any bags=託運行李; still have them=還在我們這裡; pick them up=去領; of course=當然; safe trip=一路平安; so sorry=真的很抱歉; a different airport=別的機場; because of=因為; for tonight=今晚的
+fly=飛、搭飛機
+fly together=坐同一班飛機

@@ -1,0 +1,124 @@
+@no 340
+@title 聊工作壓力
+@sign Happy Hour
+@goal 講得出最近為什麼那麼累、現在好一點沒、你都怎麼放鬆，再關心對方的工作
+@npc 朋友，四十幾歲男生，愛爾蘭人，以前跟你同一間公司，愛開玩笑，很會聽人講話
+@voice ie-m
+@scene 下班後的小酒吧，你跟朋友坐在吧檯，領帶已經鬆開，三個厚厚的資料夾推到旁邊，桌上放著兩杯啤酒和一張海邊的明信片
+@persona 你是四十二歲的愛爾蘭男生，以前跟這位台灣朋友同一間公司，今天約在酒吧喝一杯。你發現對方看起來很累，想聽他說說。講話隨和、有點幽默，會先附和一句，再問下一件事，一次只問一件事，句子不要太長。關心對方，但是不說教，也不勸酒。
+
+[骨架]
+= I've had to 〇〇. | 講最近非做不可的事 | i've had to/i have had to/i had to
+S I've had to <work late every night>. | 我最近每天晚上都得加班。 | 朋友問你怎麼都不回訊息，你天天十一點才下班。 | ~T7113386
+S I've had to <start over three times>. | 我已經得重做三次了。 | 客人把同一支影片一直退回來，朋友問你怎麼還在弄。 | ~T11188252
+S I've had to <do everything by myself>. | 什麼都得我自己來。 | 同事突然離職，他的工作全都丟到你桌上。 | T2359849
+S I've had to <cancel my trip>. | 我只好取消旅行。 | 朋友以為你這禮拜在海邊，老闆臨時要你回去上班。 | ~T6262334
+S I've had to <get up at five>. | 我最近都得五點起床。 | 朋友看你一直打哈欠，你早班的車六點就開了。 | ~T7794633
+S I've had to <skip lunch a lot>. | 我最近常常得跳過午餐。 | 朋友說你瘦了一圈，你中午都在開會。 | ~T7113386
+= No matter 〇〇, 〇〇. | 講「不管怎樣，都…」 | no matter
+S No matter <what I do>, <it's never enough>. | 不管我做什麼，都不夠好。 | 老闆看完你改了五次的東西，還是搖搖頭。 | T11858019
+S No matter <how much I sleep>, <I'm still tired>. | 不管我睡多久，還是很累。 | 你昨晚睡了十個小時，早上起來眼睛還是睜不開。 | ~T1449836
+S No matter <how early I leave>, <there's always traffic>. | 不管我多早出門，都會塞車。 | 你提早一個小時出發，還是卡在同一座橋上。 | ~T1312868
+S No matter <how busy I am>, <I call my mom on Sundays>. | 不管我多忙，星期天都會打給我媽。 | 朋友問你忙成這樣，有沒有跟家裡聯絡。 | ~T1449836
+S No matter <what time it is>, <he keeps texting me>. | 不管幾點，他都一直傳訊息給我。 | 半夜一點，手機又亮了，是你老闆。 | ~T1096122
+S No matter <how many times I explain>, <they don't get it>. | 不管我解釋幾次，他們都聽不懂。 | 客人第五次問你一模一樣的問題。 | ~T10723482
+= 〇〇 helps. | 講做什麼會讓你好過一點 | helps/helped
+S <Talking to friends> really helps. | 跟朋友聊聊，真的會好很多。 | 同事問你心情不好的時候怎麼辦，你會傳訊息約人吃飯。 | ~T4499313
+S <A hot shower> always helps. | 沖個熱水澡，每次都有用。 | 朋友問你下班怎麼放鬆，你一到家就先進浴室。 | ~T1522185
+S <Playing with my cat> helps a lot. | 跟我的貓玩，會好很多。 | 朋友問你被老闆罵完怎麼撐過去，你家裡有一隻橘色的。 | ~T3442380
+S <Going for a run> helps me think. | 去跑個步，能讓我好好想事情。 | 朋友問你工作卡住的時候怎麼辦，你桌子底下放著運動鞋。 | ~T11757691
+S <Getting some fresh air> helps. | 出去透透氣會有幫助。 | 你下午開會開到頭昏，朋友問你怎麼一個人站在門口。 | ~T36725
+S <Just looking at the ocean> helps. | 光是看著海就會好一點。 | 朋友問你怎麼常常一個人開車出去，你喜歡聽浪的聲音。 | ~T36725
+
+[聽]
+L Hey, stranger! Haven't seen you in ages. | 嘿，稀客！好久沒看到你了。 | in ages | ~T417021
+L You look absolutely wrecked. | 你看起來累壞了。 | absolutely wrecked | -
+L You could really use a break. | 你真的該休息一下了。 | could really use a break | -
+L My boss is driving me mad. | 我老闆快把我逼瘋了。 | driving me mad | ~T3442405
+L Hang in there, all right? | 撐著點，好嗎？ | Hang in there | ~T4499112
+L Put that away. This one's on me. | 錢收起來，這杯我請。 | on me | -
+
+[講清楚]
+O 朋友問你，最近怎麼都沒消息。這個月同時有三個案子。客人一直改，所以你做到半夜。昨天終於全部做完了。今天睡到中午，真的好多了。下個月你要請三天假，去海邊。
+N Haven't seen you in ages. What's been going on? | 好久沒看到你了，最近怎麼了？ | -
+P I've had three projects at the same time this month. | 這個月，我同時有三個案子。 | 這個月三個案子撞一起 | three projects/same time | -
+? So what kept you so busy? | 什麼事讓你忙成這樣？
+P The clients kept changing things, so I worked until midnight. | 客人一直改，所以我做到半夜。 | 客人一直改，做到半夜 | changing/midnight | -
+? What was the worst part? | 最慘的是什麼？
+P But I finally finished everything yesterday. | 不過昨天終於全部做完了。 | 昨天終於全部做完 | finally/finished | -
+? Are you still working on all that? | 你現在還在忙那些嗎？
+P Today I slept until noon, and that really helped. | 今天我睡到中午，真的好多了。 | 今天睡到中午，好多了 | until noon/slept | ~T1522185
+? Did you get any rest? | 你有休息到嗎？
+P Next month, I'm taking three days off to go to the beach. | 下個月我要請三天假，去海邊。 | 下個月請三天假去海邊 | next month/beach/days off | ~T3635959
+? Any plans for a proper break? | 有打算好好休息一下嗎？
+Z Good for you. You've earned it. | 很好啊，這是你應得的。
+
+[上場]
+O 下班後，你跟朋友坐在小酒吧的吧檯，領帶鬆開了，三個厚厚的資料夾推到旁邊。這個月你同時有三個案子，客人一直改，你做到半夜。昨天終於全部做完了，今天睡到中午。你要請三天假去海邊。
+# how
+N There you are! Haven't seen you in ages. What happened? | 你來啦！好久沒看到你了，怎麼了？ | -
+N Hey, you look absolutely wrecked. What's going on? | 嘿，你看起來累壞了，怎麼了？ | -
+E How have you been? | 你最近怎麼樣？
+W three 這個月你同時有三個案子
+A three | I've had three projects at the same time this month. | 這個月，我同時有三個案子。 | three projects/same time/busy
+R three | Three? At once? That's madness. | 三個？同時？太瘋狂了。
+# why s
+N So what was the worst part? | 那最慘的是什麼？ | -
+N And what kept you working so late? | 那怎麼會工作到那麼晚？ | -
+E What was the hardest part? | 最辛苦的是什麼？
+W fix 客人一直改，所以你做到半夜
+A fix | The clients kept changing things, so I worked until midnight. | 客人一直改，所以我做到半夜。 | changing/midnight
+R fix | Ah, "just one more little change," right? | 啊，「再改一點點就好」，對吧？
+# now s
+N And are you done now, or is there more? | 那現在做完了嗎？還是還有？ | -
+N So is it all over now? | 那現在都結束了嗎？ | -
+E Is it finished now? | 現在結束了嗎？
+W done 昨天終於全部做完了
+A done | I finally finished everything yesterday. | 我昨天終於全部做完了。 | finished/finally/yesterday
+R done | Then we're celebrating. This one's on me. | 那要慶祝一下，這杯我請。
+# relax
+N So what do you do when you're stressed out? | 那你壓力大的時候都怎麼辦？ | -
+N How do you relax after a month like that? | 忙了那樣一個月，你都怎麼放鬆？ | -
+E How do you relax? | 你都怎麼放鬆？
+W shower 沖個熱水澡，每次都有用
+W run 去跑個步，真的會好很多
+A shower | A hot shower always helps. | 沖個熱水澡，每次都有用。 | shower/bath
+A run | Going for a run really helps. | 去跑個步，真的會好很多。 | a run/running/a walk
+R shower | True. It's always the simple things. | 真的，有用的都是簡單的事。
+R run | You run? For fun? I only run for the bus. | 你跑步？跑好玩的？我只有趕公車才會跑。
+# back
+C 換你問他：他的工作怎麼樣。
+A back | So how's work going? | 那你的工作怎麼樣？ | how's work/work going/your work/your job/how's work/about you
+I We've got a new boss, so it's meetings all day long. | 我們換了新老闆，所以整天都在開會。 | 換老闆，整天開會
+I I start at six now, so I'm up at five every day. | 我現在六點上班，所以每天五點起床。 | 六點上班，五點起床
+I Big news, actually. I'm moving to the Boston office next year. | 有個大消息，我明年要調去波士頓的辦公室。 | 明年調去波士頓
+Q 他的工作怎麼了？
+# quit ! >why <back
+N If it's that bad, why don't you just quit? | 那麼慘的話，怎麼不乾脆辭職？ | -
+E Do you want to quit? | 你想辭職嗎？
+W like 不想，雖然累，可是你很喜歡這份工作
+W think 說你最近也在想這件事
+A like | It's hard, but I love what I do. | 雖然累，可是我很喜歡我做的事。 | i love/i like/^no
+A think | I've been thinking about it. | 我最近一直在想這件事。 | thinking about/^maybe
+R like | Then you're lucky. Most people can't say that. | 那你很幸運，大部分的人都說不出這種話。
+R think | Well, no rush. Sleep first, then decide. | 嗯，別急，先睡飽再決定。
+# sea ! >now
+N I'm dying to see the ocean. Want to go together next month? | 我超想看海的，下個月要一起去嗎？ | -
+E Want to go to the beach together next month? | 下個月要一起去海邊嗎？
+W yes 好啊，你要請三天假
+W ask 問他想什麼時候去
+A yes | I'd love to. I'm taking three days off. | 好啊，我要請三天假。 | love to/^sure/^yes/^yeah/three days/sounds good
+A ask | When are you thinking? | 你想什麼時候去？ | when/what day
+R yes | Three days? Right, I'm taking three as well. | 三天？好，那我也要請三天。
+R ask | Maybe on a weekday. Fewer people. | 平日吧，人比較少。
+Z Right, one more and then we're going home. | 好，再一杯就回家。
+
+[地雷]
+! I'm so stressed out. | 說自己壓力很大，用 stressed。stressful 是在講那件事讓人有壓力，像 My job is stressful。
+! No matter how busy I am, I call my mom. | no matter 已經有「不管」的意思了，後面那一句前面不要再加 but。
+
+[字]
+matter=要緊（no matter＝不管）
+work=工作; late=晚; every=每一個; night=晚上; start=（start over＝重做）、開始; times=次; myself=我自己; cancel=取消; trip=旅行; skip=跳過、不看; lunch=午餐; lot=（a lot＝很多、常常）; never=從來沒有; enough=夠; sleep=睡覺; still=還; tired=累; early=早; leave=離開; always=一直; traffic=塞車、車流; busy=忙; call=打電話; mom=媽媽; sundays=星期天; time=時間; keeps=一直; texting=傳訊息; talking=聊天; friends=朋友; helps=有幫助; hot=熱的; shower=淋浴; playing=玩、彈; cat=貓; going=去; run=跑; getting=（getting fresh air＝透透氣）; fresh=新鮮的; air=空氣; looking=看; ocean=海; stranger=（Hey, stranger＝稀客啊）; haven't=沒有; seen=看到; look=看起來; use=（could use＝很需要）; break=休息; boss=老闆; driving=（driving me mad＝快把我逼瘋）; mad=（driving me mad＝快把我逼瘋）; hang=（Hang in there＝撐著點）; put=（Put that away＝收起來）; away=（Put that away＝收起來）; one's=（This one's on me＝這杯我請）; kept=一直、（kept you busy＝讓你忙）; part=（the worst part＝最慘的部分）; working=工作; rest=休息; plans=計畫; proper=好好的、像樣的; month=月; same=（at the same time＝同時）; changing=改; things=東西; worked=工作了; midnight=半夜十二點; finally=終於; finished=做完了; yesterday=昨天; today=今天; slept=睡了; noon=中午; next=下一個; taking=（taking three days off＝請三天假）; days=天; beach=海邊; happened=發生; once=（at once＝同時）; hard=辛苦、難; ah=啊; little=小小的; change=修改; done=做完了; more=更多; celebrating=慶祝; relax=放鬆; true=真的; simple=簡單的; fun=好玩; only=只; bus=公車; got=拿到; new=新的; day=天; long=（all day long＝整天）; big=大; news=消息; actually=其實; moving=調去、搬去; boston=波士頓; office=辦公室; year=年; bad=不好; quit=辭職; lucky=幸運; most=大部分的; people=人; rush=（no rush＝別急）; first=先; decide=決定; love=很喜歡; thinking=在想、考慮; together=一起; maybe=也許; weekday=平日; home=家
+explain=解釋; ages=（in ages＝好久）; absolutely=完全、超級; wrecked=累壞了（英國、愛爾蘭的說法）; worst=最慘的; earned=（You've earned it＝你應得的）; projects=案子; clients=客戶; helped=有幫助（過去）; madness=太瘋狂了; stressed=壓力大; meetings=會議; dying=（dying to＝超想…）; fewer=比較少的
+hardest=最辛苦的

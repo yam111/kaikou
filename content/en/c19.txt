@@ -1,0 +1,131 @@
+@no 319
+@title 租的車出問題
+@sign Car Rental
+@goal 打電話給租車公司，講清楚車怎麼了、停在哪、人有沒有事，再問錢怎麼算、多久會到
+@npc 客服，租車公司的道路救援電話客服，三十幾歲女生，很冷靜，先確認人有沒有事
+@voice ca-f
+@scene 你開租來的車出去玩，輪胎破了，把車停在超市的停車場，打電話給租車公司
+@persona 你是租車公司道路救援的電話客服，三十四歲，每天接很多車子出問題的電話，講話冷靜又親切。會先問人有沒有受傷、車停在哪裡，再問什麼時候要還車，然後派人過去。輪胎的錢誰付，要看客人加買了什麼方案，你會老實說。
+
+[骨架]
+= The car 〇〇. | 講車子怎麼了 | the car/my car
+S The car <won't start>. | 車子發不動。 | 早上要出門，轉了鑰匙車子都沒反應。 | T2650012
+S The car <won't move>. | 車子動不了。 | 輪子卡在沙子裡，怎麼踩油門都沒用。 | T12744467
+S The car <broke down>. | 車子拋錨了。 | 開到一半突然停了，你打電話求救。 | T46829
+S The car <is making a weird noise>. | 車子有怪聲音。 | 開快一點就一直叩叩叩，你有點怕。 | ~T7538475
+S The car <is out of gas>. | 車子沒油了。 | 開到山上，油表的燈早就亮了。 | ~T63741
+S The car <has a dent>. | 車子凹了一塊。 | 取車的時候，你發現車門本來就有傷。 | T10221445
+= I'm parked 〇〇. | 說你把車停在哪裡 | parked
+S I'm parked <on the side of the road>. | 我停在路邊。 | 路上車子出問題，你先靠邊停。 | ~T2547139
+S I'm parked <at a gas station>. | 我停在加油站。 | 租車公司問你車在哪裡。 | ~T2547139
+S I'm parked <somewhere safe>. | 我停在安全的地方。 | 對方擔心你還在大馬路上。 | ~T2547139
+S I'm parked <behind the hotel>. | 我停在飯店後面。 | 櫃台問你車停在哪裡。 | ~T2546531
+S I'm parked <near the highway exit>. | 我停在高速公路出口附近。 | 拖車的人打電話來問位置。 | ~T2547139
+S I'm parked <right outside>. | 我就停在外面。 | 朋友問你車停得遠不遠。 | ~T5670107
+= Is 〇〇 covered? | 問保險有沒有包含這個 | covered
+S Is <a flat tire> covered? | 輪胎破了，保險有包含嗎？ | 取車的時候，你先問清楚。 | ~T2495085
+S Is <towing> covered? | 拖車，保險有包含嗎？ | 對方說要派拖車，你怕很貴。 | ~T2495085
+S Is <the windshield> covered? | 擋風玻璃，保險有包含嗎？ | 路上飛來一顆小石頭，玻璃裂了。 | ~T2495085
+S Is <a small scratch> covered? | 一點小刮傷，保險有包含嗎？ | 停車的時候擦到牆壁。 | ~T2495085
+S Is <a lost key> covered? | 鑰匙掉了，保險有包含嗎？ | 你到處找都找不到車鑰匙。 | ~T2495085
+S Is <an additional driver> covered? | 多一個人開車，保險有包含嗎？ | 你和朋友想輪流開。 | ~T2495085
+
+[聽]
+L Are you in a safe spot? | 您在安全的地方嗎？ | safe spot | -
+L Did you get the roadside plan? | 您有加買道路救援嗎？ | roadside plan | -
+L We'll send a tow truck. | 我們會派拖車過去。 | tow truck | -
+L Is there a spare in the trunk? | 後車廂有備胎嗎？ | spare | ~T11943866
+L It'll be about forty-five minutes. | 大概要四十五分鐘。 | forty-five | -
+L Tires aren't covered. | 輪胎不包含在裡面。 | aren't covered | -
+L They'll call you when they're close. | 他們快到的時候會打給您。 | call you | -
+
+[講清楚]
+O 你昨天在機場租了車，今天有一個輪胎破了。你把車停在超市，很安全，沒有人受傷。下午五點以前要還車，可是會來不及。打給租車公司，把這些講清楚。
+N Roadside assistance. What can I do for you? | 道路救援，您好，有什麼可以幫您的？ | -
+P I rented a car at the airport yesterday. | 我昨天在機場租了車。 | 昨天在機場租的車 | airport/yesterday/rented | ~T1840562
+? Where did you pick up the car? | 您在哪裡拿車的？
+P But now the car has a flat tire. | 可是現在有一個輪胎破了。 | 一個輪胎破了 | flat/tire | ~T34958
+? So what's wrong with it? | 那車子怎麼了？
+P I'm parked at a supermarket, so I'm safe. | 我停在超市，很安全。 | 停在超市，很安全 | supermarket/parked/safe | ~T2547139
+? Where are you right now? | 您現在在哪裡？
+P Nobody's hurt. | 沒有人受傷。 | 沒有人受傷 | hurt | ~T4397589
+? Is everyone okay? | 大家都沒事嗎？
+P I have to return it by five, but I won't make it. | 我五點以前要還車，可是會來不及。 | 五點要還，會來不及 | five/5/return/make it | ~T6583809
+? When do you need to bring it back? | 您什麼時候要還車？
+Z Okay, don't worry. We'll take care of it. | 好，別擔心，我們會處理。
+
+[上場]
+O 你打電話給租車公司。昨天在機場租的車，有一個輪胎破了。車停在超市，很安全，沒有人受傷。下午五點以前要還車，會來不及。
+# what
+N Roadside assistance. What can I do for you? | 道路救援，您好，有什麼可以幫您的？ | -
+N Thanks for calling. What's wrong with the car? | 謝謝您來電，車子怎麼了？ | -
+E What happened to the car? | 車子怎麼了？
+W flat 有一個輪胎破了
+A flat | The car has a flat tire. | 車子有一個輪胎破了。 | flat/tire
+R flat | Okay. We can help with that. | 好的，這個我們可以處理。
+# where s
+N Where's the car right now? | 車子現在在哪裡？ | -
+N Are you in a safe spot? | 您在安全的地方嗎？ | -
+E Where are you parked? | 您停在哪裡？
+W lot 停在超市，很安全
+A lot | I'm parked at a supermarket, so I'm safe. | 我停在超市，很安全。 | supermarket/parked/safe
+R lot | Good. Just stay there. | 很好，待在那裡就好。
+# hurt s
+N And is everyone okay? | 那大家都沒事嗎？ | -
+N Is anybody hurt? | 有人受傷嗎？ | -
+E Are you hurt? | 您有受傷嗎？
+W none 沒有人受傷
+A none | Nobody's hurt. | 沒有人受傷。 | hurt/fine/okay
+R none | Oh, good. I'm glad to hear that. | 喔，太好了，那我就放心了。
+# back s
+N When do you need to return the car? | 您什麼時候要還車？ | -
+N Were you going to return it today? | 您今天要還車嗎？ | -
+E What time do you need to return it? | 您幾點要還車？
+W five 五點以前要還，可是來不及
+A five | I have to return it by five, but I won't make it. | 我五點以前要還車，可是會來不及。 | five/5/make it
+R five | That's okay. I'll let the airport know. | 沒關係，我會跟機場那邊說。
+# cover
+C 輪胎破了，你怕要付很多錢。問她保險有沒有包含。
+A cover | Is a flat tire covered? | 輪胎破了，保險有包含嗎？ | covered/cover/pay/insurance
+I Yes, you bought the roadside plan, so it's free. | 有，您有買道路救援，所以免費。 | 有買道路救援，免費
+I The help is free, but you pay for the tire. | 來幫您換是免費的，不過輪胎的錢您要付。 | 換免費，輪胎要付錢
+I No, sorry. You can pay when you return the car. | 沒有，抱歉，您可以還車的時候付。 | 沒有包含，還車時付
+Q 輪胎的錢怎麼算？
+# long
+C 問她人大概多久會到。
+A long | How long will it take? | 要多久？ | how long/when/what time
+I Someone will be there in thirty minutes. | 三十分鐘就會有人到。 | 三十分鐘
+I There's a lot of traffic, so about an hour. | 路上塞車，所以大概一個小時。 | 塞車，大概一個小時
+I We'll bring you another car around four. | 我們四點左右會開另一台車過去給您。 | 四點左右，開另一台車來
+Q 什麼時候會有人來？
+# spare ! >where <long
+N Is there a spare in the trunk? | 後車廂有備胎嗎？ | -
+E Do you have an extra tire? | 有多的輪胎嗎？
+W have 有備胎，可是你不會換
+W where 你不確定，問她要看哪裡
+A where | I'm not sure. Where should I look? | 我不確定，我要看哪裡？ | not sure/where/know
+A have | Yes, but I can't change it myself. | 有，可是我自己不會換。 | change/^yes/^yeah/can't
+R where | Usually under the trunk floor. We'll check it for you. | 通常在後車廂底板下面，我們會幫您看。
+R have | That's fine. We'll do it for you. | 沒關係，我們會幫您換。
+# photo ! >what
+N Can you send me a picture of the tire? | 您可以傳一張輪胎的照片給我嗎？ | -
+E Can you take a picture of the tire? | 您可以拍一張輪胎的照片嗎？
+W ok 可以，現在就傳
+W where 問她要傳到哪裡
+A where | Where should I send it? | 我要傳到哪裡？ | where
+A ok | Sure, I'll send it right now. | 好，我現在就傳。 | ^sure/^yes/^okay/^yeah/right now
+R where | I'll text you a link. Just open it. | 我傳簡訊給您，打開裡面的連結就好。
+R ok | Thank you. That helps a lot. | 謝謝您，這樣幫了大忙。
+Z Okay, stay safe. Help is on the way. | 好，請注意安全，救援的人已經在路上了。
+
+[地雷]
+! I'm parked on the side of the road. | 自己把車停在路邊，講 I'm parked 就好。I got pulled over 是「被警察攔下來」，意思差很多。
+! Is a flat tire covered? | 在美國租車，輪胎有沒有包含，要看你加買了哪一種方案，取車的時候先問。台灣駕照能不能用，每一州規定不一樣，出發前先查。
+
+[字]
+car rental=租車
+car=車子; start=發動; move=動; broke=（broke down＝拋錨）; making=發出; weird=奇怪的; noise=聲音; gas=（out of gas＝沒油）; side=（side of the road＝路邊）; road=路; station=（gas station＝加油站）; somewhere=某個地方; safe=安全; behind=在…後面; hotel=飯店; highway=高速公路; exit=出口; outside=外面; flat=沒氣的; truck=（tow truck＝拖車）; small=小的; scratch=刮傷; lost=弄丟的; key=鑰匙; driver=開車的人; spot=地方; plan=方案; send=派、傳; trunk=後車廂; forty-five=四十五; minutes=分鐘; they'll=他們會; call=打電話給; close=快到了、近; wrong=有問題; everyone=大家; bring=拿回、帶; worry=擔心; care=（take care of＝處理）; airport=機場; yesterday=昨天; nobody's=沒有人（受傷）; hurt=受傷; return=還（車）; calling=打電話來; happened=發生; help=幫忙; stay=待在; anybody=任何人; glad=很高興; hear=聽到; today=今天; time=時間; let=（let＋人＋know＝跟他說）; bought=買了; free=免費; pay=付錢; thirty=三十; lot=（a lot＝很多）; traffic=車流; hour=小時; another=另外一台; around=大約; extra=多出來的; usually=通常; under=在…下面; floor=底板; check=看一下; fine=沒關係; look=看、找; change=換; myself=自己; picture=照片; text=傳訊息給; link=連結; open=打開; helps=幫上忙; way=路（on the way＝在路上）
+dent=凹痕; parked=停著車; tire=輪胎; covered=（保險）有包含; tow=拖（車）; windshield=擋風玻璃; roadside=路邊（救援）的; spare=備胎; tires=輪胎; assistance=援助、救援; rented=租了; supermarket=超市
+pick=（pick up＝去拿）
+pick up=去拿; towing=拖車
+additional=另外加的; additional driver=另外加的駕駛人

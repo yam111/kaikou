@@ -1,0 +1,119 @@
+@no 327
+@title 災害時問情況
+@sign Shelter
+@goal 飯店停電回不去，到了避難所：講清楚你們幾個人、需要什麼，問到最新消息，也能幫旁邊的人一把
+@npc 志工，學校體育館的避難所，五十幾歲女生，很親切，講話很快
+@voice ca-f
+@scene 學校體育館改成的避難所，飯店停電，你們四個人今天晚上要在這裡過夜
+@persona 你是在學校體育館避難所幫忙的志工，五十五歲，親切、動作快。會問對方幾個人、有沒有人受傷、需要什麼，也會請會講中文的人幫忙。只講毯子、水、吃的、火車這些實際的事，不描述災情。對方聽不懂就換短一點的講法。
+
+[骨架]
+= Do you know 〇〇? | 問現在的情況、哪裡有什麼 | do you know
+S Do you know <when the trains will be running again>? | 你知道火車什麼時候會再開嗎？ | 車站的鐵門拉下來了，你問避難所的人。 | ~T4538732
+S Do you know <where we can get water>? | 你知道哪裡可以拿到水嗎？ | 商店賣光了，你看到有人抱著一箱走過去。 | ~T4012425
+S Do you know <how long we can stay here>? | 你知道我們可以在這裡待多久嗎？ | 你們要先決定明天晚上睡哪裡。 | ~T4013145
+S Do you know <if the airport's open>? | 你知道機場有沒有開嗎？ | 本來明天中午要飛回台灣，網站打不開。 | ~T6142186
+S Do you know <who I should ask>? | 你知道我該問誰嗎？ | 門口貼了一堆紙，你找不到負責的人。 | ~T15845
+S Do you know <what's going on>? | 你知道發生什麼事了嗎？ | 大家突然都站起來往門口走。 | T3396804
+= There's someone who 〇〇. | 跟工作人員說，有人怎麼了、需要什麼 | there's someone who
+S There's someone who <needs a wheelchair>. | 有人需要輪椅。 | 門口的奶奶站不住，要走到裡面還很遠。 | ~T6223593
+S There's someone who <can't find his medicine>. | 有人找不到他的藥。 | 旁邊的伯伯每天都要吃，一直翻袋子。 | ~T9053949
+S There's someone who <doesn't speak English>. | 有人不會講英文。 | 櫃台前的老爺爺一直搖頭，聽不懂志工說的話。 | ~T9053949
+S There's someone who <needs baby formula>. | 有人需要寶寶的奶粉。 | 一個媽媽抱著孩子，孩子一直哭。 | ~T6223593
+S There's someone who's <looking for her son>. | 有人在找她的兒子。 | 一個媽媽急得到處問，志工還不知道。 | ~T9053949
+S There's someone who <wants to talk to you>. | 有人想跟你說話。 | 志工背對著門，後面有一個人等很久了。 | T9053949
+= Do you want me to 〇〇? | 主動說要幫對方做什麼 | do you want me to
+S Do you want me to <carry that>? | 那個要我幫你拿嗎？ | 前面的奶奶提著一個大袋子，樓梯還有一半。 | ~T12128413
+S Do you want me to <get someone>? | 要我幫你叫人來嗎？ | 旁邊的太太臉色不太好，一直坐在地上。 | ~T2012609
+S Do you want me to <get you some water>? | 要我去幫你拿點水嗎？ | 伯伯走不動，發水的地方在另一頭。 | ~T8376868
+S Do you want me to <talk to her in Chinese>? | 要我用中文跟她說嗎？ | 志工比手畫腳，對方還是搖頭，聽起來是台灣人。 | ~T3181740
+S Do you want me to <wait here>? | 要我在這裡等嗎？ | 志工要去問事情，叫你先不要跟過去。 | T2012905
+S Do you want me to <go with you>? | 要我陪你去嗎？ | 有個女生不敢一個人去外面的廁所。 | T605382
+
+[聽]
+L Write your names on this list, please. | 請把名字寫在這張名單上。 | this list | -
+L It's one blanket per person. | 毯子一個人一條。 | per person | -
+L The trains aren't running today. | 今天火車沒有開。 | aren't running | -
+L We hand out water at eight in the morning. | 水早上八點發。 | hand out | -
+L You can charge your phone for thirty minutes. | 手機可以充三十分鐘。 | charge your phone | -
+L Please use the bathrooms outside. | 請用外面的廁所。 | outside | -
+L We'll put any news on the board by the door. | 有消息會貼在門口的公告板上。 | on the board | -
+
+[講清楚]
+O 飯店停電，房間回不去，你們四個人來到學校體育館的避難所。其中一個人腳受傷，走不動。體育館很冷，你們需要毯子和水。手機也快沒電了，看到有人在充電。把這些講給志工聽。
+N Hi, come on in. How can I help you folks? | 你們好，快進來。有什麼需要幫忙的？ | -
+P There are four of us. We're staying at the hotel by the station. | 我們有四個人，住在車站旁邊的飯店。 | 四個人，住車站旁的飯店 | four of us/four people/by the station/staying at | ~T3519566
+? How many of you are there, and where are you staying? | 你們有幾個人、住在哪裡？
+P The power's out at the hotel, so we can't go back. | 飯店停電，所以我們回不去。 | 飯店停電，回不去 | power/can't go back | ~T441350
+? What's going on at the hotel? | 飯店那邊怎麼了？
+P One of us hurt her foot, and she can't walk. | 我們有一個人腳受傷，走不動。 | 有人腳受傷，走不動 | foot/hurt/can't walk | ~T12729375
+? Is everyone okay? | 大家都還好嗎？
+P We need some blankets and water. | 我們需要幾條毯子和一些水。 | 需要毯子和水 | blanket/water | ~T10598470
+? What do you need right now? | 你們現在需要什麼？
+P Do you know where I can charge my phone? | 你知道我可以在哪裡充手機嗎？ | 哪裡可以給手機充電 | charge/phone | ~T10700604
+? Anything else I can help with? | 還有什麼我可以幫忙的嗎？
+Z Sure. You can charge it on that table over there. | 有啊，在那邊那張桌子可以充。
+
+[上場]
+O 飯店停電回不去，你們四個人走到學校體育館的避難所。其中一個人腳受傷，走不動。晚上很冷，你們什麼都沒帶。門口的志工過來問你。
+# count s
+N Hi, come on in. How many of you are there? | 你們好，快進來。你們有幾個人？ | -
+N Hello there. How many people are in your group? | 你們好，你們一共幾個人？ | -
+E How many people? | 幾個人？
+W four 四個人，住車站旁邊的飯店
+A four | There are four of us. We're from the hotel by the station. | 我們有四個人，從車站旁邊的飯店來的。 | four of us/four people/hotel
+R four | Four of you, okay. Write your names here, please. | 四個人，好，請在這裡寫名字。
+# hurt s
+N Is anyone hurt? | 有人受傷嗎？ | -
+N Is everyone okay? Anyone hurt? | 大家都還好嗎？有人受傷嗎？ | -
+E Anyone hurt? | 有人受傷嗎？
+W leg 有一個人腳受傷，走不動
+A leg | One of us hurt her foot, and she can't walk. | 我們有一個人腳受傷，走不動。 | foot/hurt her/can't walk
+R leg | Okay, I'll send a nurse over right away. | 好，我馬上請護理師過來。
+# need s
+N What do you need right now? | 你們現在需要什麼？ | -
+N Do you folks need anything? | 你們有需要什麼嗎？ | -
+E What can I get you? | 我可以拿什麼給你們？
+W blanket 需要毯子和水
+A blanket | We need some blankets and water. | 我們需要幾條毯子和一些水。 | blanket/water
+R blanket | You got it. I'll bring enough for four. | 沒問題，我拿四個人的份來。
+# news
+C 問她，火車什麼時候會開。
+A ask | Do you know when the trains will be running again? | 你知道火車什麼時候會再開嗎？ | train/be running
+I Not today. We'll have more news tomorrow morning. | 今天不會開，明天早上會有新消息。 | 今天不開，明天早上有消息
+I They should be running by noon. | 中午以前應該就會開了。 | 中午以前會開
+I Nobody knows yet. Keep an eye on the board. | 還沒有人知道，請留意公告板。 | 還不知道，看公告板
+Q 火車什麼時候會開？
+# help
+N There's a lady over there who only speaks Chinese. | 那邊有一位只會講中文的太太。 | -
+N That lady only speaks Chinese, and I can't help her. | 那位太太只會講中文，我幫不上忙。 | -
+E She only speaks Chinese. | 她只會講中文。
+W talk 主動說要幫忙翻譯
+A talk | Do you want me to translate? | 要我幫忙翻譯嗎？ | translate/chinese/talk to her/help
+R talk | Oh, would you? That would be a huge help. | 喔，可以嗎？那真是幫了大忙。
+# radio ! >count <help
+C 剛才的廣播講太快，你沒聽懂。問她廣播說了什麼。
+A ask | Do you know what they just said? | 你知道他們剛才說什麼嗎？ | what they/just said/announcement/did they say
+R ask | They said dinner's at six. | 他們說六點吃晚餐。
+R ask | They said it'll get cold tonight, so keep your coat on. | 他們說今晚會變冷，外套別脫喔。
+# boy ! >count
+N Have you seen a little boy in a red hat? | 你有看到一個戴紅帽子的小男生嗎？ | -
+E We're looking for a boy in a red hat. | 我們在找一個戴紅帽子的男生。
+W no 沒有看到，說要幫忙找
+W yes 剛才在門口附近看到
+A no | No, but do you want me to help you look? | 沒有，要不要我幫你找？ | ^no/help you/haven't/didn't see
+A yes | Yeah, he was by the door a minute ago. | 有，他剛才在門口旁邊。 | door/^yes/^yeah/minute ago/entrance
+R no | Yes, please. I'll go check upstairs. | 好，麻煩你，我去樓上看看。
+R yes | By the door? Oh, thank goodness. Thank you. | 在門口？喔，太好了，謝謝你。
+Z If you need anything, just come and find me. | 需要什麼，過來找我就好。
+Z Try to get some sleep tonight, okay? | 今天晚上盡量睡一下，好嗎？
+
+[地雷]
+! There are four of us. | 「我們四個人」說 There are four of us。照中文直接翻成 We are four，聽起來不自然。
+! Do you want me to translate? | 要記得講 me。少了 me，Do you want to translate? 會變成「你想翻譯嗎？」，意思反過來。
+
+[字]
+water=水
+trains=火車; running=（車）行駛; stay=待; open=開著的; ask=問; going=（what's going on＝發生什麼事）; needs=需要; wheelchair=輪椅; find=找; medicine=藥; speak=說話; english=英文; baby=小孩、寶寶; fell=跌倒了; outside=外面; wants=想要; talk=講話; carry=拿、提; call=叫; chinese=中文; wait=等; write=寫; names=名字; list=名單; blanket=毯子; per=每一; person=人; today=今天; hand=（hand out＝發）; morning=早上; charge=充電; phone=手機; thirty=三十; minutes=分鐘; use=用; put=貼、放; news=消息; door=門; help=幫忙; folks=各位（親切的稱呼）; staying=住、待; hotel=飯店; everyone=大家; else=別的; table=桌子; station=車站; hurt=弄傷、受傷; foot=腳; walk=走路; people=人; nurse=護理師; send=傳、寄; away=（right away＝馬上）; got=（you got it＝沒問題）; bring=拿來; enough=夠; more=更多; tomorrow=明天; noon=中午; nobody=沒有人; yet=還（沒）; keep=（keep an eye on＝留意）; eye=眼睛; only=只; speaks=會講; huge=超大; said=說了; dinner's=晚餐…了; cold=冷; tonight=今晚; grab=拿; extra=多的; seen=看到; little=小的; boy=男生; red=紅色的; hat=帽子; looking=（looking for＝在找）; check=看看; upstairs=樓上; look=找; minute=分鐘; ago=…前; try=試著; sleep=睡覺
+what's going on=發生什麼事; hand out=發（東西）; you got it=沒問題; keep an eye on=留意; looking for=在找; help you look=幫你找; airport's=機場（現在…）; formula=嬰兒奶粉; baby formula=嬰兒奶粉; bathrooms=廁所; board=公告板; power's=電（現在…）; the power's out=停電了; the power's out there=那邊停電了; blankets=毯子; knows=知道; lady=太太、女士; translate=翻譯; thank=謝; thank goodness=太好了、謝天謝地; goodness=（thank goodness＝太好了）; four of us=我們四個人; four of you=你們四個人; one of us=我們其中一個人; come on in=快進來; go back=回去; how long=多久; by noon=中午以前; right away=馬上; a huge help=幫了大忙; per person=每個人; by the station=車站旁邊; by the door=門口旁邊; what's it like=情況怎麼樣; there's someone=有人; anything else=還有別的; get cold=變冷; at six=六點
+son=兒子; group=一群人; coat=外套、大衣

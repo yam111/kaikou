@@ -1,0 +1,124 @@
+@no 333
+@title 為什麼喜歡這首歌
+@sign Record Cafe
+@goal 講得出為什麼喜歡一首歌：怎麼認識它、會想起什麼、什麼時候會聽，也聽對方講她喜歡的歌
+@npc 店裡的常客，唱片咖啡店，六十幾歲女生，英國人，每個週末來，喜歡聽別人選的歌
+@voice uk-f
+@scene 週末下午的唱片咖啡店，桌上的唱機放著你選的唱片，插著兩副耳機，窗外有火車經過，常客戴上另一副跟你一起聽
+@persona 你是唱片咖啡店的常客，六十二歲，英國人，每個週末都來，喜歡聽別人選的歌，講話溫柔、有點幽默。對方選了一張唱片，你戴上另一副耳機一起聽，聽完想知道他為什麼喜歡這首歌。會問怎麼認識這首歌、歌詞在唱什麼、什麼時候最常聽，也會講自己喜歡的歌。不講真的歌名和歌手名字。對方聽不懂就換短一點的講法。
+
+[骨架]
+= It reminds me of 〇〇. | 一聽就讓你想起什麼 | reminds me of
+S It reminds me of <high school>. | 會讓我想起高中。 | 那年運動會每天放，現在前奏一下你就笑了。 | ~T10745003
+S It reminds me of <my grandma's house>. | 會讓我想起奶奶家。 | 外面在下雨，打在屋頂上叮叮咚咚。 | ~T14033482
+S It reminds me of <a trip to the beach>. | 會讓我想起一次去海邊玩的事。 | 那次開車去海邊，一路上都在重複播這首。 | ~T3018534
+S It reminds me of <my first job>. | 會讓我想起第一份工作。 | 你在超市打工，店裡一天到晚放這首。 | ~T14033482
+S It reminds me of <home>. | 會讓我想起家。 | 國外的餐廳突然放了一首台灣老歌。 | ~T3573731
+S It reminds me of <an old friend>. | 會讓我想起一個老朋友。 | 歌手笑的聲音，跟你國中同學一模一樣。 | ~T3820707
+= I love the way 〇〇. | 說你最喜歡它哪裡 | I love the way/I like the way
+S I love the way <it starts>. | 我超愛它的開頭。 | 只有一把吉他，彈三個音你就起雞皮疙瘩。 | ~T3382761
+S I love the way <his voice sounds>. | 我超愛他的聲音。 | 有點沙啞，很像剛睡醒在跟你講話。 | ~T3382761
+S I love the way <it makes me feel>. | 我超愛它給我的感覺。 | 不管多累，聽完這首你就想出門走走。 | ~T3382761
+S I love the way <they sing together>. | 我超愛他們一起唱的感覺。 | 兩個人，一個高一個低，疊在一起好好聽。 | ~T2518432
+S I love the way <it slows down at the end>. | 我超愛它最後慢下來的地方。 | 前面一直很快，最後十秒像車子慢慢停好。 | ~T3382761
+S I love the way <you play the piano>. | 我超愛聽你彈鋼琴。 | 朋友在餐廳隨手彈了一首，全部的人都安靜下來。 | ~T2518432
+= I listen to it when 〇〇. | 講什麼時候會聽 | listen to it when
+S I listen to it when <I'm cooking>. | 我煮菜的時候會聽。 | 廚房裡放著一台小喇叭，切菜都跟著節奏。 | ~T13240017
+S I listen to it when <I'm on the bus>. | 我坐公車的時候會聽。 | 每天四十分鐘，戴上耳機就到了。 | ~T13240017
+S I listen to it when <I'm feeling down>. | 我心情不好的時候會聽。 | 被主管罵了一頓，你走出公司先按播放。 | ~T2377647
+S I listen to it when <I miss my family>. | 我想家人的時候會聽。 | 你一個人住在國外，這首是台語老歌。 | ~T2377647
+S I listen to it when <I need to focus>. | 我需要專心的時候會聽。 | 沒有人唱的那種音樂，你念書最有用。 | ~T2377647
+S I listen to it when <I can't get out of bed>. | 我爬不起來的時候會聽。 | 冬天早上棉被太溫暖，你把鬧鐘換成搖滾樂。 | ~T2377647
+
+[聽]
+L What a lovely song. | 這首歌真好聽。 | lovely song | -
+L How did you come across it? | 你是怎麼知道這首歌的？ | come across | -
+L Your friend has good taste. | 你朋友品味很好。 | good taste | -
+L What's it about? | 它在唱什麼？ | about | -
+L It's not really my thing. | 這不太是我的菜。 | my thing | -
+L Go on, sing a bit for me. | 來嘛，唱一點給我聽。 | sing a bit | -
+L Shall we play it again? | 我們再放一次好嗎？ | play it again | -
+
+[講清楚]
+O 週末下午，你在唱片咖啡店，桌上放著你選的唱片。這首歌是學生時朋友放給你聽的，一開始聽不懂歌詞，只喜歡它的聲音，後來查了歌詞就更喜歡了。搬到新城市的時候每天都聽，現在一聽就會想起那個時候。常客跟你一起聽完，問你為什麼喜歡。
+N What a lovely song. Why did you pick this one? | 真好聽，你為什麼選這首？ | -
+P A friend played it for me when I was a student. | 學生的時候，一個朋友放給我聽的。 | 學生時朋友放給我聽 | friend/played it/student | -
+? How did you come across this song? | 你是怎麼知道這首歌的？
+P I didn't understand the words, but I loved the way it sounded. | 我聽不懂歌詞，可是很喜歡它的聲音。 | 一開始只喜歡聲音 | the words/sounded | ~T4546631
+? Did you like it right away? | 你一聽就喜歡嗎？
+P Then I looked up the lyrics, and I loved it even more. | 後來我查了歌詞，就更喜歡了。 | 查了歌詞更喜歡 | lyrics/looked up/even more | ~T6012674
+? Do you know what they're singing about? | 你知道他們在唱什麼嗎？
+P When I moved to a new city, I listened to it every day. | 我搬到新城市的時候，每天都聽。 | 搬到新城市時每天聽 | moved/new city/every day | ~T7446471
+? When did you listen to it the most? | 你什麼時候聽得最多？
+P Now it always reminds me of that time. | 現在一聽，都會讓我想起那個時候。 | 一聽就想起那個時候 | reminds/that time | ~T3018534
+? How does it make you feel now? | 現在聽，是什麼感覺？
+Z What a nice story. Let's play it again from the start. | 這故事真好，我們從頭再放一次吧。
+
+[上場]
+O 週末下午，你在唱片咖啡店。桌上的唱機放著你選的唱片，插著兩副耳機，窗外有火車經過。這首歌是學生時朋友放給你聽的，搬到新城市的時候你每天都聽。店裡的常客戴上另一副耳機，跟你一起聽。
+# why
+N What a lovely song. Why do you like it? | 真好聽，你為什麼喜歡這首歌？ | -
+N I've never heard this one. What do you love about it? | 這首我沒聽過，你喜歡它什麼？ | -
+E Why do you like this song? | 你為什麼喜歡這首歌？
+W mem 會讓你想起學生時代
+W voice 很喜歡她的唱法
+A mem | It reminds me of my school days. | 會讓我想起學生時代。 | reminds/school
+A voice | I love the way she sings. | 我超愛她的唱法。 | sings/voice/singing
+R mem | Ah, school days. A song can really take you back. | 啊，學生時代。一首歌真的會把人帶回去。
+R voice | Yes, her voice is so warm. | 對啊，她的聲音好溫暖。
+# since s
+N How did you come across this song? | 你是怎麼知道這首歌的？ | -
+N Did someone play it for you? | 是有人放給你聽的嗎？ | -
+E Where did you first hear it? | 你第一次是在哪裡聽到的？
+W fr 學生的時候，朋友放給你聽的
+A fr | A friend played it for me when I was a student. | 學生的時候，一個朋友放給我聽的。 | friend/played it
+R fr | Well, your friend has good taste. | 嗯，你朋友品味很好。
+# words s
+N Do you know what the words mean? | 歌詞的意思，你知道嗎？ | -
+N And what's it about? | 那它在唱什麼？ | -
+E What is she singing about? | 她在唱什麼？
+W look 後來查了歌詞，是在唱跟老朋友再見面
+A look | I looked up the lyrics. It's about seeing an old friend again. | 我查過歌詞，是在唱跟老朋友再次見面。 | lyrics/looked up/old friend/friend again
+R look | Oh, that's sweet. Now I like it even more. | 喔，好溫馨，我更喜歡這首了。
+# when s
+N When did you listen to it the most? | 你什麼時候聽得最多？ | -
+N Was there a time when you played it a lot? | 有沒有哪一段時間，你特別常放？ | -
+E When did you play it a lot? | 你什麼時候很常放這首？
+W move 搬到新城市的時候，每天都聽
+A move | When I moved to a new city, I listened to it every day. | 我搬到新城市的時候，每天都聽。 | moved/new city/every day
+R move | Music's good company when you're on your own. | 一個人的時候，有音樂陪著真好。
+# you
+C 換你問對方：平常聽什麼歌？
+A you | What about you? What do you listen to? | 你呢？你都聽什麼歌？ | about you/do you listen/do you like/what kind
+I Old songs. They remind me of my dad's car. | 老歌，會讓我想起我爸的車。 | 老歌，會想起爸爸的車
+I Guitar music. I used to play a little, years ago. | 吉他音樂，很多年前我也彈過一點。 | 吉他音樂，她以前也彈過
+I Music with no words. I listen to it when I read. | 沒有人唱的音樂，我看書的時候聽。 | 沒有人唱的音樂，看書的時候聽
+Q 對方喜歡什麼樣的歌？
+# slow ! >why <you
+N To be honest, slow songs aren't really my thing. | 老實說，慢歌不太是我的菜。 | -
+E I don't usually like slow songs. | 我平常不太喜歡慢歌。
+W night 跟她說你睡不著的時候會聽，叫她晚上聽聽看
+A night | I listen to this one when I can't sleep. Try it at night. | 這首我睡不著的時候會聽，你晚上聽聽看。 | sleep/night
+R night | Hmm, maybe I will. I never sleep well. | 嗯，也許可以喔，我老是睡不好。
+# sing ! >since <you
+N Go on, sing a bit for me. | 來嘛，唱一點給我聽。 | -
+E Can you sing one line for me? | 可以唱一句給我聽嗎？
+W ok 只唱一點點，找她一起唱
+W no 說你完全不會唱，只愛聽
+A ok | Okay, but just a little. Sing along with me. | 好，可是只唱一點點喔，你跟我一起唱。 | with me/a little/together/okay
+A no | I can't sing at all. I just love listening. | 我完全不會唱，我只愛聽。 | can't/listening/^no
+R ok | All right, but quietly. People are reading. | 好啊，不過小聲點，有人在看書。
+R no | Ha, me neither. Let's leave it to her. | 哈，我也不會，就交給她唱吧。
+Z Thanks for sharing your song. You've made my day. | 謝謝你跟我分享你的歌，我今天好開心。
+Z I'm here every Saturday. Come and find me again. | 我每個星期六都在，再來找我喔。
+
+[地雷]
+! It reminds me of home. | remind me of 是「讓我想起…」。remind me to 後面接動作，是「提醒我去做…」：Remind me to call home（提醒我打電話回家）。
+! I listen to it every day. | listen 是專心聽，後面要說「聽什麼」的時候要加 to。hear 是「聽到」，不用加 to：I heard a song.
+
+[字]
+song=歌
+reminds=（reminds me of＝讓我想起）; high=（high school＝高中）; school=學校; grandma's=奶奶的; house=房子、家; summer=夏天; first=第一; job=工作; home=家; old=老的; friend=朋友; love=超愛; way=方式、樣子; starts=開始; sounds=聽起來; makes=讓; feel=感覺; sing=唱; together=一起; slows=（slows down＝慢下來）; end=最後; play=播放、彈; piano=鋼琴; listen=聽; cooking=在煮菜; bus=公車; feeling=覺得; miss=想念; family=家人; wake=（wake up＝醒來、起床）; lovely=很好聽、很棒; find=找到; thing=（my thing＝我的菜）; bit=一點; shall=（Shall we…?＝我們…好嗎）; pick=選; away=（right away＝馬上）; singing=唱歌; most=最; nice=真好; story=故事; start=開頭、開始; played=放（給我聽）; words=歌詞、字; loved=超喜歡（過去）; sounded=聽起來; looked=（looked up＝查）; lyrics=歌詞; even=更; more=更多; moved=搬家（過去）; new=新的; city=城市; listened=聽（過去）; every=每一個; day=天; always=一直; time=時候; never=從來沒有; heard=聽過; ah=啊; days=日子; takes=（takes you back＝把你帶回去）; warm=溫暖; sings=唱; hear=聽到; mean=意思是; sweet=溫馨; seeing=見到; lot=（a lot＝很多、很常）; company=（good company＝好的陪伴）; own=（on your own＝自己一個人）; songs=歌; car=車子; guitar=吉他; music=音樂; used=（used to＝以前常常）; little=一點; years=年; ago=…以前; read=看書; honest=老實的; slow=慢; usually=通常; maybe=也許; sleep=睡覺; try=試試; night=晚上; line=（歌詞的）一句; people=人; reading=在看書; ha=哈; neither=（me neither＝我也不會）; leave=交給; listening=聽; sharing=分享; made=（made my day＝讓我今天很開心）; saturday=星期六
+voice=聲音; focus=專心; taste=品味; remind=讓（人）想起、提醒; dad's=爸爸的; quietly=小聲地; high school=高中; reminds me of=讓我想起; back in school=學生的時候; good taste=品味好; my thing=我的菜; slows down=慢下來; feeling down=心情不好; wake up=醒來、起床; looked up=查了; my school days=我的學生時代; on your own=自己一個人; at all=完全（不）; me neither=我也不會; made my day=讓我今天很開心; right away=馬上; used to play=以前彈過
+trip=旅行; beach=海邊; bed=床; across=（come across＝碰巧知道）; student=學生; understand=聽懂、看懂; along=（sing along＝跟著一起唱）
+music's=音樂是

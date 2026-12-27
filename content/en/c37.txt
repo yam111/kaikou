@@ -1,0 +1,118 @@
+@no 337
+@title 聊聊今天的新聞
+@sign Morning News
+@goal 講得出你看到什麼新聞、後來怎麼樣、你有什麼感想，再問對方看到什麼
+@npc 鄰桌客人，六十幾歲女生，英國人，每天早上都來喝茶，很愛聊天
+@voice uk-f
+@scene 早上的咖啡店，你坐在窗邊，桌上攤著報紙，照片裡一隻熊正走過校門，隔壁桌的老太太看你讀得那麼認真
+@persona 你是六十五歲的英國女生，住在這個小鎮，每天早上都來這間咖啡店喝茶。隔壁桌的台灣人看報紙看得很專心，你就跟他聊起來。講話溫和、有點幽默，聽到有趣的地方會小小地驚呼。一次只問一件事，句子不要太長，不聊政治。
+
+[骨架]
+= Did you hear about 〇〇? | 問對方有沒有聽說，把話題帶出來 | hear about/heard about
+S Did you hear about <the baby hippo at the zoo>? | 你有聽說動物園的小河馬嗎？ | 手機跳出一張照片，圓滾滾的一小隻，在水裡打哈欠。 | ~T11698628
+S Did you hear about <the new aquarium in town>? | 你有聽說市區那間新的水族館嗎？ | 朋友很愛看魚，每次都要坐兩個小時的車去看。 | ~T11698609
+S Did you hear about <the trains tomorrow>? | 你有聽說明天火車的事嗎？ | 朋友明天要去外地面試，你剛看到停駛的通知。 | ~T11698609
+S Did you hear about <the heat wave next week>? | 你有聽說下禮拜的熱浪嗎？ | 朋友下禮拜要去爬山，你剛看完天氣預報。 | ~T11698609
+S Did you hear about <the woman who finished university at ninety>? | 你有聽說那個九十歲大學畢業的女士嗎？ | 朋友說自己年紀大了學不動，你早上剛看到一則新聞。 | ~T1103750
+S Did you hear about <the guy who found gold in his sofa>? | 你有聽說那個在沙發裡找到金子的人嗎？ | 朋友正要把舊家具全部丟掉，你想到一則好笑的新聞。 | ~T1103750
+= Apparently, 〇〇. | 轉述看來的、聽來的事 | apparently/i heard
+S Apparently, <the bus is late>. | 公車好像誤點了。 | 你跟朋友在站牌等了二十分鐘，你看到手機上的通知。 | T498010
+S Apparently, <it's going to snow tonight>. | 今晚好像會下雪。 | 朋友只帶了薄外套，你剛看完天氣預報。 | ~T498010
+S Apparently, <that bakery's closing next month>. | 那家麵包店好像下個月就要收了。 | 你跟朋友都愛去的店，客人說老闆要退休了。 | ~T498010
+S Apparently, <they're getting married>. | 他們好像要結婚了。 | 你在茶水間聽到同事說，隔壁部門那一對有好消息。 | ~T3737392
+S Apparently, <this dog is famous>. | 這隻狗好像很有名。 | 路上好多人停下來拍一隻柴犬，你問了旁邊的人。 | ~T4429484
+S Apparently, <it's free on Sundays>. | 星期天好像不用錢。 | 朋友嫌美術館的門票太貴，你在網路上看到別人說的。 | ~T11853593
+= It made me 〇〇. | 說你看了、聽了以後的感受 | made me
+S It made me <smile>. | 讓我笑了出來。 | 你剛看完一段影片，小狗第一次看到雪。 | T1239842
+S It made me <cry>. | 害我哭了。 | 朋友問你昨晚的電影怎麼樣，你用掉半包面紙。 | ~T8472972
+S It made me <so hungry>. | 害我肚子好餓。 | 你半夜看了一集做菜的節目，朋友問你好不好看。 | ~T2694054
+S It made me <want to go there>. | 讓我好想去那裡。 | 雜誌用六頁介紹一個小島，那裡的海是透明的。 | ~T8472972
+S It made me <think of my grandma>. | 讓我想到我奶奶。 | 新聞裡有位老太太，每天早上四點起來烤麵包。 | ~T5747996
+S It made me <feel a lot better>. | 讓我心情好多了。 | 你考試沒考好，朋友傳來一支很好笑的影片。 | ~T2694054
+
+[聽]
+L Anything good in the paper today? | 今天報紙上有什麼好玩的嗎？ | in the paper | -
+L You're joking! When was this? | 你在開玩笑吧！什麼時候的事？ | You're joking | -
+L Nobody got hurt, I hope? | 希望沒有人受傷吧？ | got hurt | -
+L You couldn't make it up, could you? | 編都編不出來，對吧？ | couldn't make it up | -
+L Oh, thank goodness for that. | 喔，謝天謝地。 | thank goodness | -
+L I haven't read the news in days. | 我好幾天沒看新聞了。 | in days | -
+
+[講清楚]
+O 隔壁桌的老太太問你，報紙上有什麼好玩的。有隻熊從動物園跑出來。牠好像走進附近的學校。幸好那天是星期天，學校裡沒有人。三個小時以後，他們找到牠，牠睡得很熟。你看了笑出來，牠大概只是想散個步。講給她聽。
+N Anything good in the paper today? | 今天報紙上有什麼好玩的嗎？ | -
+P Did you hear about the bear that got out of the zoo? | 你有聽說那隻從動物園跑出來的熊嗎？ | 熊從動物園跑出來 | bear/zoo | ~T1103750
+? What's that you're reading about? | 你在看什麼新聞？
+P Apparently, it walked into a school nearby. | 牠好像走進附近的學校。 | 好像走進附近的學校 | school | ~T498010
+? Goodness. Where did it go? | 天啊，牠跑去哪裡了？
+P Luckily, it was Sunday, so nobody was there. | 幸好那天是星期天，學校裡沒有人。 | 幸好星期天，沒有人 | sunday/nobody/no one | -
+? Was anyone hurt? | 有人受傷嗎？
+P They found it three hours later, fast asleep. | 三個小時後他們找到牠，牠睡得很熟。 | 三小時後找到，睡很熟 | three hours/asleep/sleeping | -
+? So did they catch it in the end? | 那最後有抓到嗎？
+P It made me laugh. I think it just wanted a walk. | 我看了笑出來，牠大概只是想散個步。 | 你看了笑出來，牠想散步 | made me laugh/wanted a walk/wanted to walk/for a walk | ~T3819892
+? And what did you think of it? | 那你看了怎麼想？
+Z Ha! Well, who doesn't like a nice walk? | 哈！說得也是，誰不喜歡散個步呢？
+
+[上場]
+O 你坐在咖啡店的窗邊，桌上攤著今天的報紙，照片是一隻熊走過校門。新聞說牠從動物園跑出來，走進附近的學校，幸好那天是星期天，沒有人在。三個小時後他們找到牠，牠睡得很熟。
+# what
+N Morning. Anything good in the paper today? | 早安，今天報紙上有什麼好玩的嗎？ | -
+N You look very interested in that. What's the story? | 你看得好入迷喔，是什麼新聞？ | -
+E What's in the news today? | 今天有什麼新聞？
+W bear 問她有沒有聽說，那隻從動物園跑出來的熊
+A bear | Did you hear about the bear that got out of the zoo? | 你有聽說那隻從動物園跑出來的熊嗎？ | bear/zoo
+R bear | A bear? No! You're joking. | 熊？不會吧！你在開玩笑吧。
+# where s
+N So where did it go? | 那牠跑去哪裡了？ | -
+N Where on earth did it go? | 牠到底跑去哪裡了？ | -
+E Where did the bear go? | 熊跑去哪裡了？
+W school 好像走進附近的學校
+A school | Apparently, it walked into a school nearby. | 牠好像走進附近的學校。 | school
+R school | A school? Oh my goodness. | 學校？我的天啊。
+# hurt s
+N Nobody got hurt, I hope? | 希望沒有人受傷吧？ | -
+N Was everyone all right? | 大家都沒事嗎？ | -
+E Was anyone hurt? | 有人受傷嗎？
+W sunday 沒有，幸好那天是星期天，學校裡沒有人
+A sunday | No. Luckily, it was Sunday, so nobody was there. | 沒有，幸好那天是星期天，學校裡沒有人。 | sunday/nobody/no one
+R sunday | Oh, thank goodness for that. | 喔，謝天謝地。
+# end s
+N So what happened to the bear in the end? | 那熊最後怎麼樣了？ | -
+N And did they find the bear? | 那他們有找到熊嗎？ | -
+E Did they find it? | 他們找到了嗎？
+W sleep 三個小時後找到了，牠睡得很熟
+A sleep | They found it three hours later, fast asleep. | 三個小時後他們找到牠，牠睡得很熟。 | three hours/asleep/sleeping
+R sleep | Asleep? Oh, bless. It must have been so tired. | 睡著了？哎唷，好可愛，牠一定累壞了。
+# back
+C 換你問她：最近有沒有看到什麼好消息。
+A back | Have you seen any good news lately? | 你最近有看到什麼好消息嗎？ | good news/any news/lately
+I Yes, a dog walked twenty miles to get home. Twenty! | 有啊，有隻狗走了二十英里回到家，二十耶！ | 狗走二十英里回家
+I Yes, a man ran a marathon at ninety. Can you believe it? | 有啊，有個男人九十歲跑完馬拉松，你敢相信嗎？ | 九十歲跑完馬拉松
+I Yes, they're opening a little cinema near here. I can't wait. | 有啊，這附近要開一間小電影院，我等不及了。 | 附近要開小電影院
+Q 她看到什麼消息？
+# source ! >what <back
+N Is that really true? Where did you see it? | 那是真的嗎？你在哪裡看到的？ | -
+E Where did you see it? | 你在哪裡看到的？
+W paper 就在這份報紙上，還有照片
+A paper | It's right here in the paper. There's a photo, too. | 就在這份報紙上，還有照片。 | paper/photo/picture/right here
+R paper | Well, look at that! It's walking right past the gate. | 哇，你看！牠就這樣走過校門。
+# taiwan ! >where <back
+N Do you have bears in Taiwan? | 你們台灣有熊嗎？ | -
+E Are there bears in Taiwan? | 台灣有熊嗎？
+W yes 有，在山上，不過很少看到
+W zoo 有，不過你只在動物園看過
+A zoo | We do, but I've only seen one at the zoo. | 有，不過我只在動物園看過。 | at the zoo/only
+A yes | Yeah, in the mountains. But you hardly ever see them. | 有，在山上，不過很少看到。 | mountains/hardly/^yes/^yeah
+R yes | Good. I don't want to meet one on my walk. | 那就好，我可不想散步的時候遇到。
+R zoo | Ha! That's the best place to meet one. | 哈！在那裡遇到最好了。
+Z Well, I'll let you get back to your paper. | 好啦，你繼續看你的報紙吧。
+
+[地雷]
+! Apparently, it's going to snow. | 很多人把 apparently 背成「顯然」。平常聊天講這個字，意思比較像「聽說、好像」。
+! It made me cry. | made me 後面直接接動作，不用加 to。講成 made me to cry，對方聽得懂，但文法不對。
+
+[字]
+hear=聽到、聽說
+baby=小孩、寶寶; new=新的; aquarium=水族館; downtown=市中心; trains=火車; tomorrow=明天; heat=熱（heat wave＝熱浪）; next=下一個; week=禮拜; finished=（finished university＝大學畢業了）; ninety=九十; guy=男生; found=找到; bus=公車; late=誤點、晚; snow=下雪; tonight=今晚; closing=（closing next month＝下個月收掉）; month=月; getting=（getting married＝要結婚）; dog=狗; famous=有名的; free=免費; sundays=星期天; made=讓（made me…＝讓我…）; smile=笑; hungry=餓; grandma=奶奶、外婆; feel=覺得; lot=（a lot＝…很多）; better=比較好; paper=報紙; today=今天; nobody=沒有人; got=（got out＝跑出來、got hurt＝受傷）; hurt=受傷; hope=希望; thank=（thank goodness＝謝天謝地）; goodness=（thank goodness＝太好了）; haven't=沒有; read=讀; news=新聞、消息; days=天; catch=抓到; end=（in the end＝最後）; ha=哈; nice=不錯的、舒服的; walk=散步; into=到…裡面; school=學校; sunday=星期天; hours=小時; later=以後（three hours later＝三小時後）; fast=（fast asleep＝睡得很熟）; asleep=睡著; wanted=想要; morning=早上; look=看; interested=有興趣; story=（What's the story?＝是什麼新聞）; everyone=大家; happened=發生; find=找到; bless=（好可愛、好可憐的語氣，英國人常說）; tired=累; twenty=二十; home=家; man=男人; ran=跑了; believe=相信; opening=要開（新的店）; little=小小的; wait=等; seen=看到; lately=最近; walking=走路; past=經過; gate=大門; photo=照片; taiwan=台灣; meet=遇到; best=最好的; place=地方; only=只; mountains=山; hardly=幾乎不; ever=曾經; let=讓
+hippo=河馬; zoo=動物園; wave=（heat wave＝熱浪）; woman=女士; college=大學; gold=金子; sofa=沙發; apparently=好像、聽說; bakery's=麵包店（bakery is）; married=結婚; cry=哭; joking=開玩笑; reading=在讀; bear=熊; walked=走; nearby=附近的; luckily=幸好; earth=（Where on earth＝到底在哪裡）; miles=英里; marathon=馬拉松; cinema=電影院; true=真的; bears=熊
+town=（in town＝市區）; university=大學; laugh=笑出來

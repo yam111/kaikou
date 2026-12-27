@@ -1,0 +1,121 @@
+@no 338
+@title 聊學生時代
+@sign Open House
+@goal 講得出你以前是什麼樣的學生、常做什麼、有什麼後悔的，再問對方以前怎麼樣
+@npc 朋友，三十幾歲男生，跟你同年紀，帶你回他以前念的高中看學校開放日
+@voice us-m
+@scene 傍晚的高中教室，黑板擦得乾乾淨淨，桌邊靠著一把電吉他，練習本上放著兩支鼓棒，朋友說這就是他以前的教室
+@persona 你是三十三歲的美國男生，今天母校開放參觀，你帶同年紀的台灣朋友回來看。站在以前的教室裡很懷念，一直想聊高中的事。講話隨和，會先笑一下再問下一句，一次只問一件事，句子不要太長，不會取笑別人。
+
+[骨架]
+= Back in 〇〇, I used to 〇〇. | 講你以前常常做的事 | used to
+S Back in <high school>, I used to <play in a band>. | 高中的時候，我玩過樂團。 | 朋友看你會彈吉他，問你什麼時候開始玩的。 | ~T1360
+S Back in <college>, I used to <stay up all night>. | 大學的時候，我常常熬夜到天亮。 | 朋友看到你跟室友的舊合照，問你們那時候幾點睡。 | ~T1360
+S Back in <middle school>, I used to <draw comics>. | 國中的時候，我常常畫漫畫。 | 朋友翻到你的舊課本，邊邊全都是小人。 | ~T1360
+S Back <then>, I used to <eat here all the time>. | 那時候，我常常在這裡吃。 | 你帶朋友去學校旁邊的老麵店，老闆還認得你。 | ~T953145
+S Back in <elementary school>, I used to <be really shy>. | 小學的時候，我真的很害羞。 | 朋友說你很會跟人聊天，你想起自己小時候都躲在媽媽後面。 | ~T5856448
+S Back in <my twenties>, I used to <run every morning>. | 二十幾歲的時候，我每天早上都跑步。 | 朋友問你以前有沒有在運動，你現在爬兩層樓就喘。 | ~T1360
+= All I did was 〇〇. | 講你一直都在做同一件事 | all i did/all i ever did
+S All I did was <sleep in class>. | 我上課都在睡覺。 | 朋友問你上課認不認真，你的課本上都是口水印。 | ~T3434169
+S All I did was <play video games>. | 我都在打電動。 | 朋友問你以前回家都在幹嘛，你媽最後把主機藏起來了。 | ~T3434169
+S All I did was <work at a burger place>. | 我都在漢堡店打工。 | 朋友問你大學生活好不好玩，你一個禮拜上班六天。 | ~T3434169
+S All I did was <lie on the beach>. | 我都躺在沙灘上。 | 朋友問你暑假做了什麼，你曬得全身都黑了。 | ~T3434169
+S All I did was <study for exams>. | 我都在準備考試。 | 朋友問你高三那年怎麼過的，你每天十二點才離開圖書館。 | ~T3434169
+S All I did was <complain>. | 我都在抱怨。 | 朋友問你第一份工作怎麼樣，你想到那時候每天回家都在罵老闆。 | ~T3434169
+= I wish I'd 〇〇. | 講你後悔以前沒做的事 | i wish i'd/i wish i had
+S I wish I'd <studied harder>. | 早知道就認真一點念書。 | 朋友問你學生時代有沒有後悔的事，你想到那些空白的考卷。 | T8213077
+S I wish I'd <taken more pictures>. | 早知道就多拍一點照片。 | 你以前念的學校拆掉了，手機裡只剩一張。 | ~T10573544
+S I wish I'd <listened to my teachers>. | 早知道就聽老師的話。 | 出社會以後，你才發現以前學校裡聽到的都是對的。 | ~T7118029
+S I wish I'd <started sooner>. | 早知道就早一點開始。 | 你三十幾歲才學鋼琴，旁邊的小朋友彈得比你還好。 | ~T5168454
+S I wish I'd <kept in touch with everyone>. | 早知道就跟大家保持聯絡。 | 你想辦同學會，才發現只找得到兩個人。 | ~T2451530
+S I wish I'd <learned to cook>. | 早知道就學會做菜。 | 你第一次搬出來自己住，每天晚上都在吃泡麵。 | ~T6803791
+
+[聽]
+L So what were you like in high school? | 你高中的時候是什麼樣子？ | what were you like | -
+L I was such a nerd back then. | 我那時候根本是個書呆子。 | such a nerd | -
+L My homeroom teacher was so strict. | 我們班導超嚴的。 | so strict | -
+L Man, this brings back memories. | 哇，好多回憶都跑出來了。 | brings back memories | -
+L We kind of lost touch after graduation. | 我們畢業以後就漸漸沒聯絡了。 | lost touch | -
+L I'd go back in a heartbeat. | 要是能回去，我馬上就回去。 | in a heartbeat | -
+
+[講清楚]
+O 朋友問你，以前是什麼樣的學生。你高中的時候真的很討厭念書。每天放學都跟樂團練習。上課老是睡著，被老師罵。不過那時候的朋友，到現在都還有聯絡。你只後悔沒有好好學外語。
+N So what were you like in high school? | 你高中的時候是什麼樣子？ | -
+P In high school, I really hated studying. | 高中的時候，我真的很討厭念書。 | 高中很不愛念書 | hated/hate/bad student | -
+? Were you a good student? | 你以前是好學生嗎？
+P Every day after school, I practiced with my band. | 每天放學，我都跟樂團練習。 | 每天放學練樂團 | band/practice/practiced | -
+? What did you do after school? | 你放學以後都做什麼？
+P I always fell asleep in class, so my teachers yelled at me. | 我上課老是睡著，所以被老師罵。 | 上課睡覺，被老師罵 | asleep/yelled/sleep in class | -
+? What were you like in class? | 你上課的時候是什麼樣子？
+P But I still talk to my friends from back then. | 不過那時候的朋友，我到現在都還有聯絡。 | 那時的朋友還有聯絡 | still talk/still friends/in touch/friends from | -
+? Do you still see any of those guys? | 你現在還會跟他們見面嗎？
+P I just wish I'd taken languages more seriously. | 我只後悔沒有好好學外語。 | 後悔沒好好學外語 | languages/language/wish | ~T9211150
+? Do you have any regrets? | 你有什麼後悔的事嗎？
+Z Yeah, same here. I wish I'd tried harder. | 對啊，我也是，早知道就認真一點。
+
+[上場]
+O 朋友帶你回他以前念的高中看學校開放日。空教室裡，桌邊靠著一把電吉他，桌上放著鼓棒，你想起自己的高中。你以前很討厭念書，每天放學都跟樂團練習，上課老是睡著，被老師罵。那時候的朋友，現在都還有聯絡。
+# kind
+N Man, this brings back memories. So what were you like in high school? | 哇，好多回憶都跑出來了。那你高中的時候是什麼樣子？ | -
+N This was my classroom! So were you a good student in high school? | 這是我以前的教室！那你高中的時候是好學生嗎？ | -
+E What were you like in school? | 你以前在學校是什麼樣子？
+W study 你高中的時候真的很討厭念書
+A study | In high school, I really hated studying. | 高中的時候，我真的很討厭念書。 | hated/hate/bad student/terrible
+R study | Ha, I never would've guessed. | 哈，完全看不出來。
+# club s
+N So what did you do after school? | 那你放學以後都做什麼？ | -
+N Were you in any clubs or anything? | 你有參加什麼社團嗎？ | -
+E What did you do after school? | 你放學以後都做什麼？
+W band 每天放學都跟樂團練習
+A band | Every day after school, I practiced with my band. | 每天放學，我都跟樂團練習。 | band/practiced/practice
+R band | A band? So that's why you keep looking at that guitar. | 樂團？難怪你一直看那把吉他。
+# teacher s
+N Did you ever get in trouble at school? | 你在學校有沒有惹過什麼麻煩？ | -
+N Did you at least stay awake in class? | 你上課的時候，至少有醒著吧？ | -
+E How were you in class? | 你上課的時候怎麼樣？
+W sleep 上課老是睡著，被老師罵
+A sleep | I always fell asleep in class, so my teachers yelled at me. | 我上課老是睡著，所以被老師罵。 | asleep/yelled/sleep in class
+R sleep | Math after lunch, right? Nobody survives that. | 午餐後的數學課，對吧？沒有人撐得住。
+# still s
+N So do you still see your friends from back then? | 那你還會跟那時候的朋友見面嗎？ | -
+N Do you still keep in touch with those guys? | 你跟他們還有聯絡嗎？ | -
+E Are you still friends? | 你們現在還是朋友嗎？
+W yes 還是啊，幾乎每個星期都聊天
+A yes | Yeah, we still talk almost every week. | 是啊，我們幾乎每個星期都聊天。 | still talk/almost every week/in touch/still friends
+R yes | That's awesome. Friends like that are hard to find. | 太棒了，這種朋友很難得。
+# back
+C 換你問他：他高中的時候是什麼樣子。
+A back | What were you like in high school? | 你高中的時候是什麼樣子？ | what were you/how about you/what about you/were you
+I I was on the baseball team. All we did was run. | 我是棒球隊的，我們整天都在跑步。 | 棒球隊，整天跑步
+I Honestly? I was a total nerd. I lived in the library. | 老實說？我是超級書呆子，整天都在圖書館。 | 書呆子，整天在圖書館
+I I worked at a pizza place every day after school. | 我每天放學都在披薩店打工。 | 每天放學去披薩店打工
+Q 他以前是什麼樣的學生？
+# love ! >club <back
+N So did you have a crush on anyone? | 那，你有沒有暗戀誰啊？ | -
+E Did you like anyone back then? | 你那時候有喜歡的人嗎？
+W yes 有，可是從來沒跟對方說
+W no 沒有，滿腦子都是音樂
+A no | No, all I did was think about music. | 沒有，我滿腦子都是音樂。 | ^no/music
+A yes | Yeah, but I never told them. | 有，可是我從來沒跟對方說。 | ^yeah/^yes/never told/never said
+R yes | Aw, man. We've all been there. | 唉唷，大家都有過這種事啦。
+R no | Spoken like a true rock star. | 不愧是搖滾明星。
+# photo ! >club <back
+N Do you have any pictures from back then? | 你有那時候的照片嗎？ | -
+E Do you have any old pictures? | 你有以前的照片嗎？
+W yes 有，拿手機給他看
+W no 沒有，早知道就拍一些
+A no | No. I wish I'd taken some. | 沒有，早知道就拍一些。 | ^no/i wish
+A yes | Yeah, look. Here's one. | 有，你看，這裡有一張。 | ^yeah/^yes/look/here
+R yes | Wait, that's you? With that hair? | 等等，這是你？這個髮型？
+R no | Aw, too bad. I really wanted to see that. | 唉唷，好可惜，我很想看耶。
+Z Come on, the show's about to start in the gym. | 走吧，體育館的表演快開始了。
+
+[地雷]
+! I used to play in a band. | used to 是「以前常常這樣，現在沒有了」，後面的動詞不用變化。不要順口加上 am，I'm used to 是另一句，意思是「我習慣了」。
+! I wish I'd studied harder. | 已經來不及改的事，用 I wish I'd。hope 是還不知道結果、希望會順利的時候才用的。
+
+[字]
+wish=希望、但願
+high=（high school＝高中）; school=學校; used=（used to＝以前常…）; play=玩; band=樂團; college=大學; stay=（stay up＝熬夜）; night=晚上; middle=（middle school＝國中）; draw=畫; days=日子（those days＝那時候）; eat=吃; time=時間; shy=害羞; run=跑步; every=每一個; morning=早上; sleep=睡覺; class=課; video=（video games＝電動）; games=遊戲; work=工作; burger=漢堡; place=地方; lie=躺、趴; beach=海邊; study=念書; complain=抱怨; harder=更認真; taken=拍（taken pictures＝拍照）; more=更多; pictures=照片; started=開始了; sooner=早一點; kept=保持; everyone=大家; cook=煮菜; such=（such a…＝真是個…）; teacher=老師; man=天啊、老兄; brings=（brings back memories＝勾起回憶）; kind=（kind of＝有點）; lost=失去（lost touch＝沒聯絡了）; student=學生; still=還; guys=那些人; regrets=後悔的事; same=一樣的; tried=努力過; day=天; always=一直; fell=（fell asleep＝睡著了）; asleep=睡著; talk=講話、聊; friends=朋友; ha=哈; never=從來沒有; keep=一直、保持; looking=看; guitar=吉他; ever=曾經; trouble=（get in trouble＝惹麻煩、被罵）; least=（at least＝至少）; awake=醒著; math=數學; lunch=午餐; nobody=沒有人; awesome=太棒了; hard=難; find=找; almost=幾乎; week=禮拜; honestly=老實說; total=完全的、徹底的; lived=住（lived in the library＝整天泡在圖書館）; library=圖書館; worked=工作過; pizza=披薩; aw=噢; true=真的; rock=搖滾; music=音樂; told=告訴; old=以前的、舊的; wait=等; hair=頭髮; bad=（too bad＝好可惜）; wanted=想要; look=看; show's=表演（show is）; start=開始
+comics=漫畫; elementary=（elementary school＝小學）; twenties=二十幾歲; exams=考試; studied=念書（過去）; listened=聽（過去）; teachers=老師; touch=聯絡（in touch＝有聯絡）; learned=學會; nerd=書呆子; homeroom=（homeroom teacher＝班導）; strict=嚴格; memories=回憶; graduation=畢業; heartbeat=心跳（in a heartbeat＝馬上、毫不猶豫）; classes=課; hated=討厭（過去）; studying=念書; practiced=練習（過去）; yelled=大聲罵（yelled at me＝罵我）; languages=語言; classroom=教室; would've=（would have）; guessed=猜到; clubs=社團; survives=撐得過去; baseball=棒球; team=隊; crush=（have a crush on＝暗戀）; spoken=說（speak 的過去分詞）; star=明星; gym=體育館
+seriously=認真地

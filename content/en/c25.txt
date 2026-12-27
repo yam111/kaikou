@@ -1,0 +1,133 @@
+@no 325
+@title 陪朋友看病
+@sign Urgent Care
+@goal 朋友不會講英文，你陪她看醫生：幫她把狀況講清楚、醫生問的事幫她轉達，再聽懂接下來要做什麼
+@npc 醫生，不用預約的診所，四十幾歲男生，親切，講話很直接
+@voice us-m2
+@scene 不用預約的診所，你的朋友從昨天晚上一直吐，她不會講英文，你坐在她旁邊幫她講
+@persona 你是美國不用預約的診所的醫生，四十五歲，親切、講話直接。病人不會講英文，旁邊的朋友幫她翻譯。會問她怎麼了、吃過什麼、今天吃不吃得下、有沒有過敏，再說接下來要做什麼。只問狀況、交代流程，不講病名，也不講藥名和藥量。對方聽不懂就換短一點的講法。
+
+[骨架]
+= She says 〇〇. | 把朋友講的話轉達給別人聽 | she says
+S She says <her stomach hurts>. | 她說她肚子痛。 | 朋友抱著肚子跟你比手勢，櫃台問怎麼了。 | ~T7405904
+S She says <she isn't hungry>. | 她說她不餓。 | 民宿老闆端湯過來，朋友搖搖頭。 | ~T7405059
+S She says <she's a little dizzy>. | 她說她有點頭暈。 | 朋友站起來晃了一下，馬上又坐下。 | ~T7405904
+S She says <she didn't sleep last night>. | 她說她昨天晚上沒睡。 | 朋友頂著黑眼圈，醫生問休息得怎樣。 | ~T10589290
+S She says <she feels a little better>. | 她說她有好一點了。 | 躺了一個小時，朋友坐起來笑了一下，護理師過來看。 | ~T11629206
+S She says <it hurts right here>. | 她說就是這裡痛。 | 朋友用手指著肚子的右邊，要讓醫生知道位置。 | ~T11787833
+= She 〇〇, so 〇〇. | 說明朋友的狀況，所以要怎麼做 | she + so
+S She <doesn't speak English, so I'm here to help>. | 她不會講英文，所以我來幫忙。 | 護理師一直對著你朋友講話，她一臉茫然。 | ~T508837
+S She <has a flight tomorrow, so she's worried>. | 她明天要搭飛機，所以很擔心。 | 她一直看手機上的登機時間，你幫她解釋。 | ~T8056682
+S She <hates needles, so she's a little scared>. | 她很怕打針，所以有點害怕。 | 護理師拿針過來，她緊緊抓住你的手。 | ~T8056682
+S She <hasn't eaten, so she's really weak>. | 她都沒吃東西，所以很虛弱。 | 她連走到門口都要人扶，醫生問怎麼會這樣。 | ~T8056682
+S She <can't eat eggs, so she can't have any cake>. | 她不能吃蛋，所以也不能吃蛋糕。 | 隔壁阿姨切了一塊點心要請她吃。 | ~T508837
+S She <just had surgery, so she can't lift anything heavy>. | 她剛開過刀，所以不能提重的。 | 搬行李的時候，大家看著她兩手空空。 | ~T508837
+= Let me ask her 〇〇. | 你不知道答案，先去問朋友 | let me ask her
+S Let me ask her <if she has any allergies>. | 我問她有沒有過敏。 | 醫生要開藥，問了一件你不確定的事。 | ~T12183320
+S Let me ask her <when it started>. | 我問她是什麼時候開始的。 | 櫃台要填開始的日期，你也不知道。 | ~T12183320
+S Let me ask her <what she ate last night>. | 我問她昨天晚上吃了什麼。 | 昨天你們沒有一起吃飯，醫生卻問你。 | ~T12183320
+S Let me ask her <where it hurts>. | 我問她哪裡痛。 | 她只說不舒服，醫生要知道是哪個位置。 | ~T12183320
+S Let me ask her <if she needs the bathroom>. | 我問她要不要上廁所。 | 要躺著打點滴一個小時，護理師先確認一下。 | ~T12183320
+S Let me ask her <again>. | 我再問她一次。 | 她剛才講得太小聲，你沒聽清楚。 | ~T10798026
+
+[聽]
+L Are you here with her? | 你是陪她來的嗎？ | with her | -
+L Is she running a fever? | 她有發燒嗎？ | running a fever | -
+L Is she keeping any water down? | 她喝水喝得下去、不會吐出來嗎？ | keeping any water down | -
+L Can she point to where it hurts? | 她可以指出哪裡痛嗎？ | point to | -
+L We're going to start an IV. | 我們要幫她打點滴。 | an IV | -
+L Press this button if she needs anything. | 她需要什麼，就按這個鈕。 | this button | -
+L You can check out at the front desk. | 結帳在櫃台那邊。 | front desk | -
+
+[講清楚]
+O 你的朋友從昨天晚上一直吐，她不會講英文，你陪她來看醫生。她今天什麼都沒吃，只喝了水。昨天中午吃了生蠔，你還在紙上畫給醫生看。她想知道明天能不能搭飛機。把這些講給醫生聽。
+N Hi there. So what's going on today? | 你好，今天怎麼了？ | -
+P My friend doesn't speak English, so I'll translate for her. | 我朋友不會講英文，我幫她翻譯。 | 朋友不會講英文，你幫她翻譯 | English/translate/talk for | ~T508837
+? Does she speak English? | 她會講英文嗎？
+P She's been throwing up since last night. | 她從昨天晚上就一直吐。 | 昨天晚上開始一直吐 | throwing up/threw up/last night | ~T13088076
+? What's going on with her? | 她怎麼了？
+P She hasn't had anything today, just water. | 她今天什麼都沒吃，只喝了水。 | 今天沒吃東西，只喝水 | water/hasn't/has not/today | ~T6139211
+? Is she eating or drinking? | 她有吃東西、喝東西嗎？
+P She had raw oysters for lunch yesterday. | 她昨天中午吃了生蠔。 | 昨天中午吃了生蠔 | oyster/raw/lunch | ~T10207337
+? What did she eat yesterday? | 她昨天吃了什麼？
+P She wants to know if she can fly tomorrow. | 她想知道明天能不能搭飛機。 | 她想知道明天能不能搭飛機 | fly/flight/tomorrow | ~T8394559
+? Does she have any questions? | 她有什麼想問的嗎？
+Z Thanks, that really helps. Let me take a look at her. | 謝謝，這樣我清楚多了。我來幫她看一下。
+
+[上場]
+O 你的朋友從昨天晚上一直吐，今天什麼都沒吃，只喝了水。昨天中午吃了生蠔。她不會講英文，坐在你旁邊，小聲把話講給你聽，由你轉達給醫生。她明天本來要搭飛機。
+# what
+N Hi there. What brings you two in? | 你們好，今天是什麼問題？ | -
+N Hi. So what's going on with your friend? | 你好，你的朋友怎麼了？ | -
+E What's wrong with your friend? | 你朋友怎麼了？
+W vomit 朋友從昨天晚上就一直吐
+A vomit | My friend's been throwing up since last night. | 我朋友從昨天晚上就一直吐。 | throwing up/threw up/vomit
+R vomit | Since last night? Oh, that's rough. | 從昨天晚上？唉，那很難受。
+# ate s
+N What did she eat yesterday? | 她昨天吃了什麼？ | -
+N Has she eaten anything raw lately? | 她最近有吃什麼生的東西嗎？ | -
+E What about lunch yesterday? | 昨天的午餐呢？
+W oyster 她說昨天中午吃了生蠔
+A oyster | She says she had raw oysters for lunch. | 她說中午吃了生蠔。 | oyster/shellfish
+R oyster | Raw oysters. Okay, let me write that down. | 生蠔，好，我記下來。
+# now s
+N Has she eaten anything today? | 她今天有吃什麼嗎？ | -
+N Is she eating or drinking anything? | 她有吃東西、喝東西嗎？ | -
+E Did she eat today? | 她今天有吃嗎？
+W water 什麼都沒吃，只喝了水
+A water | She hasn't had anything today, just water. | 她今天什麼都沒吃，只喝了水。 | hasn't eaten/hasn't had/just had/water
+R water | Okay. I'm glad she's drinking something. | 好，還好她有喝點東西。
+# allergy
+N Is she allergic to anything? | 她有對什麼過敏嗎？ | -
+N Does she have any allergies? | 她有過敏嗎？ | -
+E Any allergies? | 有過敏嗎？
+W ask 你不知道，跟醫生說你問問看
+A ask | I'm not sure. Let me ask her. | 我不確定，我問她一下。 | ask/not sure/one second/one moment
+R ask | Sure, go ahead. | 好，你問。
+G ask > allergy2
+# allergy2 ?
+N So, what did she say? | 她怎麼說？ | -
+N Okay, any allergies? | 那，有過敏嗎？ | -
+E Is she allergic to anything? | 她有對什麼過敏嗎？
+W none 她說沒有
+W egg 她說對蛋過敏
+A egg | She says she's allergic to eggs. | 她說她對蛋過敏。 | egg
+A none | She says she doesn't have any allergies. | 她說她沒有過敏。 | doesn't/^no/none/nothing/isn't/not allergic
+R egg | Eggs, got it. I'll put that in her chart. | 蛋，好，我寫在她的病歷裡。
+R none | Good. That makes things easier. | 那好，這樣就簡單多了。
+# fly
+C 朋友拉拉你的袖子，想知道明天能不能搭飛機。幫她問醫生。
+A ask | She wants to know if she can fly tomorrow. | 她想知道明天能不能搭飛機。 | fly/flight/plane/flying
+R ask | Let's see how she feels in the morning. | 看她明天早上感覺怎麼樣再說。
+R ask | If she stops throwing up, I think so. | 不再吐的話，我想可以。
+# next
+C 問醫生，你們接下來要在哪裡等。
+A ask | Okay. Where should we wait? | 好，那我們要在哪裡等？ | where/wait
+I She needs an IV. Room three is right next door. | 她要打點滴，三號房就在隔壁。 | 去隔壁的三號房打點滴
+I I'll write her a prescription. You can wait at the front desk. | 我開藥給她，你們可以在櫃台等。 | 在櫃台等藥
+I Let her rest here. A nurse will be right in. | 讓她在這裡休息，護理師馬上過來。 | 在這裡休息，等護理師來
+Q 你們要在哪裡等？
+# sign ! >now <next
+N I need a signature right here, please. | 這裡需要簽個名。 | -
+E Can you sign this, please? | 可以請你簽這個嗎？
+W name 問他是你簽，還是朋友簽
+A name | Should I sign it, or should she? | 我簽，還是她簽？ | should i/should she/me or her/who
+R name | She should sign it. Right here, please. | 她簽，簽在這裡，麻煩了。
+R name | You can sign it. Just write "friend" next to your name. | 你簽就可以，名字旁邊用英文寫「朋友」。
+# cold ! >what <next
+C 朋友小聲跟你說她很冷。幫她跟醫生說。
+A cold | She says she's really cold. | 她說她很冷。 | cold/freezing/chilly
+R cold | Okay, I'll get her a blanket. | 好，我去拿條毯子給她。
+R cold | Oh, let me turn the heat up a little. | 喔，我把暖氣調高一點。
+Z Take care of her, and come back if it gets worse. | 好好照顧她，變嚴重就再過來。
+Z You're a good friend. Make sure she gets some rest. | 你真是個好朋友，記得讓她多休息。
+
+[地雷]
+! She says her stomach hurts. | 中文「他、她」聽起來一樣，英文不一樣。朋友是男生，要說 He says his stomach hurts。講錯了，醫生可能會搞混你在說誰。
+! She's been throwing up. | throw up 是「吐」。She feels sick 只說她不舒服、想吐，對方不知道有沒有真的吐出來。
+
+[字]
+friend=朋友
+says=說; stomach=肚子、胃; hurts=痛; hungry=餓; little=一點; dizzy=頭暈; sleep=睡覺; last=（last night＝昨天晚上）; night=晚上; feels=覺得; better=比較好; speak=說話; english=英文; help=幫忙; flight=班機; tomorrow=明天; worried=擔心; scared=害怕; weak=沒力氣; eat=吃; eggs=蛋; cake=蛋糕; lift=提、抬; let=讓; ask=問; allergies=過敏; started=開始; dinner=晚餐; needs=需要; bathroom=廁所、浴室; running=（running a fever＝發燒）; fever=發燒; keeping=（keep down＝吃了不吐出來）; water=水; point=指; start=開始; press=按; button=按鈕; check=（check out＝結帳）; front=前面; desk=桌子、櫃台; going=去; today=今天; wrong=不對勁; eating=吃; yesterday=昨天; questions=問題; helps=有幫助; look=看; talk=講; since=從…開始; raw=生的; lunch=午餐; wants=想要; fly=搭飛機; brings=帶…來; wow=哇; long=久; time=時間; friend's=朋友（從…一直…）; lately=最近; write=寫; glad=很高興; allergic=過敏; ahead=（go ahead＝你請）; got=知道了; put=寫、放; makes=讓; things=事情; easier=比較簡單; morning=早上; stops=停、站; room=房間; next=下一個; door=門; medicine=藥; wait=等; rest=休息; nurse=護理師; signature=簽名; sign=簽名; fine=可以; name=名字; blanket=毯子; turn=轉、調; cold=冷; care=照顧; gets=變得; worse=更嚴重
+last night=昨天晚上; running a fever=發燒; keeping any water down=喝水不會吐; point to=指出; start an IV=打點滴; check out=結帳; front desk=櫃台; what's wrong=怎麼了; what's going on=怎麼了; take a look at=看一下; talk for her=幫她講; what brings you two in=你們今天怎麼會來; go ahead=你請、去吧; got it=知道了; next door=隔壁; right in=馬上進來; turn the heat up=把暖氣調高; heat=暖氣; take care of her=照顧她; gets worse=變得更嚴重; make sure=記得、確定; hates=很討厭、很怕; needles=針; hasn't=還沒、沒有; eaten=吃過（東西）; surgery=手術; iv=點滴; drinking=喝; throwing=（throwing up＝在吐）; throwing up=在吐; stops throwing up=不再吐了; oysters=生蠔; raw oysters=生蠔; file=病歷資料; hers=她的; write that down=寫下來; allergic to=對…過敏; let me ask her=我問她一下; not sure=不確定; right here=就是這裡
+heavy=重的; ate=吃了; translate=翻譯; rough=難受、不好過; chart=病歷; prescription=處方箋

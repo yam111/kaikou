@@ -1,0 +1,129 @@
+@no 315
+@title 買上網的 SIM 卡
+@sign SIM Cards
+@goal 講清楚你用多久、拿來做什麼、會去哪裡，再問出用超過會怎樣、鄉下能不能用
+@npc 店員，手機店，二十幾歲男生，講話輕鬆，會先問用法再推薦，不會亂推貴的
+@voice us-m2
+@scene 你到美國的第二天，走進一家手機店想買上網用的 SIM 卡，店員走過來招呼你
+@persona 你是手機店的店員，二十四歲，講話輕鬆、常用 gonna，常常幫觀光客辦上網的 SIM 卡。會先問用幾天、拿手機做什麼、要不要打電話，再拿方案出來。被問到用超過、鄉下收不收得到，會老實講清楚，最後可以幫忙弄手機。
+
+[骨架]
+= I just need 〇〇. | 說你只要這些，別的不用 | just need
+S I just need <a SIM card>. | 我只需要一張 SIM 卡。 | 店員一直介紹新手機，你沒有要換。 | ~T12823476
+S I just need <the cheapest one>. | 我只要最便宜的那個。 | 店員推薦吃到飽，你覺得太貴了。 | ~T12823476
+S I just need <it for three days>. | 我只需要用三天。 | 架子上都是一個月的方案，你不用那麼久。 | ~T12823476
+S I just need <maps and email>. | 我只需要看地圖和收信。 | 店員問你要不要玩遊戲用的高速方案。 | ~T12823476
+S I just need <a charger>. | 我只需要一個充電器。 | 店員把整套配件拿出來給你看。 | ~T12823476
+S I just need <a minute to think>. | 我只需要一分鐘想一下。 | 店員在等你決定要買哪一個。 | ~T1887441
+= What happens if 〇〇? | 先問清楚，萬一這樣會怎麼樣 | what happens
+S What happens if <I go over>? | 用超過會怎麼樣？ | 方案只有 10GB，你怕自己看太多影片。 | ~T9199572
+S What happens if <it runs out>? | 用完了會怎麼樣？ | 先付二十塊美金的卡，你怕很快就用光。 | ~T9199572
+S What happens if <I lose my phone>? | 手機掉了會怎麼樣？ | 店員問你要不要加保險，你先問清楚。 | ~T13433412
+S What happens if <I switch phones>? | 換手機會怎麼樣？ | 你下個月打算買新手機。 | ~T9199572
+S What happens if <I cancel early>? | 提早取消會怎麼樣？ | 方案要簽三個月，你可能會提早回國。 | ~T9199572
+S What happens if <I press this>? | 按這個會怎麼樣？ | 租來的機器上有一個紅色按鈕。 | ~T1682302
+= Will it work 〇〇? | 問在這裡、這樣能不能用 | will it work/will this work
+S Will it work <on this phone>? | 這支手機能用嗎？ | 你的手機是在台灣買的，不知道能不能用這裡的卡。 | ~T8776854
+S Will it work <on the subway>? | 在地鐵上能用嗎？ | 你每天要搭很久的地鐵，想在車上看地圖。 | ~T8776854
+S Will it work <in Canada>? | 在加拿大能用嗎？ | 你下星期會去加拿大玩兩天。 | ~T8776854
+S Will it work <outside the city>? | 出了市區還能用嗎？ | 你租了車，打算開到很遠的地方。 | ~T8776854
+S Will it work <on my tablet, too>? | 我的平板也能用嗎？ | 你有一支手機，還有一台平板。 | ~T8776854
+S Will it work <right away>? | 馬上就能用嗎？ | 你等一下就要用地圖找飯店。 | ~T8776854
+
+[聽]
+L How long are you here for? | 您會待多久？ | how long | -
+L This one's unlimited. | 這個是吃到飽的。 | unlimited | -
+L After ten gigs, it slows down. | 超過 10GB，速度會變慢。 | slows down | -
+L There's no contract. | 不用綁約。 | no contract | -
+L Is your phone unlocked? | 您的手機沒有綁電信公司吧？ | unlocked | -
+L Just scan this code. | 掃這個碼就可以了。 | scan | -
+L You're all set. | 都弄好了。 | all set | -
+
+[講清楚]
+O 你到美國的第二天，想買上網用的 SIM 卡，要用兩個星期。你大部分是看地圖和影片，很少打電話。你的手機可以用 eSIM。你還會去鄉下的小鎮，希望那邊也收得到。把這些講給店員聽。
+N Hey, are you looking for a SIM card? | 嗨，您在找 SIM 卡嗎？ | -
+P Yeah, I just need it for two weeks. | 對，我只需要用兩個星期。 | 只用兩個星期 | two weeks/2 weeks/fourteen | ~T12823476
+? How long are you here for? | 您會待多久？
+P I mostly use maps and watch videos. | 我大部分是看地圖和影片。 | 看地圖和影片 | map/maps/video/videos | ~T12881856
+? What do you do on your phone? | 您都用手機做什麼？
+P I hardly ever call, so I only need data. | 我很少打電話，所以只需要上網。 | 很少打電話 | call/calls/data | ~T3364382
+? Do you need to make calls, too? | 您也需要打電話嗎？
+P And my phone works with eSIM. | 還有，我的手機可以用 eSIM。 | 手機可以用免插卡的 | sim/esim/e-sim | -
+? Do you want a card or an eSIM? | 您要實體卡還是 eSIM？
+P Will it work in small towns? | 在鄉下的小鎮能用嗎？ | 問鄉下小鎮能不能用 | town/towns/countryside/country | ~T8776854
+? So are you staying in the city? | 那您都待在市區嗎？
+Z Okay, I've got just the thing for you. | 好，我這裡有剛好適合您的。
+
+[上場]
+O 你到美國的第二天，在手機店買上網用的 SIM 卡。要用兩個星期，大部分是看地圖和影片，很少打電話。你還會去鄉下的小鎮。
+# days
+N Hey there. Need a SIM card? How long are you here for? | 您好，要買 SIM 卡嗎？您會待多久？ | -
+N Hi, looking for a SIM card? How long do you need it? | 嗨，在找 SIM 卡嗎？您要用多久？ | -
+E How many weeks do you need it? | 您要用幾個星期？
+W two 只需要用兩個星期
+A two | I just need it for two weeks. | 我只需要用兩個星期。 | two weeks/2 weeks/fourteen
+R two | Two weeks. Okay, that's easy. | 兩個星期，好，很簡單。
+# use s
+N What do you mostly do on your phone? | 您大部分用手機做什麼？ | -
+N And what do you use your phone for? | 那您手機都拿來做什麼？ | -
+E Do you watch videos or use maps? | 您會看影片、用地圖嗎？
+W map 大部分是看地圖和影片
+A map | I mostly use maps and watch videos. | 我大部分是看地圖和影片。 | map/maps/video/videos
+R map | Okay, so you're gonna need a lot of data. | 好，那您會需要很多流量。
+# call s
+N Do you need to make calls, too? | 您也需要打電話嗎？ | -
+N What about phone calls? | 那打電話呢？ | -
+E Do you call people a lot? | 您常打電話嗎？
+W data 很少打電話，只需要上網
+A data | I hardly ever call. I just need data. | 我很少打電話，只需要上網。 | call/calls/data
+R data | Perfect. That's a lot cheaper. | 太好了，那樣便宜很多。
+# plan
+C 店員拿了一個方案給你看。問他用超過會怎麼樣。
+A over | What happens if I go over? | 用超過會怎麼樣？ | go over/what happens/too much/run out
+I It slows down, but it still works. | 速度會變慢，不過還是能用。 | 變慢，還是可以用
+I It stops until the next day. | 會停掉，隔天才恢復。 | 當天停掉，隔天恢復
+I It stops, and it's ten dollars to add more. | 會停掉，加買要十塊美金。 | 停掉，加買十塊美金
+Q 用超過會怎麼樣？
+# place
+C 你過幾天會去鄉下的小鎮。問他在那裡能不能用。
+A place | Will it work in small towns? | 在鄉下的小鎮能用嗎？ | town/towns/countryside/country/outside
+R place | Yeah, mostly. But it's harder up in the mountains. | 大部分可以，不過山上就比較難了。
+# setup
+N Do you want a card or an eSIM? | 您要實體卡還是 eSIM？ | -
+N We've got cards and eSIMs. Which one do you want? | 我們有實體卡和 eSIM，您要哪一種？ | -
+E Card or eSIM? | 實體卡還是 eSIM？
+W esim 你的手機可以用 eSIM，就選 eSIM
+W card 要實體卡，請他幫你裝
+A card | A card, please. Can you put it in for me? | 我要實體卡，可以幫我裝嗎？ | card/put it in
+A esim | eSIM, please. My phone works with it. | 我要 eSIM，我的手機可以用。 | sim/esim/e-sim
+R card | Sure. Can I see your phone? | 好，手機借我一下好嗎？
+R esim | Great. Just scan this code. | 好，掃這個碼就可以了。
+# id ! <setup
+N Do you have your passport with you? | 您有帶護照嗎？ | -
+E Can I see your passport? | 可以看一下您的護照嗎？
+W here 有，拿給他看
+W bag 在包包裡，請他等一下
+A bag | It's in my bag. Give me a second. | 在我包包裡，等我一下。 | bag/second/minute/wait
+A here | Sure, here you go. | 有，在這裡。 | here/^sure/^yes/^yeah
+R bag | No rush. Take your time. | 不急，慢慢來。
+R here | Thanks. You can have it back. | 謝謝，還給您。
+# offline ! >setup
+N Okay, all done. Are you online now? | 好，弄好了。現在連得上網嗎？ | -
+E Is the internet working? | 可以上網了嗎？
+W no 還是不能用
+W yes 可以了，跟他說謝謝
+A no | No, it's still not working. | 不行，還是不能用。 | not working/still/^no/doesn't/can't
+A yes | Yeah, it's working now. Thanks. | 可以，現在能用了，謝謝。 | ^yeah/^yes/thanks/working now
+R no | Let me turn it off and on. Okay, now it works. | 我把它關掉再打開。好，現在可以了。
+R yes | Awesome. Your maps should work, too. | 太好了，地圖應該也能用了。
+Z You're good to go. Enjoy your trip! | 這樣就可以了，祝您旅途愉快！
+
+[地雷]
+! What happens if I go over? | 這裡的 go over 是「用超過」，不是「走過去」。流量、行李的重量、租車的時間超過了，都可以這樣問。
+! I just need data. | 在手機店講 data 是「上網的流量」。店員常說的 gig 就是 GB，ten gigs 是 10GB。
+
+[字]
+sim cards=SIM 卡
+card=卡; cheapest=最便宜的; days=天; email=電子郵件; charger=充電器; minute=分鐘; happens=發生; runs=（run out＝用完）; lose=弄丟; phone=手機; switch=換; cancel=取消; early=提早; press=按; work=能用; subway=地鐵; canada=加拿大; outside=外面; city=城市; tablet=平板電腦; away=（right away＝馬上）; one's=這個是; scan=掃描; code=條碼; set=弄好; looking=在找; calls=電話; staying=住、待; got=有; thing=東西; weeks=星期; mostly=大部分; use=用; watch=看; videos=影片; ever=曾經; call=打電話; only=只; works=能用; easy=容易; lot=很多; people=人; perfect=太好了; cheaper=比較便宜; still=還是; stops=停掉; next=下一個; day=天; dollars=美元、塊; add=加; more=更多; mountains=山; cards=卡; put=放; passport=護照; rush=趕; time=時間; bag=包包; give=給; second=一下、秒; done=弄好了; online=連上網; working=能用; let=讓; turn=（turn off＝關掉）; awesome=太好了; enjoy=享受; trip=旅行
+sim=SIM 卡; the cheapest one=最便宜的那個; maps=地圖; what happens=會怎麼樣; go over=用超過; runs out=用完; switch phones=換手機; phones=手機; outside the city=出了市區; right away=馬上; unlimited=不限量、吃到飽; gigs=GB（流量單位）; slows down=變慢; slows=變慢; contract=合約; unlocked=沒有綁電信公司; all set=都弄好了; looking for=在找; make calls=打電話; esim=eSIM（不用插卡的 SIM）; esims=eSIM; staying in=待在; just the thing=剛好適合的東西; hardly ever=很少; hardly=幾乎不; data=上網流量; works with=可以用; countryside=鄉下; harder=比較難; up in the mountains=山上; a lot of=很多; a lot cheaper=便宜很多; what about=…呢; still works=還是能用; next day=隔天; it's ten dollars=要十塊美金; add more=加買; put it in=裝進去; with you=在你身上; no rush=不急; take your time=慢慢來; here you go=給你; give me a second=等我一下; have it back=還給你; all done=弄好了; are you online=連得上網嗎; internet=網路; turn it off and on=關掉再打開; let me=讓我; good to go=都好了、可以走了; enjoy your trip=旅途愉快; you're gonna need=你會需要; a minute to think=一分鐘想一下; one=那個; how long=多久
+small=小的; towns=小鎮

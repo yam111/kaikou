@@ -1,0 +1,132 @@
+@no 318
+@title 跟司機說位置
+@sign South Exit
+@goal 電話裡讓司機找到你：你在哪個出口、對面是什麼、旁邊有什麼、你穿什麼
+@npc 司機，叫車來接你的司機，四十歲左右男生，講話輕鬆，人在開車，句子都很短
+@voice us-m
+@scene 你叫了車，站在車站出口外面，司機找不到你，打電話過來
+@persona 你是叫車服務的司機，四十二歲，邊開車邊用耳機講電話，句子都很短、很輕鬆。客人叫了車，你到了附近卻找不到人，所以打電話問。會問對方在哪個出口、看得到什麼、穿什麼衣服，再老實說自己現在在哪裡，跟客人約好在哪裡等。
+
+[骨架]
+= I'm across from 〇〇. | 說你在什麼東西的對面（隔著馬路） | across from
+S I'm across from <the gas station>. | 我在加油站的對面。 | 司機問你在哪裡，你隔著馬路看到加油站。 | ~T13359354
+S I'm across from <the hotel>. | 我在飯店的對面。 | 朋友開車來接你，你在馬路的另一邊。 | ~T13359354
+S I'm across from <the movie theater>. | 我在電影院的對面。 | 你和朋友約好見面，他說沒看到你。 | ~T13359354
+S I'm across from <the parking lot>. | 我在停車場的對面。 | 外送員打來，說找不到你。 | ~T13359354
+S I'm across from <the bus stop>. | 我在公車站牌的對面。 | 導遊在找你，你過馬路買了飲料。 | ~T13359354
+S I'm across from <the main gate>. | 我在大門的對面。 | 朋友在公園門口等，你還沒過馬路。 | ~T13359354
+= Go past 〇〇, and 〇〇. | 說要開過哪裡，然後怎麼樣 | go past
+S Go past <the light>, and <I'm on the right>. | 過了紅綠燈，我在右邊。 | 你跟司機說，要在哪裡接你。 | ~T11632907
+S Go past <the gas station>, and <turn left>. | 過了加油站再左轉。 | 你在車上，幫開車的朋友看地圖。 | ~T11632907
+S Go past <the supermarket>, and <it's the second house>. | 過了超市，第二間房子就是。 | 你住的民宿不好找，司機問是哪一間。 | ~T11632907
+S Go past <the bank>, and <stop before the light>. | 過了銀行，在紅綠燈前面停。 | 你坐在計程車上，快到了。 | ~T11632907
+S Go past <the park>, and <you'll see a red sign>. | 過了公園，就會看到紅色招牌。 | 你跟朋友說，好吃的店在哪裡。 | ~T11632907
+S Go past <the school>, and <it's on the corner>. | 過了學校，就在轉角。 | 外送員問你，你住的地方在哪裡。 | ~T11632907
+= Can you see 〇〇? | 找一個明顯的東西，問對方看不看得到 | can you see
+S Can you see <the bank>? | 看得到銀行嗎？ | 司機說他到附近了，你先講一個大目標。 | ~T9204348
+S Can you see <the big clock>? | 看得到那個大時鐘嗎？ | 車站外面有一個大時鐘，你就在下面。 | ~T9204348
+S Can you see <me waving>? | 看得到我在揮手嗎？ | 車子就在前面，司機還沒看到你。 | ~T3737810
+S Can you see <my yellow jacket>? | 看得到我的黃色外套嗎？ | 車站前人很多，你穿得很顯眼。 | ~T6351119
+S Can you see <my two suitcases>? | 看得到我的兩個行李箱嗎？ | 你把行李箱放在路邊，比較好認。 | ~T9204348
+S Can you see <the tall building>? | 看得到那棟很高的大樓嗎？ | 你就在那棟大樓前面。 | ~T9204348
+
+[聽]
+L I'm here, but I don't see you. | 我到了，可是沒看到您。 | don't see you | -
+L Which side of the street are you on? | 您在馬路的哪一邊？ | which side | -
+L I'm on the other side. | 我在另一邊。 | other side | -
+L It's a one-way street. | 這條是單行道。 | one-way | ~T2268934
+L I can't stop here. | 我不能停在這裡。 | can't stop | -
+L Let me turn around. | 我迴轉一下。 | turn around | -
+L Check the plate before you get in. | 上車前看一下車牌。 | plate | -
+
+[講清楚]
+O 你叫了車，司機找不到你，打電話來。你在車站的南邊出口外面，對面有一間銀行，銀行旁邊有一個很大的紅色招牌。你穿黃色外套，有兩個行李箱。那裡不能停車的話，你可以走到轉角。把這些講給司機聽。
+N Hi, it's your driver. Where are you? | 您好，我是司機，您在哪裡？ | -
+P I'm right outside the south exit. | 我就在南邊出口外面。 | 南邊出口外面 | south/exit | ~T7114023
+? Which exit are you at? | 您在哪個出口？
+P There's a bank across from me. | 我對面有一間銀行。 | 對面有銀行 | across | ~T680338
+? What's around you? | 您附近有什麼？
+P Next to the bank, there's a big red sign. | 銀行旁邊有一個很大的紅色招牌。 | 銀行旁邊有紅色招牌 | sign/red | ~T680338
+? Is there anything else around you? | 附近還有別的東西嗎？
+P I'm wearing a yellow jacket, and I have two suitcases. | 我穿黃色外套，有兩個行李箱。 | 黃色外套，兩個行李箱 | yellow/jacket/suitcase/suitcases | ~T5859000
+? What are you wearing? | 您穿什麼衣服？
+P If you can't stop here, I'll walk to the corner. | 這裡不能停的話，我走到轉角。 | 不能停的話，走到轉角 | corner/walk | -
+? I'm not sure I can stop there. | 我不確定那裡能不能停。
+Z Okay, got it. I'll be right there. | 好，知道了，我馬上到。
+
+[上場]
+O 你叫了車，司機找不到你，打電話來。你在車站的南邊出口外面，對面有一間銀行，旁邊有紅色招牌。你穿黃色外套，有兩個行李箱。
+# exit
+N Hi, it's your driver. Where are you? | 您好，我是司機，您在哪裡？ | -
+N Hey, I'm at the station, but I don't see you. Where are you? | 您好，我到車站了，可是沒看到您。您在哪裡？ | -
+E Which exit are you at? | 您在哪個出口？
+W south 就在南邊出口外面
+A south | I'm right outside the south exit. | 我就在南邊出口外面。 | south/exit
+R south | South exit. Okay, I'm close. | 南邊出口，好，我很近了。
+# near s
+N What's around you? | 您附近有什麼？ | -
+N What do you see from there? | 您從那裡看得到什麼？ | -
+E Is there a store or a sign near you? | 附近有店或招牌嗎？
+W bank 你在銀行的對面
+A bank | I'm across from the bank. | 我在銀行的對面。 | across/bank
+R bank | Oh, the big one. I know it. | 喔，那間大的，我知道。
+# wear s
+N What are you wearing? | 您穿什麼衣服？ | -
+N How will I know it's you? | 我怎麼認得出是您？ | -
+E What color is your jacket? | 您的外套是什麼顏色？
+W yellow 黃色外套，有兩個行李箱
+A yellow | I'm wearing a yellow jacket, and I have two suitcases. | 我穿黃色外套，有兩個行李箱。 | yellow/jacket/suitcase/suitcases
+R yellow | Yellow. Okay, that's easy to see. | 黃色，好，那很好認。
+# where
+C 你沒看到他的車。問他現在在哪裡。
+A where | Where are you now? | 您現在在哪裡？ | where
+I I'm at the north exit. Sorry, wrong side. | 我在北邊出口。抱歉，跑錯邊了。 | 車站的北邊出口
+I I'm at a red light, right before the bank. | 我在等紅燈，還沒到銀行。 | 還沒到銀行，在等紅燈
+I I'm in front of the bank, so I'm across from you. | 我在銀行門口，所以就在您對面。 | 到銀行門口了，在對面
+Q 司機現在在哪裡？
+# meet
+C 問他你要在哪裡等。
+A meet | Where should I wait? | 我要在哪裡等？ | wait/where should
+I Just stay there. I'll come to you. | 留在那裡就好，我過去找您。 | 留在原地
+I Walk to the corner, but don't cross the street. | 請走到轉角，不過不要過馬路。 | 走到轉角，不過馬路
+I Can you cross the street, over to the bank? | 您可以過馬路，到銀行這邊來嗎？ | 過馬路，到銀行那邊
+Q 要在哪裡等車？
+# see
+N Okay, I'm almost there. Can you see my car? | 好，我快到了，看得到我的車嗎？ | -
+N I'm coming up now. White car. Do you see me? | 我快開到了，白色的車，看到我了嗎？ | -
+E Do you see a white car? | 有看到一台白色的車嗎？
+W see 看到了，問他看不看得到你在揮手
+W notyet 還沒看到，問他看不看得到紅色招牌
+A notyet | Not yet. Can you see the red sign? | 還沒。您看得到紅色招牌嗎？ | not yet/^no/red sign/don't see
+A see | Yeah. Can you see me waving? | 看到了。您看得到我在揮手嗎？ | waving/^yeah/^yes/i see
+R notyet | Yeah, I see it. Ten more seconds. | 有，看到了，再十秒。
+R see | Oh, there you are! | 喔，看到您了！
+# oneway ! >near <meet
+N This is a one-way street, so I can't turn in. | 這條是單行道，所以我轉不進去。 | -
+E I can't drive in there. Can you walk a little? | 我開不進去，您可以走一點路嗎？
+W corner 沒關係，說你走到轉角
+W far 問他要走多遠
+A far | How far do I have to walk? | 我要走多遠？ | how far/how long
+A corner | Okay, I'll walk to the corner. | 好，我走到轉角。 | corner/^okay/^sure/i'll walk
+R far | Not far. It's about a minute. | 不遠，大概一分鐘。
+R corner | Perfect. Thank you. | 太好了，謝謝您。
+# plate ! >see
+N Hey, check my plate before you get in, okay? | 對了，上車前看一下我的車牌，好嗎？ | -
+E Make sure it's my car, okay? | 要確認是我的車喔。
+W ask 問他車牌是幾號
+W ok 好，你會看
+A ask | What's your plate number? | 您的車牌是幾號？ | number/what's
+A ok | Okay, I'll check. | 好，我會看。 | ^okay/^sure/^yes/^yeah/check
+R ask | It ends in two four seven. | 最後三個數字是二四七。
+R ok | Great. It ends in two four seven. | 好，最後三個數字是二四七。
+Z Hi there! Let me get those bags for you. | 您好！我幫您拿行李。
+
+[地雷]
+! I'm across from the bank. | across from 是「在…對面」，隔著馬路的時候最常用。in front of 是「在…前面」，就在門口那一帶。講錯，司機可能會停到馬路的另一邊。
+! Stop before the light. | before the light 是「還沒到紅綠燈」，past the light 是「過了紅綠燈」。這兩個講反，司機就開過頭了。
+
+[字]
+south exit=南邊出口
+across=在對面; gas=汽油; station=車站; hotel=飯店; movie=電影; theater=電影院; parking=停車; lot=（parking lot＝停車場）; bus=公車; stop=停; main=主要的; gate=大門; past=過了、經過; light=紅綠燈; turn=轉; left=左邊; second=第二; house=房子; bank=銀行; park=公園; red=紅色的; sign=招牌; school=學校; corner=轉角; big=大; clock=時鐘; jacket=外套; suitcases=行李箱; tall=高; building=大樓; side=邊; street=街、馬路; other=另一個; one-way=單程的; let=讓; around=附近; check=看一下、確認; plate=車牌; driver=司機; exit=出口; else=別的; wearing=穿著; got=（got it＝知道了）; outside=外面; next=（next to＝在…旁邊）; walk=走路; close=近; store=店; color=顏色; easy=容易; wrong=錯的; front=前面; stay=待著; cross=過（馬路）; wait=等; almost=快要; car=車子; coming=過來; more=再; yet=還（沒）; drive=開車; little=一點; far=遠; minute=分鐘; perfect=太好了; number=號碼; bags=行李
+across from=在…對面; gas station=加油站; movie theater=電影院; parking lot=停車場; bus stop=公車站牌; main gate=大門; go past=經過、開過; the light=紅綠燈; turn left=左轉; on the right=在右邊; a red sign=紅色招牌; on the corner=在轉角; me waving=我在揮手; waving=揮手; which side=哪一邊; on the other side=在另一邊; turn around=迴轉; around you=您附近; let me=讓我; get in=上車; anything else=還有別的; got it=知道了; right there=馬上到; right outside=就在外面; next to=在…旁邊; easy to see=好認; wrong side=跑錯邊; in front of=在…門口; cross the street=過馬路; over to=到…那邊; almost there=快到了; coming up=快開到了; there you are=看到您了; ten more seconds=再十秒; not yet=還沒; turn in=轉進去; a little=一點; how far=多遠; make sure=要確認; plate number=車牌號碼; ends in=尾數是; ends=結尾; yellow=黃色的; north=北邊; white=白色的; seconds=秒; big one=大的那間; at a red light=在等紅燈
+supermarket=超市

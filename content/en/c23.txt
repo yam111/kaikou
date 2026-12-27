@@ -1,0 +1,129 @@
+@no 323
+@title 症狀怎麼變
+@sign Follow-Up
+@goal 回診時把這三天從頭講清楚：一開始怎樣、後來怎麼變、藥有沒有效，再聽懂接下來要做什麼
+@npc 醫生，不用預約的診所，五十幾歲女生，講話輕鬆，會一件一件問
+@voice au-f
+@scene 診所的看診間，三天前你因為喉嚨痛來看過，今天回診
+@persona 你是美國診所的醫生，五十五歲，澳洲人，在美國工作很多年，講話輕鬆、有耐心。三天前看過這位病人，今天是回診。會照順序問這幾天怎麼樣、什麼時候開始發燒、藥有沒有效、晚上睡得好不好，再說接下來要做什麼。只問狀況，不講病名，也不講藥名和藥量。病人聽不懂就換短一點的講法。
+
+[骨架]
+= At first 〇〇, but then 〇〇. | 講一開始怎樣、後來怎麼變 | at first
+S At first <it was just my throat, but then I got a fever>. | 一開始只有喉嚨痛，後來發燒了。 | 醫生問怎麼變的：第一天是喉嚨不舒服，隔天體溫也高了。 | ~T6818608
+S At first <it was fine, but then it got worse>. | 一開始還好，後來變嚴重了。 | 上星期跌倒，當時沒感覺，過了幾天腳越來越不舒服。 | ~T6818608
+S At first <it was just itchy, but then it turned red>. | 一開始只是癢，後來變紅了。 | 手被蟲咬，本來只是想抓，現在顏色也變了。 | ~T6818608
+S At first <it was just one knee, but now it's both>. | 一開始只有一個膝蓋，現在兩個都是。 | 現在兩隻腳都不舒服，醫生問是怎麼開始的。 | ~T6818608
+S At first <the pills worked, but then they stopped working>. | 一開始藥有效，後來就沒效了。 | 剛吃的那兩天有用，這幾天吃了跟沒吃一樣。 | ~T10503611
+S At first <I felt better, but then the cough came back>. | 一開始有好一點，後來又開始咳了。 | 本來以為要好了，昨天又咳個不停。 | ~T10503611
+= Even after 〇〇, 〇〇. | 講你做了什麼，還是沒有好 | even after
+S Even after <taking the medicine, I still have a fever>. | 吃了藥，還是在發燒。 | 藥都有按時吃，體溫還是很高。 | ~T34346
+S Even after <a full night's sleep, I'm still tired>. | 睡了一整晚，還是很累。 | 昨天躺了十個小時，起來全身還是很沉。 | ~T34346
+S Even after <two days of rest, I still feel weak>. | 休息了兩天，還是沒什麼力氣。 | 週末都躺著，今天走幾步路就想坐下。 | ~T34346
+S Even after <a hot shower, I'm still cold>. | 洗了熱水澡，還是覺得冷。 | 剛從浴室出來，衣服穿很多，身體還是在發抖。 | ~T34346
+S Even after <icing it all night, it's still swollen>. | 冰敷了一整晚，還是腫的。 | 腳踝扭到，冰塊換了三次，早上看起來還是很大一包。 | ~T34346
+S Even after <I ate something, I still felt dizzy>. | 吃了點東西，還是頭暈。 | 以為是肚子餓才站不穩，吃完三明治還是一樣。 | ~T34346
+= It comes and goes. / It gets 〇〇. | 講時好時壞、什麼時候最嚴重 | comes and goes/gets/get
+S The <pain> comes and goes. | 痛一陣一陣的。 | 肚子不舒服十分鐘，又沒事，過一下又來了。 | T10695759
+S The <fever> comes and goes. | 一下發燒、一下又退。 | 量體溫，早上正常，晚上又很高，每天都這樣。 | ~T10695759
+S <The cough gets worse at night>. | 晚上咳得更厲害。 | 白天還好，一躺下來準備睡覺就停不了。 | -
+S <It gets better in the afternoon>. | 下午會好一點。 | 早上起床最難受，吃過午餐就舒服多了。 | -
+S <It gets worse when I lie down>. | 躺下來會更嚴重。 | 醫生問什麼姿勢最不舒服，你坐著反而沒事。 | -
+S <I get hot, and then I get cold>. | 一下熱、一下冷。 | 一下踢被子，一下又蓋兩條，醫生問你感覺怎樣。 | -
+
+[聽]
+L How have you been since your last visit? | 上次看完之後，狀況怎麼樣？ | since your last visit | -
+L How high did the fever get? | 最高燒到幾度？ | How high | -
+L How's your appetite? | 胃口怎麼樣？ | appetite | -
+L Open wide and say "ah." | 嘴巴張大，說「啊」。 | Open wide | -
+L Let me listen to your lungs. | 我聽一下你的肺。 | listen to your lungs | -
+L Let's try something different. | 我們換別的藥試試看。 | something different | -
+L If it's not gone in three days, come back and see me. | 三天後還沒好的話，再回來找我。 | come back | -
+
+[講清楚]
+O 三天前，你因為喉嚨痛來看醫生，拿了藥。隔天開始發燒、咳嗽。吃了藥，燒有退一點，可是一到晚上又燒起來，咳到睡不著。今天回診，把這三天講給醫生聽。
+N Hi, good to see you again. So how have you been? | 你好，又見面了。你這幾天怎麼樣？ | -
+P At first, it was just a sore throat. | 一開始只有喉嚨痛。 | 一開始只有喉嚨痛 | throat/at first | ~T417891
+? How did it start? | 一開始是怎樣？
+P Then the next day, I got a fever and a cough. | 隔天就開始發燒、咳嗽。 | 隔天開始發燒、咳嗽 | next day/second day/day after | ~T529792
+? Did anything else start after that? | 之後還有出現別的症狀嗎？
+P The medicine brought the fever down a little. | 吃了藥，燒有退一點。 | 吃了藥，燒退一點 | medicine/down | ~T10020441
+? Is the medicine helping? | 藥有效嗎？
+P But at night, it goes right back up. | 可是一到晚上，又燒起來。 | 可是晚上又燒起來 | at night/back up | -
+? And how are the nights? | 那晚上呢？
+P I'm coughing so much, I can't sleep. | 我咳到睡不著。 | 咳到睡不著 | sleep | ~T5916335
+? Are you getting any rest? | 你有好好休息嗎？
+Z Okay, that's really helpful. Let me take a look at your throat. | 好，這些很有幫助。我看一下你的喉嚨。
+
+[上場]
+O 你坐在看診間。三天前因為喉嚨痛來拿過藥，隔天開始發燒、咳嗽。吃了藥，燒有退一點，可是一到晚上又燒起來，睡不著。後天本來要去旅行。
+# how
+N Hi again. So, how have you been feeling? | 你好，又見面了。這幾天覺得怎麼樣？ | -
+N Good to see you. How have the last three days been? | 你好。這三天過得怎麼樣？ | -
+E How do you feel? | 你覺得怎麼樣？
+W fever 一開始只有喉嚨痛，後來發燒了
+A fever | At first it was just my throat, but then I got a fever. | 一開始只有喉嚨痛，後來發燒了。 | fever/throat/at first
+R fever | A fever, too? That's no fun at all. | 還發燒了？那很難受耶。
+# when s
+N When did the fever start? | 什麼時候開始發燒的？ | -
+N And how long have you had the fever? | 那發燒多久了？ | -
+E What day did it start? | 是哪一天開始的？
+W next 來這裡的隔天開始的
+A next | It started the day after I came here. | 來這裡的隔天開始的。 | day after/next day/second day/two days ago
+R next | So that's two days now. Okay. | 那就是兩天了，好。
+# med s
+N Is the medicine helping at all? | 藥有沒有效？ | -
+N Did the medicine help with the fever? | 吃了藥，燒有退嗎？ | -
+E Does the medicine help? | 藥有效嗎？
+W little 吃了藥，燒有退一點
+A little | It brought the fever down a little. | 燒有退一點。 | fever down/went down/brought/helped/a little better
+R little | Okay, so it's doing something. | 好，那還是有一點作用。
+# night s
+N How are you doing at night? | 晚上的狀況怎麼樣？ | -
+N Are you able to sleep at night? | 你晚上睡得著嗎？ | -
+E How are the nights? | 晚上怎麼樣？
+W bad 一到晚上又燒起來，睡不著
+A bad | The fever comes back at night, and I can't sleep. | 一到晚上又燒起來，我睡不著。 | at night/sleep/back up/comes back
+R bad | That sounds miserable. No wonder you're so tired. | 聽起來好難受，難怪你這麼累。
+# after
+C 問醫生，現在這個藥要不要繼續吃。
+A ask | Should I keep taking this medicine? | 我要繼續吃這個藥嗎？ | keep taking/medicine/still take/stop taking/pills
+I Yes, keep taking it. I'll give you something for the cough, too. | 對，繼續吃。我也開咳嗽的藥給你。 | 繼續吃，再加咳嗽的藥
+I No, let's switch to a different one. Stop taking the old one. | 不用，我們換別的藥。舊的就不要吃了。 | 換別的藥，舊的不要吃
+I Give it two more days. If you're not better, come back. | 再吃兩天看看。沒好的話，再回來。 | 再吃兩天，沒好再來
+Q 藥要怎麼吃？
+# trip
+C 後天要去旅行，問醫生可不可以去。
+A ask | I have a trip in two days. Can I still go? | 我兩天後要去旅行，還可以去嗎？ | trip/travel/still go/fly/flight
+R ask | If the fever's gone by then, sure. Just take it easy. | 到時候燒退了就可以，不要太累就好。
+R ask | Hmm, not if you still have a fever. | 嗯…還在發燒的話就先不要。
+# around ! <after
+N Is anyone around you sick, too? | 你身邊有人也生病嗎？ | -
+E Is anyone else sick at home? | 家裡還有別人生病嗎？
+W yes 有，室友也在咳嗽
+W no 沒有
+A no | No, nobody else is sick. | 沒有，沒有別人生病。 | ^no/nobody/no one/not really
+A yes | Yeah, my roommate's coughing, too. | 有，我室友也在咳嗽。 | ^yes/^yeah/roommate/coughing
+R yes | Ah, then you might both have the same thing. | 啊，那你們兩個可能是一樣的病。
+R no | Okay, good. Let's keep it that way. | 好，那就好，希望不要傳染給別人。
+# lungs ! >how <after
+N I'm going to listen to your lungs. Could you take off your jacket? | 我要聽一下你的肺，可以把外套脫掉嗎？ | -
+E Can you take your jacket off? | 可以把外套脫掉嗎？
+W ok 好，你照做
+W shirt 問她衣服要不要也掀起來
+A shirt | Should I lift my shirt, too? | 衣服也要掀起來嗎？ | shirt/lift
+A ok | Sure, no problem. | 好，沒問題。 | ^sure/^okay/^yes/^yeah/problem
+R shirt | Just a little. Now breathe in... and out. Good. | 一點點就好。來，吸氣…吐氣…好。
+R ok | Thanks. Now breathe in... and out. Good. | 謝謝。來，吸氣…吐氣…好。
+Z Get some rest, okay? Feel better soon. | 好好休息，好嗎？祝你早日康復。
+Z Take care. Call us if anything changes. | 保重。有什麼變化就打電話來。
+
+[地雷]
+! The fever went down. | 退燒是 go down（體溫降下來），開始發燒是 get a fever。The fever came back 是「又燒起來了」。
+! The pain comes and goes. | 痛一陣一陣的，就說 comes and goes（來了又走）。一直痛、都沒停過，可以說 It hurts all the time。
+
+[字]
+fever=發燒
+first=首先; throat=喉嚨; got=有了; fine=還好; red=紅色的; knee=膝蓋; both=兩個都; pills=藥丸; worked=有效; stopped=停了; working=有效; better=比較好; cough=咳嗽; came=來（過去）; even=甚至、更; medicine=藥; still=還; full=完整的; sleep=睡覺; tired=累; days=天; rest=休息; feel=覺得; weak=沒力氣; hot=熱的; shower=淋浴; cold=冷; iced=冰敷過; swollen=腫起來; ate=吃了; dizzy=頭暈; pain=痛; comes=來; goes=去; gets=變得; night=晚上; afternoon=下午; lie=躺、趴; since=從…開始; last=過去的; visit=來看診; high=高; open=打開; wide=寬、大大地; ah=啊; let=讓; listen=聽; try=試; different=不一樣的; gone=好了、退了; start=開始; else=別的、其他; helping=有幫助; nights=晚上; getting=得到; look=看; sore=痛的; next=下一個; day=天; brought=（brought… down＝讓…降下來）; little=一點; much=很多; feeling=覺得（現在）; thing=東西; started=開始; help=幫忙; doing=過得、狀況; able=能; sounds=聽起來; keep=繼續; taking=在吃（藥）; give=給; switch=換; stop=停; old=舊的、老的; more=更多; easy=容易; trip=旅行; around=在…身邊; sick=生病; home=家; way=方式; nobody=沒有人; jacket=外套; lift=掀起來; problem=問題; soon=很快; care=照顧; call=打電話; changes=有變化; went=去了
+at first=一開始; got a fever=發燒了; got worse=變嚴重了; turned red=變紅了; itchy=癢; came back=又來了; even after=就算…之後（還是）; full night's sleep=睡飽一整晚; hot shower=熱水澡; comes and goes=一陣一陣的; gets worse=變更嚴重; gets better=變好; lie down=躺下來; last visit=上次來看診; how high=多高; appetite=胃口; open wide=嘴巴張大; listen to=聽; lungs=肺; come back=再回來; sore throat=喉嚨痛; next day=隔天; goes right back up=馬上又升上去; right back up=馬上又升上去; coughing=在咳嗽; so much=這麼多、這麼厲害; look at=看; take a look at=看一下; good to see you=很高興見到你; good to see you again=很高興又見到你; how have you been=你最近怎麼樣; day after=…的隔天; keep taking=繼續吃（藥）; stop taking=不要再吃（藥）; switch to=換成; in two days=兩天後; take it easy=放輕鬆、不要太累; poor thing=好可憐; no wonder=難怪; miserable=很難受; breathe in=吸氣; take off=脫掉; back and forth=來來回回; passing=傳來傳去; feel better soon=早日康復; take care=保重; went down=降下來了; doing something=有作用; that way=那樣; keep it that way=保持那樣; at night=晚上; helpful=很有幫助; roommate's=室友正在; fever's=發燒已經; shirt=衣服（襯衫、T恤）; felt=覺得（過去）; worse=更嚴重; something different=不一樣的（藥）; give it=再等、再試; more days=再…天; able to=可以; other=別的; let me=讓我; get some rest=好好休息; nobody else=沒有別人; anyone else=別人; is anyone=有人…嗎; if anything changes=有什麼變化的話; help with=對…有幫助; at home=家裡; comes back=又來; by then=到那時候; all the time=一直
+last three days=過去這三天; stopped working=沒效了
+icing=冰敷; fun=好玩（no fun＝不好受）; same=一樣的; the same thing=一樣的東西、一樣的病

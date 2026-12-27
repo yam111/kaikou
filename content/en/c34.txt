@@ -1,0 +1,124 @@
+@no 334
+@title 比較兩邊的生活
+@sign Open Late
+@goal 講得出兩邊的生活差在哪、各有什麼好處，說你比較喜歡哪邊，再問對方想住哪裡
+@npc 朋友，三十幾歲男生，在這個小鎮長大，剛跟你變熟，講話隨和，愛開玩笑
+@voice us-m
+@scene 晚上十點，美國小鎮的街上只剩一個賣熱湯麵的攤子還亮著，你跟朋友吃完走回家，對面的店早就關了，貓在門口睡覺
+@persona 你是在小鎮長大的美國人，三十三歲男生，在鎮上的修車廠上班，沒有長住過別的地方。剛跟這位台灣朋友變熟，很好奇台灣的生活。聽到不一樣的地方，會先開一句玩笑，再多問一句。講話隨和，一次只問一件事，不會說哪一邊比較差。
+
+[骨架]
+= Compared to 〇〇, 〇〇. | 拿兩邊來比，說哪裡不一樣 | compared
+S Compared to <Taiwan, it's so quiet here>. | 跟台灣比，這裡好安靜。 | 窗外一點聲音都沒有，你家鄉半夜還聽得到機車。 | ~T35931
+S Compared to <New York, rent here is cheap>. | 跟紐約比，這裡的房租很便宜。 | 朋友問你怎麼搬來小鎮，你以前在大城市每個月多付一倍。 | ~T35931
+S Compared to <last year, work is a lot easier>. | 跟去年比，工作輕鬆多了。 | 朋友問你最近忙不忙，你以前天天加班，現在六點就下班。 | ~T35931
+S Compared to <flying, the bus takes forever>. | 跟搭飛機比，坐巴士要坐超久。 | 你為了省錢坐了九個小時的車，朋友問你累不累。 | ~T35931
+S Compared to <my brother, I'm pretty quiet>. | 跟我哥比，我算安靜的。 | 朋友笑你話很多，你說家裡還有一個更吵的。 | ~T3626702
+S Compared to <my old place, this kitchen is huge>. | 跟我以前住的地方比，這個廚房超大。 | 朋友來你的新家參觀，你以前只有一個小爐子。 | ~T23449
+= The good thing about 〇〇 is 〇〇. | 說好處在哪，後面用 but 接麻煩的地方 | the good thing/a good thing
+S The good thing about <living here is it's quiet>. | 住這裡的好處是很安靜。 | 朋友問你喜歡這個小鎮什麼，你每天都一覺到天亮。 | ~T7834038
+S The good thing about <winter is there are no mosquitoes>. | 冬天的好處是沒有蚊子。 | 朋友一直抱怨天氣冷，你想到夏天滿腿的包。 | ~T7834038
+S The good thing about <my job is I can work from home>. | 我這份工作的好處是可以在家上班。 | 朋友每天塞車一小時，問你喜歡自己的工作嗎。 | ~T7834038
+S The good thing about <the bus is it's cheap, but it's slow>. | 公車的好處是便宜，可是很慢。 | 朋友問你怎麼不開車，你說省錢，只是每站都停。 | ~T7834038
+S The good thing about <my place is the rent, but it's tiny>. | 我住的地方好在房租，可是很小。 | 朋友羨慕你一個月只付五百，你說床跟廚房只差兩步。 | ~T7834038
+S The good thing about <cooking is it's cheap, but I hate doing dishes>. | 自己煮的好處是便宜，可是我討厭洗碗。 | 朋友問你怎麼最近又在外面吃，你家水槽堆滿了盤子。 | ~T7834038
+= It depends on 〇〇. | 不想選邊，說要看情況 | depends/depend
+S It depends on <what you want>. | 要看你想要什麼。 | 朋友問住鄉下好還是住城市好，你覺得每個人不一樣。 | ~T3731379
+S It depends on <the day>. | 要看哪一天。 | 朋友問你平常幾點到家，你有時候六點，有時候十點。 | ~T456087
+S It depends on <where you live>. | 要看你住哪裡。 | 朋友問台灣的房租貴不貴，市區跟郊外差很多。 | ~T9454401
+S It depends on <the weather>. | 要看天氣。 | 朋友問你明天要不要爬山，你抬頭看，雲很厚。 | T456087
+S It depends on <how hungry you are>. | 要看你有多餓。 | 朋友問一份大薯夠不夠兩個人吃。 | T9431733
+S It depends on <my mood>. | 要看我的心情。 | 朋友問你喜歡吃辣還是不辣，你每天的答案都不一樣。 | T4853367
+
+[聽]
+L So how's life here compared to Taiwan? | 跟台灣比起來，這裡的生活怎麼樣？ | compared to Taiwan | -
+L This whole town shuts down at eight. | 這整個小鎮八點就都關門了。 | shuts down at eight | -
+L The nearest store's a ten-minute drive. | 最近的店要開車十分鐘。 | a ten-minute drive | -
+L You get used to it after a while. | 過一陣子就習慣了。 | get used to it | ~T33010
+L It's got its ups and downs. | 有好有壞啦。 | ups and downs | -
+L I kinda wanna try living in a big city. | 我有點想住住看大城市。 | living in a big city | -
+
+[講清楚]
+O 朋友問你，這裡跟台灣的生活哪裡不一樣。跟這裡比，台灣的店開到很晚。方便是很好，可是在那裡上班的人很辛苦。這裡晚上很安靜，你睡得很好，不過半夜突然想買東西就沒辦法了。兩邊你都喜歡。把這些講給他聽。
+N So how's life here compared to Taiwan? | 跟台灣比起來，這裡的生活怎麼樣？ | -
+P Compared to here, stores in Taiwan stay open really late. | 跟這裡比，台灣的店開到很晚。 | 台灣的店開到很晚 | stores/open/late | ~T35931
+? What are nights like over there? | 那邊的晚上是什麼樣子？
+P The good thing is it's convenient, but it's hard on the workers. | 好處是很方便，可是在那裡上班的人很辛苦。 | 方便，可是店員很辛苦 | convenient/workers/hard on | ~T7834038
+? What do you think about stores staying open that late? | 你覺得店開到那麼晚怎麼樣？
+P Here, it's so quiet at night. I sleep really well. | 這裡晚上好安靜，我睡得很好。 | 這裡安靜，睡得很好 | quiet/sleep | -
+? What about here? How are the nights for you? | 那這裡呢？你覺得晚上怎麼樣？
+P But if I want something at midnight, I'm out of luck. | 不過半夜想買什麼，就沒辦法了。 | 半夜想買東西就沒辦法 | midnight/out of luck | -
+? Is there anything you don't like about it here? | 這裡有沒有什麼你不喜歡的？
+P So I like both. It depends on my mood. | 所以兩邊我都喜歡，看心情。 | 兩邊都喜歡，看心情 | both/mood/depends | ~T4853367
+? So which one do you like better? | 那你比較喜歡哪一邊？
+Z Huh. I've never lived anywhere else, so that's really interesting. | 喔～我沒住過別的地方，所以聽你講很有意思。
+
+[上場]
+O 晚上十點，你跟朋友在路邊攤吃完熱湯麵，走在小鎮的街上，旁邊的店都關了。跟這裡比，台灣的店開到很晚，很方便，可是在那裡上班的人很辛苦。這裡晚上安靜，你睡得很好。
+# diff
+N So how's life here compared to Taiwan? | 跟台灣比起來，這裡的生活怎麼樣？ | -
+N So what's the biggest difference between here and Taiwan? | 這裡跟台灣最大的差別是什麼？ | -
+E What's different here? | 這裡有什麼不一樣？
+W late 跟這裡比，台灣的店開到很晚
+A late | Compared to here, stores in Taiwan stay open really late. | 跟這裡比，台灣的店開到很晚。 | stores/open/late
+R late | Man, I'd love that. This whole town shuts down at eight. | 哇，真羨慕。這整個小鎮八點就都關門了。
+# work s
+N But isn't that hard on the people who work there? | 可是在那裡上班的人不會很辛苦嗎？ | -
+N So is it a good thing, being open that late? | 那開到那麼晚，是好事嗎？ | -
+E Is that hard for the workers? | 上班的人會不會很辛苦？
+W hard 好處是很方便，可是在那裡上班的人很辛苦
+A hard | The good thing is it's convenient, but it's hard on the workers. | 好處是很方便，可是在那裡上班的人很辛苦。 | convenient/workers/hard on
+R hard | Yeah, I used to work nights at a gas station. It's rough. | 對啊，我以前在加油站上過夜班，很累。
+# here s
+N What about here? What do you think of the nights? | 那這裡呢？你覺得晚上怎麼樣？ | -
+N So aren't the nights here kind of boring? | 那這裡的晚上不會有點無聊嗎？ | -
+E Do you like the nights here? | 你喜歡這裡的晚上嗎？
+W quiet 這裡晚上好安靜，你睡得很好
+A quiet | It's so quiet here at night. I sleep really well. | 這裡晚上好安靜，我睡得很好。 | quiet/sleep
+R quiet | Ha, yeah. Even that cat's already asleep. | 哈，對啊，連那隻貓都已經睡著了。
+# prefer
+N So if you had to pick, here or Taiwan? | 那一定要選的話，這裡還是台灣？ | -
+N So which one do you like better? | 那你比較喜歡哪一邊？ | -
+E Which is better, here or Taiwan? | 哪裡比較好，這裡還是台灣？
+W mood 兩邊都喜歡，看心情
+W here 選這裡，因為終於可以好好睡覺
+W taiwan 選台灣，半夜兩點也買得到麵
+A mood | I like both. It depends on my mood. | 兩邊我都喜歡，看心情。 | both/mood/depends
+A taiwan | Taiwan. I can get noodles at two in the morning. | 台灣，半夜兩點也買得到麵。 | taiwan/noodles/morning
+A here | Here. I can finally get some sleep. | 這裡，我終於可以好好睡覺了。 | here/sleep/quiet
+R mood | Fair enough. I can't even pick a pizza topping. | 有道理，我連披薩要加什麼料都選不出來。
+R taiwan | Noodles at 2 a.m.? Okay, I'm moving there. | 半夜兩點的麵？好，我要搬去那裡。
+R here | See? Small towns are the best. | 你看吧？小鎮最棒了。
+# back
+C 換你問他：如果可以住任何地方，他想住哪裡。
+A back | If you could live anywhere, where would you live? | 如果可以住任何地方，你想住哪裡？ | live/where would
+I Somewhere by the beach. I'd go surfing every morning. | 海邊的某個地方，我每天早上都要去衝浪。 | 海邊，每天早上衝浪
+I Honestly? Right here. My mom lives two blocks away. | 老實說？就這裡。我媽就住在兩條街外。 | 就住這裡，媽媽在附近
+I Maybe a big city, but just for a year. | 也許大城市吧，不過住一年就好。 | 大城市，住一年就好
+Q 他想住哪裡？
+# rent ! >diff
+N So is rent cheaper over there? | 那邊的房租比較便宜嗎？ | -
+E Is rent cheap in Taiwan? | 台灣的房租便宜嗎？
+W place 要看你住哪裡，台北很貴
+A place | It depends on where you live. Taipei's expensive. | 要看你住哪裡，台北很貴。 | depends/where you live/expensive
+R place | Sounds like every big city. | 聽起來每個大城市都一樣。
+# home ! >here
+N Do you ever get homesick? | 你會想家嗎？ | -
+E Do you miss Taiwan? | 你想念台灣嗎？
+W yes 會，通常是肚子餓的時候
+W no 還好，每個星期都跟家人視訊
+A no | Not really. I video call my family every week. | 還好，我每個星期都跟家人視訊。 | ^not/^no/call/family/every week
+A yes | Yeah, usually when I'm hungry. | 會，通常是肚子餓的時候。 | ^yeah/^yes/hungry/sometimes
+R yes | Ha! Then let's get you some more noodles next time. | 哈！那下次再帶你多吃點麵。
+R no | Every week? That's really sweet. | 每個星期？好溫馨喔。
+Z All right, this is my street. See you tomorrow! | 好，我走這條街，明天見！
+
+[地雷]
+! Compared to Taiwan, it's cold here. | 開頭是 compared，後面有 d。講成 compare to Taiwan，對方聽得懂，但文法不對。
+! It depends. | 不想選邊，單獨一句 It depends. 就是「看情況」。常見的錯是多加一個 is，講成 It's depend。
+
+[字]
+compared to=跟…比
+taiwan=台灣; quiet=安靜; new=新的; york=（New York 是紐約）; rent=房租; cheap=便宜; last=上一個（last year＝去年）; year=年; work=工作; lot=（a lot＝…很多）; easier=比較簡單; flying=搭飛機; bus=公車; takes=要花（時間）; forever=好久、永遠; brother=哥哥、弟弟; pretty=滿、相當; old=舊的（old place＝以前住的地方）; place=地方; kitchen=廚房; huge=超大; thing=事、點（the good thing＝好處）; living=住; winter=冬天; job=工作; home=家; slow=慢; tiny=很小的; cooking=做菜; hate=討厭; doing=做; dishes=盤子; depends=要看; day=天; live=住; weather=天氣; hungry=餓; mood=心情; whole=整個; town=城鎮; nearest=最近的; ten-minute=十分鐘的; drive=開車; used=（get used to＝習慣、used to＝以前都…）; while=一段時間; got=（it's got＝它有）; kinda=有點（kind of 的口語）; try=試; big=大; city=城市; nights=晚上; stores=店; being=（是…的樣子）; open=開著、營業; night=晚上; better=比較好; huh=喔（第一次聽到）; never=從來沒有; anywhere=任何地方; else=別的; stay=（stay open＝一直開著）; late=晚; hard=辛苦（hard on＝讓…很辛苦）; sleep=睡覺; midnight=半夜十二點; luck=運氣; both=兩個都; difference=差別; between=在…之間; different=不一樣的; man=天啊、老兄; love=很喜歡; people=人; gas=（gas station＝加油站）; station=（gas station＝加油站）; rough=辛苦、難熬; kind=（kind of＝有點）; boring=無聊; ha=哈; even=連; already=已經; asleep=睡著; pick=挑; fair=（fair enough＝有道理）; enough=（fair enough＝有道理）; pizza=披薩; noodles=麵; m=（a.m.＝半夜到中午前）; moving=搬家; small=小的; towns=城鎮（old towns＝古老的小鎮）; best=最好的; morning=早上; finally=終於; somewhere=某個地方; beach=海邊; surfing=衝浪; every=每一個; honestly=老實說; mom=媽媽; lives=住; blocks=路口、街區; away=距離（two blocks away＝隔兩條街）; maybe=也許; cheaper=比較便宜; sounds=聽起來; expensive=貴; ever=曾經; miss=想念; more=更多; next=下一個; time=時間; week=禮拜; sweet=溫暖、貼心; video=（video call＝視訊）; call=（video call＝視訊）; family=家人; usually=通常; street=街; tomorrow=明天; cold=冷
+2=2; mosquitoes=蚊子; life=生活; shuts=（shuts down＝關門）; store's=店（store is）; ups=（ups and downs＝有好有壞）; downs=（ups and downs＝有好有壞）; lived=住過; interesting=有意思; convenient=方便; workers=員工、上班的人; biggest=最大的; cat's=貓（cat is）; topping=（披薩上加的）料; taipei's=台北（Taipei is）; homesick=想家
+staying=（stay open＝繼續開著）

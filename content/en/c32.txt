@@ -1,0 +1,121 @@
+@no 332
+@title 電影動畫心得
+@sign Movie Night
+@goal 看完電影，講得出好不好看、最感動哪一段、哪裡有點可惜，也問得出對方的看法
+@npc 語言交換朋友，二十幾歲男生，澳洲人，認識兩個月，愛看動畫，很容易哭
+@voice au-m
+@scene 晚上的電影院出口，海報上是一間小房子和一條長長的路，你們剛看完這部動畫，手上拿著爆米花盒
+@persona 你是跟對方語言交換認識的朋友，二十八歲，澳洲人，認識兩個月，愛看動畫，很容易哭。你們剛一起看完一部動畫電影，講兩兄弟住在小房子裡，後來弟弟離開了家。走出電影院，你想聊心得，會問覺得怎麼樣、喜歡哪一段、哪裡可惜、給幾分，也會講自己的看法。對方聽不懂就換短一點的講法。
+
+[骨架]
+= It was 〇〇 than I expected. | 跟原本想的比起來怎麼樣 | than I expected
+S It was <a lot longer> than I expected. | 比我想的長很多。 | 看完走出來，外面的店都關門了。 | ~T6846743
+S It was <less scary> than I expected. | 沒有我想的那麼恐怖。 | 進場前你先去了三次廁所，結果全程沒叫。 | ~T2769054
+S It was <funnier> than I expected. | 比我想的還好笑。 | 這是第二集，整個廳的人一直在笑。 | ~T2769054
+S It was <sadder> than I expected. | 比我想的還難過。 | 本來以為是搞笑的，結果用掉一整包面紙。 | ~T2769054
+S It was <easier to follow> than I expected. | 比我想的好懂。 | 漫畫你看了三次，還是搞不清楚誰是誰。 | ~T6256472
+S It was <more crowded> than I expected. | 人比我想的還多。 | 星期一晚上的電影，結果只剩第一排。 | ~T2769054
+= The part where 〇〇, 〇〇. | 講是哪一段，那時候怎麼了 | the part where
+S The part where <she reads the letter> <made me cry>. | 她讀信那一段，讓我哭了。 | 她打開爸爸留下的信封，你趕快抬頭看天花板。 | ~T3167554
+S The part where <the teacher falls> <made me laugh>. | 老師跌倒那一段，讓我笑出來。 | 很嚴肅的畢業典禮，他一腳踩空。 | ~T1853755
+S The part where <the dog comes back> <made me smile>. | 狗跑回來那一段，讓我笑了。 | 大家都以為牠走丟了，結果牠咬著鞋子站在門口。 | ~T1239842
+S The part where <they say goodbye> <was so sad>. | 他們道別那一段，好難過。 | 月台上車門關起來，他們隔著玻璃揮手。 | ~T3728723
+S The part where <the lights go out> <was really scary>. | 燈熄掉那一段，真的很恐怖。 | 演到一半，走廊一盞一盞暗下去。 | ~T3728723
+S The part where <they finally meet> <was my favorite>. | 他們終於見面那一段，是我最喜歡的。 | 等了整整兩個小時，兩個人才在車站遇到。 | ~T3728723
+= I just wish 〇〇. | 講缺點：要是…就更好了 | I just wish/I wish
+S I just wish <there were more songs>. | 要是歌再多一點就好了。 | 明明是講樂團的故事，從頭到尾只唱了一首。 | ~T1888391
+S I just wish <there'd been subtitles>. | 要是有字幕就好了。 | 對白好快，你只聽懂一半。 | ~T8206557
+S I just wish <we'd had better seats>. | 要是位子好一點就好了。 | 太晚買票，只剩第一排，脖子好痠。 | ~T2548826
+S I just wish <they'd explained more>. | 要是他們多解釋一點就好了。 | 壞人到底為什麼要那樣做，你到最後還是不懂。 | ~T8206557
+S I just wish <I'd brought tissues>. | 早知道就帶面紙來了。 | 哭到最後，你只能用袖子擦。 | ~T8206557
+S I just wish <you'd been there>. | 要是你也在就好了。 | 朋友臨時加班，你一個人看完，傳訊息跟他說。 | ~T8206557
+
+[聽]
+L So, what did you think? | 所以，你覺得怎麼樣？ | what did you think | -
+L I kind of dozed off in the middle. | 我中間有點睡著了。 | dozed off | -
+L That song is stuck in my head. | 那首歌一直在我腦袋裡轉。 | stuck in my head | -
+L What would you give it out of ten? | 滿分十分，你給幾分？ | out of ten | -
+L It just kind of stopped, didn't it? | 它就那樣突然停了，對吧？ | just kind of stopped | -
+L I used up all my tissues. | 我把面紙都用光了。 | used up | -
+L Who would you recommend it to? | 你會推薦給誰？ | recommend | -
+
+[講清楚]
+O 晚上，你和語言交換的朋友剛看完一部動畫，走出電影院。故事講兩兄弟住在小房子裡，後來弟弟離開了家。你覺得比想像中好看很多，畫面漂亮，音樂也好，弟弟離開家那一段差點哭出來，只是結尾太短了。
+N Well, that's it. So, what did you think? | 好，演完了。你覺得怎麼樣？ | -
+P It was way better than I expected. | 比我想的好看多了。 | 比想像中好看很多 | better/expected | ~T8340904
+? Did you like the movie? | 你喜歡這部電影嗎？
+P It looked beautiful, and I loved the music. | 畫面很漂亮，音樂我也很喜歡。 | 畫面漂亮、音樂也好 | beautiful/music | ~T4500799
+? What did you like about it? | 你喜歡它哪裡？
+P The part where the younger brother leaves home almost made me cry. | 弟弟離開家那一段，差點讓我哭出來。 | 弟弟離家那段差點哭 | brother/leaves home/cry | ~T2768999
+? Was there a part that really got to you? | 有沒有哪一段讓你特別有感覺？
+P I just wish the ending was longer. | 要是結尾再長一點就好了。 | 結尾太短，有點可惜 | ending/longer/wish | ~T1888391
+? Was there anything you didn't like? | 有沒有你不喜歡的地方？
+P But I'd still watch it again. | 不過我還是會想再看一次。 | 想再看一次 | again | ~T10750274
+? Would you see it a second time? | 你會想看第二次嗎？
+Z Me too. Next time, I'm bringing more tissues. | 我也是。下次，我要多帶一點面紙。
+
+[上場]
+O 晚上，你和語言交換的朋友剛看完一部動畫，走出電影院。海報上是一間小房子和一條長長的路：兩兄弟住在那裡，後來弟弟離開了家。你覺得比想像中好看很多，只是結尾太短了。朋友眼睛還紅紅的。
+# how
+N Well, that's it. So, what did you think? | 好，演完了。你覺得怎麼樣？ | -
+N I'm still crying. So, what did you think of it? | 我還在哭。你覺得怎麼樣？ | -
+E Did you like the movie? | 你喜歡這部電影嗎？
+W good 比想像中好看很多
+A good | It was way better than I expected. | 比我想的好看多了。 | better/expected/loved it/liked it/great/good
+R good | Right? It was way better than I thought, too. | 對吧？我也覺得比想像中好看多了。
+# best s
+N What was your favorite part? | 你最喜歡哪一段？ | -
+N Was there a part that really got to you? | 有沒有哪一段讓你特別有感覺？ | -
+E Which part did you like the most? | 你最喜歡哪一段？
+W bro 弟弟離開家那一段，差點哭出來
+A bro | The part where the younger brother leaves home almost made me cry. | 弟弟離開家那一段，差點讓我哭出來。 | brother/leaves home/made me cry
+R bro | Oh, I actually cried. I used up all my tissues. | 喔，我是真的哭了，我把面紙都用光了。
+# bad s
+N Was there anything you didn't like? | 有沒有你不喜歡的地方？ | -
+N Is there anything you'd change? | 有沒有哪裡你會想改？ | -
+E Was any part not so good? | 有沒有哪裡不太好？
+W end 要是結尾再長一點就好了
+A end | I just wish the ending was longer. | 要是結尾再長一點就好了。 | ending/longer/the end
+R end | Yeah, it just kind of stopped, didn't it? | 對啊，它就那樣突然停了。
+# score
+N What would you give it out of ten? | 滿分十分，你給幾分？ | -
+N Okay, score time. Out of ten, what do you reckon? | 好，打分數時間。滿分十分，你覺得幾分？ | -
+E From one to ten, how good was it? | 從一到十，你覺得有多好看？
+W hi 九分，還想再看一次
+W mid 八分，比上一部好看
+A hi | Nine. I'd watch it again. | 九分，我會想再看一次。 | nine/again/ten
+A mid | Eight. It was better than the last one. | 八分，比上一部好看。 | eight/last one
+R hi | Nine! All right, let's come back next week. | 九分！好，那下禮拜再來看。
+R mid | Oh yeah, the last one was a bit boring. | 喔對，上一部有點無聊。
+# you
+C 換你問對方：最喜歡哪一段？
+A you | What about you? What was your favorite part? | 你呢？你最喜歡哪一段？ | favorite/about you/did you like
+I The part where the dad quietly carries his son's bag. | 爸爸默默幫兒子提行李那一段。 | 爸爸默默幫兒子提行李
+I The part where the older brother eats dinner alone. | 哥哥一個人吃晚飯那一段。 | 哥哥一個人吃晚飯
+I The song at the very end. I'm looking it up tonight. | 最後面那首歌，我今晚就要去查。 | 最後面那首歌
+Q 對方最喜歡哪裡？
+# doze ! >how <you
+N I have to be honest. I dozed off for a bit. | 老實說，我睡著了一下。 | -
+E I fell asleep for a few minutes. | 我睡著了幾分鐘。
+W art 跟他說他錯過了很漂亮的畫面
+A art | Oh no! You missed some beautiful parts. | 哎呀！你錯過了幾段很漂亮的畫面。 | beautiful/missed/music
+R art | I know, I know. I'll have to see it again. | 我知道啦，看來我得再看一次了。
+# rec ! >best <you
+N Who would you recommend it to? | 你會推薦給誰？ | -
+E Who should see this movie? | 誰應該來看這部電影？
+W fam 推薦給家人，想跟他們一起看
+A fam | My family. I want to watch it with them. | 我的家人，我想跟他們一起看。 | family/with them/my mom/my brother
+R fam | Good idea. It really makes you want to call home. | 好主意，看完真的會想打電話回家。
+Z That was fun. Get home safe, all right? | 今天很開心。回家路上小心，好嗎？
+Z Let's do this again when the next one comes out. | 下一部上映的時候，我們再一起來吧。
+
+[地雷]
+! I just wish the ending was longer. | wish 是「要是…就好了」，後面的動詞用過去的形：the ending was longer。後悔已經做過的事，前面加 had：I wish I'd brought tissues（早知道就帶面紙了）。
+! It was funnier than I expected. | funny 是「很好笑」，fun 是「很好玩、很開心」。喜劇說 It was funny，跟朋友出去玩說 It was fun。
+
+[字]
+movie=電影
+lot=（a lot＝很多）; longer=比較長; less=沒那麼; scary=恐怖; easier=比較簡單; follow=（easier to follow＝比較好懂）; more=更、更多; crowded=人很多、很擠; part=…的那一段; letter=信; made=讓; cry=哭; teacher=老師; dog=狗; comes=來; smile=笑; sad=悲傷的; lights=燈; finally=終於; meet=見面; favorite=最喜歡的; wish=希望、但願; songs=歌; subtitles=字幕; better=比較好; seats=位子; brought=帶來了（bring 的過去式）; kind=（kind of＝有點）; middle=中間; song=歌; stuck=卡住; head=頭; give=給; stopped=停了; used=（used up＝用光了）; recommend=推薦; got=（got to you＝打動你）; perfect=太好了; another=再一次; look=看; next=下一個; time=時間; bringing=帶來; way=（way better＝好很多）; looked=看起來; beautiful=很漂亮; loved=超喜歡（過去）; music=音樂; brother=哥哥、弟弟; leaves=離開; home=家; almost=快要; still=還; watch=看; yet=還（沒）; much=很多; either=也（不）; most=最; same=一樣的; change=改; week=禮拜; last=上一個、最後的; bit=一點; boring=無聊; dad=爸爸; bag=包包; word=字; older=年紀比較大; dinner=晚餐; alone=一個人; end=最後; looking=（looking it up＝去查）; tonight=今晚; honest=老實的; fell=（fell asleep＝睡著了）; asleep=睡著; few=幾個; minutes=分鐘; idea=主意; makes=讓; call=打電話; family=家人; fun=很開心; safe=平安
+expected=預料的; funnier=比較好笑; sadder=比較難過; reads=讀; falls=跌倒; laugh=笑; goodbye=再見; they'd=他們那時候就…; explained=解釋; tissues=面紙; dozed=（dozed off＝打瞌睡、睡著了）; ending=結尾; expecting=期待; score=分數; points=分; carries=提著; eats=吃; used up=用光了; dozed off=打瞌睡、睡著了; stuck in my head=一直在腦袋裡轉; out of ten=滿分十分; leaves home=離開家; way better=好很多; kind of=有點; the last one=上一部; get home safe=平安到家; go out=熄掉; comes out=上映; comes back=回來; fell asleep=睡著了; looking it up=去查; call home=打電話回家; easier to follow=比較好懂; a bit=有一點; at the very end=最後面; got to you=打動你
+second=第二; younger=年紀比較小; thought=以為、想; actually=其實; quietly=默默地、小聲地; missed=錯過了
+there'd=（there had＝要是當時有）; crying=在哭; cried=哭了; reckon=覺得、認為; son's=兒子的; parts=段落、部分

@@ -1,0 +1,137 @@
+@no 309
+@title 教人做一道菜
+@sign Kitchen
+@goal 教朋友做番茄炒蛋：先做什麼、再做什麼、做到什麼程度
+@npc 朋友，二十幾歲，澳洲來的，平常只會叫外送，想學一道菜回家做給女朋友吃，愛開玩笑
+@voice au-m
+@scene 你家的廚房，平底鍋裡是番茄炒蛋，砧板上有切一半的番茄，旁邊有蛋和蔥花
+@persona 你是二十七歲的澳洲男生，跟這位台灣朋友很熟，常常一起吃飯。你從來沒自己煮過飯，冰箱裡只有飲料，想學一道簡單的菜給女朋友一個驚喜。講話輕鬆、愛開玩笑，會照著對方說的動手做，邊做邊報告，偶爾慌張。一次只問一件事。
+
+[骨架]
+= First, 〇〇. Then 〇〇. | 說明先做什麼、再做什麼 | first + then
+S First, <cut the tomatoes>. Then <beat the eggs>. | 先切番茄，再把蛋打散。 | 朋友捲起袖子站在廚房，問你第一步要做什麼。 | ~T9769199
+S First, <cook the eggs>. Then <cook the tomatoes>. | 先炒蛋，再炒番茄。 | 兩樣東西都準備好了，他想全部一起倒下鍋。 | ~T9769199
+S First, <boil some water>. Then <add the noodles>. | 先燒開水，再放麵。 | 室友第一次自己煮泡麵，站在瓦斯爐前發呆。 | ~T9769199
+S First, <wash the rice>. Then <add some water>. | 先洗米，再加水。 | 朋友剛買電鍋，問你飯要怎麼煮。 | ~T9769199
+S First, <heat the oil>. Then <add the garlic>. | 先熱油，再放大蒜。 | 鍋子還是冷的，他手上已經抓著一把蒜末。 | ~T9769199
+S First, <turn off the heat>. Then <take the lid off>. | 先關火，再開蓋子。 | 鍋子一直冒熱氣，他伸手就要去掀。 | ~T9769199
+= Cook 〇〇 until 〇〇. | 說明要煮到什麼程度 | cook + until
+S Cook <the tomatoes> until <they're soft>. | 把番茄煮到變軟。 | 番茄還硬硬的，他問你可不可以起鍋了。 | ~T4496105
+S Cook <the onions> until <they're golden>. | 把洋蔥炒到變金黃色。 | 他把洋蔥丟下鍋，才十秒就想加別的東西。 | ~T4496105
+S Cook <the meat> until <it's brown>. | 把肉煮到變咖啡色。 | 肉片剛下鍋，還是紅的，他就拿盤子來了。 | ~T4496105
+S Cook <the chicken> until <it's not pink anymore>. | 把雞肉煮到不再是粉紅色。 | 他切開一塊雞腿，中間看起來還沒熟。 | ~T4496105
+S Cook <the rice> until <the water's gone>. | 把飯煮到水都收乾。 | 他掀開鍋蓋，裡面還有很多水，問你好了沒。 | ~T4496105
+S Cook <the soup> until <it gets thick>. | 把湯煮到變濃。 | 玉米濃湯喝起來像水一樣，他問你怎麼辦。 | ~T52340
+= If you 〇〇 too much, 〇〇. | 提醒他做過頭會怎樣 | if you + too much
+S If you <cook it> too much, <it gets tough>. | 煮太久會變老。 | 牛肉片已經熟了，他還一直煮，不敢關火。 | ~T1830551
+S If you <add> too much, <it tastes like dessert>. | 加太多，吃起來會像甜點。 | 他拿著糖罐，說自己愛吃甜的，想多倒一點。 | ~T1830551
+S If you <stir it> too much, <it falls apart>. | 攪太多下會散掉。 | 他拿鍋鏟一直翻豆腐，已經看不出形狀了。 | ~T1830551
+S If you <eat> too much, <you'll get sleepy>. | 吃太多會想睡。 | 等一下還要開會，同事又去夾了一大盤。 | ~T1830551
+S If you <shake it> too much, <it'll explode>. | 搖太多下會噴出來。 | 小朋友拿著一罐汽水，一直上下晃。 | ~T1830551
+S If you <worry> too much, <you can't sleep>. | 想太多會睡不著。 | 朋友明天要考試，半夜還在傳訊息問你。 | ~T4717964
+
+[聽]
+L How big should I cut these? | 這些要切多大？ | how big | -
+L Should I turn the heat down? | 我要把火關小嗎？ | turn the heat down | ~T11324232
+L Something's burning! | 有東西燒焦了！ | burning | ~T9461879
+L Is it supposed to look like this? | 它本來就長這樣嗎？ | supposed to | -
+L Can you pass me the salt? | 可以幫我拿一下鹽嗎？ | pass me | ~T33775
+L How much is a teaspoon? | 一小匙是多少？ | teaspoon | -
+L Do you want to taste it? | 你要嚐嚐看嗎？ | taste | -
+L It smells so good! | 聞起來好香喔！ | smells | ~T6274887
+
+[講清楚]
+O 朋友來你家學番茄炒蛋。你從頭教他：番茄切大塊，蛋加鹽打散；先炒蛋，盛起來放旁邊；接著炒番茄，加一點糖；番茄變軟了，就把蛋放回去；最後放上蔥花就完成了。
+N I've never cooked anything in my life. How do you make this? | 我這輩子從來沒煮過東西。這個要怎麼做？ | -
+P Cut the tomatoes into big pieces, and beat the eggs with some salt. | 番茄切大塊，蛋加點鹽打散。 | 番茄切大塊，蛋加鹽打散 | big pieces/beat/salt | -
+? Okay, so what do I do with the tomatoes and eggs? | 好，那番茄和蛋要怎麼處理？
+P Cook the eggs first, then set them aside. | 先炒蛋，再盛起來放旁邊。 | 先炒蛋，盛起來 | aside/eggs first/cook the eggs | -
+? What goes in the pan first? | 什麼先下鍋？
+P Then cook the tomatoes with a little sugar. | 接著炒番茄，加一點糖。 | 炒番茄，加一點糖 | sugar/cook the tomatoes | -
+? What do I put in with the tomatoes? | 番茄裡面要加什麼？
+P When the tomatoes get soft, put the eggs back in. | 番茄變軟了，就把蛋放回去。 | 變軟了，蛋放回去 | soft/back in | -
+? When do the eggs go back in? | 蛋什麼時候放回去？
+P Put some green onions on top, and you're done. | 上面放點蔥花，就完成了。 | 最後放蔥，完成 | green onions/on top/scallions/done | -
+? Is that it? | 這樣就好了嗎？
+Z That's it? Okay, even I can do that. | 就這樣？好，這連我都會。
+
+[上場]
+O 你家的廚房，番茄、蛋和蔥都放在桌上，平底鍋也拿出來了。朋友想學番茄炒蛋，回家做給女朋友吃。你在旁邊教，他動手做。
+# prep
+N Okay, chef. What do I do first? | 好，大廚，我首先要做什麼？ | -
+N All right, I'm ready. Where do we start? | 好，我準備好了。要從哪裡開始？ | -
+E What do I do first? | 我先做什麼？
+W cut 先切番茄，再把蛋打散
+W wash 先洗手，再開始做
+A wash | First, wash your hands. Then we can start. | 先洗手，然後就可以開始了。 | wash/hands
+A cut | First, cut the tomatoes. Then beat the eggs. | 先切番茄，再把蛋打散。 | cut/beat/chop
+R wash | Right, right. Good call. | 對喔對喔，說得對。
+R cut | Cut, then beat. Okay, I'm on it. | 切好，再打散。好，我來。
+# order s
+N Eggs or tomatoes? What do I cook first? | 蛋還是番茄？我先炒哪個？ | -
+N So what goes in the pan first? | 那什麼先下鍋？ | -
+E What do I cook first? | 我先炒什麼？
+W egg 先炒蛋，再炒番茄
+A egg | First, cook the eggs. Then cook the tomatoes. | 先炒蛋，再炒番茄。 | cook the eggs/eggs first/egg first/eggs go first/separately
+R egg | Eggs first. Okay, here we go! | 先炒蛋。好，開始囉！
+# sugar
+N How much sugar do I put in? | 糖要放多少？ | -
+N Wait, sugar? In tomatoes? How much? | 等等，糖？加在番茄裡？加多少？ | -
+E How much sugar? | 糖要多少？
+W spoon 一小匙就好
+W warn 提醒他，加太多吃起來會像甜點
+A warn | If you add too much, it tastes like dessert. | 加太多，吃起來會像甜點。 | too much/dessert/too sweet
+A spoon | Just one teaspoon. | 一小匙就好。 | teaspoon/spoon/one/a little
+R warn | Ha! Okay, just a little, then. | 哈！好，那一點點就好。
+R spoon | One teaspoon. Done. | 一小匙，放好了。
+# when s
+N How long do I cook the tomatoes? | 番茄要煮多久？ | ~T11685061
+N These tomatoes are still hard. How long do I cook them? | 這些番茄還硬硬的，要煮多久？ | ~T11685061
+E How long do I cook them? | 要煮多久？
+W soft 煮到番茄變軟
+A soft | Cook the tomatoes until they're soft. | 把番茄煮到變軟。 | soft/tender
+R soft | Oh, they're getting soft! Okay, eggs going back in. | 喔，變軟了！好，蛋放回去囉。
+# top s
+N Is it done? Can we eat? | 好了嗎？可以吃了嗎？ | -
+N So are we done? | 那這樣就好了嗎？ | -
+E Is that it? | 這樣就好了？
+W onion 最後還要放上蔥花
+A onion | Put some green onions on top. | 上面放一點蔥花。 | green onions/scallions/onions/on top
+R onion | Wow. That looks like a real dish! | 哇，看起來像一道真的菜耶！
+# lack
+C 他要回家做給女朋友吃。問他，家裡材料都有嗎。
+A have | Do you have everything at home? | 你家裡材料都有嗎？ | everything/at home/have
+I Let me think. I don't have any green onions. | 我想想。我沒有蔥。 | 沒有蔥
+I I've only got one egg left. | 蛋只剩一顆了。 | 蛋只剩一顆
+I Yeah, but my pan is really small. | 有，可是我的平底鍋很小。 | 平底鍋很小
+Q 他家裡有什麼問題？
+# burnt ! >order <sugar
+N Uh-oh. It smells like it's burning! What now? | 糟糕，聞起來好像燒焦了！怎麼辦？ | ~T9461879
+N Whoa, it's burning! What do I do? | 哇，燒焦了！怎麼辦？ | ~T9461879
+E It's burning! What do I do? | 燒焦了！怎麼辦？
+W low 叫他把火關小
+W off 叫他先關火，再盛到盤子裡
+A off | First, turn off the heat. Then put it on a plate. | 先關火，再盛到盤子裡。 | turn off/off/plate
+A low | Turn the heat down. | 把火關小。 | down/lower/low
+R off | Phew. That was close. | 呼，好險。
+R low | Okay, it's down. That's better. | 好，轉小了。好多了。
+# nosugar ! >sugar <lack
+N My girlfriend doesn't like sweet food. Can I skip the sugar? | 我女朋友不愛吃甜的，可以不放糖嗎？ | -
+N Can I make it without sugar? | 可以不放糖嗎？ | -
+E No sugar. Is that okay? | 不放糖，可以嗎？
+W ok 跟他說，不放也沒關係
+W sour 跟他說，不放會有點酸
+A sour | It'll be a little sour without sugar. | 不放糖會有點酸。 | sour
+A ok | Yeah, it's fine without sugar. | 嗯，不放糖也沒關係。 | fine/okay/ok/^yes/^yeah/^sure/good
+R sour | Okay, maybe just a tiny bit, then. | 好，那放一點點好了。
+R ok | Great. One less thing to buy. | 太好了，少買一樣。
+Z Oh well, I'll make it work. I'm cooking this on Friday! | 沒差，我會想辦法的。我星期五就來煮！
+
+[地雷]
+! Beat the eggs. | 「把蛋打散」說 beat。照中文說成 hit the eggs，聽起來像是拿東西去敲蛋。
+! Turn the heat down. | 「火關小」是 down，「關火」是 off。兩個說反，菜不是焦掉就是沒熟。
+
+[字]
+eggs=蛋
+first=首先; cut=切; beat=打散（蛋）; cook=煮、炒; water=水; add=加; noodles=麵; wash=洗; rice=米、飯; heat=加熱、爐火; oil=油; garlic=大蒜; turn=（turn off＝關掉、turn down＝轉小）; open=打開; lid=鍋蓋; soft=軟; onions=洋蔥（green onions＝蔥）; meat=肉; chicken=雞肉; anymore=（not … anymore＝不再…）; water's=水（已經）; gone=沒有了、收乾; soup=湯; gets=變得; much=太多（too much）; tough=（肉、蛋）老、硬; tastes=吃起來; dessert=甜點; falls=（falls apart＝散掉）; apart=散開; eat=吃; sleepy=想睡; worry=擔心; sleep=睡; big=大; supposed=（supposed to＝本來應該）; look=看起來; pass=遞; salt=鹽; taste=嚐; smells=聞起來; never=從來沒有; cooked=煮過; life=一輩子; goes=（goes in＝放進去）; pan=平底鍋; put=放; even=連…都; into=成（cut into＝切成）; pieces=塊; set=放; little=一點（a little＝一點點）; sugar=糖; green=綠色（green onions＝蔥）; top=上面（on top＝在上面）; done=好了、完成; ready=準備好、好了; start=開始; call=判斷（good call＝說得對）; hands=手; together=一起; wait=等一下; ha=哈; still=還; hard=硬; getting=變得、開始; going=（going back in＝要放回去了）; wow=哇; looks=看起來; real=真正的; dish=一道菜; let=讓（let me＝讓我）; only=只有; got=有; left=剩下; small=小的; home=家; uh-oh=糟糕; whoa=哇; phew=呼（鬆一口氣）; close=差一點（that was close＝好險）; better=好多了; plate=盤子; sweet=甜的; food=食物、吃的; skip=跳過、不放; maybe=也許; tiny=很小的; bit=一點點; less=少; thing=東西; buy=買; fine=沒關係; work=行得通（make it work＝想辦法弄好）; cooking=煮; friday=星期五
+tomatoes=番茄; boil=煮開; golden=金黃色; brown=咖啡色; pink=粉紅色; thick=濃稠; stir=攪拌、翻炒; shake=搖; explode=噴出來、爆開; something's=某樣東西正在; burning=燒焦; teaspoon=小匙; aside=旁邊（set aside＝先放旁邊）; chef=大廚; egg=蛋; girlfriend=女朋友; sour=酸; how=怎麼、多

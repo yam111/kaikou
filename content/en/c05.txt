@@ -1,0 +1,136 @@
+@no 305
+@title 將來想做什麼
+@sign Office Hours
+@goal 跟老師講清楚以後的打算：想做什麼、現在在準備什麼、擔心什麼、不行的話怎麼辦
+@npc 老師，語言學校，五十幾歲女生，活潑愛鼓勵人，會把你的話接下去問
+@voice us-f
+@scene 語言學校老師的小辦公室，桌上有月曆和一本打開的練習本，老師一個一個找學生聊
+@persona 你是五十二歲的英文老師，在語言學校教外國學生，今天跟學生一對一面談。這位台灣學生程度不高，可是很認真。你講話清楚、句子不長，口氣輕鬆，很會鼓勵人，先聽他以後想做什麼，再一步一步問他怎麼準備、擔心什麼。不會否定他的想法，會給很小、馬上能做的建議。一次只問一件事。
+
+[骨架]
+= I'm hoping to 〇〇 when 〇〇. | 說等什麼時候，你希望能做什麼 | hoping to
+S I'm hoping to <live here> when <I have enough money>. | 等存夠錢，我希望能住在這裡。 | 朋友問你每天帶便當省錢是為了什麼。 | ~T6353718
+S I'm hoping to <get a job> when <I finish school>. | 等畢業以後，我希望能找到工作。 | 老師問你念完這裡的課，接下來有什麼打算。 | ~T6353718
+S I'm hoping to <travel> when <work slows down>. | 等工作沒那麼忙，我希望能去旅行。 | 你連續加班三個月，同事問你忙完想做什麼。 | ~T6353718
+S I'm hoping to <open a shop> when <I go home>. | 等回國以後，我希望能開一家店。 | 你在這裡學做麵包，師傅問你學會了要做什麼。 | ~T6353718
+S I'm hoping to <get some rest> when <this is over>. | 等這件事結束，我希望能好好休息。 | 你準備考試準備了一個月，朋友問你下禮拜要做什麼。 | ~T6353718
+S I'm hoping to <go back to work> when <the kids are older>. | 等小孩大一點，我希望能再出去工作。 | 你在家帶孩子，鄰居問你以後的打算。 | ~T6353718
+= I'm saving up so I can 〇〇. | 說你存錢是為了什麼 | saving up
+S I'm saving up so I can <live here for a year>. | 我在存錢，這樣才能在這裡住一年。 | 朋友約你買新手機，你說這筆錢要留著。 | ~T258818
+S I'm saving up so I can <buy a car>. | 我在存錢，這樣才能買車。 | 同事問你怎麼每天搭公車，還要轉兩次。 | ~T258818
+S I'm saving up so I can <get my own place>. | 我在存錢，這樣才能自己出去住。 | 你現在跟三個室友擠一間，朋友問你還要住多久。 | ~T258818
+S I'm saving up so I can <visit my sister>. | 我在存錢，這樣才能去看我姊姊。 | 她嫁到很遠的地方，機票很貴，你已經三年沒見到她。 | ~T258818
+S I'm saving up so I can <go back to school>. | 我在存錢，這樣才能回去念書。 | 你工作五年了，朋友問你怎麼最近都不出來玩。 | ~T301241
+S I'm saving up so I can <take my mom on a trip>. | 我在存錢，這樣才能帶我媽去旅行。 | 她一輩子沒出過國，明年剛好六十歲。 | ~T258818
+= If that doesn't work out, 〇〇. | 想好不順利的時候怎麼辦 | doesn't work out
+S If that doesn't work out, <I'll stay with a friend>. | 如果不行，我就住朋友家。 | 下個月就要搬過去，你在網路上看了一間房，還不確定。 | ~T5846273
+S If that doesn't work out, <I'll look for something else>. | 如果不行，我再找別的。 | 你去一家公司面試，家人問你沒上怎麼辦。 | ~T5846273
+S If that doesn't work out, <we can try next week>. | 如果不行，我們可以下禮拜再試試。 | 你跟朋友約星期六，可是他可能要加班。 | ~T5846273
+S If that doesn't work out, <I'll go home for a while>. | 如果不行，我就先回家一陣子。 | 朋友問你，萬一半年都沒有公司要用你怎麼辦。 | ~T5846273
+S If that doesn't work out, <let's order pizza>. | 如果不行，我們就叫披薩吧。 | 你跟室友第一次照食譜做晚餐，兩個人都沒把握。 | ~T5846273
+S If that doesn't work out, <just call me>. | 如果不行，打給我就好。 | 朋友要自己去辦手續，你教了他一個方法。 | ~T9056815
+
+[聽]
+L So what's the plan? | 所以你的計畫是什麼？ | the plan | -
+L Can you be a little more specific? | 可以講得更具體一點嗎？ | more specific | -
+L Let's start with what you can do now. | 我們先從現在能做的開始。 | what you can do now | -
+L Just take it one step at a time. | 一步一步來就好。 | one step at a time | -
+L That's totally doable. | 那絕對做得到。 | doable | -
+L You've really thought this through. | 你真的想得很清楚耶。 | thought this through | -
+L My door's always open. | 有事隨時來找我。 | always open | -
+
+[講清楚]
+O 老師請你說說以後的打算。你希望兩年後在這裡住一年；所以每個月都存一點錢；不過首先要把英文練好；最擔心的是找住的地方；如果住一年不行，就先試三個月。
+N So tell me, what are your goals? | 來，跟我說說你的目標是什麼？ | -
+P In two years, I'm hoping to live here for a year. | 兩年後，我希望能在這裡住一年。 | 兩年後希望在這裡住一年 | two years/live here/for a year | ~T6353718
+? What do you want to do in the future? | 你以後想做什麼？
+P So I'm saving up a little every month. | 所以我每個月都存一點錢。 | 所以每個月存一點錢 | saving/money | ~T258818
+? What are you doing to get ready for that? | 你有在為這個準備什麼嗎？
+P But first, I need to work on my English. | 不過首先，我得把英文練好。 | 首先要把英文練好 | english | -
+? What do you want to work on first? | 你想先加強什麼？
+P My biggest worry is finding a place to live. | 我最擔心的是找住的地方。 | 最擔心找住的地方 | place/worry/apartment | ~T4665731
+? Is there anything you're worried about? | 有什麼你擔心的嗎？
+P If a year doesn't work out, I'll try three months. | 如果一年不行，我就先試三個月。 | 不行就先住三個月 | three months/doesn't work | ~T5846273
+? And what if things don't go your way? | 那要是不順利呢？
+Z You've really thought about this. Let's make it happen. | 你真的有好好想過耶。我們一起來實現吧。
+
+[上場]
+O 你在美國的語言學校念短期課程。今天老師一個一個找學生聊，輪到你了。桌上有一本月曆，老師翻開你的練習本，想聽聽你以後想做什麼。
+# goal
+N So, what do you want to do after this program? | 那這個課程結束以後，你想做什麼？ | -
+N Okay, big question. What's your goal? | 好，來個大問題。你的目標是什麼？ | -
+E What do you want to do in the future? | 你以後想做什麼？
+W live 你希望兩年後在這裡住一年
+A live | In two years, I'm hoping to live here for a year. | 兩年後，我希望能在這裡住一年。 | live here/a year/two years
+R live | A whole year! That's exciting. | 一整年耶！好令人期待。
+# prep s
+N So how are you getting ready for that? | 那你怎麼準備的？ | -
+N You know a year isn't cheap, right? What's your plan? | 你知道住一年不便宜吧？你怎麼打算？ | -
+E Are you doing anything to get ready? | 你有在準備嗎？
+W save 你在存錢，這樣才能來這裡住
+A save | I'm saving up so I can live here. | 我在存錢，這樣才能住在這裡。 | saving/money/save
+R save | Good for you. Every little bit helps. | 真棒。每一點都有幫助。
+# study
+N What do you want to work on the most in class? | 上課的時候，你最想加強什麼？ | -
+N And what about your English? What do you want to get better at? | 那英文呢？你想加強什麼？ | -
+E What do you want to get better at? | 你想加強什麼？
+W talk 你想把口說練好
+W hear 大家講得很快的時候，你聽不懂，想練這個
+A hear | I want to understand people when they talk fast. | 大家講得很快的時候，我想聽得懂。 | understand/fast/listening/hear
+A talk | I want to get better at speaking. | 我想把口說練好。 | speaking/talking/conversation/speak
+R hear | Then try watching shows without subtitles. | 那試試看，看影集不要開字幕。
+R talk | Then talk more in class. Don't worry about mistakes! | 那上課多開口，不要怕講錯！
+# worry s
+N Is there anything you're worried about? | 有什麼你擔心的嗎？ | -
+N So what worries you the most about living here? | 那要住在這裡，你最擔心的是什麼？ | -
+E What are you worried about? | 你擔心什麼？
+W room 你最擔心的是找住的地方
+A room | My biggest worry is finding a place to live. | 我最擔心的是找住的地方。 | place/apartment/house/worry
+R room | Yeah, finding a place is tough around here. | 對啊，這附近找房子很難。
+# planb s
+N Okay, so what if a year doesn't work out? | 好，那要是沒辦法住一年呢？ | -
+N Do you have a plan B? | 你有備案嗎？ | -
+E What if it doesn't work out? | 要是不行呢？
+W three 不行的話，你就先試三個月
+W later 不行的話，你就繼續存錢，再試一次
+A three | If that doesn't work out, I'll try three months. | 如果不行，我就先試三個月。 | three months
+A later | If that doesn't work out, I'll save up and try again. | 如果不行，我就繼續存錢，再試一次。 | try again/save/next year
+R three | Smart. You can learn a lot in three months. | 很聰明。三個月也能學到很多。
+R later | I like that. There's no rush. | 我覺得這樣很好。不用急。
+# advice
+C 換你問老師，有沒有什麼建議。
+A ask | Do you have any advice for me? | 你有什麼建議給我嗎？ | advice/tips/suggest/should i
+I Write three sentences in English every night. Just three! | 每天晚上用英文寫三句話。三句就好！ | 每天晚上寫三句英文
+I Go to the same coffee shop every week, and talk to the staff. | 每個禮拜去同一家咖啡店，跟店員聊聊天。 | 每週去同一家咖啡店聊天
+I Ask the front desk about apartments. They have a really good list. | 房子的事去問櫃台，他們有一份很好的名單。 | 去問櫃台，有公寓名單
+Q 老師給你什麼建議？
+# family ! >prep
+N So what does your family think? | 那你的家人覺得怎麼樣？ | -
+N Is your family okay with all this? | 你的家人可以接受嗎？ | -
+E What does your family say? | 你的家人怎麼說？
+W ok 家人都很支持你
+W mom 你媽媽有點擔心
+A mom | My mom's a little worried. | 我媽媽有點擔心。 | mom/worried/mother
+A ok | They're really supportive. | 他們很支持我。 | supportive/support/happy/^yes/^yeah
+R mom | Of course she is. Call her a lot, okay? | 那是一定的。要常常打電話給她，好嗎？
+R ok | Aw, that makes a big difference. | 啊，那差很多呢。
+# job ! >prep
+N So what kind of job do you want? | 那你想做什麼樣的工作？ | -
+N By the way, what do you want to do for work someday? | 對了，你以後想做什麼工作？ | -
+E What's your dream job? | 你最想做的工作是什麼？
+W design 你想做設計的工作
+W shop 你想有一天自己開店
+A shop | I want to open my own shop someday. | 有一天，我想開一家自己的店。 | shop/store/business
+A design | I want to work in design. | 我想做設計的工作。 | design
+R shop | Ooh, I'll be your first customer! | 喔，那我要當你第一個客人！
+R design | Nice! Show me your work sometime. | 不錯耶！找時間給我看看你的作品。
+Z Okay, come see me again next month. I want to hear how it's going. | 好，下個月再來找我，我想聽聽進度。
+
+[地雷]
+! If that doesn't work out, I'll try again. | 這裡的 work out 是「順利、成功」，不是去健身房運動。聽到 It didn't work out，就是「後來沒有成」。
+! I'm hoping to live here for a year. | 說還不確定的打算，用 I'm hoping to 很剛好，是「希望可以」。說 I'm going to，聽起來就像已經決定了。
+
+[字]
+hoping to=希望能
+live=住; enough=夠; money=錢; job=工作; finish=結束、念完; school=學校; travel=去旅行; work=工作; slows=（slows down＝變得沒那麼忙）; open=開（店）; shop=店; home=家; rest=休息; kids=小孩; older=大一點; year=年; buy=買; car=車子; place=住的地方; visit=去看（人）; sister=姊姊、妹妹; mom=媽媽; trip=旅行; stay=住; friend=朋友; look=找; else=別的; try=試; next=下一個; week=禮拜; while=一陣子; order=點（餐）、叫; pizza=披薩; call=打電話給; plan=計畫、打算; little=（a little＝一點）; more=更多; start=開始; step=步; time=時間; totally=完全; thought=（thought this through＝想得很清楚）; through=（thought this through＝想得很清楚）; always=一直; doing=做; ready=準備好; first=先; worried=擔心; things=事情; way=（go your way＝順利）; happen=發生、實現; years=年; every=每一個; month=月; english=英文; biggest=最大的; worry=擔心的事; finding=找到; months=個月; big=大; question=問題; whole=整整的; getting=（getting ready＝準備）; cheap=便宜的; bit=一點點; helps=有幫助; most=最; class=課; better=更好; watching=看; shows=影集、節目; subtitles=字幕; talk=講話、聊; understand=聽懂、看懂; people=人; fast=快; speaking=說話、口說; worries=讓…擔心; living=住; tough=不容易; around=（around here＝這附近）; smart=聰明; learn=學; lot=（a lot＝很多）; rush=趕、急; save=存; write=寫; night=晚上; same=同一家、同樣的; coffee=咖啡; staff=店員; ask=問; front=前面; desk=桌子; list=名單、清單; advice=建議; family=家人; course=（of course＝當然）; aw=啊（覺得感動）; makes=造成; difference=差別; mom's=媽媽（is）; kind=種; someday=有一天; dream=夢想; ooh=喔; customer=客人; nice=真好; show=給…看; sometime=改天; hear=聽; going=進展
+slows down=變得沒那麼忙; go home=回家、回國; is over=結束; saving up=存錢; saving=（saving up＝存錢）; so i can=這樣我就能; my own=我自己的; own=自己的; work out=順利、成功; look for=找; for a while=一陣子; specific=具體; one step at a time=一步一步; doable=做得到; door's=門（is）; always open=隨時開著; goals=目標; goal=目標; future=未來; what are you doing=你在做什麼; get ready=準備; work on=加強、努力練; worried about=擔心; go your way=如你所願; make it happen=實現它; program=課程; exciting=令人興奮; every little bit helps=每一點都有幫助; get better at=變得更會; mistakes=錯誤; worries you the most=讓你最擔心; around here=這附近; plan b=備案; b=（plan B＝備案）; save up=存錢; there's no rush=不用急; sentences=句子; front desk=櫃台; apartments=公寓; what does your family think=你家人怎麼想; okay with=可以接受; supportive=支持的; of course she is=她當然會; makes a big difference=差很多; what kind of=哪一種; by the way=對了; dream job=最想做的工作; design=設計; show me=給我看; how it's going=進展得怎樣; again=再; stay with=住在（某人家）

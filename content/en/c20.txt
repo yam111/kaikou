@@ -1,0 +1,132 @@
+@no 320
+@title 訂的跟現場不一樣
+@sign Front Desk
+@goal 房間跟訂的不一樣，在櫃台把事實講清楚，不罵人，給對方選：換房間，或退一點錢
+@npc 櫃台人員，飯店夜班，二十幾歲女生，親切又俐落，出了錯會先道歉，再馬上想辦法
+@voice sg-f
+@scene 晚上的飯店，你剛看過房間，只有一張大床，還有菸味，你拿著訂房的確認信走到櫃台
+@persona 你是飯店櫃台的夜班人員，二十八歲女生，親切又俐落，出了錯會先道歉，再馬上想辦法。今天房間很滿，你手上有幾個辦法：換房間、安排隔壁的飯店。客人只要好好講清楚，你就很願意幫忙，會老實說能做到什麼、要不要加錢。
+
+[骨架]
+= I booked 〇〇, but 〇〇. | 跟訂的不一樣，說你訂的是什麼、現在是什麼 | booked/reserved + but
+S I booked <two beds>, but <there's only one>. | 我訂了兩張床，可是只有一張。 | 你跟同事一起住，打開門只有一張大床。 | ~T12480163
+S I booked <a room with breakfast>, but <I'm not on the list>. | 我訂的房間有附早餐，可是名單上沒有我。 | 早上到餐廳，店員找不到你的名字。 | ~T12480163
+S I booked <an ocean view>, but <I can only see a wall>. | 我訂的是看得到海的，可是只看得到牆壁。 | 拉開窗簾，外面就是隔壁大樓。 | ~T12480163
+S I booked <three nights>, but <it says two here>. | 我訂了三晚，可是這裡寫兩晚。 | 櫃台給你看入住單，數字不對。 | ~T12480163
+S I booked <a table for six>, but <there are only four chairs>. | 我訂了六個人的位子，可是只有四張椅子。 | 餐廳的人帶你們到一張小桌子。 | ~T11110990
+S I booked <an aisle seat>, but <this is by the window>. | 我訂的是靠走道的位子，可是這是靠窗的。 | 上了飛機，座位跟你選的不一樣。 | ~T243651
+S I booked <a big car>, but <this one is tiny>. | 我訂的是大車，可是這台好小。 | 去拿租的車，行李根本放不下。 | ~T12480163
+= In the photos, 〇〇, but 〇〇. | 說照片上是這樣，可是現場不一樣 | photos/photo/pictures/picture
+S In the photos, <there was a bathtub>, but <there's only a shower>. | 照片上有浴缸，可是只有淋浴。 | 走了一整天，你本來想泡澡。 | -
+S In the photos, <there was a window>, but <I don't see one>. | 照片上有窗戶，可是我沒看到。 | 拉開窗簾，後面是一面牆。 | -
+S In the photos, <it looked big>, but <it's really small>. | 照片上看起來很大，可是真的很小。 | 房間小到行李箱打不開。 | -
+S In the photos, <it looked clean>, but <the floor is dirty>. | 照片上看起來很乾淨，可是地板是髒的。 | 一脫鞋，襪子馬上就黑了。 | -
+S In the photos, <there was a fridge>, but <I can't find it>. | 照片上有冰箱，可是我找不到。 | 你買了一袋飲料回來，沒地方冰。 | -
+S In the photos, <there was a pool>, but <it's closed>. | 照片上有游泳池，可是沒開。 | 你換好泳衣下樓，門是鎖著的。 | -
+= Either 〇〇 or 〇〇 would be fine. | 給對方兩個選擇，哪一個都可以 | either
+S Either <a refund> or <a new one> would be fine. | 退錢或換一個新的都可以。 | 剛買的吹風機是壞的，你拿回店裡。 | ~T8131680
+S Either <today> or <tomorrow> would be fine. | 今天或明天都可以。 | 冷氣壞了，修理的人問你哪天方便。 | ~T8131680
+S Either <an aisle seat> or <a window seat> would be fine. | 靠走道或靠窗都可以。 | 報到的時候，你不想坐中間。 | ~T8131680
+S Either <a fan> or <a different room> would be fine. | 給我電風扇或換房間都可以。 | 房間的冷氣不冷，櫃台問你怎麼辦好。 | ~T8131680
+S Either <a blanket> or <a heater> would be fine. | 毯子或暖爐都可以。 | 晚上好冷，被子又很薄。 | ~T8131680
+S Either <cash> or <card> would be fine. | 現金或刷回卡裡都可以。 | 店家要退錢給你，問你要哪一種。 | ~T8131680
+S Either <a call> or <an email> would be fine. | 打電話或寄信都可以。 | 對方說好了會通知你，問你怎麼聯絡。 | ~T8131680
+
+[聽]
+L I'm so sorry about the mix-up. | 弄錯了，真的很抱歉。 | mix-up | -
+L Let me see what we have. | 我看看我們還有什麼。 | what we have | -
+L We're fully booked tonight. | 我們今晚客滿了。 | fully booked | -
+L All we have left is a smoking room. | 只剩一間可以吸菸的房間。 | smoking room | -
+L We can upgrade you for free. | 我們可以免費幫您升等。 | upgrade | -
+L It'll be ready in about an hour. | 大概一個小時後會準備好。 | about an hour | -
+L We'll refund the difference. | 差額會退給您。 | refund the difference | -
+
+[講清楚]
+O 你在飯店櫃台。你訂的是禁菸房，可是房間有菸味。照片上有兩張床，可是只有一張。確認信上也寫兩張床。你很累，想休息。換房間或退一點錢，哪一個都可以。把這些好好講給櫃台聽。
+N Hi there. How can I help you? | 您好，有什麼需要幫忙的嗎？ | -
+P I booked a nonsmoking room, but it smells like smoke. | 我訂的是禁菸房，可是有菸味。 | 訂的是禁菸房，可是有菸味 | smoke/smoking/nonsmoking | ~T12480163
+? What's wrong with the room? | 房間怎麼了嗎？
+P In the photos, there were two beds, but there's only one. | 照片上有兩張床，可是只有一張。 | 照片兩張床，這裡只有一張 | photos/photo/only one | -
+? How many beds are there? | 有幾張床呢？
+P Here's the confirmation. It says two beds. | 這是確認信，上面寫兩張床。 | 確認信上寫兩張床 | confirmation/it says/email | ~T10127269
+? Do you have your confirmation? | 您有確認信嗎？
+P I'm exhausted, so I'd like to get some rest. | 我很累，想休息一下。 | 很累，想休息 | exhausted/tired/rest | ~T20405
+? Are you okay to wait a little while? | 您可以稍等一下嗎？
+P Either a different room or some money back would be fine. | 換房間或退一點錢都可以。 | 換房間或退一點錢都可以 | either/different room/money back | ~T8131680
+? What would you like us to do? | 您希望我們怎麼處理呢？
+Z Of course. Let me see what I can do. | 當然，我看看能怎麼幫您。
+
+[上場]
+O 你在飯店櫃台。你訂的是禁菸房，可是房間有菸味。照片上有兩張床，可是只有一張。確認信在你手上，上面寫兩張床。換房間或退一點錢，哪一個都可以。
+# what
+N Hi there. How can I help you? | 您好，有什麼需要幫忙的嗎？ | -
+N Hi. Is everything all right with your room? | 您好，房間都還好嗎？ | -
+E Can I help you? | 需要幫忙嗎？
+W smoke 訂的是禁菸房，可是有菸味
+A smoke | I booked a nonsmoking room, but it smells like smoke. | 我訂的是禁菸房，可是有菸味。 | smoke/smoking/nonsmoking
+R smoke | Oh no, I'm so sorry about that. | 天啊，真的很抱歉。
+# bed s
+N Is anything else wrong with the room? | 房間還有別的問題嗎？ | -
+N And does your room have two beds? | 那您的房間有兩張床嗎？ | -
+E Anything else? | 還有別的嗎？
+W one 照片上有兩張床，可是只有一張
+A one | In the photos, there were two beds, but there's only one. | 照片上有兩張床，可是只有一張。 | photos/photo/only one/one bed
+R one | I see. That's not right at all. | 我懂了，這真的不對。
+# mail
+N Do you have your confirmation with you? | 您有帶確認信嗎？ | -
+N Can I see your booking, please? | 可以讓我看一下您的訂房資料嗎？ | -
+E Do you have the email? | 您有那封信嗎？
+W have 有，拿給她看
+A have | Sure, here's the confirmation. | 有，這是確認信。 | here/confirmation/^sure/^yes
+R have | Thank you. Yes, it says two beds, nonsmoking. | 謝謝您。對，上面寫兩張床、禁菸。
+# want s
+N What would you like us to do? | 您希望我們怎麼處理呢？ | -
+N How can we make this right? | 我們要怎麼補救比較好呢？ | -
+E How can we help? | 我們可以怎麼幫您？
+W either 換房間或退一點錢都可以
+A either | Either a different room or some money back would be fine. | 換房間或退一點錢都可以。 | either/different room/money back
+R either | Of course. Let me look for a room first. | 當然，我先找找看房間。
+# plan
+C 她查好了。問她有沒有別的房間。
+A other | Do you have any other rooms? | 有別的房間嗎？ | other/another/rooms
+I Someone just canceled, so we have a nonsmoking room with two beds. | 剛好有人取消，所以有一間兩張床的禁菸房。 | 有人取消，換到兩張床的禁菸房
+I We're full tonight, but the hotel next door has a room. | 今晚客滿，不過隔壁的飯店有房間。 | 客滿，去隔壁的飯店
+I I can move you to a family room upstairs. | 我可以幫您換到樓上的家庭房。 | 換到樓上的家庭房
+Q 飯店要怎麼幫你？
+# money
+C 你怕要多付錢。問她要不要加錢。
+A extra | Do I have to pay extra? | 要另外加錢嗎？ | pay/extra/charge/cost
+I No, the price stays the same. | 不用，價錢不變。 | 不用，價錢一樣
+I No, and breakfast is on us tomorrow. | 不用，而且明天的早餐我們請客。 | 不用，還請吃早餐
+I No, and we'll give you fifty dollars back. | 不用，還會退您五十塊。 | 不用，還退五十塊
+Q 要不要加錢？
+# smoke ! >want <plan
+N We do have a room with two beds, but it's a smoking room. | 有一間兩張床的，不過是可以吸菸的房間。 | -
+E Is a smoking room okay? | 可以吸菸的房間，可以嗎？
+W no 不行，你怕菸味
+W ok 沒有別的房間的話，這間也可以
+A no | Sorry, I can't sleep with that smell. | 不好意思，有那個味道我睡不著。 | can't/^no/sorry/smell
+A ok | That's fine if there's nothing else. | 沒有別的的話，也可以。 | fine/okay/nothing else
+R no | I understand. Let me keep looking. | 我了解，我再繼續找。
+R ok | Thank you. I'll check other rooms, too. | 謝謝您，別的房間我也看看。
+# up ! >want <plan
+N There's a bigger room, but it won't be ready for an hour. | 有一間大一點的，不過要一個小時後才會好。 | -
+E Can you wait an hour? | 您可以等一個小時嗎？
+W wait 沒有別的房間的話，你可以等
+W now 太累了，想馬上休息
+A now | I'm exhausted. I'd like to rest now. | 我很累，想馬上休息。 | exhausted/tired/rest/now
+A wait | I can wait if there's nothing else. | 沒有別的的話，我可以等。 | wait/nothing else/^sure/^yes
+R now | I understand. Let me find something ready right now. | 我了解，我找找看現在就好了的房間。
+R wait | Thank you. I'll check other rooms, too. | 謝謝您，別的房間我也看看。
+Z I'll take you there right now. Sorry again. | 我現在就帶您過去，真的很抱歉。
+
+[地雷]
+! I booked a nonsmoking room, but it smells like smoke. | 先講事實就好。一開口就說 You gave me the wrong room! 容易被聽成在罵人。
+! In the photos, there were two beds, but there's only one. | 訂房的時候看清楚床有幾張：twin room 通常是兩張單人床，double room 通常是一張雙人床。
+
+[字]
+front desk=櫃台
+booked=訂了（fully booked＝訂滿了）; beds=床; only=只、只有; room=房間; breakfast=早餐; list=名單; ocean=海; view=風景（ocean view＝看得到海）; wall=牆壁; nights=…個晚上; says=寫著; table=桌子; aisle=走道; seat=座位; window=窗戶; big=大的; car=車子; tiny=很小的; photos=照片; shower=淋浴; looked=看起來; small=小的; clean=乾淨的; floor=地板; fridge=冰箱; find=找到; closed=關著、沒開; either=（either A or B＝A 或 B 都…）; refund=退錢、退還; new=新的; fine=可以; today=今天; tomorrow=明天; fan=電風扇; different=不一樣的; blanket=毯子; heater=暖爐; cash=現金; card=信用卡; call=電話; email=電子郵件; mix-up=弄錯、搞混; let=讓; fully=完全; tonight=今晚; left=剩下; free=免費; ready=準備好; hour=小時; difference=差額; help=幫忙; wrong=不對勁、有問題; course=（of course＝當然）; smoke=菸; exhausted=累壞了; rest=休息; money=錢; else=別的; booking=訂房資料; look=找; first=先; canceled=取消了; full=客滿; hotel=飯店; next=（next door＝隔壁）; door=（next door＝隔壁）; move=換、移動; family=（family room＝家庭房）; upstairs=樓上; other=別的; rooms=房間; price=價錢; stays=維持; same=一樣的; give=給; fifty=五十; dollars=塊錢; pay=付錢; extra=額外的（錢）; understand=了解; keep=繼續; looking=找; check=看一下; sleep=睡覺; bigger=大一點的; wait=等
+smells=聞起來; smell=味道; chairs=椅子; bathtub=浴缸; dirty=髒的; pool=游泳池; smoking=吸菸; upgrade=幫…升等; confirmation=確認信; nonsmoking=禁菸的
+little=一點; while=一下子
+a little while=一下子; nothing else=沒有別的

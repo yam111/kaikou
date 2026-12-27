@@ -1,0 +1,125 @@
+@no 330
+@title 一件事從頭講完
+@sign Apt. 4B
+@goal 把昨天發生的事從頭講到尾：先做了什麼、中間出了什麼事、結果怎麼樣，也問問對方有沒有遇過
+@npc 室友，合租的公寓，二十幾歲女生，上星期剛搬來，開朗，很愛聽別人講故事
+@voice us-f2
+@scene 合租的公寓，早上你在門口穿鞋，外套掛在牆上，口袋裡露出鑰匙，剛搬來的室友走過來問你昨天怎麼那麼晚
+@persona 你是上星期剛搬進合租公寓的室友，二十五歲，開朗，很愛聽別人講故事。昨天晚上你先睡了，不知道對方幾點回來，今天早上在門口遇到就問問看。會一邊聽一邊問後來呢，聽到好笑的會笑，最後也講自己掉過東西的事。講話輕鬆。對方聽不懂就換短一點的講法。
+
+[骨架]
+= First 〇〇, and then 〇〇. | 照順序講：先做什麼、再做什麼 | first + and then
+S First <I went to the bank>, and then <I bought some tickets>. | 先去了銀行，然後買了票。 | 朋友問你昨天一整個上午在忙什麼。 | ~T947381
+S First <I dropped off my bags>, and then <I went to the beach>. | 先放了行李，然後去了海邊。 | 同事問你連假怎麼過，你從到飯店開始講。 | ~T947381
+S First <I called the restaurant>, and then <I went back to look>. | 先打電話給餐廳，然後回去找。 | 錢包掉了，朋友問你怎麼處理的。 | ~T947381
+S First <I took a shower>, and then <I had a beer>. | 先沖了澡，然後喝了啤酒。 | 爬完山一身汗，隔天跟同事講你回到家做的事。 | ~T947381
+S First <I got lost>, and then <my phone died>. | 先是迷路，然後手機又沒電了。 | 遲到半小時，朋友問你路上怎麼了。 | ~T325162
+S First <we took pictures>, and then <we had cake>. | 先拍了照，然後吃了蛋糕。 | 朋友問你生日那天怎麼過。 | ~T400331
+= Just when I thought 〇〇, 〇〇. | 正以為是這樣，沒想到… | just when I thought
+S Just when I thought <it was over>, <it started again>. | 才以為結束了，又開始了。 | 樓上施工安靜了十分鐘，你剛躺下來。 | ~T10798038
+S Just when I thought <I could go home>, <my boss called>. | 正以為可以回家了，主管就打來了。 | 電腦關了，外套也穿好了，手機響起來。 | ~T10798038
+S Just when I thought <the rain had stopped>, <it started pouring>. | 才以為雨停了，又下起大雨來。 | 你把衣服拿出去曬，五分鐘後又衝去收。 | ~T10578553
+S Just when I thought <we were lost>, <I saw our hotel>. | 才以為迷路了，就看到我們的飯店。 | 晚上在小巷子裡繞來繞去，轉個彎招牌就在那裡。 | ~T10798038
+S Just when I thought <I had a seat>, <someone took it>. | 才以為有位子坐，就被別人坐走了。 | 車上很擠，你看到空位走過去，慢了一步。 | ~T10798038
+S Just when I thought <I'd won>, <he scored again>. | 才以為我贏了，他又得分了。 | 跟朋友打電動，只剩三秒，你已經在歡呼了。 | ~T10798038
+= In the end, 〇〇. | 講了一大圈，最後的結果 | in the end
+S In the end, <I never found it>. | 結果還是沒找到。 | 雨傘找了一個下午，朋友問你後來呢。 | ~T13487427
+S In the end, <I took a cab home>. | 最後搭計程車回家。 | 沒趕上末班車，本來還想用走的。 | ~T564468
+S In the end, <we didn't buy anything>. | 結果我們什麼都沒買。 | 購物中心逛了三個小時，回家兩手空空。 | ~T13487427
+S In the end, <we talked all night>. | 結果我們聊了一整晚。 | 本來說好十二點就睡，越講越起勁。 | ~T564468
+S In the end, <we ordered the same thing>. | 結果我們點了一樣的東西。 | 看菜單討論了十五分鐘，最後都選漢堡。 | ~T564468
+S In the end, <they canceled the show>. | 結果他們把表演取消了。 | 在雨裡排了兩個小時，工作人員出來講話。 | ~T564468
+
+[聽]
+L You got in pretty late last night. | 你昨天滿晚才回來的耶。 | pretty late | -
+L I went to bed early last night. | 我昨天很早就睡了。 | went to bed early | -
+L So what happened next? | 那後來怎麼了？ | what happened next | -
+L You could've called me, you know. | 你可以打給我的啊。 | could've called | -
+L So you had them the whole time? | 所以你一直帶在身上？ | the whole time | -
+L I've done the same thing. | 我也做過一樣的事。 | the same thing | -
+L Next time, just wake me up. | 下次就把我叫起來吧。 | wake me up | -
+
+[講清楚]
+O 昨天下班，你先吃了飯，然後去看朋友唱歌。結束要回家，才發現鑰匙不見了。你走回店裡找，也沒有。結果就在外套口袋裡，到家已經一點了。今天早上，剛搬來的室友問你昨天怎麼那麼晚。
+N You got in pretty late last night. What happened? | 你昨天滿晚才回來的耶，怎麼了？ | -
+P First I had dinner, and then I went to see my friend sing. | 先吃了晚飯，然後去看朋友唱歌。 | 吃完飯去看朋友唱歌 | sing/dinner/friend | ~T947381
+? Where did you go last night? | 你昨天晚上去了哪裡？
+P Just when I thought the night was over, I lost my keys. | 正以為這一晚結束了，鑰匙就不見了。 | 要回家鑰匙不見了 | lost my/find my key/couldn't find | ~T10798038
+? Did you come right home after that? | 結束以後就直接回來了嗎？
+P I went back to look, but they weren't there. | 我回去找，可是沒有。 | 回店裡找，沒有 | went back/weren't there/look | ~T2243517
+? So what did you do? | 那你怎麼做？
+P In the end, I found them in my coat pocket. | 結果在我外套口袋裡找到了。 | 結果在外套口袋裡 | pocket/coat | ~T10147191
+? Did you ever find them? | 後來有找到嗎？
+P By the time I got home, it was one in the morning. | 等我到家，已經凌晨一點了。 | 到家已經一點 | one in/one a.m./one o'clock/got home | ~T6889004
+? What time did you get home? | 你幾點到家的？
+Z What a night! Well, I'm glad you found them. | 好折騰的一晚！不過找到了就好。
+
+[上場]
+O 早上，你在合租公寓的門口穿鞋。昨天下班，你先吃了飯，然後去看朋友唱歌。結束要回家，鑰匙不見了，回店裡找也沒有，結果就在外套口袋裡，到家已經一點了。剛搬來的室友走過來。
+# where
+N Morning! You got in late last night. What were you up to? | 早安！你昨天好晚回來，去做什麼了？ | -
+N Hey, good morning! Did you go out last night? | 嘿，早安！你昨天晚上有出去嗎？ | -
+E Where did you go last night? | 昨天晚上去了哪裡？
+W sing 先吃了晚飯，然後去看朋友唱歌
+A sing | First I had dinner, and then I went to see my friend sing. | 先吃了晚飯，然後去看朋友唱歌。 | sing/friend/show/concert
+R sing | Your friend sings? That's so cool. | 你朋友會唱歌喔？好酷。
+# what s
+N So what kept you out so late? | 那怎麼會弄到那麼晚？ | -
+N And then what? Did something happen after the show? | 然後呢？表演結束後發生什麼事了嗎？ | -
+E Why did you get home so late? | 你怎麼那麼晚回來？
+W key 正以為這一晚結束了，鑰匙就不見了
+A key | Just when I thought the night was over, I lost my keys. | 正以為這一晚結束了，鑰匙就不見了。 | lost my key/my keys/couldn't find/find my key
+R key | Oh no, your keys? I would've panicked. | 天啊，鑰匙？換成我一定慌掉。
+# found s
+N So where were your keys? | 那鑰匙到底在哪裡？ | -
+N Did you find your keys? | 鑰匙有找到嗎？ | -
+E Where did you find them? | 你在哪裡找到的？
+W pocket 回店裡找也沒有，結果就在外套口袋裡
+A pocket | In the end, I found them in my coat pocket. | 結果在我外套口袋裡找到了。 | pocket/coat
+R pocket | No way! You had them the whole time? | 不會吧！你一直帶在身上？
+# home s
+N So what time did you get home? | 那你幾點到家的？ | -
+N I didn't hear you come in. What time was it? | 我沒聽到你進門耶，那時候幾點了？ | -
+E When did you get home? | 你什麼時候到家的？
+W one 等你到家，已經凌晨一點了
+A one | By the time I got home, it was one in the morning. | 等我到家，已經凌晨一點了。 | one in/one a.m./one o'clock/at one/1
+R one | One in the morning? You must be so tired today. | 凌晨一點？你今天一定很累吧。
+R one | Wow, that's late. I hope you get some rest tonight. | 哇，好晚。希望你今晚能好好休息。
+# you
+C 換你問對方：有沒有遇過這種事？
+A you | Has that ever happened to you? | 你有遇過這種事嗎？ | happened to you/have you/did you/you ever/what about you/how about you
+I Yeah, I left my wallet on a train. I got it back, though. | 有啊，我把錢包忘在火車上，不過後來拿回來了。 | 錢包忘在火車上，後來拿回來
+I Yeah, I was looking for my phone, and it was in my hand. | 有啊，我一直在找手機，結果就拿在手上。 | 一直找手機，結果拿在手上
+I Yeah, I lost my house keys once. I had to climb in the window. | 有啊，我有一次弄丟家裡鑰匙，只好從窗戶爬進去。 | 弄丟家裡鑰匙，從窗戶爬進去
+Q 對方掉過什麼？後來怎麼了？
+# call ! >what <you
+N You could've called me, you know. | 你可以打給我的啊。 | -
+E Why didn't you call me? | 你怎麼沒打給我？
+W batt 要打電話的時候，手機沒電了
+W late 已經很晚了，不想吵醒對方
+A batt | I was going to call you, but my phone died. | 我本來要打給你，可是手機沒電了。 | died/dead/battery/charge
+A late | It was so late. I didn't want to wake you up. | 那時候很晚了，我不想吵醒你。 | wake/late/bother/sleeping/asleep
+R batt | Of course it did. Phones always do that. | 果然，手機老是這樣。
+R late | Oh, don't worry about that. Just call me next time. | 喔，別在意那個，下次就打給我。
+# show ! >where <you
+N So how was your friend's show? | 對了，你朋友的表演怎麼樣？ | -
+E Was the show good? | 表演好看嗎？
+W good 很棒，最後大家一起唱
+W crowd 人很多，看不到前面
+A good | It was great. We all sang together at the end. | 很棒，最後大家一起唱。 | sang/together/great/good/fun
+A crowd | It was so crowded, I couldn't see a thing. | 人太多了，我什麼都看不到。 | crowded/couldn't see/people
+R good | Aw, that sounds like fun. I want to go next time. | 哇，聽起來好好玩，下次我也想去。
+R crowd | Really? Your friend must be popular. | 真的喔？你朋友一定很受歡迎。
+Z Well, have a good day. And don't forget your keys! | 那祝你今天順利，別忘了帶鑰匙喔！
+Z You'll have to tell me more about the show tonight! | 晚上你一定要再多講一點表演的事給我聽！
+
+[地雷]
+! In the end, I took a cab. | In the end 是「到頭來、結果」，講事情最後變成怎樣。At the end 是「在最後、結束的時候」，像 at the end of the show（表演結束的時候）。
+! I couldn't find my keys. | keys 有 s 的時候，後面要說 they 和 them：Where were they? I found them. 講成 it 對方也懂，可是 they 才自然。
+
+[字]
+keys=鑰匙
+first=先; went=去了; bank=銀行; bought=買了; tickets=車票; bags=行李、包包; beach=海邊; called=打電話; restaurant=餐廳; look=找; took=（took a shower＝沖了澡，took a cab＝搭了計程車）; shower=淋浴; beer=啤酒; got=（got lost＝迷路了）; lost=迷路; phone=手機; died=沒電了; pictures=照片; cake=蛋糕; thought=以為; started=開始了; home=家; boss=老闆; rain=下雨; stopped=停了; saw=看到了; hotel=飯店; seat=座位; free=免費; gave=給了; bill=帳單（英國比較常用）; end=（in the end＝最後、結果）; never=一直沒有; found=找到了; cab=計程車; buy=買; talked=聊; night=晚上; ordered=點了; same=一樣的; thing=東西; canceled=取消了; show=表演; pretty=滿、相當; late=晚; last=（last night＝昨天晚上）; waiting=等; happened=發生; next=下一個、接下來; whole=整個; time=時間; done=做過; wake=叫醒; ever=曾經、…過; find=找; glad=很高興; dinner=晚餐; friend=朋友; sing=唱; weren't=不在（過去）; coat=外套; pocket=口袋; morning=早上、早安; cool=酷; kept=（kept you out＝讓你在外面待到…）; happen=發生; would've=（would have）; way=（no way＝不會吧）; hear=聽到; tired=累; today=今天; wow=哇; bed=床; early=早; tonight=今晚; left=忘在; wallet=錢包; train=火車; once=一次; day=天; looking=在找; hand=手; house=家裡; window=窗戶; call=打電話給; course=（of course＝果然、當然）; phones=手機; always=一直; worry=擔心; friend's=朋友的; aw=噢; sounds=聽起來; fun=好玩; popular=很受歡迎; together=一起; crowded=人很多、很擠; forget=忘記; story=故事; more=更多
+won=贏了; though=不過
+pouring=下大雨; could've=可以（那樣做，但是沒做）; sings=唱歌; panicked=慌了; climb=爬; sang=唱了; dropped=（dropped off＝放下）; scored=得分了; in the end=最後、結果; went back=回去; got lost=迷路了; dropped off=放下; got in=回到家; waiting up=不睡等著; the whole time=從頭到尾一直; wake me up=叫醒我; wake you up=吵醒你; one in the morning=凌晨一點; by the time=等到…的時候; no way=不會吧; got it back=拿回來了; climb in=爬進去; last night=昨天晚上; next time=下次
+hope=希望; rest=休息

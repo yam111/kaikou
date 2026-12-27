@@ -1,0 +1,128 @@
+@no 313
+@title 二手市集講價
+@sign Flea Market
+@goal 講價講得客氣又有理由：說你喜歡什麼、哪裡有缺角，買兩個，再開出你願意付的價錢
+@npc 攤主，二手市集賣舊東西的，六十幾歲女生，講話親切，很會做生意，也有自己的底線
+@voice us-f2
+@scene 星期天早上的二手市集，你在賣舊杯子和舊檯燈的攤子前面拿起一個馬克杯
+@persona 你是二手市集的攤主，六十五歲，退休後每個星期天出來擺攤，講話親切又直接。價錢可以談，但是客人要講得出理由，或是一次買兩個，你才會降，而且你有自己的底線。降價的時候常常會附一個小條件。
+
+[骨架]
+= If I take two, 〇〇? | 先說要買兩個，再問能不能… | if + two
+S If I take two, <can I get a discount>? | 我買兩個的話，有折扣嗎？ | 你看上一對杯子，想跟攤主講價。 | ~T7812242
+S If I take two, <how much would that be>? | 我買兩個的話，這樣多少錢？ | 攤子上只寫一個多少錢，你想知道兩個怎麼算。 | ~T7812242
+S If I take two, <could you do fifteen>? | 我買兩個的話，可以算十五塊嗎？ | 一個八塊美金，你想湊整數。 | ~T7812242
+S If I take two, <can you throw this in>? | 我買兩個的話，這個可以送我嗎？ | 攤子上有一個很小的盤子，你想請攤主當贈品。 | ~T7812242
+S If I take two, <can you wrap them separately>? | 我買兩個的話，可以分開包嗎？ | 你要送給兩個朋友，一人一個。 | ~T7812242
+S If I take two, <do you have a box>? | 我買兩個的話，有盒子可以裝嗎？ | 杯子容易破，你怕放在包包裡碰壞。 | ~T7812242
+= Could you do 〇〇? | 客氣開價，問能不能算這樣 | could you do
+S Could you do <any better>? | 可以再便宜一點嗎？ | 攤主說一個十二塊，你覺得有點貴。 | ~T10089742
+S Could you do <eight dollars>? | 可以算八塊美金嗎？ | 標價寫十塊，你想先出八塊看看。 | ~T10089742
+S Could you do <twenty for both>? | 兩個算二十塊可以嗎？ | 你兩個都想要，開一個整數的價錢。 | ~T10089742
+S Could you do <fifteen, cash>? | 付現金的話，可以算十五塊嗎？ | 你身上剛好有現金，想用這個當理由。 | ~T10089742
+S Could you do <a little less>? | 可以再少一點嗎？ | 攤主只便宜了一塊錢，你想再拜託一次。 | ~T10089742
+S Could you do <ten, since it's chipped>? | 有缺角，可以算十塊嗎？ | 你發現杯緣缺了一角，用這個理由請他便宜一點。 | ~T10089742
+= I'll take 〇〇 for 〇〇. | 說出你願意買的價錢 | take + for
+S I'll take <it> for <ten dollars>. | 十塊美金的話，我就買。 | 攤主問你，多少錢你才願意買。 | ~T54925
+S I'll take <them> for <twenty dollars>. | 二十塊美金的話，這些我就買。 | 你手上拿著兩個杯子，直接開價。 | ~T54925
+S I'll take <both> for <fifteen>. | 十五塊的話，我兩個都買。 | 攤主問你要哪一個，你兩個都喜歡。 | ~T54925
+S I'll take <the lamp> for <thirty>. | 三十塊的話，我就買這盞檯燈。 | 檯燈標價三十五塊，攤主說可以談。 | ~T54925
+S I'll take <the clock> for <that price>. | 那個價錢的話，我就買這個時鐘。 | 攤主自己降了五塊，你覺得可以了。 | ~T54925
+S I'll take <the whole set> for <forty>. | 四十塊的話，我就整組買。 | 一組六個盤子，攤主本來想一個一個賣。 | ~T54925
+
+[聽]
+L The price is on the bottom. | 價錢寫在底部。 | on the bottom | -
+L Those are twelve bucks each. | 那些一個十二塊。 | twelve bucks each | -
+L I could go down to ten. | 我可以降到十塊。 | go down to ten | -
+L That's the lowest I can go. | 我最低只能這樣了。 | the lowest | -
+L I'll throw in this little bowl. | 這個小碗也送你。 | throw in | -
+L It's cash only. Is that okay? | 只收現金，可以嗎？ | cash only | -
+L Let me wrap those up for you. | 我幫你包起來。 | wrap those up | ~T10158470
+
+[講清楚]
+O 你在二手市集看上一對馬克杯，其中一個杯緣有缺角。你很喜歡，想兩個一起買，希望兩個算二十美元。可以的話，現在就付現金。把這些講給攤主聽。
+N Morning! See anything you like? | 早安！有看到喜歡的嗎？ | -
+P Yeah, I love this mug. | 有，我好喜歡這個杯子。 | 很喜歡這個杯子 | mug/cup/love | ~T3825501
+? So which one do you like? | 那你喜歡哪一個？
+P But it's chipped right here. | 可是這裡有缺角。 | 這裡有一點缺角 | chip/chipped/crack | ~T10110885
+? Is something wrong with it? | 有什麼問題嗎？
+P If I take two, can I get a discount? | 我買兩個的話，有折扣嗎？ | 買兩個，問有沒有折扣 | discount/two/2/cheaper | ~T7812242
+? Do you want just one? | 你只要一個嗎？
+P I'll take both for twenty dollars. | 二十塊美金的話，我兩個都買。 | 兩個二十塊就買 | twenty/20 | ~T54925
+? So how much do you want to pay? | 那你想付多少？
+P I can pay cash right now. | 我現在就可以付現金。 | 現在就付現金 | cash | ~T13183799
+? How are you gonna pay? | 你要怎麼付？
+Z Oh, you're good at this. Let me think about it. | 喔，你很會講價耶。讓我想一下。
+
+[上場]
+O 星期天早上的二手市集，你看上一對馬克杯，其中一個杯緣有缺角。你想兩個一起買，希望兩個算二十美元。你身上有現金。
+# mug
+N Morning! See anything you like? | 早安！有看到喜歡的嗎？ | -
+N Hey there. Which one do you like? | 你好，你喜歡哪一個？ | -
+E Do you like this one? | 你喜歡這個嗎？
+W mug 你好喜歡這個杯子
+A mug | I love this mug. | 我好喜歡這個杯子。 | mug/cup/love/this
+R mug | Oh, that's a good one. They're twelve each. | 喔，那個很不錯。一個十二塊。
+# ask
+C 一個十二美元，你覺得有點貴。問她可不可以再便宜一點。
+A ask | Could you do any better? | 可以再便宜一點嗎？ | better/cheaper/less/lower/discount
+R ask | Hmm. Twelve's already pretty cheap. | 嗯…十二塊已經很便宜了耶。
+# chip s
+N Is there something wrong with it? | 有什麼問題嗎？ | -
+N Why? What's wrong with it? | 怎麼了？哪裡有問題嗎？ | -
+E Is it broken? | 壞了嗎？
+W chip 杯子這裡有缺角
+A chip | It's chipped right here. | 這裡有缺角。 | chip/chipped/crack/broken
+R chip | Oh, shoot. I didn't see that. | 哎呀，我沒看到。
+# two s
+N So, do you want just the one? | 那，你只要一個嗎？ | -
+N I've got two of those. How many do you want? | 那個我有兩個，你要幾個？ | -
+E One or two? | 一個還是兩個？
+W two 兩個都想要
+A two | I want both of them. | 兩個我都要。 | both/two/2
+R two | Oh, good. They're a pair. | 太好了，它們本來就是一對。
+# offer
+C 換你開價：買兩個，請她算二十美元。
+A offer | If I take two, could you do twenty? | 我買兩個的話，可以算二十塊嗎？ | twenty/20
+I I can't go that low. How about twenty-two? | 沒辦法那麼低，二十二塊怎麼樣？ | 二十二塊才賣
+I Okay, but I don't have a box for them. | 好，不過我沒有盒子可以裝。 | 可以，但是沒有盒子
+I Sure, if you're paying cash. | 可以啊，如果你付現金的話。 | 付現金的話可以
+Q 攤主開了什麼條件？
+# deal
+N So, do we have a deal? | 那，這樣成交嗎？ | -
+N So what do you say? | 那你覺得怎麼樣？ | -
+E Do you want them? | 你要買嗎？
+W buy 好，跟她說這個價錢你買
+W pay 好，說你現在就付現金
+A pay | Deal. I can pay cash right now. | 成交，我現在就可以付現金。 | cash/pay
+A buy | Okay, I'll take them for that. | 好，這個價錢我買。 | take/deal/okay/yes/yeah/sure
+R pay | Perfect. Let me wrap those up. | 太好了，我幫你包起來。
+R buy | Great! I'll wrap them up for you. | 太好了！我幫你包起來。
+# rival ! >chip <two
+N You know, that lady's looking at this mug, too. | 跟你說，那位小姐也在看這個杯子喔。 | -
+E Somebody else wants it, too. | 別人也想要喔。
+W ten 開價：十塊的話，你現在就買
+W wait 請她給你一分鐘想一下
+A ten | I'll take it for ten right now. | 十塊的話，我現在就買。 | ten/10
+A wait | Can I have a minute? | 可以給我一分鐘嗎？ | minute/think/second/wait
+R ten | Ha! You're good. Let me think about it. | 哈！你很會喔，讓我想一下。
+R wait | Sure, take your time. You were here first. | 當然，慢慢來，是你先來的。
+# change ! >deal
+N Oh, I'm low on change. Do you have any small bills? | 喔，我零錢不太夠。你有小鈔嗎？ | -
+E Do you have a five or a ten? | 你有五塊或十塊的嗎？
+W none 沒有，你只有一張一百的
+W have 有，你有一些小鈔
+A none | Sorry, I only have a hundred. | 不好意思，我只有一百塊的。 | hundred/100/only/^no
+A have | Yeah, I have some small bills. | 有，我有一些小鈔。 | small/yeah/yes/have
+R none | That's okay. I'll get change next door. | 沒關係，我去隔壁攤換。
+R have | Oh, great. That helps a lot. | 太好了，真是幫了大忙。
+Z Thanks so much! Enjoy your mugs. | 謝謝你！好好用這兩個杯子喔。
+
+[地雷]
+! If I take two, could you do twenty? | 先說你要買兩個，再用 could you 客氣地問。一開口就說 Too expensive!，聽起來會有點沖。
+! Could you do eight dollars? | 這裡的 do 是「算多少錢」，不是「做」。後面直接接價錢就好。
+
+[字]
+flea market=跳蚤市場
+discount=折扣; fifteen=十五; throw=（throw in＝附送）; wrap=包; separately=分開; better=更好、再便宜一點; dollars=美元、塊; twenty=二十; both=兩個都; cash=現金; little=小的、一點; less=更少; since=因為; thirty=三十; price=價錢; whole=整個; set=一組; forty=四十; twelve=十二; bucks=塊（美金）; each=每個; only=只收、只有; let=讓; morning=早安; wrong=有問題; pay=付錢; love=好喜歡; mug=馬克杯; already=已經; pretty=滿、相當; cheap=便宜; broken=壞掉; shoot=哎呀; got=有; pair=一對; box=盒子; paying=付錢; deal=成交; perfect=太好了; lady's=小姐（lady is 縮短）; looking=在看; somebody=某個人; else=別的; ha=哈; time=時間; first=先; minute=分鐘; change=零錢; small=小的; next=隔壁的; door=門; helps=有幫助; lot=很多; hundred=百; much=非常; enjoy=好好享用; mugs=馬克杯
+throw this in=這個也送我; throw in=附送; any better=再便宜一點; could you do=可以算（多少錢）; a little less=再少一點; since it's=因為它; chipped=有缺角; lamp=檯燈; clock=時鐘; whole set=整組; on the bottom=在底部; bottom=底部; go down to=降到; the lowest=最低; lowest=最低的; bowl=碗; cash only=只收現金; let me=讓我; wrap those up=把那些包起來; wrap them up=把它們包起來; what's wrong with=…哪裡有問題; right here=就在這裡; pay cash=付現金; good at this=很會這個; think about it=想一下; twelve's=十二塊（twelve is 縮短）; low=低; that low=那麼低; twenty-two=二十二; just the one=只要一個; a deal=成交、說定了; what do you say=你覺得怎麼樣; how about=…怎麼樣; if you're paying cash=如果你付現金; that lady's=那位小姐（正在）; looking at=在看; somebody else=別人; wants=想要; take your time=慢慢來; you were here first=是你先來的; low on change=零錢不夠; get change=去換零錢; small bills=小鈔; bills=鈔票; next door=隔壁; helps a lot=幫了大忙; so much=非常; pretty cheap=滿便宜的; only have=只有; got two of those=那個有兩個

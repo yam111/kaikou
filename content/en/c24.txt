@@ -1,0 +1,123 @@
+@no 324
+@title 受傷經過
+@sign ER Check-In
+@goal 在急診把受傷的經過講清楚：怎麼弄的、哪裡受傷、什麼動作做得到做不到，再聽懂接下來要做什麼
+@npc 護理師，醫院急診，三十幾歲女生，講話輕鬆俐落，會一件一件問
+@voice us-f2
+@scene 醫院急診的檢傷櫃台，你剛才在車站的樓梯摔下來，左腳很痛，護理師先過來問
+@persona 你是美國醫院急診的護理師，三十五歲，講話輕鬆、俐落。眼前這個人剛從樓梯摔下來。會照順序問怎麼受傷的、哪裡痛、能不能走、頭有沒有撞到，再說接下來要做什麼。只問狀況、交代流程，不講病名，也不講藥名。對方聽不懂就換短一點的講法。
+
+[骨架]
+= I was 〇〇 when 〇〇. | 講本來在做什麼，突然就受傷了 | was + when
+S I was <running for the bus when I tripped>. | 我在趕公車，跑一跑就絆倒了。 | 你手掌都是沙，朋友問怎麼弄的。 | ~T5657503
+S I was <going down the stairs when I slipped>. | 我下樓梯的時候，腳滑了一下。 | 地上濕濕的，你屁股痛得要命，要解釋給人家聽。 | ~T7644692
+S I was <crossing the street when a bike hit me>. | 我過馬路的時候，被腳踏車撞到。 | 綠燈才走，旁邊有一台騎很快的，你倒在地上。 | ~T8802201
+S I was <cooking when I burned my hand>. | 我煮菜的時候，燙到手了。 | 廚房裡碰到鍋子，皮膚紅紅的，護理師問經過。 | ~T5657503
+S I was <lifting a box when I hurt my back>. | 我搬箱子的時候，弄傷了背。 | 幫朋友搬家，搬完就站不直了。 | ~T5657503
+S I was <playing soccer when I hurt my knee>. | 我踢足球的時候，膝蓋受傷了。 | 跟人家搶球，跌下去以後，腿就彎不太起來。 | ~T5657503
+= I 〇〇 my 〇〇. | 講是哪裡、怎麼受傷的 | my
+S I <twisted my ankle>. | 我腳踝扭到了。 | 打籃球落地沒站穩，現在走路一跛一跛。 | T1110536
+S I <hit my head>. | 我撞到頭了。 | 站起來沒注意到上面的櫃子，咚一聲。 | ~T12054489
+S I <cut my finger>. | 我切到手指了。 | 切洋蔥切太快，流血了，你按著衛生紙。 | T4889820
+S I <scraped my knee>. | 我膝蓋擦破皮了。 | 褲子破一個洞，裡面在流血。 | T3732791
+S I <slammed my finger in the car door>. | 我手指被車門夾到了。 | 關門的時候沒把手收回來，指甲都黑了。 | ~T4889820
+S I <hurt my left arm>. | 我左手臂受傷了。 | 摔車的時候用手去撐，現在一動就痛。 | T2361025
+= I can 〇〇, but I can't 〇〇. | 講哪個動作可以、哪個不行 | can + can't
+S I can <walk, but I can't run>. | 我可以走，可是不能跑。 | 醫生問你腳現在怎麼樣，慢慢來還行，快就不行。 | ~T5270407
+S I can <sit, but I can't stand up>. | 我可以坐，可是站不起來。 | 閃到腰，坐在椅子上還好，一要起身就不行。 | ~T5270407
+S I can <bend my knee, but I can't straighten it>. | 膝蓋可以彎，可是伸不直。 | 醫生抓著你的膝蓋，叫你動動看。 | ~T5270407
+S I can <lift this arm, but I can't lift the other one>. | 這隻手舉得起來，另一隻舉不起來。 | 摔車以後，醫生叫你兩隻手都舉高。 | ~T17015
+S I can <drink, but I can't chew>. | 我可以喝東西，可是不能嚼。 | 撞到嘴巴，牙齒一咬就痛，護理師問你吃東西的狀況。 | ~T5270407
+S I can <feel my toes, but I can't move them>. | 腳趾有感覺，可是動不了。 | 醫生摸你的腳趾，問你知不知道他在碰，再叫你動動看。 | ~T5270407
+
+[聽]
+L Does it hurt when I press here? | 我按這裡會痛嗎？ | press here | -
+L Can you wiggle your toes? | 腳趾可以動嗎？ | wiggle your toes | -
+L Is anyone here with you? | 有人陪你來嗎？ | with you | -
+L We need to get an X-ray. | 我們要照一張 X 光。 | X-ray | -
+L It doesn't look broken. | 看起來沒有斷。 | doesn't look broken | -
+L Keep your foot up and put some ice on it. | 腳抬高，拿冰塊敷著。 | put some ice on it | -
+L Have a seat, and we'll call your name. | 先坐一下，我們會叫你的名字。 | call your name | -
+
+[講清楚]
+O 你在車站下樓梯的時候看手機，踩空一階，一路摔到最下面，鞋子也掉了一隻。左腳腳踝扭到，可以動，可是一踩就痛，沒辦法站。頭沒有撞到。來到急診，把經過講給護理師聽。
+N Hi there. What happened? | 你好，怎麼了？ | -
+P I was looking at my phone on the stairs. | 我在樓梯上看手機。 | 在樓梯上看手機 | phone/stairs | ~T5657503
+? What were you doing when you fell? | 你摔倒的時候，在做什麼？
+P I missed a step and fell all the way down. | 我踩空一階，一路摔到最下面。 | 踩空，摔到最下面 | fell/missed | ~T2326200
+? And then what happened? | 然後發生什麼事？
+P I twisted my left ankle. | 我左腳腳踝扭到了。 | 左腳腳踝扭到 | ankle/twisted | ~T1110536
+? Where does it hurt? | 哪裡痛？
+P I can move it, but I can't put weight on it. | 可以動，可是踩不下去。 | 可以動，踩不下去 | move it/put weight/any weight/can't walk/can't stand | ~T6585291
+? Can you walk on it? | 可以踩著走嗎？
+P I didn't hit my head. | 我頭沒有撞到。 | 頭沒有撞到 | head | ~T2271734
+? Did you hit your head? | 你有撞到頭嗎？
+Z Okay, got it. Let's have a look at that ankle. | 好，我知道了。我們來看一下你的腳踝。
+
+[上場]
+O 你在車站下樓梯的時候看手機，踩空一階，摔到最下面。左腳腳踝扭到，可以動，可是踩不下去。頭沒有撞到。朋友帶你來到急診，護理師先過來問。
+# how s
+N Hi there. What happened? | 你好，怎麼了？ | -
+N So how did you get hurt? | 你是怎麼受傷的？ | -
+E How did it happen? | 怎麼發生的？
+W fell 下樓梯的時候，踩空一階
+A fell | I was going down the stairs when I missed a step. | 我下樓梯的時候，踩空一階。 | stairs/missed/fell
+R fell | Ouch, the stairs. That sounds painful. | 唉唷，樓梯啊，聽起來好痛。
+# where s
+N Where does it hurt? | 哪裡痛？ | -
+N Where did you hurt yourself? | 你傷到哪裡？ | -
+E Which part hurts? | 哪個地方痛？
+W ankle 左腳腳踝扭到了
+A ankle | I twisted my left ankle. | 我左腳腳踝扭到了。 | ankle/twisted/left foot
+R ankle | Your left ankle. Yeah, it's pretty swollen. | 左腳腳踝啊。對，腫得滿明顯的。
+# walk s
+N Can you walk on it? | 可以踩著走嗎？ | -
+N Can you put any weight on it? | 踩得下去嗎？ | -
+E Can you walk? | 可以走嗎？
+W no 可以動，可是踩不下去
+A no | I can move it, but I can't put weight on it. | 可以動，可是踩不下去。 | move it/put weight/any weight/can't walk/can't stand
+R no | Okay. Don't try to walk on it, then. | 好，那就先不要踩著走。
+# head s
+N Did you hit your head? | 你有撞到頭嗎？ | -
+N When you fell, did you hit your head? | 你摔下來的時候，有撞到頭嗎？ | -
+E Your head. Did you hit it? | 頭，有撞到嗎？
+W no 頭沒有撞到
+A no | No, I didn't hit my head. | 沒有，頭沒有撞到。 | head/didn't hit
+R no | Good. If you start to feel dizzy, tell me right away. | 那就好。要是開始頭暈，馬上跟我說。
+# next
+C 問護理師，接下來要做什麼。
+A ask | So what happens now? | 那接下來要做什麼？ | what happens/what now/what's next/what next/what do I do/what should I do
+I We'll get an X-ray. Someone will take you to room two. | 要照 X 光。會有人帶你去二號房。 | 有人帶你去二號房，照 X 光
+I Let's ice it first. Keep this on for fifteen minutes. | 先冰敷，這個敷十五分鐘。 | 先冰敷十五分鐘
+I The doctor will see you, but it's about an hour's wait. | 醫生會幫你看，可是大概要等一個小時。 | 等醫生看，大概一個小時
+Q 接下來要做什麼？
+# med ! <next
+N Are you taking any medicine right now? | 你現在有在吃什麼藥嗎？ | -
+E Do you take any medicine? | 你有吃藥嗎？
+W none 沒有
+W cold 有，在吃感冒藥
+A cold | Just some cold medicine. | 只有吃感冒藥。 | cold/^yes/^yeah
+A none | No, I'm not taking anything. | 沒有，沒在吃。 | ^no/not taking/nothing/none
+R none | Okay, no medicine. Got it. | 好，沒有在吃藥，我知道了。
+R cold | Cold medicine. Okay, I'll let the doctor know. | 感冒藥，好，我會跟醫生說。
+# chair ! >walk <next
+N Do you want a wheelchair? | 你要坐輪椅嗎？ | -
+E Do you need a wheelchair? | 你需要輪椅嗎？
+W yes 好，麻煩她
+W no 不用，朋友會扶你
+A no | No, I'm okay. My friend can help me. | 不用，沒關係，我朋友會扶我。 | ^no/friend/i'm okay/i'm good/i'm fine
+A yes | Yes, please. That would help. | 好，麻煩你，這樣會方便很多。 | ^yes/^yeah/please/^sure
+R yes | Okay, stay right there. I'll go get one. | 好，你坐著別動，我去拿。
+R no | All right. Just take it slow. | 好，那慢慢來就好。
+Z Try to stay off that foot, okay? | 那隻腳盡量不要踩，好嗎？
+Z If the pain gets worse, just let me know. | 更痛的話，跟我說一聲就好。
+
+[地雷]
+! I hurt my back. | hurt 的過去式還是 hurt。I hurt my back 是「我弄傷了背」；My back hurts 是「我的背在痛」。
+! I can't put weight on it. | 受傷的腳「一踩就痛、踩不下去」就這樣講。weight 是重量，gh 不發音，念起來跟 wait 一樣。
+
+[字]
+ankle=腳踝
+running=跑、趕; bus=公車; going=去; stairs=樓梯; street=街; bike=腳踏車; hit=撞到; cooking=做菜; burned=燙到; hand=手; box=箱子; hurt=弄傷、受傷; playing=玩、踢（球）; knee=膝蓋; head=頭; cut=切到; car=車子; door=門; left=左邊; walk=走路; run=跑; sit=坐; stand=站; lift=舉起來; drink=喝; feel=有感覺; move=動; press=按; look=看、看起來; broken=斷掉的; keep=保持、繼續; put=放; ice=冰塊、冰敷; seat=位子; call=叫; name=名字; happened=發生了; doing=在做; got=知道了; looking=看; phone=手機; missed=沒踩到; fell=摔下去了; way=路程; weight=重量; happen=發生; ouch=哎唷; falling=摔下來; fun=好玩; part=地方; hurts=痛; pretty=滿; swollen=腫起來; try=試著; start=開始; dizzy=頭暈; away=（right away＝馬上）; hall=走廊; room=房間; first=先; fifteen=十五; minutes=分鐘; doctor=醫生; wait=等的時間; happens=發生; taking=在吃（藥）; medicine=藥; cold=感冒; let=讓; stay=待著; slow=慢慢地; friend=朋友; help=幫忙; pain=痛; gets=變得; worse=更嚴重
+running for the bus=趕公車; going down=往下走; hit me=撞到我; got it=知道了; missed a step=踩空一階; all the way down=一路到最下面; no fun=很不好受; start to feel=開始覺得; right away=馬上; down the hall=沿著走廊走; cold medicine=感冒藥; let the doctor know=跟醫生說; stay right there=待在那裡別動; stay off=不要踩; take it slow=慢慢來; gets worse=變得更痛; tripped=絆倒了; slipped=滑倒了; crossing=過（馬路）; lifting=搬、抬; soccer=足球; twisted=扭到了; finger=手指; scraped=擦破皮了; slammed=用力夾到; arm=手臂; bend=彎; straighten=伸直; chew=嚼; wiggle=動一動; toes=腳趾; x-ray=X 光; foot=腳; step=階梯; hour's=小時的; an hour's wait=等一個小時; wheelchair=輪椅; put weight on it=踩下去、用力; have a look at=看一下; have a seat=請坐; stand up=站起來; get hurt=受傷; put some ice on it=敷冰塊; what happens now=接下來呢
+other=另一個; sounds=聽起來; painful=很痛的; yourself=你自己; hurt yourself=弄傷自己; the other one=另一隻

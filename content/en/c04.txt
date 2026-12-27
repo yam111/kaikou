@@ -1,0 +1,136 @@
+@no 304
+@title 怎麼走到這行
+@sign Editing Room
+@goal 有人問你怎麼會做這行：從以前做什麼，一路講到現在，再反問他
+@npc 攝影師，工作上認識的，三十幾歲男生，第一次來你這裡，對什麼都好奇
+@voice in-m
+@scene 你的小工作室，桌上開著剪影片的筆電，牆上還掛著以前的廚師帽和圍裙
+@persona 你是三十六歲的攝影師，最近跟這位做影片剪輯的台灣人合作，今天第一次來對方的工作室拿檔案。看到牆上掛著廚師帽，覺得很有意思，就聊了起來。講話輕鬆、愛開小玩笑，聽到有趣的地方會很驚訝，會接著他剛講的往下問。自己以前也換過工作，被問到會老實講。一次只問一件事。
+
+[骨架]
+= I used to 〇〇. | 以前一直是這樣，現在不是了 | used to
+S I used to <work at a restaurant>. | 我以前在餐廳工作。 | 對方看到你桌上的菜刀，問你以前是做什麼的。 | ~T5958281
+S I used to <be a teacher>. | 我以前是老師。 | 朋友說你很會解釋事情，問你從哪裡練出來的。 | T2546806
+S I used to <live here>. | 我以前住這裡。 | 你帶朋友逛一個城市，他問你怎麼路這麼熟。 | T5189384
+S I used to <be shy>. | 我以前很害羞。 | 同事說你好會跟陌生人聊天，你說不是一開始就這樣。 | T5856448
+S I used to <play in a band>. | 我以前在玩樂團。 | 新朋友看到你家角落的吉他，問你是不是會彈。 | ~T5958281
+S I used to <hate mornings>. | 我以前很討厭早起。 | 朋友看你六點就在跑步，問你怎麼做到的。 | ~T2548857
+= I got into it because (of) 〇〇. | 說你當初為什麼開始的 | got into it
+S I got into it because <a friend needed a video>. | 因為朋友需要一支影片，我才開始的。 | 你在做剪輯，對方問你一開始怎麼會碰這個。 | -
+S I got into it because <I was bored>. | 因為很無聊，我才開始的。 | 朋友看你陽台種了三十盆花，問你怎麼迷上的。 | -
+S I got into it because of <my dad>. | 因為我爸，我才開始的。 | 有人問你怎麼會喜歡釣魚，你從小就跟在他旁邊。 | ~T11169921
+S I got into it because of <my roommate>. | 因為我室友，我才開始的。 | 你會自己做麵包，朋友問你怎麼學的，你家裡有個人天天在烤。 | ~T11169921
+S I got into it because of <a movie>. | 因為一部電影，我才開始的。 | 朋友問你怎麼會去學打鼓，你在戲院看完就去報名了。 | ~T11169921
+S I got into it because <I wanted to meet people>. | 因為想認識人，我才開始的。 | 你每個禮拜都去跳舞，同事問你為什麼去學。 | -
+= Eventually, 〇〇. | 過了一段時間，最後變成怎樣 | eventually
+S Eventually, <it became my job>. | 最後，那變成我的工作。 | 本來只是下班後做好玩的，一做就是三年。 | ~T9705987
+S Eventually, <people started asking me for help>. | 後來，大家開始來找我幫忙。 | 你幫朋友做的東西被很多人看到，訊息一封一封進來。 | ~T9705987
+S Eventually, <I got used to it>. | 後來，我就習慣了。 | 剛來的時候覺得這裡好冷，過了兩個冬天就沒感覺了。 | ~T7863827
+S Eventually, <I found a place>. | 最後，我找到住的地方了。 | 朋友問你房子找得怎樣，你看了二十間才租到。 | ~T7863827
+S Eventually, <he said yes>. | 最後，他答應了。 | 你一直拜託老闆讓你休長假，問到第五次才成功。 | ~T2115001
+S Eventually, <we became friends>. | 後來，我們變成朋友了。 | 你跟隔壁鄰居一開始常吵架，現在還一起吃飯。 | ~T9705987
+
+[聽]
+L How did you get into this? | 你是怎麼開始做這個的？ | get into this | T5741695
+L Wait, you're self-taught? | 等等，你是自學的？ | self-taught | ~T5744975
+L That's quite a career change. | 那轉行轉得滿大的耶。 | career change | -
+L Was it scary to quit? | 辭職的時候會怕嗎？ | scary to quit | -
+L So you do this full-time now? | 所以你現在是正職在做這個？ | full-time | -
+L It must be nice to do what you love. | 能做自己喜歡的事，一定很棒。 | do what you love | -
+L Honestly, I'm still figuring it out. | 老實說，我也還在摸索。 | figuring it out | -
+
+[講清楚]
+O 攝影師看到你牆上的廚師帽，問你怎麼會做影片剪輯。你從頭講給他聽：以前在餐廳工作；晚上看影片，自己學會剪輯；然後幫朋友剪了一支影片；後來其他人也開始找你；最後這變成你的正職。
+N So how did you end up doing video? | 你怎麼會跑來做影片？ | -
+P Well, I used to work at a restaurant. | 嗯，我以前在餐廳工作。 | 以前在餐廳工作 | restaurant/kitchen/cook/chef | ~T5958281
+? What did you do before this? | 你做這個以前是做什麼的？
+P At night, I watched videos and taught myself to edit. | 晚上我看影片，自己學會了剪輯。 | 晚上看影片自己學剪輯 | taught myself/at night/teach | ~T13963317
+? Did you go to school for editing? | 剪輯你有去學校學嗎？
+P Then I edited a video for a friend. | 然後我幫一個朋友剪了一支影片。 | 幫朋友剪了一支影片 | friend | -
+? So what was the first video you made? | 那你做的第一支影片是什麼？
+P After that, other people started asking me for help. | 後來，其他人也開始來找我幫忙。 | 後來其他人也來找你 | other people/asking | -
+? And then what happened? | 然後呢？
+P Eventually, it turned into my full-time job. | 最後，那變成我的正職。 | 最後變成你的正職 | job/turned into/full-time | ~T9705987
+? So is this all you do now? | 所以你現在就只做這個？
+Z Wow. You just kept going, huh? I love that. | 哇，你就這樣一直做下去耶。我好喜歡這個故事。
+
+[上場]
+O 你是做影片剪輯的。一個工作上認識的攝影師，第一次來你的工作室拿檔案。他看到牆上掛著廚師帽和圍裙，覺得很有意思，跟你聊了起來。
+# before
+N Hold on, is that a chef's hat? What did you do before this? | 等等，那是廚師帽嗎？你以前是做什麼的？ | -
+N Okay, I have to ask. What's with the hat and the apron? | 好，我一定要問。那個帽子和圍裙是怎麼回事？ | -
+E What did you do before this? | 你以前是做什麼的？
+W cook 你以前在餐廳工作
+A cook | I used to work at a restaurant. | 我以前在餐廳工作。 | restaurant/kitchen/cook/chef
+R cook | No way! That's a big change. | 真的假的！那變化很大耶。
+# start
+N So how did you get into editing? | 那你是怎麼開始做剪輯的？ | -
+N So why editing? That's a pretty big jump. | 那為什麼是剪輯？跳滿大的耶。 | -
+E Why did you start editing? | 你為什麼開始剪輯？
+W friend 因為朋友需要一支影片，你才開始的
+A friend | I got into it because a friend needed a video. | 因為朋友需要一支影片，我才開始的。 | friend
+R friend | Ha, that's how it always starts. | 哈，每次都是這樣開始的。
+# learn s
+N Did you go to school for it? | 你有去學校學嗎？ | -
+N But editing's hard. Did somebody teach you? | 可是剪輯很難耶。有人教你嗎？ | -
+E How did you learn? | 你是怎麼學的？
+W self 晚上看影片，自己學會的
+A self | No, I watched videos at night and taught myself. | 沒有，我晚上看影片，自己學會的。 | taught myself/at night/self
+R self | After a whole day of cooking? I'd be asleep! | 煮了一整天的菜以後喔？要是我早就睡著了！
+# job
+N So how did it turn into a job? | 那後來怎麼變成工作的？ | -
+N Okay, but doing it for money is different. How did that happen? | 好，可是靠這個賺錢又不一樣。怎麼辦到的？ | -
+E How did it become your job? | 怎麼變成你的工作的？
+W ask 後來其他人也開始來找你
+W quit 最後你辭掉了餐廳的工作
+A quit | Eventually, I quit my job at the restaurant. | 最後，我辭掉了餐廳的工作。 | quit/left the
+A ask | Eventually, other people started asking me for help. | 後來，其他人也開始來找我幫忙。 | other people/asking
+R quit | Whoa, that takes guts. | 哇，那很需要勇氣。
+R ask | Word of mouth, huh? You can't beat that. | 靠口碑啊？那最厲害了。
+# hard
+N So what's the hardest part of your job? | 那你的工作最難的是什麼？ | -
+N Sounds like a dream job. But what's the hard part? | 聽起來像夢想中的工作。那難的是什麼？ | -
+E What's the hardest part? | 最難的是什麼？
+W late 常常要工作到半夜
+W alone 一整天都是一個人，很寂寞
+A late | I often work until midnight. | 我常常工作到半夜。 | midnight/late/night
+A alone | I'm alone all day, so it gets lonely. | 我一整天都是一個人，會有點寂寞。 | alone/lonely
+R late | Oof, same here. We both need more sleep. | 唉唷，我也是。我們兩個都需要多睡一點。
+R alone | I get that. We should work together sometime. | 我懂。我們找時間一起工作吧。
+# back
+C 換你問他，他是怎麼開始拍照的。
+A back | How did you get into photography? | 你是怎麼開始拍照的？ | photography/photos/pictures/camera/about you
+I My dad had a camera shop. I grew up in there. | 我爸爸以前開相機店，我在裡面長大的。 | 他爸爸開相機店
+I I took some pictures on a trip, and my friends loved them. | 我在旅行的時候拍了一些照片，朋友都超喜歡。 | 旅行拍的照片，朋友很喜歡
+I I used to work in an office. I just took pictures on weekends. | 我以前坐辦公室，週末才拍照。 | 本來坐辦公室，週末才拍
+Q 他是怎麼開始的？
+# regret ! >job
+N Do you ever miss the kitchen? | 你會想念廚房嗎？ | -
+N Do you ever want to go back? | 你會想回去嗎？ | -
+E Do you miss it? | 你會想念嗎？
+W never 完全不會，你不後悔
+W miss 有時候會，你會想念餐廳的那些人
+A never | Not really. No regrets. | 不太會，我不後悔。 | regrets/not really/^no/never
+A miss | Sometimes. I miss the people. | 有時候會。我會想念那些人。 | miss/sometimes/people/yeah
+R never | Good for you! | 那很好啊！
+R miss | Yeah, it's always the people. | 對啊，最想念的永遠是人。
+# advice ! >job
+N My cousin wants to do this. Do you have any advice? | 我表弟想做這個。你有什麼建議嗎？ | -
+N What would you tell somebody who's just starting out? | 對剛入門的人，你會說什麼？ | -
+E Any advice for beginners? | 對新手有什麼建議嗎？
+W make 叫他先做一支影片看看
+A make | Just make one video first. | 先做一支影片就對了。 | make/one video/first/just start
+R make | Ha, nice and simple. I like it. | 哈，簡單明瞭，我喜歡。
+Z Man, this was fun. Let's grab a coffee sometime. | 哇，聊得真開心。找時間喝杯咖啡吧。
+
+[地雷]
+! I used to work at a restaurant. | used to 是「以前是這樣，現在不是了」。不要跟 I'm used to it 搞混，那是「我習慣了」。
+! How did you get into photography? | 問人怎麼開始做一件事，可以說 get into。只問 Why did you do that?，口氣不對會像在質問。
+
+[字]
+used to=以前（現在不是了）
+work=工作、上班; restaurant=餐廳; teacher=老師; live=住; shy=怕生; play=玩; band=樂團; hate=討厭; mornings=早上、早起; got=（got into it＝開始做）; into=（got into it＝開始做）; because=因為; friend=朋友; needed=需要; video=影片; bored=覺得無聊; dad=爸爸; lot=很多; free=（free time＝空閒時間）; time=時間; saw=看到; tv=電視; wanted=想要; meet=認識; people=人; job=工作; started=開始了; asking=問、找; found=找到了; place=住的地方; said=說了; friends=朋友; wait=等; quite=滿、相當; change=改變; scary=可怕; nice=真好; love=超喜歡; honestly=老實說; still=還; end=（end up＝最後變成）; doing=做; school=學校; first=第一個、先; made=做的、做了; happened=發生; wow=哇; going=（kept going＝一直做下去）; huh=對吧; night=晚上; watched=看了; videos=影片; taught=教; myself=我自己; edit=剪輯; other=別的; turned=（turned into＝變成了）; hold=（hold on＝等一下）; hat=帽子; ask=問; way=（no way＝真的假的）; big=大; pretty=滿、相當; start=開始; ha=哈; always=一直; starts=開始; hard=難; somebody=有人; teach=教; learn=學; whole=整個; day=天; cooking=做菜; asleep=睡著了; turn=（turn into＝變成）; money=錢; different=不一樣的; happen=發生; whoa=哇; takes=需要; word=（word of mouth＝口碑）; mouth=（word of mouth＝口碑）; hardest=最難的; part=地方、部分; sounds=聽起來; same=一樣; both=兩個都; more=更多; sleep=睡覺; together=一起; sometime=找個時間; often=常常; midnight=半夜十二點; alone=一個人; gets=變得; camera=相機; shop=店; grew=（grew up＝長大）; took=拍了; pictures=照片; trip=旅行; loved=超喜歡; office=辦公室; weekends=週末; ever=曾經; miss=想念; kitchen=廚房; sometimes=有時候; cousin=表弟、堂弟（或姊妹）; wants=想要; beginners=新手; simple=簡單; man=哇（感嘆）; fun=好玩、開心; grab=（grab a coffee＝喝杯咖啡）; coffee=咖啡
+got into it=（開始）迷上、入門; free time=空閒時間; career change=轉換跑道; end up=最後變成; turned into=變成了; hold on=等一下; no way=真的假的; what's with=是怎麼回事; turn into=變成; for money=為了錢; takes guts=要很有勇氣; word of mouth=口碑; can't beat that=沒有比這更好的; same here=我也一樣; grew up=長大; grab a coffee=喝杯咖啡; eventually=後來、最後; became=變成了; self-taught=自學的; career=職業; quit=辭職; full-time=正職的; full-time job=正職; figuring it out=摸索; figuring=（figuring it out＝摸索）; editing=剪輯; kept going=一直做下去; kept=一直; edited=剪輯了; chef's hat=廚師帽; chef's=廚師的; apron=圍裙; jump=跳、大改變; editing's=剪輯是; become=變成; guts=勇氣; beat=打敗; dream job=夢想中的工作; dream=夢想; oof=唉唷; lonely=寂寞; photography=攝影、拍照; regrets=後悔; advice=建議; starting out=剛起步; starting=（starting out＝剛起步）; go back=回去
+roommate=室友; movie=電影
+because of=因為（某人、某事）
+help=幫忙

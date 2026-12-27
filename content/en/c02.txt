@@ -1,0 +1,123 @@
+@no 302
+@title 誤會了
+@sign Coffee Shop
+@goal 朋友以為你不高興：說不是那個意思，把原因講清楚，再約一次
+@npc 朋友，攝影班認識的，二十幾歲女生，容易想太多，話說開了就沒事
+@voice ca-f
+@scene 星期天下午的咖啡店，桌上放著旅行的地圖。前幾天她約你去旅行，你只回了一句很短的訊息
+@persona 你是二十八歲的上班族，跟這位台灣朋友在攝影班認識，已經很熟。前幾天你傳了很長的訊息，約對方一起開車去湖邊玩，對方只回一句「沒辦法」，你就一直在想是不是自己說錯了什麼。今天見面你直接問，口氣不兇，是有點擔心。對方講清楚以後，你馬上鬆一口氣，開始聊下次什麼時候去。一次只問一件事。
+
+[骨架]
+= That's not what I meant. I meant 〇〇. | 對方想錯了，先說不是那個意思，再說你真正的意思 | what i meant
+S That's not what I meant. I meant <I'm busy that weekend>. | 我不是那個意思。我是說那個週末我有事。 | 朋友以為你不想跟他出去，其實你其他天都有空。 | ~T1112466
+S That's not what I meant. I meant <it's really good>. | 我不是那個意思。我是說真的很好。 | 你說朋友的照片很特別，他以為你覺得很怪。 | ~T1112466
+S That's not what I meant. I meant <I want to try it myself>. | 我不是那個意思。我是說我想自己試試看。 | 同事要幫你弄，你說不用，他以為你嫌他多事。 | ~T1112466
+S That's not what I meant. I meant <I'm full>. | 我不是那個意思。我是說我飽了。 | 你說「夠了夠了」，朋友的媽媽以為你嫌她煮得不好吃。 | ~T1112466
+S That's not what I meant. I meant <next Friday>. | 我不是那個意思。我是說下禮拜五。 | 約好星期五見，朋友這禮拜就到了，打來問你人在哪。 | ~T1112466
+S That's not what I meant. I meant <you don't have to wait for me>. | 我不是那個意思。我是說你不用等我。 | 你話講得太短，朋友以為你在趕他走。 | ~T1112466
+= What I was trying to say is 〇〇. | 前面講得不清楚，重新講一次重點 | trying to say
+S What I was trying to say is <thank you>. | 我是想說謝謝你。 | 朋友幫了大忙，你一緊張只會一直道歉，他聽得一頭霧水。 | ~T3729619
+S What I was trying to say is <I can't go that weekend>. | 我是想說，那個週末我不能去。 | 你只回了一個字，朋友以為你整趟旅行都不去。 | ~T3729619
+S What I was trying to say is <I need more time>. | 我是想說，我需要多一點時間。 | 同事問你做完了沒，你解釋了半天，他還是聽不懂你要幹嘛。 | ~T3729619
+S What I was trying to say is <it's not your fault>. | 我是想說，這不是你的錯。 | 朋友一直自責，你安慰得很笨拙，他反而更難過。 | ~T3729619
+S What I was trying to say is <I really like it>. | 我是想說，我真的很喜歡。 | 朋友送你自己做的東西，你講得太複雜，他一臉緊張。 | ~T3729619
+S What I was trying to say is <you were right>. | 我是想說，你是對的。 | 你跟朋友吵了一架，隔天去找他，繞了一大圈才講到重點。 | ~T3729619
+= I didn't mean to 〇〇. | 結果不好，可是你不是故意的 | mean to
+S I didn't mean to <upset you>. | 我不是故意要讓你不開心的。 | 你說話太直，朋友突然不講話了。 | T2290421
+S I didn't mean to <worry you>. | 我不是故意要讓你擔心的。 | 你一整天沒看手機，朋友打了十通電話找你。 | ~T2290421
+S I didn't mean to <sound rude>. | 我不是故意要講得這麼沒禮貌的。 | 你說不要，講得太短，店員愣了一下。 | ~T5029269
+S I didn't mean to <wake you up>. | 我不是故意要吵醒你的。 | 你半夜回到青年旅館，行李撞到床，下鋪的人坐了起來。 | ~T2290422
+S I didn't mean to <scare you>. | 我不是故意要嚇你的。 | 你從後面拍同事的肩膀，他整個人跳起來。 | T2290419
+S I didn't mean to <interrupt>. | 我不是故意要打斷你的。 | 朋友正在講一個故事，你忽然插了一句話。 | T2269326
+
+[聽]
+L Are you mad at me? | 你在生我的氣嗎？ | mad at me | T2670830
+L I thought you were blowing me off. | 我以為你不想理我。 | blowing me off | -
+L It's hard to tell over text. | 用訊息很難看出語氣。 | over text | -
+L Oh, I totally took that the wrong way. | 喔，我完全想錯了。 | the wrong way | -
+L My bad. I should've just asked. | 是我不好，我應該直接問的。 | My bad | -
+L No worries. We're good. | 沒事，我們沒問題的。 | We're good | -
+L I'm so glad we talked. | 還好我們有聊開。 | glad we talked | -
+
+[講清楚]
+O 朋友約你去旅行，你只回了一句「沒辦法」，她以為你不想去。你跟她講清楚：不是那個意思，你很想去；只是那個週末家裡有事；訊息太短，聽起來很冷淡；其實你很期待；最後問她，改成下個月好不好。
+N So, about the trip. Do you not want to go? | 那個，旅行的事。你是不想去嗎？ | -
+P That's not what I meant. I really want to go. | 我不是那個意思，我很想去。 | 不是不想去旅行 | what i meant/want to go | ~T1112466
+? So you don't want to go with me? | 所以你不想跟我去喔？
+P I just have a family thing that weekend. | 只是那個週末家裡有事。 | 那個週末剛好家裡有事 | family | -
+? What's going on that weekend? | 那個週末有什麼事嗎？
+P My text was too short, so it sounded cold. | 我訊息回得太短，聽起來很冷淡。 | 回得太短，聽起來很冷淡 | short/cold | -
+? Your text sounded kind of mad, you know? | 你的訊息聽起來有點像在生氣耶。
+P I was actually really looking forward to it. | 其實我超期待的。 | 其實很期待 | looking forward/excited | ~T5641526
+? So you weren't excited about it? | 那你是不是沒什麼興趣？
+P How about next month instead? | 改成下個月怎麼樣？ | 問改成下個月好不好 | next month | -
+? So what do we do about the trip? | 那旅行怎麼辦？
+Z Oh, good. I was so worried. Next month it is! | 喔，太好了，我好擔心。那就下個月！
+
+[上場]
+O 星期天下午，你跟攝影班的朋友坐在咖啡店，桌上放著旅行的地圖。前幾天她約你去湖邊玩，你只回了一句「沒辦法」。她看起來有點擔心，開口問你這件事。
+# angry
+N Hey, about the trip. Your text was really short. Do you not want to go? | 欸，旅行的事。你回得好短，是不想去嗎？ | -
+N Can I ask you something? I feel like you don't really want to go on this trip. | 我可以問你一件事嗎？我覺得你好像不太想去這趟旅行。 | -
+E Do you not want to go? | 你不想去嗎？
+W want 不是那個意思，你很想去
+W day 不是那個意思，你是說那個週末有事
+A day | That's not what I meant. I meant I'm busy that weekend. | 我不是那個意思。我是說那個週末我有事。 | busy/weekend
+A want | That's not what I meant. I really want to go. | 我不是那個意思，我很想去。 | what i meant/want to go
+R day | Oh! So it was just the date? Okay, phew. | 喔！原來只是日期的問題？呼，嚇我一跳。
+R want | Oh, really? I thought you just weren't into it. | 喔，真的嗎？我還以為你沒興趣。
+# why s
+N So what's going on that weekend? | 那那個週末有什麼事嗎？ | -
+N Okay. Is something going on that weekend? | 好。那個週末有什麼事嗎？ | -
+E Why not that weekend? | 那個週末為什麼不行？
+W family 那個週末家裡有事
+A family | I just have a family thing that weekend. | 只是那個週末家裡有事。 | family
+R family | Oh, okay. Family comes first. | 喔，這樣啊。家裡的事比較重要。
+# msg s
+N It's just, your text sounded kind of mad. | 只是，你的訊息聽起來有點像在生氣。 | -
+N You know, you only wrote, like, two words. I thought you were mad at me. | 你知道嗎，你只寫了兩個字。我以為你在生我的氣。 | -
+E So you're not mad? | 所以你沒有在生氣？
+W upset 跟她道歉，你不是故意要讓她不開心的
+W short 承認訊息太短，聽起來很冷淡
+A short | My text was too short, so it sounded cold. | 我訊息回得太短，聽起來很冷淡。 | short/cold
+A upset | I'm sorry. I didn't mean to upset you. | 對不起，我不是故意要讓你不開心的。 | upset/mean to/sorry
+R short | Yeah, a little bit. But I get it now. | 嗯，有一點點。不過我現在懂了。
+R upset | It's okay. I just worry too much. | 沒關係，是我想太多。
+# feel s
+C 跟她說，其實你很期待這次旅行。
+A look | I was actually really looking forward to it. | 其實我超期待的。 | looking forward/excited
+R look | Aw, me too. I even brought a map. | 啊，我也是。我連地圖都帶來了。
+# when
+C 問她，改成下個月好不好。
+A next | How about next month instead? | 改成下個月怎麼樣？ | next month
+I Yes! How about the first Saturday? | 好啊！第一個星期六怎麼樣？ | 下個月第一個星期六
+I Sure! Can we go on a weekday, though? It's way cheaper. | 好啊！不過可以平日去嗎？便宜很多。 | 平日去，比較便宜
+I Sounds good! I'll look for a place and text you tonight. | 好啊！我來找住的地方，今天晚上傳訊息給你。 | 她找住的地方，今晚傳訊息
+Q 她怎麼說？
+# mine ! >msg <feel
+N You know what? I'm sorry, too. I should've just asked you. | 其實我也不好意思，我應該直接問你的。 | -
+N And I'm sorry I got all weird about it. | 我也不好意思，剛剛反應有點怪。 | -
+E I'm sorry, too. | 我也要說聲對不起。
+A no | No, it's my fault. My text was too short. | 不，是我不好，我訊息回得太短了。 | fault/short/^no/okay/worries
+R no | Okay, we're both sorry. We're good! | 好，那我們都道歉了，沒事了！
+# other ! >msg <when
+N You know, everybody in class thinks you're mad, too. | 其實啊，班上大家也以為你在生氣。 | -
+N By the way, two people from class asked me if you were mad. | 對了，班上有兩個人來問我，你是不是在生氣。 | -
+E Our friends think you're mad. | 我們的朋友以為你在生氣。
+W tell 你沒有生氣，請她幫你跟大家說
+W self 你等一下自己傳訊息給大家
+A tell | Could you tell them I'm not mad? | 可以幫我跟他們說，我沒有生氣嗎？ | tell them/not mad
+A self | Okay, I'll text them later. | 好，我等一下傳訊息給他們。 | text/message/later/i'll
+R tell | Sure, I'll let them know. | 好，我會跟他們說。
+R self | Good idea. They'll be so happy. | 好主意，他們會很高興的。
+Z Okay, it's a plan! And next time, send me more than two words. | 好，就這麼說定了！下次回我，不要只有兩個字喔。
+
+[地雷]
+! I can't make it that weekend, but I'd love to go another time. | 只回 I can't，對方可能以為你不想去。說清楚是哪一天不行，再補一句 I'd love to go another time，他就知道你想改天去。
+! I'm sorry. I didn't mean to upset you. | 先說 I'm sorry 再解釋，聽起來比較有誠意。只講後面那句，有時候會像在找藉口。
+
+[字]
+meant=意思是
+busy=有事、忙; weekend=週末; try=試; myself=我自己; full=飽; next=下一個; friday=星期五; first=先、第一個; trying=（trying to say＝想說的）; more=多一點; time=時間; mean=（mean to＝故意要）; upset=不開心; worry=擔心; sound=聽起來; thought=以為; hard=難; text=訊息、傳訊息; totally=完全; took=（took it the wrong way＝會錯意）; wrong=錯的; way=（way cheaper＝便宜很多）; bad=（my bad＝是我不好）; should've=應該要（那樣做）; asked=問; worries=（no worries＝沒關係）; glad=很高興; trip=旅行; going=（going on＝有事、發生）; kind=（kind of＝有點）; weren't=不是（過去式）; excited=興奮、好期待; worried=擔心; month=月; family=家人; thing=事情; short=短; cold=冷; actually=其實; looking=（looking forward to＝期待）; instead=改成（那樣）; ask=問; feel=覺得; date=日期; phew=呼（鬆一口氣）; into=感興趣; comes=（comes first＝最重要）; only=只; words=字; little=一點; bit=一點點; much=很多; aw=啊（覺得感動）; even=連…都; brought=帶來了（bring 的過去式）; map=地圖; saturday=星期六; though=不過; cheaper=比較便宜; sounds=聽起來; look=找; place=住的地方; tonight=今晚; got=變得; both=兩個都; everybody=大家; class=班上; people=人; friends=朋友; let=（let them know＝跟他們說一聲）; idea=主意; they'll=他們會; happy=開心; later=晚一點; plan=約好的事; send=傳; love=很想; another=別的、另一個
+mean to=故意要; over text=用訊息; the wrong way=（took it the wrong way＝會錯意）; my bad=是我不好; no worries=沒關係; going on=有（事）、發生; kind of=有點; looking forward to=期待; forward=（looking forward to＝期待）; feel like=覺得好像; into it=（into＝感興趣）; comes first=最重要; a little bit=一點點; get it=懂了; too much=太多; look for=找; let them know=跟他們說一聲; it's a plan=就這麼說定了; i'd love to=我很想; another time=別的時間; fault=錯; rude=沒禮貌; wake you up=吵醒你; wake=叫醒; scare=嚇到; interrupt=打斷; mad=生氣; blowing me off=不想理我、放我鴿子; blowing=（blowing me off＝不想理我）; talked=談過了; we're good=我們沒事了; sounded=聽起來; wrote=寫了; weekday=平日; weird=怪怪的; thinks=覺得; what i meant=我的意思; make it=去得成、趕得到
+wait=等

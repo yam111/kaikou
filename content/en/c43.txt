@@ -1,0 +1,124 @@
+@no 343
+@title 視訊會議斷線了
+@sign Reconnecting
+@goal 會議講到一半斷線，能說清楚哪裡怪、你怎麼處理、剛剛聽到哪裡，請對方重講，再把結論收好
+@npc 客戶，五十幾歲男生，新加坡公司的窗口，常開視訊會議，個性沉穩，講話客氣
+@voice sg-m
+@scene 視訊會議開到一半，筆電的畫面卡住不動，你改用手機連回去，把手機靠在杯子上，旁邊放著耳機麥克風
+@persona 你是五十四歲的新加坡男生，公司請台灣的影片剪輯師做一支影片，今天用英文開視訊會議，討論要改的地方。講到一半對方斷線了，剛剛才連回來。你很常開視訊會議，不會生氣，會耐心重講。講話客氣、直接，一次只講一件事，句子不要太長。
+
+[骨架]
+= You're 〇〇. | 跟對方說他那邊的聲音、畫面怎麼了 | you're/you are
+S You're <breaking up>. | 你的聲音斷斷續續的。 | 對方講話一直跳，你聽不出一句完整的。 | T12374503
+S You're <on mute>. | 你開著靜音。 | 對方嘴巴一直動，可是一點聲音都沒有。 | ~T10581065
+S You're <frozen>. | 你的畫面卡住了。 | 對方的臉停在張嘴的樣子，已經十秒了。 | ~T465369
+S You're <really quiet>. | 你的聲音好小。 | 對方坐得離電腦很遠，你把音量開到最大還是聽不清楚。 | -
+S You're <echoing a little>. | 你的聲音有點回音。 | 對方每講一句，你都會聽到兩次。 | -
+S You're <a bit blurry>. | 你的畫面有點糊。 | 對方的臉一格一格的，看不出表情。 | -
+= Let me 〇〇. | 說你打算怎麼處理 | let me
+S Let me <call you back>. | 我再打給你。 | 電話裡雜音越來越大，誰都聽不到誰。 | T1860636
+S Let me <turn my camera off>. | 我把鏡頭關掉。 | 網路很慢，你的臉一出現，聲音就卡住。 | ~T4017324
+S Let me <share my screen>. | 我分享一下我的畫面。 | 對方聽不懂你在講哪一段，你想直接放給他看。 | ~T4017324
+S Let me <switch to my phone>. | 我換成手機。 | 電腦一直當掉，桌上另一台還有訊號。 | ~T4017324
+S Let me <leave and come back in>. | 我先退出再進來。 | 大家都說正常，只有你什麼都聽不到。 | ~T4017324
+S Let me <put my headphones on>. | 我把耳機戴上。 | 對方說一直聽到自己的聲音，你的喇叭開著。 | ~T4017324
+= Where 〇〇? | 問斷在哪裡、講到哪裡 | where
+S Where <were we>? | 我們講到哪裡了？ | 會議停了五分鐘，重新開始的時候，誰都忘了。 | T861648
+S Where <did I lose you>? | 你從哪裡開始聽不到我的？ | 你講了一分鐘，才發現自己剛剛斷線了。 | ~T861648
+S Where <did the video stop>? | 影片停在哪裡？ | 你放作品給客戶看，他說看到一半就不動了。 | ~T861648
+S Where <should I start>? | 我要從哪裡開始？ | 對方說前面的都沒聽到，請你重講。 | ~T2254574
+S Where <did we leave off last time>? | 我們上次停在哪裡？ | 上禮拜的會議沒開完，今天接著開。 | ~T861648
+S Where <do I click>? | 我要按哪裡？ | 對方說畫面上有個按鈕，你找了半天沒看到。 | ~T2254574
+
+[聽]
+L Hello? Can you hear me now? | 喂？現在聽得到我嗎？ | Can you hear me | ~T2721972
+L I think you froze for a second. | 你剛剛好像卡住了一下。 | you froze | -
+L I'm getting a lot of background noise. | 我這邊聽到很多雜音。 | background noise | -
+L Sorry, I was on mute. | 不好意思，我剛剛開著靜音。 | on mute | ~T10581065
+L My connection's pretty bad today. | 我今天的網路很差。 | connection's pretty bad | ~T11040282
+L I have to drop off for another call. | 我得先下線，還有另一個會。 | drop off | -
+
+[講清楚]
+O 你剛剛斷線，現在連回來了。先跟他說不好意思，你的網路剛剛斷了。現在是用手機連的。你聽到他說想改片頭，後面就聽不到了。請他從那裡再講一次。如果又斷線，你會寫信給他。
+N Ah, you're back! Is everything okay? | 啊，你回來了！沒問題吧？ | -
+P Sorry, my internet just went out. | 不好意思，我的網路剛剛斷了。 | 剛剛網路斷了 | internet/went out | -
+? What happened? You just disappeared. | 怎麼了？你突然不見了。
+P I'm on my phone now. | 我現在是用手機。 | 現在用手機連 | phone | ~T10581065
+? Are you on your laptop now? | 你現在用筆電嗎？
+P You said you want to change the opening, and then I lost you. | 你說想改片頭，後面我就聽不到了。 | 聽到他說想改片頭 | opening/lost you | -
+? What was the last thing you heard? | 你最後聽到什麼？
+P Could you start again from there? | 可以從那裡再講一次嗎？ | 請他從那裡再講一次 | start again/from there/say that again | -
+? So where should I start from? | 那我要從哪裡開始講？
+P If I drop off again, I'll email you. | 如果我又斷線，我會寫信給你。 | 又斷線就寫信給他 | email/drop off | -
+? And if we get cut off again? | 那如果又斷掉呢？
+Z Okay, no problem. Let me start over. | 好，沒問題，我重講一次。
+
+[上場]
+O 你在跟新加坡的客戶用英文開視訊會議，講到一半網路斷了。筆電的畫面還卡在那裡，你改用手機連回去，把手機靠在杯子上。剛剛你聽到他說想改片頭，後面就聽不到了。
+# hear
+N Hello? Can you hear me now? | 喂？現在聽得到我嗎？ | -
+N Ah, there you are! Can you hear me okay? | 啊，你在了！聽得到我嗎？ | -
+E Can you hear me? | 聽得到我嗎？
+W ok 聽得到，跟他說你的網路剛剛斷了
+W low 說不好意思，他的聲音好小
+A low | Sorry, you're really quiet. | 不好意思，你的聲音好小。 | quiet/can't hear/louder
+A ok | Yes, I can. Sorry, my internet just went out. | 可以。不好意思，我的網路剛剛斷了。 | ^yes/internet/i can/went out
+R ok | No worries. It happens to all of us. | 沒關係，大家都會遇到。
+R low | Oh, sorry. I'll speak up. | 喔，不好意思，我講大聲一點。
+# where s
+N So where did you lose me? | 那你是從哪裡開始聽不到我的？ | -
+N So what was the last thing you heard? | 那你最後聽到什麼？ | -
+E What did you hear last? | 你最後聽到什麼？
+W opening 聽到他說想改片頭，後面就聽不到了
+A opening | You said you want to change the opening, and then I lost you. | 你說想改片頭，後面我就聽不到了。 | opening
+R opening | Ah, so you missed the important part. | 啊，那你漏掉重要的部分了。
+# back
+C 請他從那裡再講一次。
+A back | Could you start again from there? | 可以從那裡再講一次嗎？ | again/from there/one more time/repeat
+I Could you make the opening music more cheerful? | 可以把片頭音樂弄得更輕快一點嗎？ | 片頭音樂輕快一點
+I Could you make the words in the opening bigger? | 可以把片頭的字放大一點嗎？ | 片頭的字放大一點
+I Could you make the opening five seconds shorter? | 可以把片頭縮短五秒嗎？ | 片頭縮短五秒
+Q 他要你改哪裡？
+# share
+N It's a bit hard to explain with just words. | 光用講的有點難說明。 | -
+N Can we look at the video together while we talk? | 我們可以一邊看影片一邊講嗎？ | -
+E Can you show me the video? | 可以給我看影片嗎？
+W share 說你分享一下畫面
+W send 說你等一下把影片寄給他
+A share | Sure, let me share my screen. | 好，我分享一下我的畫面。 | share/screen
+A send | I'll email you the video later. | 我等一下把影片寄給你。 | email/send
+R share | Ah, I can see it now. Yes, that part. | 啊，現在看到了。對，就是那段。
+R send | Perfect. I'll watch it right away. | 太好了，我會馬上看。
+# sum
+N So when can I see the new version? | 那我什麼時候可以看到新的版本？ | -
+N Okay, so what's the next step? | 好，那下一步是什麼？ | -
+E When will it be ready? | 什麼時候會好？
+W fri 改好以後，最晚星期五寄給他
+A fri | I'll fix it and send it to you by Friday. | 我改好以後，最晚星期五寄給你。 | friday
+R fri | Friday. Great, that works for me. | 星期五，很好，我可以。
+# mute ! >where <sum
+N Hello? I can see you talking, but there's no sound. | 喂？我看得到你在講話，可是沒有聲音。 | -
+E Are you on mute? | 你是不是開著靜音？
+W on 說不好意思，問他現在聽得到嗎
+A on | Oh, sorry! Can you hear me now? | 啊，不好意思！現在聽得到我嗎？ | sorry/hear me/how about now
+R on | Yes, loud and clear. | 聽得到，很清楚。
+# noise ! >where <sum
+N Sorry, they're fixing the road outside. Is it too noisy? | 不好意思，外面在修路，會不會太吵？ | -
+E Is it too noisy? | 會不會太吵？
+W ok 說沒關係，聽得到他
+W loud 有一點吵，請他講大聲一點
+A ok | It's fine. I can hear you. | 沒關係，我聽得到你。 | fine/i can hear/^no/okay
+A loud | A little. Could you speak up? | 有一點，可以講大聲一點嗎？ | a little/speak up/louder
+R ok | Good. Then I'll keep going. | 那好，我繼續講。
+R loud | Sure. Let me close the window, too. | 好，我也把窗戶關起來。
+Z Okay, let's stop here before we get cut off again! | 好，趁還沒又斷線，今天先到這裡！
+
+[地雷]
+! You're breaking up. | 開會、講電話的時候，這句是「你的聲音斷斷續續」。講兩個人的時候，break up 是「分手」，看場合。
+! I can't hear you. | 聲音傳不過來用 hear。講成 I can't listen to you，會變成「我沒辦法聽你講話」，意思不對。
+
+[字]
+mute=靜音
+frozen=卡住不動; quiet=安靜; little=一點; bit=一點點; let=讓; call=打電話、通話; turn=（turn … off＝關掉）; camera=鏡頭; share=分享; screen=螢幕; switch=換; phone=手機; leave=離開; put=（put … on＝戴上）; headphones=耳機; lose=（lose you＝聽不到你）; video=影片; stop=停; start=開始; last=上次、最後; time=時間; hear=聽到; froze=卡住了; second=一下子; getting=收到; lot=很多; noise=雜音; pretty=滿、相當; bad=不好; today=今天; drop=（drop off＝斷線、下線）; another=另一個; ah=啊; happened=發生; laptop=筆電; thing=東西; heard=聽到; cut=（get cut off＝斷線）; problem=問題; internet=網路; went=（went out＝斷掉了）; change=改、換; opening=片頭; lost=（lost you＝聽不到你了）; email=電子郵件; worries=（no worries＝沒關係）; happens=發生; speak=（speak up＝講大聲一點）; missed=錯過了; important=重要; part=部分; music=音樂; more=更; words=字、話; bigger=大一點的; seconds=秒; shorter=短一點; hard=難; explain=解釋; look=（look at＝看）; together=一起; while=…的時候; talk=講話、聊; show=給…看; perfect=太好了; watch=看; away=（right away＝馬上）; later=晚一點; new=新的; version=版本; next=下一個; step=步驟; ready=好了; friday=星期五; works=（works for me＝我可以）; fix=改好; send=傳、寄; talking=聊天; sound=聲音; loud=大聲; clear=清楚; road=路; outside=外面; noisy=吵; keep=（keep going＝繼續）; going=進行; close=關; window=窗戶; fine=沒問題
+breaking=（breaking up＝聲音斷斷續續）; fixing=在修; connection's=網路（是）; click=按、點; echoing=有回音; blurry=模糊; background=背景; disappeared=不見了; cheerful=輕快
+said=說過

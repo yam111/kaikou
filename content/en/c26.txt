@@ -1,0 +1,129 @@
+@no 326
+@title 報案講經過
+@sign Police Dept.
+@goal 在警察局把手機不見的經過從頭講清楚：什麼時候、在哪裡、怎麼發現的，再聽懂那張單子要怎麼用
+@npc 警察，警察局的櫃台，三十幾歲女生，客氣，問得很清楚
+@voice us-f
+@scene 警察局的櫃台，你的手機昨天晚上在餐廳不見了，警察在幫你做紀錄
+@persona 你是美國警察局的警察，三十四歲，客氣、有耐心。眼前這個人的手機昨天晚上在餐廳不見了，來做紀錄。會照順序問什麼時候、手機放在哪裡、怎麼發現的、附近有沒有人，再給對方一張單子。不亂猜是誰拿的，也不保證找得到。對方聽不懂就換短一點的講法。
+
+[骨架]
+= I was 〇〇 when I noticed 〇〇. | 講你在做什麼的時候，發現不對勁 | was + noticed
+S I was <about to pay when I noticed my wallet was gone>. | 我正要付錢的時候，發現錢包不見了。 | 站在收銀台前面，手伸進包包什麼都沒摸到。 | ~T5657503
+S I was <getting off the bus when I noticed my bag was open>. | 我下公車的時候，發現包包是打開的。 | 剛才車上很擠，下來才看到拉鍊。 | ~T5657503
+S I was <walking home when I noticed someone behind me>. | 我走路回家的時候，發現後面有人。 | 晚上那條路很暗，你跟室友講昨天嚇到的事。 | ~T7644692
+S I was <packing when I noticed my passport was missing>. | 我在收行李的時候，發現護照不見了。 | 明天就要回去了，東西都翻出來還是找不到。 | ~T11805500
+S I was <ordering when I noticed I didn't have my card>. | 我在點餐的時候，發現卡不在身上。 | 店員等你刷，你才想起來可能掉在上一家店。 | ~T5657503
+S I was <brushing my teeth when I noticed my ring was gone>. | 我在刷牙的時候，發現戒指不見了。 | 看著鏡子，才看到手上空空的。 | ~T10050895
+= By the time 〇〇, 〇〇. | 講等你怎樣的時候，已經變成怎樣了 | by the time
+S By the time <I turned around, he was gone>. | 等我轉過頭，他已經不見了。 | 有人撞了你一下，你想看清楚是誰。 | ~T9489970
+S By the time <I got there, everyone had left>. | 等我到的時候，大家都走了。 | 塞車塞了一個小時，店裡只剩老闆在掃地。 | T10290473
+S By the time <I got to the bank, it was closed>. | 等我到銀行，已經關門了。 | 想去停用卡片，差五分鐘沒趕上。 | T6527497
+S By the time <the police came, it was all over>. | 等警察來的時候，事情都結束了。 | 樓下有人吵架，鄰居打了電話，後來很快就安靜了。 | ~T11750996
+S By the time <we got home, it was almost dark>. | 等我們到家，天都快黑了。 | 警察問你昨天幾點到家的，你記得要開燈才看得到。 | T12130311
+S By the time <I called the store, it was too late>. | 等我打給那家店，已經來不及了。 | 東西放在試衣間忘了拿，隔天才想起來。 | ~T1531018
+= I'm not sure if 〇〇. | 沒看到、不確定的事，照實說不確定 | not sure if
+S I'm not sure if <it was stolen>. | 是不是被偷的，我不確定。 | 也有可能是自己掉的，警察問是哪一種。 | ~T12459481
+S I'm not sure if <it's the same guy>. | 是不是同一個人，我不確定。 | 警察拿照片給你看，你只看過背影。 | ~T1886900
+S I'm not sure if <I left it at the store>. | 是不是忘在店裡，我不確定。 | 你跑了三個地方，想不起來最後放在哪。 | ~T8506441
+S I'm not sure if <there's a camera>. | 有沒有監視器，我不確定。 | 朋友問店裡有沒有畫面可以查，你沒注意。 | ~T6289554
+S I'm not sure if <I locked the door>. | 門有沒有鎖，我不確定。 | 早上出門太趕，警察問你走的時候的情況。 | T8506441
+S I'm not sure if <this is correct>. | 這樣對不對，我不確定。 | 表格填好了，有一格看不太懂，拿去問櫃台。 | T56180
+
+[聽]
+L Take your time and start from the beginning. | 慢慢來，從頭開始講。 | start from the beginning | -
+L When did you last see it? | 你最後一次看到是什麼時候？ | last see it | -
+L Can you describe them? | 你可以描述一下他們的樣子嗎？ | describe them | -
+L Do you want to file a report? | 你要報案做紀錄嗎？ | file a report | -
+L This is your case number. | 這是你的案件號碼。 | case number | -
+L Look this over and sign at the bottom. | 看一遍，在最下面簽名。 | sign at the bottom | -
+L We'll call you if anything turns up. | 有消息，我們會打給你。 | turns up | -
+
+[講清楚]
+O 昨天晚上八點左右，你在車站附近的餐廳吃飯。外套掛在椅背上，手機放在口袋裡。要付錢的時候，才發現手機不見了。隔壁桌的兩個人已經走了，是不是他們拿的，你沒看到。把經過講給警察聽。
+N So your phone's gone. Can you tell me what happened from the start? | 你的手機不見了是吧，可以從頭說給我聽嗎？ | -
+P Last night around eight, I was at a restaurant. | 昨天晚上八點左右，我在一家餐廳。 | 昨晚八點，在餐廳 | restaurant/eight/last night | -
+? When was this, and where? | 是什麼時候、在哪裡？
+P My coat was on the chair, with my phone in the pocket. | 外套掛在椅子上，手機在口袋裡。 | 外套掛椅子，手機在口袋 | coat/pocket/chair/jacket | ~T42363
+? Where was your phone? | 你的手機放在哪裡？
+P I was about to pay when I noticed my phone was gone. | 我正要付錢的時候，發現手機不見了。 | 付錢時發現手機不見 | paying/noticed/pay | ~T5657503
+? When did you notice? | 你什麼時候發現的？
+P By the time I looked over, the people next to me had left. | 等我轉頭看，隔壁桌的人已經走了。 | 隔壁桌的人已經走了 | next to me/had left/next table | ~T10290473
+? Was anyone sitting near you? | 你附近有坐人嗎？
+P I'm not sure if they took it. | 是不是他們拿的，我不確定。 | 不確定是不是他們拿的 | not sure/took it/don't know | ~T12459481
+? Do you think they took it? | 你覺得是他們拿的嗎？
+Z Okay. That's very clear, thank you. | 好，你講得很清楚，謝謝。
+
+[上場]
+O 昨天晚上八點左右，你在車站附近的餐廳吃飯。外套掛在椅背上，手機在口袋裡。要付錢的時候，手機不見了。隔壁桌有兩個人，已經走了，你不確定是不是他們拿的。你來到警察局，警察在幫你做紀錄。
+# when s
+N When did this happen? | 這是什麼時候發生的？ | -
+N Where were you, and what time was it? | 你在哪裡？那時候幾點？ | -
+E When was it? And where? | 什麼時候？在哪裡？
+W place 昨天晚上八點左右，在一家餐廳
+A place | It was around eight last night, at a restaurant. | 昨天晚上八點左右，在一家餐廳。 | eight/restaurant/last night
+R place | Around eight last night, at a restaurant. Okay. | 昨天晚上八點左右，在餐廳，好。
+# where s
+N Where was your phone? | 你的手機放在哪裡？ | -
+N Where did you have your phone? | 你把手機放在哪裡？ | -
+E Was it in your bag? | 是放在包包裡嗎？
+W coat 在外套口袋裡，外套掛在椅子上
+A coat | It was in my coat pocket. My coat was on the chair. | 在外套口袋裡，外套掛在椅子上。 | coat/pocket/chair/jacket
+R coat | I see, so the coat was behind you. | 我懂了，所以外套在你背後。
+# notice s
+N When did you notice it was gone? | 你什麼時候發現不見的？ | -
+N When did you realize it was missing? | 你是什麼時候發現它不見的？ | -
+E When did you notice? | 什麼時候發現的？
+W pay 要付錢的時候，發現手機不見了
+A pay | I was about to pay when I noticed it was gone. | 我正要付錢的時候，發現它不見了。 | paying/pay/the bill/the check
+R pay | So that was right before you left. Okay. | 所以就是你要走之前，好。
+# saw s
+N Was anyone sitting near you? | 你附近有坐人嗎？ | -
+N Did you see anyone near your table? | 你有看到什麼人在你的桌子附近嗎？ | -
+E Was anyone next to you? | 你旁邊有人嗎？
+W two 有兩個人，不確定是不是他們拿的
+A two | Two people, but I'm not sure if they took it. | 有兩個人，可是是不是他們拿的，我不確定。 | not sure/two people/next to me
+R two | Okay. We'll check with the restaurant, too. | 好，我們也會去問餐廳。
+# paper
+C 她給你一張報案的單子。問她這張要怎麼用。
+A ask | What do I do with this? | 這個我要怎麼處理？ | do with/this paper/this for/what's this
+I Give this number to your insurance company. | 請把這個號碼告訴你的保險公司。 | 把號碼告訴保險公司
+I If we find your phone, bring this with you. | 找到手機的話，來的時候帶這張。 | 手機找到的時候帶來
+I Take a picture of it, so you have a copy. | 先拍張照，自己留一份。 | 先拍照，自己留一份
+Q 這張單子要怎麼處理？
+# news
+C 問她，大概什麼時候會有消息。
+A ask | When do you think I'll hear something? | 你覺得什麼時候會有消息？ | hear/how long/when/news
+R ask | I can't say when, but we'll call if we find it. | 沒辦法說時間，不過找到了會打給你。
+R ask | It could take a while. We have your number, so we'll call. | 可能要一陣子，我們有你的電話，會打給你。
+# find ! >notice <paper
+N Have you tried tracking your phone? | 你有試著查手機的位置嗎？ | -
+E Do you know where your phone is now? | 你知道手機現在在哪裡嗎？
+W near 查過了，還在餐廳附近
+W off 查過了，可是手機關機了
+A off | I tried, but it's turned off. | 我試過了，可是它關機了。 | turned off/it's off/is off/dead
+A near | Yeah, it says it's still near the restaurant. | 有，它顯示還在餐廳附近。 | near/still/restaurant/close to
+R near | Okay. Please don't go get it by yourself. | 好，請不要自己一個人去拿。
+R off | Okay. If it comes back on, let us know. | 好，要是它又開機了，跟我們說。
+# check ! >saw <paper
+N Can you check the time and place for me? | 你幫我看一下時間和地點對不對？ | -
+E Is this right? | 這樣對嗎？
+W ok 沒有寫錯
+W time 時間寫錯了，是晚上八點
+A time | The time is wrong. It was eight at night. | 時間不對，是晚上八點。 | wrong/eight/not right
+A ok | Yes, that's all correct. | 對，都沒有錯。 | ^yes/^yeah/correct/right/looks good
+R time | Oh, sorry about that. Eight at night. Fixed it. | 啊，不好意思，晚上八點，我改好了。
+R ok | Great. Then please sign right here. | 好，那請在這裡簽名。
+Z I hope it turns up. Take care, okay? | 希望能找到，多保重喔。
+Z If you remember anything else, give us a call. | 想起什麼的話，打電話給我們。
+
+[地雷]
+! It's gone. | I lost it 是自己弄丟，It was stolen 是被偷。還不確定是哪一種，就說 It's gone（不見了）。
+! I'm not sure if they took it. | 沒有親眼看到，就說不確定。直接說 They took it，就是在說人家是小偷。
+
+[字]
+phone=手機
+paying=付錢; wallet=錢包; gone=不見了; getting=（getting off＝下車）; bus=公車; bag=包包; open=打開的; walking=走路; home=家; behind=在…後面; passport=護照; missing=不見了; card=卡; ring=戒指; time=時間; around=大約; got=到了; everyone=大家; left=走了、留下; bank=銀行; closed=關門了; police=警察; came=來了; almost=快要; called=打給; store=店; late=晚、來不及; stolen=被偷; same=同一個; guy=男生; camera=監視器; door=門; start=開始; last=（last night＝昨天晚上）; describe=描述; file=（file a report＝報案做紀錄）; report=紀錄、報告; case=案件; number=號碼; look=看; sign=簽名; bottom=最下面; call=打電話; phone's=手機（已經…了）; find=找到; sitting=坐著; took=拿走了; clear=清楚; night=晚上; restaurant=餐廳; coat=外套; chair=椅子; people=人; next=（next to＝旁邊）; happen=發生; keeping=放、收; table=桌子; check=確認、問一下; give=給、告訴; insurance=保險; bring=帶; picture=照片; lose=弄丟; paper=單子、紙; while=一段時間; either=也（不）; way=路; hear=聽到（消息）; tried=試過了; tracking=查位置; yourself=你自己; comes=（comes back on＝又開機）; let=讓; still=還; place=地方; wrong=不對; hope=希望; care=（take care＝保重）; remember=記得; else=別的
+getting off=下車; around eight=八點左右; got home=到家; got there=到那裡; got to=到了; had left=已經走了; last night=昨天晚上; last see=最後一次看到; file a report=報案做紀錄; case number=案件號碼; look this over=把這個看一遍; find out=發現; took it=拿走了它; next to me=在我旁邊; check with=去問; insurance company=保險公司; take a picture=拍張照; take a while=要一陣子; hear something=有消息; by yourself=你自己一個人; comes back on=又開機; take care=保重; anything else=別的什麼; by the time=等到…的時候; take your time=慢慢來; noticed=發現了; packing=收行李; ordering=點餐; brushing=刷; teeth=牙齒; turned=轉; turned around=轉過頭; turned off=關機了; dark=暗、天黑; locked=鎖上了; correct=對的; beginning=開頭; turns=（turns up＝找到了、出現了）; turns up=找到了、出現了; pocket=口袋; looked=看了; notice=發現; company=公司; fixed=改好了; it was all over=都結束了; i see=我懂了; give us a call=打電話給我們; right before=就在…之前; not sure=不確定
+pay=付錢; happened=發生了; copy=影本、一份; says=（it says＝上面顯示）
+realize=發現、意識到

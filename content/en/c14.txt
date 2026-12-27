@@ -1,0 +1,135 @@
+@no 314
+@title 網購寄錯了
+@sign Help Line
+@goal 打電話跟客服講清楚：本來應該怎樣、聯絡過幾次、希望對方怎麼處理，不用罵人
+@npc 客服人員，網路鞋店的客服中心，三十歲左右女生，有印度口音，親切、講話快，一項一項確認
+@voice in-f
+@scene 你在飯店房間裡，桌上放著寄錯的鞋子，打電話給網路鞋店的客服
+@persona 你是網路鞋店的客服人員，三十歲，有印度口音，講話親切、有點快。聽完會先道歉，再一項一項確認：買了什麼、訂單編號、哪裡不對、之前有沒有聯絡過、什麼時候要用。最後會老實說能怎麼處理：重寄、退錢，或是請客人先把東西寄回來。
+
+[骨架]
+= It was supposed to 〇〇, but 〇〇. | 本來應該怎樣，結果怎樣 | supposed + but
+S It was supposed to <come yesterday>, but <it didn't>. | 本來昨天就要到的，可是沒到。 | 包裹沒來，你打電話去問。 | ~T12103213
+S It was supposed to <be a medium>, but <it's a large>. | 本來應該是中號的，可是寄來的是大號。 | 你在網路上買外套，穿起來太大。 | ~T12103213
+S It was supposed to <be blue>, but <I got a black one>. | 本來應該是藍色的，可是我收到黑色的。 | 打開箱子，包包的顏色不對。 | ~T12103213
+S It was supposed to <be free>, but <you charged me>. | 本來應該是免費的，可是你們跟我收了錢。 | 帳單上多了十塊美金的運費。 | ~T12103213
+S It was supposed to <take a day>, but <it's been a week>. | 本來說一天就好，可是已經一個星期了。 | 手機送修，店家一直沒有消息。 | ~T12103213
+S It was supposed to <come with a charger>, but <it didn't>. | 本來應該有附充電器，可是沒有。 | 新買的耳機，盒子裡少了一樣東西。 | ~T12103213
+= I've already 〇〇, but 〇〇. | 講你做過什麼了、到現在怎麼樣 | already + but
+S I've already <called twice>, but <nobody called me back>. | 我已經打過兩次電話，可是都沒人回電。 | 客服問你，有沒有聯絡過他們。 | ~T2248330
+S I've already <paid>, but <it says I didn't>. | 我已經付過錢了，可是上面寫我沒付。 | 網站上一直叫你付錢。 | ~T6220093
+S I've already <canceled it>, but <it still came>. | 我已經取消了，可是還是寄來了。 | 不要的東西送到你家門口。 | ~T6273314
+S I've already <tried that>, but <it didn't work>. | 我已經試過了，可是沒有用。 | 客服叫你關掉再打開，你早就試過了。 | ~T3853793
+S I've already <sent it back>, but <I haven't gotten my money back>. | 我已經寄回去了，可是錢還沒退回來。 | 退貨三個星期了，戶頭裡還是沒看到錢。 | ~T6220093
+S I've already <asked>, but <I still don't get it>. | 我已經問過了，可是還是不懂。 | 店員教過你一次怎麼用，你回家還是不會。 | ~T3853793
+= I'd appreciate it if you could 〇〇. | 客氣地說你希望對方怎麼做 | appreciate it
+S I'd appreciate it if you could <send me a new one>. | 能再寄一個新的給我的話，就太感謝了。 | 收到的杯子破了，你打給店家。 | ~T5849798
+S I'd appreciate it if you could <check again>. | 能再幫我查一次的話，就太感謝了。 | 對方說沒有你的訂單，你覺得應該有。 | ~T8431177
+S I'd appreciate it if you could <email me>. | 能寫電子郵件給我的話，就太感謝了。 | 對方說會再打給你，可是你接英文電話會緊張。 | ~T8431177
+S I'd appreciate it if you could <refund the shipping>. | 能把運費退給我的話，就太感謝了。 | 店家寄錯東西，你不想多付運費。 | ~T8431177
+S I'd appreciate it if you could <slow down a little>. | 能講慢一點的話，就太感謝了。 | 電話裡對方講得很快，你跟不上。 | ~T8431177
+S I'd appreciate it if you could <do it this week>. | 能在這個星期處理的話，就太感謝了。 | 你下星期就要回台灣了。 | ~T51167
+
+[聽]
+L Can I get your order number? | 可以給我您的訂單編號嗎？ | order number | -
+L Let me pull up your order. | 我把您的訂單調出來看。 | pull up | -
+L I'm so sorry about the mix-up. | 弄錯了真的很抱歉。 | mix-up | -
+L Can I put you on hold for a minute? | 可以請您在線上等一下嗎？ | put you on hold | -
+L We'll email you a return label. | 我們會用電子郵件寄退貨標籤給您。 | return label | -
+L It'll ship out today. | 今天就會寄出。 | ship out | -
+L You'll get your money back within five days. | 錢五天之內會退給您。 | money back | -
+
+[講清楚]
+O 你上星期在網路上買了鞋子，三天前收到，應該是八號的，可是大太多了。你寄過兩次信都沒人回，星期五就要用，希望明天以前寄對的來。打給客服講清楚，不用生氣。
+N Thanks for calling. How can I help you today? | 謝謝您來電，有什麼可以幫您的？ | -
+P I bought some shoes online last week. | 我上星期在網路上買了鞋子。 | 上星期網路買鞋 | shoes/online | ~T9684304
+? What did you order from us? | 您跟我們訂了什麼？
+P They were supposed to be a size eight, but they're too big. | 本來應該是八號的，可是太大了。 | 應該是八號，可是太大 | big/eight | ~T12103213
+? Was there a problem with your order? | 您的訂單有什麼問題嗎？
+P I've already sent two emails, but nobody's answered. | 我已經寄過兩次信，可是都沒人回。 | 寄過兩次信沒人回 | email/emails/mail/answered | ~T2248330
+? Have you contacted us before? | 您之前跟我們聯絡過嗎？
+P And I need them by Friday. | 而且我最晚星期五要拿到。 | 最晚星期五要拿到 | friday | ~T436855
+? When do you need them? | 您什麼時候要用？
+P I'd appreciate it if you could ship the right size by tomorrow. | 最晚明天能把對的寄出來的話，就太感謝了。 | 希望最晚明天寄出對的 | tomorrow/ship/right size | ~T8431177
+? So what would you like us to do? | 那您希望我們怎麼處理？
+Z Of course. Let me see what I can do. | 當然，我看看能怎麼處理。
+
+[上場]
+O 你打電話給網路鞋店的客服。上星期買的鞋子三天前到了，應該是八號的，可是太大。寄過兩次信都沒人回，星期五就要用。
+# what
+N Thanks for calling. How can I help you today? | 謝謝您來電，有什麼可以幫您的？ | -
+N Hi, customer service. What can I do for you? | 您好，這裡是客服，有什麼可以幫您的？ | -
+E What do you need help with? | 您需要什麼協助？
+W shoes 上星期在網路上買了鞋子
+A shoes | I bought some shoes online last week. | 我上星期在網路上買了鞋子。 | shoes/online
+R shoes | Okay. I can help you with that. | 好的，我來幫您處理。
+# order
+N Can I get your order number? | 可以給我您的訂單編號嗎？ | -
+N Do you have your order number with you? | 您手邊有訂單編號嗎？ | -
+E What's your order number? | 您的訂單編號是幾號？
+W number 訂單編號是三五二七
+W none 你手邊沒有編號
+A number | It's three five two seven. | 是三五二七。 | three five two seven/five two seven/3527/527
+A none | Sorry, I don't have it with me. | 不好意思，我手邊沒有。 | don't/^no/sorry
+R number | Thank you. Okay, I found your order. | 謝謝，好，找到您的訂單了。
+R none | That's okay. I found it with your phone number. | 沒關係，我用您的電話號碼找到了。
+# wrong s
+N So what's the problem with the shoes? | 那鞋子有什麼問題呢？ | -
+N And what's wrong with the shoes? | 那鞋子哪裡不對呢？ | -
+E Is something wrong with the shoes? | 鞋子有問題嗎？
+W size 應該是八號的，可是太大
+A size | They were supposed to be a size eight, but they're too big. | 本來應該是八號的，可是太大了。 | big/eight
+R size | Oh no. I'm so sorry about that. | 哎呀，真的很抱歉。
+# mail s
+N Have you contacted us about this before? | 這件事您之前跟我們聯絡過嗎？ | -
+N Is this your first time contacting us? | 這是您第一次跟我們聯絡嗎？ | -
+E Did you contact us before? | 您之前聯絡過我們嗎？
+W mail 已經寄過兩次信，可是沒人回
+A mail | I've already sent two emails, but nobody's answered. | 我已經寄過兩次信，可是都沒人回。 | email/emails/mail/answered
+R mail | I'm really sorry. We should've answered you. | 真的很抱歉，我們應該要回您的。
+# when s
+N When do you need the shoes by? | 您什麼時候以前需要這雙鞋？ | -
+N Is there a day you need them by? | 您有希望哪一天以前收到嗎？ | -
+E When do you need the shoes? | 您什麼時候要用鞋子？
+W friday 最晚星期五要拿到
+A friday | I need them by Friday. | 我最晚星期五要拿到。 | friday
+R friday | By Friday. Okay, got it. | 最晚星期五，好的，我知道了。
+# ask
+C 客氣地請她最晚明天把對的尺寸寄出來。
+A ask | I'd appreciate it if you could ship the right size by tomorrow. | 最晚明天能把對的寄出來的話，就太感謝了。 | ship/send/tomorrow/appreciate
+I We'll ship them today, and you'll get them Thursday. | 我們今天就寄，您星期四會收到。 | 今天寄，星期四到
+I Sorry, your size is sold out, but we can refund you. | 很抱歉，您的尺寸賣完了，不過可以退錢給您。 | 尺寸賣完了，退錢
+I Sure, but please send the wrong ones back first. | 可以，不過請您先把寄錯的寄回來。 | 要先把寄錯的寄回去
+Q 客服說要怎麼處理？
+# hold ! <ask
+N Can I put you on hold for a minute? | 可以請您在線上等一下嗎？ | -
+E Can you wait a minute? | 您可以等一下嗎？
+W ok 好，沒問題
+W back 你怕電話費太貴，請她等一下回電給你
+A back | I'd appreciate it if you could call me back instead. | 能改成您回電給我的話，就太感謝了。 | call
+A ok | Sure, no problem. | 好，沒問題。 | ^sure/^yes/^yeah/^okay/no problem/fine
+R back | Oh, it won't take long. Just give me one second. | 喔，不會很久的，給我一秒鐘就好。
+R ok | Okay, I'm back. Thanks for waiting. | 好，我回來了，謝謝您耐心等候。
+# coupon ! >mail <ask
+N We're really sorry. Can I send you a ten-dollar coupon? | 真的很抱歉，可以送您一張十美元的折價券嗎？ | -
+E Would you like a coupon? | 您要折價券嗎？
+W thanks 謝謝她，收下
+W fast 你比較想要鞋子快點來
+A fast | Thanks, but I just need my shoes as soon as possible. | 謝謝，不過我只希望鞋子快點來。 | shoes/soon/fast
+A thanks | Sure, thank you. | 好，謝謝。 | ^sure/^yes/^yeah/^thank you/^okay
+R fast | Of course. I'll do my best. | 當然，我會盡力。
+R thanks | Great. I'll email it to you. | 好的，我用電子郵件寄給您。
+Z Thanks for calling, and sorry again for the trouble. | 謝謝您來電，造成您的困擾，再次跟您說抱歉。
+
+[地雷]
+! It was supposed to come yesterday, but it didn't. | supposed to 是「本來應該」，後面用 but 接實際的狀況，聽起來是在講事實。一開口就說 You made a mistake! 會比較衝。
+! I'd appreciate it if you could call me back. | appreciate 後面的 it 很容易漏掉，要整串一起記：I'd appreciate it if…
+
+[字]
+help line=客服電話
+supposed=（supposed to＝本來應該）; yesterday=昨天; medium=中號; large=大號; blue=藍色; got=收到; black=黑色; free=免費; day=天; week=星期; charger=充電器; already=已經; called=打過電話; twice=兩次; nobody=沒有人; paid=付過錢了; says=上面寫; still=還是; came=來了; tried=試過; work=有用; sent=寄了; money=錢; asked=問過了; appreciate=感謝; send=寄; new=新的; check=查; email=寄電子郵件、電子郵件; refund=退錢; shipping=運費; slow=慢; little=一點; order=訂單、訂購; number=號碼; let=讓; put=放; hold=（on hold＝在線上等）; minute=分鐘; return=退貨; label=標籤; ship=寄出; today=今天; days=天; calling=打電話來; help=幫忙; problem=問題; course=（of course＝當然）; bought=買了; shoes=鞋子; online=網路上; last=上一個; size=尺寸、尺碼; big=大; friday=星期五; tomorrow=明天; service=服務; found=找到了; phone=電話; wrong=不對、有問題; first=先; time=次; thursday=星期四; sold=（sold out＝賣完）; wait=等; long=久; give=給; second=秒; waiting=等; call=打電話; ten-dollar=十美元的; best=（do my best＝盡力）; soon=快點、很快; trouble=麻煩、困擾
+supposed to=本來應該; it's been a week=已經一個星期了; charged=收了（錢）; you charged me=你們跟我收了錢; come with=附有; called me back=回我電話; it says=上面寫著; canceled=取消了; it didn't work=沒有用; sent it back=寄回去了; my money=我的錢; still don't get it=還是不懂; get it=懂; a new one=一個新的; check again=再查一次; email me=寫信給我; emails=電子郵件; slow down=講慢一點; a little=一點; order number=訂單編號; let me=讓我; pull up=調出來（資料）; pull=（pull up＝調出資料）; mix-up=弄錯、搞混; put you on hold=請您在線上等; on hold=在線上等; return label=退貨標籤; ship out=寄出; get your money back=拿回您的錢; help you=幫您; help with=在…幫忙; last week=上星期; size eight=八號; too big=太大; contacted us=聯絡過我們; contacted=聯絡過; contacting us=跟我們聯絡; contacting=聯絡; contact=聯絡; answered=回覆了; the wrong ones=寄錯的那雙; customer service=客服; customer=客人; so sorry=非常抱歉; first time=第一次; should've=應該要（should have 縮短）; got it=知道了; sold out=賣完了; back=回來; it won't take long=不會很久; won't=不會; one second=一秒鐘; i'm back=我回來了; call me back=回我電話; coupon=折價券; do my best=盡力; the shipping=運費; need them by=在…以前需要; with me=在我手邊; what can i do for you=有什麼可以幫您的; do you need help with=需要什麼協助
+haven't=還沒; instead=改成（那樣）; possible=可能的
+as soon as possible=越快越好; gotten=拿到; gotten my money back=拿回我的錢; within=在…之內
+nobody's=沒有人（has 的縮短）
+right size=對的尺寸

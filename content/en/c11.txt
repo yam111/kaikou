@@ -1,0 +1,145 @@
+@no 311
+@title 退換貨
+@sign Returns
+@goal 拿昨天買的東西回店裡：哪裡壞了、沒穿過、有收據，想換一件新的
+@npc 店員，二十幾歲，在服飾店的退貨櫃台上班，親切又有耐心，做事很有效率
+@voice in-f
+@scene 美國一家服飾店的退貨櫃台，你把昨天買的外套拿回來，拉鍊壞了，吊牌和收據都在
+@persona 你是二十六歲的女店員，在服飾店的退貨櫃台上班，每天要處理很多換貨和退貨。講話親切自然，客人說東西壞了，你會先說不好意思、看一下東西，再問什麼時候發現的、有沒有穿過、有沒有收據，然後問客人想換還是想退，照客人的意思處理。一次只問一件事。
+
+[骨架]
+= I bought this 〇〇, but 〇〇. | 說你買了什麼，再說哪裡有問題 | bought this + but
+S I bought this <jacket yesterday>, but <the zipper's broken>. | 這件外套我昨天買的，可是拉鍊壞了。 | 你把外套放在櫃台上，店員問你怎麼了。 | ~T54958
+S I bought this <shirt here>, but <it doesn't fit>. | 這件襯衫我在這裡買的，可是不合身。 | 袖子長到蓋住手指頭，你拿回店裡。 | ~T54958
+S I bought this <charger yesterday>, but <it doesn't work>. | 這個充電器我昨天買的，可是不能用。 | 插了一整晚，手機還是沒電。 | ~T54958
+S I bought this <bag last week>, but <the strap broke>. | 這個包包我上禮拜買的，可是背帶斷了。 | 才背三次，走在路上就掉到地上。 | ~T54958
+S I bought this <for my dad>, but <it's too small>. | 這是買給我爸的，可是太小了。 | 生日禮物拆開來，他套不進去。 | ~T2547410
+S I bought this <milk this morning>, but <it's sour>. | 這牛奶我今天早上買的，可是酸掉了。 | 日期明明還沒到，倒出來味道就很怪。 | ~T54958
+= Could I 〇〇? | 客氣地說你想怎麼處理 | could i
+S Could I <exchange it for a new one>? | 可以換一個新的嗎？ | 東西是壞的，可是你還是很喜歡這一款。 | ~T6575163
+S Could I <get a refund>? | 可以退錢嗎？ | 東西有問題，你也不想要別的了。 | ~T3737736
+S Could I <pick a different color>? | 可以挑別的顏色嗎？ | 同樣顏色賣完了，架上還有兩種。 | ~T319617
+S Could I <get store credit instead>? | 可以改成店裡的購物金嗎？ | 收據不見了，店員說不能退現金。 | ~T3737736
+S Could I <speak to the manager>? | 可以跟店長談一下嗎？ | 店員說他沒辦法決定，你想找能決定的人。 | ~T12566145
+S Could I <come back tomorrow>? | 我可以明天再來嗎？ | 刷的那張卡放在飯店，今天辦不了。 | ~T3149928
+= I haven't 〇〇. | 說你還沒做過什麼 | i haven't/i have not/i've never
+S I haven't <worn it outside>. | 我還沒穿出去過。 | 店員拿起外套看了看，問你穿過幾次。 | ~T3736432
+S I haven't <used it yet>. | 我還沒用過。 | 你拿吹風機回去換，店員問你用過了沒。 | ~T3736432
+S I haven't <taken the tag off>. | 我還沒拆吊牌。 | 店員翻著領口，在找價錢那張小紙片。 | ~T3736432
+S I haven't <opened the box>. | 我還沒打開盒子。 | 你買錯了，想退一台全新的電鍋。 | ~T3736432
+S I haven't <washed it>. | 我還沒洗過。 | 店員問你，毛衣是不是洗了才縮水的。 | ~T2360242
+S I haven't <paid yet>. | 我還沒付錢。 | 店員以為你結過帳了，要幫你把衣服包起來。 | ~T2360242
+
+[聽]
+L When did you buy it? | 您什麼時候買的？ | when | -
+L Do you have the receipt with you? | 您有帶收據嗎？ | receipt | -
+L Is there anything wrong with it? | 東西有什麼問題嗎？ | wrong with it | -
+L I'm sorry, we're out of that color. | 抱歉，那個顏色沒有了。 | out of | ~T629008
+L I can give you store credit. | 我可以給您購物金。 | store credit | -
+L It'll go back on your card. | 錢會退回您的卡片。 | back on your card | -
+L Let me check with my manager. | 我去問一下店長。 | my manager | -
+L Can you sign right here for me? | 可以請您在這裡簽名嗎？ | sign | -
+
+[講清楚]
+O 你把外套拿回店裡，跟店員講清楚：這件外套昨天在這裡買的；在飯店試穿，拉鍊就壞了；吊牌還在，也沒有穿出去過；收據也帶來了；想換一件新的。
+N Hi there! What can I help you with? | 您好！有什麼可以幫您的？ | -
+P I bought this jacket here yesterday. | 這件外套，我昨天在這裡買的。 | 昨天在這裡買的外套 | bought/yesterday | ~T54958
+? When did you buy it? | 您什麼時候買的？
+P I tried it on at the hotel, and the zipper broke. | 我在飯店試穿，拉鍊就壞了。 | 在飯店試穿，拉鍊壞了 | zipper/hotel/tried it on | -
+? So what's wrong with it? | 東西有什麼問題嗎？
+P The tag's still on, and I haven't worn it outside. | 吊牌還在，我也沒有穿出去過。 | 吊牌還在，沒穿出去過 | tag/tag's/worn/outside | -
+? Have you worn it outside? | 您有穿出去過嗎？
+P I have the receipt right here. | 收據我也帶來了，在這裡。 | 收據也帶來了 | receipt | ~T531520
+? Do you have the receipt? | 您有帶收據嗎？
+P I'd like to exchange it for a new one. | 我想換一件新的。 | 想換一件新的 | exchange/new one/swap | ~T7558283
+? Would you like an exchange or a refund? | 您想換貨還是退錢？
+Z I'm so sorry about that. Let me grab a new one for you. | 真的很抱歉。我去拿一件新的給您。
+
+[上場]
+O 你昨天在這家店買了一件外套，回飯店試穿，拉鍊就壞了。今天你把外套、收據和紙袋都帶來，放在退貨櫃台上。店員跟你打招呼。
+# what
+N Hi there! What can I help you with? | 您好！有什麼可以幫您的？ | -
+N Hi! Are you returning something today? | 您好！今天是要退東西嗎？ | -
+E What's the problem? | 有什麼問題嗎？
+W zip 說這件外套昨天買的，拉鍊壞了
+A zip | I bought this jacket yesterday, but the zipper's broken. | 這件外套我昨天買的，可是拉鍊壞了。 | zipper/zipper's/broken/broke
+R zip | Oh no, I'm so sorry. Let me take a look. | 糟糕，真的很抱歉。我看一下。
+# when s
+N When did it break? | 是什麼時候壞的？ | -
+N Was it okay when you bought it? | 買的時候是好的嗎？ | -
+E When did it break? | 什麼時候壞的？
+W hotel 在飯店試穿的時候壞的
+A hotel | I tried it on at the hotel, and it broke. | 我在飯店試穿，就壞了。 | hotel/tried it on/tried on
+R hotel | Already? Wow. That shouldn't happen. | 這麼快？哇，不應該這樣的。
+# worn s
+N Have you worn it outside? | 您有穿出去過嗎？ | -
+N Did you wear it at all? | 您有穿過嗎？ | -
+E Did you wear it outside? | 有穿出去嗎？
+W out 說還沒穿出去過
+W tag 說沒有，連吊牌都還沒拆
+A tag | No, I haven't even taken the tag off. | 沒有，我連吊牌都還沒拆。 | tag/tags
+A out | I haven't worn it outside. | 我還沒穿出去過。 | outside/haven't worn/didn't wear
+R tag | Oh yeah, it's still on. Perfect. | 啊對，還在上面。太好了。
+R out | Okay, good. That makes it easy. | 好，太好了，這樣就好辦了。
+# receipt s
+N Do you have the receipt? | 您有帶收據嗎？ | -
+N Did you bring your receipt? | 收據有帶來嗎？ | -
+E Do you have a receipt? | 有收據嗎？
+W have 有，你帶來了
+A have | I have the receipt right here. | 收據我帶來了，在這裡。 | receipt/right here
+R have | Great, thank you. Yep, yesterday. | 太好了，謝謝。對，是昨天。
+# want s
+N Would you like an exchange or a refund? | 您想換貨還是退錢？ | -
+N Okay, exchange or refund? Either one is fine. | 好，要換貨還是退錢？哪個都可以。 | -
+E Do you want a new one, or your money back? | 要換新的，還是要退錢？
+W new 你想換一件新的
+A new | Could I exchange it for a new one? | 可以換一件新的嗎？ | exchange/new one/swap
+R new | Of course. No problem at all. | 當然可以，完全沒問題。
+# next
+C 問她，接下來你要做什麼。
+A what | What do I need to do? | 我需要做什麼？ | need to do/what do i/do next/what's next/what should i
+I Just write your name and phone number here. | 在這裡寫名字和電話就好。 | 寫名字和電話
+I Nothing! Just give me about five minutes. | 不用做什麼，等我五分鐘左右就好。 | 等五分鐘
+I Take this to the counter upstairs, please. | 請拿這個到樓上的櫃台。 | 去樓上的櫃台
+Q 店員請你做什麼？
+# card ! >receipt <next
+N Did you pay with a card? | 您是刷卡付的嗎？ | -
+N And how did you pay for it? | 您當時是怎麼付的？ | -
+E Card or cash? | 刷卡還是付現？
+W card 說是刷卡，用的就是這張
+W cash 說你是付現金的
+A cash | I paid in cash. | 我是付現金的。 | cash
+A card | I paid with this card. | 我是用這張卡付的。 | card/^yes/^yeah
+R cash | Cash. Okay, got it. | 付現，好，了解。
+R card | Thanks. I'll need that card for a second. | 謝謝，那張卡我要借一下。
+# stock ! >want <next
+N I'm so sorry. We're out of that color. | 真的很抱歉，那個顏色沒有了。 | ~T629008
+N Oh no. That color's all sold out. | 糟糕，那個顏色都賣完了。 | -
+E We don't have that color. What would you like to do? | 那個顏色沒有了，您想怎麼處理？
+W other 問能不能挑別的顏色
+W money 那就問能不能退錢
+A money | Could I get a refund? | 可以退錢嗎？ | refund/money
+A other | Could I pick a different color? | 可以挑別的顏色嗎？ | color/another one
+R money | Sure, I can do that for you. | 當然，我幫您處理。
+R other | Sure! Pick any color you like. | 當然！您喜歡什麼顏色都可以挑。
+# boss ! >receipt <want
+N I need to ask my manager. Is that okay? | 我要去問一下店長，可以嗎？ | -
+N Let me get my manager real quick, okay? | 我去請店長來一下，好嗎？ | -
+E I'll ask my manager. Okay? | 我去問店長，好嗎？
+W ok 說沒關係，請她慢慢來
+W time 問她要等多久
+A time | How long will it take? | 要等多久？ | how long/how many minutes
+A ok | Sure, take your time. | 好，你慢慢來。 | sure/okay/ok/^yes/fine/take your time/no problem
+R time | Just a minute or two. | 一兩分鐘就好。
+R ok | Thanks. I'll be right back. | 謝謝，我馬上回來。
+Z You're all set. And sorry again for the trouble! | 都處理好了。造成您的麻煩，再跟您說聲抱歉！
+
+[地雷]
+! Could I exchange it for a new one? | exchange 是換貨，refund 是退錢，return 是把東西退回去。想換新的說 exchange，想拿回錢說 refund。
+! Could I get store credit? | 沒帶收據，有些店不退錢，只給 store credit，就是只能在那家店用的購物金。
+
+[字]
+jacket=外套
+bought=買了; yesterday=昨天; broken=壞掉; shirt=襯衫; fit=合身; charger=充電器; work=能用（doesn't work＝不能用）; bag=包包; last=上一個（last week＝上禮拜）; week=禮拜; broke=壞了、斷了; dad=爸爸; small=小的; milk=牛奶; morning=早上; sour=酸掉; new=新的; refund=退錢; pick=挑; different=不一樣的; color=顏色; store=店裡（store credit＝購物金）; credit=額度（store credit＝購物金）; instead=改成; speak=談（speak to＝跟…談）; manager=店長、主管; tomorrow=明天; haven't=還沒; outside=外面; used=用過; yet=還（沒）; taken=（take off＝拿掉）; box=盒子; paid=付錢了; buy=買; receipt=收據; wrong=不對勁（what's wrong＝有什麼問題）; give=給; card=卡片、信用卡; let=讓（let me＝讓我）; check=確認; sign=簽名; help=幫忙; grab=拿; tried=試穿（tried on＝試穿）; hotel=飯店; still=還; today=今天; problem=問題; look=看（take a look＝看一下）; break=壞掉; already=這麼快、已經; wow=哇; shouldn't=不應該; happen=發生; wear=穿; perfect=太好了; makes=讓; easy=簡單; bring=帶; either=哪個都（可以）; fine=可以、沒關係; money=錢（your money back＝退錢）; course=（of course＝當然）; write=寫; name=名字; phone=電話（phone number＝電話號碼）; number=號碼; minutes=分鐘; counter=櫃台; upstairs=樓上; pay=付錢; cash=現金; got=（got it＝了解）; second=一下子; sold=賣（sold out＝賣完）; ask=問; real=很; quick=快（real quick＝一下下）; minute=分鐘; time=時間（take your time＝慢慢來）; set=好了（all set＝都處理好了）; trouble=麻煩
+zipper's=拉鍊（是）; strap=背帶; exchange=換貨、換; worn=穿過; tag=吊牌; opened=打開過; washed=洗過; zipper=拉鍊; tag's=吊牌（是）; returning=退東西; color's=顏色（是）; right=就（right here＝就在這裡）; back=回來
+even=連

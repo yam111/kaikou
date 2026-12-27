@@ -1,0 +1,127 @@
+@no 342
+@title 談價格和交期
+@sign Price Quote
+@goal 把價錢、可以改幾次、幾天做好講清楚，對方殺價的時候客氣地回應，最後問對方決定怎麼樣
+@npc 客戶，四十幾歲女生，自己開一間小麵包店，上次談過想做什麼影片，講話親切
+@voice us-f
+@scene 晚上在家裡的書桌前，筆電開著視訊會議，桌上放著你算好的報價單和計算機，月曆上塗了五格，是你做一支影片要的天數
+@persona 你是四十三歲的美國女生，跟爸爸一起開一間小麵包店。上次跟台灣的影片剪輯師談過想做的影片，今天要談價錢。你預算不多，會客氣地問能不能便宜一點，但不會一直逼對方。講話親切，一次只問一件事，句子不要太長，對方說清楚了就接受。
+
+[骨架]
+= It'd be 〇〇 for 〇〇. | 講一共多少錢 | it'd be/it would be/that'd be/it'll be/that'll be
+S It'd be <three hundred dollars for a sixty-second video>. | 六十秒的影片一支三百美元。 | 客戶問你上次說的那種短片要多少錢。 | ~T14120184
+S It'd be <five hundred for two videos>. | 兩支一共五百美元。 | 客戶問你，如果再多做一支，總共要多少。 | ~T14120184
+S It'd be <eighty dollars for just the subtitles>. | 只做字幕是八十美元。 | 客戶說畫面自己剪好了，只差把講的話打上去。 | ~T707442
+S It'd be <four hundred for everything>. | 全部加起來四百美元。 | 客戶要影片、縮圖，還要你去拍照，請你算一個總數。 | ~T2549628
+S It'd be <two hundred for thirty seconds>. | 三十秒的話是兩百美元。 | 客戶說預算不夠，問你做短一點的要多少。 | ~T14120184
+S It'd be <a thousand a month for four videos>. | 四支影片一個月一千美元。 | 客戶想每個禮拜固定發一支，問你怎麼算。 | ~T14120184
+= That includes 〇〇. After that, 〇〇. | 講清楚包含什麼、之後怎麼算 | includes/include/after that
+S That includes <two rounds of changes>. | 裡面包含兩次修改。 | 客戶問你，做好以後還可不可以改。 | ~T6997057
+S After that, <it's fifty dollars a round>. | 之後一次五十美元。 | 客戶已經請你改過兩次，問你再改要不要錢。 | ~T9955731
+S That includes <the subtitles>. | 裡面包含字幕。 | 客戶問你，把講的話打成字是不是要另外收錢。 | ~T6443830
+S That doesn't include <the music>. | 裡面沒有包含音樂。 | 客戶想用很紅的歌，那要另外買。 | ~T45249
+S That includes <a vertical version>. | 裡面包含一支直的。 | 客戶說除了橫的，也想要一支給手機看的。 | ~T6997057
+S After that, <I charge by the hour>. | 之後我就按小時收費。 | 第一次開會免費，客戶問你再開會怎麼算。 | ~T9955731
+= I can have it done by 〇〇. | 講什麼時候做得好，後面可以加條件 | have it done/get it done/have it ready/done by
+S I can have it done by <tomorrow if it's just photos>. | 只有照片的話，我最晚明天就能做好。 | 客戶只要你把五張圖調亮，問你多久。 | ~T2300711
+S I can have it done by <Friday if you send it today>. | 您今天傳來的話，我最晚星期五就能做好。 | 客戶說週末的活動要放，檔案還在他手上。 | ~T2300711
+S I can have it done by <next week if it's just one video>. | 只做一支的話，我最晚下星期就能做好。 | 客戶本來要三支，又說很急，問你最快什麼時候。 | ~T2300711
+S I can have it done by <tonight if it's only subtitles>. | 只做字幕的話，我最晚今晚就能做好。 | 客戶早上傳來一支剪好的片，問你今天來不來得及打字。 | ~T2300711
+S I can have it done by <Thursday if this song's okay>. | 這首歌可以的話，我最晚星期四就能做好。 | 客戶一直沒決定要不要換音樂，你的進度停在那裡。 | ~T2300711
+S I can have it done by <the end of the month>. | 我最晚月底就能做好。 | 客戶一次要四支，問你什麼時候可以全部交出來。 | ~T3312237
+
+[聽]
+L Is there any wiggle room on the price? | 價錢還有商量的空間嗎？ | wiggle room | -
+L That's a little over our budget. | 有點超出我們的預算。 | over our budget | -
+L How many changes do we get? | 我們可以改幾次？ | How many changes | -
+L Let me run it by my dad first. | 我先問過我爸爸。 | run it by | -
+L Could you put that in writing? | 可以把那個寫下來給我嗎？ | in writing | -
+L Sounds good. Let's go for it. | 聽起來不錯，就這樣做吧。 | go for it | ~T4394847
+
+[講清楚]
+O 客戶問你怎麼收費。六十秒的影片一支，三百美元。裡面包含兩次修改。之後一次五十美元。收到檔案以後，五天就傳第一版給她。如果她覺得可以，你今天就寄報價單。
+N So how does your pricing work? | 那你是怎麼收費的？ | -
+P It'd be three hundred dollars for a sixty-second video. | 六十秒的影片一支三百美元。 | 六十秒一支，三百美元 | three hundred | ~T14120184
+? How much would one video be? | 一支影片多少錢？
+P That includes two rounds of changes. | 裡面包含兩次修改。 | 包含兩次修改 | two rounds/includes | ~T6997057
+? Can I ask for changes after it's done? | 做好以後，我可以請你改嗎？
+P After that, it's fifty dollars a round. | 之後一次五十美元。 | 之後一次五十美元 | fifty | ~T9955731
+? And what if I want even more changes? | 那如果我還想再多改呢？
+P I'll send the first version five days after I get your files. | 收到檔案以後，我五天就傳第一版給您。 | 收到檔案五天給第一版 | five days/first version | -
+? When could we see something? | 我們什麼時候看得到？
+P If that sounds good, I'll send you a quote today. | 您覺得可以的話，我今天就傳報價單給您。 | 可以的話今天寄報價單 | quote | ~T14010840
+? Okay, so what happens next? | 好，那接下來呢？
+Z Thanks. Let me talk to my dad and get back to you. | 謝謝，我跟我爸爸談一下再回覆你。
+
+[上場]
+O 過了兩天，你跟同一位客戶又開視訊會議，這次談價錢。桌上放著你算好的報價單，月曆上塗了五格。六十秒的影片一支三百美元，包含兩次修改，收到檔案以後五天給第一版。
+# price
+N Thanks for the other day! So how much would it be? | 前幾天謝謝你！那要多少錢？ | -
+N So, about the price. How much is it for sixty seconds? | 那來談價錢，六十秒要多少？ | -
+E How much is one video? | 一支影片多少錢？
+W price 六十秒的影片一支三百美元
+A price | It'd be three hundred dollars for a sixty-second video. | 六十秒的影片一支三百美元。 | three hundred
+R price | Three hundred. Okay, got it. | 三百，好，我知道了。
+# fix s
+N And can I ask for changes after it's done? | 做好以後，我可以請你改嗎？ | -
+N And how many changes do we get? | 那我們可以改幾次？ | -
+E Can we change it later? | 之後可以改嗎？
+W two 裡面包含兩次修改
+A two | That includes two rounds of changes. | 裡面包含兩次修改。 | two/includes
+R two | Two should be plenty. | 兩次應該很夠了。
+# days s
+N So when could we see the first version? | 那我們什麼時候可以看到第一版？ | -
+N And how long does it take? | 那要做多久？ | -
+E How many days does it take? | 要幾天？
+W five 收到檔案以後，五天就傳第一版給她
+A five | I'll send the first version five days after I get your files. | 收到檔案以後，我五天就傳第一版給您。 | five days/first version
+R five | Five days? That's faster than I thought. | 五天？比我想的還快。
+# cheaper
+N I hate to ask, but could you do two fifty? | 不好意思開口，可以算兩百五嗎？ | -
+N Hmm, that's a little over our budget. Is there any wiggle room? | 嗯，有點超出我們的預算，還有商量的空間嗎？ | -
+E Can you make it a little cheaper? | 可以便宜一點嗎？
+W short 做三十秒的話，兩百美元就可以
+W once 只修改一次的話，兩百五就可以
+W no 不好意思地說，這已經是最好的價錢了
+A short | I can do thirty seconds for two hundred. | 三十秒的話，兩百美元就可以。 | thirty/two hundred
+A once | I can do two fifty with just one round of changes. | 只修改一次的話，兩百五就可以。 | two fifty/one round
+A no | Sorry, that's the best I can do. | 不好意思，這已經是最好的價錢了。 | sorry/best i can do
+R short | Thirty seconds for two hundred. Good to know. | 三十秒兩百，我記住了。
+R once | Just one round. Okay, that makes sense. | 只改一次，好，有道理。
+R no | No, that's fair. I just had to ask. | 不會，很合理，我只是問問看。
+# back
+C 換你問她：那要怎麼決定。
+A back | So what would you like to do? | 那您想怎麼做？ | what would you/like to do/how does that sound/what do you think
+I Let's do it! Please send me the quote. | 就這麼做！請把報價單傳給我。 | 決定要做，要報價單
+I Let me run it by my dad. I'll let you know by Friday. | 我先問過我爸爸，最晚星期五跟你說。 | 問過爸爸，最晚星期五回覆
+I Let's start with one video and see how it goes. | 先從一支影片開始，再看看狀況。 | 先做一支看看
+Q 她怎麼決定？
+# rush ! >days <back
+N Okay, crazy question. Could we have something by tomorrow? | 問個誇張的，最晚明天可以先給我們一個東西嗎？ | -
+E Can you do it by tomorrow? | 最晚明天，做得好嗎？
+W no 說不好意思，明天沒辦法
+W photo 只做照片的話，最晚明天可以
+A photo | I can have it done by tomorrow if it's just photos. | 只有照片的話，我最晚明天就能做好。 | photos
+A no | Sorry, I can't do it by tomorrow. | 不好意思，明天要的話，我來不及。 | sorry/can't/not possible
+R no | No worries. It was worth a try. | 沒關係，我只是問問看。
+R photo | Really? Just the photos would be a huge help. | 真的嗎？光是照片就幫了大忙。
+# receipt ! >price <back
+N Oh, and could I get a receipt for this? | 喔對了，這個可以開收據給我嗎？ | -
+E Can I get a receipt? | 可以給我收據嗎？
+W yes 可以，付款以後寄給她
+W name 說好，再問她抬頭要寫什麼
+A name | Sure. What name should I put on it? | 好，抬頭要寫什麼？ | name
+A yes | Sure, I'll email it after you pay. | 可以，您付款以後我會寄給您。 | ^sure/^yes/email/after you pay
+R yes | Perfect. Thank you. | 太好了，謝謝你。
+R name | Just our shop's name, please. | 寫我們的店名就好。
+Z Thanks for explaining everything. Talk to you soon! | 謝謝你全部跟我說明，再聯絡！
+
+[地雷]
+! It'd be three hundred dollars. | hundred 前面有數字的時候，不加 s。講成 three hundreds dollars 是錯的。
+! Sorry, that's the best I can do. | 不想再降價，就說這句，客氣又清楚。只回一個 No，對方會覺得你不想談。
+
+[字]
+quote=報價單
+hundred=百; dollars=美元; video=影片; videos=影片; subtitles=字幕; thirty=三十; seconds=秒; month=月; changes=修改; fifty=五十; round=一次、一輪; include=包含; music=音樂; phones=手機; charge=收費; hour=小時; done=（have it done＝做好）; tomorrow=明天; photos=照片; friday=星期五; send=傳、寄; today=今天; next=下一個; week=禮拜; tonight=今晚; only=只; thursday=星期四; end=（the end of the month＝月底）; wiggle=（wiggle room＝商量的空間）; room=（wiggle room＝商量的空間）; price=價錢; little=一點; budget=預算; let=讓; run=（run it by＝先問過…）; dad=爸爸; first=先; put=寫、放（put that in writing＝寫下來）; sounds=聽起來; work=（How does it work?＝怎麼算）; ask=問; even=還要、更; more=更多; happens=發生; talk=講話、聊; days=天; other=（the other day＝前幾天）; day=天（the other day＝前幾天）; sixty=六十; got=（got it＝知道了）; change=修改; later=晚一點; plenty=很夠; faster=比較快; thought=想、以為; hate=（I hate to ask＝不好意思開口）; cheaper=比較便宜; makes=（makes sense＝有道理）; sense=（makes sense＝有道理）; fair=合理; best=最好的; start=開始; goes=（see how it goes＝看狀況怎麼樣）; crazy=誇張的、瘋狂的; question=問題; worries=（no worries＝沒關係）; worth=（worth a try＝值得試試看）; try=試; huge=超大; help=幫忙; receipt=收據; perfect=太好了; name=名字; email=電子郵件; pay=付錢; soon=很快
+it'd=（it would，講得比較客氣）; sixty-second=六十秒的; eighty=八十; thousand=千; includes=包含; rounds=次、輪; version=版本; song's=歌（song is）; writing=（in writing＝寫下來）; pricing=收費方式; files=檔案; shop's=店的; explaining=說明
+vertical=直的

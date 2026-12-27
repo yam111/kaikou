@@ -1,0 +1,121 @@
+@no 336
+@title 給朋友建議
+@sign Good Morning
+@goal 朋友遇到麻煩的時候，用商量的口氣提辦法，叫他不要勉強自己，不要講得像在教訓人
+@npc 室友，三十幾歲女生，做客服的工作，個性溫和，很容易想太多
+@voice us-f
+@scene 天剛亮，你在合租的房子裡，床還沒整理，你正要穿鞋出去走路，室友站在你房門口，說她又沒睡好
+@persona 你是三十三歲的美國女生，跟這位台灣朋友合租房子，做客服的工作。你最近常常睡不著，早上看到對方要出門走路，就跟他訴苦。語氣有點沒精神，但不會一直抱怨。對方給建議，你會先說試過了什麼、做不做得到，一次只問一件事。
+
+[骨架]
+= Have you tried 〇〇? | 提一個辦法，問對方試過沒有 | have you tried/did you try/try
+S Have you tried <going for a walk in the morning>? | 你有試過早上去散步嗎？ | 朋友說整天待在家裡，沒什麼精神。 | ~T10102787
+S Have you tried <a different pillow>? | 你有試過換個枕頭嗎？ | 朋友說每天起床，脖子都卡卡的。 | ~T11047294
+S Have you tried <talking to your boss>? | 你有試過跟老闆談談嗎？ | 朋友一個人在做三個人的工作，說快撐不下去了。 | ~T6788313
+S Have you tried <taking a day off>? | 你有試過請一天假嗎？ | 朋友連續上了兩個禮拜的班，臉色很差。 | ~T10102787
+S Have you tried <a hot bath>? | 你有試過泡個熱水澡嗎？ | 朋友在電腦前面坐了一整天，說肩膀好硬。 | ~T7782455
+S Have you tried <calling her again>? | 你有試過再打給她嗎？ | 朋友跟媽媽吵架，昨天打過去沒人接。 | ~T10102787
+= If I were you, I'd 〇〇. | 說換成是你會怎麼做，聽起來不像命令 | if i were you/if i was you/i'd
+S If I were you, I'd <wait a little longer>. | 如果我是你，我會再等一下。 | 朋友傳訊息過去十分鐘，對方沒回，他想再傳一次。 | ~T8859625
+S If I were you, I'd <go home early today>. | 如果我是你，我今天會早點回家。 | 朋友在公司咳個不停，還說要留下來加班。 | ~T10136173
+S If I were you, I'd <just tell her the truth>. | 如果我是你，我會直接跟她說實話。 | 朋友把跟姊姊借的相機弄壞了，還不敢講。 | ~T5837915
+S If I were you, I'd <find a new job first>. | 如果我是你，我會先找到新工作。 | 朋友說明天就要辭職，之後的事還沒想。 | ~T10317634
+S If I were you, I'd <take it easy this weekend>. | 如果我是你，這個週末我會好好休息。 | 朋友這禮拜每天加班，星期六還想幫人搬家。 | ~T10569729
+S If I were you, I'd <go to bed before midnight>. | 如果我是你，我會十二點以前上床睡覺。 | 朋友天天追劇追到三點，白天一直打哈欠。 | ~T10569728
+= You don't have to 〇〇. | 叫對方不要勉強自己 | don't have to/don't need to
+S You don't have to <go if you're tired>. | 累的話，你可以不用去。 | 朋友累壞了，同事又約他去喝酒，他不好意思拒絕。 | ~T2283652
+S You don't have to <finish it all>. | 你不用全部吃完。 | 朋友已經很飽了，盤子裡還剩一大塊派。 | ~T2283652
+S You don't have to <decide today>. | 你不用今天就決定。 | 朋友看了三間房子，比到快哭出來。 | ~T1553293
+S You don't have to <smile all the time>. | 你不用一直笑。 | 朋友心情很差，在大家面前還一直裝作沒事。 | ~T2283648
+S You don't have to <do everything by yourself>. | 你不用什麼都自己來。 | 朋友要辦派對，買菜、布置、煮飯全部自己包。 | ~T2208501
+S You don't have to <be friends with everyone>. | 你不用跟每個人都當朋友。 | 朋友換到新公司，有幾個同事怎麼樣都聊不來。 | ~T2208501
+
+[聽]
+L I haven't slept well in weeks. | 我好幾個禮拜沒睡好了。 | haven't slept well | -
+L I've tried everything, believe me. | 我什麼都試過了，相信我。 | tried everything | -
+L I just lie there staring at the ceiling. | 我就躺在那裡盯著天花板。 | staring at the ceiling | -
+L Well, that's easier said than done. | 嗯，說比做容易啦。 | easier said than done | ~T1285613
+L You know what? I'll give it a shot. | 好啊，我試試看。 | give it a shot | ~T2548325
+L Thanks for listening. I feel better already. | 謝謝你聽我說，我已經好多了。 | feel better already | -
+
+[講清楚]
+O 室友最近睡不好，問你有沒有什麼辦法。你去年也有一樣的問題。你睡覺前把手機放得離床遠遠的。早上去散步，曬曬太陽。中午以後就不喝咖啡。要是這樣還是沒用，你會去看醫生。把這些當成你自己的經驗講給她聽，不要像在教訓人。
+N I can't sleep lately. Got any tips? | 我最近都睡不著，你有什麼好辦法嗎？ | -
+P I had the same problem last year. | 我去年也有一樣的問題。 | 你去年也這樣過 | same problem/last year | -
+? Did that ever happen to you? | 你有過這種事嗎？
+P At night, I keep my phone far away from my bed. | 晚上我把手機放得離床遠遠的。 | 手機放得離床遠遠的 | phone/far away | -
+? What do you do before bed? | 你睡覺前會做什麼？
+P In the morning, I go for a walk and get some sun. | 早上我會去散步，曬曬太陽。 | 早上散步，曬太陽 | walk/some sun | -
+? What about after you get up? | 那起床以後呢？
+P And I don't drink coffee after noon. | 還有，中午以後我就不喝咖啡。 | 中午以後不喝咖啡 | coffee/noon | -
+? Do you still drink coffee? | 你還喝咖啡嗎？
+P If that didn't help, I'd see a doctor. | 要是這樣還是沒用，我會去看醫生。 | 沒用就去看醫生 | doctor/didn't help/doesn't help/didn't work | ~T405716
+? And what if none of that works? | 那如果全部都沒用呢？
+Z Thanks. I'll start tonight. | 謝謝，我今晚就開始。
+
+[上場]
+O 早上天剛亮，你在房間正要穿鞋出去走路。室友站在門口，眼睛紅紅的，說她最近睡不好。你去年也有一樣的問題，後來睡覺前把手機放得遠遠的，早上出去走一走，中午以後不喝咖啡。
+# start
+N Morning. I only slept three hours again. | 早安，我又只睡了三個小時。 | -
+N Hey, morning. I haven't slept well in weeks. | 早安，我好幾個禮拜沒睡好了。 | -
+E I can't sleep these days. | 我這幾天都睡不著。
+W care 關心她：聽起來很難受，還好嗎
+A care | Oh no, that sounds rough. Are you okay? | 天啊，聽起來很難受，你還好嗎？ | rough/okay/all right/sorry/terrible
+R care | Not really. My head feels so heavy. | 不太好，頭好重。
+# me s
+N Do you ever have trouble sleeping? | 你會睡不著嗎？ | -
+N Has this ever happened to you? | 你有過這種事嗎？ | -
+E Did this ever happen to you? | 你有過這種事嗎？
+W me 有，你去年也有一樣的問題
+A me | I had the same problem last year. | 我去年也有一樣的問題。 | same problem/last year/me too
+R me | Really? Okay, so it's not just me. | 真的嗎？好，那就不是只有我這樣。
+# phone s
+N So what should I do? Got any tips? | 那我該怎麼辦？有什麼好辦法嗎？ | -
+N Okay, help me out. What do you think I should do? | 好，幫幫我，你覺得我該怎麼做？ | -
+E What should I do? | 我該怎麼辦？
+W phone 問她有沒有試過，把手機放得離床遠一點
+A phone | Have you tried keeping your phone away from your bed? | 你有試過把手機放得離床遠一點嗎？ | phone/away from
+R phone | Ugh, I knew it. It's right next to my pillow. | 唉，我就知道，它就在我枕頭旁邊。
+# walk s
+N I already tried hot milk and a bath. What else is there? | 熱牛奶跟泡澡我都試過了，還有什麼辦法？ | -
+N Tea, baths, music, I've tried it all. Any other ideas? | 喝茶、泡澡、聽音樂，我全試過了，還有別的主意嗎？ | -
+E What else can I try? | 我還可以試什麼？
+W walk 問她有沒有試過，早上去散步
+W coffee 說如果你是她，中午以後就不喝咖啡
+A walk | Have you tried going for a walk in the morning? | 你有試過早上去散步嗎？ | walk/morning
+A coffee | If I were you, I'd stop drinking coffee after noon. | 如果我是你，中午以後就不喝咖啡。 | coffee/noon
+R walk | In the morning? Me? Well, maybe. | 早上？我嗎？嗯，也許可以啦。
+R coffee | Oh no. I drink like five cups a day. | 慘了，我一天大概喝五杯耶。
+# back
+C 換你問她：要先試哪一個。
+A back | So what are you going to try first? | 那你要先試哪一個？ | first/going to try/start
+I I'll leave my phone in the kitchen tonight. | 我今晚把手機放在廚房。 | 手機放廚房
+I Can I go walking with you tomorrow? | 明天可以跟你一起去走路嗎？ | 明天一起去走路
+I I'll cut down to two cups of coffee. | 我把咖啡減到兩杯好了。 | 咖啡減到兩杯
+Q 她要先做什麼？
+# fault ! >me <back
+N Do you think it's my fault? Am I just lazy? | 你覺得是我的錯嗎？我只是太懶嗎？ | -
+E Is it my fault? | 是我的錯嗎？
+W no 說完全不是，誰都會有這種時候
+A no | No, not at all. It happens to everyone. | 不會，完全不是，誰都會有這種時候。 | not at all/everyone/^no
+R no | Thanks. I really needed to hear that. | 謝謝，我真的很需要聽到這句。
+# shoes ! >walk <back
+N Sorry, enough about me. Hey, are those shoes new? | 抱歉，不要再講我了。欸，那雙鞋是新的嗎？ | -
+E Are those shoes new? | 那雙鞋是新的嗎？
+W new 是，上個月買的
+W old 不是，已經穿三年了
+A old | No, I've had them for three years. | 不是，已經穿三年了。 | ^no/years
+A new | Yeah, I got them last month. | 對，上個月買的。 | ^yeah/^yes/last month/got them
+R new | I love the color. They look so comfy. | 我好喜歡那個顏色，看起來好舒服。
+R old | No way. They look brand new. | 不會吧，看起來跟新的一樣。
+Z Thanks for listening. Enjoy your walk! | 謝謝你聽我說，散步愉快！
+
+[地雷]
+! Have you tried going for a walk? | tried 後面接 -ing（going），是問「有沒有試過這個辦法」，給別人建議就這樣講，不用改成 to go。
+! You don't have to go. | 意思是「可以不用去」。不要講成 You must not go，那是「不准去」，意思差很多。
+
+[字]
+tried=試過
+going=去; walk=走路; morning=早上; different=不一樣的; pillow=枕頭; talking=談、說話; boss=老闆; taking=（taking a day off＝請一天假）; day=天; hot=熱的; calling=打電話; wait=等; little=（a little＝一點）; longer=更久; home=家; early=早; today=今天; find=找; new=新的; job=工作; first=先; easy=（take it easy＝放輕鬆、好好休息）; weekend=週末; bed=床; midnight=半夜十二點; tired=累; finish=吃完、做完; decide=決定; smile=笑; time=時間; yourself=你自己; friends=朋友; everyone=大家; haven't=沒有; slept=睡了; weeks=禮拜; lie=躺、趴; easier=比較簡單; said=說了; done=做（easier said than done＝說比做容易）; give=（give it a shot＝試試看）; listening=聽; feel=覺得; better=比較好; already=已經; sleep=睡覺; lately=最近; got=有、買到; ever=曾經; happen=發生; still=還; drink=喝; coffee=咖啡; works=有用; start=開始; tonight=今晚; same=一樣的; problem=問題; last=（last year＝去年）; year=年; night=晚上; keep=一直放著; phone=手機; far=遠; away=離得遠（far away＝離得遠遠的）; sun=太陽; noon=中午; help=有用、幫助; doctor=醫生; only=只; hours=小時; days=天; head=頭; feels=感覺; rock=石頭; sounds=聽起來; rough=辛苦、難熬; trouble=麻煩; sleeping=睡覺; happened=發生; ugh=唉; next=（next to＝在…旁邊）; keeping=一直放著; milk=牛奶; else=別的; tea=茶; music=音樂; other=別的; ideas=主意; try=試; maybe=也許; stop=停; drinking=喝; leave=放、留; kitchen=廚房; walking=走路; tomorrow=明天; cut=（cut down＝減少）; fault=錯; hear=聽到; happens=發生; enough=（enough about me＝別再講我了）; shoes=鞋子; love=很喜歡; color=顏色; look=看起來; way=（No way＝不會吧）; brand=（brand new＝全新的）; years=年; month=月; enjoy=享受
+bath=泡澡; truth=實話; believe=相信; staring=盯著看; ceiling=天花板; shot=（give it a shot＝試試看）; tips=訣竅、好辦法; none=沒有一個; knew=知道（know 的過去式）; baths=泡澡; cups=杯; lazy=懶; needed=需要; comfy=舒服的
+heavy=重

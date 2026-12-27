@@ -1,0 +1,131 @@
+@no 301
+@title 對方講太長
+@sign House Rules
+@goal 對方一口氣講一大段，抓重點講一遍給她聽，沒聽懂的那段請她再說一次
+@npc 房東，短租公寓，五十幾歲女生，熱心，一開口就停不下來
+@voice us-f2
+@scene 你在美國的短租公寓要住一個月，今天剛拿到鑰匙，站在門口聽房東講規定
+@persona 你是五十六歲的房東，這位台灣房客今天剛搬進來，要住一個月。你很熱心，講話又快又長，喜歡先講以前房客的糗事，再講規定。對方把重點說對了，你會誇獎一下；對方說沒聽懂，你就換成很短的一句再講一次，不會不耐煩。
+
+[骨架]
+= So basically, 〇〇. | 把一大段縮成一句，跟對方對一次 | basically
+S So basically, <I take the trash out in the morning>. | 所以簡單說，就是早上把垃圾拿出去。 | 房東唸了好久，說晚上就拿出去會被浣熊翻得到處都是。 | ~T10361727
+S So basically, <I just leave the key in the mailbox>. | 所以簡單說，鑰匙放信箱就好。 | 房東說他明天一早要上班，講了好久，其實是在講東西怎麼還。 | ~T10361727
+S So basically, <there are no refunds>. | 所以簡單說，就是不能退錢。 | 客服念了一長串規定，你聽出來訂了就不能退。 | ~T10361727
+S So basically, <I have to come back tomorrow>. | 所以簡單說，我明天要再來一趟。 | 窗口說負責的人不在，講了很多，你聽出來今天辦不成。 | ~T10361727
+S So basically, <it's cheaper online>. | 所以簡單說，網路上買比較便宜。 | 店員解釋了一大堆優惠，你聽出來在店裡買不划算。 | ~T10361727
+S So basically, <no noise after ten>. | 所以簡單說，十點以後不要吵。 | 青年旅館的人講了好多晚上的規定，你聽出重點只有一個。 | ~T10361727
+S So basically, <I just wait here>. | 所以簡單說，我在這裡等就好。 | 櫃台講了一大堆流程，你聽出來現在什麼都不用做。 | ~T10361727
+= I got the part about 〇〇, but 〇〇. | 先說聽懂到哪裡，再說哪裡沒聽懂 | the part about
+S I got the part about <the trash>, but <I missed the rest>. | 垃圾那段我聽懂了，後面就沒跟上。 | 房東從哪幾天收，一直講到隔壁的狗，你只跟上開頭。 | -
+S I got the part about <the train>, but <where do I get off>? | 搭電車那段我聽懂了，那要在哪一站下車？ | 朋友在電話裡一路講到他家，你還不知道要坐到哪裡。 | -
+S I got the part about <the deposit>, but <when do I get it back>? | 押金那段我聽懂了，那什麼時候會退？ | 租車要先付一筆錢，店員講得很快，你想知道錢哪天回來。 | -
+S I got the part about <the key>, but <what was the last thing>? | 鑰匙那段我聽懂了，最後那件事是什麼？ | 對方一口氣交代三件事，越講越快，剩一件你沒聽到。 | -
+S I got the part about <breakfast>, but <you lost me after that>. | 早餐那段我聽懂了，後面就跟不上了。 | 民宿主人從幾點吃飯，一直講到附近的步道，你只聽懂吃的。 | -
+S I got the part about <the hotel>, but <I missed the date>. | 飯店那段我聽懂了，日期沒聽到。 | 主管在講員工旅遊，住哪裡你記住了，哪一天去沒聽清楚。 | -
+= Could you go over 〇〇 again? | 說出是哪一段，請對方只講那一段 | go over
+S Could you go over <the trash part> again? | 垃圾那段，可以再講一次嗎？ | 公寓的規定有七、八條，你只有丟東西那條沒聽懂。 | ~T10489877
+S Could you go over <the last part> again? | 最後那段，可以再講一次嗎？ | 前面都懂，可是對方講到結尾越來越快，你沒跟上。 | ~T10489877
+S Could you go over <the directions> again? | 怎麼走，可以再講一次嗎？ | 路人很熱心地報路，轉了三次彎以後你就亂了。 | ~T10489877
+S Could you go over <the insurance part> again? | 保險那段，可以再講一次嗎？ | 租車店講了一長串，撞到的時候誰賠、賠多少，你聽不太懂。 | ~T10489877
+S Could you go over <the prices> again? | 價錢那段，可以再講一次嗎？ | 窗口說了大人、小孩、套票各要多少，你一個都沒記住。 | ~T10489877
+S Could you go over <the check-out rules> again? | 退房的規定，可以再講一次嗎？ | 民宿主人說走之前有幾件事要做，你怕漏掉。 | ~T10489877
+S Could you go over <the shower part> again? | 洗澡那段，可以再講一次嗎？ | 主人說熱水要先轉哪個、再轉哪個，你怕洗到一半變冷水。 | ~T10489877
+
+[聽]
+L Long story short, keep it down at night. | 總之就是，晚上小聲一點。 | Long story short | -
+L Are you with me so far? | 到這裡都還跟得上嗎？ | with me so far | -
+L Oh, and one more thing. | 喔，還有一件事。 | one more thing | -
+L The main thing is, don't lose the key. | 最重要的是，鑰匙不要弄丟。 | The main thing | -
+L It's all on that sheet by the door. | 都寫在門邊那張紙上。 | on that sheet | -
+L Well, not exactly. | 嗯，不完全是。 | not exactly | -
+L Yep, that's pretty much it. | 對，差不多就是這樣。 | pretty much it | -
+
+[講清楚]
+O 房東講了一大段規定，問你有沒有聽懂。你把重點說一遍給她聽：垃圾星期二和星期五早上拿出去；瓶子和罐子要分開；晚上十點以後要小聲；鑰匙最後一天放進信箱。最後問她，有問題可不可以傳訊息。
+N Okay, that was a lot. Did you get all that? | 好，我講了一大堆。都聽懂了嗎？ | -
+P So basically, trash goes out Tuesday and Friday mornings. | 所以簡單說，垃圾是星期二和星期五早上拿出去。 | 垃圾星期二、五早上丟 | trash/garbage/tuesday/friday | ~T10361727
+? So when does the trash go out? | 那垃圾什麼時候拿出去？
+P Bottles and cans go in a separate bin. | 瓶子和罐子要放另一個桶子。 | 瓶罐要分開 | bottle/separate | -
+? What about bottles and cans? | 那瓶子和罐子呢？
+P After ten, I have to keep it down. | 十點以後，我要小聲一點。 | 晚上十點以後要小聲 | after ten/keep it down/quiet/noise | -
+? How about at night? | 那晚上呢？
+P On my last day, I'll leave the key in the mailbox. | 最後一天，我會把鑰匙放在信箱裡。 | 最後一天鑰匙放信箱 | key/mailbox | -
+? And what do you do with the key? | 那鑰匙你要怎麼處理？
+P Can I text you if I have any questions? | 有問題的話，可以傳訊息給你嗎？ | 有問題可不可以傳訊息 | text/questions/message | -
+? And if you forget something later? | 那之後要是忘了什麼呢？
+Z You got it. Text me anytime. | 完全正確。隨時傳訊息給我。
+
+[上場]
+O 你在美國租了短租公寓，要住一個月。今天剛拿到鑰匙，房東在門口講規定，她一講就是一大段。你抓住重點，說一遍給她聽；沒聽懂的，請她再講一次。
+# trash
+N Okay, trash. They pick it up Tuesday and Friday. Don't put it out at night, the raccoons make a huge mess. So just take it out in the morning. Oh, and bottles and cans go in the other bin. | 好，垃圾。星期二和星期五會來收。不要晚上就拿出去，浣熊會來翻，弄得一團亂。所以早上再拿出去就好。喔，還有瓶子和罐子要放另一個桶子。 | -
+N So, the trash. The last guy put his out at night, and we had raccoons all over the place. So now it's mornings only, Tuesday and Friday. And please put the bottles and cans in the other bin, or they won't take them. | 再來是垃圾。上一個房客晚上就拿出去，結果到處都是浣熊。所以現在只能早上拿，星期二和星期五。瓶子和罐子請放另一個桶子，不然人家不收。 | -
+E Trash goes out Tuesday and Friday mornings. Bottles and cans go in the other bin. | 垃圾是星期二和星期五早上。瓶子和罐子放另一個桶子。
+W morning 你聽懂了：垃圾要早上拿出去。說一遍跟她確認
+W bottle 你聽懂了：瓶子和罐子要分開。說一遍跟她確認
+W again 你只聽懂是星期幾，後面太快了，跟她說
+A again | I got the part about the days, but I missed the rest. | 星期幾我聽懂了，後面就沒跟上。 | missed/the rest/lost me/again/go over
+A bottle | So basically, bottles and cans go in a separate bin. | 所以簡單說，瓶子和罐子要放另一個桶子。 | bottle/separate
+A morning | So basically, I take the trash out in the morning. | 所以簡單說，就是早上把垃圾拿出去。 | trash/morning/garbage/tuesday/friday
+R again | Sorry, I talk fast. Mornings only. And bottles and cans go in the other bin. | 抱歉，我講話很快。只能早上拿出去。還有，瓶子和罐子放另一個桶子。
+R bottle | Yep, that one right there. | 對，就是那邊那個。
+R morning | Exactly. Not at night, or the raccoons will find it. | 沒錯。晚上不行，不然浣熊會找上門。
+# quiet
+N Now, noise. The walls are super thin here, and the couple downstairs gets up at five for work. So after ten, just keep it down, okay? No loud music, no vacuuming, stuff like that. | 再來是聲音。這裡的牆超薄，樓下那對夫妻早上五點就起床上班。所以十點以後小聲一點，好嗎？不要放很大聲的音樂，也不要吸地板，那一類的。 | -
+N Oh, and nighttime. We had a guest who played the guitar at midnight, and I got four phone calls. Four! So now I tell everybody the same thing. After ten, please keep it quiet. | 喔，還有晚上。之前有個房客半夜彈吉他，害我接了四通電話。四通耶！所以現在我每個人都會講：十點以後請安靜。 | -
+E After ten at night, please be quiet. | 晚上十點以後，請安靜。
+W ten 你聽懂了：晚上十點以後要安靜。說一遍跟她確認
+W again 這一段你沒聽懂，請她再講一次
+A again | Could you go over the last part again? | 最後那段，可以再講一次嗎？ | again/go over/missed
+A ten | So basically, no noise after ten. | 所以簡單說，十點以後不要吵。 | noise/ten/quiet/keep it down
+R again | Sure. After ten at night, keep it down. That's all. | 沒問題。晚上十點以後小聲一點，就這樣。
+R ten | Perfect. The neighbors are gonna love you. | 太好了，鄰居一定會很喜歡你。
+# key
+N Okay, last thing. When you leave, you don't have to wait for me. I'm at work by seven. Just lock the door and drop the key in the mailbox. It's got your apartment number on it. | 好，最後一件。你要走的時候不用等我。我七點就在上班了。把門鎖好，鑰匙丟進信箱就好。上面有你的房號。 | -
+N And then the key. I used to come over and pick it up, but people leave at all kinds of hours, you know? So on your last day, just leave it in the mailbox. It's easier for everybody. | 再來是鑰匙。以前我會過來拿，可是大家走的時間都不一樣，你知道嘛。所以最後一天放在信箱裡就好，大家都方便。 | -
+E On your last day, put the key in the mailbox. | 最後一天，把鑰匙放進信箱。
+W post 你聽懂了：鑰匙放信箱就好。說一遍跟她確認
+W again 鑰匙那段你沒聽懂，請她再講一次
+A again | Could you go over the key part again? | 鑰匙那段，可以再講一次嗎？ | again/go over/missed
+A post | So basically, I just leave the key in the mailbox. | 所以簡單說，鑰匙放信箱就好。 | key/mailbox
+R again | Sure. Lock the door, put the key in the mailbox, and you're done. | 沒問題。鎖門，鑰匙放進信箱，就好了。
+R post | That's it. Super easy. | 就是這樣，超簡單。
+# guest
+C 規定差不多講完了。問她，朋友可不可以來你這裡住一晚。
+A guest | Is it okay if a friend stays over one night? | 朋友來住一晚，可以嗎？ | friend/stay
+I One night's fine. Just let me know the day before. | 一晚沒問題。前一天跟我說一聲就好。 | 可以，前一天要跟她說
+I Sorry, no overnight guests. But they can come hang out during the day. | 不好意思，不能過夜。不過白天可以來玩。 | 不能過夜，白天來玩可以
+I Sure, but there's only one bed. I can bring you an extra blanket. | 可以啊，不過只有一張床。我可以多拿一條毯子給你。 | 可以，她會多拿一條毯子來
+Q 朋友可以來住嗎？
+# message
+C 怕以後還有問題。問她可不可以傳訊息。
+A text | Can I text you if I have any questions? | 有問題的話，可以傳訊息給你嗎？ | text/questions/message
+R text | Of course. I always have my phone on me. | 當然，我手機都帶在身上。
+# wash !
+N Oh, did I tell you where the washer is? | 喔，我有跟你說洗衣機在哪嗎？ | -
+N Wait, did I tell you about the laundry room? | 等等，洗衣間的事我講過了嗎？ | -
+E Do you know where the washer is? | 你知道洗衣機在哪嗎？
+A no | No, not yet. Where is it? | 還沒，在哪裡？ | not yet/where/^no
+R no | It's down in the basement. It only takes quarters, so save your change. | 在地下室。只能投二十五分錢的硬幣，零錢要留著喔。
+# leave ! >key <guest
+N Okay, I think you're all set. I gotta run. | 好，你應該都沒問題了。我得走了。 | -
+N Well, that's about it. I'll let you unpack. | 嗯，差不多就這些。你去整理行李吧。 | -
+E I'm gonna go now, okay? | 我要走囉，好嗎？
+W stop 你還有事情想問，叫住她
+W trash 你怕把垃圾那段記錯，請她再講一次
+A trash | Sorry, could you go over the trash part again? | 不好意思，垃圾那段可以再講一次嗎？ | trash/garbage/again/go over
+A stop | Sorry, can I ask you one more thing? | 不好意思，可以再問你一件事嗎？ | one more/ask/wait/question
+R trash | Tuesday and Friday mornings. It's on that sheet by the door, too. | 星期二和星期五早上。門邊那張紙上也有寫。
+R stop | Sure, go ahead. | 好啊，你說。
+Z All right, enjoy your stay. And sorry for talking so much! | 好啦，祝你住得愉快。抱歉，講了這麼多！
+
+[地雷]
+! Could you go over the trash part again? | 只說 Can you say that again?，對方很可能把一整段從頭再講一次。先說是哪個部分，對方講那段就好。
+! So basically, no noise after ten. | So basically 是「所以簡單說就是」，用來抓重點、跟對方確認。每一句都用它開頭，會很囉嗦。
+
+[字]
+basically=簡單說
+morning=早上; leave=放、留下; key=房卡、鑰匙; cancel=取消; tomorrow=明天; fifty=五十; dollars=美元; total=總共、全部; noise=吵鬧聲; wait=等; got=聽懂了、拿到了; part=那段、部分; missed=沒聽到、沒跟上; rest=剩下的部分; train=電車、火車; last=最後的; thing=事情; breakfast=早餐; lost=（you lost me＝我跟不上了）; time=時間; place=地點; insurance=保險; prices=價錢; shower=洗澡、淋浴; long=長; story=事情; short=短; keep=保持; night=晚上; far=（so far＝到目前為止）; main=最重要的; lose=弄丟; door=門; exactly=沒錯、完全是; pretty=（pretty much＝差不多）; much=（pretty much＝差不多）; lot=（a lot＝很多）; bottles=瓶子; forget=忘記; later=晚一點; text=傳訊息; anytime=隨時; goes=（goes out＝拿出去丟）; tuesday=星期二; friday=星期五; day=天; questions=問題; pick=（pick it up＝來收）; put=放; huge=超大; mess=一團亂; other=另一個; guy=（那個）人; only=只能、只有; talk=講話; fast=快; find=找; days=天; super=超級; thin=薄; downstairs=樓下; gets=（gets up＝起床）; work=上班; loud=大聲的; music=音樂; stuff=東西; guitar=吉他; midnight=半夜十二點; phone=電話、手機; calls=電話; everybody=大家; same=一樣的; quiet=安靜; perfect=太好了; love=很喜歡; lock=鎖; drop=丟進、放進; apartment=公寓; number=號碼; used=（used to＝以前都…）; people=大家; hours=時間、鐘點; easier=比較方便; done=好了、完成; easy=簡單; fine=可以; let=讓; overnight=過夜的; guests=客人; hang=（hang out＝玩、待著）; during=（during the day＝白天）; bed=床; bring=帶; extra=多的; blanket=毯子; friend=朋友; course=（of course＝當然）; always=一直; laundry=洗衣服; room=房間; takes=收、吃（硬幣）; save=留著; change=零錢; yet=還（沒）; set=（all set＝都沒問題了）; run=（gotta run＝得走了）; ahead=（go ahead＝你請說）; ask=問; enjoy=享受; stay=住; talking=講話
+trash=垃圾; mornings=早上; mailbox=信箱; the rest=剩下的; get off=下車; deposit=押金; get it back=拿回來; lost me=（you lost me＝我跟不上了）; directions=怎麼走; rules=規定; check-out=退房; long story short=總之、長話短說; keep it down=小聲一點; main thing=最重要的事; sheet=（一張）紙; not exactly=不完全是; pretty much=差不多; cans=罐子; separate=分開、另外的; bin=（垃圾、回收）桶; goes out=拿出去（丟）; pick it up=來收、來拿; put it out=拿出去; raccoons=浣熊; huge mess=一大團亂; right there=就在那邊; walls=牆壁; couple=夫妻、情侶; gets up=起床; for work=為了上班; vacuuming=用吸塵器; stuff like that=那一類的; nighttime=晚上; guest=房客、客人; played=彈（樂器）; phone calls=（打來的）電話; neighbors=鄰居; apartment number=房號; used to=以前都…; come over=過來; kinds=種類; night's=晚上（是）; let me know=跟我說一聲; hang out=玩、待著; during the day=白天; stays over=過夜、留下來住; stays=（stays over＝過夜）; of course=當然; washer=洗衣機; laundry room=洗衣間; not yet=還沒; basement=地下室; quarters=二十五分錢硬幣; all set=都沒問題了; gotta run=得走了; unpack=整理行李; go ahead=你請說; enjoy your stay=祝你住得愉快; sorry=不好意思
+refunds=退錢; cheaper=比較便宜; online=網路上; hotel=飯店; date=日期

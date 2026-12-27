@@ -1,0 +1,122 @@
+@no 331
+@title 好笑、丟臉的事
+@sign Party Night
+@goal 把自己丟臉的事講得好笑：以為是誰、做了什麼、後來怎麼收場，也接得住別人的糗事
+@npc 聚會的人，朋友的朋友，三十歲左右男生，今天第一次見面，愛帶氣氛
+@voice us-m2
+@scene 朋友的聚會，大家輪流講自己丟臉的事，你要講的是在餐廳認錯人，兩張椅子上有一模一樣的外套和帽子
+@persona 你是朋友的朋友，三十一歲，今天聚會第一次見到對方，愛帶氣氛，講話輕鬆、很有活力。大家輪流講自己最丟臉的事，現在輪到對方。你會一直追問細節，聽到好笑的地方會大笑，但不會取笑對方。最後對方問你的時候，也講一件自己的糗事。對方聽不懂就換短一點的講法。
+
+[骨架]
+= I thought 〇〇, but it turned out 〇〇. | 以為是這個，後來才發現搞錯 | I thought + turned out
+S I thought <he worked there>, but it turned out <he was a customer>. | 我以為他是那裡的員工，結果他是客人。 | 他穿白襯衫站在貨架旁邊，你問他廁所在哪。 | ~T1961370
+S I thought <it was water>, but it turned out <to be vodka>. | 我以為是水，結果是伏特加。 | 桌上有一杯透明的，你一口乾掉，喉嚨整個燒起來。 | ~T3405219
+S I thought <it was sugar>, but it turned out <to be salt>. | 我以為是糖，結果是鹽。 | 你幫大家泡咖啡，每個人喝一口就停住了。 | ~T3405219
+S I thought <it was my car>, but it turned out <to be someone else's>. | 我以為是我的車，結果是別人的。 | 車門怎麼按都打不開，裡面還有一隻狗在看你。 | ~T3405219
+S I thought <it was Sunday>, but it turned out <it was Monday>. | 我以為是星期天，結果是星期一。 | 睡到十點，手機有七通主管的未接來電。 | ~T1961370
+S I thought <my mic was off>, but it turned out <it was on>. | 我以為麥克風關了，結果是開著的。 | 線上開會到一半，你跟貓講了五分鐘的話。 | ~T1961343
+= I was so embarrassed, 〇〇. | 講那時候有多丟臉，結果怎樣 | so embarrassed
+S I was so embarrassed, <I went straight home>. | 太丟臉了，我直接就回家了。 | 唱卡拉OK唱到一半破音，全場安靜。 | ~T6054033
+S I was so embarrassed, <my face turned red>. | 太丟臉了，我臉都紅了。 | 上台講話，褲子的拉鍊沒拉。 | ~T6054033
+S I was so embarrassed, <I couldn't say a word>. | 太丟臉了，我一個字都說不出來。 | 在電梯裡大聲講同事壞話，本人就站在後面。 | ~T6054033
+S I was so embarrassed, <I never went back there>. | 太丟臉了，我再也沒去過那裡。 | 吃完才發現沒帶錢包，還跟老闆借了電話。 | ~T6054033
+S I was so embarrassed, <I wanted to disappear>. | 太丟臉了，我好想當場消失。 | 傳錯群組，全公司都看到你在罵主管。 | ~T6054033
+S I was so embarrassed, <I wore a hat all week>. | 太丟臉了，我整個星期都戴著帽子。 | 自己剪瀏海，一刀下去剩兩公分。 | ~T6054033
+= Everyone 〇〇. | 講那時候大家的反應 | everyone/everybody
+S Everyone <started laughing>. | 大家都笑了出來。 | 穿新鞋去公司，價格標籤還黏在鞋底。 | ~T1655511
+S Everyone <turned and looked>. | 大家都轉過來看。 | 圖書館裡很安靜，你的手機突然放出音樂。 | ~T12166418
+S Everyone <saw me>. | 大家都看到我了。 | 在路口對著玻璃跳舞，裡面坐滿了人。 | ~T4401087
+S Everyone <clapped>. | 大家都鼓掌。 | 跌倒之後，你假裝沒事站起來，還鞠了一個躬。 | ~T2111871
+S Everyone <asked if I was okay>. | 大家都問我有沒有事。 | 在車站樓梯上滑了一跤，東西滾得到處都是。 | ~T1655511
+S Everyone <started filming me>. | 大家都開始拍我。 | 喝了兩杯，站到椅子上唱歌。 | ~T4401087
+
+[聽]
+L All right, you're up. | 好，換你了。 | you're up | -
+L Did he get mad? | 他有生氣嗎？ | get mad | -
+L How did you mix them up? | 你怎麼會把他們搞混？ | mix them up | -
+L I can't stop laughing. | 我笑到停不下來。 | stop laughing | -
+L Oh man, that's awkward. | 哎唷，好尷尬。 | awkward | -
+L He could've said something. | 他也可以出個聲啊。 | said something | -
+L I would've run, too. | 換成我也會跑掉。 | would've run | -
+
+[講清楚]
+O 朋友辦聚會，大家輪流講自己丟臉的事，輪到你了。上星期你在餐廳看到朋友的背影，外套和帽子都對，就拍他肩膀、大聲叫他。他一回頭，是不認識的人。你趕快道歉跑掉，結果朋友就坐在隔壁桌，全部看到了。
+N All right, you're up. What's your most embarrassing story? | 好，換你了。你最丟臉的事是什麼？ | -
+P I thought I saw my friend at a restaurant. | 我在餐廳，以為看到了我朋友。 | 在餐廳以為看到朋友 | restaurant/saw my friend | -
+? Where did this happen? | 這是在哪裡發生的？
+P I tapped him on the shoulder and yelled his name. | 我拍他肩膀，還大聲叫他的名字。 | 拍肩膀、大聲叫名字 | shoulder/yelled/tapped | ~T297836
+? So what did you do? | 那你做了什麼？
+P But it turned out to be a total stranger. | 可是結果是完全不認識的人。 | 結果是不認識的人 | stranger | ~T3405219
+? Was your friend surprised? | 你朋友有嚇一跳嗎？
+P I was so embarrassed, I just said sorry and ran. | 太丟臉了，我說聲對不起就跑了。 | 太丟臉，道歉跑掉 | sorry/ran/embarrassed | ~T6054033
+? Oh no. Then what did you do? | 天啊，那你怎麼辦？
+P And my friend was at the next table. He saw everything. | 而且我朋友就在隔壁桌，全都看到了。 | 朋友就在隔壁桌，全看到了 | next table/saw everything/saw it all | ~T6915562
+? So where was your actual friend? | 那你真正的朋友在哪裡？
+Z That's amazing. Okay, that's the best one tonight. | 太精彩了。好，這是今晚最讚的一個。
+
+[上場]
+O 朋友辦的聚會，大家輪流講自己丟臉的事，輪到你了。上星期你在餐廳認錯人：那個人的外套和帽子，跟你朋友的一模一樣，你拍他肩膀，他嚇到打翻了水。你道歉跑掉，朋友其實就坐在隔壁桌。
+# what
+N All right, you're up. What's your most embarrassing story? | 好，換你了。你最丟臉的事是什麼？ | -
+N Your turn! Tell us something embarrassing. | 輪到你了！講一件丟臉的事來聽聽。 | -
+E Do you have an embarrassing story? | 你有丟臉的事可以講嗎？
+W who 以為是朋友，結果是不認識的人
+A who | I thought I saw my friend, but it turned out to be a stranger. | 我以為看到我朋友，結果是不認識的人。 | stranger/my friend/i thought
+R who | Oh no. That's so awkward. | 天啊，那超尷尬的。
+# did s
+N So what did you do? Did you say hi? | 那你做了什麼？跟他打招呼嗎？ | -
+N Wait, did you talk to him? | 等一下，你有跟他講話嗎？ | -
+E Then what did you do? | 然後你做了什麼？
+W tap 拍他肩膀，還大聲叫朋友的名字
+A tap | I tapped him on the shoulder and yelled my friend's name. | 我拍他肩膀，還大聲叫我朋友的名字。 | shoulder/yelled/tapped/shouted
+R tap | You tapped him and yelled? That poor guy. | 又拍又大叫喔？那個人好可憐。
+# then s
+N So he turned around, and then what? | 所以他就回頭了，然後呢？ | -
+N So what did you say to him? | 那你跟他說了什麼？ | -
+E What did you do next? | 你接下來做了什麼？
+W ran 太丟臉了，說聲對不起就跑了
+A ran | I was so embarrassed, I just said sorry and ran. | 太丟臉了，我說聲對不起就跑了。 | sorry/i ran/and ran/ran away
+R ran | Ha! I would've run, too. | 哈！換成我也會跑掉。
+# friend s
+N So where was your actual friend? | 那你真正的朋友在哪裡？ | -
+N Hold on. Was your friend even there? | 等一下，你朋友到底有沒有在那裡？ | -
+E Where was your friend? | 你朋友在哪裡？
+W saw 結果他就在隔壁桌，全都看到了
+A saw | It turned out he was at the next table. He saw everything. | 結果他就在隔壁桌，全都看到了。 | next table/saw everything/saw it all/saw me
+R saw | What? He could've said something! | 什麼？他也可以出個聲啊！
+# you
+C 換你問對方：最丟臉的事是什麼？
+A you | What's your most embarrassing story? | 你最丟臉的事是什麼？ | embarrassing/what about you/how about you/your story/your turn
+I I called my teacher "Mom" in class. Everyone laughed. | 我在課堂上叫老師「媽媽」，大家都笑了。 | 把老師叫成媽媽
+I I wore two different shoes to work. Everyone noticed. | 我穿了兩隻不一樣的鞋去上班，大家都發現了。 | 穿兩隻不一樣的鞋去上班
+I I waved at a stranger. I thought he was my friend. | 我跟陌生人揮手，我以為他是我朋友。 | 跟陌生人揮手
+Q 對方丟臉的事是什麼？
+# why ! >what <you
+N But how did you mix them up? | 可是，你怎麼會把他們搞混？ | -
+E Did they look the same? | 他們看起來一樣嗎？
+W same 外套和帽子都一模一樣
+A same | They had the same jacket and the same hat. | 他們的外套和帽子都一模一樣。 | same/jacket/coat/hat
+R same | Okay, then anyone would mix them up. | 好吧，那誰都會搞混。
+# mad ! >did <you
+N Did he get mad? | 他有生氣嗎？ | -
+E Was he angry with you? | 他有對你生氣嗎？
+W water 沒有，可是他嚇到把水打翻了
+W laugh 沒有，大家都笑了，連他也是
+A water | No, but he spilled his water all over the table. | 沒有，可是他把水打翻，流得整桌都是。 | spilled/water
+A laugh | No, everyone laughed, even him. | 沒有，大家都笑了，連他也笑了。 | laughed/laughing/^no
+R water | He spilled his water, too? Yeah, I would've run. | 他還把水打翻喔？對，換成我也會跑。
+R laugh | Good. He sounds like a nice guy. | 那還好，他聽起來人不錯。
+Z Okay, I'm still laughing. Let me get you a drink. | 好，我還在笑。我去幫你拿杯飲料。
+Z You have to tell that one at the next party. They'll love it. | 下次聚會你一定要再講這個，大家一定愛聽。
+
+[地雷]
+! I was so embarrassed. | embarrassed 是「我覺得丟臉」，embarrassing 是「這件事很丟臉」。說 I was embarrassing，會變成「我那時候的樣子讓人很尷尬」。
+! Everyone laughed. | Everyone laughed 是「大家都笑了」。加上 at，Everyone laughed at me，就是「大家都笑我」，聽起來比較受傷。
+
+[字]
+stranger=陌生人
+thought=以為; worked=上班（過去）; turned=轉、變成; customer=客人; water=水; sugar=糖; car=車子; else's=（別人）的; sunday=星期天; monday=星期一; mic=麥克風; went=去了; straight=直接; home=家; face=臉; red=紅色的; word=字; never=再也沒有; wanted=想要; hat=帽子; week=禮拜; everyone=大家; started=開始了; looked=看; saw=看到了; asked=問; took=（took a video＝拍影片）; video=影片; mad=生氣; stop=停下來; could've=可以（那樣做，但是沒做）; said=說了; would've=（would have）; run=跑; most=最; story=故事、事情; happen=發生; friend=朋友; surprised=嚇了一跳; real=真正的; amazing=超讚; best=最好的; tonight=今晚; behind=後面; restaurant=餐廳; tapped=輕拍; yelled=大聲叫; name=名字; around=（turned around＝轉過頭來）; ran=跑掉了; next=隔壁的、接下來; table=桌子; turn=轉; already=已經; feel=覺得; wait=等; talk=講話、聊; guy=男生; friend's=朋友的; ha=哈; hold=（hold on＝等一下）; even=到底、連; called=叫; teacher=老師; mom=媽媽; class=課; different=不一樣的; shoes=鞋子; work=工作; look=看起來; same=一樣的; jacket=外套; away=離開; sounds=聽起來; nice=人很好的; spilled=打翻; still=還; let=讓; drink=飲料; they'll=他們會; love=很喜歡
+vodka=伏特加; salt=鹽; embarrassed=覺得丟臉的; disappear=消失; wore=穿、戴（過去）; laughing=笑; clapped=鼓掌; mix=（mix them up＝把他們搞混）; awkward=尷尬; embarrassing=丟臉的（事）; shoulder=肩膀; poor=可憐的; laughed=笑了; waved=揮手; angry=生氣; turned out=結果是; turned red=變紅; mix them up=把他們搞混; from behind=從背後; on the shoulder=在肩膀上; next table=隔壁桌; you're up=換你了; your turn=輪到你了; hold on=等一下; get mad=生氣; run away=跑掉; off=關著; total=完全的
+man=天啊、老兄
+actual=真正的; noticed=發現了; party=聚會、派對
+filming=錄影、拍

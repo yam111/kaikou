@@ -1,0 +1,133 @@
+@no 322
+@title 民宿規矩
+@sign Guesthouse
+@goal 跟主人說你的作息：幾點回來、想用廚房、用完會洗、星期天很早走，再問要注意什麼
+@npc 民宿主人，四十幾歲女生，養了一隻貓，隨和又愛聊天，規矩也會講清楚
+@voice au-f
+@scene 鄉下的民宿，主人帶你看完房子，最後走到廚房，水槽旁邊放著剛洗好的杯子
+@persona 你是民宿的主人，四十八歲女生，養了一隻貓，隨和又愛聊天。你剛帶客人看完房子，現在在廚房說明規矩。你會問客人晚上幾點回來、早上要不要用廚房、星期天幾點走。你怕吵到別的客人，會輕鬆地提醒，客人先問過你就什麼都答應。
+
+[骨架]
+= Do you mind if I 〇〇? | 做之前先問一聲，對方介不介意 | mind if
+S Do you mind if I <sit here>? | 我可以坐這裡嗎？ | 民宿的餐桌只剩一個空位，旁邊有人。 | T2192242
+S Do you mind if I <open the window>? | 我可以開窗嗎？ | 客廳有點悶，別的客人也在。 | T274196
+S Do you mind if I <park here>? | 我可以停這裡嗎？ | 你開車剛到，不知道車要停哪裡。 | T2951753
+S Do you mind if I <turn on the TV>? | 我可以開電視嗎？ | 大家在客廳休息，你想看球賽。 | T2315154
+S Do you mind if I <use your computer>? | 我可以用你的電腦嗎？ | 你要印登機證，主人的電腦在客廳。 | T3573794
+S Do you mind if I <take a picture>? | 我可以拍照嗎？ | 院子裡的花開得很漂亮。 | T6533504
+S Do you mind if I <leave early>? | 我可以提早走嗎？ | 大家在朋友家吃飯，你明天要早起。 | T2951752
+= Before I 〇〇, I'll 〇〇. | 讓對方放心，說你在那之前會先做什麼 | before
+S Before I <go out>, I'll <lock the door>. | 出門以前，我會鎖門。 | 主人今天一整天都不在家。 | ~T11842201
+S Before I <go to bed>, I'll <turn off the heater>. | 睡覺以前，我會關暖爐。 | 主人怕客人開著暖爐睡著。 | ~T11842201
+S Before I <leave>, I'll <take out the trash>. | 走以前，我會把垃圾拿出去。 | 退房那天，你想讓主人輕鬆一點。 | ~T7819879
+S Before I <come back>, I'll <text you>. | 回來以前，我會傳訊息給你。 | 主人說她都等客人回來才睡。 | ~T7819879
+S Before I <cook>, I'll <check with you>. | 煮東西以前，我會先問你一聲。 | 主人說她傍晚也要用廚房。 | ~T7819879
+S Before I <come in>, I'll <take off my shoes>. | 進門以前，我會脫鞋。 | 外面下雨，你的鞋子都是泥巴。 | ~T7819879
+= Can I just help myself to 〇〇? | 問吃的喝的、小東西，可不可以自己拿 | help myself
+S Can I just help myself to <the coffee>? | 咖啡我可以自己倒嗎？ | 早上走到廚房，壺裡有剛煮好的。 | ~T54450
+S Can I just help myself to <some fruit>? | 水果我可以自己拿嗎？ | 桌上放了一大籃蘋果和香蕉。 | ~T23933
+S Can I just help myself to <the towels>? | 毛巾我可以自己拿嗎？ | 浴室的架子上放了一大疊。 | ~T54450
+S Can I just help myself to <a drink>? | 飲料我可以自己拿嗎？ | 冰箱裡有好幾瓶汽水。 | ~T27107
+S Can I just help myself to <breakfast>? | 早餐我可以自己拿嗎？ | 桌上擺好了麵包和果醬，沒有人在。 | ~T2644122
+S Can I just help myself to <the snacks>? | 點心我可以自己拿嗎？ | 客廳的桌上放了一大盤餅乾。 | ~T63002
+
+[聽]
+L I'll leave the front door unlocked for you. | 大門我不會鎖，你可以直接進來。 | front door unlocked | -
+L Please shower before midnight. | 請在晚上十二點以前洗澡。 | before midnight | -
+L The yellow bin is for plastic and cans. | 黃色的桶子放塑膠和鐵鋁罐。 | yellow bin | -
+L Please take your shoes off inside. | 進屋裡請脫鞋。 | shoes off | ~T3635958
+L The cat might sneak into your room. | 貓可能會偷跑進你的房間。 | sneak into | -
+L You can leave the key in the mailbox. | 鑰匙可以放在信箱裡。 | in the mailbox | T13487923
+L Just give me a shout if you need anything. | 需要什麼，叫我一聲就好。 | give me a shout | -
+
+[講清楚]
+O 主人帶你看完房子，想知道你這幾天的安排。你晚上十一點左右才回來，會很小聲，不吵醒別人。你早上想用廚房，出門以前會全部收拾乾淨。星期天早上六點就要走，你想知道鑰匙放哪裡好。把這些講給她聽。
+N So, that's the whole house. Any questions? | 整間房子就是這樣了，有什麼想問的嗎？ | -
+P Do you mind if I come back around eleven? | 我十一點左右回來，可以嗎？ | 晚上十一點左右才回來，可以嗎 | eleven/11 | ~T2951752
+? Will you be out late? | 你會很晚回來嗎？
+P I'll be quiet, so I won't wake anyone up. | 我會很小聲，不會吵醒別人。 | 會很小聲，不吵醒別人 | quiet/wake | ~T2549714
+? What if the other guests are asleep? | 別的客人在睡的話呢？
+P Do you mind if I use the kitchen in the morning? | 我早上用一下廚房，可以嗎？ | 早上想用廚房 | kitchen | ~T6259565
+? What about breakfast? | 那早餐呢？
+P Before I go out, I'll clean everything up. | 出門以前，我會全部收拾乾淨。 | 出門以前，會收拾乾淨 | clean/wash | ~T11842201
+? What about the dishes? | 那碗盤呢？
+P I'm leaving at six on Sunday morning. Where should I put the key? | 我星期天早上六點走，鑰匙要放哪裡？ | 星期天早上六點走，鑰匙放哪裡 | key/sunday | -
+? When are you leaving? | 你什麼時候走？
+Z No worries. Just leave the key in the mailbox. | 沒問題，鑰匙放在信箱裡就好。
+
+[上場]
+O 你剛到民宿，主人帶你看完房子。你晚上十一點左右才回來。你早上想用廚房，出門以前會全部收拾乾淨。星期天早上六點就要走，你想知道鑰匙放哪裡好。
+# back
+N By the way, I lock the front door at ten. | 對了，我十點會鎖大門。 | -
+N Are you going to be out late tonight? | 你今天晚上會很晚回來嗎？ | -
+E Will you be back after ten? | 你會十點以後才回來嗎？
+W eleven 晚上十一點左右回來，問可不可以
+A eleven | Do you mind if I come back around eleven? | 我十一點左右回來，可以嗎？ | eleven/11
+R eleven | Not at all. I'll leave the front door unlocked. | 不介意啊，大門我不會鎖。
+# kitchen s
+N What are you doing for breakfast? | 你早餐要怎麼辦？ | -
+N Are you going to cook in the morning? | 你早上會煮東西嗎？ | -
+E Do you need the kitchen? | 你要用廚房嗎？
+W seven 早上想用廚房，問可不可以
+A seven | Do you mind if I use the kitchen in the morning? | 我早上用一下廚房，可以嗎？ | kitchen
+R seven | No, go ahead. Use any pan you like. | 不介意，用吧，鍋子隨你用。
+# dish s
+N And what about the dishes? | 那碗盤呢？ | -
+N Could you clean up after you cook? | 煮完可以麻煩你收拾一下嗎？ | -
+E Can you wash the dishes? | 可以麻煩你洗碗嗎？
+W wash 出門以前會全部收拾乾淨
+A wash | Before I go out, I'll clean everything up. | 出門以前，我會全部收拾乾淨。 | clean/wash
+R wash | Oh, you're a star. Thank you. | 哎呀，你真好，謝謝。
+# coffee
+C 架子上有一壺咖啡，聞起來好香。問她可不可以自己倒。
+A coffee | Can I just help myself to the coffee? | 咖啡我可以自己倒嗎？ | coffee
+I Sure. There's milk in the fridge, too. | 可以，冰箱裡還有牛奶。 | 可以，冰箱有牛奶
+I Of course. It's two dollars a cup. | 當然可以，一杯兩塊錢。 | 可以，一杯兩塊錢
+I That one's cold. I'll make you a fresh one. | 那壺已經冷了，我幫你煮新的。 | 那壺冷了，她煮新的
+Q 可以喝咖啡嗎？
+# out s
+N And what time are you leaving on Sunday? | 那你星期天幾點走？ | -
+N Are you leaving early on Sunday? | 你星期天很早就要走嗎？ | -
+E When do you leave? | 你什麼時候走？
+W six 星期天早上六點走，問鑰匙放哪裡
+A six | I'm leaving at six on Sunday morning. Where should I put the key? | 我星期天早上六點走，鑰匙要放哪裡？ | key/sunday/six
+R six | Wow, that's early. Just leave it in the mailbox. | 哇，好早，放在信箱裡就好。
+# rules
+C 你不想給她添麻煩。問她還有什麼要注意的。
+A rules | Is there anything else I should know? | 還有什麼我該知道的嗎？ | anything/else/rules/know
+I Please shower before midnight. The pipes are noisy. | 請在晚上十二點以前洗澡，水管很吵。 | 晚上十二點以前洗澡
+I Plastic and cans go in the yellow bin. | 塑膠和鐵鋁罐要丟黃色的桶子。 | 垃圾要分類
+I Please take your shoes off inside. | 進屋裡請脫鞋。 | 屋裡要脫鞋
+Q 要注意什麼？
+# cat ! >back <rules
+N The cat might sneak into your room. Is that okay? | 貓可能會偷跑進你的房間，沒關係嗎？ | -
+E Are you okay with cats? | 有貓，你可以嗎？
+W like 沒關係，很喜歡貓
+W scared 不好意思，會怕貓
+A scared | Sorry, I'm a bit scared of cats. | 不好意思，我有點怕貓。 | scared/afraid/sorry/allergic
+A like | That's fine. I love cats. | 沒關係，我很喜歡貓。 | love/like/fine/okay
+R scared | No worries. Just keep your door shut. | 沒關係，把你的房門關好就好。
+R like | Oh, good. He loves people. | 喔，太好了，牠很愛人。
+# asleep ! >back <rules
+N Just so you know, the guest next door is asleep. | 跟你說一聲，隔壁的客人在睡覺。 | -
+E Someone's sleeping. Could you be quiet, please? | 有人在睡覺，可以小聲一點嗎？
+W quiet 好，會小聲一點
+W shower 問現在可不可以淋浴
+A shower | Do you mind if I take a shower now? | 我現在可以淋浴嗎？ | shower
+A quiet | Okay, I'll be quiet. | 好，我會小聲一點。 | quiet/okay/^sure
+R shower | Not at all. It's on the other side. | 不介意啊，浴室在另外一邊。
+R quiet | Thanks. That's really kind. | 謝謝，你真好。
+Z Right, make yourself at home. | 好啦，就當自己家喔。
+
+[地雷]
+! Do you mind if I use the kitchen in the morning? | 這句是問「你介意嗎」，所以對方回 No, go ahead. 或 Not at all. 是「可以」。聽到 No 不要以為不行。
+! Before I go out, I'll clean everything up. | 還沒發生的事，before 後面也不加 will。will 放在後半句就好：I'll clean everything up。
+
+[字]
+guesthouse=民宿
+mind=介意; sit=坐; open=打開、開著; window=窗戶; park=停車; turn=（turn on＝打開、turn off＝關掉）; tv=電視; use=用; picture=照片（take a picture＝拍照）; leave=離開、放; early=早; lock=鎖; door=門; bed=床; heater=暖爐; trash=垃圾; text=傳訊息給; cook=煮菜; check=（check with you＝先問你一聲）; shoes=鞋子; help=（help myself to＝自己拿）; myself=自己（help myself to＝自己拿）; coffee=咖啡; fruit=水果; towels=毛巾; drink=飲料; breakfast=早餐; front=前面（front door＝大門）; shower=淋浴; midnight=半夜十二點; yellow=黃色的; bin=桶子; plastic=塑膠; cans=鐵罐; inside=裡面; cat=貓; into=進、到…裡; room=房間; key=鑰匙; mailbox=信箱; give=給; whole=整個; house=房子、家; questions=問題; time=時間; night=晚上; other=別的; guests=客人; asleep=睡著了; dishes=盤子; leaving=要走; worries=擔心（no worries＝沒關係）; yourself=你自己; home=家; around=大約、左右; eleven=十一; quiet=安靜; wake=吵醒; kitchen=廚房; wash=洗; sunday=星期天; put=放; tonight=今晚; late=很晚; doing=做; morning=早上; ahead=（go ahead＝請便）; clean=（clean up＝收拾）; star=明星（you're a star＝你真好）; milk=牛奶; fridge=冰箱; course=（of course＝當然）; dollars=塊錢; cup=杯子; one's=（that one's＝那個是）; cold=冷; fresh=新煮的; wow=哇; noisy=很吵; else=其他; cats=貓; keep=讓…保持; loves=很愛; people=人; bit=一點點; scared=害怕; fine=可以; love=很喜歡; guest=房客、客人; next=（next door＝隔壁）; someone's=有人在; sleeping=睡覺; side=邊; kind=好心、親切
+shout=喊（give me a shout＝叫我一聲）; sneak=偷跑; pan=鍋子; pipes=水管; shut=關著
+computer=電腦; snacks=點心; unlocked=沒有鎖
+clean everything up=全部收拾乾淨
+way=（by the way＝對了、順便說一下）
+by the way=對了、順便說一下

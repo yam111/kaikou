@@ -1,0 +1,132 @@
+@no 306
+@title 介紹朋友認識
+@sign House Party
+@goal 把兩個朋友介紹給對方：說清楚她是誰、你們怎麼認識、兩個人有什麼共同點
+@npc 朋友，登山社認識的，三十幾歲男生，熱情大方，每個週末都去爬山
+@voice ie-m
+@scene 朋友家的小派對，桌上放著飲料，你帶了大學的朋友一起來，另一個愛爬山的朋友走過來
+@persona 你是三十四歲的上班族，每個週末都去爬山，跟這位台灣朋友認識一年了。今天在朋友家的派對，他帶了一位大學的朋友來，她上個月剛搬到這裡，英文還在練、有點害羞，所以由他幫忙介紹。你很熱情，愛開玩笑，聽到共同點會很興奮。一次只問一件事。
+
+[骨架]
+= This is my 〇〇. She 〇〇. | 介紹人：先說跟你是什麼關係，再說一件他的事 | this is my
+S This is my <friend from college>. <She's a designer>. | 這是我大學的朋友。她是設計師。 | 派對上，同事問你旁邊的人是誰，她手上還拿著一捲圖。 | ~T4422387
+S This is my <coworker>. <He sits next to me>. | 這是我同事。他坐我隔壁。 | 在超市遇到朋友，你剛好跟公司的人一起去買午餐。 | ~T4422387
+S This is my <sister>. <She's visiting from Taiwan>. | 這是我妹妹。她從台灣來玩。 | 你帶家人去常去的餐廳，老闆過來打招呼。 | ~T4422387
+S This is my <neighbor>. <He has three cats>. | 這是我鄰居。他養了三隻貓。 | 你辦了小聚會，朋友剛好很想養寵物，你帶一個人過去。 | ~T4422387
+S This is my <roommate>. <She makes great coffee>. | 這是我室友。她很會泡咖啡。 | 朋友第一次來你家，廚房裡走出一個人。 | ~T4422387
+S This is my <old boss>. <He taught me everything>. | 這是我以前的老闆。什麼都是他教我的。 | 你在展覽會上遇到以前公司的人，旁邊站著現在的同事。 | ~T4422387
+S This is my <brother>. <He's here for the summer>. | 這是我弟弟。他來這裡過暑假。 | 他來找你玩兩個月，你帶他一起參加朋友的烤肉。 | ~T4422387
+= You both 〇〇, so 〇〇. | 說出共同點，讓他們覺得可以聊 | you both
+S You both <love hiking>, so <you'll get along>. | 你們兩個都喜歡爬山，一定合得來。 | 你的兩個朋友第一次見面，桌子底下各有一雙登山鞋。 | -
+S You both <have dogs>, so <you should meet up>. | 你們兩個都有養狗，應該約出來。 | 公園裡，兩個朋友剛好都帶著毛小孩出來散步。 | -
+S You both <speak Japanese>, so <you can practice>. | 你們兩個都會講日文，可以互相練習。 | 兩個朋友都怕生疏了，一直說找不到人講。 | -
+S You both <live downtown>, so <you can share a cab>. | 你們兩個都住市區，可以一起搭計程車。 | 聚會結束很晚了，兩個人都在問怎麼回去。 | -
+S You both <work in music>, so <you should talk>. | 你們兩個都在做音樂，應該聊一聊。 | 一個在寫歌，一個在幫人錄音，剛好都來了你的生日會。 | -
+S You both <hate spicy food>, so <let's get sushi>. | 你們兩個都討厭吃辣，那我們去吃壽司吧。 | 三個人在街上想晚餐，旁邊是一家麻辣鍋。 | -
+= We met 〇〇. | 說你們是在哪裡、怎麼認識的 | we met/met at/met in
+S We met <in college>. | 我們是在大學認識的。 | 對方問你跟旁邊的朋友認識多久了，你們以前上同一堂課。 | T2648263
+S We met <at my old job>. | 我們是在我以前的公司認識的。 | 你帶一個老同事來聚餐，現在兩個人都換工作了。 | ~T11831317
+S We met <online>. | 我們是在網路上認識的。 | 你們常在同一個留言板聊天，後來才約出來見面。 | ~T11266168
+S We met <on a trip>. | 我們是旅行的時候認識的。 | 你們住同一間青年旅館，一起迷路過。 | ~T3821476
+S We met <at a wedding>. | 我們是在婚禮上認識的。 | 你們那天剛好被排在同一桌。 | ~T2980250
+S We met <through a friend>. | 我們是朋友介紹認識的。 | 你們本來不認識，是另一個人約大家一起吃飯。 | ~T4518851
+S We met <at a concert>. | 我們是在演唱會上認識的。 | 你們喜歡同一個歌手，排隊的時候聊起來的。 | ~T2980250
+
+[聽]
+L I've heard so much about you. | 我常常聽他說到你。 | heard so much | -
+L Have you two known each other long? | 你們兩個認識很久了嗎？ | known each other | -
+L Oh, no way! Me, too! | 喔，不會吧！我也是！ | Me, too | -
+L Wow, small world! | 哇，世界真小！ | small world | -
+L So where are you from originally? | 那你老家是哪裡？ | from originally | -
+L Hey, let me get your number. | 欸，給我你的電話吧。 | get your number | -
+L Okay, I'll let you two talk. | 好，那你們兩個慢慢聊。 | let you two talk | ~T909499
+
+[講清楚]
+O 在朋友家的派對上，你把帶來的朋友介紹給另一個朋友：她是你大學的朋友；是設計師；上個月剛搬來這裡；很愛爬山；最後跟他說，他們兩個都愛山，一定合得來。
+N Hey, you made it! And who's this? | 嘿，你來了！這位是？ | -
+P This is my friend from college. | 這是我大學的朋友。 | 大學的朋友 | friend/college | ~T4422387
+? So how do you know each other? | 那你們怎麼認識的？
+P She's a designer. | 她是設計師。 | 她是設計師 | designer/design | -
+? What does she do? | 她是做什麼的？
+P She just moved here last month. | 她上個月剛搬來這裡。 | 上個月剛搬來 | moved/last month | ~T10993871
+? Is she from around here? | 她是這附近的人嗎？
+P And she's really into hiking. | 而且她超愛爬山。 | 很愛爬山 | hiking/hike | -
+? What does she like to do for fun? | 她平常喜歡做什麼？
+P You both love the mountains, so you'll get along. | 你們兩個都愛山，一定合得來。 | 兩個人都愛山，會合得來 | both/get along/mountains | -
+? So you think we'd be friends? | 所以你覺得我們會變成朋友？
+Z Oh, for sure. Hi! It's so nice to meet you. | 喔，一定會。嗨，很高興認識你！
+
+[上場]
+O 朋友家的小派對，桌上放著飲料。你帶了大學的朋友小林來，她上個月剛搬到這裡，英文還在練，有點害羞，所以你幫她介紹。愛爬山的朋友拿著杯子走過來了。
+# intro
+N Hey, you made it! And who's this? | 嘿，你來了！這位是？ | -
+N Hi, you two! I don't think I've met your friend. | 嗨，你們兩個！我好像還沒見過你朋友。 | -
+E Who's your friend? | 你朋友是誰？
+W job 介紹她：你的朋友小林，是設計師
+W moved 介紹她：你的朋友小林，剛搬來這裡
+A job | This is my friend Lin. She's a designer. | 這是我朋友小林。她是設計師。 | designer/design
+A moved | This is my friend Lin. She just moved here. | 這是我朋友小林。她剛搬來這裡。 | moved/lin/friend
+R job | Hi, Lin! A designer, wow. Nice to meet you. | 嗨，小林！設計師耶，哇。很高興認識你。
+R moved | Hi, Lin! Welcome to the neighborhood! | 嗨，小林！歡迎搬來這裡！
+# how
+N So how do you two know each other? | 那你們兩個是怎麼認識的？ | -
+N You two seem close. How did you meet? | 你們感情看起來很好。怎麼認識的？ | -
+E Where did you meet? | 你們在哪裡認識的？
+W college 你們是在大學認識的
+W room 你們大學的時候是室友
+A room | We were roommates in college. | 我們大學的時候是室友。 | roommate/lived together
+A college | We met in college. | 我們是在大學認識的。 | college/school/university
+R room | Ha! So you know all her secrets. | 哈！那她的祕密你都知道囉。
+R college | College friends are the best. | 大學的朋友最棒了。
+# work s
+N So what does Lin do? | 那小林是做什麼的？ | -
+N What kind of work does Lin do? | 小林是做哪方面的工作？ | -
+E What's her job? | 她的工作是什麼？
+W design 她是設計師
+A design | She's a designer. | 她是設計師。 | designer/design
+R design | Oh, cool. I can't even draw a cat. | 喔，好酷。我連一隻貓都不會畫。
+# hobby
+N What does she like to do for fun? | 她平常喜歡做什麼？ | -
+N So what does Lin do on weekends? | 那小林週末都在做什麼？ | -
+E What are her hobbies? | 她的興趣是什麼？
+W hike 她超愛爬山
+W both 跟他說是爬山，他們兩個都愛，一定合得來
+A both | Hiking. You both love it, so you'll get along. | 爬山。你們兩個都愛，一定合得來。 | both/get along
+A hike | She's really into hiking. | 她超愛爬山。 | hiking/hike/mountains
+R both | Wait, she hikes, too? That's awesome! | 等等，她也爬山喔？太棒了！
+R hike | No way! I go almost every weekend. | 不會吧！我幾乎每個週末都去。
+# new s
+N So is Lin from around here? | 那小林是這附近的人嗎？ | -
+N Has she lived here long? | 她住這裡很久了嗎？ | -
+E Is she new here? | 她剛來這裡嗎？
+W moved 她上個月剛搬來
+A moved | She just moved here last month. | 她上個月剛搬來這裡。 | moved/last month
+R moved | Oh, nice. I'll show her around. | 喔，不錯。我帶她到處走走。
+# invite
+C 問他，下次要不要三個人一起去爬山。
+A hike | Do you want to go hiking with us sometime? | 找時間要不要跟我們一起去爬山？ | hiking/hike/with us/together
+I Yes! How about next Sunday? | 好啊！下禮拜天怎麼樣？ | 下禮拜天
+I I'd love to! Let's wait till fall, though. The leaves are amazing. | 我很想去！不過等秋天吧，葉子超漂亮。 | 等秋天，看葉子
+I I'm in! Let's meet at the station, Saturday at six. | 算我一份！星期六六點，在車站見。 | 星期六六點，在車站
+Q 他約什麼時候？
+# drinks ! >new <invite
+C 你想讓他們兩個自己聊一下。跟他說你去拿飲料。
+A drinks | I'm gonna go get some drinks. | 我去拿點飲料。 | drinks/something to drink/get some
+R drinks | Sure, take your time! | 好，慢慢來！
+# name !
+N Sorry, what was her name again? | 不好意思，她叫什麼名字來著？ | -
+N Oh no, I'm so bad with names. What's her name again? | 糟糕，我最不會記名字了。她叫什麼來著？ | -
+E What's her name? | 她叫什麼名字？
+W lin 她叫小林，再跟他說一次
+A lin | Her name's Lin. | 她叫小林。 | lin/lynn/lyn
+R lin | Lin. Got it. I won't forget this time! | 小林。記住了，這次不會忘！
+Z We should all swap numbers. I'm so glad you brought her! | 我們大家交換一下電話吧。你帶她來真是太好了！
+
+[地雷]
+! This is my friend Lin. | 介紹人的時候說 This is，第一句不要說 She is my friend Lin。之後要講她的事，再用 She。
+! We met in college. | 說「在哪裡認識的」用 met，是第一次見面、開始認識。know 是「已經認識」，所以不說 We knew in college。
+
+[字]
+get along=合得來
+friend=朋友; college=大學; designer=設計師; coworker=同事; next=下一個、（next to＝在…旁邊）; sister=妹妹; visiting=來玩、拜訪; taiwan=台灣; neighbor=鄰居; cats=貓; roommate=室友; makes=做、泡（咖啡）; coffee=咖啡; old=以前的; boss=老闆; taught=教; brother=弟弟; summer=夏天、暑假; both=兩個都; love=很喜歡; hiking=爬山; dogs=狗; meet=見面、認識; speak=講; japanese=日文; practice=練習; live=住; downtown=市區; share=一起用; cab=計程車; work=工作; music=音樂; talk=講話、聊; hate=討厭; spicy=辣; food=食物、吃的; sushi=壽司; met=認識、第一次見面; job=工作; online=網路上; trip=旅行; wedding=婚禮; through=透過; concert=演唱會; heard=聽說; much=很多; each=（each other＝彼此）; other=（each other＝彼此）; long=久; way=（no way＝不會吧）; wow=哇; small=小; originally=原本; let=讓; number=電話號碼; made=（you made it＝你來了）; around=（around here＝這附近）; fun=好玩; friends=朋友; nice=真好; moved=搬家; last=上一個; month=月; into=（really into＝超喜歡）; mountains=山; lin=小林（名字）; welcome=歡迎; close=要好; ha=哈; best=最棒的; kind=種類; cool=酷; even=連…都; draw=畫; cat=貓; weekends=週末; wait=等; awesome=太棒了; almost=幾乎; every=每一個; weekend=週末; lived=住; new=新來的; show=帶…看; sunday=星期天; till=到; fall=秋天; though=不過; leaves=葉子; amazing=超讚; station=車站; saturday=星期六; sometime=找個時間; time=時間、次; drinks=飲料; name=名字; bad=不擅長; names=名字; got=（got it＝記住了）; forget=忘記; name's=名字是; glad=很高興; brought=帶來
+next to=在…旁邊; old boss=以前的老闆; everything=所有的事; meet up=約出來見面; share a cab=一起搭計程車; you made it=你來了; each other=彼此; no way=不會吧; small world=世界真小; from originally=老家在; let me=讓我; around here=這附近; for fun=平常好玩; really into=超喜歡; last month=上個月; for sure=一定; kind of=哪種; almost every weekend=幾乎每個週末; show her around=帶她到處走走; till fall=到秋天; i'm in=算我一份; take your time=慢慢來; bad with names=不會記名字; got it=記住了; hobbies=興趣; sits=坐; known=認識; world=世界; neighborhood=這一帶、社區; seem=看起來; secrets=祕密; roommates=室友; hikes=去爬山; swap numbers=交換電話; swap=交換; numbers=電話號碼; get some drinks=拿點飲料; get your number=跟你要電話

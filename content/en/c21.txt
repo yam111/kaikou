@@ -1,0 +1,131 @@
+@no 321
+@title 請飯店安排驚喜
+@sign Hotel
+@goal 朋友生日，請飯店幫忙：蛋糕怎麼來、什麼時候放到房間、不要跟他說，再問能不能佈置房間
+@npc 櫃台人員，四十幾歲大叔，幽默又熱心，聽到有人過生日就跟著開心，做事很可靠
+@voice ie-m
+@scene 早上的飯店櫃台，朋友還在房間睡覺，你一個人先下樓，想請飯店幫忙準備明天的生日驚喜
+@persona 你是飯店櫃台的工作人員，四十五歲，幽默又熱心，聽到客人要幫朋友過生日，就跟著開心起來。做事可靠，會問清楚蛋糕怎麼來、什麼時候放到房間、幾點以前要好。你會幫忙保守祕密，也會老實說飯店做得到什麼、要不要錢。
+
+[骨架]
+= Could you have 〇〇 ready 〇〇? | 請對方在你說的時間以前，先準備好 | ready
+S Could you have <my bill> ready <by ten>? | 十點以前，可以先準備好帳單嗎？ | 你明天要趕飛機，想一下樓就付錢。 | ~T3779360
+S Could you have <breakfast> ready <by seven>? | 七點以前，可以先準備好早餐嗎？ | 你們明天要很早出門，跟民宿的人說。 | ~T266489
+S Could you have <my shirt> ready <by tomorrow>? | 我的襯衫，最晚明天可以洗好嗎？ | 你把襯衫送洗，明天晚上要穿。 | ~T266489
+S Could you have <our bags> ready <at noon>? | 中午可以先把我們的行李拿出來嗎？ | 行李寄在櫃台，你們中午要來拿。 | ~T3779360
+S Could you have <the car> ready <by Friday>? | 星期五以前，可以先準備好車子嗎？ | 你跟租車的人說哪一天要用。 | ~T6660959
+S Could you have <a table> ready <for six people>? | 可以先準備好六個人的桌子嗎？ | 你打給餐廳，說大家快到了。 | ~T3779360
+= Please don't 〇〇. It's a surprise. | 請對方先不要做什麼，說這是驚喜 | don't + surprise
+S Please don't <tell anyone>. It's a surprise. | 請不要跟別人說，這是驚喜。 | 你要跟女朋友求婚，只告訴一個同事。 | ~T1827550
+S Please don't <say anything>. It's a surprise. | 請什麼都不要說，這是驚喜。 | 朋友等一下就到，你先跟店員說好。 | ~T3280383
+S Please don't <open the box>. It's a surprise. | 請不要打開盒子，這是驚喜。 | 室友看到你桌上的禮物，很好奇。 | ~T1827550
+S Please don't <call the room>. It's a surprise. | 請不要打電話到房間，這是驚喜。 | 櫃台說花到了會通知你，朋友在房間裡。 | ~T1827550
+S Please don't <show her the ring>. It's a surprise. | 請不要給她看戒指，這是驚喜。 | 你帶女朋友逛到訂戒指的那家店。 | ~T1827550
+S Please don't <post the photos yet>. It's a surprise. | 照片請先不要放到網路上，這是驚喜。 | 大家在幫同事佈置，有人在拍照。 | ~T1827550
+= When 〇〇, could you 〇〇? | 先說什麼時候，再請對方幫忙做一件事 | when + could/can
+S When <we check out>, could you <call us a taxi>? | 我們退房的時候，可以幫忙叫計程車嗎？ | 明天早上要去機場，行李很多。 | ~T11949077
+S When <she gets here>, could you <call me>? | 她到的時候，可以打給我嗎？ | 朋友等一下才到，你想先上樓休息。 | ~T11949077
+S When <it's ready>, could you <let me know>? | 好了的時候，可以跟我說一聲嗎？ | 房間還沒整理好，你在大廳等。 | ~T11949077
+S When <he comes back>, could you <give him this>? | 他回來的時候，可以把這個給他嗎？ | 朋友出門忘了拿外套，你也要走了。 | ~T11949077
+S When <the cake comes out>, could you <turn off the lights>? | 蛋糕出來的時候，可以關燈嗎？ | 你在餐廳，想讓朋友嚇一跳。 | ~T11949077
+S When <you have time>, could you <help me with this>? | 您有空的時候，可以幫我看一下這個嗎？ | 店員在幫別人，你在旁邊等。 | ~T8225003
+
+[聽]
+L What time would you like it? | 您想要幾點準備好？ | what time | -
+L We can keep it in the fridge. | 我們可以放在冰箱。 | in the fridge | -
+L You can't light candles in the room. | 房間裡不能點蠟燭。 | can't light candles | -
+L We can add a card for free. | 我們可以免費附一張卡片。 | a card for free | -
+L Flowers are twenty euros. | 花是二十歐元。 | twenty euros | -
+L Does your friend have any allergies? | 您的朋友對什麼過敏嗎？ | allergies | -
+L My lips are sealed. | 我不會說出去的。 | lips are sealed | T239710
+
+[講清楚]
+O 明天是你朋友的生日，你想給他一個驚喜。下午你會拿蛋糕過來。你們出去吃晚餐的時候，想請飯店把蛋糕放到房間，八點以前全部準備好。還有，請他們不要跟你朋友說。把這些講給櫃台聽。
+N Good morning. How can I help you? | 早安，有什麼需要幫忙的嗎？ | -
+P Tomorrow is my friend's birthday. | 明天是我朋友的生日。 | 明天是朋友的生日 | birthday | ~T11828456
+? Is it a special day? | 是什麼特別的日子嗎？
+P I'll bring a cake in the afternoon. | 下午我會拿蛋糕來。 | 下午拿蛋糕來 | bring/afternoon | -
+? Will there be a cake? | 會有蛋糕嗎？
+P When we go out for dinner, could you put it in our room? | 我們出去吃晚餐的時候，可以放到我們房間嗎？ | 去吃晚餐的時候，放到房間 | dinner/our room/go out | ~T11949077
+? When should we bring it up? | 我們什麼時候拿上去呢？
+P Could you have everything ready by eight? | 八點以前，可以全部準備好嗎？ | 八點以前全部準備好 | eight/8/everything | ~T266489
+? What time should it be ready? | 幾點要準備好呢？
+P Please don't tell him. It's a surprise. | 請不要跟他說，這是驚喜。 | 不要跟他說，這是驚喜 | tell him/surprise/secret | ~T3774437
+? Does your friend know about this? | 您的朋友知道這件事嗎？
+Z Ah, lovely. Just leave it with us. | 哇，真好，交給我們就好。
+
+[上場]
+O 明天是你朋友的生日，你想給他一個驚喜。下午你會拿蛋糕過來。你們出去吃晚餐的時候，想請櫃台把蛋糕放到房間，八點以前全部準備好。還有，請他們不要跟你朋友說。
+# what
+N Good morning. How can I help you? | 早安，有什麼需要幫忙的嗎？ | -
+N Morning! What can I do for you? | 早安！有什麼可以幫您的？ | -
+E What do you need? | 您需要什麼呢？
+W bday 明天是朋友的生日
+A bday | Tomorrow is my friend's birthday. | 明天是我朋友的生日。 | birthday
+R bday | Ah, lovely! Let's make it special. | 哇，真好！我們來弄得特別一點。
+# cake s
+N And will there be a cake? | 那會有蛋糕嗎？ | -
+N Do you have a cake already? | 您已經有蛋糕了嗎？ | -
+E Is there a cake? | 有蛋糕嗎？
+W bring 下午你會拿蛋糕來
+A bring | I'll bring a cake in the afternoon. | 下午我會拿蛋糕來。 | bring/afternoon
+R bring | Great. We'll keep it in the fridge. | 太好了，我們會先放在冰箱。
+# room s
+N And when should we bring it up? | 那我們什麼時候拿上去呢？ | -
+N When would you like it in the room? | 您想要什麼時候放到房間呢？ | -
+E When do we put it in the room? | 什麼時候放到房間？
+W dinner 你們去吃晚餐的時候，放到房間
+A dinner | When we go out for dinner, could you put it in our room? | 我們出去吃晚餐的時候，可以放到我們房間嗎？ | dinner/our room/go out
+R dinner | While you're at dinner. Got it. | 你們吃晚餐的時候，知道了。
+# time s
+N What time should it be ready? | 幾點要準備好呢？ | -
+N And what time will you be back? | 那你們幾點會回來呢？ | -
+E By what time? | 幾點以前呢？
+W eight 八點以前全部準備好
+A eight | Could you have everything ready by eight? | 八點以前，可以全部準備好嗎？ | eight/8/everything
+R eight | By eight. No problem at all. | 八點以前，完全沒問題。
+# secret s
+N Does your friend know about this? | 您的朋友知道這件事嗎？ | -
+N Should we say anything to your friend? | 我們要跟您的朋友說什麼嗎？ | -
+E Can we tell your friend? | 可以跟您的朋友說嗎？
+W secret 請他不要說，這是驚喜
+A secret | Please don't tell him. It's a surprise. | 請不要跟他說，這是驚喜。 | tell him/surprise/secret
+R secret | Don't worry. My lips are sealed. | 別擔心，我不會說出去的。
+# deco
+C 你想把房間弄得熱鬧一點。問他可不可以幫忙佈置。
+A deco | Could you decorate the room, too? | 房間也可以幫忙佈置嗎？ | decorate/decorations/balloons
+I Sure. We have some balloons, and they're free. | 可以，我們有氣球，不用錢。 | 可以，有免費的氣球
+I Sure. We can add flowers for twenty euros. | 可以，加花的話是二十歐元。 | 可以，加花要二十歐元
+I Sorry, you'd have to do that yourself. | 不好意思，那個要請您自己來。 | 不行，要自己佈置
+Q 飯店可以幫你佈置嗎？
+# friend ! >cake <deco
+N Oh, your friend is coming this way. | 啊，您的朋友往這邊走過來了。 | -
+E Your friend's coming! What do we do? | 您的朋友過來了！怎麼辦？
+W fake 假裝在問早餐到幾點
+W wait 請他等一下再講
+A wait | Just a minute, please. | 請等一下。 | minute/wait/later/second
+A fake | What time does breakfast end? | 早餐到幾點呢？ | breakfast
+R wait | Sure. Okay, your friend just went outside. | 好。可以了，您的朋友剛走到外面。
+R fake | At ten. Okay, your friend just went outside. | 十點。可以了，您的朋友剛走到外面。
+# allergy ! >what <deco
+N We'll add some chocolates. Does your friend have any allergies? | 我們會放一些巧克力，您的朋友對什麼過敏嗎？ | -
+E Is there anything your friend can't eat? | 您的朋友有什麼不能吃的嗎？
+W none 沒有，什麼都能吃
+W nuts 他對花生過敏
+A nuts | He's allergic to peanuts. | 他對花生過敏。 | peanuts/peanut/nuts
+A none | No, he can eat anything. | 沒有，他什麼都能吃。 | anything/^no/everything
+R nuts | Okay, no peanuts. I'll make sure. | 好的，不放花生，我會確認。
+R none | Perfect. Then I'll pick some nice ones. | 太好了，那我挑一些好吃的。
+Z Leave it with us. It's going to be great. | 交給我們吧，一定會很棒的。
+
+[地雷]
+! Could you have everything ready by eight? | by eight 是「八點以前」，until eight 是「一直到八點」。兩個很容易講反。
+! Please don't tell him. It's a surprise. | 中文的「他」和「她」聽起來一樣，英文不一樣。這一課的朋友是男生，所以說 him；是女生就要說 her。講錯，對方會以為是另一個人。
+
+[字]
+hotel=飯店
+bill=帳單; ready=準備好; breakfast=早餐; bags=行李、包包; noon=中午; car=車子; friday=星期五; table=桌子; people=人; surprise=驚喜; open=打開; box=盒子; call=打電話到; room=房間; show=給…看; ring=戒指; post=放到網路上; photos=照片; yet=（not…yet＝先不要）; leave=離開（leave it with us＝交給我們）; gets=（gets here＝到這裡）; let=（let＋人＋know＝跟他說一聲）; comes=來（comes back＝回來）; give=給; cake=蛋糕; turn=（turn off＝關掉）; lights=燈; time=時間; help=幫忙; keep=放著、保管; fridge=冰箱; light=點（火）; candles=蠟燭; add=加; card=卡片; free=免費; flowers=花; twenty=二十; friend=朋友; allergies=過敏; morning=早上; special=特別的; day=天; bring=帶; ah=啊; lovely=真好、很棒; tomorrow=明天; friend's=朋友的; birthday=生日; afternoon=下午; dinner=晚餐; put=放; already=已經; while=…的時候; got=（got it＝知道了）; problem=問題; worry=擔心; yourself=你自己; coming=來; way=（this way＝往這邊）; went=（went outside＝到外面去了）; outside=外面; minute=分鐘（just a minute＝等一下）; end=結束; eat=吃; peanuts=花生; perfect=太好了; pick=挑; nice=好的; allergic=過敏的
+euros=歐元; lips=嘴唇; sealed=封起來的（my lips are sealed＝我不會說出去）; balloons=氣球; decorate=佈置; chocolates=巧克力
+say anything=說出去
+shirt=襯衫; check=（check out＝退房）; taxi=計程車
+check out=退房
