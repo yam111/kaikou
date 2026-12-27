@@ -4,7 +4,7 @@
 @sum 電話裡的男人聲音很可怕。他說：「你拿了我們的東西。」
 @lv 2
 @voice us-f
-@cast the man=us-om; Jo=us-f2; Marcus=us-m2
+@cast the man=us-om 電話裡的男人; Jo=us-f2 喬; Marcus=us-m2 馬庫斯
 
 B until Friday | 到星期五為止 |
 B he hangs up | 他掛電話 |

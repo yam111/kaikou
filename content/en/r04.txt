@@ -4,7 +4,7 @@
 @sum 樂團九點要上台，他們少一個人。你有兩隻手嗎？
 @lv 1
 @voice us-f
-@cast Jo=us-f2; Marcus=us-m2
+@cast Jo=us-f2 喬; Marcus=us-m2 馬庫斯
 
 B the drums | 鼓 |
 B Can you play the drums? | 你會打鼓嗎？ |

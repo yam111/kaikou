@@ -4,7 +4,7 @@
 @sum 剛換新號碼，沒有人知道。可是電話響了。
 @lv 1
 @voice us-f
-@cast the pizza man=us-m
+@cast the pizza man=us-m 披薩店老闆
 
 B a phone number | 電話號碼 |
 B ready | 好了、準備好了 |

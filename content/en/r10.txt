@@ -4,7 +4,7 @@
 @sum 蘿絲八十歲生日，只想看看丹尼的臉。可是丹尼不在紐約。
 @lv 3
 @voice us-f
-@cast Jo=us-f2; Danny=us-m; Rose=us-of
+@cast Jo=us-f2 喬; Danny=us-m 丹尼; Rose=us-of 蘿絲
 
 B her birthday | 她的生日 |
 B I printed it | 我把它印出來 |
@@ -76,7 +76,7 @@ P en-r10-4
 - He jumped on New York. | 牠跳到紐約上面。
 - First, the sky fell down. Then the tall buildings fell down. | 先是天空掉了下來，然後高樓也掉了下來。
 - Behind New York, there was a white wall with a big sign on it. | 紐約的後面，是一面白色的牆，牆上有一塊大招牌。
-* BUY ONE BED, GET ONE PILLOW FREE! | 買一張床，送一個枕頭！
+= BUY ONE BED, GET ONE PILLOW FREE! | 買一張床，送一個枕頭！
 
 P -
 - No one said anything. | 沒有人說話。

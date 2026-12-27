@@ -4,7 +4,7 @@
 @sum 台上的小琳，手上有一個鈴鼓。台下的喬，手上有一張明信片。
 @lv 2
 @voice us-f
-@cast Jo=us-f2; Marcus=us-m2; a man=us-m
+@cast Jo=us-f2 喬; Marcus=us-m2 馬庫斯; a man=us-m 一個男人
 
 B clap | 鼓掌、拍手 |
 B a postcard | 明信片 |
@@ -48,7 +48,7 @@ P en-r05-3
 - She takes a postcard out of her bag. | 她從包包拿出一張明信片。
 - On the front, there's a big picture of New York at night. | 正面是一張紐約夜景的大照片。
 - On the back, there are only a few words. | 背面只有幾個字。
-* Hi guys! New York is great. I play every night. Don't worry about me. Danny | 嗨，大家！紐約很棒。我每天晚上都有表演。不用擔心我。丹尼
+= Hi guys! New York is great. I play every night. Don't worry about me. Danny | 嗨，大家！紐約很棒。我每天晚上都有表演。不用擔心我。丹尼
 - "He plays every night," I say. "That's good, right?" | 「他每天晚上都有表演，」我說，「很好啊，對吧？」
 > Jo | "I guess." | 「大概吧。」
 > Marcus | "Look at the stamp." | 「看郵票。」

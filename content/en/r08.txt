@@ -4,7 +4,7 @@
 @sum 二十分鐘的公車，一家賣床的店，還有一個站在路邊的國王。
 @lv 2
 @voice us-f
-@cast Jo=us-f2; Danny=us-m
+@cast Jo=us-f2 喬; Danny=us-m 丹尼
 
 B a bed | 床 |
 B a sign | 牌子、招牌 |
@@ -19,7 +19,7 @@ P en-r08-1
 - It's snowing a little. | 外面下著一點雪。
 - After twenty minutes, we get off. | 二十分鐘後，我們下了車。
 - There's a big road, a gas station, and a bed store. | 有一條大馬路、一間加油站，還有一家賣床的店。
-* SLEEP KING BEDS　GO BIG! KING SIZE! | 睡眠之王床店　要睡就睡大的！特大床！
+= SLEEP KING BEDS! GO BIG! KING SIZE! | 睡眠之王床店　要睡就睡大的！特大床！
 - In front of the store, there's a king. | 店門口，站著一個國王。
 
 P en-r08-2

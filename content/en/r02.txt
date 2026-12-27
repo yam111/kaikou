@@ -4,7 +4,7 @@
 @sum 晚上八點，電話又響了。這次是一位聽不清楚的老太太。
 @lv 1
 @voice us-f
-@cast Rose=us-of
+@cast Rose=us-of 老太太
 
 B Did you eat? | 你吃了沒？ |
 B an old woman | 一位老太太 |

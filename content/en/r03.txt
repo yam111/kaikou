@@ -4,7 +4,7 @@
 @sum 電話裡的人說「星期一在我這裡」。可是今天是星期四。
 @lv 1
 @voice us-f
-@cast the woman=us-f2; Rose=us-of
+@cast the woman=us-f2 電話裡的女人; Rose=us-of 老太太
 
 B Monday | 星期一 |
 B Thursday | 星期四 |

@@ -4,7 +4,7 @@
 @sum 每天晚上八點，電話一定會響。可是有一天，沒有響。
 @lv 2
 @voice us-f
-@cast Rose=us-of
+@cast Rose=us-of 蘿絲
 
 B every night | 每天晚上 |
 B her neighbor | 她的鄰居 |

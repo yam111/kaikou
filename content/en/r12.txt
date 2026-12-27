@@ -4,7 +4,7 @@
 @sum 我把號碼還給丹尼，可是他不收。
 @lv 3
 @voice us-f
-@cast Danny=us-m; Rose=us-of; Mom=us-f2; a young woman=us-f2
+@cast Danny=us-m 丹尼; Rose=us-of 蘿絲; Mom=us-f2 媽媽; a young woman=us-f2 年輕女生
 
 B I'm giving it back | 我要還給你 |
 B Keep it | 留著吧、你拿著就好 |

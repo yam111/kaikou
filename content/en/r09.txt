@@ -4,7 +4,7 @@
 @sum 四個人坐在一張特大的床上。丹尼開始講，他為什麼沒有去紐約。
 @lv 3
 @voice us-f
-@cast Jo=us-f2; Marcus=us-m2; Danny=us-m
+@cast Jo=us-f2 喬; Marcus=us-m2 馬庫斯; Danny=us-m 丹尼
 
 B a novel | 小說 |
 B a lie | 謊話 |

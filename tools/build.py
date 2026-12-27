@@ -11,7 +11,7 @@ import zero
 # 聲音：代號 → (edge-tts 聲音, 音高, 語速)
 VOICE = {
     'ja': {'f': ('ja-JP-NanamiNeural', 0, 0), 'm': ('ja-JP-KeitaNeural', 0, 0), 'of': ('ja-JP-NanamiNeural', -22, -8), 'om': ('ja-JP-KeitaNeural', -14, -8),
-           'f2': ('ja-JP-NanamiNeural', 14, 6), 'k': ('ja-JP-NanamiNeural', 38, 2)},                                                                    # 後面這兩個是故事裡的人：美紀、小孩
+           'f2': ('ja-JP-NanamiNeural', 14, 6), 'k': ('ja-JP-NanamiNeural', 38, 2), 'om2': ('ja-JP-KeitaNeural', 12, 10)},                             # 後面這三個是故事裡的人：美紀、小孩、講話又快又大聲的川島先生
     'en': {'us-f': ('en-US-AvaNeural', 0, 0), 'us-m': ('en-US-AndrewNeural', 0, 0), 'us-f2': ('en-US-EmmaNeural', 0, 0), 'us-m2': ('en-US-BrianNeural', 0, 0),
            'uk-f': ('en-GB-HollieNeural', 0, 0), 'uk-m': ('en-GB-OliverNeural', 0, 0), 'au-f': ('en-AU-NatashaNeural', 0, 0), 'au-m': ('en-AU-WilliamMultilingualNeural', 0, 0),
            'in-f': ('en-IN-NeerjaNeural', 0, 0), 'in-m': ('en-IN-PrabhatNeural', 0, 0), 'sg-f': ('en-SG-LunaNeural', 0, 0), 'sg-m': ('en-SG-WayneNeural', 0, 0),

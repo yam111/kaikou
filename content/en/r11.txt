@@ -4,7 +4,7 @@
 @sum 大家都到了，只有一張椅子還是空的。
 @lv 3
 @voice us-f
-@cast Rose=us-of; Danny=us-m; the pizza man=us-m; Mr. Bell=us-om; the woman=us-f2
+@cast Rose=us-of 蘿絲; Danny=us-m 丹尼; the pizza man=us-m 披薩店老闆; Mr. Bell=us-om 貝爾先生; the woman=us-f2 三樓的女人
 
 B a pillow | 枕頭 |
 B I was waiting | 我在等 |
