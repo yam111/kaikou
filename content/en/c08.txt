@@ -84,7 +84,7 @@ N Just so you know, the soup has beef broth in it. Is that okay? | 先跟您說�
 E Is beef broth okay? | 牛肉高湯可以嗎？
 W swap 牛肉高湯也不行。問他能不能換成蔬菜高湯
 A swap | Would it be possible to use vegetable broth? | 可以改用蔬菜高湯嗎？ | broth/soup/vegetable/veggie/stock
-R swap | Good question. I'll ask the kitchen right now. | 問得好，我現在就去問廚房。
+R swap | Sure, we can use vegetable broth for your friend. | 可以，您朋友那份我們改用蔬菜高湯。
 # plan
 C 問他，能不能做一份沒有牛肉的餐。
 A one | Would it be possible to make a meal without beef? | 可以做一份沒有牛肉的餐嗎？ | without beef/no beef/without/possible

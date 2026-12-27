@@ -97,7 +97,7 @@ W card 要實體卡，請他幫你裝
 A card | A card, please. Can you put it in for me? | 我要實體卡，可以幫我裝嗎？ | card/put it in
 A esim | eSIM, please. My phone works with it. | 我要 eSIM，我的手機可以用。 | sim/esim/e-sim
 R card | Sure. Can I see your phone? ...Okay, it's in. | 好，手機借我一下好嗎？……好，裝好了。
-R esim | Great. Just scan this code. ...Okay, it's working. | 好，請掃這個碼。……好，可以用了。
+R esim | Great. Just scan this code. ...Okay, that's done. | 好，請掃這個碼。……好，弄好了。
 # id ! <setup
 N Do you have your passport with you? | 您有帶護照嗎？ | -
 E Can I see your passport? | 可以看一下您的護照嗎？
@@ -105,7 +105,7 @@ W here 有，拿給他看
 W bag 在包包裡，請他等一下
 A bag | It's in my bag. Just one second, please. | 在我包包裡，請等我一下。 | bag/second/minute/wait
 A here | Sure, here you go. | 有，在這裡。 | here/^sure/^yes/^yeah
-R bag | No rush. Take your time. | 不急，慢慢來。
+R bag | No rush. Take your time. ...Got it, thanks. Here you go. | 不急，慢慢來。……看到了，謝謝，還給您。
 R here | Thanks. You can have it back. | 謝謝，還給您。
 # offline ! >setup
 N Okay, all done. Are you online now? | 好，弄好了。現在連得上網嗎？ | -
