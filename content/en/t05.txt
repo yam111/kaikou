@@ -1,0 +1,61 @@
+@no 5
+@title Tell Him I'm Not Here
+@zh 跟他說我不在
+@sum 圖書館的貝爾先生走進床墊店。丹尼躲到床底下。
+@lv 2
+@cast Danny=danny 丹尼; Lin=lin 小琳; Mr. Bell=bell 貝爾先生
+@me Lin; Mr. Bell
+@bg store
+
+B hide | 躲起來 |
+B queen or king | 雙人的還是特大的 | 美國的床墊：queen 是一般雙人床，king 最大。
+B bother | 打擾 |
+
+P en-t05-1
+> Danny | Oh, no. Is that Mr. Bell? | 喔，不。那是貝爾先生嗎？
+> Lin | From the library? | 圖書館那位？
+> Danny | Tell him I'm not here! | 跟他說我不在！ | Tell 'im I'm not here!
+> Lin | Why? What did you do? | 為什麼？你做了什麼？ | Why? Whaddja do?
+> Danny | His book. I kinda lost it. | 他的書，我好像弄丟了。
+> Lin | AGAIN? | 又弄丟？
+> Danny | Just tell him! | 跟他說就對了！ | Just tell 'im!
+
+P en-t05-2
+> Mr. Bell | Good afternoon. Is Daniel here? | 午安。丹尼爾在嗎？
+> Lin | No. He says he's not here. | 不在。他說他不在。
+> Mr. Bell | ...He says that? | ……他這樣說？
+> Lin | I mean, I haven't seen him! | 我是說，我沒看到他！ | I mean, I haven't seen 'im!
+> Mr. Bell | I see. Can I sit on this bed? | 這樣啊。我可以坐在這張床上嗎？
+> Lin | Uh... that one? | 呃……那張嗎？
+~ CREAK... | 嘎吱…… | creak
+> Danny | Ow. | 噢。
+> Mr. Bell | Interesting. This bed talks. | 有意思。這張床會講話。
+
+P -
+> Lin | Mr. Bell, is this about the book? | 貝爾先生，是為了那本書嗎？
+> Mr. Bell | What book? | 什麼書？
+> Lin | You're not looking for Danny? | 你不是來找丹尼的？
+> Mr. Bell | No. I'm looking for a bed. My wife and I need a new one. | 不是。我是來找床的。我太太和我需要一張新的。
+> Danny | Queen or king? | 雙人的還是特大的？
+
+F 'im | him | 他（受詞） | he、him、his、her 開頭的 h，講快常常不見：tell him 變成 tell 'im，tell her 變成 tell 'er。只剩後面那一點點音在分「他」跟「她」。 | 1
+= Tell 'im I'm busy. | Tell him I'm busy. | 跟他（男生）說我在忙。 | 跟她（女生）說我在忙。 | 跟他（男生）說我有空。
+= I saw 'er yesterday. | I saw her yesterday. | 我昨天看到她（女生）。 | 我昨天看到他（男生）。 | 我昨天看到他們。
+
+F 'em | them | 他們、那些 | them 的 th 不見了，只剩 'em，跟 'im（他）聽起來幾乎一樣，要看前後在講誰。小說、字幕也會寫 'em。 | 1
+= Tell 'em I'm sorry. | Tell them I'm sorry. | 跟他們說我很抱歉。 | 跟他們說我很生氣。 | 跟她（女生）說我很抱歉。
+= Put 'em on the table. | Put them on the table. | 把那些放在桌上。 | 把它放在桌上。 | 我放在桌上了。
+
+F izzy | is he | 他是……嗎？ | 一樣是 h 不見，is he 黏成 izzy，問的是「他」怎麼樣。問「她」是 is she，sh 的音聽得很清楚。 | 1
+= Izzy coming? | Is he coming? | 他（男生）要來嗎？ | 她（女生）要來嗎？ | 他們要來嗎？
+= Where izzy? | Where is he? | 他（男生）在哪裡？ | 她（女生）在哪裡？ | 你在哪裡？
+
+Q 丹尼為什麼要躲貝爾先生？ | 把他的書弄丟了 | 欠他錢 | 上班遲到了 | 1-5 | 先
+Q 貝爾先生其實是來做什麼的？ | 買床 | 找丹尼還書 | 找工作 | 3-4 | 先
+Q 小琳哪一句話露出馬腳？ | 「他說他不在」 | 「我沒看到他」 | 「那張嗎？」 | 2-2
+Q 丹尼躲在哪裡？ | 床底下 | 門後面 | 櫃台下面 | 2-8
+
+T 說「他現在不在」 | 有人來找同事，同事不在，先說 I'm sorry，再問要不要留話，聽起來很專業。 | I'm sorry, he's not here right now. Can I take a message? | 不好意思，他現在不在。要幫您留話嗎？
+
+W 2-5 i see=這樣啊
+W 3-3 you're=你（在）

@@ -1,0 +1,60 @@
+@no 4
+@title Did You Lock It?
+@zh 你有鎖門嗎？
+@sum 下班了。公車開了十分鐘，小琳突然想到一件事。
+@lv 2
+@cast Danny=danny 丹尼; Lin=lin 小琳; the driver=driver 公車司機
+@me Lin; Danny
+@bg bus
+
+B lock | 鎖（門） |
+B turn off | 關掉（燈、機器） |
+B a crown | 王冠 | 丹尼上班要扮成國王。
+
+P en-t04-1
+> Danny | Ugh, that was a long day. | 唉，今天好累。
+> Lin | Did you lock the door? | 你有鎖門嗎？ | Didja lock the door?
+> Danny | What door? | 什麼門？
+> Lin | The store! Did you lock it? | 店的門！你有鎖嗎？ | The store! Didja lock it?
+> Danny | I thought YOU locked it. | 我以為你鎖了。
+> Lin | Me? It's YOUR store! | 我？那是你的店耶！
+> Danny | Excuse me! Could you stop the bus, please? | 不好意思！可以麻煩您停車嗎？ | Excuse me! Couldja stop the bus, please?
+
+P en-t04-2 | night
+> Danny | See? It's locked. | 看吧？鎖著。
+> Lin | Good. Did you turn off the lights? | 太好了。你有關燈嗎？ | Good. Didja turn off the lights?
+> Danny | Why would you ask me that? | 你為什麼要問我這個？ | Why wouldja ask me that?
+> Lin | Sorry! I can't help it. | 對不起！我忍不住。
+> Danny | ...They're off. Now can we PLEASE go home? | ……燈關了。拜託，現在可以回家了嗎？
+
+P en-t04-3 | bus
+> the driver | You two again? Did you forget something? | 又是你們兩個？忘了東西嗎？ | You two again? Didja forget something?
+> Danny | Nope. We're good. | 沒有，都沒問題了。
+> Lin | Danny... where's your crown? | 丹尼……你的王冠呢？
+> Danny | Oh, no. Could you stop the... | 喔，不。可以麻煩您停…… | Oh, no. Couldja stop the...
+> the driver | It's on your head, buddy. | 在你頭上啦，老兄。
+
+F Didja | Did you | 你……了嗎？ | d 碰到 y，會黏成 j 的音：Did you 變成 Didja，就是在問「你有沒有……」。前面還可以接 Where、What：Where'dja go?（你去了哪裡？） | 1
+= Didja eat? | Did you eat? | 你吃了嗎？ | 你想吃嗎？ | 你都吃什麼？
+= Didja see that? | Did you see that? | 你有看到嗎？ | 你看得到嗎？ | 你想看嗎？
+= Where'dja go? | Where did you go? | 你去了哪裡？ | 你要去哪裡？ | 你什麼時候去？
+
+F Couldja | Could you | 可以請你……嗎？ | 一樣是 d 加 y：Could you 變成 Couldja，Would you 變成 Wouldja。 | 1
+= Couldja help me? | Could you help me? | 可以請你幫我嗎？ | 你需要幫忙嗎？ | 你昨天有幫我嗎？
+= Wouldja like some tea? | Would you like some tea? | 你想喝茶嗎？ | 你平常喜歡喝茶嗎？ | 你喝過茶了嗎？
+
+F gotcha | got you | ……到你了、懂了 | t 碰到 y，會黏成 ch 的音：got you 變成 gotcha，let you 變成 letcha，meet you 變成 meetcha。這樣黏在一起對誰都可以；可是單獨一句 Gotcha!（懂了），只跟熟的人講。 | 1
+= I'll letcha know. | I'll let you know. | 我再跟你說。 | 你再跟我說。 | 我早就知道了。
+= Nice to meetcha. | Nice to meet you. | 很高興認識你。 | 很高興又見到你。 | 我們在哪裡碰面？
+
+Q 小琳擔心什麼？ | 店門沒有鎖 | 公車坐錯了 | 錢包不見了 | 1-2 | 先
+Q 丹尼的王冠在哪裡？ | 在他頭上 | 在店裡 | 在公車站 | 3-5 | 先
+Q 他們回店裡以後，發現什麼？ | 門有鎖，燈也關了 | 門沒鎖 | 燈還開著 | 2-5
+Q 小琳為什麼一直問？ | 她就是忍不住會擔心 | 她在開玩笑 | 店是她的 | 2-4
+
+T 請司機停車 | 請不認識的人幫忙，用 Could you 開頭，最後加 please，就很客氣。 | Excuse me, could you stop here, please? | 不好意思，可以麻煩您在這裡停車嗎？
+
+W 2-3 would=會
+W 2-4 can't help it=忍不住
+W 2-5 off=關著
+W f3-2 nice=很高興

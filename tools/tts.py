@@ -80,9 +80,12 @@ async def make(todo):
 def main():
     for l in ('ja', 'en'):
         os.makedirs(os.path.join(ROOT, 'audio', l), exist_ok=True)
-    todo = [(path(h), V[h]) for h in V if not os.path.exists(path(h))]
+    todo = [(path(h), V[h]) for h in V if V[h]['v'] != 'mix' and not os.path.exists(path(h))]
     print('共 %d 個，要補 %d 個' % (len(V), len(todo)), flush=True)
     asyncio.run(make(todo))
+    if any(x['v'] == 'mix' for x in V.values()):                             # 聽短劇：單句都有了，混成一整段
+        import mix
+        mix.make(V)
     extra = [os.path.join(ROOT, 'audio', l, f) for l in ('ja', 'en') for f in os.listdir(os.path.join(ROOT, 'audio', l)) if f[:-4] not in V]
     print('沒用到的 %d 個' % len(extra))
     if '--clean' in sys.argv:

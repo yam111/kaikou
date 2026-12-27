@@ -1,0 +1,65 @@
+@no 2
+@title Let Me See
+@zh 給我看
+@sum 馬庫斯看著手機在笑。馬庫斯從來不笑。
+@lv 1
+@cast Jo=jo 喬; Marcus=marcus 馬庫斯; Danny=danny 丹尼; Lin=lin 小琳; Bob=bob 鮑伯
+@me Jo
+@bg cafe
+
+B delete it | 把它刪掉 |
+B asleep | 睡著了 |
+B a poster | 海報 |
+
+P en-t02-1
+> Jo | Marcus, are you smiling? | 馬庫斯，你在笑嗎？
+> Marcus | No. | 沒有。
+> Jo | Yes, you are! What is it? Let me see. | 明明就有！是什麼？給我看。 | Yes, you are! What is it? Lemme see.
+> Marcus | Nope. | 不要。
+> Danny | I wanna see it, too! | 我也想看！
+> Jo | Come on, Marcus. Give me the phone! | 拜託啦，馬庫斯。手機給我！ | Come on, Marcus. Gimme the phone!
+> Marcus | You really wanna see it? | 你真的想看？
+> Jo | Yes! | 想！
+
+P en-t02-2
+> Danny | Oh, wow. Is that... Jo? | 喔，哇。這是……喬嗎？
+> Jo | Is that my MOUTH? | 那是我的嘴巴嗎？
+> Marcus | You were asleep on the bus. | 你在公車上睡著了。
+> Lin | Your mouth is... wide open. | 你的嘴巴……張得好大。
+> Jo | Delete it! Give me that! | 刪掉！拿來！ | Delete it! Gimme that!
+> Marcus | Too late. | 來不及了。
+
+P en-t02-3
+> Jo | What do you mean, "too late"? | 什麼叫「來不及了」？
+> Marcus | It's our new poster. | 那是我們的新海報。
+> Lin | Wait. Is that it? On the wall? | 等一下。是那張嗎？牆上那張？
+> Bob | I love that poster! I put up ten! | 我超愛那張海報！我貼了十張！
+> Jo | TEN? | 十張？
+> Danny | Well... it IS a good picture. | 嗯……拍得是真的滿好的。
+
+F Lemme | Let me | 讓我……、我來…… | Let me 的 t 不見了，黏成 Lemme。常常不是在拜託，是在說「我來……」。 | 1
+= Lemme help you. | Let me help you. | 我來幫你。 | 你可以幫我嗎？ | 你不用幫我。
+= Lemme think. | Let me think. | 讓我想一下。 | 你在想什麼？ | 我不這麼想。
+
+F Gimme | Give me | 給我…… | Give me 的 v 不見了，黏成 Gimme。直接叫人把東西拿來，只能跟很熟的人講；Gimme a minute（等我一下）、Gimme a call，跟同事也可以。 | 3
+= Gimme a minute. | Give me a minute. | 等我一下。 | 只要一分鐘就到。 | 你遲到一分鐘。
+= Gimme a call. | Give me a call. | 打電話給我。 | 我會打給你。 | 有人打電話來。
+
+F wanna | want to | 想…… | want to 黏成 wanna。He wants to 的 s 還在，所以不會變成 wanna。 | 1
+= I don't wanna go. | I don't want to go. | 我不想去。 | 我不能去。 | 我沒有去。
+= You wanna try it? | Do you want to try it? | 你想試試看嗎？ | 你試過了嗎？ | 你為什麼要試？
+
+Q 馬庫斯在看什麼？ | 喬睡著的照片 | 丹尼的影片 | 一隻貓的照片 | 2-3 | 先
+Q 為什麼來不及刪了？ | 已經做成海報貼出去了 | 手機壞掉了 | 傳給喬的媽媽了 | 3-2 | 先
+Q 那張照片是在哪裡拍的？ | 公車上 | 披薩店裡 | 舞台上 | 2-3
+Q 鮑伯貼了幾張海報？ | 十張 | 一張 | 兩張 | 3-4
+
+T 想看別人的東西 | Gimme the phone 是命令，好朋友鬧著玩才這樣講。想看別人手上的東西，用問的。 | Could I see it, please? | 可以借我看一下嗎？
+
+W 1-6 come on=拜託啦
+W 2-4 wide open=張得很大
+W 2-6 too late=來不及了
+W 3-1 too late=來不及了
+W 3-4 put up=貼了
+W f1-2 think=想
+W f2-2 a call=一通電話

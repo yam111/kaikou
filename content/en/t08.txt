@@ -1,0 +1,57 @@
+@no 8
+@title Can or Can't?
+@zh 可以還是不可以？
+@sum 喬在很吵的路邊打電話給丹尼。一個字聽錯，後果很嚴重。
+@lv 2
+@cast Jo=jo 喬; Danny=danny 丹尼; Lin=lin 小琳; Marcus=marcus 馬庫斯; a man=man 台下的男人
+@me Danny; Jo
+@bg street
+@phone 1-2; 1-4; 1-6; 1-8
+@pa 2-1
+
+B perfect | 太棒了 |
+B for the first time | 第一次 |
+B somebody | 某個人、有人 |
+
+P en-t08-1
+> Jo | Danny! Can you play on Friday? | 丹尼！你星期五可以表演嗎？
+> Danny | What? I can't hear you! | 什麼？我聽不到！
+> Jo | Can you play on Friday? | 你星期五可以表演嗎？
+> Danny | Oh! Yeah, I can play! | 喔！可以，我可以打鼓！
+> Jo | You can't? | 你不行？
+> Danny | No, no, I CAN! But I can't sing! | 不是不是，我可以！可是我不能唱歌！
+> Jo | You can sing? That's great! | 你可以唱歌？太好了！
+> Danny | No! I CAN'T! | 不是！我不行！
+> Jo | Perfect! See you on Friday! | 太棒了！星期五見！
+~ beep, beep, beep | 嘟、嘟、嘟 | busy
+> Danny | ...Oh, no. | ……完了。
+
+P en-t08-2 | cafe
+> Jo | And now, for the first time ever... Danny is gonna sing! | 接下來，有史以來第一次……丹尼要唱歌！
+> Danny | Lin, I can't do this. | 小琳，我不行。
+> Lin | Yes, you can. | 你可以的。
+> Danny | What can I sing? I don't know any songs! | 我能唱什麼？我什麼歌都不會！
+> Marcus | "Happy Birthday." | 《生日快樂歌》。
+> Danny | But it's nobody's birthday! | 可是今天沒有人生日啊！
+> Marcus | It's always somebody's birthday. | 天天都有人生日。
+> a man | It's MY birthday! | 今天是我生日！
+
+F can | can | 可以 | 句子中間的 can 很輕、很短，聽起來像「肯」，重音在後面的動詞：I can PLAY. | 1
+= I can come tomorrow. | I can come tomorrow. | 我明天可以來。 | 我明天不能來。 | 我明天不想來。
+= You can sit here. | You can sit here. | 你可以坐這裡。 | 你不可以坐這裡。 | 你要坐這裡嗎？
+
+F can't | cannot | 不可以、沒辦法 | can't 的母音念得很清楚，最後的 t 常常只是突然停住，聽不到。can 平常又輕又短，像「肯」。所以不要等那個 t，要聽前面的音清不清楚。 | 1
+= I can't come tomorrow. | I cannot come tomorrow. | 我明天不能來。 | 我明天可以來。 | 我明天不想來。
+= You can't sit here. | You cannot sit here. | 你不可以坐這裡。 | 你可以坐這裡。 | 你要坐這裡嗎？
+= I can't hear you. | I cannot hear you. | 我聽不到你說的。 | 我聽得到你說的。 | 我不想聽你說。
+
+Q 丹尼星期五可以做什麼？ | 打鼓 | 唱歌 | 都不行 | 1-4 | 先
+Q 喬以為丹尼可以做什麼？ | 唱歌 | 開車 | 彈吉他 | 1-7 | 先
+Q 馬庫斯叫丹尼唱什麼？ | 生日快樂歌 | 他們樂團的歌 | 聖誕歌 | 2-5
+Q 為什麼丹尼一開始聽不到？ | 喬那邊很吵 | 他在睡覺 | 手機沒電了 | 1-2
+
+T 聽不出是 can 還是 can't | 連美國人自己都會聽錯。聽不清楚就直接問，不會失禮。 | Sorry, was that "can" or "can't"? | 不好意思，你是說可以，還是不可以？
+
+W 1-11 no=糟了
+W 2-1 is gonna=要
+W 2-7 always=天天都

@@ -1,0 +1,71 @@
+@no 9
+@title Get Out of the Way!
+@zh 讓開！
+@sum 丹尼和馬庫斯要把一張特大的床墊搬上三樓。樓梯很窄。
+@lv 3
+@cast Jo=jo 喬; Danny=danny 丹尼; Marcus=marcus 馬庫斯; Lin=lin 小琳; the woman=woman 三樓的女人
+@me Danny; Jo
+@bg stairs
+
+B stuck | 卡住了 |
+B push / pull | 推／拉 |
+B stairs | 樓梯 |
+B order | 訂（東西） |
+
+P en-t09-1
+> Jo | OK, turn it a little. A little more. Stop! | 好，轉一點點。再一點。停！
+> Danny | It's stuck. | 卡住了。
+> Jo | It's not stuck. Push! | 才沒有卡住。推！
+> Danny | I AM pushing! Marcus, are you pushing? | 我在推啊！馬庫斯，你有在推嗎？
+> Marcus | I'm pulling. | 我在拉。
+> Danny | Why are you PULLING? | 你幹嘛拉？
+> Marcus | You said "pull." | 你說「拉」的。
+> Lin | Hey, guys! Do you need some help? | 嘿，各位！需要幫忙嗎？
+> Danny | Lin! Get out of the way! It's coming down! | 小琳！讓開！它要滑下去了！ | Lin! Get outta the way! It's coming down!
+~ THUMP! | 砰！ | thump
+
+P en-t09-2
+> the woman | What's going on out here? | 外面在幹嘛？
+> Jo | Sorry! We've got a lot of bed and not a lot of stairs. | 抱歉！床很大，樓梯很小。 | Sorry! We've got a lotta bed and not a lotta stairs.
+> the woman | Who's it for? | 這是誰的？
+> Danny | Apartment 3B. She ordered a king-size bed. | 3B 的。她訂了一張特大的床。
+> the woman | I'm 3B. I ordered a king-size PILLOW. | 我就是 3B。我訂的是特大的枕頭。
+> Danny | ...Oh. | ……喔。
+
+P -
+> Jo | So we've gotta take it back down? | 所以我們得再搬下去？
+> Marcus | I'm out of energy. | 我沒力氣了。 | I'm outta energy.
+~ meow | 喵 | meow
+> Lin | Uh, guys? Monday is on the bed. | 呃，各位？星期一在床上。
+> Danny | Monday! Get out of there! | 星期一！出來！ | Monday! Get outta there!
+> Marcus | It's his bed now. | 現在是牠的床了。
+
+F outta | out of | 從……出來、用完了 | out of 的 of 只剩一個「呃」，t 變得像很輕的 d，黏成 outta。 | 1
+= We're outta milk. | We're out of milk. | 我們的牛奶喝完了。 | 我們的牛奶太多了。 | 牛奶打翻了。
+= I gotta get outta here. | I've got to get out of here. | 我得離開這裡。 | 我得待在這裡。 | 我找不到這裡。
+
+F a lotta | a lot of | 很多…… | 一樣的變法：a lot of 變成 a lotta。 | 1
+= We have a lotta time. | We have a lot of time. | 我們時間很多。 | 我們沒有時間了。 | 現在幾點了？
+= That's a lotta money. | That's a lot of money. | 那是一大筆錢。 | 那不是錢的問題。 | 那沒多少錢。
+
+F a cuppa | a cup of | 一杯…… | of 講快，常常就只剩一個「呃」：a cup of 變成 a cuppa，a couple of（兩三個）變成 a coupla。 | 1
+= You want a cuppa coffee? | Do you want a cup of coffee? | 你要喝杯咖啡嗎？ | 你有咖啡杯嗎？ | 你不喝咖啡嗎？
+= I need a coupla minutes. | I need a couple of minutes. | 我需要幾分鐘。 | 我需要好幾個小時。 | 我只等了一分鐘。
+
+Q 他們在搬什麼？ | 一張很大的床 | 一套鼓 | 一台冰箱 | 2-4 | 先
+Q 三樓的女人訂的是什麼？ | 枕頭 | 床 | 披薩 | 2-5 | 先
+Q 為什麼床一直上不去？ | 一個在推，一個在拉 | 樓梯壞掉了 | 門鎖住了 | 1-5
+Q 最後床歸誰？ | 貓 | 三樓的女人 | 小琳 | 3-6
+
+T 要別人讓一下 | Get out of the way 口氣很重，有危險的時候才這樣喊，平常講很不客氣。在店裡、車上要過去，說這一句。 | Excuse me, can I get by? | 不好意思，借過一下。
+
+W 1-4 am=在（強調）
+W 1-9 get out of the way=讓開; it's coming down=它要滑下來了
+W 2-1 what's going on=怎麼回事; out here=外面這裡
+W 2-2 we've got=我們有
+W 3-1 we've=我們; take it back down=再把它搬下去
+W 3-2 out of=……用完了
+W 3-5 get out of there=從那裡出來
+W f1-1 outta=……沒了
+W f1-2 get outta here=離開這裡
+W t get by=過去

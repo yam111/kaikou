@@ -1,0 +1,61 @@
+@no 1
+@title What's His Name?
+@zh 他叫什麼名字？
+@sum 今天是披薩店老闆的生日。小琳要寫卡片，才發現一件很糟的事。
+@lv 1
+@cast Jo=jo 喬; Lin=lin 小琳; Marcus=marcus 馬庫斯; the pizza guy=bob 披薩店老闆
+@me Lin; Jo
+@bg cafe
+
+B a card | 卡片 |
+B spell | 拼（單字） | How do you spell it? 就是「怎麼拼」。
+B That's why... | 所以才…… |
+
+P en-t01-1
+> Jo | Hey, Lin! What are you doing? | 嘿，小琳！你在幹嘛？ | Hey, Lin! Whatcha doing?
+> Lin | I'm writing a card. It's the pizza guy's birthday. | 我在寫卡片。今天是披薩店老闆的生日。
+> Jo | Aww, that's nice! What are you gonna write? | 哇，好貼心喔！你要寫什麼？
+> Lin | "Happy birthday..." Um, what's his name? | 「生日快樂……」呃，他叫什麼名字？
+> Jo | It's... huh. I dunno. Marcus? | 他叫……咦。我不知道耶。馬庫斯？
+> Marcus | Dunno. | 不知道。
+
+P -
+> Lin | But you've been coming here for five years! | 可是你們在這裡吃了五年耶！
+> Jo | I know! That's why I can't ask him now! | 我知道啊！所以我現在才不敢問！
+> Lin | So what are we gonna do? | 那我們怎麼辦？
+> Jo | OK, OK. I'm gonna ask him how to spell it. | 好，好。我去問他怎麼拼。
+> Marcus | Smart. | 聰明。
+
+P en-t01-2
+> the pizza guy | Hey, guys! What are you doing? | 嘿，各位！你們在幹嘛？ | Hey, guys! Whatcha doing?
+> Jo | Nothing! So, um... how do you spell your name? | 沒事！那個……你的名字怎麼拼？
+> the pizza guy | My name? | 我的名字？
+> Jo | Yeah! I wanna spell it right. | 對啊！我想拼對。
+> the pizza guy | B, O, B. | B、O、B。
+> Marcus | Nice. | 真好。
+> Lin | Happy birthday, Bob! | 生日快樂，鮑伯！
+
+F gonna | going to | 要……、會…… | 講還沒發生的事，going to 三個音黏成 gonna。小說、字幕會直接寫 gonna；你寫信、寫功課的時候要寫 going to。 | 1
+= What are you gonna do? | What are you going to do? | 你要怎麼做？ | 你做了什麼？ | 你平常在做什麼？
+= I'm gonna be late. | I'm going to be late. | 我要遲到了。 | 我遲到了嗎？ | 我從來不遲到。
+= It's gonna rain. | It's going to rain. | 快要下雨了。 | 剛剛下過雨。 | 雨已經停了。
+
+F Whatcha | What are you | 你在……什麼 | What are you 講快，中間的 are 幾乎聽不到，t 和 y 黏成 ch。只有聲音是這樣，寫的時候還是寫 What are you。 | 1
+= Whatcha looking for? | What are you looking for? | 你在找什麼？ | 你在看什麼？ | 你長得像誰？
+= Whatcha reading? | What are you reading? | 你在讀什麼？ | 你讀過什麼？ | 你想讀什麼？
+
+F dunno | don't know | 不知道 | don't know 黏成 dunno。連 I 都不講，只說 Dunno. 也很常見，可是聽起來有點不想理人。 | 3
+= I dunno where he is. | I don't know where he is. | 我不知道他在哪裡。 | 我知道他在哪裡。 | 你知道他在哪裡嗎？
+= I dunno why. | I don't know why. | 我不知道為什麼。 | 我不知道什麼時候。 | 我不知道是誰。
+
+Q 小琳為什麼要寫卡片？ | 披薩店老闆生日 | 馬庫斯生日 | 喬要去旅行 | 1-2 | 先
+Q 他們有什麼問題？ | 沒有人知道老闆的名字 | 沒有人帶錢 | 找不到卡片 | 1-5 | 先
+Q 喬想到什麼辦法？ | 問他名字怎麼拼 | 問別的客人 | 看他的名牌 | 2-4
+Q 老闆叫什麼名字？ | Bob | Danny | Marcus | 3-5
+
+T 忘記別人的名字 | 忘了就直接問，比亂猜好。先說 I'm so sorry，再加 again（再一次），意思是「你跟我說過，是我忘了」。 | I'm so sorry. What was your name again? | 真不好意思，請問你叫什麼名字？
+
+W 1-3 nice=貼心的
+W 2-1 you've been coming=你們一直有來
+W 3-2 nothing=沒做什麼; so=那個……
+W 3-6 nice=不錯

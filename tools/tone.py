@@ -5,7 +5,7 @@
 #   python tools/tone.py gate             上線前：每一句都問過；對店員、陌生人太直接的不能有（兩票以上算數）；要換一句的都寫好了
 # 三個 AI 的分數在 tools/tone.json（進 git）。_boss.txt 對不對由 tools/check.py 再請四個 AI 查。
 import concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, threading, time
-import course as C, zero as Z
+import course as C, show as H, zero as Z
 
 W = 'C:/tmp/kaikou/check/'
 ASK = 'C:/tmp/lang_method/test/ask.py'
@@ -122,6 +122,16 @@ def rows(lang):
         head = '%s：%s。對方是%s' % (no, d['title'], d['npc'])
         trap.append((head, [(x['t'], x.get('zh') or '', TRAP) for x in d['trap']]))
         pack(head, ls)
+    for d in H.load(lang):                                                  # 短劇：他演的那個人講的話，前面是誰講了什麼一起給
+        zh = lambda w: d['cast'][w]['zh']
+        for me in d['me']:
+            ls, prev = [], ''
+            for x in [x for g in d['pages'] for x in g['x'] if x.get('who')]:
+                if x['who'] == me:
+                    ls.append((x['t'], x['zh'], prev and prev + '，他回這句'))
+                else:
+                    prev = '%s剛說「%s」' % (zh(x['who']), zi(lang, x['t']))
+            pack('短劇第 %s 集：%s。他演%s，都是很熟的人在講話' % (d['no'], d['zh'], zh(me)), ls)
     for x in trap:                                                         # 提醒句放最後：同一句別的地方有教他講的，就照教的那次算
         pack(*x)
     return out

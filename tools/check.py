@@ -6,6 +6,7 @@
 #   python tools/check.py run|show man [ja|en] [課…]    「怎麼講才禮貌」的課
 #   python tools/check.py run|show gram [ja|en] [課…]   文法課（規則、變化、故意放的錯句都看）
 #   python tools/check.py run|show story [ja|en] [話…]  讀故事（課文、點字跳出來的中文、題目、小提示都看）
+#   python tools/check.py run|show show [ja|en] [集…]   聽短劇（台詞、講快會變成怎樣、選項、點字、題目都看）
 #   python tools/check.py run|show boss [ja|en]       對主管、客戶換一句（content/<語言>/_boss.txt）
 #   python tools/check.py run new                 只問剛改過的句子，不分關卡一次問完（改很多關、每關只改一兩句的時候用，省很多次）
 #   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
@@ -93,7 +94,7 @@ GRAM = '''
 - 標「說明」的：規則故意講得很簡單，例外沒有全部講沒關係。講成「一定、都、不能」可是其實常常不是這樣，會讓人學錯，才算 bad。說明裡用羅馬拼音寫的是日文念法，也看有沒有寫錯。
 '''
 KIND = {100: 'zero', 400: 'man', 500: 'gram'}
-GROUPS = {'more', 'boss', 'story', *KIND.values()}
+GROUPS = {'more', 'boss', 'story', 'show', *KIND.values()}
 STORY = {
     'ja': '''你是嚴格的日文母語編輯，在日本生活，編過給外國人看的分級讀物。
 下面是寫給台灣初學者看的連載故事，一話一話照順序。主角小琳（リン）從台灣來，在日本鄉下車站的失物中心上班，故事是她用日文寫的。她會照著大聲念，也會把裡面的講法學起來用，所以每一句都要是日本人真的會這樣寫、這樣講的。
@@ -117,6 +118,39 @@ STORY_ASK = '''每一條的寫法：（第幾話第幾頁，旁白還是誰講�
 6. 標「小提示」的：說明有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講了錯的、會讓人學錯、會得罪人，才算 bad。
 7. 標「紙上的字」的是故事裡真的寫在紙上、招牌上的字；標「聲音效果」的是電話響、敲東西的聲音；標「他自己講」的，是讀完以後把故事講一遍用的句子。
 '''
+SHOW = {
+    'ja': '''你是嚴格的日文母語老師，在日本生活，平常看很多日劇，也教台灣人聽懂日劇、綜藝裡「講得很快的日文」。
+下面是寫給台灣初學者聽的短劇，一集一分多鐘，用平常講話的速度演，重點是「てる、ちゃった、とく、なきゃ、じゃん」這種講快就黏在一起的講法。
+場景是日本鄉下車站的失物中心，同一批人，很熟：
+- 小琳（リン）從台灣來，在這裡上班半年了。對美紀、雄太講普通形，對大山先生、站長、川島先生、客人用「です・ます」。
+- 大山先生：64 歲的站務員，話很少、講話很直接，口頭禪是「ん。」。
+- 美紀（ミキ）：33 歲，車站咖啡店的店員，跟小琳是好朋友，講話很隨便；對站長、大山先生熟，但還是用「です・ます」。
+- 川島先生：另一站的老站務員，大山先生幾十年的老朋友，講話又大聲又粗。
+- 雄太（ユウタ）：八歲的小孩。站長：很客氣的中年人，對誰都用「です・ます」。
+''',
+    'en': '''你是嚴格的英文母語老師，在美國長大，平常看很多美國影集，也教台灣人聽懂影集裡「講得很快的英文」。
+下面是寫給台灣初學者聽的短劇，一集一分多鐘，用平常講話的速度演，重點是「gonna、whatcha、didja、shoulda、'im、outta」這種講快就黏在一起的講法。
+場景是美國一個小鎮，同一批年輕朋友常在披薩店窗邊那一桌，很熟：
+- 小琳（Lin）從台灣來，剛搬到美國半年，講話簡單、有禮貌。
+- 喬（Jo）：27 歲，樂團的吉他手，很會嚷嚷。馬庫斯（Marcus）：30 歲，貝斯手，話非常少。丹尼（Danny）：26 歲，鼓手，在床墊店打工，要扮成國王招攬客人，很怕麻煩。
+- 蘿絲（Rose）：丹尼的奶奶，80 歲，見到誰都問吃了沒。鮑伯（Bob）：披薩店老闆。貝爾先生（Mr. Bell）：圖書館員，講話很正式。Monday 是一隻很胖的貓。
+''',
+}
+SHOW_ASK = '''每一條的寫法：（第幾集第幾頁，誰講的）外語 ＝ 中文　點字：外語→中文；外語→中文
+「點字」是學的人點那個字的時候跳出來的中文，只寫那個字、那一小塊在這一句裡是什麼意思。
+英文有的句子後面寫「聲音念成」，那是配音真的念的樣子；畫面上寫的還是正常的寫法。
+逐條檢查：
+1. 外語的文法、用字、讀音（方括號裡是讀音）有沒有錯，前後兩句接不接得起來。口語省略助詞、句子講一半是對的，不算錯。
+2. 這個人在這個時候、對這個人，會不會這樣講。母語者演短劇會不會這樣演。句子故意很短，只要自然就是 ok，不用要求更精彩。
+3. 整句的中文對不對（台灣用語，意思一樣就好；語氣詞翻得活一點沒關係）。
+4. 點字的中文，放在這一句裡對不對。寫得比較籠統沒關係；會讓他以為這個字是別的意思，才算 bad。
+5. 標「講快會變」的：左邊是講快的樣子，右邊是完整的講法，後面是說明。標「口語會換成這樣講」「對熟人這樣講」「廣播、店員會換成比較客氣的字」的，左邊是那種講法，右邊是一般（或客氣）的講法，本來就不是同一個字講快。標「新聞每天都講的話」的，是整句記起來的固定講法。講法是不是真的、母語者平常是不是真的這樣講；說明有沒有講錯；最後寫的「能對誰講」合不合理（英文把字講快黏在一起，本來就對誰都可以，不算失禮）。說明故意講得很簡單，沒有講全沒關係；講了錯的、會讓人學錯，才算 bad。
+6. 標「聽寫」的：學的人只聽到前面那句，要從三個中文裡選一個。兩句的意思是不是一樣；標「對」的中文對不對；標「錯」的是不是真的錯（不能也說得通）。
+7. 標「題目」的：看了後面附的那一段，標「對」的那個是不是最合理，標「錯」的是不是真的錯。
+8. 標「小提示」的：教他對別人該怎麼講。說明有沒有講錯、例句對不對、對那種對象講會不會失禮。
+9. 標「聲音效果」的是電話響、敲東西的聲音，或畫面上的字幕。
+'''
+WHOM = {1: '對誰都可以講', 2: '對長輩、主管、客戶要換一個講法', 3: '不要對長輩、主管、客戶講', 4: '只對很熟的朋友講'}
 BOSS = {
     'ja': '''你是嚴格的日文母語老師，在日本的公司上過班，知道對主管、客戶真的怎麼講。
 下面是「對主管、客戶、年紀大很多的長輩，換成這一句」的教材。學習者是台灣人，程度很初級，會照著講給日本的主管、客戶聽。他最怕的是講出去失禮，自己卻不知道。
@@ -369,6 +403,46 @@ def story_rows(args=()):
             yield 'story-%s-%02d' % (lang, int(ds[at]['no'])), lang, '%s\n%s\n這幾話是：\n%s\n' % (STORY[lang], STORY_ASK, '\n'.join('第 %d 話《%s》：%s' % (int(d['no']), d['zh'], d['sum']) for d in ds[at:at + 3])), ls
 
 
+def play_rows(args=()):
+    """聽短劇，兩集一批：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
+    import show as H, story as S
+    nos = [int(a) % 700 for a in args if a.isdigit()]
+    for lang in [a for a in args if a in ('ja', 'en')] or ['ja', 'en']:
+        com, ds, f = H.known(lang), [d for d in H.load(lang) if not nos or int(d['no']) in nos], lambda t: show_t(lang, t)
+        for at in range(0, len(ds), 2):
+            ls, seen = [], set()
+            for d in ds[at:at + 2]:
+                g, no = S.gloss(d, com), int(d['no'])
+
+                def dots(x):
+                    return '；'.join('%s→%s' % (f(k), z) for k, z in dict.fromkeys((k if n > 1 else w, z) for w, k, z, _, n in S.tap(lang, x, g, d['g1']) if z))
+
+                def add(who, s):
+                    k = key('show' + lang + who + s)
+                    if k not in seen:
+                        seen.add(k)
+                        ls.append((k, who, '（%s）%s' % (who, s)))
+                one = lambda x: '%s ＝ %s%s　點字：%s' % (f(x['t']), x['zh'], '　聲音念成：' + x['say'] if x.get('say') else '', dots(x))
+                add('第 %d 集標題' % no, '%s ＝ %s' % (f(d['title']), d['zh']))
+                for x in d['new']:
+                    add('第 %d 集新字' % no, '%s ＝ %s%s' % (f(x['t']), x['zh'], '　說明：' + x['note'] if x['note'] else ''))
+                for i, pg in enumerate(d['pages']):
+                    for x in pg['x']:
+                        add('第 %d 集第 %d 頁，%s' % (no, i + 1, d['cast'][x['who']]['zh'] + '講的' if x.get('who') else '聲音效果'), one(x) if x.get('who') else '%s ＝ %s' % (f(x['t']), x['zh']))
+                for x in d['fast']:
+                    n1, a, b = {'': ('講快會變', '快的', '完整的'), '口語': ('口語會換成這樣講', '口語', '一般講法'), '熟人': ('對熟人這樣講', '對熟人', '客氣一點'), '客氣': ('廣播、店員會換成比較客氣的字', '廣播', '平常講'), '新聞': ('新聞每天都講的話', '新聞', '')}[x['kind']]
+                    add('第 %d 集%s' % (no, n1), '%s%s ＝ %s　說明：%s　能對誰講：%s' % (f(x['t']), ' ← ' + f(x['full']) if x['full'] else '', x['zh'], x['note'], WHOM[x['u']]))
+                    for y in x['ex']:
+                        add('第 %d 集聽寫' % no, '%s：%s%s　對：%s　錯：%s　錯：%s　點字：%s' % (a, f(y['t']), '　%s：%s' % (b, f(y['full']['t'])) if 'full' in y else '', *y['opts'], dots(y)))
+                for a in d['asks']:
+                    part, p = d['pages'][a['at'][0]]['x'], a['at'][1]
+                    src = '　'.join(('★' if i == p else '') + (d['cast'][y['who']]['zh'] + '：' if y.get('who') else '') + f(y['t']) for i, y in enumerate(part) if p - 5 <= i <= p + 4)
+                    add('第 %d 集題目' % no, '%s　對：%s　錯：%s　錯：%s　（劇本這一段：%s。主要看★那一句）' % (a['zh'], *[y['zh'] for y in a['opts']], src))
+                t = d['tip']
+                add('第 %d 集小提示' % no, '%s：%s　例：%s ＝ %s' % (t['title'], t['text'], f(t['t']), t['zh']))
+            yield 'show-%s-%02d' % (lang, int(ds[at]['no'])), lang, '%s\n%s\n這幾集是：\n%s\n' % (SHOW[lang], SHOW_ASK, '\n'.join('第 %d 集《%s》：%s' % (int(d['no']), d['zh'], d['sum']) for d in ds[at:at + 2])), ls
+
+
 def boss_rows(args=()):
     """對主管、客戶換一句：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
     import tone
@@ -419,11 +493,11 @@ def fresh_rows():
         for _, f in files([lang]):
             d = C.parse(f)
             ls += [(k, who, '【場合：%s。%s 對方是%s】%s' % (d['title'], d['scene'], d['npc'], s)) for k, who, s in lines(d) if len(db.get(k, {})) < 4]
-        for _, l2, _, rows in [*zero_rows(), *story_rows([lang])]:
+        for _, l2, _, rows in [*zero_rows(), *story_rows([lang]), *play_rows([lang])]:
             if l2 == lang:
                 ls += [x for x in rows if len(db.get(x[0], {})) < 4]
         if ls:
-            yield 'new-' + lang, lang, HEAD[lang] + MAN + GRAM + '\n有些句子是連載故事裡的，前面會寫第幾話第幾頁、誰講的。' + STORY_ASK + '\n下面的句子來自好幾關不同的場合，每一句前面【】裡寫了是什麼場合、對方是誰，各看各的。\n', ls
+            yield 'new-' + lang, lang, HEAD[lang] + MAN + GRAM + '\n有些句子是連載故事裡的，前面會寫第幾話第幾頁、誰講的。' + STORY_ASK + '\n有些是短劇的台詞，前面會寫第幾集第幾頁、誰講的。' + SHOW_ASK + '\n下面的句子來自好幾關不同的場合，每一句前面【】裡寫了是什麼場合、對方是誰，各看各的。\n', ls
 
 
 def run(args):
@@ -439,7 +513,7 @@ def run(args):
     else:
         more_ = None
     if GROUPS & set(args):
-        for name, lang, head, ls in (more_ if more_ is not None else more() if 'more' in args else boss_rows(args) if 'boss' in args else story_rows(args) if 'story' in args else zero_rows(args)):
+        for name, lang, head, ls in (more_ if more_ is not None else more() if 'more' in args else boss_rows(args) if 'boss' in args else story_rows(args) if 'story' in args else play_rows(args) if 'show' in args else zero_rows(args)):
             for m in MODELS:
                 todo = [x for x in ls if m not in db.get(x[0], {})]
                 for i in range(0, len(todo), 110):
@@ -472,7 +546,7 @@ def gate():
                 bad.append((where, s))
     for lang, f in files([]):
         see(lang + os.path.basename(f)[:-4], lines(C.parse(f)))
-    for name, _, _, ls in [*more(), *zero_rows(), *story_rows(), *boss_rows()]:
+    for name, _, _, ls in [*more(), *zero_rows(), *story_rows(), *play_rows(), *boss_rows()]:
         see(name, ls)
     return wait, bad
 
@@ -490,7 +564,7 @@ def show_gate(args):
 def show(args):
     db, tot, bad, wait = load(), 0, 0, 0
     if GROUPS & set(args):
-        for name, lang, _, ls in (more() if 'more' in args else boss_rows(args) if 'boss' in args else story_rows(args) if 'story' in args else zero_rows(args)):
+        for name, lang, _, ls in (more() if 'more' in args else boss_rows(args) if 'boss' in args else story_rows(args) if 'story' in args else play_rows(args) if 'show' in args else zero_rows(args)):
             print('== ' + name)
             for k, who, s in ls:
                 r = db.get(k, {})

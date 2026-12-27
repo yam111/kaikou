@@ -1,0 +1,63 @@
+@no 7
+@title I've Gotta Go
+@zh 我得走了
+@sum 在蘿絲家吃完晚飯，小琳要回家了。她已經說了三次「我得走了」。
+@lv 2
+@cast Lin=lin 小琳; Rose=rose 蘿絲
+@me Lin
+@bg home
+
+B get up early | 早起 |
+B a pot | 鍋子 |
+B on purpose | 故意的 |
+
+P en-t07-1
+> Lin | Dinner was great, Rose. I've gotta go. | 晚餐很好吃，蘿絲。我得走了。
+> Rose | OK, honey. Oh! Did I tell you about Mr. President? | 好，親愛的。喔！我有跟你說總統先生的事嗎？
+> Lin | The dog? No. | 那隻狗嗎？沒有。
+> Rose | Well... | 是這樣的……
+~ twenty minutes later | 二十分鐘後
+> Lin | That's so funny! OK, now I've really gotta go. I have to get up early. | 太好笑了！好，這次我真的得走了，我明天要早起。 | That's so funny! OK, now I've really gotta go. I hafta get up early.
+> Rose | Of course, honey. Take some soup. | 當然，親愛的。帶點湯回去。
+
+P -
+> Lin | Oh, you don't have to... | 喔，不用啦…… | Oh, you don't hafta...
+> Rose | It's only a little. | 一點點而已。
+> Lin | Rose, that's the whole pot. | 蘿絲，這是整鍋耶。
+> Rose | You've gotta eat. | 你得吃東西啊。
+> Lin | Thank you. Now I've really, REALLY gotta go. The last bus is at ten. | 謝謝。這次我真的、真的得走了。末班車是十點。
+> Rose | At ten? | 十點？
+
+P en-t07-2
+> Rose | Honey, it's ten fifteen. | 親愛的，現在十點十五分了。
+> Lin | What? | 什麼？
+> Rose | Your bed is ready. I put a new pillow on it. | 你的床鋪好了。我放了一個新枕頭。
+> Lin | ...You did this on purpose. | ……你是故意的。
+> Rose | What? I can't hear you. | 什麼？我聽不到。
+
+F gotta | got to | 得……、一定要…… | have got to 黏成 've gotta，連 've 都常常省掉：I gotta go. 意思跟 have to 一樣。正式的信寫 have to。 | 1
+= I gotta run. | I've got to run. | 我得走了。 | 我去跑步了。 | 我不用跑。
+= You gotta try this. | You've got to try this. | 你一定要試試看這個。 | 你試過這個了。 | 你不用試這個。
+
+F hafta | have to | 得…… | have to 的 v 變成 f 的音，黏成 hafta。has to 變成 hasta。 | 1
+= I hafta work tomorrow. | I have to work tomorrow. | 我明天得上班。 | 我明天不用上班。 | 我昨天有上班。
+= She hasta leave. | She has to leave. | 她得走了。 | 她想走了。 | 她已經走了。
+
+F don't hafta | don't have to | 不用…… | 這個最容易搞錯：don't have to 是「不用」，不是「不可以」。 | 1
+= You don't hafta go. | You don't have to go. | 你不用走。 | 你不可以走。 | 你得走了。
+= You don't hafta pay. | You don't have to pay. | 你不用付錢。 | 你不可以付錢。 | 你還沒付錢。
+
+Q 蘿絲給小琳帶什麼回去？ | 一整鍋湯 | 一個蛋糕 | 一隻狗 | 2-3 | 先
+Q 小琳最後怎麼了？ | 錯過末班車，在蘿絲家過夜 | 搭上末班車 | 走路回家 | 3-3 | 先
+Q 小琳為什麼要早點走？ | 明天要早起 | 肚子不舒服 | 蘿絲累了 | 1-6
+Q 小琳覺得蘿絲怎麼樣？ | 是故意讓她留下來的 | 真的聽不到 | 忘了時間 | 3-4
+
+T 想離開的時候 | 在美國說要走，常常會再聊一陣子才真的走。先說這一句，對方就知道你準備要走了，不會突然。 | Well, I should get going. | 那，我差不多該走了。
+
+W 1-1 i've=我; go=走
+W 1-6 so=好、這麼; i've=我; go=走
+W 2-4 you've=你
+W 2-5 i've=我; go=走
+W 3-5 did=做了
+W f1-1 run=走（趕時間）
+W f3-1 go=走

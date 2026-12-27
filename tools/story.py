@@ -132,9 +132,9 @@ def titles(lang, ds):
     return [{'t': d['title'], 'zh': d['zh'], 'ln': 0} for d in ds]
 
 
-def shared(lang):
+def shared(lang, name='_story.txt'):
     """故事共用的字（content/<語言>/_story.txt，一行一個「外語=中文」）；哪一話意思不一樣，寫在那一話的 W"""
-    p = os.path.join(C.ROOT, 'content', lang, '_story.txt')
+    p = os.path.join(C.ROOT, 'content', lang, name)
     ls = open(p, encoding='utf-8').read().split('\n') if os.path.exists(p) else []
     return {key(lang, l.partition('=')[0]): l.partition('=')[2].strip() for l in ls if '=' in l and not l.startswith('//')}
 
@@ -195,12 +195,19 @@ def tap(lang, x, g, only=None):
         if lang == 'ja' and at:
             if re.search('[」』]$', ws[at - 1]) and g.get('」' + w):                # 「…」と：前面是說的話，不是「和」
                 k = '」' + w
-            elif w == 'です' and not stop[at - 1] and re.search('(?<!せ)(?<!れ)い$|かった$', C.kana(ks[at - 1])) and ks[at - 1] not in ('はい', 'くらい', 'ぐらい'):
+            elif w == 'です' and not stop[at - 1] and re.search('(?<!せ)(?<!れ)い$|かった$', C.plain(ks[at - 1])) and ks[at - 1] not in ('はい', 'くらい', 'ぐらい'):
                 k = 'い です' if g.get('い です') else w                            # 速い です：形容詞後面的 です 只是客氣，不是「是」
             elif w == 'の' and at + 1 < len(ks) and not stop[at] and ks[at + 1] in ('は', 'が', 'を', 'も') and re.search('[うくぐすつぬぶむるた]$|ない$', C.kana(ks[at - 1])) and re.search(r'[うくぐすつぬぶむるただい]$', ks[at - 1]):
                 k = 'う の' if g.get('う の') else w                                # 話す のは、待つ のを：把前面的動作當成一件事，不是「的」
             elif w == 'か' and stop[at] and any(re.match('(誰|何|どこ|どう|どちら|どっち|どんな|どれ|いつ|なに|なん)(?!.*[かも]$)', C.plain(y)) for y in ks[max([i + 1 for i in range(at) if ENDS.search(ws[i])] or [0]):at]):
                 k = 'どう か' if g.get('どう か') else w                            # 誰が…か：前面有疑問詞，中文是「呢」不是「嗎」
+            elif w in ('いる', 'いた', 'います', 'いない') and not (hit and hit[3] < at) and not stop[at - 1] and re.search('[てで]$', ks[at - 1]) and g.get('て ' + w):
+                hit, k = None, 'て ' + w                                          # 食べて いる：正在……，不是「有」
+            elif w == 'の' and stop[at] and re.search('[うくぐすつぬぶむるたいなん]$', ks[at - 1]):
+                k = ('問 の' if re.search('？[」』]*$', ws[at]) else '說 の')           # 短劇：帰ん の？ 是在問，動いてる の。 是在說明，都不是「的」
+                k = k if g.get(k) else w
+            elif w == 'から' and (stop[at] or at + 1 == len(ks) or ks[at + 1] in ('ね', 'さ')) and re.search('[うくぐすつぬぶむるただいん]$|です$|ます$', ks[at - 1]) and ks[at - 1] != 'いつ':
+                k = '說 から' if g.get('說 から') else w                            # 見てた から。：說原因，不是「從」
         out.append(hit or ((w, k, g[k], at, 1) if g.get(k) else (w, '', '', at, 1)))
     return out
 
@@ -347,6 +354,34 @@ def heard(t, v):
     return C.plain(' '.join(ws)).replace('大山', 'おおやま')
 
 
+def filler(lang, g, g1, gl, word, au):
+    """補上念法、聲音、每個字點下去跳出什麼（x['g']：這句第幾個字 → gl 的第幾個）。word 收集要拆成一塊一塊的句子裡，每一塊的中文"""
+    def full(x, voices, rate=0, tile=False, say=''):
+        ws, ks = [w for w in x['t'].split() if re.search(r'\w', w)], []
+        for w, k, z, i, n in tap(lang, x, g, g1) if tile is not None else ():      # 新字旁邊就寫著中文，不用點
+            part = [re.sub('^[「『“"(]+|[、。，．！？!?…「」『』;；“”"),]+$', '', y) for y in ws[i:i + n]]
+            part = [re.sub(r'(?<!\bMr)(?<!\bMrs)(?<!\bMs)[.:]$', '', y) for y in part]
+            t = C.plain(' '.join(part)) if lang == 'ja' else curly(' '.join(part))
+            kana = C.kana(''.join(part)) if lang == 'ja' else ''
+            ks.append(gl.setdefault((t, kana if kana != t else '', z, n), len(gl)))
+            if tile:                                                        # 講一遍那幾句要拆成一塊一塊，中文從這裡查
+                word[('' if lang == 'ja' else ' ').join(norm(lang, y) for y in ws[i:i + n])] = z
+        if ks:
+            x['g'] = ks
+        if lang == 'ja':
+            x['r'] = C.romaji(x['t'])
+        hm = lang == 'ja' and re.sub(r'[^\w]', '', x['t']) == 'ん'              # 整句只有一聲「ん。」：念慢一點，不然太短聽不到
+        x['a'] = []
+        for w in voices:
+            t = say or (heard(x['t'], w) if lang == 'ja' else shown(x['t']))
+            x['a'].append(au({**x, 'say': t} if t != (C.plain(x['t']) if lang == 'ja' else x['t']) else x, w, rate - 25 if hm else rate))
+        if lang == 'en':
+            x['t'] = curly(x['t'])
+        x.pop('ln', None), x.pop('id', None)
+        return x
+    return full
+
+
 BASE = 600                                                                # 第 1 話是 601
 
 
@@ -358,32 +393,8 @@ def pack(lang, au, pics):
             print('✗ %s 有錯，跳過：%s' % (os.path.basename(d['path']), err[:3]))
             continue
         a, b = ('f', 'm') if lang == 'ja' else ('us-f', 'us-m')
-        lv, r, g, word, toks, gl = int(d['lv']), RATE[int(d['lv'])], gloss(d, com), {}, [], {}
-
-        def full(x, voices, rate=0, tile=False):
-            """補上念法、聲音、每個字點下去跳出什麼（g：這句第幾個字 → gl 的第幾個）"""
-            ws, ks = [w for w in x['t'].split() if re.search(r'\w', w)], []
-            for w, k, z, i, n in tap(lang, x, g, d['g1']) if tile is not None else ():      # 新字旁邊就寫著中文，不用點
-                part = [re.sub('^[「『“"(]+|[、。，．！？!?…「」『』;；“”"),]+$', '', y) for y in ws[i:i + n]]
-                part = [re.sub(r'(?<!\bMr)(?<!\bMrs)(?<!\bMs)[.:]$', '', y) for y in part]
-                t = C.plain(' '.join(part)) if lang == 'ja' else curly(' '.join(part))
-                kana = C.kana(''.join(part)) if lang == 'ja' else ''
-                ks.append(gl.setdefault((t, kana if kana != t else '', z, n), len(gl)))
-                if tile:                                                    # 講一遍那幾句要拆成一塊一塊，中文從這裡查
-                    word[('' if lang == 'ja' else ' ').join(norm(lang, y) for y in ws[i:i + n])] = z
-            if ks:
-                x['g'] = ks
-            if lang == 'ja':
-                x['r'] = C.romaji(x['t'])
-            hm = lang == 'ja' and re.sub(r'[^\w]', '', x['t']) == 'ん'                  # 整句只有一聲「ん。」：念慢一點，不然太短聽不到
-            x['a'] = []
-            for w in voices:
-                say = heard(x['t'], w) if lang == 'ja' else shown(x['t'])
-                x['a'].append(au({**x, 'say': say} if say != (C.plain(x['t']) if lang == 'ja' else x['t']) else x, w, rate - 25 if hm else rate))
-            if lang == 'en':
-                x['t'] = curly(x['t'])
-            x.pop('ln', None), x.pop('id', None)
-            return x
+        lv, r, word, toks, gl = int(d['lv']), RATE[int(d['lv'])], {}, [], {}
+        full = filler(lang, gloss(d, com), d['g1'], gl, word, au)
         for x in d['new']:
             full(x, (a, b), 0, None)
             if x['pic']:
@@ -563,8 +574,8 @@ def ask(model, name, text):
     return []
 
 
-def fill(lang, model='gpt', size=60):
-    """還沒有中文的字，請 AI 照句子的意思寫，加進 _story.txt（寫完要自己看過一遍）"""
+def fill(lang, model='gpt', size=60, lint=lint, head=FILL, name='_story.txt', top='讀故事：點一個字跳出來的中文，每一話共用'):
+    """還沒有中文的字，請 AI 照句子的意思寫，加進 _story.txt（寫完要自己看過一遍）。短劇也用這個（tools/show.py）"""
     from concurrent.futures import ThreadPoolExecutor
     miss = {}
     for d, _, _ in lint(lang):
@@ -577,17 +588,17 @@ def fill(lang, model='gpt', size=60):
     def one(j):
         i, part = j
         body = '\n'.join('%d. %s　← %s' % (n + 1, w, '／'.join('%s（%s）' % x for x in miss[w][:3])) for n, w in enumerate(part))
-        rs = ask(model, 'fill_%s_%d' % (lang, i), '%s\n%s\n\n%s' % (FILL[lang], FILL_TAIL, body))
+        rs = ask(model, 'fill_%s%s%d' % (lang, name[:-4], i), '%s\n%s\n\n%s' % (head[lang], FILL_TAIL, body))
         print('  第 %d 份：%d/%d' % (i + 1, len(rs), len(part)), flush=True)
         return [(r['k'].strip(), r['zh'].strip()) for r in rs if r.get('k') and r.get('zh')]
     with ThreadPoolExecutor(3) as ex:
         got = [x for rs in ex.map(one, enumerate(jobs)) for x in rs]
-    p, have, new = os.path.join(C.ROOT, 'content', lang, '_story.txt'), shared(lang), []
+    p, have, new = os.path.join(C.ROOT, 'content', lang, name), shared(lang, name), []
     for k, zh in got:
         if key(lang, k) not in have:
             have[key(lang, k)] = zh
             new.append('%s=%s' % (k, zh.replace('=', '＝')))
-    old = open(p, encoding='utf-8').read().rstrip() if os.path.exists(p) else '// 讀故事：點一個字跳出來的中文，每一話共用。一行一個「外語=中文」。哪一話意思不一樣，寫在那一話最下面的 W'
+    old = open(p, encoding='utf-8').read().rstrip() if os.path.exists(p) else '// %s。一行一個「外語=中文」。哪一話意思不一樣，寫在那一話最下面的 W' % top
     open(p, 'w', encoding='utf-8', newline='\n').write(old + '\n' + '\n'.join(new) + '\n')
     print('%s 加了 %d 個，還缺 %d 個' % (lang, len(new), len({w for d, _, _ in lint(lang) for w in d['miss']})))
 

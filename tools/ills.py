@@ -8,6 +8,7 @@ import hashlib, json, math, os, random, re, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import story
+import show
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage as nd
 
@@ -366,7 +367,7 @@ def table():
 def main(only):
     W, S, E, G = table()
     kinds = {n: j['k'] for n, j in json.load(open(os.path.join(ROOT, 'tools', 'ills', 'list.json'), encoding='utf-8')).items()}
-    use = {v[0].split('*')[0] for l in W.values() for v in l.values()} | set(S.values()) | {x for v in E.values() for x in v.split()} | set(G.values()) | {'cup1', 'cal_today'} | story.art()
+    use = {v[0].split('*')[0] for l in W.values() for v in l.values()} | set(S.values()) | {x for v in E.values() for x in v.split()} | set(G.values()) | {'cup1', 'cal_today'} | story.art() | show.art()
     os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
     made = json.load(open(KEEP, encoding='utf-8')) if os.path.exists(KEEP) else {}
     miss = sorted(n for n in use if not os.path.exists(raw(n)) and n not in made)

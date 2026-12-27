@@ -40,7 +40,8 @@ def kk(ph):
 
 
 # 字典第一種念法不是課文裡的意思，或不是台灣課本的寫法：自己指定
-FIX = {'a': 'ə', 'the': 'ðə', 'an': 'ən', 'and': 'ænd', 'to': 'tu', 'of': 'əv', 'for': 'fɔr', 'excuse': 'ɪkˋskjuz', 'use': 'juz', 'live': 'lɪv', 'read': 'rid', 'close': 'kloz', 'coffee': 'ˋkɔfi',
+FIX = {**{w: '%s' % k for w, k in (x.split('=') for x in "aww=ɔ coulda=ˋkʊdə couldja=ˋkʊdʒə coupla=ˋkʌplə cuppa=ˋkʌpə didja=ˋdɪdʒə letcha=ˋlɛtʃə meetcha=ˋmitʃə shoulda=ˋʃʊdə sorta=ˋsɔrtə whaddaya=ˋwʌdəjə whatcha=ˋwʌtʃə where'dja=ˋwɛrdʒə woulda=ˋwʊdə wouldja=ˋwʊdʒə".split())},      # 講快黏在一起的字
+       'a': 'ə', 'the': 'ðə', 'an': 'ən', 'and': 'ænd', 'to': 'tu', 'of': 'əv', 'for': 'fɔr', 'excuse': 'ɪkˋskjuz', 'use': 'juz', 'live': 'lɪv', 'read': 'rid', 'close': 'kloz', 'coffee': 'ˋkɔfi',
        'wifi': 'ˋwaɪˏfaɪ', 'fi': 'faɪ', 'wi': 'waɪ', 'pop': 'pɑp', 'k': 'ke', 'unsweetened': 'ʌnˋswitn̩d', 'minibar': 'ˋmɪnɪˏbɑr', 'lowercase': 'ˋloɚˏkes', 'ramen': 'ˋrɑmən', 'aids': 'edz',
        'id': 'ˋaɪˋdi', 'perfect': 'ˋpɝfɪkt', 'refund': 'ˋriˏfʌnd', 'refunds': 'ˋriˏfʌndz', 'refills': 'ˋrifɪlz', 'separate': 'ˋsɛprət', 'used': 'just', 'discount': 'ˋdɪskaʊnt', 'discounts': 'ˋdɪskaʊnts', 'insert': 'ɪnˋsɝt',
        'sunscreen': 'ˋsʌnˏskrin', 'umbrella': 'ʌmˋbrɛlə', 'upset': 'ʌpˋsɛt', 'sometimes': 'ˋsʌmˏtaɪmz', 'enjoy': 'ɪnˋdʒɔɪ', 'enjoying': 'ɪnˋdʒɔɪɪŋ', 'exit': 'ˋɛksɪt', 'february': 'ˋfɛbruˏɛri', 'thirty': 'ˋθɝti', 'usually': 'ˋjuʒuəli', 'actually': 'ˋæktʃuəli',

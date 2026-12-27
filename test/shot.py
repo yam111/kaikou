@@ -46,6 +46,22 @@ def data(lang):
     return d
 
 
+# Windows 上的蘋果核心不能解 mp3（真的 iPhone 可以）：換成假的播放器，長度照檔案大小算、放得比較快，畫面的流程一樣走得完
+FAKE = r"""(() => {
+  const P = HTMLMediaElement.prototype, S = new WeakMap(), FAST = 5;
+  const s = e => { let x = S.get(e); if (!x) S.set(e, x = { src: '', at: 0, on: 0, t: 0, dur: .5, ready: Promise.resolve() }); return x; };
+  const now = x => Math.min(x.dur, x.at + (x.on ? (performance.now() - x.t) / 1000 * FAST : 0));
+  const go = (e, x) => { clearTimeout(x.h); x.t = performance.now(); x.on = 1; x.h = setTimeout(() => { if (!x.on) return; x.at = x.dur; x.on = 0; e.dispatchEvent(new Event('ended')); }, (x.dur - x.at) * 1000 / FAST); };
+  const def = (k, get, set) => Object.defineProperty(P, k, { configurable: true, get() { return get(s(this), this); }, set(v) { set?.(s(this), v, this); } });
+  def('src', x => x.src, (x, v, e) => { clearTimeout(x.h); x.src = v; x.at = x.on = 0; x.ready = fetch(v).then(r => r.blob()).then(b => { x.dur = Math.max(.3, b.size / 6000); setTimeout(() => e.dispatchEvent(new Event('loadedmetadata')), 0); }).catch(() => {}); });
+  def('currentTime', now, (x, v, e) => { x.at = v; if (x.on) go(e, x); });
+  def('duration', x => x.dur);
+  def('paused', x => !x.on);
+  P.play = function () { const x = s(this); return x.ready.then(() => { if (x.at >= x.dur) x.at = 0; go(this, x); }); };
+  P.pause = function () { const x = s(this); if (!x.on) return; x.at = now(x); x.on = 0; clearTimeout(x.h); setTimeout(() => this.dispatchEvent(new Event('pause')), 0); };
+})();"""
+
+
 class App:
     def __init__(self, lang='ja', ear=None, quiet=False, state=None):
         # KK_URL＝改測線上版；KK_WEBKIT=1＝用 Safari 的核心（iPhone 用的那種）
@@ -61,6 +77,8 @@ class App:
         self.p.on('response', lambda r: self.err.append('抓不到 %s %s' % (r.status, r.url)) if r.status >= 400 else None)
         import json
         st = state or {'v': 1, 'lang': lang, 'set': {'quiet': quiet}}
+        if os.environ.get('KK_WEBKIT') and os.name == 'nt':
+            self.p.add_init_script(FAKE)
         self.p.add_init_script("if(!localStorage.KK1)localStorage.KK1=%s;%s" % (json.dumps(json.dumps(st)), ear or 'window.__ear=()=>new Promise(()=>{});'))
         self.p.goto(self.url)
         try:

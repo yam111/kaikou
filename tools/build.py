@@ -5,6 +5,8 @@ import extra
 import kk
 import pics
 import story
+import show
+import mix
 import tiles
 import tone
 import zero
@@ -12,12 +14,18 @@ import zero
 # 聲音：代號 → (edge-tts 聲音, 音高, 語速)
 VOICE = {
     'ja': {'f': ('ja-JP-NanamiNeural', 0, 0), 'm': ('ja-JP-KeitaNeural', 0, 0), 'of': ('ja-JP-NanamiNeural', -22, -8), 'om': ('ja-JP-KeitaNeural', -14, -8),
-           'f2': ('ja-JP-NanamiNeural', 14, 6), 'k': ('ja-JP-NanamiNeural', 38, 2), 'om2': ('ja-JP-KeitaNeural', 12, 10)},                             # 後面這三個是故事裡的人：美紀、小孩、講話又快又大聲的川島先生
+           'f2': ('ja-JP-NanamiNeural', 14, 6), 'k': ('ja-JP-NanamiNeural', 38, 2), 'om2': ('ja-JP-KeitaNeural', 12, 10),                             # 後面這三個是故事裡的人：美紀、小孩、講話又快又大聲的川島先生
+           # 聽短劇的人
+           'miki': ('ja-JP-NanamiNeural', 16, 8), 'lin': ('ja-JP-NanamiNeural', -4, 0), 'oyama': ('ja-JP-KeitaNeural', -22, -10), 'kawashima': ('ja-JP-KeitaNeural', 10, 10), 'yuta': ('ja-JP-NanamiNeural', 40, 4), 'ekicho': ('ja-JP-KeitaNeural', 0, -2),
+           'ekicho_hoarse': ('ja-JP-KeitaNeural', -6, -12), 'kyaku': ('ja-JP-KeitaNeural', 16, 6), 'hoso': ('ja-JP-NanamiNeural', -10, -10), 'clock': ('ja-JP-NanamiNeural', 60, 14), 'duo': ('ja-JP-KeitaNeural', -4, 8)},
     'en': {'us-f': ('en-US-AvaNeural', 0, 0), 'us-m': ('en-US-AndrewNeural', 0, 0), 'us-f2': ('en-US-EmmaNeural', 0, 0), 'us-m2': ('en-US-BrianNeural', 0, 0),
            'uk-f': ('en-GB-HollieNeural', 0, 0), 'uk-m': ('en-GB-OliverNeural', 0, 0), 'au-f': ('en-AU-NatashaNeural', 0, 0), 'au-m': ('en-AU-WilliamMultilingualNeural', 0, 0),
            'in-f': ('en-IN-NeerjaNeural', 0, 0), 'in-m': ('en-IN-PrabhatNeural', 0, 0), 'sg-f': ('en-SG-LunaNeural', 0, 0), 'sg-m': ('en-SG-WayneNeural', 0, 0),
            'ie-m': ('en-IE-ConnorNeural', 0, 0), 'ca-f': ('en-CA-ClaraNeural', 0, 0),
-           'us-of': ('en-US-MichelleNeural', -14, -8), 'us-om': ('en-US-ChristopherNeural', -12, -8)},                                                  # 故事裡的奶奶、聲音很低的圖書館員
+           'us-of': ('en-US-MichelleNeural', -14, -8), 'us-om': ('en-US-ChristopherNeural', -12, -8),                                                  # 故事裡的奶奶、聲音很低的圖書館員
+           # 聽短劇的人
+           'lin': ('en-US-AvaNeural', 0, 0), 'jo': ('en-US-EmmaNeural', 6, 6), 'marcus': ('en-US-ChristopherNeural', -6, -4), 'danny': ('en-US-AndrewNeural', 0, 4), 'rose': ('en-US-MichelleNeural', -14, -4), 'bob': ('en-US-RogerNeural', 0, 4),
+           'bell': ('en-US-EricNeural', -10, -6), 'driver': ('en-US-SteffanNeural', -4, 2), 'man': ('en-US-GuyNeural', 0, 6), 'woman': ('en-US-JennyNeural', -4, 4), 'reporter': ('en-US-AriaNeural', 0, 4), 'mom': ('en-HK-YanNeural', -8, -10)},
 }
 MODEL = {'ja': ('f', 'm'), 'en': ('us-f', 'us-m')}               # 他要學的句子：兩個人各念一次
 FIX = os.path.join(C.ROOT, 'tools', 'tts_fix.json')                # 合成語音會念錯的句子，改餵這個寫法
@@ -28,11 +36,11 @@ def speak_text(lang, t, fix):
     return fix.get(s, s).replace('あはは', 'アハハ')              # 平假名會被念成 a wa wa
 
 
-def whom(lang, zs, ds, au):
+def whom(lang, zs, ds, au, plays=()):
     """每一句標上能對誰講：u 是 1 對誰都可以、2 對長輩主管客戶要換一句、3 先不要對他們講、4 只對熟的朋友講。
     回傳 {第幾段: {句子: 換成的那句}}，跟那一段的課文放在同一包"""
     ok, sw = tone.judge(lang)
-    out = {i: {} for i in ds}
+    out = {i: {} for i in [*ds, 't']}
 
     def put(x, i):
         s = tone.zi(lang, x['t'])
@@ -48,6 +56,9 @@ def whom(lang, zs, ds, au):
                 y['a'] = [au(y, MODEL[lang][0])]
                 if lang == 'ja':
                     y['r'] = C.romaji(y['t'])
+    for e in plays:                                                         # 短劇：他演的那個人的台詞，也標能對誰講
+        for x in [x for g in e['pages'] for x in g['x'] if x.get('who') in e['me']]:
+            put(x, 't')
     for l in zs:
         for s in l['steps'] + l.get('more', []):
             for x in [s] if s.get('k') in ('join', 'swap', 'recall', 'versus', 'pick') else [x for x in s.get('lines', []) if x['who'] == 'me']:
@@ -138,7 +149,8 @@ def main():
                 d.pop(k, None)
             ds[no // 100].append(d)
         zs = zero.pack(lang, au, names)                                   # 從零開始的課、怎麼講才禮貌的課
-        bs = whom(lang, zs, ds, au)
+        ts = show.pack(lang, au, lambda d, pages: mix.ask(lang, d, pages, voices), lambda x, r: mix.both(lang, [au(x, v, r) for v in ('oyama', 'kawashima')], voices))      # 聽短劇：自成一包
+        bs = whom(lang, zs, ds, au, ts)
         zs, ms = [z for z in zs if z['no'] < 400], [z for z in zs if z['no'] > 400]
         ss = story.pack(lang, au, names)                                  # 讀故事：自成一包，用到才下載
         story.learned(lang, ss, {k for z in zs + ms for k in z['word']} | {story.norm(lang, w) for l in ds.values() for d in l for k in d['say'] for s in k['s'] for w in s['t'].split()})
@@ -153,6 +165,8 @@ def main():
         have = {d['no'] for i in (2, 3) for d in ds[i]}                  # 首頁先看得到有哪幾組、各幾個；課文在另外那兩包
         out['more'] = [{**s, 'groups': [{**g, 'nos': [n for n in g['nos'] if n in have]} for g in s['groups'] if have & set(g['nos'])]} for s in later if ds[s['id']]]
         out['story'] = story.books(lang, ss)
+        story.learned(lang, ts, {k for z in zs + ms for k in z['word']} | {story.norm(lang, w) for l in ds.values() for d in l for k in d['say'] for s in k['s'] for w in s['t'].split()})
+        out['show'] = show.shows(lang, ts)
         # 隨身：聽數字（每題換一個人念）、五十音
         who = {'ja': ('f', 'm', 'of', 'om'), 'en': ('us-f', 'uk-m', 'us-m', 'au-f', 'uk-f', 'in-f', 'us-m2', 'au-m')}[lang]
         out['num'] = extra.ja() if lang == 'ja' else extra.en()
@@ -165,7 +179,7 @@ def main():
                 x['r'], x['a'] = C.romaji(x['t']), [au(x, 'f')]
                 x['v'] = [{'t': t, 'zh': zh, 'r': C.romaji(t), 'a': [au({'t': t}, 'm')]} for t, zh in x['v']]
             out['kana'] = {x['c']: {'r': x['r'], 'a': au({'t': x['c'], **x}, 'f', -10)} for x in extra.kana()}
-        tl, own = tiles.pack(lang), {k: int(name.split('-')[2][:1]) if name[:3] == 'adv' else 's' if name[:5] == 'story' else 0 for name, ls, _ in tiles.rows(lang, '') for k, _, _ in ls}
+        tl, own = tiles.pack(lang), {k: int(name.split('-')[2][:1]) if name[:3] == 'adv' else 's' if name[:5] == 'story' else 't' if name[:4] == 'show' else 0 for name, ls, _ in tiles.rows(lang, '') for k, _, _ in ls}
         out['tiles'] = {k: v for k, v in tl.items() if not own.get(k)}   # 不出聲排句子：每一句還有哪些排法也對、多放哪幾塊用不到的
         no = []
         if lang == 'en':                                                 # 音標：一打開就要的跟課文放一起，進階場合才用到的字放在那一包
@@ -182,16 +196,19 @@ def main():
                 print('%s：進階第 %d 段 %d 個場合、檔案 %.0f KB' % (lang, i - 1, len(ds[i]), os.path.getsize(f) / 1024))
             elif os.path.exists(f):
                 os.remove(f)
-        lx = {}
-        if lang == 'ja':
-            story.lexicon(lx, story.load(lang))
-        p = {'story': ss, 'tiles': {k: v for k, v in tl.items() if own.get(k) == 's'}, 'lex': {k: v for k, v in lx.items() if v not in lex.get(k, '').split('|')}}
-        if lang == 'en':
-            p['kk'], n = kk.table(p, out['kk'])
-            no += n
-        f = os.path.join(C.ROOT, 'data', lang + '_s.json')
-        json.dump(p, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-        print('%s：故事 %d 話、檔案 %.0f KB' % (lang, len(ss), os.path.getsize(f) / 1024))
+        for i, ls, m, name in (('s', ss, story, '故事 %d 話'), ('t', ts, show, '短劇 %d 集')):
+            lx = {}
+            if lang == 'ja':
+                m.lexicon(lx, m.load(lang))
+            p = {'story': ls, 'tiles': {k: v for k, v in tl.items() if own.get(k) == i}, 'lex': {k: v for k, v in lx.items() if v not in lex.get(k, '').split('|')}}
+            if bs.get(i):
+                p['boss'] = bs[i]
+            if lang == 'en':
+                p['kk'], n = kk.table(p, out['kk'])
+                no += n
+            f = os.path.join(C.ROOT, 'data', '%s_%s.json' % (lang, i))
+            json.dump(p, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            print('%s：%s、檔案 %.0f KB' % (lang, name % len(ls), os.path.getsize(f) / 1024))
         if no:
             print('⚠ 字典沒有的字 %d 個，有這些字的句子不會打分數，到 tools/kk.py 的 FIX 補：%s' % (len(no), ' '.join(no)))
         json.dump(out, open(os.path.join(C.ROOT, 'data', lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

@@ -1,0 +1,65 @@
+@no 12
+@title Slow Down
+@zh 講慢一點
+@sum 小琳的媽媽第一次來美國。她每天都在學英文，可是大家講得好快。
+@lv 3
+@cast Lin=lin 小琳; Mom=mom 媽媽; Jo=jo 喬; Danny=danny 丹尼; Rose=rose 蘿絲
+@me Lin; Mom
+@bg airport
+
+B a flight | 飛機航班 |
+B study | 讀書、學習 |
+B excited | 興奮、期待 |
+B an oven | 烤箱 |
+
+P en-t12-1
+> Lin | Mom! Over here! How was your flight? | 媽！這邊！飛得還好嗎？
+> Mom | It was very long, thank you. How are you? | 很久，謝謝你。你好嗎？
+> Lin | Mom, you're speaking English! | 媽，你在講英文耶！
+> Mom | Yes. I study every day. | 對，我每天都在學。
+> Lin | Come on, give me your bag. Everybody's waiting. You're gonna love them! | 來，包包給我。大家都在等了，你一定會喜歡他們！ | C'mon, gimme your bag. Everybody's waiting. You're gonna love 'em!
+> Mom | ...Pardon? | ……對不起，你說什麼？
+
+P en-t12-2 | home
+> Jo | Hi! You must be Lin's mom! We've heard so much about you! | 嗨！你一定是小琳的媽媽！我們常常聽她說到你！
+> Danny | What do you wanna drink? | 你想喝什麼？ | Whaddaya wanna drink?
+> Mom | I am sorry. My English is not very good. | 對不起，我的英文不太好。
+> Lin | Guys, slow down. | 各位，講慢一點。
+> Danny | Oh, sorry! What do you want to drink? | 喔，對不起！你想喝什麼？
+> Mom | Ah! Water, please. | 啊！水，謝謝。
+> Rose | Did you eat? | 你吃了沒？
+> Mom | Oh! I know that one! | 喔！這句我會！
+
+P -
+> Mom | Lin, you talk so fast now. | 小琳，你現在講話好快。
+> Lin | Me? No, I don't! I'm just kinda excited, and we've gotta get the food out of the oven, and... | 我？哪有！我只是有點興奮，而且我們得把菜從烤箱拿出來，還有…… | Me? No, I don't! I'm just kinda excited, and we've gotta get the food outta the oven, and...
+> Mom | Lin. | 小琳。
+> Lin | Yeah? | 嗯？
+> Mom | Sorry, can you say that again? | 不好意思，可以再說一次嗎？
+
+F C'mon | Come on | 來吧、快點、拜託 | Come on 黏成 C'mon。語氣不一樣，意思就不一樣：叫人過來、催人快點、說「拜託，怎麼可能」。請人進來的 C'mon in! 對誰都可以；催人的，只跟熟的人講。 | 3
+= C'mon, let's go! | Come on, let's go! | 快點，我們走吧！ | 等等，先不要走！ | 你們先走吧！
+= C'mon in! | Come on in! | 請進！ | 快出去！ | 有人在嗎？
+
+F gonna tell 'em | going to tell them | 會跟他們說 | 真的講話的時候，一句裡常常黏兩三個地方：going to 變成 gonna，them 變成 'em。前面都學過，合在一起聽聽看。 | 1
+= I'm gonna tell 'em. | I'm going to tell them. | 我會跟他們說。 | 我跟他（男生）說過了。 | 我不想跟他們說。
+= We gotta get outta here. | We've got to get out of here. | 我們得離開這裡。 | 我們得待在這裡。 | 我們拿到了。
+= Whatcha gonna do? | What are you going to do? | 你要怎麼做？ | 你做了什麼？ | 你做完了嗎？
+= I dunno, I kinda like it. | I don't know, I kind of like it. | 不知道耶，我還滿喜歡的。 | 我知道你喜歡它。 | 我一點都不喜歡。
+
+Q 小琳的媽媽為什麼聽不懂？ | 大家講得太快 | 她沒學過英文 | 太吵了 | 2-4 | 先
+Q 媽媽聽懂了蘿絲的哪一句話？ | 你吃了沒 | 你想喝什麼 | 請進 | 2-7 | 先
+Q 小琳跟以前比，有什麼不一樣？ | 她講英文變快了 | 她不講英文了 | 她變安靜了 | 3-1
+Q 媽媽最後說了什麼？ | 可以再說一次嗎 | 我要回家了 | 我聽懂了 | 3-5
+
+T 請對方講慢一點 | 聽不懂不用說「我英文不好」。直接請對方講慢一點，大家都會很樂意。 | Could you speak a little more slowly, please? | 可以請你講慢一點嗎？
+
+W 1-1 over here=在這裡
+W 1-3 you're=你在
+W 1-5 come on=來; you're gonna=你一定會
+W 3-1 so=好、這麼
+W 3-2 we've=我們
+W f1-2 c'mon in=請進
+W f2-1 i'm gonna=我會; 'em=他們
+W f2-2 get outta here=離開這裡
+W f2-3 whatcha gonna=你要……什麼
