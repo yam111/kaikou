@@ -84,9 +84,9 @@ N It's a bit hard to explain with just words. | 光用講的有點難說明。 |
 N Can we look at the video together while we talk? | 我們可以一邊看影片一邊講嗎？ | -
 E Can you show me the video? | 可以給我看影片嗎？
 W share 說你分享一下畫面
-W send 說你等一下把影片寄給他
+W send 說你現在沒辦法分享畫面，等一下寄給他
+A send | Sorry, I can't share my screen right now. I'll email it to you later. | 抱歉，我現在沒辦法分享畫面，等一下寄給你。 | email/send/can't share
 A share | Sure, let me share my screen. | 好，我分享一下我的畫面。 | share/screen
-A send | I'll email you the video later. | 我等一下把影片寄給你。 | email/send
 R share | Ah, I can see it now. Yes, that part. | 啊，現在看到了。對，就是那段。
 R send | Okay, I'll watch it when I get it. | 好，我收到再看。
 # sum

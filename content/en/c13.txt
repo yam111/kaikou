@@ -114,7 +114,7 @@ W none 沒有，你只有一張一百的
 W have 有，你有一些小鈔
 A none | Sorry, I only have a hundred. | 不好意思，我只有一百塊的。 | hundred/100/only/^no
 A have | Yeah, I have some small bills. | 有，我有一些小鈔。 | small/yeah/yes/have
-R none | That's okay. I'll get change next door. | 沒關係，我去隔壁攤換。
+R none | That's okay. I'll get change next door. ...Here's your change! | 沒關係，我去隔壁攤換。……來，找你錢！
 R have | Oh, great. That helps a lot. | 太好了，真是幫了大忙。
 Z Thanks so much! Enjoy your mugs. | 謝謝你！好好用這兩個杯子喔。
 

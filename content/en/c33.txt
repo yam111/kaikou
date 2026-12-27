@@ -95,7 +95,7 @@ I Guitar music. I used to play a little, years ago. | 吉他音樂，很多年�
 I Music with no words. I listen to it when I read. | 沒有人唱的音樂，我看書的時候聽。 | 沒有人唱的音樂，看書的時候聽
 Q 對方喜歡什麼樣的歌？
 # slow ! >why <you
-N To be honest, slow songs aren't really my thing. | 老實說，慢歌不太是我的菜。 | -
+N I don't usually go for slow songs, but I like this one. | 我平常不太聽慢歌，不過這首我喜歡。 | -
 E I don't usually like slow songs. | 我平常不太喜歡慢歌。
 W night 先說可以理解，再說你睡不著的時候會聽這首
 A night | Fair enough. I listen to this one when I can't sleep. | 可以理解。這首我都是睡不著的時候聽。 | sleep/night
@@ -107,7 +107,7 @@ W ok 只唱一點點，找她一起唱
 W no 說你完全不會唱，只愛聽
 A ok | Okay, but just a little. Sing along with me. | 好，可是只唱一點點喔，你跟我一起唱。 | with me/a little/together/okay
 A no | I can't sing at all. I just love listening. | 我完全不會唱，我只愛聽。 | can't/listening/^no
-R ok | All right, but quietly. People are reading. | 好啊，不過小聲點，有人在看書。
+R ok | All right, I'll hum along, but quietly. People are reading. | 好啊，我跟著哼，不過小聲點，有人在看書。
 R no | Ha, me neither. Let's leave it to her. | 哈，我也不會，就交給她唱吧。
 Z Thanks for sharing your song. You've made my day. | 謝謝你跟我分享你的歌，我今天好開心。
 Z I'm here every Saturday. Come and find me again. | 我每個星期六都在，再來找我喔。
@@ -123,3 +123,4 @@ voice=聲音; focus=專心; taste=品味; remind=讓（人）想起、提醒; da
 trip=旅行; beach=海邊; bed=床; across=（come across＝碰巧知道）; student=學生; understand=聽懂、看懂; along=（sing along＝跟著一起唱）
 music's=音樂是
 fair enough=可以理解、有道理
+hum=哼歌; hum along=跟著哼

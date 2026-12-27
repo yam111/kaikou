@@ -119,7 +119,7 @@ C 朋友小聲跟你說她很冷。幫她跟醫生說。
 A cold | She says she's really cold. | 她說她很冷。 | cold/freezing/chilly
 R cold | Okay, I'll get her a blanket. | 好，我去拿條毯子給她。
 R cold | Oh, let me turn the heat up a little. | 喔，我把暖氣調高一點。
-Z Take care of her, and come back if it gets worse. | 好好照顧她，變嚴重就再過來。
+Z Take good care of her, and let us know if it gets worse. | 好好照顧她，變嚴重的話跟我們說。
 Z You're a good friend. Make sure she gets some rest. | 你真是個好朋友，記得讓她多休息。
 
 [地雷]

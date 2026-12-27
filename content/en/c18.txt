@@ -102,7 +102,7 @@ A notyet | Not yet. Can you see the red sign? | 還沒。您看得到紅色招�
 A see | Yeah. Can you see me waving? | 看到了。您看得到我在揮手嗎？ | waving/^yeah/^yes/i see
 R notyet | Yeah, I see it. Okay, look to your left! | 有，看到了。好，您往左邊看！
 R see | Oh, there you are! | 喔，看到您了！
-# oneway ! >near <meet
+# oneway ! >where <meet
 N This is a one-way street, so I can't turn in. You might have to walk a little. | 這條是單行道，我轉不進去。可能要請您走一點路。 | -
 E I can't drive in there. Can you walk a little? | 我開不進去，您可以走一點路嗎？
 W corner 沒關係，說你可以走一點路

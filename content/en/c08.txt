@@ -100,7 +100,7 @@ W sauce 請他把那個醬另外放
 W check 再確認一次，醬裡沒有牛肉
 A check | So there's no beef in the sauce, right? | 所以醬裡沒有牛肉，對吧？ | no beef/beef in/any beef
 A sauce | Could you put the sauce on the side? | 醬可以另外放嗎？ | on the side/sauce
-R check | Right. No beef in the sauce. I just asked. | 對，醬裡沒有牛肉，我剛剛問過了。
+R check | Right. There's no beef in it at all. | 對，裡面完全沒有牛肉。
 R sauce | Sauce on the side for your friend. You got it. | 您朋友那份，醬另外放，沒問題。
 # allergy ! >cant <plan
 N Is that an allergy, or just a preference? | 是過敏，還是只是不吃？ | -

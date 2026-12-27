@@ -76,7 +76,7 @@ A egg | First, cook the eggs. Then cook the tomatoes. | 先炒蛋，再炒番茄
 R egg | Eggs first. Okay, here we go! | 先炒蛋。好，開始囉！
 # sugar
 N How much sugar do I put in? | 糖要放多少？ | -
-N Wait, sugar? In tomatoes? How much? | 等等，糖？加在番茄裡？加多少？ | -
+N Do we need sugar? How much? | 要放糖嗎？放多少？ | -
 E How much sugar? | 糖要多少？
 W spoon 一小匙就好
 W warn 提醒他，加太多吃起來會像甜點

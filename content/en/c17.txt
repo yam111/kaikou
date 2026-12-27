@@ -101,12 +101,12 @@ Q 飯店的錢誰付？
 # bag ! >what <flight
 N Did you already check your bags? | 行李已經託運了嗎？ | -
 E Did you check any bags? | 有託運行李嗎？
-W yes 大的已經託運了
+W yes 只託運了一個，其他還在身上
 W no 還沒，都在手上
+A yes | Just one. We still have the others with us. | 只託運了一個，其他的還在我們身上。 | just one/one/others/^yeah/^yes
 A no | No, we still have them. | 還沒，都還在我們這裡。 | ^no/still/have them
-A yes | Yeah, we already checked the big ones. | 對，大的已經託運了。 | checked/^yeah/^yes/already
 R no | Good. Just keep them with you. | 很好，先帶著就好。
-R yes | Okay. You can pick them up downstairs. | 好的，您可以到樓下領。
+R yes | Okay. You can pick that one up downstairs. | 好的，那一個您可以到樓下領。
 # one ! >people <flight
 N There's one seat left tonight. Does one of you want it? | 今晚還剩一個位子，你們有一位要先走嗎？ | -
 E There's only one seat tonight. Do you want it? | 今晚只有一個位子，要嗎？
@@ -129,3 +129,4 @@ got canceled=取消了; connecting flight=要轉搭的班機; connecting=轉接�
 fly=飛、搭飛機
 fly together=坐同一班飛機
 big=大的; help us with=幫我們處理
+others=其他的

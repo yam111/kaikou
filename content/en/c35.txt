@@ -84,7 +84,7 @@ C 換你問他：這樣可以嗎。
 A back | Does that work for you? | 這樣你可以嗎？ | work for you/okay/sound good/think/all right
 I Yeah, all good. You book the hotel, I'll find the food. | 可以啊，你訂飯店，我來找吃的。 | 我訂飯店，他找吃的
 I Sure, but I want one day with no plan at all. | 可以，不過我想留一天完全不計畫。 | 可以，但留一天不計畫
-I Let me sleep on it. I'll tell you tomorrow. | 讓我想一個晚上，明天跟你說。 | 還要想，明天回答
+I I think so, but let me sleep on it. | 應該可以，不過讓我再想一個晚上。 | 應該可以，但還要再想一個晚上
 Q 他最後怎麼說？
 # third ! >plan <half
 N Oh, by the way, our other friend wants to plan every single hour. | 喔對了，我們另一個朋友想把每個小時都排好。 | -
@@ -96,8 +96,8 @@ A much | I'm not so sure about that. It sounds tiring. | 這我不太認同，�
 R much | Right? That's not a holiday. That's a job. | 對吧？那不是度假，是上班。
 R talk | Good idea. I'll text him tonight. | 好主意，我今晚傳訊息給他。
 # upset ! >why <half
-N Wait, so now you want to plan everything? That's no fun. | 等等，所以你現在想全部先排好？這樣不好玩耶。 | -
-E You want to plan everything? | 你想全部都先排好？
+N Wait, so you want to book everything first? That's no fun. | 等等，所以你想全部都先訂好？這樣不好玩耶。 | -
+E You want to book everything? | 你想全部都先訂好？
 W sorry 說不好意思，你只是想讓大家玩得開心
 A sorry | Sorry. I just want us to have a good time. | 不好意思，我只是想讓大家玩得開心。 | sorry/good time/have fun
 R sorry | No, no, that's on me. You're just being careful. | 沒有沒有，是我不好，你只是比較小心。

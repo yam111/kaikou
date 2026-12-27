@@ -79,7 +79,7 @@ A dinner | When we go out for dinner, could you put it in our room? | 我們出�
 R dinner | While you're at dinner. Got it. | 你們吃晚餐的時候，知道了。
 # time s
 N What time should it be ready? | 幾點要準備好呢？ | -
-N And what time will you be back? | 那你們幾點會回來呢？ | -
+N And what time do you need it by? | 那您幾點以前要呢？ | -
 E By what time? | 幾點以前呢？
 W eight 八點以前全部準備好
 A eight | Could you have everything ready by eight? | 八點以前，可以全部準備好嗎？ | eight/8/everything

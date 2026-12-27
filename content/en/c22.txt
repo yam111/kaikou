@@ -79,7 +79,7 @@ W wash 出門以前會全部收拾乾淨
 A wash | Before I go out, I'll clean everything up. | 出門以前，我會全部收拾乾淨。 | clean/wash
 R wash | Oh, you're a star. Thank you. | 哎呀，你真好，謝謝。
 # coffee
-C 架子上有一壺咖啡，聞起來好香。問她可不可以自己倒。
+C 架子上有一壺咖啡。問她可不可以自己倒。
 A coffee | Can I just help myself to the coffee? | 咖啡我可以自己倒嗎？ | coffee
 I Sure. There's milk in the fridge, too. | 可以，冰箱裡還有牛奶。 | 可以，冰箱有牛奶
 I Of course. It's two dollars a cup. | 當然可以，一杯兩塊錢。 | 可以，一杯兩塊錢

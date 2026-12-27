@@ -96,8 +96,8 @@ W esim 你的手機可以用 eSIM，就選 eSIM
 W card 要實體卡，請他幫你裝
 A card | A card, please. Can you put it in for me? | 我要實體卡，可以幫我裝嗎？ | card/put it in
 A esim | eSIM, please. My phone works with it. | 我要 eSIM，我的手機可以用。 | sim/esim/e-sim
-R card | Sure. Can I see your phone? | 好，手機借我一下好嗎？
-R esim | Great. Just scan this code. | 好，掃這個碼就可以了。
+R card | Sure. Can I see your phone? ...Okay, it's in. | 好，手機借我一下好嗎？……好，裝好了。
+R esim | Great. Just scan this code. ...Okay, it's working. | 好，請掃這個碼。……好，可以用了。
 # id ! <setup
 N Do you have your passport with you? | 您有帶護照嗎？ | -
 E Can I see your passport? | 可以看一下您的護照嗎？

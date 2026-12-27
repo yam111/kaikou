@@ -63,9 +63,9 @@ W late 跟這裡比，台灣的店開到很晚
 A late | Compared to here, stores in Taiwan stay open really late. | 跟這裡比，台灣的店開到很晚。 | stores/open/late
 R late | Man, I'd love that. This whole town shuts down at eight. | 哇，真羨慕。這整個小鎮八點就都關門了。
 # work s
-N But isn't that hard on the people who work there? | 可是在那裡上班的人不會很辛苦嗎？ | -
+N Do you think it's good, staying open that late? | 開到那麼晚，你覺得好嗎？ | -
 N So is it a good thing, being open that late? | 那開到那麼晚，是好事嗎？ | -
-E Is that hard for the workers? | 上班的人會不會很辛苦？
+E Is that a good thing? | 這樣好嗎？
 W hard 好處是很方便，可是在那裡上班的人很辛苦
 A hard | The good thing is it's convenient, but it's hard on the workers. | 好處是很方便，可是在那裡上班的人很辛苦。 | convenient/workers/hard on
 R hard | Yeah, I used to work nights at a gas station. It's rough. | 對啊，我以前在加油站上過夜班，很累。
