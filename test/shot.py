@@ -10,6 +10,21 @@ class H(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, *a): pass
 
+    def do_GET(self):
+        # KK_SLOW=4：假裝手機很慢，每聽一次多花 4 倍時間（看收音會不會因為慢就提早收掉）
+        n = os.environ.get('KK_SLOW')
+        if not n or not self.path.split('?')[0].endswith('/js/ear-work.js'):
+            return super().do_GET()
+        s = open(ROOT + '/js/ear-work.js', encoding='utf-8').read()
+        assert 'understand, level' in s
+        s = s.replace('understand, level', 'understand as und_, level', 1) + '\nasync function understand(...a) { const t = performance.now(), r = await und_(...a); await new Promise(f => setTimeout(f, (performance.now() - t) * %s)); return r; }\n' % float(n)
+        b = s.encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/javascript')
+        self.send_header('Content-Length', str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
 
 def serve():
     while True:

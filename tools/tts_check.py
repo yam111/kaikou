@@ -225,14 +225,15 @@ def en():
     os.add_dll_directory(lib)
     os.environ['PATH'] = lib + os.pathsep + os.environ['PATH']
     from faster_whisper import WhisperModel
-    m = WhisperModel('medium', device='cuda', compute_type='int8_float16')
+    # KK_CPU=1：顯示卡有別人在用，改用處理器慢慢聽
+    m = WhisperModel('medium', device='cpu', compute_type='int8', cpu_threads=5) if os.environ.get('KK_CPU') else WhisperModel('medium', device='cuda', compute_type='int8_float16')
     done = load('en')
     todo = [h for h, x in V.items() if x['lang'] == 'en' and h not in done]
     print('要聽 %d 個' % len(todo), flush=True)
     for i, h in enumerate(todo):
         seg, _ = m.transcribe(path(h), language='en', beam_size=5, condition_on_previous_text=False)
         done[h] = ' '.join(s.text.strip() for s in seg)
-        if i % 200 == 199:
+        if i % 100 == 99:
             print(i + 1, len(todo), flush=True)
             save('en', done)
     save('en', done)

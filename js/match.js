@@ -262,7 +262,8 @@ export function verdict(lang, x, cs, alts, ear) {
 function byText(lang, x, cs, alts, guess) {
   const g = need(lang, cs), r = judge(lang, x.t, g, alts), up = (level, heard) => ({ ...r, level, heard });
   if (r.level === 2) return r;
-  let h = null;
+  let h = lang === 'en' && alts.find(a => glued(a) === glued(plain('en', x.t)));      // railcard／rail card：分開寫、合起來寫都是同一句
+  if (h) return up(2, h);
   if (cs.some(c => c.k.split(' ').some(w => NAMES.has(w)))) {
     const l = alts.filter(a => named(lang, x.t, a));
     if (!l.length) return { ...r, level: 0 };
@@ -289,6 +290,7 @@ function named(lang, t, heard) {
   for (const w of t.split(/\s+/)) { const k = normJa(kanaOf(w)); if (k && !NAMES.has(plain('ja', w))) ks = ks.map(x => x.replace(k, '')); }
   return ks.some(Boolean) && !ks.some(k => TAUGHT.has(k) || TAUGHT.has(k + 'です'));
 }
+const glued = s => normEn(s).join('');
 // 整句都講了，前後又多講一點（すみません、ラーメン お願いします）：算對
 function inside(lang, t, heard) {
   if (lang === 'en') return ` ${normEn(heard).join(' ')} `.includes(` ${normEn(t).join(' ')} `);

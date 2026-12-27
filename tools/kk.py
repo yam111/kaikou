@@ -50,7 +50,8 @@ FIX = {'a': 'ə', 'the': 'ðə', 'an': 'ən', 'and': 'ænd', 'to': 'tu', 'of': '
        'atm': 'ˋeˋtiˋɛm', 'lowkey': 'ˋloˏki', 'shallows': 'ˋʃæloz', 'surfs': 'sɝfs', 'weeknight': 'ˋwikˏnaɪt', 'update': 'ˋʌpˏdet', 'blanket': 'ˋblæŋkɪt', "we're": 'wɪr', 'mooncake': 'ˋmunˏkek', 'mooncakes': 'ˋmunˏkeks', 'mahjong': 'ˋmɑˋdʒɔŋ', 'hoodie': 'ˋhʊdi', 'clothespins': 'ˋklozˏpɪnz', 'clothespin': 'ˋklozˏpɪn', 'mapo': 'ˋmɑpo', 'changi': 'ˋtʃɑŋi', 'gst': 'ˋdʒiˋɛsˋti'}
 FIX.update({d + s: v + z for d, v in {'monday': 'ˋmʌnˏde', 'tuesday': 'ˋtuzˏde', 'wednesday': 'ˋwɛnzˏde', 'thursday': 'ˋθɝzˏde', 'friday': 'ˋfraɪˏde', 'saturday': 'ˋsætɚˏde', 'sunday': 'ˋsʌnˏde'}.items() for s, z in (('', ''), ('s', 'z'))})
 # 同一個字換個地方念法就不同。「live music」＝後面接 music 的 live；「so+close」＝前面是 so 的 close
-NEXT = {'live music': 'laɪv', 'live shows': 'laɪv', 'live show': 'laɪv', 'better+live': 'laɪv', 'close to': 'klos', 'so+close': 'klos', 'stay+close': 'klos', "you're+close": 'klos', 'guys+close': 'klos', 'too+close': 'klos', 'very+close': 'klos'}
+NEXT = {'live music': 'laɪv', 'live shows': 'laɪv', 'live show': 'laɪv', 'better+live': 'laɪv', 'close to': 'klos', 'so+close': 'klos', 'stay+close': 'klos', "you're+close": 'klos', 'guys+close': 'klos', 'too+close': 'klos', 'very+close': 'klos',
+        **{w + '+close': 'klos' for w in ("seem", "was", "is", "i'm", "they're", "pretty")}, "haven't+used": 'juzd', "should've+used": 'juzd', 'used up': 'juzd', 'could+refund': 'rɪˋfʌnd', "should've+read": 'rɛd', "haven't+read": 'rɛd'}
 W = r"(?<![0-9a-z'])[a-z]+(?:'[a-z]+)*"                                     # 22nd 的 nd 不是一個字
 _d = {}
 
