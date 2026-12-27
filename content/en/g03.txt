@@ -1,0 +1,35 @@
+@no 3
+@title 講他、她、它，動作加 s
+@term 第三人稱單數
+@pic puzzle-piece
+@can 她住這附近。她不吃肉。
+@win 成功！約好三個人一起吃飯了
+@who 艾瑪
+@voice us-f2
+@src 英國文化協會 LearnEnglish：Present simple | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple
+
+S 這幾句的動作，尾巴多了什麼？ | 多了 s。講他、她、它，或是一個人的名字，動作後面都要加 s。 | It open<s> at ten.=十點開。; It start<s> at seven tonight.=今天晚上七點開始。; It look<s> great on you!=你穿起來很好看！
+T 只有這時候要加 | 講自己、講「你」、講兩個人以上，都不用加。平常講話漏掉，對方還是聽得懂；考試漏掉，一定扣分。
+C 加 s 的樣子 | 多半直接加 s。ch、sh 結尾加 es。have 和 go 比較特別。 | 講「她…」，是哪一個？ | live > lives = 住 ~ living ~ lifes; work > works = 上班 ~ workes ~ working; watch > watches = 看 ~ watchs ~ watching; go > goes = 去 ~ gos ~ going; have > has = 有 ~ haves ~ having
+B She lives | 她住 |
+J She lives near here. | 她住這附近。
+B She works | 她上班 |
+B at a bank | 在銀行 |
+X She works at a bank. | 她在銀行上班。
+B a sister | 姊姊、妹妹 |
+T 說「不」、問問題，s 會搬家 | s 跑到 do 身上，變成 does。後面的動作就變回原來的樣子，不再加 s。
+B She doesn't | 她不 |
+X She doesn't eat meat. | 她不吃肉。
+V 有人問你姊姊住在哪裡。 | She live in Japan. | 「她住在日本。」聽得懂，可是少了 s，一聽就知道漏了 | She lives in Japan. | 她住在日本。講她，動作加 s
+P 服務生問你朋友能不能吃辣。她不吃辣。 | She doesn't eat spicy food. | 她不吃辣。 | She don't eat spicy food. | 「她不吃辣。」講她，don't 要換成 doesn't | She doesn't eats spicy food. | 「她不吃辣。」s 已經搬到 does 上面，後面不用再加
+P 你想問店員這家店幾點關。 | What time does it close? | 幾點關門？ | What time does it closes? | 「幾點關門？」does 上面已經有 s，close 不用再加 | What time it closes? | 「它關門的那個時間。」少了 does，聽起來話只講一半
+D 你跟艾瑪聊到你姊姊。
+> Do you have any brothers or sisters? | 你有兄弟姊妹嗎？
+< Yes, a sister. She lives near here. | 有一個姊姊，她住這附近 | 有，一個姊姊。她住這附近。
+> Oh, nice! What does she do? | 喔，真好！她做什麼工作？
+< She works at a bank. | 她在銀行上班 | 她在銀行上班。
+> Let's all get dinner! Does she like steak? | 我們一起吃晚餐吧！她喜歡牛排嗎？
+< Sorry, she doesn't eat meat. | 她不吃肉 | 不好意思，她不吃肉。
+> No problem! How about pizza? | 沒關係！那披薩呢？
+< Sounds good! | 說好 | 好啊！
+W any=任何; brothers=兄弟; or=或; sisters=姊妹; does=（問她、他、它用的 do）; she=她; let's=我們…吧; all=全部、一起; get dinner=吃晚餐; steak=牛排; no problem=沒關係; in Japan=在日本; live=住; eat=吃; eats=吃; doesn't=不; near here=這附近; do=做; like=喜歡; what=什麼; spicy food=辣的東西; it opens=它開門; opens=開門; starts=開始; tonight=今天晚上; looks great=很好看; on you=在你身上; at ten=十點; she doesn't=她不

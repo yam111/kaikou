@@ -1,0 +1,33 @@
+@no 7
+@title this、that、these、those
+@term 指示詞
+@pic puzzle-piece
+@can 這雙鞋多少錢？那雙有黑色的嗎？
+@win 成功！買到喜歡的鞋子了
+@who 店員
+@voice us-m2
+@src EF 英語學習資源：Demonstratives | https://www.ef.com/wwen/english-resources/english-grammar/demonstratives/
+
+S 這兩句差在哪裡？ | 差在遠近。拿在手上、就在旁邊的用 this，比較遠的用 that。 | How much is <this>?=這個多少錢？; How much is <that>?=那個多少錢？
+C 兩個以上，也要換 | this 換成 these，that 換成 those。後面的東西加 s，is 換成 are。 | 兩個以上，是哪一個？ | this bag > these bags = 這些包包 ~ this bags ~ these bag; that bag > those bags = 那些包包 ~ that bags ~ those bag; this is > these are = 這些是 ~ this are ~ these is; that is > those are = 那些是 ~ that are ~ those is
+T 鞋子、褲子、眼鏡，一件也算兩個 | 英文覺得它們都有左右兩邊。所以一雙鞋、一條褲子、一副眼鏡，都用 these、those。
+B How much are | …多少錢（兩個以上） |
+B these shoes | 這雙鞋 |
+J How much are these shoes? | 這雙鞋多少錢？
+B those | 那些、那雙 |
+X How much are those? | 那雙多少錢？ | 架子上還有一雙，離你有點遠
+B in black | 黑色的 |
+X Do you have those in black? | 那雙有黑色的嗎？
+V 你手上拿著一雙鞋，想問多少錢。 | How much is this shoes? | 「這雙鞋多少錢？」鞋子有兩隻，this 和 is 都要換 | How much are these shoes? | 這雙鞋多少錢？
+P 店員後面的架子上，有好幾頂帽子。你想請他拿給你看。 | Can I see those hats? | 可以給我看那些帽子嗎？ | Can I see that hats? | 「可以給我看那個帽子嗎？」帽子有好幾頂，要用 those | Can I see these hats? | 「可以給我看這些帽子嗎？」these 是你手邊的，店員會看你手上拿什麼
+P 你帶朋友去公司聚餐，要把她介紹給同事。 | This is my friend Emma. | 這是我朋友艾瑪。介紹人的時候，用 this is | That's my friend Emma. | 「那個是我朋友艾瑪。」她就站在你旁邊，用 that 像在講遠遠的一個人
+D 你在鞋店，手上拿著一雙鞋。
+> Hi! Can I help you? | 你好！需要幫忙嗎？
+< Yes, please. How much are these shoes? | 問你手上這雙多少錢 | 好，麻煩你。這雙鞋多少錢？
+> They're sixty dollars. | 60 美元。
+< How much are those? | 再問架子上那雙 | 那雙多少錢？
+> Those are forty. | 那雙 40。
+< Do you have those in black? | 問那雙有沒有黑色的 | 那雙有黑色的嗎？
+> Yes, we do! Here you go. | 有！給你。
+< Thank you! | 謝謝他 | 謝謝！
+W this bag=這個包包; that bag=那個包包; this is=這是; that is=那是; sixty dollars=60 美元; forty=40; are=是; they're=它們是; those are=那些是; can i help you=需要幫忙嗎; yes, we do=有; we do=有; here you go=給你; great=太好了; can i see=可以給我看…嗎; those hats=那些帽子; that hats=那個帽子; these hats=這些帽子; hats=帽子; my friend=我朋友; emma=艾瑪; that's=那是; this shoes=這雙鞋; shoes=鞋子; these=這些; how much is=…多少錢

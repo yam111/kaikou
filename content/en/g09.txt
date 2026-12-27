@@ -1,0 +1,33 @@
+@no 9
+@title What、Where、How 放最前面
+@term 疑問詞問句
+@pic puzzle-piece
+@can 你想吃什麼？這個英文怎麼說？
+@win 成功！知道下次要去誰家玩了
+@who 艾瑪
+@voice us-f2
+@src 英國文化協會 LearnEnglish：Question forms | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms
+
+S 這幾句問的東西不一樣，順序一樣嗎？ | 一樣。先放問的字（What、Where），再放小字（do、does、are），然後才是人和動作。就是上一課的問句，前面再多一個字。 | <What do> you do?=你做什麼工作？; <Where are> you from?=你從哪裡來？; <What time does> it open?=幾點開門？
+T 中文放後面，英文搬到最前面 | 中文說「你要吃什麼」，「什麼」在最後。英文不管問什麼、哪裡、什麼時候、怎麼，都先講那個字。
+B What do you | 你…什麼 |
+B want to eat | 想吃 |
+J What do you want to eat? | 你想吃什麼？
+B How do you say | …怎麼說 |
+B in English | 用英文 |
+X How do you say this in English? | 這個英文怎麼說？ | 菜單上有一樣東西，你想知道怎麼念
+B Where do you | 你…哪裡 |
+B live | 住 |
+X Where do you live? | 你住哪裡？
+V 你想問朋友晚餐想吃什麼。 | You want to eat what? | 「你說你要吃什麼？！」這樣排，是嚇一跳或沒聽清楚才會講的 | What do you want to eat? | 你想吃什麼？What 放最前面
+P 你想問店員這個東西的英文怎麼講。 | How do you say this in English? | 這個英文怎麼說？ | How to say this in English? | 「如何用英文說這個。」聽起來像文章的標題，不像在問人
+P 你想問飯店櫃台早餐幾點開始。 | What time does breakfast start? | 早餐幾點開始？ | What time breakfast start? | 「早餐幾點開始？」少了 does，順序斷掉了 | What time does breakfast starts? | 「早餐幾點開始？」does 上面已經有 s，start 不用再加
+D 你帶艾瑪去逛夜市，攤子上擺滿了吃的。
+> I'm so hungry! | 我好餓！
+< What do you want to eat? | 問她想吃什麼 | 你想吃什麼？
+> Hmm, this looks good! | 嗯，這個看起來好好吃！
+< How do you say this in English? | 問她這個英文怎麼說 | 這個英文怎麼說？
+> It's an oyster omelet. There's a good one near my place. | 這叫蚵仔煎。我家附近也有一家好吃的。
+< Really? Where do you live? | 問她住哪裡 | 真的喔？你住哪裡？
+> Near Taipei Station. Let's go next time! | 台北車站附近。下次一起去吧！
+W so hungry=好餓; hmm=嗯; looks good=看起來好好吃; an oyster omelet=蚵仔煎; there's=有; a good one=一家好的; near=在附近; my place=我家; taipei station=台北車站; let's go=一起去吧; next time=下次; breakfast=早餐; start=開始; starts=開始; how to say=如何說; how=怎麼; to=（連接用）; what time does=…幾點; what do=做什麼; you do=你做; where are=在哪裡; you from=你從…來; what=什麼; you=你; want to=想; eat=吃; this=這個; i'm=我; open=開門; it=它

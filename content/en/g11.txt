@@ -1,0 +1,32 @@
+@no 11
+@title 某個地方「有」：there's
+@term there is／there are
+@pic puzzle-piece
+@can 對面有便利商店。這附近有好吃的餐廳嗎？
+@win 成功！帶朋友逛得很開心
+@who 艾瑪
+@voice us-f2
+@src 英國文化協會 LearnEnglish：Using 'there is' and 'there are' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are
+
+S 中文都在講「有」。英文有用 have 嗎？ | 沒有。某個地方「有」什麼，用 there is。have 是某個人自己擁有。 | <Is there> an ATM near here?=這附近有提款機嗎？; <Is there> a restroom near here?=這附近有廁所嗎？; Yes, <there's> one in the lobby.=有，大廳就有一台。
+T 一個、兩個以上 | 一個用 there's，兩個以上用 there are。要問的時候，is、are 搬到最前面。
+B There's | 有（一個） |
+B a convenience store | 便利商店 |
+B across the street | 對面 |
+J There's a convenience store across the street. | 對面有一家便利商店。
+B There are a lot of people | 有很多人、好多人 | 人是兩個以上，所以用 are。
+B Are there any | 有沒有（兩個以上） |
+B good restaurants | 好吃的餐廳 |
+X Are there any good restaurants near here? | 這附近有好吃的餐廳嗎？
+V 朋友想領錢，你知道附近有銀行。 | Have a bank near here. | 「有一間銀行在附近。」中文用「有」開頭，英文用 have 開頭，對方會問是誰有 | There's a bank near here. | 這附近有銀行。地方「有」什麼，用 there's
+P 你走進一家店，裡面擠滿了人。 | There are a lot of people here. | 這裡好多人。 | There have a lot of people. | 「那裡有好多人。」there 後面接 is、are，不接 have
+P 你想跟朋友說你養了兩隻貓。 | I have two cats. | 我有兩隻貓。自己擁有的，用 have | There are two cats. | 「那邊有兩隻貓。」朋友會轉頭去找貓在哪裡
+D 你帶艾瑪逛你家附近。
+> I like this area! | 我喜歡這一區！
+< There are a lot of people. | 說人好多 | 好多人。
+> Yes! I'm a little thirsty. | 對啊！我有點渴。
+< There's a convenience store across the street. | 對面有便利商店 | 對面有一家便利商店。
+> Great! Are there any good restaurants, too? | 太好了！也有好吃的餐廳嗎？
+< Yes! Do you like pizza? | 有，問她喜不喜歡披薩 | 有！你喜歡披薩嗎？
+> I love it! Let's go! | 超喜歡！走吧！
+W is there=有…嗎; an atm=提款機; a restroom=廁所; one=一個; in the lobby=在大廳; this area=這一區; a little thirsty=有點渴; great=太好了; too=也; i love it=我超喜歡; let's go=走吧; have=有; a bank=銀行; two cats=兩隻貓; i have=我有; there=那裡; near here=這附近; any=任何
