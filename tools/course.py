@@ -193,7 +193,7 @@ def romaji_part(k):
             i += 2
         elif k[i] in ROMA:
             r = ROMA[k[i]]
-            if k[i] == 'ん' and i + 1 < len(k) and k[i + 1] in 'あいうえおやゆよ':
+            if k[i] == 'ん' and i + 1 < len(k) and k[i + 1] in 'あいうえおやゆよを':
                 r = "n'"
             out += r
             i += 1

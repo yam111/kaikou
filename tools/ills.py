@@ -9,6 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import story
 import show
+import exam
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage as nd
 
@@ -367,13 +368,13 @@ def table():
 def main(only):
     W, S, E, G = table()
     kinds = {n: j['k'] for n, j in json.load(open(os.path.join(ROOT, 'tools', 'ills', 'list.json'), encoding='utf-8')).items()}
-    use = {v[0].split('*')[0] for l in W.values() for v in l.values()} | set(S.values()) | {x for v in E.values() for x in v.split()} | set(G.values()) | {'cup1', 'cal_today'} | story.art() | show.art()
+    use = {v[0].split('*')[0] for l in W.values() for v in l.values()} | set(S.values()) | {x for v in E.values() for x in v.split()} | set(G.values()) | {'cup1', 'cal_today'} | story.art() | show.art() | exam.art()
     os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
     made = json.load(open(KEEP, encoding='utf-8')) if os.path.exists(KEEP) else {}
     miss = sorted(n for n in use if not os.path.exists(raw(n)) and n not in made)
     big = set(S.values())                                                   # 拿來當現場的小圖，要做大張的才不會糊
     jobs = [(n, 'place' if n in big and kinds.get(n) != 'act' else kinds.get(MADE[n][0] if n in MADE else n, 'thing')) for n in sorted(use) if os.path.exists(raw(n)) and (n in only or made.get(n, [0])[0] != mark(n) or not os.path.exists(os.path.join(ROOT, 'img', made[n][1] + '.webp')))]
-    with ProcessPoolExecutor(min(8, os.cpu_count() or 4)) as ex:
+    with ProcessPoolExecutor(int(os.environ.get('N') or min(8, os.cpu_count() or 4))) as ex:
         for n, q, size in ex.map(one, jobs):
             made[n] = [mark(n)] + q
             print('  %-14s %d×%d %d 格 %.0f KB' % (n, q[1], q[2], q[3], size / 1024), flush=True)

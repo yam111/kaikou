@@ -23,7 +23,7 @@ LOOK = """() => new Promise(ok => requestAnimationFrame(() => requestAnimationFr
   }
   const wide = [...d.querySelectorAll('*')].find(e => { const r = R(e); return r.width && (r.right > innerWidth + 1 || r.left < -1); });
   if (wide) out.push(['左右超出', wide.className || wide.tagName]);
-  const cut = [...d.querySelectorAll('button,.slip,.keep,.proof,.pick1 p')].find(e => see(e) && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1));
+  const cut = [...d.querySelectorAll('button:not(.ns),.slip,.keep,.proof,.pick1 p')].find(e => see(e) && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1));
   if (cut) out.push(['裝不下字', cut.innerText.replace(/\\s+/g, ' ')]);
   const low = [...d.querySelectorAll('.foot button')].find(e => see(e) && (R(e).height < 38 || (!stick && R(e).bottom > innerHeight + 1)));
   if (low) out.push(['按不到', low.innerText]);
@@ -46,7 +46,7 @@ LOOK = """() => new Promise(ok => requestAnimationFrame(() => requestAnimationFr
       const r = document.createRange();
       r.setStart(n, i); r.setEnd(n, i + 1);
       const c = r.getBoundingClientRect();
-      if (bad && was && c.width && c.top > was.top + was.height * .6 && c.left < was.left) { out.push(['標點掉到下一行', n.data.slice(Math.max(0, i - 8), i + 2)]); break; }
+      if (bad && was && c.width && c.top > was.top + was.height * .6 && c.left < was.left && !document.elementFromPoint(c.left - 9, (c.top + c.bottom) / 2)?.closest('.bl,.ns')) { out.push(['標點掉到下一行', n.data.slice(Math.max(0, i - 8), i + 2)]); break; }
       was = c.width ? c : was;
     }
   }
@@ -60,6 +60,7 @@ TAP = """(pick) => {
     if (w.closest('[data-a]')) continue;                                   // 選項裡的字不查
     const ln = w.closest('.ln');
     document.body.click();                                                 // 先收起來：同一塊再點一次是關掉
+    w.scrollIntoView({ block: 'center' });
     w.click();
     n++;
     const b = tip.querySelector('b')?.innerText || '', z = tip.classList.contains('on') ? tip.innerText.replace(b, '').trim() : '', r = tip.getBoundingClientRect();

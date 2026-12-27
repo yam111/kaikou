@@ -345,11 +345,13 @@ def ground(k, t, lang):
             if k == 'cafe':
                 y = put(y, level(kit('impactGlass_light_001'), -46 - 6 * g.random()), min(s + g.random() * 2, t - .5))[:n]
         return y
+    if k == 'studio':                                                      # 考試的聽力：什麼背景聲都沒有
+        return secs(t)
     raise SystemExit('沒有這種背景：%s' % k)
 
 
 ROOM = {'room': (.28, -21), 'office': (.28, -21), 'home': (.28, -21), 'store': (.5, -19), 'karaoke': (.4, -17), 'platform': (.7, -21), 'cafe': (.4, -20), 'airport': (1.1, -17),
-        'stairs': (.9, -14), 'bus': (.18, -19), 'night': (.25, -22), 'rain': (.28, -21), 'street': (0, 0), 'road': (0, 0)}
+        'stairs': (.9, -14), 'bus': (.18, -19), 'night': (.25, -22), 'rain': (.28, -21), 'street': (0, 0), 'road': (0, 0), 'studio': (0, 0)}
 
 
 # ---------- 一集 ----------
@@ -389,6 +391,14 @@ def ask(lang, d, pages, voices):
                 last = None
     spec = [VER, lang, parts]
     h = hashlib.sha1(json.dumps(spec, ensure_ascii=False).encode()).hexdigest()[:10]
+    voices[h] = {'lang': lang, 'v': 'mix', 'text': '', 'parts': parts}
+    tl = times().get(h)
+    return {'a': h, **({'tl': tl} if tl else {})}
+
+
+def line(lang, parts, voices):
+    """照單子把一串聲音接成一個檔（日檢的聽力、整篇文章念一遍）：→ {'a': 代號, 'tl': 時間表}"""
+    h = hashlib.sha1(json.dumps([VER, lang, 'line', parts], ensure_ascii=False).encode()).hexdigest()[:10]
     voices[h] = {'lang': lang, 'v': 'mix', 'text': '', 'parts': parts}
     tl = times().get(h)
     return {'a': h, **({'tl': tl} if tl else {})}
@@ -474,7 +484,7 @@ def make(V):
         if os.path.exists(p) and (h in tl or 'both' in V[h]):
             continue
         y, t = render(V[h])
-        save(y, p)
+        save(y, p, '48k' if all(x[-1] == 'studio' for x in V[h].get('parts', [['']])) else '64k')      # 只有人聲的，48k 就夠
         new += 1
         if t:
             tl[h] = t
@@ -483,7 +493,7 @@ def make(V):
     tl = {h: t for h, t in tl.items() if h in V}
     open(TL, 'w', encoding='utf-8', newline='\n').write('{\n' + ',\n'.join('"%s": %s' % (h, json.dumps(t)) for h, t in sorted(tl.items())) + '\n}\n')
     if new:
-        print('短劇混好 %d 個。要再跑一次 python tools/course.py build，時間表才會放進資料' % new)
+        print('混好 %d 個。要再跑一次 python tools/course.py build，時間表才會放進資料' % new)
 
 
 if __name__ == '__main__':

@@ -622,7 +622,7 @@ u{text-decoration:none}
 .fc .ill.av{box-shadow:0 0 0 2px var(--edge);transition:box-shadow .09s linear}.fc.on{opacity:1}.fc.on small{color:var(--lamp);font-weight:600}.fc.on .ill.av{box-shadow:0 0 0 3px var(--lamp),0 0 0 calc(3px + var(--v,0)*13px) #ffcf7a4d}
 .seek{width:100%;height:4px;border-radius:2px;background:var(--edge);overflow:hidden}.seek i{display:block;height:100%;background:var(--lamp);transform:scaleX(0);transform-origin:0 50%}
 .two [data-c][aria-pressed=true]{background:#4a4636;box-shadow:inset 0 0 0 1.5px #6b5a35;color:var(--lamp)}
-.opts .dk{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:#c3cad6;font-weight:500}.opts button.my{background:#4a4636;box-shadow:inset 0 0 0 1.5px #6b5a35;color:var(--lamp)}.opts button:disabled:not(.my):not(.yes):not(.nope){opacity:.45}
+.opts .dk{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:#c3cad6;font-weight:500}.opts button.my{background:#4a4636;box-shadow:inset 0 0 0 1.5px #6b5a35;color:var(--lamp)}.opts:not(.ex) button:disabled:not(.my):not(.yes):not(.nope){opacity:.45}
 /* 講快會變成這樣：上面完整的 → 講快的，下面同一句兩種念法 */
 .fst{margin-top:3px;font-size:14.5px;line-height:1.5;color:var(--dim)}.fst b{font:600 15.5px/1.5 var(--fo);color:var(--lamp)}
 .fst1 .mid{gap:12px}.fst1 .cgq{gap:14px;flex:none}.fst1 .cgq .cw b{font-size:clamp(20px,6.4vw,27px);line-height:1.45}.fst1 .cgq .cw:first-child b{color:var(--dim);font-weight:500}
@@ -638,3 +638,62 @@ u{text-decoration:none}
 .tight .vr{padding:6px 6px 7px 13px}.tight .vr .ln .fo{font-size:17px;line-height:1.5}.tight.fst1 .mid{gap:8px}.tight .nt{font-size:15px}.tight .nt:has(ruby){line-height:2}
 @media (max-height:700px){.tvs .tv .ill.pl{max-height:30vh}.cap{height:76px;font-size:16px}.fc .ill.av{width:48px;height:48px}}
 @media (max-height:600px){.tvs .tv .ill.pl{max-height:25vh}.cap{height:62px;font-size:15px;line-height:1.4}.fc{gap:4px}.fc .ill.av{width:42px;height:42px}.fc small{font-size:12px}.tvs .foot{gap:8px}.tvs .ctl button{min-height:42px}}
+
+/* ---- 考日檢 ---- */
+.bk.ex{text-align:left}.bk.ex ul{list-style:none;padding:0;display:grid;gap:7px;margin:0 0 18px}.bk.ex li{display:flex;align-items:baseline;gap:10px;font-size:16px;font-weight:600;line-height:1.5}
+.bk.ex li b{flex:none;min-width:52px;font:600 15px var(--fo);color:var(--lamp)}.bk.ex li small{margin-left:auto;font-size:14px;font-weight:500;color:var(--dim)}.bk.ex .cta{margin-top:4px}
+/* 開始之前：這種題目怎麼答 */
+.excov .mid{align-items:stretch;text-align:left;gap:12px}.excov h1.big,.excov .say{text-align:center}.excov .say{color:var(--dim);font-size:17px}
+.exhow{display:grid;gap:12px;margin:8px 0 0;padding:16px 18px 17px 38px;border-radius:18px;background:var(--wall);border:1px solid var(--line);font-size:16.5px;line-height:1.65}.exhow li::marker{color:var(--lamp);font-weight:700}
+.excov .note{font-size:15px;text-align:center}
+/* 一題 */
+.exam .mid{align-items:stretch;text-align:left;justify-content:flex-start;padding:14px 0 18px}
+.exb,.exs1{display:grid;gap:15px;width:100%;align-content:start}.exam .mid:has(.exb>.exq:first-child){justify-content:safe center}
+.exq{font:600 22px/2 var(--fo);overflow-wrap:break-word}.exq.sm{font-size:18.5px;line-height:1.9}.exq u{border-bottom:2.5px solid var(--lamp);padding-bottom:1px}
+.exb .lit,.exs1 .lit{margin-top:-8px;font-size:16px;line-height:1.6;color:#c3cad6}.exq .wd,.exq .w,.paper .wd,.paper .w{display:inline-block}
+.no{display:inline-grid;place-items:center;min-width:27px;height:25px;margin-right:9px;padding:0 5px;border-radius:8px;background:var(--edge);font:600 14px/1 var(--fo);font-style:normal;color:var(--text)}
+.bl{display:inline-block;min-width:58px;height:1.6em;line-height:1.5;margin:0 3px;padding:0 9px;border-radius:9px;border:1.5px dashed #5b6b85;color:var(--dim);font-size:.86em;text-align:center;vertical-align:middle}.bl.on{height:auto;border-style:solid;border-color:#6b5a35;background:#37331f;color:var(--lamp);font-size:1em}
+.opts.ex{gap:9px;grid-auto-rows:max-content}.opts.ex.two{gap:9px}.opts.ex button{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px 9px 12px;text-align:left;border:1.5px solid transparent;transition:background .12s,border-color .12s}
+.opts.ex i{flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:var(--edge);font:600 14px/1 var(--fo);font-style:normal;color:#c3cad6}
+.opts.ex span{flex:1;min-width:0}.opts.ex b{display:block;font:600 18px/1.7 var(--fo);word-break:keep-all;overflow-wrap:anywhere}.opts.ex em{display:block;font-style:normal;font-weight:400;font-size:15px;line-height:1.55;color:#c3cad6}
+.opts.ex .sel{background:#4a4636;border-color:var(--lamp)}.opts.ex .sel i{background:var(--lamp);color:var(--ink)}
+.opts.ex .yes{background:#37331f;color:var(--text);border-color:var(--lamp)}.opts.ex .yes i{background:var(--lamp);color:var(--ink)}.opts.ex .yes b{color:var(--lamp)}
+.opts.ex .nope{opacity:1;text-decoration:none;background:#2b2325;border-color:#ff9f85}.opts.ex .nope i{background:#ff9f85;color:#2b1713}.opts.ex .nope b{color:#ffb39e}
+.opts.ex .off{background:var(--wall)}.opts.ex .off b{color:#c3cad6;font-weight:500}.opts.ex .why{color:var(--dim)}.opts.ex .yes .why,.opts.ex .nope .why{color:#dcd5c2}
+.opts.ex.num{grid-template-columns:repeat(3,1fr)}.opts.ex.num button{justify-content:center;min-height:86px;padding:0}.opts.ex.num i{width:46px;height:46px;border-radius:14px;font-size:23px}.opts.ex.num .say{border-color:var(--lamp);background:#4a4636}
+.exb button:disabled{cursor:default}
+.nokana .exb rt,.nokana .exs1 rt,.nokana .exl rt{display:ruby-text}      /* 真的考卷上，漢字都有標假名 */
+/* 文章、表：像一張紙，字小一點、行距大一點 */
+.paper{padding:15px 17px 17px;border-radius:14px;background:var(--wall);border:1px solid var(--line)}.paper h4{font:700 18px/1.9 var(--fo);text-align:center;margin-bottom:4px}.paper h4+.lit{text-align:center;margin:-6px 0 8px}
+.paper .fo{font:500 18px/2.15 var(--fo);overflow-wrap:break-word}.paper .fo+.fo{margin-top:4px}.paper .lit{margin:2px 0 8px;font-size:15.5px}
+.paper .tw1{overflow-x:auto;margin:4px 0 10px}.paper table{width:100%;border-collapse:collapse;font:500 15px/1.75 var(--fo)}.paper th,.paper td{border:1px solid #3a4a64;padding:3px 5px 4px;text-align:center;vertical-align:middle;word-break:keep-all;overflow-wrap:break-word}.paper sup{margin:0 3px 0 5px;font:600 11px/1 var(--fo);color:var(--lamp);vertical-align:super}.paper th{background:var(--plate);font-weight:600}.paper th small{display:block;font:400 12.5px/1.35 "PingFang TC","Microsoft JhengHei UI",sans-serif;color:var(--dim)}
+.paper .nt{font-size:16px;line-height:1.95}.exb>.lk{justify-self:start;margin:-8px 0 -8px -14px;color:var(--lamp);font-weight:600}
+.exb .lk.snd{display:flex;align-items:center;gap:7px;justify-self:center;margin:-6px 0 -8px;color:var(--text)}.lk.snd svg{width:19px;height:19px;color:var(--lamp)}
+.qq{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}.qq .lit{margin-top:-6px}
+.paper [data-l]{transition:color .15s}.paper .on[data-l],.paper .on[data-l] .w{color:var(--lamp)}.rz{display:flex;justify-content:space-between;margin:-10px 0 -8px}.rz .lk{color:var(--lamp);font-weight:600}.exb .rz .snd{margin:0 0 0 -8px;color:var(--text)}.rz b{font-weight:600}.mf{display:inline-block;margin-right:7px;font:600 14px/1.5 "PingFang TC","Microsoft JhengHei UI",sans-serif;font-style:normal;color:#8fb7ff}.mf.f{color:#ffb39e}
+/* 聽力 */
+.arw{position:relative;display:grid;justify-items:center;margin-top:var(--m,0)}.arw>svg{position:absolute;left:var(--x);top:var(--y);width:30px;height:38px;transform:translate(-50%,-100%);fill:#d6583e;stroke:#fff6e2;stroke-width:2.2;filter:drop-shadow(0 2px 3px #0009)}
+.ear{display:grid;justify-items:center;gap:9px;text-align:center}.ear .ill.pl{max-height:30vh}.ear .wave{width:132px;min-height:70px;transition:box-shadow .2s,color .2s}.ear .wave.on{color:var(--lamp);border-color:#6b5a35;box-shadow:var(--glow)}.exs{min-height:28px;font-size:15.5px!important}.exs .in{color:var(--lamp);font-weight:600;padding:0 6px}
+/* 排句子：四個格子 */
+.nss{display:inline-flex;gap:6px;vertical-align:middle;margin:4px 3px;max-width:100%}.ns{position:relative;display:grid;place-items:center;min-width:56px;min-height:46px;padding:2px 8px;border-radius:11px;border:1.5px dashed #5b6b85;color:var(--text)}.ns b{font:600 17px/1.6 var(--fo)}.ns.on{border-style:solid;background:#37331f;border-color:#6b5a35}
+.ns i{font:600 17px/1 var(--fo);font-style:normal;color:var(--lamp)}.ns.st{border-color:var(--lamp)}.ns.st.on i{position:absolute;top:-10px;right:-5px;font-size:15px;text-shadow:0 0 6px var(--night)}
+.nara .exq{line-height:2.6}.nss{flex-wrap:wrap}.nse{display:inline-flex;align-items:flex-end;gap:3px;line-height:1.9}
+.pcs{display:grid;grid-template-columns:1fr 1fr;gap:9px;grid-auto-rows:max-content}.pcs button{display:flex;align-items:center;gap:11px;min-height:54px;padding:6px 14px;border-radius:15px;background:var(--plate)}.pcs i{flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:var(--edge);font:600 14px/1 var(--fo);font-style:normal;color:#c3cad6}.pcs b{font:600 18px/1.7 var(--fo)}.pcs .gone{opacity:.25}
+/* 模擬考：剩幾分、還沒寫的 */
+.tm{display:flex;align-items:baseline;justify-content:center;gap:10px;flex:1;min-height:44px;border-radius:13px;background:var(--wall)}.tm b{font:600 19px/44px var(--fo);font-variant-numeric:tabular-nums}.tm b.hot{color:#ff9f85}.tm small{font-size:14px;color:var(--dim)}.keep .tm{display:block;min-height:0;background:none}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:12px 0 18px}.exgrid button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:46px;border-radius:13px;background:var(--plate);font:600 15.5px var(--fo);color:var(--dim);border:1.5px solid transparent}
+.exgrid .ok{background:#37331f;color:var(--lamp)}.exgrid .bad{background:#2b2325;color:#ff9f85}.exgrid .now{border-color:var(--lamp)}.exgrid svg{width:18px;height:18px;stroke-width:2.6}
+/* 成績 */
+.exm{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.exm b{font-size:16.5px}.exm small{margin-left:9px;font-size:14px;color:var(--dim)}.exm em{font:600 19px var(--fo);font-style:normal}.exm>i{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--edge)}.exm>i i{display:block;height:100%;border-radius:4px;background:#ff9f85}.exm>i .ok{background:var(--lamp)}.exm>i::after{content:"";position:absolute;left:60%;top:-3px;width:2px;height:14px;background:var(--text);opacity:.7}
+.exm+.exm{border:0}.exl button{min-height:58px}.exl b{font:600 17px/1.7 var(--fo)!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sec3 i{margin-left:9px;font-style:normal;font-size:14px;font-weight:500;color:var(--dim)}
+#sheet .exs1{margin:10px 0 18px}
+/* 看得懂假名 */
+.kag{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;width:100%}.kag button{display:grid;justify-items:center;align-content:center;gap:0;padding:7px 2px 8px;border-radius:14px;background:var(--plate);border:1.5px solid var(--edge);transition:background .12s}.kag b{font:500 29px/1.35 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}.kag small{font:600 14px/1.35 var(--fo);color:#c3cad6}.kag em{font-style:normal;font-size:13px;line-height:1.4;color:var(--dim)}
+.kag .y{border-color:#6b5a35}.kag .y b{color:var(--lamp)}.kag .at{background:#4a4636;border-color:var(--lamp)}.kag.sm{grid-template-columns:repeat(6,1fr);gap:6px}.kag.sm button{padding:5px 0 6px}.kag.sm b{font-size:21px;letter-spacing:-.05em}.kag.sm small{font-size:12.5px}
+.exam .mid>.kag{margin-top:2px}.exam .mid>.note{text-align:center}
+.kbig{font:500 104px/1.3 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;text-align:center}.kbig.w{font-size:min(64px,calc((100vw - 60px)/var(--n,4)))}
+.opts.ka button{min-height:62px;font-size:19px}.opts.ka b{font:500 31px/1.3 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}.opts.ka .nope{opacity:1;text-decoration:none;background:#2b2325;box-shadow:inset 0 0 0 1.5px #ff9f85;color:#ffb39e}
+.exam .kw{min-height:29px;text-align:center}.kw b{font:600 19px/1.4 var(--fo);color:var(--text)}.exam .mid:has(.ka){justify-content:safe center}
+.kas small u{margin-right:6px;font:500 15px/1.6 var(--fo)}.kas small .y{color:var(--lamp)}.kas i{width:26px;height:26px;border-radius:8px}.kas .ok i svg{width:15px;height:15px}
+@media (max-height:600px){.exam .mid{padding:8px 0 14px}.exb,.exs1{gap:11px}.exq{font-size:20px;line-height:1.9}.opts.ex button{min-height:48px;padding:5px 12px 6px 10px}.ear .wave{min-height:56px;width:112px}.ear .ill.pl{max-height:25vh}.opts.ex.num button{min-height:64px}.kbig{font-size:72px;line-height:1.2}.opts.ka button{min-height:52px}.kag b{font-size:24px}}
+@media (max-width:350px){.exq{font-size:19.5px}.paper{padding:12px 12px 14px}.paper table{font-size:14px}.pcs button{padding:5px 9px;gap:8px}.pcs b,.ns b{font-size:16px}.opts.ex.two button{padding:5px 7px;gap:8px}.opts.ex.two i{width:24px;height:24px}.opts.ex.two b{font-size:16px}.kag.sm{grid-template-columns:repeat(5,1fr)}}

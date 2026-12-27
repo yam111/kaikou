@@ -134,6 +134,11 @@ export function tales(kind = 's', lang = st().lang) {
     if (st().lang === lang) learn(lang);
   }).catch(e => { TALE[k] = null; throw e; });
 }
+// 考日檢的題目（data/ja_x.json）：自成一包，跟課文分開。點一個字查得到中文，是因為那張對照表也放進 d.sby
+export function exams() {
+  const d = DATA.ja;
+  return TALE.x ||= read('ja_x').then(p => { d.x = p; d.sby.x5 = { gl: p.gl }; }).catch(e => { TALE.x = null; throw e; });
+}
 const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, Object.values(d.zby).flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
 const usedLater = lang => Object.keys(st()[lang].lv).some(n => stageOf(+n));
 export async function course(lang = st().lang) {

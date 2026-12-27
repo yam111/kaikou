@@ -9,6 +9,7 @@
 - **文法**：各 20 課，學過的句子為什麼這樣講。
 - **讀故事**：日英各一本 12 話的連載故事，一頁一頁聽著讀，不懂的字點一下就有中文，讀完有題目，再把故事講一遍。句子越來越長，最後四話跟一般小說一樣的寫法。
 - **聽短劇**：日英各一齣 12 集，用平常講話的速度演。先不看字聽一次、猜猜看，再把「講快會變成這樣」一個一個拆開，看著字聽，最後不看字再聽一次。想練的話挑一個人跟著演。
+- **考日檢**：N5 十四種題型一種一種練，每個選項都寫為什麼；三回模擬考，題數、時間跟真的一樣。考卷上沒有羅馬拼音，看不懂假名的先一組一組認。題目自己出，不是考古題。
 - 每句講完停在結果：念得多準、哪個音沒念好、聽自己念的跟示範。按了才往下。
 - **不方便出聲**：右上角按一下就換。改成把句子一塊一塊排出來，App 直接說對不對、哪一塊錯、為什麼。排過、還沒開口念過的句子會記著，之後在「練口說」補念，才知道準不準。
 - **練口說**：學過的句子快問快答，再加兩段換了地方的情境；每課上完多兩段情境可以練，日英各 40 段。
@@ -22,6 +23,7 @@
 - 讀故事：寫法、分級和檢查順序在 `content/STORY.md`，一話一個檔：`content/ja/r01.txt`，工具是 `tools/story.py`，打包成 `data/ja_s.json`。
 - 怎麼講才禮貌、文法：`content/ZERO.md`、`content/GRAM.md`，檔名 `m01.txt`～＝401～、`g01.txt`～＝501～。
 - 聽短劇：寫法和做的順序在 `content/SHOW.md`，一集一個檔：`content/ja/t01.txt`，工具是 `tools/show.py`，單句的聲音由 `tools/mix.py` 混成一整集，打包成 `data/ja_t.json`。
+- 考日檢：出題的規矩、格式和檢查順序在 `content/EXAM.md`，題目在 `content/ja/n5.json`，工具是 `tools/exam.py`，打包成 `data/ja_x.json`。
 - `python tools/tone.py run`、`boss`、`gate`：他要講的每一句能對誰講。三個 AI 各打一次分數，對長輩、主管、客戶不夠客氣的，要寫好換哪一句（`content/ja/_boss.txt`），再由 `check.py run boss` 請四個 AI 查。`gate` 要全部是 0。
 - `python tools/fill.py content/ja/b21.txt`：別課寫過的中文自動帶進 `[字]`，列出還要自己寫的；`fill.py set 檔 "詞=中文; …"` 補上。
 - `python tools/find.py ja "正規式" 25 10`：在母語者例句庫找句子（日、英各十幾萬句，放在 C:/tmp/lang_method/corpus_native）。
@@ -48,6 +50,7 @@
 ## 程式
 - `js/lesson.js`：上課的每一種步驟。`js/steps.js`：把場合的句子也排成一樣的步驟。`js/path.js`：首頁、怎麼上課、上完課。
 - `js/story.js`：讀故事的目錄、一頁一頁、題目、讀完、把故事講一遍。`js/show.js`：聽短劇，整集播放、猜題、講快的拆開聽、跟著演。
+- `js/exam.js`：考日檢的題型、練習、模擬考、成績。`js/kana.js`：看得懂假名。
 - `js/tiles.js`：不出聲的時候怎麼把句子拆成一塊一塊、怎麼對答案、怎麼說哪裡不對。`js/talk.js`：「練口說」那一頁、練一輪、補念。
 - `js/ill.js`：這一句配哪張圖、怎麼排、聲音一放就動。
 - `js/fit.js`：每個畫面裝不下的時候自己縮小（圖 → 字和間距），還是不夠才讓他往下滑，底下的按鈕不會擋到字。
@@ -73,6 +76,7 @@
   - `python test/tell.py ja 231 [shot]`、`all [ja:201-222]`：進階的「講清楚」各種走法：一次講完、只講一點、漏掉再補、講錯、看提示、跳過、不出聲。
   - `python test/story.py ja:601-612 [quiet]`：讀故事從封面走到講完一遍。每個字點下去都有中文、念完停住、選錯找得到那一句、上一頁下一頁、離開再回來，六種手機大小都量。
   - `python test/show.py ja:701-712 [quiet]`：聽短劇從頭走到跟著演、隔天複習。字幕和亮的人跟聲音對不對得上、停、倒回去、慢一點、每一句能對誰講點得開。
+  - `python test/exam.py`、`exam.py drill bun`、`mock 1`、`kana 0`：考日檢每一種題目從頭做到結果，模擬考三段走完、中間離開再回來、時間到了，成績要跟自己算的一樣。
   - `test/flow.py ja 11 [wrong|quiet]`、`test/flow.py all [quiet]`：場合從頭走到尾。
   - `python test/hear.py ja 12`：用真的聲音檔當麥克風，看語音辨識整條路通不通；`ja lesson 101-120`、`ja scene 1-30`、`ja tell 201-245`：整課、整個場合每一句都用聲音回答；`cases`：沒講話、有雜音、講到一半停下來這些狀況。
   - `python test/phones.py`：打分數用的音拆得對不對、畫面的格子對不對得上。
@@ -88,6 +92,7 @@
 - 招牌字型：Google Fonts（SIL OFL 1.1），只保留用到的字；原檔放 `tools/fonts/`（不進 git）。
 - 插圖：用 AI 畫，再自己重新上色、剪裁。圖示：Phosphor Icons（MIT）。
 - 英文音標：CMU Pronouncing Dictionary（BSD）。
+- 日檢 N5 考哪些字：open-anki-jlpt-decks（MIT，原本是 Jonathan Waller 整理的，不是官方公布的）；題數、時間、版面照日檢官網。
 - 語音辨識：日文 ReazonSpeech、英文 k2-fsa icefall（GigaSpeech），都是 Apache 2.0；ONNX Runtime Web（MIT）。
 - 發音準確度：用 Common Voice 17（CC0）、LibriSpeech 和 speechocean762（CC BY 4.0）的真人錄音訓練的小模型。
 - 音效：Kenney（CC0），嗶嗶聲、鈴聲、雨聲是程式算的。

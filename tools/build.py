@@ -1,6 +1,7 @@
 # 把 content/ 打包成 App 用的 data/*.json，並列出需要的聲音檔（data/voice_list.json，不上線）。
 import hashlib, json, os, re, subprocess, sys
 import course as C
+import exam
 import extra
 import gloss
 import kk
@@ -182,6 +183,12 @@ def main():
                 x['r'], x['a'] = C.romaji(x['t']), [au(x, 'f')]
                 x['v'] = [{'t': t, 'zh': zh, 'r': C.romaji(t), 'a': [au({'t': t}, 'm')]} for t, zh in x['v']]
             out['kana'] = {x['c']: {'r': x['r'], 'a': au({'t': x['c'], **x}, 'f', -10)} for x in extra.kana()}
+        f = os.path.join(C.ROOT, 'data', 'ja_x.json')                     # 考日檢：自成一包，閒著的時候才抓
+        if lang == 'ja' and os.path.exists(exam.SRC):
+            x = exam.pack(lang, au, voices)
+            json.dump(x, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            out['exam'] = {'lv': x['lv'], 'n': len(x['items']), 'kinds': len(x['kinds']), 'mock': len(x['mock'])}
+            print('考日檢 %s：%d 題、模擬考 %d 回、檔案 %.0f KB' % (x['lv'], len(x['items']), len(x['mock']), os.path.getsize(f) / 1024))
         tl, own = tiles.pack(lang), {k: int(name.split('-')[2][:1]) if name[:3] == 'adv' else 's' if name[:5] == 'story' else 't' if name[:4] == 'show' else 0 for name, ls, _ in tiles.rows(lang, '') for k, _, _ in ls}
         out['tiles'] = {k: v for k, v in tl.items() if not own.get(k)}   # 不出聲排句子：每一句還有哪些排法也對、多放哪幾塊用不到的
         no = []
