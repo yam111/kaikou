@@ -95,4 +95,4 @@ S The book is in the cat's bag. | 書在貓的袋子裡。
 S Danny worked at a mattress store. | 丹尼在一家床墊店上過班。
 S Now I have a library card. | 現在我有借書證了。 | en-r07-4
 
-W 2-2 someone=某個人; s3 back=回來
+W 2-2 someone=某個人; s2 back=回來

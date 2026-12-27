@@ -7,10 +7,10 @@ el.webkitPreservesPitch = true;
 const SILENT = 'data:audio/mpeg;base64,//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 let unlocked = false, token = 0;
 export function unlock() {
-  if (unlocked) return;
+  if (unlocked || !el.paused) return;                                     // 正在放聲音：不要換掉它，不然那一句會被切斷
   unlocked = true;
   el.src = SILENT;
-  el.play().catch(() => { unlocked = false; });
+  el.play().catch(e => { if (e.name !== 'AbortError') unlocked = false; });      // AbortError：馬上接著放別的，不是不准播
 }
 addEventListener('pointerup', unlock, { capture: true });
 
@@ -67,7 +67,8 @@ export function stop() { token++; el.pause(); }
 export const playing = () => !el.paused;
 
 // 播完才回來；中途被別的聲音或 stop() 打斷回傳 false。
-export async function play(url, { rate = 1, onLevel, onProg } = {}) {
+// 整集混在一起的長檔（聽短劇）：from 從第幾秒開始、len 全長幾秒、onTime 現在第幾秒。被電話、拔耳機停下來也算停
+export async function play(url, { rate = 1, onLevel, onProg, from = 0, len = 0, onTime } = {}) {
   const my = ++token;
   el.pause();
   kind('playback');
@@ -77,13 +78,16 @@ export async function play(url, { rate = 1, onLevel, onProg } = {}) {
   el.src = o.src;
   el.playbackRate = rate;
   el.defaultPlaybackRate = rate;
+  const jump = () => { if (from && Math.abs(el.currentTime - from) > .3) el.currentTime = from; };      // 還沒讀到長度就先跟它說從哪裡開始；讀到了再確認一次
+  el.onloadedmetadata = from ? jump : null;
+  jump();
   return new Promise(res => {
     let raf = 0, guard = 0;
-    const done = ok => { cancelAnimationFrame(raf); clearTimeout(guard); el.onended = el.onerror = el.onpause = null; onLevel?.(0); onProg?.(-1); res(ok); };
+    const done = ok => { cancelAnimationFrame(raf); clearTimeout(guard); el.onended = el.onerror = el.onpause = el.onloadedmetadata = null; onLevel?.(0); onProg?.(-1); res(ok); };
     el.onended = () => done(my === token);
     el.onerror = () => done(false);
-    el.onpause = () => { if (my !== token) done(false); };
-    const tick = () => { if (my !== token) return done(false); if (o.env) onLevel?.(o.env[Math.floor(el.currentTime * 30)] || 0); if (o.on && onProg) onProg((el.currentTime - o.on[0]) / (o.on[1] - o.on[0])); raf = requestAnimationFrame(tick); };
-    el.play().then(() => { if (onLevel || onProg) tick(); guard = setTimeout(() => done(my === token), ((el.duration || 8) / rate + 2.5) * 1000); }, () => done(false));
+    el.onpause = () => { if (my !== token || (onTime && !el.ended)) done(false); };
+    const tick = () => { if (my !== token) return done(false); onTime?.(el.currentTime); if (o.env) onLevel?.(o.env[Math.floor(el.currentTime * 30)] || 0); if (o.on && onProg) onProg((el.currentTime - o.on[0]) / (o.on[1] - o.on[0])); raf = requestAnimationFrame(tick); };
+    el.play().then(() => { if (onLevel || onProg || onTime) tick(); guard = setTimeout(() => done(my === token), (((len || el.duration || 8) - from) / rate + 2.5) * 1000); }, () => done(false));
   });
 }

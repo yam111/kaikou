@@ -34,7 +34,7 @@ function early(no) {
 // 怎麼講才禮貌：上完再看一次，這課最該記住的那件事（第一個說明）
 const keepIt = l => { const t = l.steps.find(s => s.k === 'tip'); return t ? `<div class="keep"><small>記住這件事</small><b>${esc(t.title)}</b><p>${esc(t.text)}</p>${l.term ? `<p class="tm">課本上叫：${esc(l.term)}</p>` : ''}</div>` : ''; };
 // 到期該複習的（課文改過、找不到的跳過）
-export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : t === 'r' ? d.sby?.[no] : d.by[no]; }); }
+export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : t === 'r' || t === 'f' ? d.sby[no] : d.by[no]; }); }
 
 // ---------- 從零開始、怎麼講才禮貌：一課 ----------
 view('lesson', (root, { no }) => {
@@ -196,7 +196,7 @@ view('review', root => {
     $('[data-go]', root).onclick = () => go('home');
     return;
   }
-  root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${ill('cal_today')}<b>有 ${ids.length} 句快忘了</b><p>看中文，用${NAME()}講出來。講不出來可以看提示。</p><button class="cta" data-go>${ids.length > n ? `先複習 ${n} 句` : '開始複習'}</button></div>`;
+  root.innerHTML = `<div class="hd"><h1 class="logo sm">複習</h1></div><div class="none">${ill('cal_today')}<b>有 ${ids.length} 句快忘了</b><p>看中文，用${NAME()}講出來。講不出來可以看提示。${ids.slice(0, n).some(id => id[0] === 'f') ? '短劇裡的講法，聽一次、選意思就好。' : ''}</p><button class="cta" data-go>${ids.length > n ? `先複習 ${n} 句` : '開始複習'}</button></div>`;
   $('[data-go]', root).onclick = () => go('exam');
 });
 view('exam', root => {
@@ -210,7 +210,7 @@ view('exam', root => {
       used(s, r);
     } };
     if (await runSteps(root, steps, c) === null) return;
-    root.innerHTML = X + page('複習完了', `<div class="res"><div class="kou on"></div><h1>${good === n ? '全部講得出來' : `${n} 句講出 ${good} 句`}</h1><p>${good === n ? '會隔久一點才再考你。' : '沒講出來的，明天再考一次。'}</p></div>`, `<div class="stack"><button class="cta" data-a="ok">好</button></div>`);
+    root.innerHTML = X + page('複習完了', `<div class="res"><div class="kou on"></div><h1>${good === n ? steps.some(s => s.k === 'catch') ? '全部都會' : '全部講得出來' : steps.some(s => s.k === 'catch') ? `${n} 句會 ${good} 句` : `${n} 句講出 ${good} 句`}</h1><p>${good === n ? '會隔久一點才再考你。' : '還不會的，明天再考一次。'}</p></div>`, `<div class="stack"><button class="cta" data-a="ok">好</button></div>`);
     if (await choose(root)) go('home');
   })();
 });

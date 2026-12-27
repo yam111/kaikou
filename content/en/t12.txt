@@ -37,7 +37,7 @@ P -
 > Lin | Yeah? | 嗯？
 > Mom | Sorry, can you say that again? | 不好意思，可以再說一次嗎？
 
-F C'mon | Come on | 來吧、快點、拜託 | Come on 黏成 C'mon。語氣不一樣，意思就不一樣：叫人過來、催人快點、說「拜託，怎麼可能」。請人進來的 C'mon in! 對誰都可以；催人的，只跟熟的人講。 | 3
+F C'mon | Come on | 來吧、快點、拜託 | Come on 黏成 C'mon。語氣不一樣，意思就不一樣：叫人過來、催人快點、說「拜託，怎麼可能」。請人進來的 C'mon in! 對誰都可以；催人的只跟熟的人講。想提醒長輩、主管、客戶該出發了，說 Shall we go? | 5
 = C'mon, let's go! | Come on, let's go! | 快點，我們走吧！ | 等等，先不要走！ | 你們先走吧！
 = C'mon in! | Come on in! | 請進！ | 快出去！ | 有人在嗎？
 
@@ -54,7 +54,7 @@ Q 媽媽最後說了什麼？ | 可以再說一次嗎 | 我要回家了 | 我聽
 
 T 請對方講慢一點 | 聽不懂不用說「我英文不好」。直接請對方講慢一點，大家都會很樂意。 | Could you speak a little more slowly, please? | 可以請你講慢一點嗎？
 
-W 1-1 over here=在這裡
+W 1-1 over here=在這裡; how=怎麼樣
 W 1-3 you're=你在
 W 1-5 come on=來; you're gonna=你一定會
 W 3-1 so=好、這麼
@@ -62,4 +62,5 @@ W 3-2 we've=我們
 W f1-2 c'mon in=請進
 W f2-1 i'm gonna=我會; 'em=他們
 W f2-2 get outta here=離開這裡
-W f2-3 whatcha gonna=你要……什麼
+W f2-3 whatcha gonna=你要……什麼; do=做
+W 2-4 slow down=慢一點

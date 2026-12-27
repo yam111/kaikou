@@ -40,7 +40,7 @@ P en-r11-2
 - Then the pizza guy came in with a big box. | 接著，披薩店老闆抱著一個大盒子進來。
 > the pizza guy | "One large pizza, extra pineapple. It's already paid for." | 「一個大披薩，鳳梨加量。已經付過了。」
 - I looked at the box. I remembered that box. | 我看著那個盒子。我記得那個盒子。
-- "Who pays for it?" I asked him. | 「是誰付的錢？」我問他。
+- "Who pays for it?" I asked him. | 「這是誰在付錢？」我問他。
 > the pizza guy | "Rose does. Every week. She says, 'Call Danny. Maybe he's hungry.'" | 「蘿絲啊，每個星期都付。她說：『打給丹尼，他說不定餓了。』」
 
 P -
@@ -113,4 +113,4 @@ S Danny was outside for thirty minutes. | 丹尼在外面站了三十分鐘。
 S He said, "Did you eat?" and she hugged him. | 他說「你吃了沒？」，她抱住了他。
 S We ate everything. | 我們全部吃光了。
 
-W 1-9 he=他; 1-9 see you=看到你; 3-4 taking=收留、帶回去
+W 1-9 he=他; 1-9 see you=看到你

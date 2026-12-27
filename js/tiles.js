@@ -34,7 +34,7 @@ function caps() {
 const low = w => /^i(['’]|$)/i.test(w) || caps().has(norm(w)) ? w : w[0].toLowerCase() + w.slice(1);
 const face = w => L() === 'ja' ? rubyHtml(w) : esc(low(w));
 // 選錯的時候告訴他那一塊是什麼意思。（講到…）這種說明不是意思，不寫
-const mean = (k, own, dict) => { const z = dict[k] ?? own[k] ?? ''; return /[（(…]/.test(z) ? '' : z.split(/[、；]/)[0]; };
+const mean = (k, own, dict, z = dict[k] ?? own[k] ?? '') => { return /[（(…]/.test(z) ? '' : z.split(/[、；]/)[0]; };
 const many = n => Math.max(1, (n < 2 ? 4 : n < 5 ? 3 : n < 7 ? 2 : 1) - (innerHeight < 520));      // 多放幾塊用不到的。很小的手機少放一塊
 
 // 一句話 → { want 要用的塊（照順序）, more 用不到的塊, seqs 對的排法（第一種是課裡教的） }
@@ -48,7 +48,7 @@ export function pieces(x, { own = {}, dict = {} }) {
     big.sort((a, b) => b.length - a.length);
     while (g.length > MAX && big.length) { const me = big.shift(); g = [...g.filter(y => !me.includes(y[0])), me].sort((a, b) => a[0] - b[0]); }
   }
-  const want = g.map(me => ({ k: me.map(i => ks[i]), h: me.map(i => face(ws[i])).join(L() === 'ja' ? '' : ' '), r: me.map(i => rs[i] || '').join(' '), zh: me.length === 1 ? mean(ks[me[0]], own, dict) : '' }));
+  const want = g.map(me => ({ k: me.map(i => ks[i]), h: me.map(i => face(ws[i])).join(L() === 'ja' ? '' : ' '), r: me.map(i => rs[i] || '').join(' '), zh: me.length === 1 ? mean(ks[me[0]], own, dict, x.gl?.[x.g[me[0]]]?.[3] === 1 ? x.gl[x.g[me[0]]][2] : undefined) : '' }));
   return { want, more: shuffle(more).filter(([w]) => !ks.includes(norm(w))).slice(0, many(want.length)).map(([w, r]) => ({ k: [norm(w)], h: face(w), r: r || '', zh: mean(norm(w), own, dict), more: true })), seqs: [ks, ...alt.map(a => a.split(' '))] };
 }
 

@@ -47,8 +47,8 @@ def lay(p, check=False):
         p.locator('[data-a=check]').tap(timeout=2000)
 
 
-def walk(a, name, shots=True, miss=(), limit=140, look=None):
-    """一路按最該按的那顆，直到出現結果頁。look：每換一個畫面就叫它看一次。回傳 (截圖名單, 走了幾個畫面)"""
+def walk(a, name, shots=True, miss=(), limit=140, look=None, end='.res'):
+    """一路按最該按的那顆，直到出現結果頁（end）。look：每換一個畫面就叫它看一次。回傳 (截圖名單, 走了幾個畫面)"""
     got, last, p = [], '', a.p
     for i in range(limit):
         p.wait_for_timeout(330)
@@ -60,7 +60,7 @@ def walk(a, name, shots=True, miss=(), limit=140, look=None):
         if look and html != last:
             look()
         last = html
-        if p.locator('.res').count():
+        if p.locator(end).count():
             return got, i
         if i in miss:
             p.evaluate('window.__miss=1')

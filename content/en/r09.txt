@@ -102,4 +102,4 @@ S He told his grandma a small lie. | 他對奶奶說了一個小小的謊。
 S But the lie got bigger every day. | 可是那個謊話一天比一天大。
 S So he changed his number. | 所以他換了號碼。
 
-W 3-3 bus=客運、長途巴士; 3-5 bus=客運、長途巴士; 4-8 bus=客運、長途巴士; 1-6 like that=像那樣; 4-5 with=裡面裝著; 5-7 it=（指後面說的事）
+W 3-3 bus=客運、長途巴士; 3-5 bus=客運、長途巴士; 4-8 bus=客運、長途巴士; 1-6 like that=像那樣; 4-5 with=裡面裝著; 5-7 it=（指後面說的事）; 7-10 it=（講時間，不用翻）

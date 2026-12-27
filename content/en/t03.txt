@@ -20,7 +20,7 @@ P en-t03-1
 > Lin | OK. Noodles? | 好，那吃麵？
 > Danny | Eh. I had noodles last night. | 呃，我昨晚才吃過麵。
 > Jo | Tacos? | 塔可餅？
-> Danny | They're kinda messy. | 那個吃起來有點髒兮兮的。
+> Danny | They're kinda messy. | 那個吃的時候有點容易弄得到處都是。
 > Marcus | Burgers. | 漢堡。
 > Danny | I sorta want something healthy. | 我有點想吃健康的。
 
@@ -69,3 +69,5 @@ W 2-5 it's been an hour=已經一個小時了
 W f2-2 sorta=算是
 W f3-2 for dinner=晚餐
 W t anything=什麼都可以
+W 3-2 sit down=坐下
+W 3-6 an hour=一個小時

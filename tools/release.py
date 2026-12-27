@@ -4,7 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 files = ['index.html', 'manifest.webmanifest', 'credits.html', 'ear/ort.js', 'ear/ja.json', 'ear/en.json'] + sorted(f.replace('\\', '/') for p in ('css/*.css', 'js/*.js', 'data/*.json', 'icons/*.png', 'sfx/*.mp3') for f in glob.glob(p))
 files = [f for f in files if os.path.exists(f)]
-later = [f for f in files if re.search(r'data/(ja|en)(\d|_s)\.json$|css/signs2\.css$', f)]      # 進階的場合、故事：不跟著一起裝，用到才抓，抓過就留著
+later = [f for f in files if re.search(r'data/(ja|en)(\d|_[st])\.json$|css/signs2\.css$', f)]      # 進階的場合、故事、短劇：不跟著一起裝，用到才抓，抓過就留著
 h = hashlib.sha1()
 for f in files:
     b = open(f, 'rb').read()

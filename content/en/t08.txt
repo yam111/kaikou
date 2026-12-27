@@ -40,7 +40,7 @@ F can | can | 可以 | 句子中間的 can 很輕、很短，聽起來像「肯�
 = I can come tomorrow. | I can come tomorrow. | 我明天可以來。 | 我明天不能來。 | 我明天不想來。
 = You can sit here. | You can sit here. | 你可以坐這裡。 | 你不可以坐這裡。 | 你要坐這裡嗎？
 
-F can't | cannot | 不可以、沒辦法 | can't 的母音念得很清楚，最後的 t 常常只是突然停住，聽不到。can 平常又輕又短，像「肯」。所以不要等那個 t，要聽前面的音清不清楚。 | 1
+F can't | cannot | 不可以、沒辦法 | can't 的母音念得很清楚，最後的 t 常常只是突然停住，聽不到。can 平常又輕又短，像「肯」。所以不要等那個 t，先聽母音清不清楚；can 在強調的時候也會念清楚，這時候看前後的意思。 | 1
 = I can't come tomorrow. | I cannot come tomorrow. | 我明天不能來。 | 我明天可以來。 | 我明天不想來。
 = You can't sit here. | You cannot sit here. | 你不可以坐這裡。 | 你可以坐這裡。 | 你要坐這裡嗎？
 = I can't hear you. | I cannot hear you. | 我聽不到你說的。 | 我聽得到你說的。 | 我不想聽你說。

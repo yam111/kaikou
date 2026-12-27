@@ -12,7 +12,7 @@ import story as S
 from story import Bad
 
 BASE = 700                                                                # 第 1 集是 701
-RATE = {1: 4, 2: 8, 3: 12}                                                # 演的人講多快：第 1 段就是平常講話，第 3 段跟電視上一樣快
+RATE = {1: 4, 2: 8, 3: 12}                                                # 演的人講多快（比那個聲音原本快幾 %）。量出來日文一秒 7.4～8 個音（扣掉停頓）、英文一分鐘 220～240 個字，就是平常聊天的速度：日常會話平均一個音 0.151 秒，https://clrd.ninjal.ac.jp/lrw/lrw2024/i3_A2-paper.pdf
 SIZE = (15, 26)                                                           # 一集幾句
 # 教的那個講法是哪一種：空的＝講快黏在一起；其他的不是「講快」，是換一個字，畫面上的說法要不一樣（js/show.js 的 KIND）
 KIND = {'', '口語', '熟人', '客氣', '新聞'}
@@ -76,16 +76,19 @@ def parse(path):
             m = re.match(r'(\d+)-(\d+)$', p[4])
             if not m:
                 raise Bad('第 %d 行：答案在哪一句要寫成「頁-句」：%s' % (ln, p[4]))
-            d['asks'].append({'k': 'ask', 'zh': p[0], 'opts': [{'zh': o} for o in p[1:4]], 'at': [int(m.group(1)) - 1, int(m.group(2)) - 1], **({'first': 1} if len(p) > 5 and p[5] == '先' else {}), 'ln': ln})
+            d['asks'].append({'k': 'ask', 'zh': p[0], 'opts': [{'t': o.split('＝')[0], 'zh': o.split('＝')[1]} if '＝' in o else {'zh': o} for o in p[1:4]],      # 選項是外語的寫「おいしい です＝好吃」
+                              'at': [int(m.group(1)) - 1, int(m.group(2)) - 1], **({'first': 1} if len(p) > 5 and p[5] == '先' else {}), 'ln': ln})
         elif tag == 'T':
             need(4, 4, '帶走一個講法「T 標題 | 內文 | 例子 | 中文」')
             d['tip'] = {'k': 'tip', 'title': p[0], 'text': p[1], 't': p[2], 'zh': p[3], 'ln': ln}
         elif tag == 'W':
+            at = ''
             for it in re.split('[;；]', body):
                 if '=' in it:
                     a, _, b = it.partition('=')
-                    m = re.match(r'(\d+-\d+|f\d+-\d+f?|t)\s+(.+)$', a.strip())      # 只有那一句才這樣：3-5 第 3 頁第 5 句、f1-2 第 1 個講快的第 2 句（f1-2f 是完整的那句）、t 小提示
-                    (d['only'].setdefault(m.group(1), {}) if m else d['word'])[m.group(2) if m else a.strip()] = b.strip()
+                    m = re.match(r'(\d+-\d+|f\d+-\d+f?|t)\s+(.+)$', a.strip())      # 只有那一句才這樣：3-5 第 3 頁第 5 句、f1-2 第 1 個講快的第 2 句（f1-2f 是完整的那句）、t 小提示。同一行後面的都是那一句的
+                    at = m.group(1) if m else at
+                    (d['only'].setdefault(at, {}) if at else d['word'])[m.group(2) if m else a.strip()] = b.strip()
         else:
             raise Bad('%s 第 %d 行：看不懂的開頭「%s」：%s' % (os.path.basename(path), ln, tag, l))
     for i, g in enumerate(d['pages']):
@@ -186,8 +189,8 @@ def lint(lang, ds=None):
         for f in d['fast']:
             if not 2 <= len(f['ex']) <= 4:
                 E(f['ln'], '例句要 2～4 句，現在 %d 句' % len(f['ex']))
-            if f['u'] not in (1, 2, 3, 4):
-                E(f['ln'], '能對誰講要寫 1～4')
+            if f['u'] not in (1, 2, 3, 4, 5):
+                E(f['ln'], '能對誰講要寫 1～5（5＝看情況，說明裡要寫清楚）')
             if f['kind'] not in KIND:
                 E(f['ln'], '沒有這一種：%s' % f['kind'])
             if (f['kind'] != '新聞') != all('full' in x for x in f['ex']) or (f['kind'] != '新聞') != bool(f['full']):
@@ -202,12 +205,14 @@ def lint(lang, ds=None):
                 W(x['ln'], '新字在劇本裡沒有原樣出現：%s' % x['t'])
         for i2 in set(d['only']) - {x.get('id') for _, x in sents(d)}:
             E(0, 'W 指的那一句不存在：%s' % i2)
+        for m in S.idle(lang, sents(d), g, d['g1']):
+            E(0, m)
         d['miss'] = {}
         for kind, x in [*sents(d), ('read', {'t': d['title'], 'zh': d['zh'], 'ln': 0})]:
             t, ln = x['t'], x['ln']
             if not x['zh']:
                 E(ln, '少了中文：%s' % t)
-            if kind != 'paper':
+            if kind not in ('paper', 'full'):
                 for w, k, *_ in S.tap(lang, x, g, d['g1']):
                     if not k:
                         d['miss'].setdefault(w, []).append((t, x['zh']))
@@ -225,6 +230,9 @@ def lint(lang, ds=None):
                         W(ln, '讀音跟辭典不同，再確認：%s 你寫「%s」辭典「%s」' % (C.plain(t), a, b))
             elif re.search('[　-鿿＀-￯]', t):
                 E(ln, '英文裡有全形字：%s' % t)
+        for ln, t in [(0, d['zh']), (0, d['sum']), *((x['ln'], x['zh'] + x.get('note', '') + x.get('title', '') + x.get('text', '')) for _, x in sents(d)), *((f['ln'], f['zh'] + ''.join(o for x in f['ex'] for o in x['opts'])) for f in d['fast']), *((a['ln'], a['zh'] + ''.join(o['zh'] for o in a['opts'])) for a in d['asks']), *((0, v) for m in (d['word'], *d['only'].values()) for v in m.values())]:
+            if re.search('[ぁ-んァ-ヶ]', t):
+                E(ln, '中文裡有假名，他看不懂，寫成羅馬拼音：%s' % t)
         zh = ''.join(x['zh'] + x.get('note', '') + x.get('text', '') for _, x in sents(d)) + d['zh'] + d['sum'] + ''.join(f['zh'] + f['note'] for f in d['fast']) + ''.join(a['zh'] + ''.join(o['zh'] for o in a['opts']) for a in d['asks'])
         if C.SIMP & set(re.sub('「[^」]*[ぁ-んァ-ヶ][^」]*」', '', zh)):
             W(0, '中文可能有簡體字：%s' % ''.join(sorted(C.SIMP & set(zh))))
@@ -249,6 +257,17 @@ def lexicon(lex, ds):
 def spoken(x):
     """聲音真的念的字：第 4 格寫了就照念（Whatcha doing?），畫面上還是寫 What are you doing?"""
     return x.get('say') or ''
+
+
+JP = re.compile(r'[一-龥々ぁ-んァ-ヶー\[\]]*[ぁ-んァ-ヶー][一-龥々ぁ-んァ-ヶー\[\]]*(?: (?=[ぁ-んァ-ヶー])[一-龥々ぁ-んァ-ヶー\[\]]+)*')
+
+
+def spell(t):
+    """說明裡的日文標上念法，不會假名也看得懂：說 食べちゃいました → 說 {食べちゃいました|tabechaimashita}。日文前後要空格，不然會跟中文黏在一起"""
+    def one(m):
+        ws = [re.sub('(?<=[てでれ])は', 'わ', C.kana(w) if '[' in w else C.reading(w)) for w in m.group().split()]
+        return '{%s|%s}' % (C.plain(m.group()), ' '.join(C.romaji(w) for w in ws))
+    return re.sub(r'(?<=[，。：、」）]) (?=\{)', '', re.sub(r'(?<=\}) (?=[，。：、「（])', '', JP.sub(one, t)))
 
 
 def pack(lang, au, mix=None, duo=None):
@@ -293,11 +312,15 @@ def pack(lang, au, mix=None, duo=None):
                 v = (a, b)[(i + j) % 2]                                     # 兩個人輪流念，不要只聽得懂一個人
                 full(x, (v,), RATE[1])
                 if 'full' in x:
-                    full(x['full'], (v,), -6).pop('zh')
+                    full(x['full'], (v,), -6, None).pop('zh')               # 分開講的那句給他對照，要點字就點快的那句
                 x['opts'] = x['opts'][1:]
-            fast.append({'t': S.curly(f['t']) if lang == 'en' else re.sub(r'\s', '', C.plain(f['t'])), 'full': S.curly(f['full']) if lang == 'en' else re.sub(r'\s', '', C.plain(f['full'])), 'zh': f['zh'], 'note': f['note'], 'u': f['u'], **({'k': f['kind']} if f['kind'] else {}), 'ex': f['ex']})
+            w = S.curly if lang == 'en' else lambda t: re.sub(r'\s', '', t)      # 日文留著漢字的讀音，再加羅馬拼音
+            fast.append({'t': w(f['t']), 'full': w(f['full']), **({'r': C.romaji(f['t']), 'fr': C.romaji(f['full'])} if lang == 'ja' else {}), 'zh': f['zh'], 'note': spell(f['note']) if lang == 'ja' else f['note'], 'u': f['u'], **({'k': f['kind']} if f['kind'] else {}), 'ex': f['ex']})
         for q in d['asks']:
             q.pop('ln'), q.pop('k')
+            for o in q['opts']:
+                if 't' in o and lang == 'ja':
+                    o['r'] = C.romaji(o['t'])
         full(d['tip'], (a,), 0).pop('k')
         title = full({'t': d['title'], 'zh': d['zh']}, (d['cast'][d['me'][0]]['v'],), 0)
         out.append({'no': BASE + int(d['no']), 'lv': lv, 'title': title, 'sum': d['sum'], 'cast': {k: v['zh'] for k, v in d['cast'].items()}, 'face': {k: face(v['v']) for k, v in d['cast'].items()},
@@ -384,7 +407,7 @@ def main():
                 g = S.gloss(d, known(lang))
                 print('== %s %s' % (name, d['zh']))
                 for kind, x in sents(d):
-                    if kind != 'paper':
+                    if kind not in ('paper', 'full'):
                         print('%s｜%s\n    %s' % (f(x['t']), x['zh'], '　'.join('%s＝%s' % (f(k), z) for k, z in dict.fromkeys((k, z) for _, k, z, *_ in S.tap(lang, x, g, d['g1'])))))
             elif cmd == 'asks':
                 for q in d['asks']:

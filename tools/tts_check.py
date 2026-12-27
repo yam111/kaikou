@@ -8,7 +8,7 @@ import asyncio, difflib, hashlib, json, os, re, subprocess, sys
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = json.load(open(os.path.join(ROOT, 'tools', 'voice_list.json'), encoding='utf-8'))
+V = {h: x for h, x in json.load(open(os.path.join(ROOT, 'tools', 'voice_list.json'), encoding='utf-8')).items() if x['v'] != 'mix'}      # 混好的整集短劇不在這裡聽（裡面每一句都有單獨的檔）
 W = 'C:/tmp/kaikou/tts/'
 MODEL = 'C:/tmp/kaikou/model_ph'                 # prj-beatrice/japanese-hubert-base-phoneme-ctc-v4（Apache 2.0）
 path = lambda h: os.path.join(ROOT, 'audio', V[h]['lang'], h + '.mp3')

@@ -191,7 +191,9 @@ def tap(lang, x, g, only=None):
                     hit = (w, k, g[k], i, n)
             if hit:
                 break
-        k = w
+        k, mine = w, (only or {}).get(x.get('id'), {})
+        if w == 'do' and lang == 'en' and at + 1 < len(ks) and not stop[at] and ks[at + 1] in ('you', 'we', 'they', 'i') and g.get('do aux'):
+            k = 'do aux'                                                       # What do you think：只是問句要用，不是「做」
         if lang == 'ja' and at:
             if re.search('[」』]$', ws[at - 1]) and g.get('」' + w):                # 「…」と：前面是說的話，不是「和」
                 k = '」' + w
@@ -208,8 +210,19 @@ def tap(lang, x, g, only=None):
                 k = k if g.get(k) else w
             elif w == 'から' and (stop[at] or at + 1 == len(ks) or ks[at + 1] in ('ね', 'さ')) and re.search('[うくぐすつぬぶむるただいん]$|です$|ます$', ks[at - 1]) and ks[at - 1] != 'いつ':
                 k = '說 から' if g.get('說 から') else w                            # 見てた から。：說原因，不是「從」
+        if k != w and w in mine and k not in mine:                                # 這一句自己寫了（W 2-5 から=啦），就照他寫的
+            k = w
         out.append(hit or ((w, k, g[k], at, 1) if g.get(k) else (w, '', '', at, 1)))
     return out
+
+
+def idle(lang, ss, g, only):
+    """「W 3-5 …」寫了卻沒有用上的：那一句沒有這個字（數錯第幾句），或是被更長的一塊蓋過去"""
+    by = {x['id']: (kind, x) for kind, x in ss if x.get('id') in only}
+    for i, (kind, x) in by.items():
+        ks = {k for _, k, *_ in tap(lang, x, g, only)} if kind != 'paper' else set()
+        for k in set(only[i]) - ks:
+            yield 'W %s 的「%s」用不上：那一句是「%s」' % (i, k, x['t'])
 
 
 # 辭典只看單字、常挑到另一個念法的（曜日、私、七時…）：兩種都換成同一個再比，剩下的才要人看
@@ -279,6 +292,8 @@ def lint(lang, ds=None):
         ids = {x.get('id') for _, x in sents(d)}
         for i in set(d['only']) - ids:
             E(0, 'W 指的那一句不存在：%s' % i)
+        for m in idle(lang, sents(d), g, d['g1']):
+            E(0, m)
         d['miss'] = {}
         for kind, x in [*sents(d), ('read', {'t': d['title'], 'zh': d['zh'], 'ln': 0})]:
             t, ln = x['t'], x['ln']
@@ -331,6 +346,7 @@ def curly(t):
     """英文的引號換成書上那種彎的"""
     t = re.sub(r"(?<=\w)'(?=\w)", '’', t)
     t = re.sub(r'(^|[\s(])"', r'\1“', t).replace('"', '”')
+    t = re.sub(r"(^|[\s“])'(?=(?:im|em|er|cause|til)\b)", r'\1’', t, flags=re.I)      # tell ’im：前面省掉的那個撇，不是左引號
     return re.sub(r"(^|[\s“])'", r'\1‘', t).replace("'", '’')
 
 

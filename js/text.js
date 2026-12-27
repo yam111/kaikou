@@ -62,43 +62,51 @@ export const kkAt = (K, w, prev, next) => K[`${w} ${next}`] || K[`${prev}+${w}`]
 const STICK = new Set('は が を に で と も の へ や から まで さん 様[さま]'.split(' ')), TAIL = new Set('です か ね よ よね な んです ます でしょうか ですが'.split(' ')), ART = new Set(['a', 'an', 'the']);
 // 小字併進來以後，中文跟著變：台湾から＝從台灣、私も＝我也、いいですか＝好？
 const ask = z => /[？嗎呢]$/.test(z) ? z : z + '？', isnt = (z, was) => /吧$/.test(z) || !/です$/.test(was) ? z : z + '，對吧';
+// 短劇的小字在那一句是什麼意思已經標好了，照那個意思接：の 是「的」才加「的」，只是語氣就不加
+const put = (z, s) => z.endsWith(s) ? z : z.replace(/(（[^）]*）)?$/, s + '$1');      // 我（男生隨便講）→ 我的（男生隨便講）
+const JOIN = (z, k, m) => k === 'の' ? /^的/.test(m) ? put(z, '的') : z : k === 'から' ? /^因為/.test(m) ? '因為' + z : m === '從……' ? '從' + z : z : k === 'も' ? /^(竟|居)然有/.test(m) ? '竟然有' + z : m === '也' ? put(z, '也') : z : k === 'と' ? /^和/.test(m) ? put(z, '和') : z : ADD[k](z, '');
+// 格子裡只放得下短的：是、好、（接電話）喂 → 是、好；不好意思（叫人、借過）→ 不好意思。長的說明，點那個字才看得到
+const brief = z => { if (z[0] === '（') return z; const s = z.replace(/、（[^）]*）[^、]*$/, ''); return s.length > 9 ? s.replace(/(.)（[^）]+）$/, '$1') : s; };
 const ADD = { の: z => /的$/.test(z) ? z : z + '的', から: z => '從' + z, まで: z => '到' + z, も: z => z + '也', と: z => z + '和', か: ask, でしょうか: ask, ね: isnt, よね: isnt };
 const enKey = s => clean(s).toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '');
 const kanaLen = w => [...w.replace(RUBY, '$2')].filter(c => /[ぁ-んァ-ヶー]/.test(c) && !/[ゃゅょャュョぁぃぅぇぉァィゥェォ]/.test(c)).length;
 const sylls = w => Math.max(1, (w.toLowerCase().replace(/e\b/, '').match(/[aeiouy]+/g) || []).length);
 const gap = w => /[、。，．,.？！?!]$/.test(w) ? 1.6 : 0;
 export const beat = (lang, w) => [lang === 'ja' ? kanaLen(w) || 1 : sylls(w), /[、。，．,.？！?!…—:;][」』”’"]*$/.test(w) ? 1.6 : 0];      // 一個字念幾拍、後面停多久
+// x.gl：短劇的句子，哪幾個詞是一塊、那一塊在這一句是什麼意思，打包的時候就一句一句標好了，直接照那個拆
 export function chips(lang, x, own = {}, dict = {}) {
   const ws = x.t.replace(/[<>]/g, '').split(/\s+/).filter(Boolean), out = [];      // n：這一格是句子裡的幾個詞
+  let z = 0;
+  const at = x.gl && ws.map(w => (/[\p{L}\p{N}]/u.test(w) ? x.gl[x.g[z++]].map((v, i) => (i === 2 ? brief(v) : v)) : null));      // at：[外語, 念法, 中文, 幾個詞]
   if (lang === 'ja') {
     const bare_ = k => k.replace(/[-’']/g, ''), look = k => own[k] ?? own[bare_(k)] ?? dict[k] ?? dict[bare_(k)] ?? '';      // 字典裡的 Wi-Fi 沒有那一槓
     const rs = (x.r || '').split(' '), ks = ws.map(clean);
     for (let i = 0; i < ws.length;) {
       const last = out[out.length - 1];
       if (!ks[i]) { if (last) { last.h += esc(ws[i]); last.n++; } i++; continue; }
-      let n = Math.min(5, ws.length - i);           // 教過的一整塊（もう 一度、予約 して います）先比長的
-      for (; n > 1; n--) if (own[ks.slice(i, i + n).join('')] !== undefined && !ws.slice(i, i + n - 1).some(gap) && ks.slice(i, i + n).every(Boolean)) break;
-      const part = ws.slice(i, i + n), k = ks.slice(i, i + n).join(''), r = part.map(() => rs.shift() || '').join(' '), h = part.map(rubyHtml).join(''), w = part.reduce((a, y) => a + kanaLen(y), 0), g = gap(part[n - 1]);
+      let n = Math.min(at ? at[i][3] : 5, ws.length - i);      // 教過的一整塊（もう 一度、予約 して います）先比長的
+      for (; n > 1 && !at; n--) if (own[ks.slice(i, i + n).join('')] !== undefined && !ws.slice(i, i + n - 1).some(gap) && ks.slice(i, i + n).every(Boolean)) break;
+      const m = at?.[i][2], part = ws.slice(i, i + n), k = ks.slice(i, i + n).join(''), r = part.map(() => rs.shift() || '').join(' '), h = part.map(rubyHtml).join(''), w = part.reduce((a, y) => a + kanaLen(y), 0), g = gap(part[n - 1]);
       i += n;
       if (n === 1 && last && !last.g && (STICK.has(k) || TAIL.has(k))) {
         last.h += h; last.r += ' ' + r; last.w += w; last.g = g; last.n++; last.keys.push(k);
-        if (ADD[k] && last.zh && (last.keys.length === 2 || TAIL.has(k))) last.zh = ADD[k](last.zh, last.keys.slice(0, -1).join(''));
+        if (ADD[k] && last.zh && (last.keys.length === 2 || TAIL.has(k))) last.zh = at ? JOIN(last.zh, k, m) : ADD[k](last.zh, last.keys.slice(0, -1).join(''));
         continue;
       }
-      out.push({ keys: [k], h, r, zh: look(k), w: w || 1, g, n });
+      out.push({ keys: [k], h, r, zh: m ?? look(k), w: w || 1, g, n });
     }
-    return out.map(c => { const j = c.keys.join(''); return { ...c, k: c.keys[0], j, zh: own[j] ?? c.zh }; });
+    return out.map(c => { const j = c.keys.join(''); return { ...c, k: c.keys[0], j, zh: at ? c.zh : own[j] ?? c.zh }; });
   }
   const ks = ws.map(enKey);
   let art = null;
   for (let i = 0; i < ws.length;) {
-    let n = Math.min(7, ws.length - i);
-    for (; n > 1; n--) { const k = ks.slice(i, i + n).join(' '); if ((own[k] ?? dict[k]) !== undefined && !ws.slice(i, i + n - 1).some(w => gap(w))) break; }
-    const part = ws.slice(i, i + n), k = ks.slice(i, i + n).join(' ');
+    let n = Math.min(at ? at[i]?.[3] || 1 : 7, ws.length - i);
+    for (; n > 1 && !at; n--) { const k = ks.slice(i, i + n).join(' '); if ((own[k] ?? dict[k]) !== undefined && !ws.slice(i, i + n - 1).some(w => gap(w))) break; }
+    const m = at?.[i]?.[2], part = ws.slice(i, i + n), k = ks.slice(i, i + n).join(' ');
     i += n;
     if (n === 1 && ART.has(k) && i < ws.length) { art = part[0]; continue; }
     const t = (art ? art + ' ' : '') + part.join(' ');
-    out.push({ n: art ? n + 1 : n, keys: art ? [enKey(art), k] : [k], k, j: (art ? enKey(art) + ' ' : '') + k, h: each(t), r: '', zh: own[k] ?? dict[k] ?? '', w: part.reduce((a, w) => a + sylls(w), art ? .6 : 0), g: gap(part[part.length - 1]) });
+    out.push({ n: art ? n + 1 : n, keys: art ? [enKey(art), k] : [k], k, j: (art ? enKey(art) + ' ' : '') + k, h: each(t), r: '', zh: m ?? own[k] ?? dict[k] ?? '', w: part.reduce((a, w) => a + sylls(w), art ? .6 : 0), g: gap(part[part.length - 1]) });
     art = null;
   }
   return out;

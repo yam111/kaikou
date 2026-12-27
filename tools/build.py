@@ -39,19 +39,20 @@ def speak_text(lang, t, fix):
 def whom(lang, zs, ds, au, plays=()):
     """每一句標上能對誰講：u 是 1 對誰都可以、2 對長輩主管客戶要換一句、3 先不要對他們講、4 只對熟的朋友講。
     回傳 {第幾段: {句子: 換成的那句}}，跟那一段的課文放在同一包"""
-    ok, sw = tone.judge(lang)
+    ok, sw, pal = tone.judge(lang)
     out = {i: {} for i in [*ds, 't']}
 
     def put(x, i):
         s = tone.zi(lang, x['t'])
-        w = sw.get(s)
+        k = re.sub('[‘’]', "'", re.sub('[“”]', '"', s))                    # 短劇的引號是彎的
+        w = sw.get(k)
         if not w:
-            if s in ok:
+            if k in ok:
                 x['u'] = 1
             return
-        x['u'] = 3 if w.get('no') else 4 if s in tone.FRIEND else 2
+        x['u'] = 4 if k in pal else 3 if w.get('no') else 2
         if s not in out[i]:
-            y = out[i][s] = {k: w[k] for k in ('t', 'zh', 'why') if w.get(k)}
+            y = out[i][s] = {a: w[a] for a in ('t', 'zh', 'why') if w.get(a)}
             if y.get('t'):
                 y['a'] = [au(y, MODEL[lang][0])]
                 if lang == 'ja':

@@ -3,6 +3,7 @@
 #   python tools/tone.py show [ja|en]     列出對店員、陌生人就已經太直接的，和還沒有「對主管換一句」的
 #   python tools/tone.py boss [ja|en]     對主管、客戶要換一句的，請 GPT 寫換成哪一句 → content/<語言>/_boss.txt（寫過的不動，可以手改）
 #   python tools/tone.py gate             上線前：每一句都問過；對店員、陌生人太直接的不能有（兩票以上算數）；要換一句的都寫好了
+# 短劇是很熟的人在講話，本來就有對店員、陌生人太直接的：標成「只對熟的朋友講」，而且一定要寫好對別人換哪一句。
 # 三個 AI 的分數在 tools/tone.json（進 git）。_boss.txt 對不對由 tools/check.py 再請四個 AI 查。
 import concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, threading, time
 import course as C, show as H, zero as Z
@@ -68,6 +69,20 @@ BOSS = {
 6. why：一句繁體中文，25 個字以內，講換掉的是哪個字、差在哪裡。要老實，不要嚇人。例：把 Can you 換成 Could you，聽起來更客氣。
 7. 這句話其實對主管、客戶照原句講也完全沒問題的，寫 "same":true，不用寫別的。
 後面附的「參考」是別人的建議，可以用，也可以不用。
+'''}
+BOSS_PLAY = {
+    'ja': '''
+場合寫「短劇」的，是短劇裡很熟的人（朋友、同事、家人）之間講的話，對剛認識的人、店員講就已經太隨便。這些請換成「對剛認識的人、主管、長輩都可以講」的一句：
+a. 用普通的 desu、masu 就好，不要把敬語堆得很重；劇本裡省掉的助詞、縮短的字（miteru、jan 這種）要補回完整的。
+b. 站在同一個情境想：對方換成剛認識的人或主管，這時候真的會怎麼講。
+c. 吐槽、鬧脾氣、撒嬌、催人、開玩笑這種，本來就不會對他們講的，不要硬換，寫 {"id":編號,"no":true,"why":"…"}。why 講他們聽了會覺得怎樣，25 個字以內。
+d. why 一樣講換掉的是哪個字、差在哪裡；提到日文用羅馬拼音，不要出現假名。
+''',
+    'en': '''
+場合寫「短劇」的，是短劇裡很熟的人（朋友、家人）之間講的話，對剛認識的人、店員講就已經太隨便或太冷淡。這些請換成「對剛認識的人、主管、長輩都可以講」的一句：
+a. 平常的客氣就好，不要變成書信；劇本裡縮短的字（gonna、kinda、dunno 這種）要寫回完整的。
+b. 站在同一個情境想：對方換成剛認識的人或主管，這時候真的會怎麼講。
+c. 吐槽、鬧脾氣、開玩笑、大叫這種，本來就不會對他們講的，不要硬換，寫 {"id":編號,"no":true,"why":"…"}。why 講他們聽了會覺得怎樣，25 個字以內。
 '''}
 BOSS_TAIL = '''
 每一條都要有結果，不能漏。只輸出 JSON 陣列，一條一行，不要別的字：
@@ -155,6 +170,16 @@ def up(v):
     return sum((x[1] or 0) >= 2 for x in votes(v)) >= 2
 
 
+def play(head):
+    """短劇的台詞：很熟的人之間講的"""
+    return head.startswith('短劇')
+
+
+def swap(head, v):
+    """這一句要不要寫「換成哪一句」"""
+    return up(v) or (play(head) and hard(v))
+
+
 def apart(v):
     """只有兩家問過，而且講的不一樣"""
     g, o = v.get('gpt'), v.get('sonnet')
@@ -212,18 +237,20 @@ def wrong(lang, x):
 
 
 def judge(lang):
-    """每一句能對誰講：{句子: 1 對誰都可以}、{句子: 換成的那句}"""
-    db, bs, ok, sw = load(), boss(lang), set(), {}
-    for _, ls in rows(lang):
+    """每一句能對誰講：{對誰都可以的句子}、{句子: 換成的那句}、{只對熟的朋友講的句子}"""
+    db, bs, ok, sw, pal = load(), boss(lang), set(), {}, set(FRIEND)
+    for head, ls in rows(lang):
         for k, s, _, cue in ls:
             v = db.get(k, {})
             if len(votes(v)) < 2 or cue == TRAP:
                 continue
             if bs.get(s):
                 sw[s] = bs[s]
-            elif not up(v) or s in bs:
+                if play(head) and hard(v):
+                    pal.add(s)
+            elif not swap(head, v) or s in bs:
                 ok.add(s)
-    return ok, sw
+    return ok, sw, pal
 
 
 # ---------- 問 AI ----------
@@ -293,20 +320,20 @@ def run(langs):
 def write_boss(langs):
     for lang in langs:
         db, have = load(), boss(lang)
-        todo = [(head, k, s, zh, cue) for head, ls in rows(lang) for k, s, zh, cue in ls if cue != TRAP and up(db.get(k, {})) and s not in have]
+        todo = [(head, k, s, zh, cue) for head, ls in rows(lang) for k, s, zh, cue in ls if cue != TRAP and swap(head, db.get(k, {})) and s not in have]
         print('%s 要寫 %d 句' % (lang, len(todo)), flush=True)
 
         def one(part):
             body = []
             for i, (head, k, s, zh, cue) in enumerate(part, 1):
-                ref = [x[2] for x in votes(db[k]) if (x[1] or 0) >= 2 and x[2]]
+                ref = [x[2] for x in votes(db[k]) if max(x[0] or 0, x[1] or 0) >= 2 and x[2]]
                 body.append('%d. %s ＝ %s　場合：%s%s　參考：%s' % (i, s, zh, head, '，' + cue if cue else '', '／'.join(dict.fromkeys(ref)) or '（沒有）'))
-            rs = talk('boss_%s_%s' % (lang, hashlib.sha1(''.join(x[1] for x in part).encode()).hexdigest()[:8]), 'gpt', BOSS[lang] + BOSS_TAIL + '\n' + '\n'.join(body) + '\n', len(part))
+            rs = talk('boss_%s_%s' % (lang, hashlib.sha1(''.join(x[1] for x in part).encode()).hexdigest()[:8]), 'gpt', BOSS[lang] + (BOSS_PLAY[lang] if any(play(x[0]) for x in part) else '') + BOSS_TAIL + '\n' + '\n'.join(body) + '\n', len(part))
             with lock, open(path(lang), 'a', encoding='utf-8', newline='\n') as f:
                 for i, (_, k, s, zh, _) in enumerate(part, 1):
                     r = rs.get(i)
                     if r:
-                        f.write('%s | =\n' % s if r.get('same') else '%s | %s | %s | %s\n' % (s, r['t'].strip(), (r.get('zh') or zh).strip(), r.get('why', '').strip().rstrip('。')))
+                        f.write('%s | =\n' % s if r.get('same') else '%s | x | %s\n' % (s, r['why'].strip().rstrip('。')) if r.get('no') else '%s | %s | %s | %s\n' % (s, r['t'].strip(), (r.get('zh') or zh).strip(), r.get('why', '').strip().rstrip('。')))
             print('%s 寫好 %d/%d' % (lang, len(rs), len(part)), flush=True)
         with cf.ThreadPoolExecutor(int(os.environ.get('N', 5))) as ex:
             list(ex.map(one, [todo[i:i + 40] for i in range(0, len(todo), 40)]))
@@ -324,9 +351,9 @@ def check(langs):
                 v = db.get(k, {})
                 if len(votes(v)) < 2 or apart(v):
                     wait.append((head, s))
-                elif hard(v) and s not in FRIEND:
+                elif hard(v) and s not in FRIEND and not play(head):
                     bad.append((head, s, [x for x in votes(v) if (x[0] or 0) >= 2]))
-                elif up(v) and s not in bs and cue != TRAP:
+                elif swap(head, v) and s not in bs and cue != TRAP:
                     miss.append((head, s))
         for s, x in bs.items():
             if s not in seen:

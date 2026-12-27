@@ -18,6 +18,7 @@ const I = {
   slow: '<circle cx="12" cy="12.500" r="7.500"/><path d="M12 8.500v4l2.500 1.800"/>',
   star: '<path d="m12 4 2.400 5 5.600.700-4.100 3.800 1.100 5.500L12 16.300 7 19l1.100-5.500L4 9.700 9.600 9z"/>',
   next: '<path d="m9 5 7 7-7 7"/>',
+  rew: '<path d="m11.500 6.500-6.500 5.500 6.500 5.500zM19 6.500 12.500 12l6.500 5.500z"/>',
   ok: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
   home: '<path d="M4 5.500c3-1 5.500-.700 8 1 2.500-1.700 5-2 8-1V18c-3-1-5.500-.700-8 1-2.500-1.700-5-2-8-1z"/><path d="M12 6.500V19"/>',
   again: '<path d="M5 12a7.500 7.500 0 1 0 2.400-5.500"/><path d="M5 4v4.500h4.500"/>',
@@ -83,7 +84,7 @@ export function closeSheet() {
 }
 
 // ---- 課程資料 ----
-// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 怎麼講才禮貌的課、501～ 文法的課、601～ 讀故事
+// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 怎麼講才禮貌的課、501～ 文法的課、601～ 讀故事、701～ 聽短劇
 const DATA = {}, LATER = {}, TALE = {};
 // 可以跳著上的課是哪一組（不是的話是空的）
 const KIND = { 4: '怎麼講才禮貌', 5: '文法' };
@@ -120,15 +121,18 @@ export function later(lang = st().lang) {
     if (st().lang === lang) learn(lang);
   }).catch(e => { LATER[lang] = null; throw e; });
 }
-// 讀故事也是另外一包（data/ja_s.json），用到或閒著的時候才抓
-export function tales(lang = st().lang) {
-  const d = DATA[lang];
-  return TALE[lang] ||= read(lang + '_s').then(p => {
-    for (const s of p.story) for (const x of [s.title, s.tip, ...s.new, ...s.say, ...s.pages.flatMap(g => g.x), ...s.asks.flatMap(q => [q, ...q.opts])]) x.no = s.no;
-    d.sby = Object.fromEntries(p.story.map(s => [s.no, s]));
+// 讀故事（data/ja_s.json）、聽短劇（ja_t.json）也是另外一包，用到或閒著的時候才抓，都放進 d.sby（編號 → 那一話、那一集）
+export function tales(kind = 's', lang = st().lang) {
+  const d = DATA[lang], k = `${lang}_${kind}`;
+  return TALE[k] ||= read(k).then(p => {
+    for (const s of p.story) {
+      for (const x of [s.title, s.tip, ...s.new, ...s.say || [], ...s.pages.flatMap(g => g.x), ...s.asks.flatMap(q => [q, ...q.opts]), ...(s.fast || []).flatMap(f => f.ex)]) x.no = s.no;
+      d.sby[s.no] = s;
+    }
+    Object.assign(d.boss, p.boss);
     join(d, p);
     if (st().lang === lang) learn(lang);
-  }).catch(e => { TALE[lang] = null; throw e; });
+  }).catch(e => { TALE[k] = null; throw e; });
 }
 const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, Object.values(d.zby).flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
 const usedLater = lang => Object.keys(st()[lang].lv).some(n => stageOf(+n));
@@ -143,6 +147,8 @@ export async function course(lang = st().lang) {
     d.all = !d.more.length;
     d.zero ||= [];                                                       // 從零開始的課
     d.story ||= [];                                                      // 讀故事的目錄，一本一本
+    d.show ||= [];                                                       // 聽短劇的目錄，一齣一齣
+    d.sby = {};
     d.man ||= [];                                                        // 怎麼講才禮貌、文法的課：走法跟從零開始一樣，只是可以跳著上
     d.zby = Object.fromEntries([...d.zero, ...d.man].map(l => [l.no, l]));
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
@@ -151,7 +157,7 @@ export async function course(lang = st().lang) {
   }
   learn(lang);
   if (!DATA[lang].all && usedLater(lang)) await later(lang).catch(() => {});      // 上過進階的：複習、查句子都用得到，先抓好
-  if (!DATA[lang].sby && Object.keys(st()[lang].item).some(id => id[0] === 'r')) await tales(lang).catch(() => {});      // 故事講過一遍的句子也會回來複習
+  for (const [t, k] of [['r', 's'], ['f', 't']]) if (Object.keys(st()[lang].item).some(id => id[0] === t)) await tales(k, lang).catch(() => {});      // 故事講過一遍的句子、短劇裡講快的講法，也會回來複習
   return DATA[lang];
 }
 export const C = () => DATA[st().lang];
@@ -192,15 +198,15 @@ export function btns(x, id, more = '') {
 // 一句一列：外語、圖、中文、放聲音
 export const item = (x, cs, art, more = '', id) => `<div class="it hl">${chipsHtml(cs)}<div class="itb">${art}<p>${esc(x.zh)}${more}</p>${btns(x, id)}</div>${whom(x)}</div>`;
 // 這一句能對誰講（tools/build.py 標的 u）：1 對誰都可以、2 對長輩主管客戶要換一句、3 先不要對他們講、4 只對熟的朋友講。後面三種點開看怎麼換、為什麼
-const WHOM = { 1: '對誰講都可以', 2: '對長輩、主管、客戶要換一句', 3: '對長輩、主管、客戶先不要講', 4: '只對熟的朋友講' };
+export const WHOM = { 1: '對誰講都可以', 2: '對長輩、主管、客戶要換一句', 3: '對長輩、主管、客戶先不要講', 4: '只對熟的朋友講', 5: '看你在講什麼，上面有寫' };
 export const whom = x => !x.u ? '' : x.u === 1 ? `<p class="whom">${WHOM[1]}</p>` : `<button class="whom" data-whom="${reg(x)}">${WHOM[x.u]}${ico('next')}</button>`;
 function whomSheet(x) {
-  const L = st().lang, b = C().boss[bare(L, x.t)];
+  const L = st().lang, b = C().boss[bare(L, x.t)], pal = x.u === 4;
   if (!b) return;
-  sheet(`<h2>${b.t ? '對長輩、主管、客戶，這樣講' : '這一句，先不要對長輩、主管、客戶講'}</h2>
+  sheet(`<h2>${b.t ? pal ? '對其他人，這樣講' : '對長輩、主管、客戶，這樣講' : pal ? '這一句，只對熟的朋友講' : '這一句，先不要對長輩、主管、客戶講'}</h2>
     <div class="it">${line(L, b.t ? b : x)}${btns(b.t ? b : x)}</div>
     <p class="note">${esc(b.why)}${/[。！？]$/.test(b.why) ? '' : '。'}</p>
-    <p class="was">${x.u === 4 ? '你學的這句，只對熟的朋友、家人講。跟店員、剛認識的人，也用上面那句。' : b.t ? '你學的這句不用改，對店員、朋友、剛認識的人講剛剛好。' : '對店員、朋友、剛認識的人講沒關係。'}</p>
+    <p class="was">${b.t ? pal ? '你學的這句，只對熟的朋友、家人講。跟店員、剛認識的人，也用上面那句。' : '你學的這句不用改，對店員、朋友、剛認識的人講剛剛好。' : pal ? '對店員、剛認識的人、長輩、主管，都先不要這樣講。' : '對店員、朋友、剛認識的人講沒關係。'}</p>
     <button class="cta" data-close>知道了</button>`);
 }
 // 上課用的大按鈕：有寫字，看得懂是做什麼的

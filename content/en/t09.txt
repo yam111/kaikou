@@ -1,7 +1,7 @@
 @no 9
 @title Get Out of the Way!
 @zh 讓開！
-@sum 丹尼和馬庫斯要把一張特大的床墊搬上三樓。樓梯很窄。
+@sum 有人訂了一張特大的床墊，要搬上三樓。樓梯很窄。
 @lv 3
 @cast Jo=jo 喬; Danny=danny 丹尼; Marcus=marcus 馬庫斯; Lin=lin 小琳; the woman=woman 三樓的女人
 @me Danny; Jo
@@ -27,7 +27,7 @@ P en-t09-1
 P en-t09-2
 > the woman | What's going on out here? | 外面在幹嘛？
 > Jo | Sorry! We've got a lot of bed and not a lot of stairs. | 抱歉！床很大，樓梯很小。 | Sorry! We've got a lotta bed and not a lotta stairs.
-> the woman | Who's it for? | 這是誰的？
+> the woman | Who's that for? | 那是要給誰的？
 > Danny | Apartment 3B. She ordered a king-size bed. | 3B 的。她訂了一張特大的床。
 > the woman | I'm 3B. I ordered a king-size PILLOW. | 我就是 3B。我訂的是特大的枕頭。
 > Danny | ...Oh. | ……喔。
@@ -37,11 +37,11 @@ P -
 > Marcus | I'm out of energy. | 我沒力氣了。 | I'm outta energy.
 ~ meow | 喵 | meow
 > Lin | Uh, guys? Monday is on the bed. | 呃，各位？星期一在床上。
-> Danny | Monday! Get out of there! | 星期一！出來！ | Monday! Get outta there!
+> Danny | Monday! Get out of the way! | 星期一！讓開！ | Monday! Get outta the way!
 > Marcus | It's his bed now. | 現在是牠的床了。
 
 F outta | out of | 從……出來、用完了 | out of 的 of 只剩一個「呃」，t 變得像很輕的 d，黏成 outta。 | 1
-= We're outta milk. | We're out of milk. | 我們的牛奶喝完了。 | 我們的牛奶太多了。 | 牛奶打翻了。
+= We're outta milk. | We're out of milk. | 我們沒有牛奶了。 | 我們的牛奶太多了。 | 牛奶打翻了。
 = I gotta get outta here. | I've got to get out of here. | 我得離開這裡。 | 我得待在這裡。 | 我找不到這裡。
 
 F a lotta | a lot of | 很多…… | 一樣的變法：a lot of 變成 a lotta。 | 1
@@ -64,8 +64,9 @@ W 1-9 get out of the way=讓開; it's coming down=它要滑下來了
 W 2-1 what's going on=怎麼回事; out here=外面這裡
 W 2-2 we've got=我們有
 W 3-1 we've=我們; take it back down=再把它搬下去
-W 3-2 out of=……用完了
-W 3-5 get out of there=從那裡出來
-W f1-1 outta=……沒了
+W 3-2 i'm=我（現在）; out of=……用完了
+W 3-5 get out of the way=讓開
+W f1-1 we're=我們（現在）; outta=……沒了
 W f1-2 get outta here=離開這裡
 W t get by=過去
+W 1-1 stop=停

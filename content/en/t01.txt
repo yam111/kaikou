@@ -55,7 +55,13 @@ Q 老闆叫什麼名字？ | Bob | Danny | Marcus | 3-5
 
 T 忘記別人的名字 | 忘了就直接問，比亂猜好。先說 I'm so sorry，再加 again（再一次），意思是「你跟我說過，是我忘了」。 | I'm so sorry. What was your name again? | 真不好意思，請問你叫什麼名字？
 
-W 1-3 nice=貼心的
-W 2-1 you've been coming=你們一直有來
+W 1-3 nice=貼心的; are=（跟 gonna 一起：要）
+W 2-1 you've been coming=你們一直有來; for=（持續）多久
+W 2-4 i'm gonna=我要
+W 2-3 so=那……; are=（跟 gonna 一起：要）; do=做
+W f1-1 are=（跟 gonna 一起：要）
+W f1-2 i'm gonna=我要、我快要; be late=遲到
+W f1-3 it's=（講天氣，不用翻）
+W 3-4 right=正確地
 W 3-2 nothing=沒做什麼; so=那個……
 W 3-6 nice=不錯

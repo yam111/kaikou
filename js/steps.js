@@ -18,7 +18,7 @@ export function knownSet() {
 export function learnt() {
   const K = knownSet(), cut = w => { w = w.replace(/[<>、。，．！？!?…「」『』・:：;；"“”]/g, ''); return lang() === 'ja' ? w : w.toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''); };
   for (const l of C().levels) { const v = my().lv[l.no]; if (v?.p || v?.end) l.say.forEach((k, i) => { if (v.end || v.p['s' + i]) k.s.forEach(s => s.t.split(/\s+/).forEach(w => K.add(cut(w)))); }); }
-  for (const s of Object.values(C().sby || {})) if (my().lv[s.no]?.end) s.toks.flat().forEach(w => K.add(w));
+  for (const s of Object.values(C().sby)) if (my().lv[s.no]?.end) s.toks.flat().forEach(w => K.add(w));
   return K;
 }
 
@@ -187,14 +187,15 @@ export const checkSteps = () => C().zero.filter(l => !my().lv[l.no]?.end).map(l 
 });
 
 // ---- 複習 ----
-// 代號 → 一步。z:課:第幾句、s:場合:句型、t:場合:對方的哪一句、v:場合（把那件事從頭講一次）、r:故事:第幾句
+// 代號 → 一步。z:課:第幾句、s:場合:句型、t:場合:對方的哪一句、v:場合（把那件事從頭講一次）、r:故事:第幾句、f:短劇:第幾個講快的講法
 export function reviewStep(id) {
   const [type, no, key] = id.split(':'), d = C();
   if (type === 'z') {
     const s = d.zby[no] && zeroSents(d.zby[no])[+key];
     return s && { ...s, k: 'recall', cue: s.cue || '', rid: id, own: taught(+no) };
   }
-  if (type === 'r') { const s = d.sby?.[no], x = s?.say[+key]; return x ? { ...x, k: 'recall', cue: `故事「${s.title.zh}」裡的`, rid: id, own: s.word, art: x.pic, no: +no } : null; }
+  if (type === 'f') { const f = d.sby[no]?.fast[+key]; return f ? { ...shuffle(f.ex)[0], k: 'catch', f, rid: id, no: +no } : null; }      // 聽一次，選意思。每次換一句
+  if (type === 'r') { const s = d.sby[no], x = s?.say[+key]; return x ? { ...x, k: 'recall', cue: `故事「${s.title.zh}」裡的`, rid: id, own: s.word, art: x.pic, no: +no } : null; }
   const l = d.by[no];
   if (!l) return null;
   const own = taught(999, l.word), dict = d.common;

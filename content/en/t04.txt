@@ -43,7 +43,7 @@ F Couldja | Could you | 可以請你……嗎？ | 一樣是 d 加 y：Could you
 = Couldja help me? | Could you help me? | 可以請你幫我嗎？ | 你需要幫忙嗎？ | 你昨天有幫我嗎？
 = Wouldja like some tea? | Would you like some tea? | 你想喝茶嗎？ | 你平常喜歡喝茶嗎？ | 你喝過茶了嗎？
 
-F gotcha | got you | ……到你了、懂了 | t 碰到 y，會黏成 ch 的音：got you 變成 gotcha，let you 變成 letcha，meet you 變成 meetcha。這樣黏在一起對誰都可以；可是單獨一句 Gotcha!（懂了），只跟熟的人講。 | 1
+F gotcha | got you | ……到你了、懂了 | t 碰到 y，會黏成 ch 的音：got you 變成 gotcha，let you 變成 letcha，meet you 變成 meetcha。這樣黏在一起對誰都可以；單獨一句 Gotcha!（懂了）比較隨便，正式的場合說 I understand。 | 1
 = I'll letcha know. | I'll let you know. | 我再跟你說。 | 你再跟我說。 | 我早就知道了。
 = Nice to meetcha. | Nice to meet you. | 很高興認識你。 | 很高興又見到你。 | 我們在哪裡碰面？
 
@@ -57,4 +57,11 @@ T 請司機停車 | 請不認識的人幫忙，用 Could you 開頭，最後加 
 W 2-3 would=會
 W 2-4 can't help it=忍不住
 W 2-5 off=關著
-W f3-2 nice=很高興
+W f3-2 nice=很高興; to=（後面接動作，不用翻）
+W 1-1 a long day=很累的一天; that=（剛過完的）今天
+W 1-7 stop=停下來
+W 1-5 thought=以為
+W 2-1 see=看吧
+W 3-1 again=又
+W 3-2 we're good=我們都沒問題
+W 3-4 stop=停下來

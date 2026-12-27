@@ -68,5 +68,3 @@ S She has Danny's cat. | 她那裡有丹尼的貓。
 S I go to her place. | 我去了她家。
 S She gives me a big bag. | 她給我一個大袋子。
 S Now I have a cat. | 現在我有一隻貓了。 | en-r03-6
-
-W 4-1 watch=照顧; t watch=照顧

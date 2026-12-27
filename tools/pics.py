@@ -7,7 +7,7 @@ SRC = 'C:/tmp/kaikou/phos/package/assets/duotone/%s-duotone.svg'
 OUT = os.path.join(ROOT, 'js', 'pics.js')
 # 畫面自己要用的（不在課文裡）
 UI = '''ear microphone puzzle-piece chats-circle hand-waving bowl-food shopping-bag train bed first-aid
-calendar-dots map-pin-line lifebuoy coffee music-notes lightbulb flag-checkered translate storefront users-three heart phone'''.split()
+calendar-dots map-pin-line lifebuoy coffee music-notes lightbulb flag-checkered translate storefront users-three heart phone television-simple'''.split()
 
 
 def main(names=()):

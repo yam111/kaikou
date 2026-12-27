@@ -26,7 +26,7 @@ P -
 - "There's one more thing," I said, and I took out my phone. | 「還有一件事，」我說，然後拿出手機。
 - "This is your number. I'm giving it back." | 「這是你的號碼，我要還給你。」
 - "Everyone you know is in it. Your grandma, Jo, Marcus, the pizza guy, and the library." | 「你認識的人都在裡面：你奶奶、喬、馬庫斯、披薩店老闆，還有圖書館。」
-- Danny looked at the phone, but he didn't take it. | 丹尼看著手機，可是沒有拿。
+- Danny looked at the phone, but he didn't take it. | 丹尼看著手機，可是沒有接過去。
 > Danny | "When I had this number, I was afraid of it. Every time it rang, I was afraid." | 「我用這個號碼的時候很怕它。每次一響，我就怕。」
 - "I was afraid, too!" I said. "My English was terrible!" | 「我也怕啊！」我說，「我那時候英文超爛的！」
 > Danny | "But you picked up." | 「可是你接了。」
@@ -94,4 +94,4 @@ S Rose still calls me at eight. | 蘿絲還是八點打給我。
 S One night, a young woman called and asked, "Is this Lin?" | 有一天晚上，一個女生打來問：「請問是小琳嗎？」 | en-r12-5
 S I asked her, "Did you eat?" | 我問她：「你吃了沒？」 | en-r12-5
 
-W 6-8 had put up=（更早的時候）貼了
+W 2-4 take=接過去; 6-8 had put up=（更早的時候）貼了; 1-5 it=這張床; 3-5 it=那（那個名字）

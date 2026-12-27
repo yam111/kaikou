@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import kk
 V = json.load(open(ROOT + '/tools/voice_list.json', encoding='utf-8'))
 M, OUT = 'C:/tmp/kaikou/model_en/', 'C:/tmp/kaikou/tts/heard_ipa.json'
-E = {h: x for h, x in V.items() if x['lang'] == 'en'}
+E = {h: x for h, x in V.items() if x['lang'] == 'en' and x['v'] != 'mix'}
 
 D = {}
 kk.cmu()

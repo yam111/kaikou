@@ -11,6 +11,7 @@ import './talk.js';
 import './stage.js';
 import './pocket.js';
 import { nextEp } from './story.js';
+import './show.js';
 import { watch } from './fit.js';
 
 // ---------- 第一次打開：只問一件事 ----------
@@ -57,6 +58,11 @@ const bookRows = () => C().story.map((b, i) => {
   const n = b.list.filter(e => my().lv[e.no]?.end).length, e = nextEp(b), mid = e && my().lv[e.no]?.at;
   return `<button class="row1" data-book="${i}">${pic('book-open-text')}<span><b>讀故事</b><small>${mid ? `接著讀第 ${e.no % 100} 話：${esc(e.zh)}` : n ? `讀完 ${n}／${b.list.length} 話` : `《${esc(b.zh)}》一頁一頁聽著讀，不懂的字點一下就有中文。${b.list.length} 話`}</small></span>${ico('next')}</button>`;
 }).join('');
+// 聽短劇：一齣一列
+const showRows = () => C().show.map((b, i) => {
+  const n = b.list.filter(e => my().lv[e.no]?.end).length, e = nextEp(b), mid = e && my().lv[e.no]?.at;
+  return `<button class="row1" data-show="${i}">${pic('television-simple')}<span><b>聽短劇</b><small>${mid ? `接著聽第 ${e.no % 100} 集：${esc(e.zh)}` : n ? `聽完 ${n}／${b.list.length} 集` : `《${esc(b.zh)}》練聽平常講話的速度。講快黏在一起的，一句一句拆給你看。${b.list.length} 集`}</small></span>${ico('next')}</button>`;
+}).join('');
 const moreNos = () => C().more.flatMap(s => s.groups.flatMap(g => g.nos));
 // 一段場合照主題分組，一組一格。s：第幾段（0 初階）
 const tiles = (gs, s) => `<div class="grp">${gs.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}" data-s="${s}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
@@ -73,11 +79,11 @@ view('home', (root, { to }) => {
     ${hero}
     ${ends ? `<button class="row1" data-tab="talk">${ill('chat', 'tiny')}<span><b>練口說</b><small>${saidToday() ? `今天開口 ${saidToday()} 次，再練一輪` : '對方問你馬上回，再演兩段情境'}</small></span>${ico('next')}</button>` : ''}
     ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>先複習 ${rv} 句</b><small>之前上過的，快忘了</small></span>${ico('next')}</button>` : ''}
-    ${ends ? manRows() + bookRows() : ''}
+    ${ends ? manRows() + bookRows() + showRows() : ''}
     ${road(ends)}
     <h2 class="sec" id="zero">從零開始<i>${can ? `會講 ${can} 句` : `${zs.length} 課`}</i>${zs.length - ends > 2 ? '<button class="lk" data-check>先考一考</button>' : ''}</h2>
     <div class="path">${zs.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no - 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>
-    ${ends ? '' : manRows() + bookRows()}
+    ${ends ? '' : manRows() + bookRows() + showRows()}
     <h2 class="sec" id="scene">真的會遇到的場合<i>${d.first.length} 個，初階</i></h2>
     <p class="secp">上完「從零開始」再來最順。急著用也可以直接挑。</p>
     ${tiles(d.groups, 0)}
@@ -96,6 +102,7 @@ view('home', (root, { to }) => {
     else if (b.dataset.g) go('group', { i: +b.dataset.g, s: +b.dataset.s });
     else if (b.dataset.kind) go('manners', { k: b.dataset.kind });
     else if (b.dataset.book) go('book', { i: +b.dataset.book });
+    else if (b.dataset.show) go('show', { i: +b.dataset.show });
     else if (b.dataset.tab) go(b.dataset.tab);
     else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); if (!st().set.quiet) warm(st().lang); redraw(); $('#view').scrollTop = 0; idle(); } else if (b.hasAttribute('data-set-open')) settings();
   };
@@ -190,8 +197,8 @@ whenShown(n => {
 $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.dataset.n); };
 
 // ---------- 開機 ----------
-// 進階的場合、故事：畫面都好了、閒著的時候先抓下來，之後沒網路也能上
-const idle = () => setTimeout(() => later().catch(() => {}).then(() => tales()).catch(() => {}), 3000);
+// 進階的場合、故事、短劇：畫面都好了、閒著的時候先抓下來，之後沒網路也能上
+const idle = () => setTimeout(async () => { for (const f of [later, () => tales('s'), () => tales('t')]) await f().catch(() => {}); }, 3000);
 (async () => {
   setBody();
   watch($('#view'));

@@ -40,7 +40,7 @@ P -
 
 F 'im | him | 他（受詞） | he、him、his、her 開頭的 h，講快常常不見：tell him 變成 tell 'im，tell her 變成 tell 'er。只剩後面那一點點音在分「他」跟「她」。 | 1
 = Tell 'im I'm busy. | Tell him I'm busy. | 跟他（男生）說我在忙。 | 跟她（女生）說我在忙。 | 跟他（男生）說我有空。
-= I saw 'er yesterday. | I saw her yesterday. | 我昨天看到她（女生）。 | 我昨天看到他（男生）。 | 我昨天看到他們。
+= I told 'er yesterday. | I told her yesterday. | 我昨天跟她（女生）說了。 | 我昨天跟他（男生）說了。 | 我昨天跟他們說了。
 
 F 'em | them | 他們、那些 | them 的 th 不見了，只剩 'em，跟 'im（他）聽起來幾乎一樣，要看前後在講誰。小說、字幕也會寫 'em。 | 1
 = Tell 'em I'm sorry. | Tell them I'm sorry. | 跟他們說我很抱歉。 | 跟他們說我很生氣。 | 跟她（女生）說我很抱歉。
@@ -59,3 +59,4 @@ T 說「他現在不在」 | 有人來找同事，同事不在，先說 I'm sorr
 
 W 2-5 i see=這樣啊
 W 3-3 you're=你（在）
+W 1-6 again=又一次

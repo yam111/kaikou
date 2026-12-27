@@ -25,7 +25,7 @@ P en-t06-2 | home
 > Danny | Hi, Grandma. | 嗨，奶奶。
 > Rose | You should've called first! | 你應該先打電話的！ | You shoulda called first!
 > Danny | I would've called, but it was a surprise! | 我本來會打的，可是這是驚喜啊！ | I woulda called, but it was a surprise!
-> Rose | I could've hurt you! | 我可能會把你打傷耶！ | I coulda hurt you!
+> Rose | I could've hurt you! | 我差點把你打傷耶！ | I coulda hurt you!
 > Danny | You DID hurt me! | 你已經打傷我了！
 
 P -
@@ -35,11 +35,11 @@ P -
 > Lin | It's still good. I have two forks. | 還能吃。我有兩支叉子。
 > Rose | You should've brought three. | 你應該帶三支的。 | You shoulda brought three.
 
-F shoulda | should have | 早該……、應該……的 | should have 的 have 只剩一個「呃」，黏成 shoulda。意思是「應該做，可是沒做」。對別人說 You shoulda...，聽起來像在怪他，要小心。 | 3
+F shoulda | should have | 早該……、應該……的 | should have 的 have 只剩一個「呃」，黏成 shoulda。意思是「應該做，可是沒做」。You shoulda... 有時候聽起來像在怪對方，對長輩、主管、客戶要小心用。 | 5
 = You shoulda told me. | You should have told me. | 你早該跟我說的。 | 你應該去跟他說。 | 還好你有跟我說。
 = You shoulda seen it! It was amazing! | You should have seen it! It was amazing! | 你沒看到太可惜了，超精彩的！ | 你一定要去看，超精彩的！ | 你也看到了吧，超精彩的！
 
-F coulda | could have | 本來可以……、有可能…… | 一樣的變法：could have 變成 coulda。意思是「有可能，可是沒有發生」。 | 1
+F coulda | could have | 本來可以……、有可能…… | 一樣的變法：could have 變成 coulda。可以說「本來可以，可是沒有」，也可以說「那時候有可能」。 | 1
 = We coulda won. | We could have won. | 我們本來可以贏的。 | 我們贏了。 | 我們一定會贏。
 = I coulda died! | I could have died! | 我差點沒命！ | 我快死了！ | 他死掉了！
 
@@ -48,7 +48,7 @@ F woulda | would have | 本來會…… | would have 變成 woulda，常常接 b
 = I woulda come, but I was sick. | I would have come, but I was sick. | 我本來會去的，可是我病了。 | 我去了，後來就病了。 | 我病了，還是有去。
 
 Q 丹尼半夜去做什麼？ | 偷偷放一個蛋糕 | 拿他忘掉的東西 | 找東西吃 | 1-3 | 先
-Q 丹尼發生什麼事？ | 被奶奶打到頭 | 踩到蛋糕 | 掉了手機 | 3-1 | 先
+Q 丹尼發生什麼事？ | 被奶奶打到了 | 從樓梯上摔下來 | 手機掉了 | 2-6 | 先
 Q 奶奶說他應該先做什麼？ | 先打電話 | 先敲門 | 先吃飯 | 2-3
 Q 最後奶奶說要帶三支叉子，是什麼意思？ | 她也要一起吃蛋糕 | 叉子不見了 | 蛋糕不好吃 | 3-5
 
@@ -56,7 +56,8 @@ T 別人沒先說就來了 | You should've called 聽起來是在怪對方。不
 
 W 1-3 go=走
 W 1-6 who's=誰在
-W 2-5 could've=可能會
+W 2-5 could've=差點、本來有可能
 W 2-6 did=真的有
-W 3-5 should've=應該
-W f1-2 shoulda=真該
+W 3-5 should've=本來應該; brought=帶
+W f1-2 shoulda=本來該（可是沒有）
+W 2-3 first=先

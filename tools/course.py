@@ -175,7 +175,7 @@ for a, b in {'き': 'ky', 'ぎ': 'gy', 'し': 'sh', 'じ': 'j', 'ち': 'ch', '�
         ROMA[a + c] = b + v
 ROMA.update({'ふぁ': 'fa', 'ふぃ': 'fi', 'ふぇ': 'fe', 'ふぉ': 'fo', 'てぃ': 'ti', 'でぃ': 'di', 'とぅ': 'tu', 'どぅ': 'du', 'うぃ': 'wi', 'うぇ': 'we', 'うぉ': 'wo',
              'しぇ': 'she', 'じぇ': 'je', 'ちぇ': 'che', 'つぁ': 'tsa', 'ゔぁ': 'va', 'ゔぃ': 'vi', 'ゔぇ': 've', 'ゔぉ': 'vo', 'でゅ': 'dyu'})
-SPECIAL = {'は': 'wa', 'へ': 'e', 'を': 'o', 'こんにちは': 'konnichiwa', 'こんばんは': 'konbanwa', 'では': 'dewa', 'には': 'niwa', 'とは': 'towa', 'それでは': 'soredewa', 'じゃあ': 'jā'}
+SPECIAL = {'は': 'wa', 'へ': 'e', 'を': 'o', 'ては': 'tewa', 'こんにちは': 'konnichiwa', 'こんばんは': 'konbanwa', 'では': 'dewa', 'には': 'niwa', 'とは': 'towa', 'それでは': 'soredewa', 'じゃあ': 'jā'}
 
 
 def romaji_part(k):
@@ -617,8 +617,9 @@ def main():
             sys.exit('\n'.join(err))
         print(json.dumps(d, ensure_ascii=False))
     if cmd == 'build':
-        import build
+        import build, credits
         build.main()
+        credits.main()                                           # 例句是誰寫的，跟著課文一起更新（授權要求標作者）
 
 
 if __name__ == '__main__':

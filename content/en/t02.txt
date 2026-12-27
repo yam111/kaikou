@@ -41,7 +41,7 @@ F Lemme | Let me | 讓我……、我來…… | Let me 的 t 不見了，黏成
 = Lemme help you. | Let me help you. | 我來幫你。 | 你可以幫我嗎？ | 你不用幫我。
 = Lemme think. | Let me think. | 讓我想一下。 | 你在想什麼？ | 我不這麼想。
 
-F Gimme | Give me | 給我…… | Give me 的 v 不見了，黏成 Gimme。直接叫人把東西拿來，只能跟很熟的人講；Gimme a minute（等我一下）、Gimme a call，跟同事也可以。 | 3
+F Gimme | Give me | 給我…… | Give me 的 v 不見了，黏成 Gimme。Gimme a minute（等我一下）、Gimme a call 對誰都可以。要別人把東西拿給你，直接講 Gimme 像在命令，只有很熟的人才這樣；其他人改用問的：Could I have...? | 5
 = Gimme a minute. | Give me a minute. | 等我一下。 | 只要一分鐘就到。 | 你遲到一分鐘。
 = Gimme a call. | Give me a call. | 打電話給我。 | 我會打給你。 | 有人打電話來。
 
@@ -56,10 +56,12 @@ Q 鮑伯貼了幾張海報？ | 十張 | 一張 | 兩張 | 3-4
 
 T 想看別人的東西 | Gimme the phone 是命令，好朋友鬧著玩才這樣講。想看別人手上的東西，用問的。 | Could I see it, please? | 可以借我看一下嗎？
 
+W 1-3 yes=明明就有（他說 No，用 Yes 頂回去）
 W 1-6 come on=拜託啦
 W 2-4 wide open=張得很大
 W 2-6 too late=來不及了
 W 3-1 too late=來不及了
+W 3-3 that=那張、那個
 W 3-4 put up=貼了
 W f1-2 think=想
 W f2-2 a call=一通電話

@@ -105,4 +105,4 @@ S Marcus was the wind, and Jo was the cars. | 馬庫斯當風，喬當車子。 
 S Then the cat jumped on New York, and it fell down. | 然後貓跳到紐約上面，紐約就掉下來了。
 S Rose said, "Dinner is at six." | 蘿絲說：「晚餐六點開始。」 | en-r10-3
 
-W q5 call=通話
+W q5 call=通話; 4-6 it=（問時間，不用翻）; 4-10 it=（講天氣，不用翻）; 5-1 it=（講天氣，不用翻）; 5-6 it=事情、狀況

@@ -36,7 +36,7 @@ P en-t07-2
 > Rose | What? I can't hear you. | 什麼？我聽不到。
 
 F gotta | got to | 得……、一定要…… | have got to 黏成 've gotta，連 've 都常常省掉：I gotta go. 意思跟 have to 一樣。正式的信寫 have to。 | 1
-= I gotta run. | I've got to run. | 我得走了。 | 我去跑步了。 | 我不用跑。
+= I gotta run. | I've got to run. | 我得走了。 | 我跑不動了。 | 我不用跑。
 = You gotta try this. | You've got to try this. | 你一定要試試看這個。 | 你試過這個了。 | 你不用試這個。
 
 F hafta | have to | 得…… | have to 的 v 變成 f 的音，黏成 hafta。has to 變成 hasta。 | 1
@@ -54,10 +54,14 @@ Q 小琳覺得蘿絲怎麼樣？ | 是故意讓她留下來的 | 真的聽不到
 
 T 想離開的時候 | 在美國說要走，常常會再聊一陣子才真的走。先說這一句，對方就知道你準備要走了，不會突然。 | Well, I should get going. | 那，我差不多該走了。
 
+W don't hafta=不用
 W 1-1 i've=我; go=走
 W 1-6 so=好、這麼; i've=我; go=走
 W 2-4 you've=你
-W 2-5 i've=我; go=走
-W 3-5 did=做了
+W 2-5 i've=我; go=走; last=最後的; ten=十點
+W 3-4 did=做了
 W f1-1 run=走（趕時間）
 W f3-1 go=走
+W 1-7 take=帶走
+W 2-6 ten=十點
+W 3-1 ten=十點

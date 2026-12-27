@@ -201,7 +201,7 @@ function room(box, tag, top) {
   d.innerHTML = `<div class="tag">${tag}</div><div class="chat">${top}</div><div class="foot"></div>`;
   box.replaceChildren(d);
   const chat = $('.chat', d), down = tail(chat);
-  const add = (w, x, cs) => { const b = document.createElement('div'); b.className = `bub ${w} hl in`; b.innerHTML = `${chipsHtml(cs, { one: true })}${para('mean sm', x.zh)}`; chat.append(b); down(); return b; };
+  const add = (w, x, cs) => { const b = document.createElement('div'); b.className = `bub ${w} hl in`; b.innerHTML = `${x.by ? `<small class="by">${ill(x.pic, 'av')}${esc(x.by)}</small>` : ''}${chipsHtml(cs, { one: true })}${para('mean sm', x.zh)}`; chat.append(b); down(); return b; };      // by：好幾個人在場的時候，是誰講的
   return { d, chat, down, add };
 }
 // 不出聲：對話裡的這一句用排的。回傳 { r 排得怎樣, g 幾分 }、{ a } 按了別的（跳過、換成出聲）；離開是 null。last：對方剛剛說的，可以再聽
@@ -266,7 +266,7 @@ export const plainLine = x => `<span class="ln" data-lang="${L()}"><span class="
 const wrong = x => `<div class="ng"><small>${ico('x')}先不要這樣講</small>${plainLine(x)}<p class="lit">「${esc(x.zh)}」</p>${para('why', x.why)}</div>`;
 
 // ---- 每一種步驟 ----
-const DO = {
+export const DO = {
   // 新的詞：聽 → 跟著念。不出聲：聽 → 蓋起來，日文一個音一個音排、英文挑出那個字
   async block(box, s, c) {
     const cs = chips(L(), s, c.own, c.dict), kk = L() === 'en' ? kkOf(s.t) : '', im = ill(art(s, cs, c)), big = `${im}${bigHtml(L(), s)}${kk ? `<p class="kk">${esc(kk)}</p>` : ''}${para('mean', s.zh)}`;
@@ -652,23 +652,23 @@ const DO = {
   // 來真的：跟對方一來一回。要講什麼用中文寫出來，日文、英文自己想；想不起來有提示。他每講完一句都停住，按了對方才接著講
   async talk(box, s, c) {
     const who = esc(c.who || '對方');
-    const place = ill(s.pic || sceneOf(L(), c.no), 'pl'), lesson = isZero(c.no) && !s.quick;      // quick：快問快答，對方直接問；s.pic：多練的情境有自己的現場圖
+    const place = ill(s.pic || sceneOf(L(), c.no), 'pl'), lesson = isZero(c.no) && !s.quick;      // quick：快問快答，對方直接問；s.pic：多練的情境有自己的現場圖；s.on：接著上一段演，不用再按開始
     let nth = 0;
     if (lesson) {                                                          // 先講清楚現在在哪裡、等一下要做什麼
       const e = scr(box, s.tag || '來真的，講一次', `${place}${para('say open', s.open)}<p class="note">要講什麼會用中文寫出來，${NAME()}自己想。<br>想不起來就按提示。</p>`, next('開始'));
       if (await choose(e) === null) return null;
     }
-    const { d, chat, down, add } = room(box, s.tag || '來真的，講一次', place + para('scene', s.open));
-    if (!lesson && !s.quick) { setFoot(d, next('開始')); if (await choose(d) === null) return null; }
-    if (s.quick) await wait(500);
+    const { d, chat, down, add } = room(box, s.tag || '來真的，講一次', place + (s.open ? para('scene', s.open) : ''));
+    if (!lesson && !s.quick && !s.on) { setFoot(d, next('開始')); if (await choose(d) === null) return null; }
+    if (s.quick || s.on) await wait(500);
     const win = esc(s.win || '講完了');
     let last = null, res = 'ok';
     for (const [i, x] of s.lines.entries()) {
       const nx = s.lines[i + 1];
-      if (x.who === 'act') { const b = document.createElement('p'); b.className = 'scene act in'; b.innerHTML = `${s.pic ? '' : ill(eventOf(L(), c.no, nth++), 'ev')}${esc(x.zh)}`; chat.append(b); setFoot(d, nx.who === 'me' ? '' : next('繼續')); down(); setTimeout(down, 250); if (nx.who === 'me') await wait(700); else if (await choose(d) === null) return null; if (!d.isConnected) return null; continue; }      // 旁白：看完按了，對方才開口
+      if (x.who === 'act') { const b = document.createElement('p'); b.className = 'scene act in'; b.innerHTML = `${s.pic ? '' : ill(eventOf(L(), c.no, nth++), 'ev')}${esc(x.zh)}`; chat.append(b); if (!nx) { down(); break; } setFoot(d, nx.who === 'me' ? '' : next('繼續')); down(); setTimeout(down, 250); if (nx.who === 'me') await wait(700); else if (await choose(d) === null) return null; if (!d.isConnected) return null; continue; }      // 旁白：看完按了，對方才開口
       const cs = chips(L(), x, c.own, c.dict);
       if (x.who === 'npc') {
-        setFoot(d, `<p class="wait">${who}在說話…</p>`);
+        setFoot(d, `<p class="wait">${x.by ? esc(x.by) : who}在說話…</p>`);
         const b = add('npc', x, cs);
         last = [x, b];
         await speak(x, { v: 0, rate: c.slow ? .92 : 1, box: b });
@@ -705,6 +705,7 @@ const DO = {
         if (hint || miss > 1) { hint = 2; res = 'miss'; slow = .8; msg = near(r); } else { hint = 1; msg = some ? '問號的地方沒聽到' : near(r); }
       }
       const b = add('me', x, cs);
+      if (s.whom) b.insertAdjacentHTML('beforeend', whom(x));              // 短劇的台詞課裡沒教過：講完那一句，下面寫能對誰講
       if (!mine) { await wait(260); if (!d.isConnected) return null; continue; }      // 他按了跳過
       keep(x, mine);
       if (!nx) setTag(d, win, 'g');
@@ -819,8 +820,8 @@ const hintOf = (o, r) => { const bad = r.pro && paint(o.b, r.pro); return bad ? 
 // 聽力題的喇叭。不出聲、連聲音都不能放的時候（沒帶耳機）：改成看字，這次打開期間都記得
 let SEE = false;
 const face = x => `<p class="see" lang="${L()}">${L() === 'ja' ? x.t.split(/\s+/).map(rubyHtml).join('') : esc(x.t)}</p>${x.r ? `<p class="bt">${roma(x.r)}</p>` : ''}`;
-const wave = x => `<button class="wave" data-re aria-label="再放一次">${ico('play')}</button>${SEE && quiet() ? face(x) : `<p class="note">點喇叭再聽一次</p>${quiet() ? '<button class="lk" data-a="see">不能放聲音？改成看字</button>' : ''}`}`;
-const see = (d, x) => { SEE = true; hush(); $('.mid', d).innerHTML = wave(x); $('.wave', d).onclick = () => speak(x, { v: 0 }); };
+export const wave = x => `<button class="wave" data-re aria-label="再放一次">${ico('play')}</button>${SEE && quiet() ? face(x) : `<p class="note">點喇叭再聽一次</p>${quiet() ? '<button class="lk" data-a="see">不能放聲音？改成看字</button>' : ''}`}`;
+export const see = (d, x) => { SEE = true; hush(); $('.mid', d).innerHTML = wave(x); $('.wave', d).onclick = () => speak(x, { v: 0 }); };
 const toH = c => c.replace(/[ァ-ヶ]/g, x => String.fromCharCode(x.charCodeAt(0) - 0x60)), kata = c => /[ァ-ヶ]/.test(c);
 
 // ---- 照順序走完 ----
@@ -846,7 +847,7 @@ export async function runSteps(root, steps, c) {
     const s = q[i], r = await DO[s.k](box, s, { ...c, no: s.no ?? c.no, own: s.own || c.own, dict: s.dict || c.dict, who: s.who || c.who });
     if (r === null || !root.isConnected) return null;
     if (s.k === 'block') c.first = false;
-    if ((r === 'miss' || r === 'weak') && s.t && !again && s.k !== 'check') miss.push(s);
+    if ((r === 'miss' || r === 'weak') && s.t && !again && !['check', 'catch'].includes(s.k)) miss.push(s);      // 只用聽的（catch）不用補講
     c.done?.(s, r === 'weak' ? 'ok' : r);
     if (!s.redo) c.at?.(++at);
     if (c.stop?.()) break;
