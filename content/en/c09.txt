@@ -26,9 +26,9 @@ S Cook <the soup> until <it gets thick>. | 把湯煮到變濃。 | 玉米濃湯�
 S If you <cook it> too much, <it gets tough>. | 煮太久會變老。 | 牛肉片已經熟了，他還一直煮，不敢關火。 | ~T1830551
 S If you <add> too much, <it tastes like dessert>. | 加太多，吃起來會像甜點。 | 他拿著糖罐，說自己愛吃甜的，想多倒一點。 | ~T1830551
 S If you <stir it> too much, <it falls apart>. | 攪太多下會散掉。 | 他拿鍋鏟一直翻豆腐，已經看不出形狀了。 | ~T1830551
-S If you <eat> too much, <you'll get sleepy>. | 吃太多會想睡。 | 等一下還要開會，同事又去夾了一大盤。 | ~T1830551
+S If you <water it> too much, <it'll die>. | 澆太多水會死掉。 | 朋友剛買了一盆小仙人掌，問你是不是每天都要澆水。 | ~T1830551
 S If you <shake it> too much, <it'll explode>. | 搖太多下會噴出來。 | 小朋友拿著一罐汽水，一直上下晃。 | ~T1830551
-S If you <worry> too much, <you can't sleep>. | 想太多會睡不著。 | 朋友明天要考試，半夜還在傳訊息問你。 | ~T4717964
+S If you <wash them> too much, <the color fades>. | 洗太多次會褪色。 | 朋友買了新牛仔褲，問你是不是每次穿完都要洗。 | ~T1830551
 
 [聽]
 L How big should I cut these? | 這些要切多大？ | how big | -
@@ -113,17 +113,17 @@ W low 叫他把火關小
 W off 叫他先關火，再盛到盤子裡
 A off | First, turn off the heat. Then put it on a plate. | 先關火，再盛到盤子裡。 | turn off/off/plate
 A low | Turn the heat down. | 把火關小。 | down/lower/low
-R off | Phew. That was close. | 呼，好險。
+R off | Phew. That was close. Okay, heat back on. Tomatoes next! | 呼，好險。好，再開火，換炒番茄！
 R low | Okay, it's down. That's better. | 好，轉小了。好多了。
 # nosugar ! >sugar <lack
-N My girlfriend doesn't like sweet food. Can I skip the sugar? | 我女朋友不愛吃甜的，可以不放糖嗎？ | -
-N Can I make it without sugar? | 可以不放糖嗎？ | -
-E No sugar. Is that okay? | 不放糖，可以嗎？
+N My girlfriend doesn't like sweet food. Can I skip the sugar at home? | 我女朋友不愛吃甜的。在家做的時候，可以不放糖嗎？ | -
+N When I make this at home, can I skip the sugar? | 我在家做的時候，可以不放糖嗎？ | -
+E No sugar at home. Is that okay? | 在家不放糖，可以嗎？
 W ok 跟他說，不放也沒關係
 W sour 跟他說，不放會有點酸
 A sour | It'll be a little sour without sugar. | 不放糖會有點酸。 | sour
 A ok | Yeah, it's fine without sugar. | 嗯，不放糖也沒關係。 | fine/okay/ok/^yes/^yeah/^sure/good
-R sour | Okay, maybe just a tiny bit, then. | 好，那放一點點好了。
+R sour | Okay, just a tiny bit at home, then. | 好，那在家就放一點點好了。
 R ok | Great. One less thing to buy. | 太好了，少買一樣。
 Z Oh well, I'll make it work. I'm cooking this on Friday! | 沒差，我會想辦法的。我星期五就來煮！
 
@@ -135,3 +135,4 @@ Z Oh well, I'll make it work. I'm cooking this on Friday! | 沒差，我會想�
 eggs=蛋
 first=首先; cut=切; beat=打散（蛋）; cook=煮、炒; water=水; add=加; noodles=麵; wash=洗; rice=米、飯; heat=加熱、爐火; oil=油; garlic=大蒜; turn=（turn off＝關掉、turn down＝轉小）; open=打開; lid=鍋蓋; soft=軟; onions=洋蔥（green onions＝蔥）; meat=肉; chicken=雞肉; anymore=（not … anymore＝不再…）; water's=水（已經）; gone=沒有了、收乾; soup=湯; gets=變得; much=太多（too much）; tough=（肉、蛋）老、硬; tastes=吃起來; dessert=甜點; falls=（falls apart＝散掉）; apart=散開; eat=吃; sleepy=想睡; worry=擔心; sleep=睡; big=大; supposed=（supposed to＝本來應該）; look=看起來; pass=遞; salt=鹽; taste=嚐; smells=聞起來; never=從來沒有; cooked=煮過; life=一輩子; goes=（goes in＝放進去）; pan=平底鍋; put=放; even=連…都; into=成（cut into＝切成）; pieces=塊; set=放; little=一點（a little＝一點點）; sugar=糖; green=綠色（green onions＝蔥）; top=上面（on top＝在上面）; done=好了、完成; ready=準備好、好了; start=開始; call=判斷（good call＝說得對）; hands=手; together=一起; wait=等一下; ha=哈; still=還; hard=硬; getting=變得、開始; going=（going back in＝要放回去了）; wow=哇; looks=看起來; real=真正的; dish=一道菜; let=讓（let me＝讓我）; only=只有; got=有; left=剩下; small=小的; home=家; uh-oh=糟糕; whoa=哇; phew=呼（鬆一口氣）; close=差一點（that was close＝好險）; better=好多了; plate=盤子; sweet=甜的; food=食物、吃的; skip=跳過、不放; maybe=也許; tiny=很小的; bit=一點點; less=少; thing=東西; buy=買; fine=沒關係; work=行得通（make it work＝想辦法弄好）; cooking=煮; friday=星期五
 tomatoes=番茄; boil=煮開; golden=金黃色; brown=咖啡色; pink=粉紅色; thick=濃稠; stir=攪拌、翻炒; shake=搖; explode=噴出來、爆開; something's=某樣東西正在; burning=燒焦; teaspoon=小匙; aside=旁邊（set aside＝先放旁邊）; chef=大廚; egg=蛋; girlfriend=女朋友; sour=酸; how=怎麼、多
+die=死掉; color=顏色; fades=（顏色）變淡、褪色; next=接下來

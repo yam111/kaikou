@@ -107,8 +107,8 @@ C 謝謝他聽你說。
 A thanks | Thanks for listening. | 謝謝你聽我說。 | thank/listening
 R thanks | Anytime. I mean it. | 隨時都可以，我是說真的。
 # same ! >why <advice
-N You know, my parents hated my job, too. | 其實啊，我爸媽以前也很討厭我的工作。 | -
-N I've been there, you know. I had the same fight with my dad. | 我也經歷過耶。我跟我爸為了一樣的事吵過。 | -
+N You know, my parents wanted me to move back, too. | 其實啊，我爸媽以前也希望我搬回去。 | -
+N I've been there, you know. My parents kept asking me to come home. | 我也經歷過耶。我爸媽以前一直叫我回家。 | -
 E The same thing happened to me. | 我也遇過一樣的事。
 W ask 問他，那時候他怎麼做
 A ask | Really? What did you do? | 真的嗎？那你怎麼做？ | did you/what happened
@@ -130,3 +130,4 @@ Z It's getting cold. Let's head back, yeah? | 變冷了。我們走回去吧？
 hard time=（有）困難、不順
 having=（having a hard time＝覺得很難）; talking=聊天; parents=爸媽; sleeping=睡覺; saying=說; finding=找到; job=工作; making=（making friends＝交朋友）; friends=朋友; fix=修; help=幫忙; start=開始; worried=擔心; mad=生氣; quit=辭職; miss=想念; expensive=貴; people=人; love=很喜歡; loud=吵; busy=忙; never=從來沒有; calls=打電話來; seem=看起來; kind=（kind of＝有點）; talk=講話、聊; sounds=聽起來; tough=不容易; time=時間、次; listening=聽; decide=決定; tonight=今晚; call=打電話; keeps=一直; calling=打電話; talked=談過了; probably=大概; hardest=最難的; part=部分; telling=告訴; move=搬; home=家、老家; work=工作; keep=繼續做、保住; every=每一個; phone=電話、手機; end=（end up＝最後變成）; phone's=手機（phone is 縮短）; ringing=在響; night=晚上; wrong=錯、不對; ah=啊; hard=難; nobody's=沒有人（是）; seen=看到; told=告訴過; ugh=唉; worst=最糟的; tried=試過; always=一直; maybe=也許; write=寫; nobody=沒有人; face=臉; send=傳、寄; pictures=照片; let=讓; happy=開心; try=試; course=（of course＝當然）; slow=慢; rush=趕、急; goes=進行; little=一點; scared=害怕; give=給; anytime=隨時; mean=（I mean it＝我是說真的）; hated=很討厭; same=一樣的; dad=爸爸; thing=事情; happened=發生; kept=一直; took=花了（時間）; while=一陣子; came=（came out wrong＝說得不對）; shouldn't=不該; said=說了; listen=聽; more=更多; less=更少; worry=擔心; getting=變得; cold=冷; head=（head back＝往回走）
 having a hard time=覺得很難、不順利; hearing=聽見; choosing=做選擇; saying no=拒絕; making friends=交朋友; nicely=委婉地; get there=到那裡; get why=懂為什麼; afford=買得起; kind of down=有點低落; take your time=慢慢來; been there=經歷過; everything=一切; move back home=搬回老家; keeps calling=一直打來; talk on the phone=講電話; end up=最後變成; fighting=吵架; fight=吵架; get that=接（電話）; what's wrong=怎麼了; good at it=做得很好; write them a letter=寫信給他們; letter=信; yell=大吼; face to face=當面; give it a try=試試看; of course you are=你當然會; go slow=慢慢來; no rush=不用急; goes badly=不順利; badly=不好地; i mean it=我是說真的; same thing=一樣的事; it took a while=花了一點時間; get it=懂了; came out wrong=說得不對; dumb=蠢的; shouldn't have=不該（那樣做）; getting cold=變冷; head back=往回走; right=對、沒錯; both=兩個都
+wanted=想要、希望; asking=叫、拜託

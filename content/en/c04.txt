@@ -79,7 +79,7 @@ A self | No, I watched videos at night and taught myself. | 沒有，我晚上�
 R self | After a whole day of cooking? I'd be asleep! | 煮了一整天的菜以後喔？要是我早就睡著了！
 # job
 N So how did it turn into a job? | 那後來怎麼變成工作的？ | -
-N Okay, but doing it for money is different. How did that happen? | 好，可是靠這個賺錢又不一樣。怎麼辦到的？ | -
+N So how did you end up doing it full-time? | 那你後來怎麼會變成全職在做？ | -
 E How did it become your job? | 怎麼變成你的工作的？
 W ask 後來其他人也開始來找你
 W quit 最後你辭掉了餐廳的工作
@@ -115,11 +115,11 @@ A miss | Sometimes. I miss the people. | 有時候會。我會想念那些人。
 R never | Good for you! | 那很好啊！
 R miss | Yeah, it's always the people. | 對啊，最想念的永遠是人。
 # advice ! >job
-N My cousin wants to do this. Do you have any advice? | 我表弟想做這個。你有什麼建議嗎？ | -
-N What would you tell somebody who's just starting out? | 對剛入門的人，你會說什麼？ | -
-E Any advice for beginners? | 對新手有什麼建議嗎？
-W make 叫他先做一支影片看看
-A make | Just make one video first. | 先做一支影片就對了。 | make/one video/first/just start
+N My cousin wants to get into editing. Do you have any advice? | 我表弟想學剪輯。你有什麼建議嗎？ | -
+N What would you tell somebody who's just starting out in editing? | 對剛開始學剪輯的人，你會說什麼？ | -
+E Any advice for new editors? | 對剛學剪輯的人有什麼建議嗎？
+W make 建議他先做一支影片看看
+A make | I'd start with just one video and see how it goes. | 是我的話，會先做一支影片看看。 | one video/start with/make/first/just start
 R make | Ha, nice and simple. I like it. | 哈，簡單明瞭，我喜歡。
 Z Man, this was fun. Let's grab a coffee sometime. | 哇，聊得真開心。找時間喝杯咖啡吧。
 
@@ -134,3 +134,4 @@ got into it=（開始）迷上、入門; free time=空閒時間; career change=�
 roommate=室友; movie=電影
 because of=因為（某人、某事）
 help=幫忙
+new=新的、剛開始的; editors=剪輯師; goes=（see how it goes＝看看怎麼樣）; see how it goes=看看怎麼樣

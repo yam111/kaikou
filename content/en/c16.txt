@@ -111,8 +111,8 @@ R no | That's all right. | 沒關係。
 N Trains are cheaper after half nine. Can you go then? | 火車票九點半以後比較便宜，你們可以那時候走嗎？ | -
 E Can you leave after half past nine? | 你們可以九點半以後出發嗎？
 W late 可以，那就九點半以後走
-W early 不行，你們很早就要出發
-A early | No, we're leaving early. | 不行，我們很早就要出發。 | early/^no/morning
+W early 恐怕不行，你們很早就要出發
+A early | I'm afraid not. We have to leave early. | 恐怕不行，我們很早就要出發。 | early/afraid not/^no/morning
 A late | Okay, we'll go after that. | 好，那我們之後再走。 | after/^okay/^yes/^yeah/^sure/late
 R early | That's fine. It's only a few pounds more. | 沒關係，只差幾英鎊而已。
 R late | Good. That saves you a few pounds. | 很好，這樣可以省幾英鎊。

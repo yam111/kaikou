@@ -88,20 +88,20 @@ R swap | Good question. I'll ask the kitchen right now. | 問得好，我現在�
 # plan
 C 問他，能不能做一份沒有牛肉的餐。
 A one | Would it be possible to make a meal without beef? | 可以做一份沒有牛肉的餐嗎？ | without beef/no beef/without/possible
-I Sure. We can do roast chicken for your friend. | 可以。我們可以幫您朋友做烤雞。 | 烤雞
-I Sure. We'll make your friend a soup with vegetable broth. | 可以。我們幫您朋友做一份蔬菜高湯的湯。 | 蔬菜高湯的湯
-I Sure. Your friend can get the salmon with rice. | 可以。您朋友可以換成鮭魚配飯。 | 鮭魚配飯
+I Sure. We can do roast chicken with a mushroom sauce. | 可以。我們可以做烤雞配蘑菇醬。 | 烤雞配蘑菇醬
+I Sure. We can do grilled shrimp with a garlic sauce. | 可以。我們可以做烤蝦配大蒜醬。 | 烤蝦配大蒜醬
+I Sure. Your friend can get the salmon with a lemon sauce. | 可以。您朋友可以換成鮭魚配檸檬醬。 | 鮭魚配檸檬醬
 Q 店家要給你朋友換成什麼？
 # last
 N Anything else I can help you with? | 還有什麼需要幫忙的嗎？ | -
 N Okay, is there anything else? | 好，還有別的嗎？ | -
 E Anything else? | 還有嗎？
-W sauce 請他把醬另外放
+W sauce 請他把那個醬另外放
 W check 再確認一次，醬裡沒有牛肉
 A check | So there's no beef in the sauce, right? | 所以醬裡沒有牛肉，對吧？ | no beef/beef in/any beef
 A sauce | Could you put the sauce on the side? | 醬可以另外放嗎？ | on the side/sauce
 R check | Right. No beef in the sauce. I just asked. | 對，醬裡沒有牛肉，我剛剛問過了。
-R sauce | Sauce on the side. You got it. | 醬另外放，沒問題。
+R sauce | Sauce on the side for your friend. You got it. | 您朋友那份，醬另外放，沒問題。
 # allergy ! >cant <plan
 N Is that an allergy, or just a preference? | 是過敏，還是只是不吃？ | -
 N Quick question. Is that an allergy? | 問一下喔，那是過敏嗎？ | -
@@ -140,3 +140,4 @@ beef=牛肉
 chicken=雞肉; fine=可以、沒問題; shrimp=蝦子; fish=魚; raw=生的; cooked=煮熟的; milk=牛奶; cheese=起司; spicy=辣; food=食物、吃的; little=一點（a little＝一點點）; coffee=咖啡; tea=茶; possible=可能的（Would it be possible＝可不可以）; use=用; quiet=安靜的; table=桌位; move=改（時間）; add=多加; person=人; separate=分開的; put=放; sauce=醬; side=旁邊（on the side＝另外放）; dressing=沙拉醬; onions=洋蔥; name=名字; reservation=訂位; preference=個人喜好; soup=湯; made=做的（made with＝用…做的）; other=其他的; let=讓（let me＝讓我來）; check=確認（check with＝跟…確認）; kitchen=廚房; hold=在線上等; second=一下子; extra=額外的、另外加錢; charge=收費; note=註明（make a note＝記下來）; calling=打電話來; help=幫忙; day=哪天、天; everybody=大家; else=其他的; got=（got it＝了解）; talk=講（talk to＝跟…說）; friday=星期五; night=晚上; friends=朋友; either=也（不）; rest=其他的人（the rest of us＝我們其他人）; eat=吃; party=一組客人（party of four＝四位）; guys=各位（you guys＝你們）; ahead=提前（calling ahead＝先打來說）; everyone=大家; perfect=太好了; makes=讓、使; lot=（a lot＝很多、…得多）; easier=比較簡單; question=問題; ask=問; friend=朋友; salmon=鮭魚; rice=飯; asked=問過了; quick=快速的（quick question＝問一下）; still=還是; careful=小心; one's=那一份是; dollars=美金、塊; more=更多; total=總共; dessert=甜點; pudding=布丁; fruit=水果; plate=盤子、一盤; nice=太好了; way=（by the way＝對了）; instead=換成、改成; set=好了（all set＝都處理好了）
 pepper=胡椒; vegetable=蔬菜（vegetable broth＝蔬菜高湯）; broth=高湯; checks=帳單（separate checks＝分開結帳）; gravy=肉汁醬; syrup=糖漿; allergy=過敏; dietary=飲食的（dietary restrictions＝不能吃的東西）; restrictions=限制（food restrictions＝不能吃的東西）; roast=烤的（roast chicken＝烤雞）; dollar=美金、塊; good=好; okay=可以、好
 black=黑色的; meal=一餐、一份餐; five-dollar=五塊錢的
+mushroom=蘑菇; grilled=烤的; garlic=大蒜; lemon=檸檬

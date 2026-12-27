@@ -107,8 +107,8 @@ N You know what? Now I want tacos. | 你知道嗎？我現在想吃塔可餅了�
 N Wait. How about tacos instead? | 等一下，還是改吃塔可餅？ | -
 E How about tacos? | 塔可餅怎麼樣？
 W later 約她改天再吃塔可餅
-W yest 跟她說，昨天才吃過塔可餅
-A yest | We had tacos yesterday! | 我們昨天才吃過塔可餅！ | yesterday/last night/already
+W yest 跟她說聽起來不錯，可是昨天才吃過
+A yest | Tacos sound good, but we just had them yesterday. | 塔可餅聽起來不錯，可是我們昨天才吃過耶。 | yesterday/last night/already
 A later | Let's get tacos next time. | 塔可餅下次再吃吧。 | next time/tomorrow/another day/later/next week
 R yest | Oh, right. Those were so good, though. | 啊，對喔。不過真的很好吃嘛。
 R later | Okay, but that's a promise! | 好，不過這是約定喔！

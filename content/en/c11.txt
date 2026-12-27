@@ -121,7 +121,7 @@ W money 那就問能不能退錢
 A money | Could I get a refund? | 可以退錢嗎？ | refund/money
 A other | Could I pick a different color? | 可以挑別的顏色嗎？ | color/another one
 R money | Sure, I can do that for you. | 當然，我幫您處理。
-R other | Sure! Pick any color you like. | 當然！您喜歡什麼顏色都可以挑。
+R other | Sure! We still have it in navy. I'll get one for you. | 當然！這款還有深藍色，我去拿一件給您。
 # boss ! >receipt <want
 N I need to ask my manager. Is that okay? | 我要去問一下店長，可以嗎？ | -
 N Let me get my manager real quick, okay? | 我去請店長來一下，好嗎？ | -
@@ -130,9 +130,9 @@ W ok 說沒關係，請她慢慢來
 W time 問她要等多久
 A time | How long will it take? | 要等多久？ | how long/how many minutes
 A ok | Sure, take your time. | 好，你慢慢來。 | sure/okay/ok/^yes/fine/take your time/no problem
-R time | Just a minute or two. | 一兩分鐘就好。
-R ok | Thanks. I'll be right back. | 謝謝，我馬上回來。
-Z You're all set. And sorry again for the trouble! | 都處理好了。造成您的麻煩，再跟您說聲抱歉！
+R time | Just a minute or two. ...Okay, I'm back. My manager said it's fine. | 一兩分鐘就好。……好，我回來了，店長說沒問題。
+R ok | Thanks! ...Okay, I'm back. My manager said it's fine. | 謝謝！……好，我回來了，店長說沒問題。
+Z Thanks for your patience, and sorry again for the trouble! | 謝謝您這麼有耐心。造成您的麻煩，再跟您說聲抱歉！
 
 [地雷]
 ! Could I exchange it for a new one? | exchange 是換貨，refund 是退錢，return 是把東西退回去。想換新的說 exchange，想拿回錢說 refund。
@@ -143,3 +143,4 @@ jacket=外套
 bought=買了; yesterday=昨天; broken=壞掉; shirt=襯衫; fit=合身; charger=充電器; work=能用（doesn't work＝不能用）; bag=包包; last=上一個（last week＝上禮拜）; week=禮拜; broke=壞了、斷了; dad=爸爸; small=小的; milk=牛奶; morning=早上; sour=酸掉; new=新的; refund=退錢; pick=挑; different=不一樣的; color=顏色; store=店裡（store credit＝購物金）; credit=額度（store credit＝購物金）; instead=改成; speak=談（speak to＝跟…談）; manager=店長、主管; tomorrow=明天; haven't=還沒; outside=外面; used=用過; yet=還（沒）; taken=（take off＝拿掉）; box=盒子; paid=付錢了; buy=買; receipt=收據; wrong=不對勁（what's wrong＝有什麼問題）; give=給; card=卡片、信用卡; let=讓（let me＝讓我）; check=確認; sign=簽名; help=幫忙; grab=拿; tried=試穿（tried on＝試穿）; hotel=飯店; still=還; today=今天; problem=問題; look=看（take a look＝看一下）; break=壞掉; already=這麼快、已經; wow=哇; shouldn't=不應該; happen=發生; wear=穿; perfect=太好了; makes=讓; easy=簡單; bring=帶; either=哪個都（可以）; fine=可以、沒關係; money=錢（your money back＝退錢）; course=（of course＝當然）; write=寫; name=名字; phone=電話（phone number＝電話號碼）; number=號碼; minutes=分鐘; counter=櫃台; upstairs=樓上; pay=付錢; cash=現金; got=（got it＝了解）; second=一下子; sold=賣（sold out＝賣完）; ask=問; real=很; quick=快（real quick＝一下下）; minute=分鐘; time=時間（take your time＝慢慢來）; set=好了（all set＝都處理好了）; trouble=麻煩
 zipper's=拉鍊（是）; strap=背帶; exchange=換貨、換; worn=穿過; tag=吊牌; opened=打開過; washed=洗過; zipper=拉鍊; tag's=吊牌（是）; returning=退東西; color's=顏色（是）; right=就（right here＝就在這裡）; back=回來
 even=連
+navy=深藍色; said=說了; patience=耐心

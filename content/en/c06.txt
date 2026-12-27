@@ -103,7 +103,7 @@ W moved 她上個月剛搬來
 A moved | She just moved here last month. | 她上個月剛搬來這裡。 | moved/last month
 R moved | Oh, nice. I'll show her around. | 喔，不錯。我帶她到處走走。
 # invite
-C 問他，下次要不要三個人一起去爬山。
+C 過了一會兒，他們兩個聊得很開心。問他，下次要不要三個人一起去爬山。
 A hike | Do you want to go hiking with us sometime? | 找時間要不要跟我們一起去爬山？ | hiking/hike/with us/together
 I Yes! How about next Sunday? | 好啊！下禮拜天怎麼樣？ | 下禮拜天
 I I'd love to! Let's wait till fall, though. The leaves are amazing. | 我很想去！不過等秋天吧，葉子超漂亮。 | 等秋天，看葉子
@@ -112,8 +112,8 @@ Q 他約什麼時候？
 # drinks ! >new <invite
 C 你想讓他們兩個自己聊一下。跟他說你去拿飲料。
 A drinks | I'm gonna go get some drinks. | 我去拿點飲料。 | drinks/something to drink/get some
-R drinks | Sure, take your time! | 好，慢慢來！
-# name !
+R drinks | Sure, take your time! ...Hey, you're back! Thanks. | 好，慢慢來！……嘿，你回來啦！謝啦。
+# name ! >how <work
 N Sorry, what was her name again? | 不好意思，她叫什麼名字來著？ | -
 N Oh no, I'm so bad with names. What's her name again? | 糟糕，我最不會記名字了。她叫什麼來著？ | -
 E What's her name? | 她叫什麼名字？
@@ -130,3 +130,4 @@ Z We should all swap numbers. I'm so glad you brought her! | 我們大家交換�
 get along=合得來
 friend=朋友; college=大學; designer=設計師; coworker=同事; next=下一個、（next to＝在…旁邊）; sister=妹妹; visiting=來玩、拜訪; taiwan=台灣; neighbor=鄰居; cats=貓; roommate=室友; makes=做、泡（咖啡）; coffee=咖啡; old=以前的; boss=老闆; taught=教; brother=弟弟; summer=夏天、暑假; both=兩個都; love=很喜歡; hiking=爬山; dogs=狗; meet=見面、認識; speak=講; japanese=日文; practice=練習; live=住; downtown=市區; share=一起用; cab=計程車; work=工作; music=音樂; talk=講話、聊; hate=討厭; spicy=辣; food=食物、吃的; sushi=壽司; met=認識、第一次見面; job=工作; online=網路上; trip=旅行; wedding=婚禮; through=透過; concert=演唱會; heard=聽說; much=很多; each=（each other＝彼此）; other=（each other＝彼此）; long=久; way=（no way＝不會吧）; wow=哇; small=小; originally=原本; let=讓; number=電話號碼; made=（you made it＝你來了）; around=（around here＝這附近）; fun=好玩; friends=朋友; nice=真好; moved=搬家; last=上一個; month=月; into=（really into＝超喜歡）; mountains=山; lin=小林（名字）; welcome=歡迎; close=要好; ha=哈; best=最棒的; kind=種類; cool=酷; even=連…都; draw=畫; cat=貓; weekends=週末; wait=等; awesome=太棒了; almost=幾乎; every=每一個; weekend=週末; lived=住; new=新來的; show=帶…看; sunday=星期天; till=到; fall=秋天; though=不過; leaves=葉子; amazing=超讚; station=車站; saturday=星期六; sometime=找個時間; time=時間、次; drinks=飲料; name=名字; bad=不擅長; names=名字; got=（got it＝記住了）; forget=忘記; name's=名字是; glad=很高興; brought=帶來
 next to=在…旁邊; old boss=以前的老闆; everything=所有的事; meet up=約出來見面; share a cab=一起搭計程車; you made it=你來了; each other=彼此; no way=不會吧; small world=世界真小; from originally=老家在; let me=讓我; around here=這附近; for fun=平常好玩; really into=超喜歡; last month=上個月; for sure=一定; kind of=哪種; almost every weekend=幾乎每個週末; show her around=帶她到處走走; till fall=到秋天; i'm in=算我一份; take your time=慢慢來; bad with names=不會記名字; got it=記住了; hobbies=興趣; sits=坐; known=認識; world=世界; neighborhood=這一帶、社區; seem=看起來; secrets=祕密; roommates=室友; hikes=去爬山; swap numbers=交換電話; swap=交換; numbers=電話號碼; get some drinks=拿點飲料; get your number=跟你要電話
+back=（you're back＝你回來了）

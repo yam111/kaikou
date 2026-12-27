@@ -103,7 +103,7 @@ N Do you have your passport with you? | 您有帶護照嗎？ | -
 E Can I see your passport? | 可以看一下您的護照嗎？
 W here 有，拿給他看
 W bag 在包包裡，請他等一下
-A bag | It's in my bag. Give me a second. | 在我包包裡，等我一下。 | bag/second/minute/wait
+A bag | It's in my bag. Just one second, please. | 在我包包裡，請等我一下。 | bag/second/minute/wait
 A here | Sure, here you go. | 有，在這裡。 | here/^sure/^yes/^yeah
 R bag | No rush. Take your time. | 不急，慢慢來。
 R here | Thanks. You can have it back. | 謝謝，還給您。

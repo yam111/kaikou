@@ -101,7 +101,7 @@ A color | It depends on the color. Do you have black? | 要看顏色。有黑色
 A this | I'll take these. | 我要這副。 | take/these/this/buy/want
 R color | Yep, they both come in black. | 有，兩副都有黑色。
 R this | Good choice. I'll go grab you a new box. | 選得好，我去拿一盒新的給你。
-# sale ! >budget
+# sale ! >budget <decide
 N Oh, and this pair's twenty dollars off, but only today. Interested? | 喔對了，這副便宜二十美元，不過只有今天。有興趣嗎？ | -
 E This pair is on sale today. Want it? | 這副今天特價，想要嗎？
 W sound 要看聲音好不好，問能不能試聽
@@ -110,7 +110,7 @@ A sound | It depends on the sound. Can I try them? | 要看聲音。我可以試
 A show | Sure, can I see them? | 好啊，可以給我看看嗎？ | see/look/^sure/^yes/^yeah
 R sound | Of course. Put on any song you like. | 當然，你想聽什麼就放什麼。
 R show | Yeah, here you go. | 好，給你。
-# try ! >budget
+# try ! >budget <decide
 N Wanna try a pair on? | 要不要試戴一副看看？ | -
 E Want to try them? | 要試試看嗎？
 W small 你耳朵小，問他會不會掉
@@ -119,7 +119,7 @@ A small | I have small ears. Will they fall out? | 我耳朵小，會不會掉�
 A yes | Sure, thank you. | 好啊，謝謝。 | ^sure/^yes/^yeah/thank/thanks/please
 R small | They come with three sizes, so one should fit. | 裡面附三種大小的耳塞套，總有一種合的。
 R yes | Here you go. Take your time. | 給你，慢慢來。
-Z All right, I'm right over there if you need me. | 好，有需要的話，我就在那邊。
+Z Trust me, you're gonna love them. I use mine every day. | 相信我，你一定會喜歡的。我自己每天都在用。
 
 [地雷]
 ! It depends on the price. | 後面接東西的時候要有 on：It depends on the price. 單講 It depends. 也可以，意思是「不一定，看情況」。
@@ -132,3 +132,5 @@ difference=差別; the difference between=…和…的差別; a queen=一張大�
 internet=網路
 how much I use it=我用得多不多; still good=還有效
 pretty=滿…的
+trust=相信; mine=我自己的（那副）; every=每一個（every day＝每天）
+love=很喜歡; day=天（every day＝每天）

@@ -40,7 +40,7 @@ L Here's a voucher for the hotel. | 這是飯店的券。 | voucher | -
 L Keep your receipts, and we'll pay you back. | 收據留著，我們會把錢還您。 | receipts | -
 
 [講清楚]
-O 你在美國的機場，今天下午飛波士頓的班機取消了。你們有兩個人，明天晚上以前一定要到波士頓。要轉機也沒關係，可是希望兩個人坐同一班。你也想知道今天走不了的話，飯店怎麼辦。把這些講給櫃台聽。
+O 你在美國的機場，今天下午飛波士頓的班機取消了。你們有兩個人，明天晚上以前一定要到波士頓。要轉機也沒關係，可是希望兩個人坐同一班。今天走不了的話，飯店也想請她幫忙。把這些講給櫃台聽。
 N Hi there. How can I help you? | 您好，需要什麼幫忙嗎？ | -
 P My flight to Boston this afternoon got canceled. | 我今天下午飛波士頓的班機取消了。 | 下午飛波士頓的班機取消了 | canceled/cancelled/cancel/boston | ~T3825910
 ? Which flight were you on? | 您搭的是哪一班？
@@ -50,7 +50,7 @@ P I don't mind a layover. | 要轉機也沒關係。 | 要轉機也沒關係 | l
 ? Do you need a direct flight? | 您一定要直飛嗎？
 P There are two of us, and we'd like to fly together. | 我們有兩個人，想坐同一班。 | 兩個人，想坐同一班 | together/same flight/two of us | ~T3519549
 ? Are you traveling alone? | 您是一個人嗎？
-P If we can't leave today, what about a hotel? | 今天走不了的話，飯店怎麼辦？ | 今天走不了，飯店怎麼辦 | hotel | -
+P If we can't leave today, could you help us with a hotel? | 今天走不了的話，飯店可以請您幫忙嗎？ | 走不了，飯店能不能幫忙 | hotel | ~T4012860
 ? Is there anything else I can help you with? | 還有什麼需要我幫忙的嗎？
 Z Okay, let me see what I can find. | 好，我看看能找到什麼。
 
@@ -87,13 +87,13 @@ R two | Got it. Two seats, same flight. | 知道了，兩個位子，同一班�
 # flight
 C 她查好了。問她你們可以改搭哪一班。
 A which | Which flight can we take? | 我們可以搭哪一班？ | which/what flight/when
-I There's a direct flight at seven a.m. | 早上七點有直飛的。 | 早上七點，直飛
-I There's one at noon, with a stop in Chicago. | 中午有一班，在芝加哥停一站。 | 中午，在芝加哥轉機
-I There's one at three, but from the other airport. | 三點有一班，不過是從另一個機場。 | 三點，從另一個機場
+I There's a direct flight tomorrow at seven a.m. | 明天早上七點有直飛的。 | 早上七點，直飛
+I There's one tomorrow at noon, with a stop in Chicago. | 明天中午有一班，在芝加哥停一站。 | 中午，在芝加哥轉機
+I There's one tomorrow at three, but from the other airport. | 明天三點有一班，不過是從另一個機場。 | 三點，從另一個機場
 Q 改成哪一班？
 # hotel
-C 今天走不了，要多住一晚。問她飯店怎麼辦。
-A hotel | What about a hotel for tonight? | 那今晚的飯店怎麼辦？ | hotel/stay/sleep
+C 今天走不了，要多住一晚。問她飯店能不能幫忙。
+A hotel | Could you help us with a hotel for tonight? | 今晚的飯店，可以請您幫忙嗎？ | hotel/stay/sleep
 I It's the weather, so we can't cover a hotel. Sorry. | 因為是天氣的關係，飯店我們不能付，抱歉。 | 天氣造成的，自己付
 I This one's on us. Here are hotel and meal vouchers. | 這次費用由我們負擔，這是飯店券和餐券。 | 航空公司給飯店券和餐券
 I Pay for it first, and we'll pay you back. | 請您先付，之後我們會把錢還您。 | 自己先付，之後退錢
@@ -101,18 +101,18 @@ Q 飯店的錢誰付？
 # bag ! >what <flight
 N Did you already check your bags? | 行李已經託運了嗎？ | -
 E Did you check any bags? | 有託運行李嗎？
-W yes 已經託運了
+W yes 大的已經託運了
 W no 還沒，都在手上
 A no | No, we still have them. | 還沒，都還在我們這裡。 | ^no/still/have them
-A yes | Yeah, we already checked them. | 對，已經託運了。 | checked/^yeah/^yes/already
+A yes | Yeah, we already checked the big ones. | 對，大的已經託運了。 | checked/^yeah/^yes/already
 R no | Good. Just keep them with you. | 很好，先帶著就好。
 R yes | Okay. You can pick them up downstairs. | 好的，您可以到樓下領。
 # one ! >people <flight
 N There's one seat left tonight. Does one of you want it? | 今晚還剩一個位子，你們有一位要先走嗎？ | -
 E There's only one seat tonight. Do you want it? | 今晚只有一個位子，要嗎？
-W both 你們想兩個人一起走
+W both 跟她說不用，你們想一起走
 W tomorrow 說明天再走也沒關係
-A both | No, we want to go together. | 不要，我們想一起走。 | together/^no/both
+A both | No, thanks. We'd really like to go together. | 不用了，謝謝，我們想一起走。 | together/^no/both
 A tomorrow | We don't mind waiting until tomorrow. | 等到明天也沒關係。 | tomorrow/mind/wait
 R both | Of course. Let me check tomorrow, then. | 當然，那我查明天的。
 R tomorrow | Thank you. Let me check tomorrow, then. | 謝謝您，那我查明天的。
@@ -128,3 +128,4 @@ flight=班機; home=家; got=（got canceled＝被取消了）; canceled=取消;
 got canceled=取消了; connecting flight=要轉搭的班機; connecting=轉接的; at work=在公司; sitting apart=分開坐; the middle seat=中間的位子; fully booked=客滿; put you on=把您換到（某班）; layover=轉機等待; voucher=兌換券; vouchers=兌換券; meal vouchers=餐券; meal=餐; receipts=收據; pay you back=把錢還您; direct flight=直飛的班機; direct=直達的; anything else=還有別的; let me=讓我; get there=到那裡; what about=…怎麼辦、…呢; what happened=怎麼了; find you another one=幫您找另一班; too late=太晚; change planes=轉機、換飛機; gives=給; options=選擇; got it=知道了; on us=由我們負責; with a stop in=中間在…停; check your bags=託運行李; check any bags=託運行李; still have them=還在我們這裡; pick them up=去領; of course=當然; safe trip=一路平安; so sorry=真的很抱歉; a different airport=別的機場; because of=因為; for tonight=今晚的
 fly=飛、搭飛機
 fly together=坐同一班飛機
+big=大的; help us with=幫我們處理
