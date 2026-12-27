@@ -99,10 +99,11 @@ def one(a, no, shots):
     snap('5對方問')
     talk(p, 'もう一度お願いします' if a.lang == 'ja' else 'Sorry, can you say that again?')
     until(p, IDLE, '對方再講一次')
-    want(state(p).count('ok') == 0, '說聽不懂卻打勾了')
+    had = state(p).count('ok')                                                # 有的場合本來就有一點是「請他後面的再講一次」，那一點打勾是對的
+    want(had == 0 or any('もう一度' in s or 'again' in s for s in S), '說聽不懂卻打勾了')
     talk(p, 'えっと、なんだっけ' if a.lang == 'ja' else 'Umm, let me think.')      # 自言自語：不算講到，也不算講錯
     until(p, IDLE, '還在想')
-    want(state(p).count('ok') == 0 and '慢慢想' in foot(p) and '沒聽懂' not in foot(p), '還在想的時候：' + foot(p) + state(p))
+    want(state(p).count('ok') == had and '慢慢想' in foot(p) and '沒聽懂' not in foot(p), '還在想的時候：' + foot(p) + state(p))
     for k in range(3):
         talk(p, 'あのー天気がどうかな' if a.lang == 'ja' else 'umm banana telephone')
     until(p, IDLE, '三次沒聽懂')

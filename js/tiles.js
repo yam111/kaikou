@@ -124,7 +124,10 @@ export async function arrange(d, q, o = {}) {
   let all = shuffle([...q.want, ...q.more]);
   for (let n = 0; n < 9 && q.want.length > 1 && all.filter(t => !t.more).every((t, i) => t === q.want[i]); n++) all = shuffle(all);      // 洗完剛好照順序就再洗
   let put = [], at = 0, tries = 0, help = 0, bad = [];                     // at：下一塊放在哪裡（拿掉中間一塊，下一塊就補在那裡）
-  bank.innerHTML = all.map((t, i) => tile(t, i)).join('');
+  const lay = () => { bank.innerHTML = all.map((t, i) => tile(t, i)).join(''); }, wide = t => t.h.replace(/<[^>]+>/g, '').length + t.r.length;
+  lay();
+  // 塊都很長、手機又矮，排成五排會把上面的字擠掉：用不到的塊少放一個（至少留一個）
+  for (let m; bank.offsetHeight > innerHeight * .47 && (m = all.filter(t => t.more).sort((a, b) => wide(b) - wide(a))).length > 1;) { all = all.filter(t => t !== m[0]); lay(); }
   tray.innerHTML = q.want.map((t, i) => tile(t, i)).join('');              // 先量整句要多高，排到第二行的時候畫面才不會跳（小手機沒有那麼多位子，app.css 只有夠高的才用）
   tray.style.setProperty('--th', Math.ceil(tray.getBoundingClientRect().height) + 'px');
   window.__put = q.want.map(t => all.indexOf(t));                          // 自動測試用
