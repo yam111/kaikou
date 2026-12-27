@@ -1,0 +1,34 @@
+@no 13
+@title 過去的事：went、ate、-ed
+@term 過去式
+@pic puzzle-piece
+@can 我昨晚看了電影。我工作了一整天。
+@win 成功！週末的事聊得很開心
+@who 同事 Mia
+@voice us-f
+@src EF 英語學習資源：Simple past tense | https://www.ef.com/wwen/english-resources/english-grammar/simple-past-tense/
+
+S 這幾句都是已經發生的事。動作的樣子有變嗎？ | 有。go 變成 went，have 變成 had，buy 變成 bought。中文加「了」，英文是把動作換掉。 | I <went> to the beach yesterday.=我昨天去了海邊。; I <had> pizza.=我吃了披薩。; I <bought> a T-shirt.=我買了一件 T 恤。
+C 多半加 ed | e 結尾的只加 d。stop 這種「只有一個母音字母、最後只有一個子音字母」的字，最後一個字母寫兩次（w、x、y 結尾的不用）。study 的 y 換成 ied。 | 已經做了，是哪一個？ | work > worked = 工作 ~ workd ~ workked; like > liked = 喜歡 ~ likeed ~ likked; stop > stopped = 停 ~ stoped ~ stopd; study > studied = 念書 ~ studyed ~ studyied
+C 最常用的，整個換掉 | 沒有規則，先聽一遍，把聲音記起來。 | 已經做了，是哪一個？ | go > went = 去 ~ goed ~ wented; eat > ate = 吃 ~ eated ~ ated; see > saw = 看到 ~ seed ~ sawed; take > took = 拿、拍 ~ taked ~ tooked; buy > bought = 買 ~ buyed ~ boughted
+B I saw | 我看了、我看到 |
+B a movie | 一部電影 |
+J I saw a movie. | 我看了一部電影。
+B last night | 昨天晚上 |
+X I saw a movie last night. | 我昨天晚上看了電影。
+B I worked | 我工作了 |
+B all day | 一整天 |
+X I worked all day. | 我工作了一整天。
+B I ate too much | 我吃太多了 |
+V 朋友問你昨天做了什麼。 | I go to the beach yesterday. | 「我昨天去海邊。」對方聽得懂，可是昨天的事，go 要換成 went | I went to the beach yesterday. | 我昨天去了海邊。
+P 朋友問你昨天晚上在幹嘛。 | I watched a movie. | 我看了電影。 | I was watch a movie. | 「我那時候是看電影。」已經做了，直接換動作的樣子，前面不用放 was | I watch a movie. | 「我平常看電影。」昨天的事，要變成 watched
+P 同事找你去吃午餐，你已經吃了。 | Sorry, I already ate. | 不好意思，我吃過了。 | Sorry, I already eated. | 「不好意思，我吃過了。」eat 不加 ed，整個換成 ate
+D 星期一早上，同事 Mia 在茶水間遇到你。
+> Hi! How was your weekend? | 嗨！週末過得怎麼樣？
+< It was fun. I saw a movie. | 很好玩，看了電影 | 很好玩，我看了一部電影。
+> Oh, nice! Did you go out for dinner, too? | 喔，真好！也有出去吃晚餐嗎？
+< Yes, I had pizza. I ate too much! | 有，吃了披薩，吃太多了 | 有，我吃了披薩，吃太多了！
+> Ha ha! Did you get some rest on Sunday? | 哈哈！星期天有休息嗎？
+< No, I worked all day. | 沒有，工作了一整天 | 沒有，我工作了一整天。
+> Oh no! Let's get coffee. | 辛苦了！去喝杯咖啡吧。
+W work=工作; like=喜歡; stop=停; study=念書; go=去; eat=吃; see=看到; take=拿、拍; buy=買; how was=…怎麼樣; your weekend=你的週末; ha ha=哈哈; oh no=糟糕; let's get coffee=去喝杯咖啡吧; i go to=我去; the beach=海邊; yesterday=昨天; i watched=我看了; i watch=我看; watch=看; was=（那時候）是; already=已經; ate=吃了; i=我; went=去了; had=吃了、有; bought=買了; a t-shirt=一件 T 恤; pizza=披薩; to=到; did you go out=你有出去嗎; for dinner=吃晚餐; too=也; on sunday=星期天; did you get some rest=你有休息嗎

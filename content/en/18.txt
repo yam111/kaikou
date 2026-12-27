@@ -23,7 +23,7 @@ S Can you <open the trunk>? | 可以開後車廂嗎？ | 你的行李箱太大�
 S Can you <turn on the AC>? | 可以開冷氣嗎？ | 車裡又悶又熱，你一直流汗。 | ~T12522377
 S Can you <open the window>? | 可以開窗嗎？ | 車裡有股怪味，你想讓外面的風吹進來。 | T69952
 S Can you <wait here>? | 可以在這裡等一下嗎？ | 你要進飯店拿個東西，馬上回來。 | ~T9062312
-S Can you <turn down the music>? | 音樂可以小聲一點嗎？ | 你在講電話，車上音樂太大聲。 | T9709220
+S Sorry, could you <turn the music down a little>? | 不好意思，可以把音樂調小聲一點嗎？ | 你在講電話，車上音樂太大聲。 | ~T9709220
 = How long does it take 〇〇? | 問要多久 | how long
 S How long does it take <to get there>? | 到那裡要多久？ | 你跟司機說完地點，想知道要坐多久。 | T12691474
 S How long does it take <to get downtown>? | 到市中心要多久？ | 你在機場，想先去市區吃晚餐。 | T8341142
@@ -74,7 +74,7 @@ Q 大概要多久？
 C 車上有件事讓你不太舒服，跟他說。
 W ac 車裡很熱，請他開冷氣
 W music 音樂太大聲，請他關小聲
-A music | Can you turn down the music? | 音樂可以小聲一點嗎？ | music/radio/volume/loud/turn it down/turn that down
+A music | Sorry, could you turn the music down a little? | 不好意思，可以把音樂調小聲一點嗎？ | music/radio/volume/loud/turn it down/turn that down
 A ac | Can you turn on the AC? | 可以開冷氣嗎？ | ac/a c/air/hot/cool/window
 R music | Oh, sorry about that. Is that better? | 喔，不好意思。這樣好一點嗎？
 R ac | Sure. Let me know if it gets too cold. | 好，太冷再跟我說。

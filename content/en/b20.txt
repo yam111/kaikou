@@ -110,7 +110,7 @@ E Do I have time to get food? | 我來得及去買吃的嗎？
 W ok 可以，不過叫他快一點
 W no 時間不太夠，跟他說晚點再吃比較好
 A no | Not really. We should just eat later. | 不太夠，我們晚點再吃比較好。 | ^no/not really/later/wait/don't
-A ok | Sure, but hurry up. | 好啊，不過要快一點。 | hurry/^sure/^yes/^yeah/^okay/quick/fast
+A ok | Sure, if you're quick. | 可以啊，動作快一點就來得及。 | hurry/^sure/^yes/^yeah/^okay/quick/fast
 R ok | I'll be quick! ... Okay, I'm back. Phew! | 我很快回來！…好，我回來了，呼！
 R no | Fine. I'll live. | 好啦，餓不死的。
 Z Good thing you were listening. | 還好你有在聽廣播。

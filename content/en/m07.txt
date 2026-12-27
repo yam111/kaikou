@@ -1,0 +1,27 @@
+@no 7
+@title 想法不一樣，先別說 You're wrong
+@pic chats-circle
+@can 嗯，我不太確定耶。
+@win 成功！沒吵架，路也找對了
+@who 朋友
+@voice us-m2
+
+V 朋友說走路到車站要一個小時，你覺得沒那麼久。 | No. You're wrong. | 「不對，你錯了。」對方會覺得當場被打臉 | Hmm, I'm not sure about that. | 嗯，我不太確定耶。
+T 不同意，可以說 I'm not sure about that | 意思是「我覺得可能不是這樣」，很客氣，對方聽得懂，也不會沒面子。人家問你問題，你回 I'm not sure，通常就是真的不確定。
+B I'm not sure | 我不太確定 | 
+B about that | 這一點 | 
++ hmm
+J Hmm, I'm not sure about that. | 嗯，我不太確定耶。
+B Actually | 其實 | 要更正對方，用它開頭，後面接 I think，口氣比較柔和。
+B I think | 我覺得 | 
+B it's this way | 是這邊 | 
+J Actually, I think it's this way. | 其實，我覺得是這邊。
+P 主管說會議是三點，可是你記得是兩點。 | I think it's at two. | 我記得是兩點。 | No, it's at two. | 「不是，是兩點。」有點直，而且你只是憑印象 | You're wrong. | 「你錯了。」對主管這樣講太不客氣
+P 店員以為你是泰國人。 | Actually, I'm from Taiwan. | 其實，我是從台灣來的。 | No! Taiwan! | 「不是！台灣！」他會以為你生氣了
+D 你跟朋友在找一家餐廳，朋友往右邊走。
+> It's this way, right? | 是這邊，對吧？
+< Hmm, I'm not sure about that. | 你覺得不是 | 嗯，我不太確定耶。
+: 你拿出手機看地圖，餐廳在左邊。
+< Actually, I think it's this way. | 指左邊 | 其實，我覺得是這邊。
+> Oh, you're right! Good thing you checked. | 喔，你說得對！還好你有看。
+W hmm=嗯; it's at two=是兩點; i'm from taiwan=我是從台灣來的; right=對吧; oh=喔; you're right=你說得對; good thing you checked=還好你有看

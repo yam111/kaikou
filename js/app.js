@@ -1,5 +1,5 @@
 // 開口：第一次打開、首頁、設定、分頁。
-import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet, later } from './ui.js';
+import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet, later, nextMan, kindOf } from './ui.js';
 import { warm, EAR, log } from './ear.js';
 import { romaOf } from './match.js';
 import { points } from './rate.js';
@@ -35,13 +35,22 @@ view('hello', root => {
 });
 
 // ---------- 首頁：現在該上的那一課，再來是全部的課 ----------
-const GPIC = { 出事了: 'lifebuoy', 住宿: 'bed', 工作: 'users-three', 全部用上: 'flag-checkered', 聽不懂怎麼辦: 'lifebuoy', 認識人: 'hand-waving', 吃喝: 'bowl-food', 買東西: 'shopping-bag', 移動: 'train', 住宿和機場: 'bed', 身體: 'first-aid', 約人: 'phone', 聊天: 'chats-circle' };
+const GPIC = { 遇到麻煩: 'lifebuoy', 住宿: 'bed', 工作: 'users-three', 全部用上: 'flag-checkered', 聽不懂怎麼辦: 'lifebuoy', 認識新朋友: 'hand-waving', 吃東西: 'bowl-food', 買東西: 'shopping-bag', '坐車、問路': 'train', 交通: 'train', 住宿和機場: 'bed', '看醫生、買藥': 'first-aid', 約朋友: 'phone', 聊天: 'chats-circle' };
 // 整個課程有幾段、現在在哪一段：一打開就看得到，不用滑到最下面才知道後面還有什麼
 function road(ends) {
   const d = C(), on = nos => nos.filter(x => state(x) === 'on').length, n = on(d.first.map(l => l.no)), a = ends >= d.zero.length, b = n >= d.first.length, more = moreNos(), m = on(more);
   const stop = (k, i, t, sub, cls) => `<button data-to="${k}" class="${cls}"><i>${cls === 'ok' ? ico('ok') : i}</i><b>${t}</b><small>${sub}</small></button>`;
   return `<div class="road">${stop('zero', 1, '從零開始', `${ends}／${d.zero.length} 課`, a ? 'ok' : 'now')}${stop('scene', 2, `${d.first.length} 個場合`, n ? `初階，上完 ${n} 個` : '初階', b ? 'ok' : a ? 'now' : '')}${more.length ? stop('more', 3, '進階場合', m ? `上完 ${m}／${more.length} 個` : `${more.length} 個`, m >= more.length ? 'ok' : a && b ? 'now' : '') : ''}</div>`;
 }
+// 可以跳著上的課，一組一列：上過第一課就放在上面，還沒上過課的放在「從零開始」下面，不跟第一課搶
+const KINDS = {
+  怎麼講才禮貌: ['chats-circle', '哪句太直接，換成哪一句', '話沒講錯，對方聽了還是可能不舒服。每一課講一種情況：哪一句先不要講，換成哪一句。照順序上，或挑最常遇到的都可以。'],
+  文法: ['puzzle-piece', '學過的句子，為什麼這樣講', '你已經會講的句子，為什麼是這樣排、別的字怎麼換進去。一課只講一件事，照順序上最順。'],
+};
+const manRows = () => Object.entries(KINDS).map(([k, [p, sub]]) => {
+  const S = C().man.filter(l => kindOf(l.no) === k), n = S.filter(l => my().lv[l.no]?.end).length;
+  return S.length ? `<button class="row1" data-kind="${k}">${pic(p)}<span><b>${k}</b><small>${n ? `上完 ${n}／${S.length} 課` : `${sub}。${S.length} 課`}</small></span>${ico('next')}</button>` : '';
+}).join('');
 const moreNos = () => C().more.flatMap(s => s.groups.flatMap(g => g.nos));
 // 一段場合照主題分組，一組一格。s：第幾段（0 初階）
 const tiles = (gs, s) => `<div class="grp">${gs.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}" data-s="${s}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
@@ -58,9 +67,11 @@ view('home', (root, { to }) => {
     ${hero}
     ${ends ? `<button class="row1" data-tab="talk">${ill('chat', 'tiny')}<span><b>練口說</b><small>${saidToday() ? `今天開口 ${saidToday()} 次，再練一輪` : '對方問你馬上回，再演兩段情境'}</small></span>${ico('next')}</button>` : ''}
     ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>先複習 ${rv} 句</b><small>之前上過的，快忘了</small></span>${ico('next')}</button>` : ''}
+    ${ends ? manRows() : ''}
     ${road(ends)}
     <h2 class="sec" id="zero">從零開始<i>${can ? `會講 ${can} 句` : `${zs.length} 課`}</i>${zs.length - ends > 2 ? '<button class="lk" data-check>先考一考</button>' : ''}</h2>
     <div class="path">${zs.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no - 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>
+    ${ends ? '' : manRows()}
     <h2 class="sec" id="scene">真的會遇到的場合<i>${d.first.length} 個，初階</i></h2>
     <p class="secp">上完「從零開始」再來最順。急著用也可以直接挑。</p>
     ${tiles(d.groups, 0)}
@@ -77,6 +88,7 @@ view('home', (root, { to }) => {
     else if (b.hasAttribute('data-check')) go('check');
     else if (b.dataset.no) go('level', { no: +b.dataset.no });
     else if (b.dataset.g) go('group', { i: +b.dataset.g, s: +b.dataset.s });
+    else if (b.dataset.kind) go('manners', { k: b.dataset.kind });
     else if (b.dataset.tab) go(b.dataset.tab);
     else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); if (!st().set.quiet) warm(st().lang); redraw(); $('#view').scrollTop = 0; idle(); } else if (b.hasAttribute('data-set-open')) settings();
   };
@@ -87,6 +99,16 @@ view('group', (root, { i, s }) => {
   root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>${esc(g.name)}</h1><span class="ic"></span></div>
     <div class="path scn2">${g.nos.map(n => C().by[n]).filter(Boolean).map(l => `<button data-no="${l.no}" class="${state(l.no) === 'on' ? 'ok' : state(l.no) === 'half' ? 'now' : ''}"><i>${state(l.no) === 'on' ? ico('ok') : ''}</i><span><b>${esc(l.title)}</b><small>${esc(l.goal)}</small></span>${ill(sceneOf(st().lang, l.no), 'tiny')}${lit(l.no) ? '<em class="kou on"></em>' : ''}</button>`).join('')}</div>`;
   root.onclick = e => { const b = e.target.closest('[data-no]'); if (b) go('level', { no: +b.dataset.no }); };
+});
+
+// ---------- 怎麼講才禮貌、文法：可以從頭上，也可以挑著上 ----------
+view('manners', (root, { k = '怎麼講才禮貌' }) => {
+  const S = C().man.filter(l => kindOf(l.no) === k), z = nextMan(k), early = S[0]?.after && !my().lv[100 + S[0].after]?.end;
+  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>${k}</h1><span class="ic"></span></div>
+    <p class="secp mn">${KINDS[k][2]}</p>${early ? `
+    <p class="secp">例句都是從「從零開始」那 ${S[0].after} 課來的，先上完那邊再來最順。</p>` : ''}
+    <div class="path">${S.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no % 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>`;
+  root.onclick = e => { const b = e.target.closest('[data-z]'); if (b) go('lesson', { no: +b.dataset.z }); };
 });
 
 // ---------- 設定 ----------

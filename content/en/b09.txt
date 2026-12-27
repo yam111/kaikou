@@ -22,13 +22,13 @@ S Do you have <a table outside>? | 有外面的位子嗎？ | 天氣很好，你
 S Do you have <anything earlier>? | 有早一點的時間嗎？ | 店家說只剩九點，你怕太晚吃會餓。 | ~T3365644
 S Do you have <anything by the window>? | 有靠窗的位子嗎？ | 那家餐廳在二十樓，你想邊吃邊看夜景。 | ~T3365644
 S Do you have <a private room>? | 有包廂嗎？ | 你們有十個人，怕吵到別桌，打電話問店家。 | ~T9457399
-= I need to 〇〇 my reservation. | 已經訂好了，打電話去改 | need to + reservation
-S I need to <change> my reservation. | 我要改一下訂位。 | 臨時要加班，原本訂的時間去不了。 | ~T2014686
-S I need to <cancel> my reservation. | 我要取消訂位。 | 你感冒了，明天的聚餐去不成。 | ~T2014686
-S I need to <add a high chair to> my reservation. | 我的訂位要再加一張兒童椅。 | 位子訂好了，你姊才說她要帶兩歲的小孩來。 | ~T2014686
-S I need to <move> my reservation <to eight>. | 我要把訂位改到八點。 | 原本訂七點，可是大家都會晚一小時到。 | ~T2014686
-S I need to <add two people to> my reservation. | 我的訂位要再加兩個人。 | 原本訂四位，剛剛又有兩個朋友要來。 | ~T2014686
-S I need to <move> my reservation <to Sunday>. | 我要把訂位改到星期天。 | 星期六突然要加班，朋友說隔天也可以。 | ~T2014686
+= Hi, I'd like to 〇〇 my reservation. | 已經訂好了，打電話去改 | like to + reservation
+S Hi, I'd like to <change> my reservation. | 你好，我想改一下訂位。 | 臨時要加班，原本訂的時間去不了。 | ~T2014686
+S Hi, I'd like to <cancel> my reservation. | 你好，我想取消訂位。 | 你感冒了，明天的聚餐去不成。 | ~T2014686
+S Hi, I'd like to <add a high chair to> my reservation. | 你好，我的訂位想再加一張兒童椅。 | 位子訂好了，你姊才說她要帶兩歲的小孩來。 | ~T2014686
+S Hi, I'd like to <move> my reservation <to eight>. | 你好，我想把訂位改到八點。 | 原本訂七點，可是大家都會晚一小時到。 | ~T2014686
+S Hi, I'd like to <add two people to> my reservation. | 你好，我的訂位想再加兩個人。 | 原本訂四位，剛剛又有兩個朋友要來。 | ~T2014686
+S Hi, I'd like to <move> my reservation <to Sunday>. | 你好，我想把訂位改到星期天。 | 星期六突然要加班，朋友說隔天也可以。 | ~T2014686
 
 [聽]
 L How many in your party? | 請問幾位？ | in your party | ~T436147

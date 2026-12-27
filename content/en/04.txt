@@ -26,7 +26,7 @@ S I'm not from <around here>. | 我不是這附近的人。 | 有人跟你問路
 S I'm from <the same town as her>. | 我跟她是同一個地方的人。 | 有人指著你的台灣朋友，問你們怎麼這麼熟。 | T5050398
 = What's your 〇〇? / Where are you from? | 反問對方 | what's your/what is your/where
 S What's your <name>? | 你叫什麼名字？ | 聊了一陣子，還不知道怎麼稱呼他。 | ~T70623
-S What's your <name again>? | 你說你叫什麼名字？ | 他講過名字，你忘了，再問一次。 | T1886671
+S Sorry, what's your <name again>? | 不好意思，你剛剛說你叫什麼名字？ | 他講過名字，你忘了，再問一次。 | ~T1886671
 S What's your <last name>? | 你姓什麼？ | 你幫他訂位，店家要登記他的姓。 | T2072325
 S What's your <favorite food>? | 你最喜歡吃什麼？ | 你想帶他去吃好吃的，先問他的喜好。 | T70679
 S What's your <dog's name>? | 你的狗叫什麼名字？ | 公園裡有人牽著一隻可愛的狗，你想知道怎麼叫牠。 | T2546272
@@ -71,7 +71,7 @@ G taiwan > thai
 N Thailand? Oh, man, I love Thai food! | 泰國？喔，天啊，我超愛泰國菜！ | -
 E You're from Thailand, right? | 你是泰國人，對吧？
 W fix 他把台灣聽成泰國了，跟他說不是泰國，是台灣
-A fix | No, not Thailand. Taiwan. | 不是泰國，是台灣。 | taiwan/not thailand/^no
+A fix | Oh, I'm actually from Taiwan. | 喔，其實我是台灣人。 | taiwan/taiwanese/not thailand
 R fix | Oh, Taiwan! My bad. | 喔，台灣！我聽錯了。
 # you
 C 換你反問他是哪裡人。
@@ -137,7 +137,7 @@ Z Come on, I'll introduce you to everybody. | 來，我介紹大家給你認識�
 
 [地雷]
 ! I'm from Taiwan. | 常見的錯是「I'm come from Taiwan」。I'm 跟 come 不能擠在一起，說「I'm from」就好。
-! Taiwan, not Thailand. | 很多人會把 Taiwan 聽成 Thailand（泰國）。對方開始聊泰國的時候別客氣，直接這樣更正。
+! Oh, I'm actually from Taiwan. | 很多人會把 Taiwan 聽成 Thailand（泰國）。對方開始聊泰國的時候，用 actually（其實）來更正，語氣比較柔和。
 
 [字]
 name again=名字是什麼（再問一次）; last name's=姓是; last name=姓; name's=名字是; name=名字; call me=叫我; call=叫; list=名單; a friend of=…的朋友; friend=朋友; new=新來的; taiwan=台灣; taipei=台北; small town=小鎮; town=城鎮; small=小; south=南部; out of town=外地; around here=這附近; around=附近; big family=大家庭; family=家人; big=大; phone number=電話號碼; phone=電話; number=號碼; favorite=最喜歡的; food=食物、吃的; dog's=狗的; canada=加拿大; leo=Leo（名字）; amy=Amy（名字）; ken=Ken（名字）; chen=陳（姓）; tom's=Tom 的; emma's=Emma 的; emma=Emma（名字）; josh=Josh（名字）;

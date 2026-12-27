@@ -1,0 +1,34 @@
+@no 10
+@title I、me、my、mine
+@term 人稱代名詞、所有格
+@pic puzzle-piece
+@can 我找不到我的包包。那是我的。
+@win 成功！包包找回來了
+@who 咖啡店店員
+@voice us-f
+@src EF 英語學習資源：Pronouns | https://www.ef.com/wwen/english-resources/english-grammar/pronouns/
+
+S 都是「我」，為什麼長得不一樣？ | 看「我」在句子裡做什麼。「我做什麼」用 I，「別人幫我」用 me，「我的東西」用 my。 | <I> like music.=我喜歡音樂。; Excuse me, can you help <me>?=不好意思，可以幫我嗎？; Can I pay with <my> phone?=可以用手機付嗎？
+C 後面有東西：my 這一組 | my bag、your bag、his bag。要說「誰的包包」，bag 前面放這一組。 | 「…的包包」前面放哪一個？ | you > your = 你的 ~ you're ~ yours; he > his = 他的 ~ he's ~ him; she > her = 她的 ~ she's ~ hers; we > our = 我們的 ~ us ~ ours; they > their = 他們的 ~ they're ~ there
+C 動作後面：me 這一組 | 幫他、打給她、告訴我們，動作後面用這一組。 | 「幫…」後面放哪一個？ | I > me = 我 ~ my ~ mine; he > him = 他 ~ his ~ he; she > her = 她 ~ she ~ hers; we > us = 我們 ~ our ~ we; they > them = 他們 ~ their ~ they
+B I can't find | 我找不到 |
+B my bag | 我的包包 |
+J I can't find my bag. | 我找不到我的包包。
+T mine 後面不接東西 | 對方已經知道在講包包，就不用再說一次 bag，直接用 mine。
+B That's mine | 那是我的 |
+X That's mine! | 那是我的！ | 店員舉起一個包包，就是你掉的那個
+B hold it | 留著它 |
+B for me | 幫我、給我 |
+X Can you hold it for me, please? | 可以幫我留著嗎？ | 包包找到了，你晚一點才能去拿
+V 朋友拍了照片，你想請她傳給你。 | Can you send I the photo? | 「你可以傳照片給我嗎？」放在動作後面，I 要換成 me | Can you send me the photo? | 你可以傳那張照片給我嗎？
+P 有人拿錯了你的雨傘。 | Excuse me, I think that's mine. | 不好意思，那把好像是我的。加 I think，聽起來比較客氣 | Excuse me, I think that's my. | 「不好意思，那好像是我的…」my 後面要有東西，對方會等你講完 | Excuse me, I think that's me. | 「不好意思，那好像是我。」變成在說那把傘就是你本人
+P 你跟朋友想請路人幫忙拍照。 | Excuse me, can you take a photo of us? | 不好意思，可以幫我們拍照嗎？ | Excuse me, can you take a photo of we? | 「不好意思，可以幫我們拍照嗎？」of 後面跟動作後面一樣，用 us，不用 we
+D 你把包包忘在咖啡店，打電話過去問。
+> Sunny Coffee. How can I help you? | 陽光咖啡您好，有什麼需要幫忙的嗎？
+< Hi, I can't find my bag. | 說你找不到包包 | 你好，我找不到我的包包。
+> Is it black? There's one by the window. | 是黑色的嗎？窗邊有一個。
+< Yes! That's mine! | 對，那是你的 | 對！那是我的！
+> Great! We close at nine. | 太好了！我們九點關門。
+< OK. Can you hold it for me, please? | 說好，請她先幫你留著 | 好。可以先幫我留著嗎？
+> Sure! See you soon. | 好！待會見。
+W he=他; she=她; we=我們; they=他們; bag=包包; mine=我的（東西）; send=傳; the photo=那張照片; send me=傳給我; my=我的; me=我; that's=那是; sunny coffee=陽光咖啡; how can i help you=有什麼需要幫忙的嗎; is it=它是…嗎; black=黑色的; there's one=有一個; by the window=在窗邊; great=太好了; we close=我們關門; at nine=九點; sure=好; of=的; i=我; you=你; take a photo=拍照; phone=手機; pay=付錢; with=用; i think=我覺得、好像; it=它; see you soon=待會見

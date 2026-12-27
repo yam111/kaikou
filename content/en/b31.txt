@@ -16,9 +16,9 @@ S I lost my <passport>. | 我的護照不見了。 | 明天要回台灣，出國
 S I lost my <room key>. | 我把房間鑰匙弄丟了。 | 逛完街回到飯店，要開門才發現鑰匙沒了。 | ~T2760952
 S I can't find my <wallet>. | 我找不到我的錢包。 | 要付錢了，口袋、包包翻遍了都沒有。 | T2301963
 = Did you find 〇〇? / Have you seen 〇〇? | 問有沒有看到、找到了沒 | did you find/have you seen/has anyone/did anyone
-S Did you find <my key>? | 你們有找到我的鑰匙嗎？ | 飯店幫你找鑰匙，過了一小時你去問結果。 | ~T3333986
+S Hi, did anyone find <my key>? | 你好，請問你們有找到我的鑰匙嗎？ | 飯店幫你找鑰匙，過了一小時你去問結果。 | ~T3333986
 S Did you find <a black umbrella>? | 你們有撿到一把黑色的傘嗎？ | 昨天把雨具忘在餐廳，今天走回去問店員。 | ~T11732220
-S Have you seen <my bag>? | 你有看到我的包包嗎？ | 上完廁所回來，椅子上的包包不在了，問隔壁桌。 | T10674473
+S Excuse me, have you seen <my bag>? It was right here. | 不好意思，你有看到我的包包嗎？剛剛還在這裡。 | 上完廁所回來，椅子上的包包不在了，問隔壁桌。 | ~T10674473
 S Have you seen <a blue hat>? | 你有看到一頂藍色的帽子嗎？ | 你把帽子忘在店裡的椅子上，走回去問店員。 | ~T10674473
 S Has anyone found <a wallet>? | 有人撿到錢包嗎？ | 錢包不見了，你到服務台問有沒有人交過來。 | T3818755
 S Has anyone found <a phone>? | 有人撿到手機嗎？ | 手機掉在電影院，散場後你去問工作人員。 | ~T3818755
@@ -84,7 +84,7 @@ R pen | Of course. Here you go. | 當然，給你。
 R ok | Thank you. | 謝謝。
 # found
 C 名字寫好了。問她錢包找到了沒。
-A found | Did you find my wallet? | 你們有找到我的錢包嗎？ | find/found/have/there/any
+A found | Has anyone turned in my wallet? | 有人把我的錢包送來嗎？ | turned in/anyone/find/found/have/there/any
 I Good news! Someone just turned it in. Here you go. | 好消息！剛剛有人送來了，給你。 | 剛剛有人送來了
 I Not yet, sorry. We'll call you if we find it. | 還沒有，抱歉。找到的話會打電話給你。 | 還沒有，找到會打電話
 I It's at our downtown station. You can pick it up there. | 在我們市中心那一站，你可以去那邊拿。 | 在市中心那一站

@@ -1,0 +1,27 @@
+@no 5
+@title 沒聽清楚，不要說 What?
+@pic ear
+@can 不好意思，我剛剛沒聽清楚。
+@win 成功！對方很自然地再講一次
+@who 櫃台
+@voice uk-f
+@src 《牛津學習詞典》：What? 用在沒聽清楚的時候，是「不正式」的講法 | https://www.oxfordlearnersdictionaries.com/definition/english/what
+
+V 對方講太快，你沒聽清楚。 | What? | 「什麼？」很口語，口氣一重就像不耐煩 | Sorry, I didn't catch that. | 不好意思，我剛剛沒聽清楚。
+T 最短的講法是 Sorry? | 尾音往上揚，就是「不好意思，你說什麼？」一個字就夠了，又很客氣。
+B Sorry? | 不好意思，你說什麼？ | 尾音要往上。
+B I didn't catch that | 我剛剛沒聽清楚 | catch 是「接住」，就是沒接到他講的話。
+J Sorry, I didn't catch that. | 不好意思，我剛剛沒聽清楚。
+B Could you | 可以請你…嗎 | 
+B say that one more time | 再說一次 | 
+J Could you say that one more time? | 可以請你再說一次嗎？
+P 你在電話裡沒聽到客戶講的數字。 | Sorry, could you say that one more time? | 不好意思，可以請您再說一次嗎？ | Huh? | 「蛤？」太隨便了 | What did you say? | 「你說什麼？」口氣重一點，就像在質問他
+P 排隊結帳，店員講太快，你沒聽清楚。 | Sorry? | 不好意思，你說什麼？ | I don't know. | 「我不知道。」他會以為你聽懂了，只是不知道答案 | Speak slowly. | 「講慢一點。」這是命令
+B Got it | 知道了 | 
++ thank you
+D 你在飯店辦入住。
+> Breakfast is on the second floor. | 早餐在二樓。
+< Sorry, I didn't catch that. | 沒聽清楚 | 不好意思，我剛剛沒聽清楚。
+> Breakfast. It's on the second floor. | 早餐，在二樓。
+< Got it. Thank you. | 聽懂了，道謝 | 知道了，謝謝。
+W thank you=謝謝; breakfast=早餐; is on the second floor=在二樓; it's on the second floor=在二樓

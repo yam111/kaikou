@@ -1,0 +1,27 @@
+@no 1
+@title 開口找人，先打招呼
+@pic hand-waving
+@can 不好意思打擾了，你有空一下嗎？
+@win 成功！對方停下來聽你講
+@who 工作人員
+@voice us-m
+
+V 你想問路人車站在哪裡。 | Where's the station? | 「車站在哪裡？」沒先打招呼就問，有點突然 | Excuse me, where's the station? | 不好意思，車站在哪裡？
+T 開口先說 Excuse me | 問路、叫服務生、請人幫忙，要讓對方注意到你，就先說這句。等他轉過來看你，再往下講。
+B Excuse me | 不好意思 | 
+B where's the station | 車站在哪裡 | 
+J Excuse me, where's the station? | 不好意思，車站在哪裡？
+B Sorry to bother you | 不好意思打擾了 | 對方正在忙，用這句開頭。
+B do you have a second | 你有空一下嗎 | second 是「秒」，意思是一下下就好。
+J Sorry to bother you. Do you have a second? | 不好意思打擾了，你有空一下嗎？
+P 服務生在擦隔壁桌，你想請她過來。 | Excuse me! | 不好意思！ | Hey, you! | 「喂，你！」像要吵架 | Waiter! | 「服務生！」像在使喚人，現在很少人這樣叫
+P 同事戴著耳機在打字，你有事要問她。 | Sorry to bother you. Do you have a second? | 不好意思打擾了，你有空一下嗎？ | Hey, listen. | 「喂，聽我說。」像在命令她
+B I'm looking for the restroom | 我在找洗手間 | 
++ thank you
+D 你在美術館，工作人員站在門口。
+< Excuse me, do you have a second? | 先打招呼，問他有沒有空 | 不好意思，你有空一下嗎？
+> Sure! What can I help you with? | 當然！需要幫什麼忙嗎？
+< I'm looking for the restroom. | 說你在找洗手間 | 我在找洗手間。
+> Go straight. It's on your left. | 直走，在你的左手邊。
+< Thank you. | 道謝 | 謝謝。
+W what can i help you with=需要幫什麼忙嗎; sure=當然; go straight=直走; it's on your left=在你的左手邊; thank you=謝謝

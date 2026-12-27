@@ -27,7 +27,7 @@ function caps() {
     if (typeof o.t === 'string') { let head = true; for (const w of o.t.split(/\s+/)) { if (!head && /^[<“"]*[A-Z]/.test(w)) CAP.add(norm(cut(w))); head = /[.!?…]["”>]*$/.test(w); } }
     Object.values(o).forEach(walk);
   };
-  walk(C().zero);
+  walk(Object.values(C().zby));
   walk(C().levels);
   return CAP;
 }
@@ -59,11 +59,11 @@ const beat = (r, k) => { const K = C().kana || {}, h = hira(k); return { k: [k],
 const two = (a, b) => ({ k: [...a.k, ...b.k], h: a.h + b.h, r: a.r + b.r, beats: [...a.beats, ...b.beats] });
 export function sounds(s, no, o) {
   const ws = bits(s.t), old = new Set(), all = new Map();                 // old：這一塊之前教過的詞；all：念法 → 假名，之前教過的音
-  for (const l of C().zero) {
+  for (const l of [...C().zero, ...C().man.filter(x => x.no === no)]) {
     if (l.no > no) break;
     for (const x of l.steps) {
       if (l.no === no && x.k === 'block' && x.t === s.t) break;
-      for (const y of x.k === 'grid' ? x.items : x.k === 'block' ? [x] : []) bits(y.t).forEach(w => old.add(w));
+      for (const y of ['grid', 'change'].includes(x.k) ? x.items : x.k === 'block' ? [x] : []) bits(y.t).forEach(w => old.add(w));
       if (x.k === 'block') x.m.flat().forEach(([r, , k]) => all.set(r, hira(k)));
     }
   }

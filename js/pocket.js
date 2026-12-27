@@ -1,5 +1,5 @@
 // 查句子：查一句、聽不懂時講的、聽數字、五十音、身邊的東西、收藏。
-import { $, C, ico, btns, lineOf, speak, esc, url, hush, head, sid, choose } from './ui.js';
+import { $, C, ico, btns, lineOf, whom, speak, esc, url, hush, head, sid, choose } from './ui.js';
 import { st, my } from './store.js';
 import { play, preload } from './voice.js';
 import { bare, rubyHtml } from './text.js';
@@ -8,7 +8,7 @@ import { view, go } from './nav.js';
 
 const showBtn = `<button data-show aria-label="放大給對方看">${ico('big')}</button>`;
 const SHOW = new Map(); let n = 0;
-const item = (x, id) => { const k = 's' + (++n % 3000); SHOW.set(k, x); return `<div class="it" data-x="${k}">${lineOf(x)}${btns(x, id, showBtn)}</div>`; };
+const item = (x, id) => { const k = 's' + (++n % 3000); SHOW.set(k, x); return `<div class="it" data-x="${k}">${lineOf(x)}${whom(x)}${btns(x, id, showBtn)}</div>`; };
 document.addEventListener('click', e => {                                    // 放大：整個畫面一句話，拿給對方看
   const b = e.target.closest('[data-show]');
   if (!b) return;
@@ -26,7 +26,7 @@ function index() {
   if (IDX[L]?.all === all) return IDX[L];                                  // 進階的場合載進來之後重算一次
   const seen = new Set(), out = [];
   const add = (x, id, l, more = '') => { const k = bare(L, x.t); if (seen.has(k)) return; seen.add(k); out.push({ x, id, s: `${x.zh} ${x.cue || ''} ${l.title} ${more} ${k} ${L === 'ja' ? kanaOf(x.t) + ' ' + (x.r || '') : ''}`.toLowerCase() }); };
-  C().zero.forEach(l => l.steps.filter(x => ['join', 'swap', 'recall'].includes(x.k)).forEach(x => add(x, '', l)));
+  Object.values(C().zby).forEach(l => l.steps.filter(x => ['join', 'swap', 'recall', 'versus', 'pick'].includes(x.k)).forEach(x => add(x, '', l)));
   C().levels.forEach(l => l.say.forEach((k, i) => k.s.forEach((s, j) => add(s, sid(l, i, j), l, k.use))));
   C().levels.forEach(l => l.tell?.pts.forEach(p => add(p, '', l, p.o)));
   C().levels.forEach(l => l.sim.turns.forEach(t => t.ans.forEach(a => add(a, '', l))));

@@ -1,0 +1,33 @@
+@no 6
+@title 兩個以上加 s，數不出來的不加
+@term 可數、不可數名詞
+@pic puzzle-piece
+@can 我有兩件行李。我拍了很多照片。
+@win 成功！行李有人幫你拿了
+@who 飯店櫃台
+@voice uk-m
+@src 英國文化協會 LearnEnglish：Nouns: countable and uncountable | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/nouns-countable-uncountable
+
+S 這幾句的東西，尾巴多了什麼？ | 多了 s。一個一個數得出來的東西，兩個以上就加 s。講「貓」「電影」這一類東西的時候，也常常加。中文不會變，所以很容易忘。 | Can I get two coffee<s>?=可以給我兩杯咖啡嗎？; I like cat<s>.=我喜歡貓。; I like movie<s>.=我喜歡看電影。
+C 兩個以上的樣子 | 多半加 s。sh、ch、s、x 結尾加 es。有幾個整個變掉，要另外記。 | 兩個以上，是哪一個？ | dish > dishes = 盤子、菜 ~ dishs; baby > babies = 寶寶 ~ babys ~ babyes; child > children = 小孩 ~ childs ~ childrens; man > men = 男人 ~ mans ~ mens; person > people = 人 ~ peoples ~ persones
+B I have | 我有 |
+B two bags | 兩件行李、兩個包包 |
+J I have two bags. | 我有兩件行李。
+T 有些東西數不出來 | 水、錢、行李的總稱（luggage）、資訊（information），平常不加 s，前面也不放 a。要說多少，用 some（一些）、a lot of（很多）。點飲料的時候例外，可以一杯一杯算：two waters。
+B some water | 一些水 |
+X Can I get some water? | 可以給我一些水嗎？
+B I took | 我拍了 |
+B a lot of photos | 很多照片 |
+X I took a lot of photos. | 我拍了很多照片。
+V 朋友問你喜歡什麼動物。 | I like dog. | 「我喜歡狗。」對方猜得到，可是少了 s 聽起來很怪，還可能讓人想到狗肉 | I like dogs. | 我喜歡狗。講狗這一種動物，加 s
+P 你在遊客中心，想拿一些資訊。 | Can I get some information, please? | 可以給我一些資訊嗎？ | Can I get some informations, please? | 「可以給我一些資訊嗎？」information 後面不加 s | Can I get an information, please? | 「可以給我一個資訊嗎？」information 前面不放 a 或 an
+P 你跟朋友兩個人，想問店員有沒有兩張票。 | Do you have two tickets? | 你們有兩張票嗎？ | Do you have two ticket? | 「你們有兩張票嗎？」前面有 two，後面一定要加 s
+D 你剛到飯店，走到櫃台。
+> Welcome! Do you have any bags? | 歡迎光臨！您有行李嗎？
+< Yes, I have two bags. | 有兩件 | 有，我有兩件行李。
+> I'll take them up for you. Anything else? | 我幫您拿上去。還需要什麼嗎？
+< Can I get some water, please? | 想要一些水 | 可以給我一些水嗎？麻煩你。
+> Of course. How was your trip? | 當然。旅途還愉快嗎？
+< Really good! I took a lot of photos. | 很棒，拍了很多照片 | 很棒！我拍了很多照片。
+> Lovely! Enjoy your stay. | 真好！祝您住得愉快。
+W dish=盤子、菜; baby=寶寶; child=小孩; man=男人; person=人; luggage=行李; information=資訊; some=一些; some information=一些資訊; a lot of=很多; dogs=狗; tickets=票; ticket=票; two=兩個; welcome=歡迎; any=任何; bags=包包、行李; i'll take them up=我拿上去; for you=幫你; anything else=還要別的嗎; of course=當然; lovely=真好（英國人常講）; two coffees=兩杯咖啡; cats=貓; movies=電影; dog=狗; how was=…怎麼樣; your trip=您的旅程; enjoy your stay=祝您住得愉快

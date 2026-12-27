@@ -5,9 +5,9 @@ import { chips } from '../js/text.js';
 const [lang, f] = process.argv.slice(2);
 const d = JSON.parse(fs.readFileSync(new URL(`../data/${lang}.json`, import.meta.url))), got = JSON.parse(fs.readFileSync(f));
 if (d.lex) setLexicon(d.lex);
-setWords(lang, d.zero.flatMap(l => Object.keys(l.word)), [...Object.keys(d.common), ...d.levels.flatMap(l => Object.keys(l.word))]);
+setWords(lang, [...d.zero, ...d.man].flatMap(l => Object.keys(l.word)), [...Object.keys(d.common), ...d.levels.flatMap(l => Object.keys(l.word))]);
 const own = {}, n = [0, 0, 0], bad = new Map();
-for (const l of d.zero) {
+for (const l of [...d.zero, ...d.man]) {
   Object.assign(own, l.word, l.wx);
   for (const s of [...l.steps, ...(l.more || []).map(m => ({ ...m, k: 'talk' }))]) for (const x of s.k === 'talk' ? s.lines.filter(y => y.who === 'me') : ['block', 'join', 'swap', 'recall'].includes(s.k) ? [s] : []) for (const h of x.a) if (got[h] !== undefined) {
     const v = verdict(lang, x, chips(lang, x, own, d.dict || d.common), [got[h] || '（沒聽到）']).level;

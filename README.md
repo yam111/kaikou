@@ -22,8 +22,10 @@
 - `python tools/check.py gate`：上線前要是 0 句沒問完、0 句有人說錯（`run more` 是「身邊的東西」、聽數字和通用句）。
 - `node test/talks.mjs ja 11`：把一關的上場印成幾場對話來念；`python tools/flow_check.py run ja 11`、`show ja 11`：請兩個 AI 找接不起來的地方。
 - `python tools/tiles.py run ja`、`show ja zero`、`gate`：不出聲用點的排句子，每一句先查好「換個順序也對的排法」和「多放幾塊用不到的」。GPT 出題、Claude 不看答案自己排一次；換個順序的排法兩邊再各打一次分數，都說「老師會直接打勾」才算對（倒裝、問句順序不對都不算）。改了課文，`build` 之前要跑，`gate` 要是 0 句沒問完。結果在 `tools/tiles.json`。
-- `python tools/course.py build`：打包成 `data/*.json`；`python tools/tts.py`：補還沒有的聲音（`--clean` 刪掉沒用到的）；`python tools/kk.py`：英文音標；`python tools/credits.py`：例句作者名單。
+- `python tools/course.py build`：打包成 `data/*.json`；`python tools/tts.py`：補還沒有的聲音（`--clean` 刪掉沒用到的）；`python tools/credits.py`：例句作者名單。
 - `python tools/tts_check.py ja`、`en`：真的把每個聲音檔聽一次，找念錯的字。日文念錯的跑 `python tools/tts_check.py fix`，會自動試別的寫法、聽對了才寫進 `tools/tts_fix.json`，再重跑 build、tts。重音高低查不出來。
+- `python tools/tts_ipa.py hear`、`gate`：英文再照音標聽一次。語音辨識分不出「拼法一樣、念法不同」的字（live 住／現場、close 關／近），這個分得出來：聲音念的要跟畫面上標的音標是同一種，`gate` 要 0 處。聲音念錯就在 `tools/tts_fix.json` 換個寫法（close → cloze），音標標錯就改 `tools/kk.py` 的 `FIX`、`NEXT`。
+- 英文音標（KK）由 `tools/kk.py` 查字典，`build` 會自己叫它，照台灣課本的寫法。少一個字的音標，有那個字的句子念完就沒有分數：`build` 會列出查不到的字，`test/phones.py` 會列出沒有分數的句子，都要是 0。
 - 「身邊的東西」：`content/ja/things_fix.json` 改錯字，再跑 `tools/things.py`（用 C:/tmp/lang_method/venv 的 python）。
 
 ## 插圖

@@ -24,14 +24,14 @@ S Sorry, I didn't <catch your name>. | 不好意思，我沒聽清楚你的名�
 S Sorry, I didn't <hear the question>. | 不好意思，我沒聽到問題。 | 櫃台問了你一題，剛好旁邊有人大笑，你漏聽了。 | ~T13182601
 S Sorry, I didn't <catch the last word>. | 不好意思，最後一個字我沒聽清楚。 | 整句都懂，只差最後那個字，跟他說你漏聽了。 | ~T2715925
 S Sorry, I didn't <hear my number>. | 不好意思，我沒聽到我的號碼。 | 店裡在叫號，你剛剛在講電話，跟櫃台說你漏聽了。 | ~T13182601
-= I don't understand 〇〇. | 指出是哪裡不懂，對方才知道要解釋什麼 | don't understand/can't understand/don't get
-S I don't understand <this word>. | 這個字我看不懂。 | 菜單上有個字你不認識，指給店員看。 | T57974
-S I don't understand <the question>. | 我不懂這題在問什麼。 | 你在填表，其中一題不知道在問什麼。 | T2276246
-S I don't understand <this sign>. | 這個告示我看不懂。 | 櫃台上立著一張告示，你看了半天，指給店員看。 | ~T57974
-S I don't understand <this part>. | 這個部分我看不懂。 | 說明書有一段你看不懂，指著那一段問朋友。 | T6822253
-S I don't understand <what this means>. | 我看不懂這是什麼意思。 | 手機跳出一段外文訊息，你拿給朋友看。 | T3735935
-S I don't understand <how this works>. | 我不知道這個怎麼用。 | 自助點餐機你按了半天，不知道下一步。 | T503528
-S I don't understand <what you mean>. | 我不懂你的意思。 | 朋友解釋了半天，你還是不懂他想說什麼。 | T2669788
+= Sorry, could you explain 〇〇? | 請對方解釋你不懂的地方 | could you explain/can you explain/would you explain
+S Sorry, could you explain <this word>? | 不好意思，可以解釋一下這個字的意思嗎？ | 菜單上有個字你不認識，指給店員看。 | ~T57974
+S Sorry, could you explain <the question>? | 不好意思，可以解釋一下這題在問什麼嗎？ | 你在填表，其中一題不知道在問什麼。 | ~T2276246
+S Sorry, could you explain <this sign>? | 不好意思，可以解釋一下這張告示的意思嗎？ | 櫃台上立著一張告示，你看了半天，指給店員看。 | ~T57974
+S Sorry, could you explain <this part>? | 不好意思，可以解釋一下這段嗎？ | 說明書有一段你看不懂，指著那一段問朋友。 | ~T6822253
+S Sorry, could you explain <what this means>? | 不好意思，可以解釋一下這是什麼意思嗎？ | 手機跳出一段外文訊息，你拿給朋友看。 | ~T3735935
+S Sorry, could you explain <how this works>? | 不好意思，可以跟我說一下這個怎麼用嗎？ | 自助點餐機你按了半天，不知道下一步。 | ~T503528
+S Sorry, could you explain <that another way>? | 不好意思，可以換個方式再說一次嗎？ | 朋友解釋了半天，你還是不懂他想說什麼。 | ~T2669788
 
 [聽]
 L Am I talking too fast? | 我是不是講太快了？ | too fast | T1886368
@@ -95,7 +95,7 @@ R yes | Here's your cup. | 這是你的杯子。
 # sauce r *
 C 店員遞來一張醬料單，要你挑一種。上面有個字你看不懂，指著它跟他說。
 A pick | What's this one? | 這個是什麼？ | this one/that one/garlic/ketchup
-A word | Sorry, I don't understand this word. | 不好意思，這個字我看不懂。 | understand/what is/what does/mean/this word/don't know/can't read/^sorry
+A word | Sorry, could you explain this word? | 不好意思，可以解釋一下這個字的意思嗎？ | explain/understand/what is/what does/mean/this word/don't know/can't read/^sorry
 I Oh, that's garlic sauce. It's really good. | 喔，那是大蒜醬，很好吃。 | 大蒜醬
 I Oh, that's hot sauce. It's super spicy. | 喔，那是辣醬，超級辣。 | 辣醬
 I Oh, that's honey mustard. It's kind of sweet. | 喔，那是蜂蜜芥末醬，有點甜。 | 蜂蜜芥末醬
@@ -153,7 +153,7 @@ Z Thanks for your patience! | 謝謝你的耐心！
 
 [地雷]
 ! Sorry? | 沒聽清楚時，尾音往上揚，意思就是「不好意思，你剛剛說什麼？」。單說「What?」有時會顯得有點衝，跟陌生人說「Sorry?」比較保險。
-! Sorry, I don't understand. | 不好意思，我聽不懂。聽不懂時別用「I don't know」，那是「我不知道」，對方可能以為你聽懂了問題，只是不知道怎麼回答。也別隨便點頭說「Yes」，店員可能會以為你同意了剛才的提議。
+! Sorry, I don't understand. Could you explain that? | 不好意思，我聽不懂。可以解釋一下嗎？加上後面這句，對方就知道你想請他解釋。聽不懂時別用「I don't know」，那是「我不知道」，對方可能以為你聽懂了問題，只是不知道怎麼回答。也別隨便點頭說「Yes」，店員可能會以為你同意了剛才的提議。
 
 [字]
 one more time=再一次; more slowly=慢一點; more simply=簡單一點; more=更、再; time=次; speak up=大聲一點; speak=說話; slowly=慢慢地; a little=一點; little=一點; repeat=再說一次; last=最後的; part=部分; simply=簡單地; simpler=更簡單的; words=字; sign=告示; we'll=我們會; spell=拼出字母; catch=聽清楚; hear=聽到; understand=聽懂、看懂; name=名字; question=問題; word=字; number=號碼; menu=菜單; means=意思是; mean=意思是; how this works=這個怎麼用; works=運作、能用;
@@ -163,3 +163,4 @@ something to drink=喝的東西; drink=飲料; bucks=塊錢（美金）; free re
 all set=都好了; set=好了; number's=號碼在; receipt=收據; listen for=注意聽; listen=聽; take too long=花太久; shouldn't=應該不會; long=久; they'll=他們會; call=叫; ready=準備好; wait=等; over there=那邊; fifteen=十五; thirty-two=三十二; sixty=六十;
 for here=內用; to go=外帶; eating=吃; bag=袋子; anywhere you like=你喜歡哪裡都行; anywhere=任何地方; sit=坐; real quick=很快問一下; real=很; quick=快; app=手機程式; phone=手機; no worries=沒關係; worries=擔心; scan=掃描; right there=就在那邊; anything else=還要別的; something else=別的; else=別的; that's it=就這些; water=水; here you go=給你; enjoy=享用; burger=漢堡; patience=耐心; tray=托盤
 miss=漏聽、錯過
+explain=解釋; another=另一個; way=方式; another way=換個方式

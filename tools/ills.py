@@ -341,7 +341,8 @@ def main(only):
     os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
     made = json.load(open(KEEP, encoding='utf-8')) if os.path.exists(KEEP) else {}
     miss = sorted(n for n in use if not os.path.exists(raw(n)) and n not in made)
-    jobs = [(n, kinds.get(MADE[n][0] if n in MADE else n, 'thing')) for n in sorted(use) if os.path.exists(raw(n)) and (n in only or made.get(n, [0])[0] != mark(n) or not os.path.exists(os.path.join(ROOT, 'img', made[n][1] + '.webp')))]
+    big = set(S.values())                                                   # 拿來當現場的小圖，要做大張的才不會糊
+    jobs = [(n, 'place' if n in big and kinds.get(n) != 'act' else kinds.get(MADE[n][0] if n in MADE else n, 'thing')) for n in sorted(use) if os.path.exists(raw(n)) and (n in only or made.get(n, [0])[0] != mark(n) or not os.path.exists(os.path.join(ROOT, 'img', made[n][1] + '.webp')))]
     with ProcessPoolExecutor(min(8, os.cpu_count() or 4)) as ex:
         for n, q, size in ex.map(one, jobs):
             made[n] = [mark(n)] + q

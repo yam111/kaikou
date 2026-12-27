@@ -1,0 +1,26 @@
+@no 9
+@title 別說人家胖了、瘦了、看起來很累
+@pic heart
+@can 我喜歡你的外套！
+@win 成功！朋友一整天都很開心
+@who 朋友
+@voice us-f2
+
+V 朋友看起來很累，你想關心她。 | You look tired. | 「你看起來好累。」你是關心，可是有些人會在意自己是不是看起來很糟 | How's your week going? | 這禮拜過得怎麼樣？
+T 胖、瘦、臉色先不要講 | 有些人覺得「你瘦了」是稱讚，有些人聽了不舒服。想稱讚，就稱讚他自己挑的東西。
+B I love your | 我喜歡你的 | 這裡的 love 就是「很喜歡」。
+B jacket | 外套 | 
+J I love your jacket! | 我喜歡你的外套！
+B haircut | 新髮型 | 
+X I love your haircut! | 我喜歡你的新髮型！ | 朋友剛剪了頭髮
+B How's your week going? | 這禮拜過得怎麼樣？ | 想關心人，用這句開頭，他想講什麼自己會講。
+P 很久沒見的同事，瘦了很多。 | You look great! | 你看起來很棒！ | You lost weight! | 「你瘦了！」他可能是生病了 | You look so skinny! | 「你看起來好瘦！」skinny 常有「太瘦」的意思，他不一定當成稱讚
+P 朋友剛剪頭髮，你覺得原本的比較好看。 | Oh, you got a haircut! How do you like it? | 喔，你剪頭髮了！你自己喜歡嗎？ | I liked it better before. | 「我比較喜歡以前的。」他已經剪了，沒辦法改 | Why did you cut it? | 「你幹嘛剪掉？」他會覺得你不喜歡他的新髮型
++ hey
+D 你在咖啡店遇到朋友。
+> Hey! Long time no see! | 嘿！好久不見！
+< Hey! I love your jacket! | 稱讚她的外套 | 嘿！我喜歡你的外套！
+> Oh, thank you! I just got it. | 喔，謝謝！我剛買的。
+< How's your week going? | 關心她最近過得怎麼樣 | 這禮拜過得怎麼樣？
+> Busy, but good! | 很忙，可是還不錯！
+W you look great=你看起來很棒; you got a haircut=你剪頭髮了; how do you like it=你自己喜歡嗎; long time no see=好久不見; oh=喔; thank you=謝謝; i just got it=我剛買的; busy=很忙; but good=可是還不錯; hey=嘿

@@ -2,7 +2,7 @@
 import { st, my, save, star, addTalk, addSaid } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
-import { esc, line, gloss, words, chips, chipsHtml } from './text.js';
+import { esc, line, gloss, words, chips, chipsHtml, bare, kkAt } from './text.js';
 import { setLexicon, setWords } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
@@ -80,9 +80,12 @@ export function closeSheet() {
 }
 
 // ---- 課程資料 ----
-// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合
+// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 怎麼講才禮貌的課、501～ 文法的課
 const DATA = {}, LATER = {};
-export const isZero = no => no > 100 && no < 200, stageOf = no => no > 200 ? Math.floor(no / 100) : 0;
+// 可以跳著上的課是哪一組（不是的話是空的）
+const KIND = { 4: '怎麼講才禮貌', 5: '文法' };
+export const kindOf = no => KIND[Math.floor(no / 100)] || '';
+export const isMan = no => !!kindOf(no), isZero = no => (no > 100 && no < 200) || isMan(no), stageOf = no => no > 200 && no < 400 ? Math.floor(no / 100) : 0;
 // 一個場合裡所有的句子
 const linesOf = l => [l.say.map(k => k.s), l.hear, l.trap, l.generic, l.sim.end, l.tell ? [l.tell.ask, l.tell.end, ...l.tell.pts, ...l.tell.pts.map(p => p.q)] : [], l.sim.turns.map(t => [t.npc, t.ans, t.info, Object.values(t.react).flat(), t.easy || []].flat())].flat(2);
 function put(d, levels) {
@@ -102,14 +105,16 @@ export function later(lang = st().lang) {
       put(d, p.levels);
       d.levels.push(...p.levels);
       Object.assign(d.tiles, p.tiles);
+      Object.assign(d.boss, p.boss);
+      Object.assign(d.kk ||= {}, p.kk);
       for (const k in p.lex) d.lex[k] = d.lex[k] ? `${d.lex[k]}|${p.lex[k]}` : p.lex[k];
     }
     d.all = true;
     if (st().lang === lang) learn(lang);
   }).catch(e => { LATER[lang] = null; throw e; });
 }
-const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, d.zero.flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
-const usedLater = lang => Object.keys(st()[lang].lv).some(n => n > 200);
+const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, Object.values(d.zby).flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
+const usedLater = lang => Object.keys(st()[lang].lv).some(n => stageOf(+n));
 export async function course(lang = st().lang) {
   if (!DATA[lang]) {
     const d = await read(lang);
@@ -120,9 +125,10 @@ export async function course(lang = st().lang) {
     d.more ||= [];
     d.all = !d.more.length;
     d.zero ||= [];                                                       // 從零開始的課
-    d.zby = Object.fromEntries(d.zero.map(l => [l.no, l]));
+    d.man ||= [];                                                        // 怎麼講才禮貌、文法的課：走法跟從零開始一樣，只是可以跳著上
+    d.zby = Object.fromEntries([...d.zero, ...d.man].map(l => [l.no, l]));
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
-    for (const l of d.zero) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
+    for (const l of Object.values(d.zby)) for (const s of l.steps) for (const x of ['grid', 'change'].includes(s.k) ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
     DATA[lang] = d;
   }
   learn(lang);
@@ -131,7 +137,7 @@ export async function course(lang = st().lang) {
 }
 export const C = () => DATA[st().lang];
 // 上到第 no 課為止教過的字典
-export function taught(no = 999, more) { const o = {}; for (const l of C().zero) if (l.no <= no) Object.assign(o, l.word); return Object.assign(o, more); }
+export function taught(no = 999, more) { const o = {}; for (const l of C().zero) if (l.no <= no) Object.assign(o, l.word); return Object.assign(o, isMan(no) ? C().zby[no]?.word : null, more); }
 export const url = h => `audio/${st().lang}/${h}.mp3`;
 export const pickA = x => url(x.a[Math.floor(Math.random() * x.a.length)]);
 export const urls = l => [...new Set(linesOf(l).flatMap(x => x.a.map(url)))];
@@ -164,7 +170,19 @@ export function btns(x, id, more = '') {
   return `<span class="pb"><button data-play="${r}" aria-label="放聲音">${ico('play')}</button><button class="slow" data-slow="${r}" aria-label="放慢">慢</button>${id ? `<button class="st" data-star="${id}" aria-pressed="${on}" aria-label="收藏">${ico('star')}</button>` : ''}${more}</span>`;
 }
 // 一句一列：外語、圖、中文、放聲音
-export const item = (x, cs, art, more = '', id) => `<div class="it hl">${chipsHtml(cs)}<div class="itb">${art}<p>${esc(x.zh)}${more}</p>${btns(x, id)}</div></div>`;
+export const item = (x, cs, art, more = '', id) => `<div class="it hl">${chipsHtml(cs)}<div class="itb">${art}<p>${esc(x.zh)}${more}</p>${btns(x, id)}</div>${whom(x)}</div>`;
+// 這一句能對誰講（tools/build.py 標的 u）：1 對誰都可以、2 對長輩主管客戶要換一句、3 先不要對他們講、4 只對熟的朋友講。後面三種點開看怎麼換、為什麼
+const WHOM = { 1: '對誰講都可以', 2: '對長輩、主管、客戶要換一句', 3: '對長輩、主管、客戶先不要講', 4: '只對熟的朋友講' };
+export const whom = x => !x.u ? '' : x.u === 1 ? `<p class="whom">${WHOM[1]}</p>` : `<button class="whom" data-whom="${reg(x)}">${WHOM[x.u]}${ico('next')}</button>`;
+function whomSheet(x) {
+  const L = st().lang, b = C().boss[bare(L, x.t)];
+  if (!b) return;
+  sheet(`<h2>${b.t ? '對長輩、主管、客戶，這樣講' : '這一句，先不要對長輩、主管、客戶講'}</h2>
+    <div class="it">${line(L, b.t ? b : x)}${btns(b.t ? b : x)}</div>
+    <p class="note">${esc(b.why)}${/[。！？]$/.test(b.why) ? '' : '。'}</p>
+    <p class="was">${x.u === 4 ? '你學的這句，只對熟的朋友、家人講。跟店員、剛認識的人，也用上面那句。' : b.t ? '你學的這句不用改，對店員、朋友、剛認識的人講剛剛好。' : '對店員、朋友、剛認識的人講沒關係。'}</p>
+    <button class="cta" data-close>知道了</button>`);
+}
 // 上課用的大按鈕：有寫字，看得懂是做什麼的
 export function hearBtns(x) { const r = reg(x); return `<div class="hb"><button data-play="${r}">${ico('play')}再聽一次</button><button data-slow="${r}">${ico('slow')}放慢聽</button></div>`; }
 export const lineOf = (x, o) => line(st().lang, x, o);
@@ -172,6 +190,8 @@ export const hideTip = () => { $('#tip').classList.remove('on'); $$('.w.at').for
 
 document.addEventListener('click', e => {
   if (e.target.closest('#sheet [data-close]')) { closeSheet(); return; }
+  const wb = e.target.closest('[data-whom]');
+  if (wb) { const x = REG.get(wb.dataset.whom); if (x) whomSheet(x); return; }
   const b = e.target.closest('[data-play],[data-slow],[data-star]');
   if (b) {
     if (b.dataset.star) {
@@ -193,7 +213,7 @@ document.addEventListener('click', e => {
   let g = own ? gloss(ln, w, { ...d.common, ...own.word }) : {};
   if (!g.zh) g = gloss(ln, w, d?.dict || {});
   if (!g.zh) return;
-  const tip = $('#tip'), kk = ln === 'en' ? kkOf(g.w) : g.k !== g.w ? g.k : '';
+  const tip = $('#tip'), kk = ln === 'en' ? kkOf(g.w, g.p, g.n) : g.k !== g.w ? g.k : '';
   w.classList.add('at');
   tip.innerHTML = `<b lang="${ln}">${esc(g.w)}${kk ? ` <i>${ln === 'en' ? `[${esc(kk)}]` : esc(kk)}</i>` : ''}</b>${esc(g.zh)}`;
   tip.style.left = tip.style.top = '0px';
@@ -202,10 +222,11 @@ document.addEventListener('click', e => {
   tip.style.left = Math.max(10, Math.min(innerWidth - tw - 10, r.left + r.width / 2 - tw / 2)) + 'px';
   tip.style.top = (r.top - th - 8 > 6 ? r.top - th - 8 : r.bottom + 8) + 'px';
 });
-// 英文的音標（KK）
-export function kkOf(t) {
-  const K = C().kk || {};
-  return t.toLowerCase().replace(/’/g, "'").replace(/[^a-z' -]/g, '').split(' ').filter(Boolean).map(x => K[x] || x.split('-').map(y => K[y] || '').join('-')).join(' ').replace(/^[\s-]+$/, '');
+// 英文的音標（KK）。prev、next：前後的字（live music 跟 I live 念法不同）
+export function kkOf(t, prev, next) {
+  const K = C().kk || {}, W = t.toLowerCase().replace(/’/g, "'").replace(/[^a-z' -]/g, '').split(' ').filter(Boolean);
+  return W.map((x, i) => kkAt(K, x, W[i - 1] || prev, W[i + 1] || next) || x.split('-').map(y => K[y] || '').join('-')).join(' ')
+    .replace(/ɚ([ˋˏ]?)(?=[ɑæəʌɔɛeɪiouʊɝɚ])/g, 'ə$1r').replace(/^[\s-]+$/, '');      // 課本寫 around [əˋraʊnd]，不寫 [ɚˋaʊnd]
 }
 
 // 場合上到哪：on 整個上完、half 上到一半、空的還沒碰。lit：不看字也辦成過，招牌才亮
@@ -221,7 +242,7 @@ export function nextNo(skip = 0) {
   return 0;
 }
 // 從零開始：下一課是哪一課（全部上完是 undefined）
-export const nextZero = () => C().zero.find(l => !my().lv[l.no]?.end);
+export const nextZero = () => C().zero.find(l => !my().lv[l.no]?.end), nextMan = kind => C().man.find(l => kindOf(l.no) === kind && !my().lv[l.no]?.end);
 // 這個場合的招牌。live：跟著對方的聲音亮
 export const board = (l, cls = '') => `<div class="board ${cls}" style="--sc:${l.sg?.c || '#1b1812'};--w:${l.sg?.w || 4}"><b class="${l.sg?.f || ''}" lang="${st().lang}">${esc(l.sign)}</b></div>`;
 

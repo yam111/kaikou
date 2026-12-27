@@ -68,6 +68,8 @@ def walk(a, name, shots=True, miss=(), limit=140, look=None):
           const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent && !e.disabled);
           if (document.querySelector('.yes')) return '等';
           const ok = window.__ok, o = v('.opts [data-a]').find(e => e.innerText.trim() === ok) || v('.pick [data-a]').find(e => e.dataset.a === ok || e.innerText.trim() === ok);
+          const x = window.__bad && (v('.foot [data-a=zh]')[0] || v('.pick.say [data-a]').find(e => e.dataset.a !== ok));      // 怎麼講才禮貌：先看中文、每一句錯的都按過，再按對的
+          if (x && v('.pick.say')[0]) { window.__hit = x; return '選錯的'; }
           if (o) { window.__hit = o; return '選 ' + ok; }
           if (v('.opts [data-a],.pick [data-a]').length) return '選項裡沒有正確答案：' + ok;
           if (v('.bank')[0]) {                                             // 不出聲：照順序點，再按對答案
@@ -99,7 +101,7 @@ if __name__ == '__main__' and sys.argv[1] == 'all':                       # 每�
         lo, _, hi = (part or '0-999').partition('-')
         a = App(lang, ear=FAST + EAR, state={'v': 1, 'lang': lang, 'set': {'zi': True, 'quiet': quiet}, 'seen': {'hi': 1, 'how': 1}})
         a.p.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*{animation-duration:.01s!important;transition:none!important}</style>')")
-        for no in [n for n in a.p.evaluate('kk.C().zero.map(l=>l.no)') if int(lo) <= n <= int(hi)]:
+        for no in [n for n in a.p.evaluate('[...kk.C().zero,...kk.C().man].map(l=>l.no)') if int(lo) <= n <= int(hi)]:
             a.p.evaluate('kk.go("lesson",{no:%d})' % no)
             _, n = walk(a, '', shots=False, limit=260)
             print(lang, no, '不出聲' if quiet else '', '畫面', n, '會講', a.p.locator('.mine .it').count(), '句', a.err[:3], flush=True)
@@ -112,7 +114,7 @@ elif __name__ == '__main__':
     st = {'v': 1, 'lang': lang, 'set': {'quiet': mode == 'quiet', 'hands': mode == 'hands'}, 'seen': {'hi': 1}}      # hands：麥克風自己打開
     if mode == 'old':
         st[lang] = {'lv': {str(n): {'end': 1} for n in range(101, no)}, 'item': {'z:%d:0' % n: {'s': 0, 'due': 9e15, 'n': 0} for n in range(101, no)}, 'mine': []}
-    a = App(lang, ear=EAR + RATE + ('window.__hands=1;' if mode == 'hands' else '') + ('window.__pts=.6;' if mode == 'weak' else ''), state=st)
+    a = App(lang, ear=EAR + RATE + ('window.__bad=1;' if mode == 'wrong' else '') + ('window.__hands=1;' if mode == 'hands' else '') + ('window.__pts=.6;' if mode == 'weak' else ''), state=st)
     if mode == 'twice':                                                    # 記下每一頁停了多久
         a.p.evaluate("(()=>{window.__pg=[];new MutationObserver(m=>{for(const x of m)for(const n of x.addedNodes)if(n.classList?.contains('scr'))window.__pg.push([performance.now()|0,n.querySelector('.foot .cta')?(n.querySelector('.mid')||n).innerText.replace(/\\s+/g,' ').slice(0,30):''])}).observe(document.body,{childList:true,subtree:true})})()")
     a.p.evaluate('kk.go("lesson",{no:%d})' % no)

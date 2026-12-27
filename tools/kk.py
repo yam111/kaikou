@@ -1,4 +1,5 @@
-# 英文單字的 KK 音標（台灣學校教的那套）：從 CMU 發音字典轉。用法：python tools/kk.py [cmudict 檔]
+# 英文單字的 KK 音標（台灣學校教的那套）：從 CMU 發音字典轉。打包（build.py）會自己叫它，查不到的字會列出來。
+# 畫面上的音標、念得準不準都靠這張表：少一個字，那一句就不打分數；標錯念法，他念對了也會被說錯。
 import json, os, re, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = 'C:/tmp/kaikou/cmudict.dict'
@@ -23,6 +24,10 @@ def kk(ph):
                 if n == 0:
                     j = 0
                 mark[j] = {'1': 'ˋ', '2': 'ˏ'}[ph[i][-1]]
+    at = sorted(mark)
+    for x, y in zip(at, at[1:]):                                  # 次重音後面緊接著主重音：課本不標次重音（important [ɪmˋpɔrtənt]）
+        if (mark[x], mark[y]) == ('ˏ', 'ˋ') and sum(p[-1].isdigit() for p in ph[x:y]) == 1:
+            del mark[x]
     out = ''
     for i, p in enumerate(ph):
         out += mark.get(i, '')
@@ -34,45 +39,74 @@ def kk(ph):
     return out
 
 
-def main():
-    sys.stdout.reconfigure(encoding='utf-8')
-    if not os.path.exists(SRC):
-        req = urllib.request.Request(URL, headers={'User-Agent': 'curl/8'})
-        open(SRC, 'wb').write(urllib.request.urlopen(req, timeout=60).read())
-    d = {}
-    for l in open(SRC, encoding='utf-8'):
-        p = l.split('#')[0].split()
-        if p and '(' not in p[0]:
-            d[p[0]] = p[1:]
-    data = json.load(open(os.path.join(ROOT, 'data', 'en.json'), encoding='utf-8'))
+# 字典第一種念法不是課文裡的意思，或不是台灣課本的寫法：自己指定
+FIX = {'a': 'ə', 'the': 'ðə', 'an': 'ən', 'and': 'ænd', 'to': 'tu', 'of': 'əv', 'for': 'fɔr', 'excuse': 'ɪkˋskjuz', 'use': 'juz', 'live': 'lɪv', 'read': 'rid', 'close': 'kloz', 'coffee': 'ˋkɔfi',
+       'wifi': 'ˋwaɪˏfaɪ', 'fi': 'faɪ', 'wi': 'waɪ', 'pop': 'pɑp', 'k': 'ke', 'unsweetened': 'ʌnˋswitn̩d', 'minibar': 'ˋmɪnɪˏbɑr', 'lowercase': 'ˋloɚˏkes', 'ramen': 'ˋrɑmən', 'aids': 'edz',
+       'id': 'ˋaɪˋdi', 'perfect': 'ˋpɝfɪkt', 'refund': 'ˋriˏfʌnd', 'refunds': 'ˋriˏfʌndz', 'refills': 'ˋrifɪlz', 'separate': 'ˋsɛprət', 'used': 'just', 'discount': 'ˋdɪskaʊnt', 'discounts': 'ˋdɪskaʊnts', 'insert': 'ɪnˋsɝt',
+       'sunscreen': 'ˋsʌnˏskrin', 'umbrella': 'ʌmˋbrɛlə', 'upset': 'ʌpˋsɛt', 'sometimes': 'ˋsʌmˏtaɪmz', 'enjoy': 'ɪnˋdʒɔɪ', 'enjoying': 'ɪnˋdʒɔɪɪŋ', 'exit': 'ˋɛksɪt', 'february': 'ˋfɛbruˏɛri', 'thirty': 'ˋθɝti', 'usually': 'ˋjuʒuəli', 'actually': 'ˋæktʃuəli',
+       'bought': 'bɔt', 'dog': 'dɔg', 'dogs': 'dɔgz', 'boss': 'bɔs', 'cost': 'kɔst', 'costs': 'kɔsts', 'cough': 'kɔf', 'august': 'ˋɔgəst', 'awesome': 'ˋɔsəm', 'awful': 'ˋɔfəl', 'boston': 'ˋbɔstən',
+       'soft': 'sɔft', 'raw': 'rɔ', 'curry': 'ˋkɝi', 'chi': 'tʃi', 'whew': 'hju', 'korean': 'kəˋriən', 'engineer': 'ˏɛndʒəˋnɪr', 'undercooked': 'ˏʌndɚˋkʊkt', 'coworker': 'ˋkoˏwɝkɚ', 'coworkers': 'ˋkoˏwɝkɚz', 'cookout': 'ˋkʊkˏaʊt', "aren't": 'ɑrnt', "weren't": 'wɝnt',
+       'atm': 'ˋeˋtiˋɛm', 'lowkey': 'ˋloˏki', 'shallows': 'ˋʃæloz', 'surfs': 'sɝfs', 'weeknight': 'ˋwikˏnaɪt', 'update': 'ˋʌpˏdet', 'blanket': 'ˋblæŋkɪt', "we're": 'wɪr', 'mooncake': 'ˋmunˏkek', 'mooncakes': 'ˋmunˏkeks', 'mahjong': 'ˋmɑˋdʒɔŋ', 'hoodie': 'ˋhʊdi', 'clothespins': 'ˋklozˏpɪnz', 'clothespin': 'ˋklozˏpɪn', 'mapo': 'ˋmɑpo', 'changi': 'ˋtʃɑŋi', 'gst': 'ˋdʒiˋɛsˋti'}
+FIX.update({d + s: v + z for d, v in {'monday': 'ˋmʌnˏde', 'tuesday': 'ˋtuzˏde', 'wednesday': 'ˋwɛnzˏde', 'thursday': 'ˋθɝzˏde', 'friday': 'ˋfraɪˏde', 'saturday': 'ˋsætɚˏde', 'sunday': 'ˋsʌnˏde'}.items() for s, z in (('', ''), ('s', 'z'))})
+# 同一個字換個地方念法就不同。「live music」＝後面接 music 的 live；「so+close」＝前面是 so 的 close
+NEXT = {'live music': 'laɪv', 'live shows': 'laɪv', 'live show': 'laɪv', 'better+live': 'laɪv', 'close to': 'klos', 'so+close': 'klos', 'stay+close': 'klos', "you're+close": 'klos', 'guys+close': 'klos', 'too+close': 'klos', 'very+close': 'klos'}
+W = r"(?<![0-9a-z'])[a-z]+(?:'[a-z]+)*"                                     # 22nd 的 nd 不是一個字
+_d = {}
+
+
+def cmu():
+    if not _d:
+        if not os.path.exists(SRC):
+            req = urllib.request.Request(URL, headers={'User-Agent': 'curl/8'})
+            open(SRC, 'wb').write(urllib.request.urlopen(req, timeout=60).read())
+        for l in open(SRC, encoding='utf-8'):
+            p = l.split('#')[0].split()
+            if p and '(' not in p[0]:
+                _d[p[0]] = p[1:]
+    return _d
+
+
+def words(data):
+    """這一包課文裡用到的字（故意寫錯給他看的不算）"""
     ws = set()
 
     def walk(x):
         if isinstance(x, dict):
             for k, v in x.items():
                 if k == 't' and isinstance(v, str):
-                    ws.update(re.findall(r"[a-z]+(?:'[a-z]+)*", re.sub(r'[<>]', '', v).lower().replace('’', "'")))
-                else:
+                    ws.update(re.findall(W, re.sub(r'[<>]', '', v).lower().replace('’', "'")))
+                elif k != 'bad':
                     walk(v)
         elif isinstance(x, list):
             for y in x:
                 walk(y)
     walk(data)
-    for k in list(data['common']) + [w for l in data['levels'] for w in l['word']]:
-        ws.update(re.findall(r"[a-z]+(?:'[a-z]+)*", k.lower()))
-    fix = {'a': 'ə', 'the': 'ðə', 'an': 'ən', 'and': 'ænd', 'to': 'tu', 'of': 'əv', 'for': 'fɔr', 'excuse': 'ɪkˋskjuz', 'use': 'juz', 'live': 'lɪv', 'read': 'rid', 'close': 'kloz', 'coffee': 'ˋkɔfi',
-           'wifi': 'ˋwaɪˏfaɪ', 'fi': 'faɪ', 'wi': 'waɪ', 'pop': 'pɑp', 'k': 'ke', 'unsweetened': 'ʌnˋswitn̩d', 'minibar': 'ˋmɪnɪˏbɑr', 'lowercase': 'ˋloɚˏkes', 'ramen': 'ˋrɑmən', 'aids': 'edz'}
-    out = {w: fix.get(w) or kk(d[w]) for w in sorted(ws) if w in d or w in fix}
-    for w in ws:                                                  # shirt's：原字加 s 的音
-        if w not in out and w.endswith("'s") and w[:-2] in d:
-            e = d[w[:-2]][-1]
-            out[w] = kk(d[w[:-2]] + (['IH0', 'Z'] if e in ('S', 'Z', 'SH', 'ZH', 'CH', 'JH') else ['S'] if e in ('P', 'T', 'K', 'F', 'TH') else ['Z']))
-    out = dict(sorted(out.items()))
-    miss = [w for w in sorted(ws) if w not in out]
-    json.dump(out, open(os.path.join(ROOT, 'tools', 'kk.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    print('音標 %d 個字；字典沒有 %d 個：%s' % (len(out), len(miss), ' '.join(miss)))
-    print({w: out[w] for w in ('water', 'receipt', 'coffee', 'excuse', 'please', 'repeat', 'understand', 'comfortable') if w in out})
+    for k in list(data.get('common') or []) + [w for l in data['levels'] for w in l['word']]:
+        ws.update(re.findall(W, k.lower()))
+    return ws
 
 
-if __name__ == '__main__':
-    main()
+def one(w):
+    d = cmu()
+    if w in FIX:
+        return FIX[w]
+    if w in d:
+        k = kk(d[w])
+        return 'ʌ' + k[1:] if re.match(r'un(?!til|i)', w) and k[0] == 'ə' else k      # unfortunately [ʌn…]
+    for s, tail in (("'s", None), ("'ll", ['AH0', 'L']), ("'d", ['D']), ("'re", ['ER0']), ("'ve", ['AH0', 'V'])):      # shirt's：原字加 s 的音
+        b = w[:-len(s)]
+        if w.endswith(s) and (b in d or b in FIX):
+            if b in FIX or b not in d:
+                return FIX[b] + 'z' if s == "'s" else None
+            e = d[b][-1]
+            return kk(d[b] + (tail or (['IH0', 'Z'] if e in ('S', 'Z', 'SH', 'ZH', 'CH', 'JH') else ['S'] if e in ('P', 'T', 'K', 'F', 'TH') else ['Z'])))
+    return None
+
+
+def table(data, have=()):
+    """→ ({字: 音標}, 查不到的字)。have：另一包已經有的不用再放"""
+    ws = sorted(words(data) - set(have))
+    out = {w: one(w) for w in ws}
+    txt = json.dumps(data, ensure_ascii=False).lower().replace('<', '').replace('>', '').replace('’', "'")
+    out.update({k: v for k, v in NEXT.items() if k not in have and re.search(r'\b%s\b' % k.replace('+', ' '), txt)})
+    return {k: v for k, v in out.items() if v}, [w for w in ws if not out[w]]

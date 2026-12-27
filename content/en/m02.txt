@@ -1,0 +1,28 @@
+@no 2
+@title 不要說「我要」
+@pic coffee
+@can 可以給我一杯咖啡嗎？麻煩你。
+@win 成功！咖啡來了，店員還對你笑
+@who 店員
+@voice us-f
+
+V 你在咖啡店，想點一杯咖啡。 | I want a coffee. | 「我要一杯咖啡。」聽得懂，可是有點直、有點硬 | Can I get a coffee, please? | 可以給我一杯咖啡嗎？麻煩你。
+T 想要東西，改成用問的 | 中文說「我要」很正常，英文的 I want 聽起來比較硬。點東西、要東西，用 Can I get 開頭，最後加 please。
+B Can I get | 可以給我 | 
+B a coffee | 一杯咖啡 | 
+B please | 麻煩你 | 
+J Can I get a coffee, please? | 可以給我一杯咖啡嗎？麻煩你。
+B I'd like | 我想要（客氣） | I want 的客氣版。飯店、餐廳、機場都用這句。
+B a window seat | 靠窗的位子 | 
+J I'd like a window seat, please. | 我想要靠窗的位子，麻煩你。
+P 餐廳，你想要一杯水。 | Can I get some water, please? | 可以給我一杯水嗎？麻煩你。 | Water. | 「水。」像在使喚人 | Give me water. | 「給我水。」這是命令
+P 機場櫃台問你想坐哪裡。 | I'd like a window seat, please. | 我想要靠窗的位子，麻煩你。 | Give me a window seat. | 「給我靠窗的位子。」這是命令
++ yes thank you
+D 你在咖啡店，排到櫃台前面了。
+> Hi! What can I get for you? | 嗨！要點什麼？
+< Can I get a coffee, please? | 點一杯咖啡 | 可以給我一杯咖啡嗎？麻煩你。
+> Sure. Do you want milk? | 好的，要加牛奶嗎？
+< Yes, please. | 要 | 好，麻煩你。
+> Here you go. | 來，給你。
+< Thank you. | 道謝 | 謝謝。
+W some water=一點水; yes=好、對; thank you=謝謝; hi=嗨; what can i get for you=要點什麼; do you want=你要…嗎; milk=牛奶; here you go=來，給你; sure=好的

@@ -39,9 +39,12 @@ export function gloss(lang, el, dict) {
   if (lang === 'ja') return { w: w.replace(RUBY, '$1'), k: w.replace(RUBY, '$2'), zh: dict[w] ?? dict[w.replace(/[-’']/g, '')] };
   const sibs = [...el.parentElement.querySelectorAll('.w')], at = sibs.indexOf(el), norm = s => clean(s).toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '').replace(/\.$/, '').replace(/s'$/, 's');
   const ws = sibs.map(s => norm(s.dataset.w));
-  for (let n = 5; n > 1; n--) for (let i = Math.max(0, at - n + 1); i <= at && i + n <= ws.length; i++) { const k = ws.slice(i, i + n).join(' '); if (dict[k]) return { w: k, zh: dict[k] }; }
-  return { w: ws[at], zh: dict[ws[at]] };
+  for (let n = 5; n > 1; n--) for (let i = Math.max(0, at - n + 1); i <= at && i + n <= ws.length; i++) { const k = ws.slice(i, i + n).join(' '); if (dict[k]) return { w: k, zh: dict[k], p: ws[i - 1], n: ws[i + n] }; }
+  return { w: ws[at], zh: dict[ws[at]], p: ws[at - 1], n: ws[at + 1] };
 }
+
+// 英文一個字的音標。同一個字換個地方念法不同的，表裡另外有一格：'live music'＝後面接 music 的 live、'so+close'＝前面是 so 的 close
+export const kkAt = (K, w, prev, next) => K[`${w} ${next}`] || K[`${prev}+${w}`] || K[w];
 
 // ---- 拆成一塊一塊：每塊有外語、念法、中文 ----
 // 小字（は、を、a、the）併到旁邊那塊，不另外佔一格。own：上課教過的字典，dict：其他字的中文

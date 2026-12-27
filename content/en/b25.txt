@@ -108,7 +108,7 @@ N You might have to change rooms. If so, could you be out by ten? | 您可能要
 E Can you move by ten? | 十點以前可以搬嗎？
 W ok 可以，十點沒問題
 W noon 問她能不能待到中午
-A noon | Can I stay till noon? | 我可以待到中午嗎？ | noon/twelve/stay
+A noon | Sorry, could I stay till noon instead? | 不好意思，我可以待到中午再搬嗎？ | noon/twelve/stay
 A ok | Ten is fine. | 十點可以。 | ten/fine/okay/^yes/^yeah/^sure
 R noon | Eleven's the latest, I'm afraid. We need time to clean. | 不好意思，最晚十一點，我們要時間打掃。
 R ok | Thank you. That's a big help. | 謝謝您，真是幫了大忙。
@@ -133,3 +133,4 @@ weren't=（weren't you?＝對吧？）; sea=海; booked=被訂走了; shall=（S
 little=（a little＝一點）; saturdays=星期六
 news=（good news＝好消息）
 moved=（got moved＝被改了時間）; easier=比較方便
+instead=改成（那樣）

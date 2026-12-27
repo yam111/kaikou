@@ -15,13 +15,13 @@ S Does this come in <another color>? | 這個有別的顏色嗎？ | 樣子很�
 S Does this come in <a longer length>? | 這個有長一點的嗎？ | 試了一條裙子，膝蓋整個露出來，有點不習慣。 | ~T60784
 S Does this come in <kids' sizes>? | 這個有小孩的尺寸嗎？ | 想買一樣的，跟六歲的女兒一起穿。 | ~T60784
 S Does this come in <a bigger size>? | 這個有大一點的尺寸嗎？ | 試穿了一件襯衫，扣子怎麼樣都扣不起來。 | ~T60784
-= Could you check 〇〇? | 請店員幫你查一下 | could you check
+= Could you check 〇〇? | 請店員幫你查一下 | could you check/mind checking
 S Could you check <in the back>? | 可以幫我去後面看一下嗎？ | 架上沒有，可是也許還有貨沒拿出來。 | ~T4264714
 S Could you check <online>? | 可以幫我查一下網路上有沒有嗎？ | 店裡真的賣完了，用寄的你也可以。 | ~T4264714
 S Could you check <your other stores>? | 可以幫我查一下別的分店嗎？ | 這裡賣完了，你明天還會去市區的另一頭。 | ~T4264714
 S Could you check <the price>? | 可以幫我查一下價錢嗎？ | 這件衣服翻來翻去，就是找不到吊牌。 | ~T41119
 S Could you check <if you have any left>? | 可以幫我查一下還有沒有剩嗎？ | 架上空空的，可是你昨天來的時候還看得到。 | ~T6231937
-S Could you check <one more time>? | 可以再幫我查一次嗎？ | 店員說沒有了，可是網站上寫還有一件。 | ~T4013744
+S Sorry, <the website says there's one left>. Would you mind checking <again>? | 不好意思，網站上寫還有一件，可以麻煩你再查一次嗎？ | 店員說沒有了，可是網站上寫還有一件。 | ~T4013744
 = I'm looking for something 〇〇. | 說你想要什麼樣的，請店員再找 | looking for something
 S I'm looking for something <lighter>. | 我想找輕一點的。 | 店員拿來的外套，重得像一袋米。 | ~T2064199
 S I'm looking for something <thinner>. | 我想找薄一點的。 | 台灣冬天不太冷，這件穿回去會流汗。 | ~T2064199
@@ -43,9 +43,9 @@ O 你在服飾店看上一件外套，可是架上沒有你要的。跟店員說
 N Hey there. What are you looking for today? | 你好，今天想找什麼？ | -
 P I like this jacket, but do you have it in black? | 我喜歡這件外套，不過有黑色的嗎？ | 這件外套想要黑色的 | black | ~T9444659
 ? What color are you looking for? | 你想要什麼顏色？
-P I need a medium. | 我要 M 號。 | 尺寸是 M 號 | medium | ~T2267150
+P Could I get a medium, please? | 可以麻煩你拿一件 M 號的給我嗎？ | 尺寸是 M 號 | medium | ~T2267150
 ? What size do you need? | 你要幾號？
-P I want something light. It's going in my suitcase. | 我想要輕的，要放進行李箱。 | 要放行李箱，想要輕的 | light/suitcase | -
+P I'm looking for something light. It's going in my suitcase. | 我想找輕的，要放進行李箱。 | 要放行李箱，想要輕的 | light/suitcase | -
 ? Is there anything else you're looking for in a jacket? | 外套還有什麼要求嗎？
 P I'm flying back to Taiwan the day after tomorrow. | 我後天要飛回台灣。 | 後天要回台灣 | tomorrow/flying/taiwan | ~T2544801
 ? When do you need it by? | 你什麼時候要？
@@ -132,6 +132,7 @@ Z Just let me know if you need anything else! | 還需要什麼再跟我說喔�
 ! I'm looking for something lighter. | lighter 可以是「比較輕」，也可以是「顏色比較淺」。怕店員誤會，拿著衣服掂一下重量，或是說 lightweight，那就只有「輕」的意思。
 
 [字]
+mind=介意; checking=查
 Taiwan=台灣
 black=黑色; medium=M 號、中號; another=另一個、別的; color=顏色; longer=長一點的; kids=小孩; check=查一下; online=網路上; other=別的; stores=分店; price=價錢; size=尺寸、幾號; looking=在找; thinner=薄一點的; bit=一點點; cheaper=便宜一點的; less=沒那麼; bright=亮、鮮豔; work=上班; let=讓; stock=庫存; last=最後的; getting=進（貨）; more=更多; friday=星期五; try=試; ship=寄; hotel=飯店; today=今天; else=別的; jacket=外套; got=（got it＝懂了）; light=輕的; going=要放進; suitcase=行李箱; flying=搭飛機; day=天; tomorrow=明天; popular=很受歡迎; depends=要看; though=不過; start=開始; love=很喜歡; super=超級; hurry=趕; soon=很快; home=家; only=只; left=剩下的、左邊; downtown=市中心; store=店; sale=特價; course=（of course＝當然）; time=時間; navy=深藍色; goes=搭配; fitting=試穿; room=（fitting room＝試衣間）; night=晚上; free=免費; orders=訂單; fifty=五十; dollars=美元; shipping=運費; 
 length=長度; sizes=尺寸; lighter=輕一點的; warmer=暖一點的; wear=穿; jacket's=外套; website=網站; rack's=架子在; shipped=寄送; in black=黑色的; a medium=M 號; another color=別的顏色; a longer length=長一點的; kids' sizes=小孩的尺寸; in the back=在後面; your other stores=你們別的分店; one more time=再一次; a bit cheaper=便宜一點; wear to work=上班穿; let me check=我查一下; out of stock=沒貨了; the last one=最後一件; getting more=會再進貨; try it on=試穿; ship it=用寄的; going in my suitcase=要放進我的行李箱; flying back=飛回去; the day after tomorrow=後天; got it=懂了; looking for=在找; it depends on=要看…; start with=從…開始; super light=超輕; need it by=（什麼時候）之前要; we're out=我們沒貨了; think about it=考慮一下; sale rack's=特價區在; right over there=就在那邊; of course=當然; take your time=慢慢來; on your left=在你左手邊; get it=懂; goes with everything=什麼都好搭; would that work=這樣可以嗎; in time=來得及; be there=送到那裡; fitting room=試衣間; flying home=飛回家; what size=幾號
@@ -139,3 +140,4 @@ little=一點; usually=通常; away=離開; mannequin=假人（模特兒）; hop
 casual=休閒的; a little more casual=休閒一點的; right away=馬上; hoping for=希望是; get there=送到那裡; or more=以上; back in taiwan=在台灣的時候
 bigger=大一點的; a bigger size=大一點的尺寸; any left=還有剩; spend=花（錢）
 let me know=跟我說一聲; anything else=別的東西
+says=寫著

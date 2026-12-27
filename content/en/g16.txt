@@ -1,0 +1,35 @@
+@no 16
+@title 時間前面：at、on、in
+@term 時間介系詞
+@pic puzzle-piece
+@can 你星期六有空嗎？我早上要上班。
+@win 成功！週末約好了
+@who 艾瑪
+@voice us-f2
+@src 英國文化協會 LearnEnglish：Prepositions of time: 'at', 'in', 'on' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on
+
+S 時間前面放的字，為什麼不一樣？ | 看是哪一種時間。幾點用 at，星期幾用 on，早上用 in。 | It opens <at> ten.=十點開。; It closes at five, but it's open until nine <on> Fridays.=五點關，不過星期五開到九點。; It opens at nine <in> the morning.=早上九點開門。
+T 看是哪一種時間 | 幾點用 at：at seven。星期幾、幾月幾號用 on：on Monday、on May third。月份、年份用 in：in May、in 2026。早上、下午、晚上用 in，夜裡是 at night。講到「星期六早上」，有星期幾，用 on。
+C 前面放哪一個 | 先聽一遍，整組記起來。 | 前面放哪一個？ | seven > at seven = 七點 ~ on seven ~ in seven; Monday > on Monday = 星期一 ~ in Monday ~ at Monday; May > in May = 五月 ~ on May ~ at May; the afternoon > in the afternoon = 下午 ~ on the afternoon ~ at the afternoon; night > at night = 夜裡 ~ in night ~ on night
+B Are you free | 你有空嗎 |
+B on Saturday | 星期六 |
+J Are you free on Saturday? | 你星期六有空嗎？
+B I work | 我上班 |
+B in the morning | 早上 |
+X I work in the morning. | 我早上要上班。
+B Let's meet | 我們碰面吧 |
+B at two | 兩點 |
+X Let's meet at two. | 我們兩點碰面吧。
+T 這些前面什麼都不放 | tomorrow（明天）、yesterday（昨天）、last night（昨晚）、next week（下禮拜）、this weekend（這週末）。
+V 要跟朋友說明天見。 | See you on tomorrow. | 「在明天見。」tomorrow 前面什麼都不放 | See you tomorrow. | 明天見。
+P 有人問你生日是哪一天。五月三號。 | It's on May third. | 五月三號。有講到哪一天，用 on | It's in May third. | 「五月三號。」只講五月用 in，有講到幾號，要用 on
+P 你想問餐廳星期一有沒有開。 | Are you open on Monday? | 你們星期一有開嗎？ | Are you open in Monday? | 「你們星期一有開嗎？」星期幾用 on，不用 in | Are you open at Monday? | 「你們星期一有開嗎？」at 是講幾點用的，星期幾用 on
+D 艾瑪打電話來約你。
+> Hi! Let's get lunch this weekend! | 嗨！這週末一起吃午餐吧！
+< Sounds good! Are you free on Saturday? | 說好，問她星期六有沒有空 | 好啊！你星期六有空嗎？
+> Yes! How about eleven? | 有！十一點怎麼樣？
+< Sorry, I work in the morning. | 你早上要上班 | 不好意思，我早上要上班。
+> No problem. You pick a time! | 沒關係，你選時間！
+< Let's meet at two. | 約兩點 | 我們兩點碰面吧。
+> Perfect. See you on Saturday! | 太好了。星期六見！
+W seven=七點; monday=星期一; may=五月; the afternoon=下午; night=夜裡; opens=開門; closes=關門; at ten=十點; at five=五點; at nine=九點; but=不過; it's open=它開著; until nine=到九點; fridays=每個星期五; the morning=早上; on=在（星期幾、幾號）; in=在（早上、月份）; at=在（幾點）; tomorrow=明天; may third=五月三號; are you open=你們有開嗎; get lunch=吃午餐; let's=我們…吧; this weekend=這週末; how about eleven=十一點怎麼樣; no problem=沒關係; you pick a time=你選時間; perfect=太好了; see you=…見; it's=它是; it=它

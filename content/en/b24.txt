@@ -25,7 +25,7 @@ S Could you <talk to them>? | 可以幫我跟他們說一聲嗎？ | 隔壁很�
 = I already tried 〇〇. | 說你試過了，還是不行 | tried
 S I already tried <new batteries>. | 我已經換過電池了。 | 遙控器沒反應，櫃台問你電力夠不夠。 | -
 S I already tried <turning it off and on>. | 我已經關掉重開過了。 | 櫃台請你重新啟動機器，你早就做過了。 | ~T9167821
-S I already tried <that>. | 那個我試過了。 | 櫃台建議一個方法，你剛剛才做過，沒用。 | ~T2247430
+S Thanks. I already tried <that>, but it didn't seem to work. | 謝謝，那個我已經試過了，不過好像沒用。 | 櫃台建議一個方法，你剛剛才做過，沒用。 | ~T2247430
 S I already tried <opening the window>. | 我已經開過窗戶了。 | 想讓味道散掉，等了一小時還是很臭。 | ~T9167821
 S I already tried <the other outlet>. | 我已經試過另一個插座了。 | 手機充不進去，換個地方插也一樣。 | -
 S I already tried <a few times>. | 我已經試過好幾次了。 | 房卡刷了又刷，門就是打不開。 | -
@@ -116,3 +116,4 @@ Z Thanks for letting us know. Have a good night. | 謝謝您告訴我們，祝�
 front desk=櫃台
 tv=電視; turn=轉; window=窗戶; close=關上; hot=熱; water=水; room=房間; noisy=吵; next=下一個; door=門; send=派、請; look=看; change=換; rooms=房間; bring=拿來; new=新的; another=另外一個、再一個; blanket=毯子; talk=講話、聊; already=已經; tried=試過; batteries=電池; other=別的; outlet=插座; few=幾個; help=幫忙; tonight=今晚; move=換、搬; going=去; start=開始; let=讓; ac=冷氣; getting=變得; cold=冷; since=從…開始; last=上一個; night=晚上; problem=問題; today=今天; yesterday=昨天; sleep=睡覺; yet=還（沒）; probably=大概; find=找; first=先; minutes=分鐘; busy=忙; maybe=可能; half=一半; hour=小時; pretty=滿、相當; late=晚; tomorrow=明天; morning=早安; fan=電風扇; while=在…的時候; wait=等; call=叫; mind=想法; open=打開; floor=樓; got=拿到; letting=讓
 toilet=馬桶; flush=沖水; won't=就是不（動）; turn on=打開（電器）; hot water=熱水; smells like=有…的味道; smoke=菸; next door=隔壁; send someone up=請人上來; send someone=請人去; take a look=看一下; change rooms=換房間; bring me=拿給我; bring one=拿一個; a new one=新的一個; talk to=跟…講; turning it off and on=關掉再打開; opening=打開; a few times=好幾次; right up=馬上上去; so sorry=很抱歉; fully booked=客滿; move you to=把你換到; getting cold=變冷; like this=這樣; like that=那樣; last night=昨天晚上; going on=怎麼了、發生; changing=換; remote=遙控器; if possible=可以的話; let me see=我看看; let me=讓我; the unit=那台機器; prefer=比較想要; busy night=很忙的晚上; half an hour=半小時; pretty late=滿晚的; tomorrow morning=明天早上; while you wait=你等的時候; just call=打電話來就好; change your mind=改變主意; open the window=開窗戶; what room=哪一間房; oh=零（房號裡的 0）; seven=七; five=五; number=號碼; got it=知道了; letting us know=告訴我們; hot out=外面很熱; anything=任何方法; how long=多久; no problem=沒問題
+seem=好像; work=有用（didn't work＝沒用）

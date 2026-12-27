@@ -3,6 +3,9 @@
 #   python tools/check.py show [ja|en] [關…]     列出有人說 bad 的，和學習者的句子有三個以上說 note 的
 #   python tools/check.py run|show more          關卡以外的：身邊的東西、聽數字、對方沒聽懂時的反應
 #   python tools/check.py run|show zero [ja|en] [課…]   「從零開始」的課（外語、中文、說明都看）
+#   python tools/check.py run|show man [ja|en] [課…]    「怎麼講才禮貌」的課
+#   python tools/check.py run|show gram [ja|en] [課…]   文法課（規則、變化、故意放的錯句都看）
+#   python tools/check.py run|show boss [ja|en]       對主管、客戶換一句（content/<語言>/_boss.txt）
 #   python tools/check.py run new                 只問剛改過的句子，不分關卡一次問完（改很多關、每關只改一兩句的時候用，省很多次）
 #   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
 import concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, threading, time
@@ -73,6 +76,43 @@ ZERO = {
 3. 對方講的話，現場的人真的會不會這樣講。
 4. 中文意思對不對（台灣用語，意思一樣就好）。
 5. 說明的內容有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講了錯的、會讓人學錯，才算 bad。
+''',
+}
+MAN = '''
+這幾課專門教「怎麼講才不會得罪人」。學習者最怕的是：講出去對方覺得被冒犯，自己卻不知道；也怕教材亂嚇人，把其實沒問題的話說成失禮。
+- 標「不要這樣講的例子」的，是故意放的壞例子，不要因為它失禮就給 bad。要檢查的是：這句話外語寫得對不對；在這個情境，對方聽了是不是真的會有「」後面寫的那種感覺。寫得太誇張、其實大家都這樣講、或理由講錯了，才算 bad。
+- 標「這樣講」的，是要學的那一句：在這個情境對這個人講，自不自然、會不會失禮。
+- 說明裡講到「誰會覺得怎樣」「哪一國的人怎樣」，跟你知道的不一樣，就算 bad。
+'''
+GRAM = '''
+這幾課是文法課。學習者已經上完 20 課最基礎的會話，每一課先把學過的句子排在一起、讓他自己看出一條規則，再練。他最怕的是規則記錯，之後一直錯下去。
+- 標「看出來」的：【】是框起來要他看的地方。問句、答案講的規則對不對，這幾句是不是真的看得出來。
+- 標「變一變」的：每一個從左邊變成右邊，對不對、讀音對不對。標「錯的」的是考試時故意放的錯誤選項，要真的是錯的；其實也對、也有人這樣寫，就算 bad。
+- 標「故意放的錯句」的：這句外語本來就是錯的，課本拿它當反例，會跟學習者說「不要這樣講」。所以外語寫錯了是對的，給 ok。只有這三種情況才給 bad：這句其實沒有錯，母語者在這個情境平常也這樣講；「」裡寫的意思不對；「」後面寫的理由不對。
+- 標「說明」的：規則故意講得很簡單，例外沒有全部講沒關係。講成「一定、都、不能」可是其實常常不是這樣，會讓人學錯，才算 bad。說明裡用羅馬拼音寫的是日文念法，也看有沒有寫錯。
+'''
+KIND = {100: 'zero', 400: 'man', 500: 'gram'}
+GROUPS = {'more', 'boss', *KIND.values()}
+BOSS = {
+    'ja': '''你是嚴格的日文母語老師，在日本的公司上過班，知道對主管、客戶真的怎麼講。
+下面是「對主管、客戶、年紀大很多的長輩，換成這一句」的教材。學習者是台灣人，程度很初級，會照著講給日本的主管、客戶聽。他最怕的是講出去失禮，自己卻不知道。
+每一條最前面是要講的那句（方括號裡是讀音）＝中文，後面是說明，最後括號裡是原本對店員、朋友講的那句。
+逐條檢查：
+1. 文法、用字、讀音有沒有錯；敬語有沒有用反（把尊敬對方的講法用在自己身上，或反過來）、客氣到奇怪。
+2. 對主管、客戶真的會不會這樣講，聽了會不會覺得失禮。只要得體、自然就是 ok，不用要求更客氣。
+3. 中文意思對不對（台灣用語，意思一樣就好）。
+4. 說明有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講錯、會讓人學錯，才算 bad。
+開頭寫【先不要對他們講】的，意思是：這件事由學習者主動對主管、客戶講，換什麼講法都不太合適。只要檢查理由對不對、有沒有誇張。
+''',
+    'en': '''你是嚴格的英文母語老師，在美國和英國的公司上過班，知道對主管、客戶真的怎麼講。
+下面是「對主管、客戶、年紀大很多的長輩，換成這一句」的教材。學習者是台灣人，程度很初級，會照著講給英美的主管、客戶聽。他最怕的是講出去失禮，自己卻不知道。
+每一條最前面是要講的那句＝中文，後面是說明，最後括號裡是原本對店員、朋友講的那句。
+逐條檢查：
+1. 文法、用字有沒有錯。
+2. 對主管、客戶真的會不會這樣講，聽了會不會覺得失禮，會不會客氣到奇怪。只要得體、自然就是 ok，不用要求更客氣。
+3. 中文意思對不對（台灣用語，意思一樣就好）。
+4. 說明有沒有講錯。說明故意講得很簡單，沒有講全沒關係；講錯、會讓人學錯，才算 bad。
+開頭寫【先不要對他們講】的，意思是：這件事由學習者主動對主管、客戶講，換什麼講法都不太合適。只要檢查理由對不對、有沒有誇張。
 ''',
 }
 TAIL = '''
@@ -216,11 +256,11 @@ def more():
 
 
 def zero_rows(args=()):
-    """從零開始的課，五課一批：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
+    """從零開始的課、怎麼講才禮貌的課、文法課，五課一批：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])。args 有 zero、man、gram 就只給那一種"""
     import zero as Z
     nos = [int(a) for a in args if a.isdigit()]
-    for lang in [a for a in args if a in ('ja', 'en')] or ['ja', 'en']:
-        ds, f, note = [d for d in Z.load(lang) if not nos or int(d['no']) in nos], lambda t: show_t(lang, t), lambda x: '　說明：' + x['note'] if x.get('note') else ''
+    for lang, base in [(l, b) for l in [a for a in args if a in ('ja', 'en')] or ['ja', 'en'] for b, w in KIND.items() if w in args or not set(KIND.values()) & set(args)]:
+        ds, f, note = [d for d in Z.load(lang) if d['base'] == base and (not nos or int(d['no']) in nos)], lambda t: show_t(lang, t), lambda x: '　說明：' + x['note'] if x.get('note') else ''
         for at in range(0, len(ds), 5):
             ls, seen, part = [], set(), ds[at:at + 5]
             for d in part:
@@ -239,6 +279,15 @@ def zero_rows(args=()):
                         add('說明', '%s：%s%s' % (s['title'], s['text'], '　例：%s ＝ %s' % (f(s['t']), s['zh']) if s['t'] else ''))
                     elif k == 'grid':
                         add('一組', '%s：%s　%s' % (s['title'], s['text'], '；'.join('%s＝%s' % (f(x['t']), x['zh']) for x in s['items'])))
+                    elif k == 'spot':
+                        lit = lambda t: re.sub(r'\s' if lang == 'ja' else '$^', '', t.replace('<', '【').replace('>', '】'))
+                        add('看出來', '%s　答案：%s　句子：%s' % (s['title'], s['text'], '；'.join('%s＝%s' % (lit(x['hi']), x['zh']) for x in s['items'])))
+                    elif k == 'change':
+                        add('變一變', '%s：%s　考的時候問「%s」　%s' % (s['title'], s['text'], s['ask'], '；'.join('%s → %s＝%s（錯的：%s）' % (f(x['was']['t']), f(x['t']), x['zh'], '、'.join(f(y['t']) for y in x['bad'])) for x in s['items'])))
+                    elif k in ('versus', 'pick'):
+                        for x in s['bad']:
+                            add('故意放的錯句' if base == 500 else '不要這樣講的例子', '%s　「%s」%s　情境：%s' % (f(x['t']), x['zh'], x['why'], s['cue']))
+                        add('這樣講', '%s ＝ %s%s　情境：%s' % (f(s['t']), s['zh'], s.get('note', ''), s['cue']))
                     elif k in ('listen', 'quiz'):
                         add('對方講', '%s ＝ %s%s' % (f(s['t']), s['zh'], note(s)))
                     elif k == 'kana':
@@ -253,7 +302,19 @@ def zero_rows(args=()):
                             zh = x['zh'] or next((y['zh'] for y in d['steps'] if y.get('t') and Z.key(lang, y['t']) == Z.key(lang, x['t']) and y.get('zh')), '')
                             add('對話%s，前面是「%s」，%s' % ('「%s」（%s 對方是%s）' % (s['title'], s['open'], s['who']) if s.get('title') else '', prev, '對方講' if x['who'] == 'npc' else '學習者講'), '%s%s' % (f(x['t']), ' ＝ ' + zh if zh else ''))
                             prev = re.sub(r'\[[^\]]+\]', '', f(x['t']))
-            yield 'zero-%s-%02d' % (lang, int(part[0]['no'])), lang, '%s\n這幾課是：\n%s\n' % (ZERO[lang], '\n'.join('第 %s 課：%s。對方是%s。上完要會講「%s」' % (d['no'], d['title'], d['who'], d['can']) for d in part)), ls
+            yield '%s-%s-%02d' % (KIND[base], lang, int(part[0]['no'])), lang, '%s\n這幾課是：\n%s\n' % (ZERO[lang] + {400: MAN, 500: GRAM}.get(base, ''), '\n'.join('第 %s 課：%s%s。對方是%s。上完要會講「%s」' % (d['no'], d['title'], '（課本上叫「%s」）' % d['term'] if d.get('term') else '', d['who'], d['can']) for d in part)), ls
+
+
+def boss_rows(args=()):
+    """對主管、客戶換一句：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
+    import tone
+    for lang in [a for a in args if a in ('ja', 'en')] or ['ja', 'en']:
+        ls = []
+        for o, x in tone.boss(lang).items():
+            if x:
+                s = '%s ＝ %s　說明：%s　（原本：%s）' % (show_t(lang, x['t']), x['zh'], x['why'], o) if x.get('t') else '【先不要對他們講】%s　說明：%s' % (o, x['why'])
+                ls.append((key('boss' + lang + s), '對主管、客戶講', s))
+        yield 'boss-' + lang, lang, BOSS[lang], ls
 
 
 def ask(job):
@@ -298,7 +359,7 @@ def fresh_rows():
             if l2 == lang:
                 ls += [x for x in rows if len(db.get(x[0], {})) < 4]
         if ls:
-            yield 'new-' + lang, lang, HEAD[lang] + '\n下面的句子來自好幾關不同的場合，每一句前面【】裡寫了是什麼場合、對方是誰，各看各的。\n', ls
+            yield 'new-' + lang, lang, HEAD[lang] + MAN + GRAM + '\n下面的句子來自好幾關不同的場合，每一句前面【】裡寫了是什麼場合、對方是誰，各看各的。\n', ls
 
 
 def run(args):
@@ -313,13 +374,13 @@ def run(args):
         more_ = []
     else:
         more_ = None
-    if 'more' in args or 'zero' in args:
-        for name, lang, head, ls in (more_ if more_ is not None else more() if 'more' in args else zero_rows(args)):
+    if GROUPS & set(args):
+        for name, lang, head, ls in (more_ if more_ is not None else more() if 'more' in args else boss_rows(args) if 'boss' in args else zero_rows(args)):
             for m in MODELS:
                 todo = [x for x in ls if m not in db.get(x[0], {})]
                 for i in range(0, len(todo), 110):
                     jobs.append((lang, name, m, head, todo[i:i + 110]))
-    for lang, f in [] if 'more' in args or 'zero' in args else files(args):
+    for lang, f in [] if GROUPS & set(args) else files(args):
         d, err, _ = C.lint(f)
         if err:
             print('✗ %s 還有錯，先不問' % os.path.basename(f))
@@ -347,7 +408,7 @@ def gate():
                 bad.append((where, s))
     for lang, f in files([]):
         see(lang + os.path.basename(f)[:-4], lines(C.parse(f)))
-    for name, _, _, ls in [*more(), *zero_rows()]:
+    for name, _, _, ls in [*more(), *zero_rows(), *boss_rows()]:
         see(name, ls)
     return wait, bad
 
@@ -364,8 +425,8 @@ def show_gate(args):
 
 def show(args):
     db, tot, bad, wait = load(), 0, 0, 0
-    if 'more' in args or 'zero' in args:
-        for name, lang, _, ls in (more() if 'more' in args else zero_rows(args)):
+    if GROUPS & set(args):
+        for name, lang, _, ls in (more() if 'more' in args else boss_rows(args) if 'boss' in args else zero_rows(args)):
             print('== ' + name)
             for k, who, s in ls:
                 r = db.get(k, {})
@@ -376,7 +437,7 @@ def show(args):
                 if b or len(n) >= 3:
                     bad += bool(b)
                     print('  %s\n%s' % (s, '\n'.join('      %s %s：%s%s' % (r[m][0], m, r[m][1], '　→ ' + r[m][2] if r[m][2] else '') for m in b + n)))
-    for lang, f in [] if 'more' in args or 'zero' in args else files(args):
+    for lang, f in [] if GROUPS & set(args) else files(args):
         try:
             d = C.parse(f)
         except C.Bad as e:

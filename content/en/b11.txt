@@ -16,20 +16,20 @@ S I think this is <undercooked>. | 這個好像沒煮熟。 | 切開雞排，肉
 S I think this is <still cold in the middle>. | 這個中間好像還是冰的。 | 春捲外面很燙，咬到裡面卻像剛從冰箱拿出來。 | -
 S I think there's <a hair in my soup>. | 我的湯裡好像有頭髮。 | 喝到一半，看到一根細細長長的東西浮著。 | ~T52333
 S I think we're <missing a dish>. | 我們好像少了一道菜。 | 點了三道，桌上只有兩道，旁邊都空著。 | ~T8170318
-= We're still waiting for 〇〇. | 說還有什麼沒來 | waiting
-S We're still waiting for <our drinks>. | 我們的飲料還沒來。 | 菜都吃一半了，口很渴，杯子還沒送來。 | ~T3310981
-S We're still waiting for <the rice>. | 白飯還沒來。 | 咖哩都快涼了，就差配著吃的那一碗。 | ~T3310981
-S We're still waiting for <the salad>. | 沙拉還沒來。 | 一開始就該上的那盤生菜，主菜都到了還沒看到。 | ~T3310981
-S We're still waiting for <my friend's food>. | 我朋友的餐還沒來。 | 你的都吃掉一半了，對面那個人面前還是空的。 | ~T3310981
-S We're still waiting for <dessert>. | 甜點還沒來。 | 盤子都收走了，最後點的冰淇淋還沒看到。 | ~T3310981
-S We're still waiting for <the check>. | 帳單還沒來。 | 吃完想付錢，跟店員說過一次，等了十分鐘。 | ~T3310981
-= I ordered 〇〇. | 說你原本點的是什麼 | i ordered/we ordered/i asked for
-S I ordered <the chicken, not the pork>. | 我點的是雞肉，不是豬肉。 | 兩種肉的咖哩看起來很像，店員端錯了。 | ~T8195204
-S I ordered <hot tea, not iced tea>. | 我點的是熱茶，不是冰茶。 | 送來的杯子裡滿滿都是冰塊。 | ~T8195204
-S I ordered <one, not two>. | 我點的是一份，不是兩份。 | 春捲來了兩盤，你吃不完，也不想多付錢。 | ~T2873274
-S I ordered <a small, not a large>. | 我點的是小的，不是大的。 | 送來的可樂是最大杯的，你喝不完。 | ~T5856436
-S I asked for <no onions>. | 我說過不要洋蔥。 | 點餐時交代過，盤子上還是撒了一堆。 | ~T3495023
-S We ordered <thirty minutes ago>. | 我們三十分鐘前就點了。 | 比你們晚來的人都在吃了，你們的餐還沒影子。 | ~T72617
+= Excuse me, could you 〇〇? | 東西還沒來，客氣地請店員幫忙 | could you
+S Excuse me, could you check on <our drinks>? | 不好意思，可以幫我們看一下飲料好了沒嗎？ | 菜都吃一半了，口很渴，杯子還沒送來。 | ~T3310981
+S Excuse me, could you check on <the rice>? | 不好意思，可以幫我們看一下白飯好了沒嗎？ | 咖哩都快涼了，就差配著吃的那一碗。 | ~T3310981
+S Excuse me, could you check on <our salad>? | 不好意思，可以幫我們看一下沙拉好了沒嗎？ | 一開始就該上的那盤生菜，主菜都到了還沒看到。 | ~T3310981
+S Excuse me, could you check on <my friend's order>? | 不好意思，可以幫我看一下我朋友的餐好了沒嗎？ | 你的都吃掉一半了，對面那個人面前還是空的。 | ~T3310981
+S Excuse me, could you check on <our dessert>? | 不好意思，可以幫我們看一下甜點好了沒嗎？ | 盤子都收走了，最後點的冰淇淋還沒看到。 | ~T3310981
+S Excuse me, could you <bring us the check>? | 不好意思，可以幫我們拿一下帳單嗎？ | 吃完想付錢，跟店員說過一次，等了十分鐘。 | ~T3310981
+= Sorry, I ordered 〇〇. | 客氣地說明原本點了什麼或什麼時候點的 | i ordered/we ordered
+S Sorry, I ordered <the chicken>, but I think this is <pork>. | 不好意思，我點的是雞肉，可是這個好像是豬肉。 | 兩種肉的咖哩看起來很像，店員端錯了。 | ~T8195204
+S Sorry, I ordered <hot tea>, but this looks like <iced tea>. | 不好意思，我點的是熱茶，可是這杯看起來像冰茶。 | 送來的杯子裡滿滿都是冰塊。 | ~T8195204
+S Sorry, I ordered <just one>, but we got <two>. | 不好意思，我只點了一份，可是送來了兩份。 | 春捲來了兩盤，你吃不完，也不想多付錢。 | ~T2873274
+S Sorry, I ordered <a small>, but this looks like <a large>. | 不好意思，我點的是小杯，可是這杯看起來像大杯。 | 送來的可樂是最大杯的，你喝不完。 | ~T5856436
+S Sorry, I ordered <this without onions>. | 不好意思，我點這道的時候有說不要洋蔥。 | 點餐時交代過，盤子上還是撒了一堆。 | ~T3495023
+S Sorry, we ordered <thirty minutes ago>. Could you check for us? | 不好意思，我們三十分鐘前點的，可以幫我們查一下嗎？ | 比你們晚來的人都在吃了，你們的餐還沒影子。 | ~T72617
 
 [聽]
 L Let me check with the kitchen. | 我去問一下廚房。 | check with the kitchen | -
@@ -46,7 +46,7 @@ P Sorry, I ordered the chicken curry. | 不好意思，我點的是雞肉咖哩�
 ? What did you order? | 你點的是什麼？
 P But I think this is pork. | 可是這個好像是豬肉。 | 來的是豬肉的 | pork | ~T1839508
 ? Is something wrong with the food? | 餐點有什麼問題嗎？
-P Also, we're still waiting for our drinks. | 還有，我們的飲料還沒來。 | 飲料也還沒來 | drink | ~T3310981
+P Could you also check on our drinks? | 可以也幫我們看一下飲料好了沒嗎？ | 飲料也還沒來 | drink | ~T3310981
 ? Did you get everything else? | 其他的都來了嗎？
 P It's been about thirty minutes. | 已經三十分鐘左右了。 | 已經等三十分鐘了 | thirty/half an hour/half hour | -
 ? How long have you been waiting? | 你們等多久了？
@@ -66,14 +66,14 @@ N What did you order? | 你點的是什麼？ | -
 N What was it supposed to be? | 本來應該是什麼？ | -
 E What was your order? | 你點了什麼？
 W chicken 你點的是雞肉咖哩，不是豬肉的
-A chicken | I ordered the chicken curry, not the pork. | 我點的是雞肉咖哩，不是豬肉的。 | chicken
+A chicken | Sorry, I ordered chicken curry, but I think this is pork. | 不好意思，我點的是雞肉咖哩，可是這個好像是豬肉。 | chicken
 R chicken | Chicken curry, got it. I'm so sorry about that. | 雞肉咖哩，知道了。真的很抱歉。
 # drinks s
 N Is anything else missing? | 還有少什麼嗎？ | -
 N Did you get everything else? | 其他的都來了嗎？ | -
 E Anything else missing? | 還少什麼嗎？
 W drinks 你們的飲料也還沒來
-A drinks | We're still waiting for our drinks. | 我們的飲料還沒來。 | drink
+A drinks | Could you check on our drinks, too? | 可以也幫我們看一下飲料好了沒嗎？ | drink
 R drinks | Your drinks, too? I'll get those for you. | 飲料也沒來？我幫你們拿。
 # wait s
 N How long have you been waiting? | 你們等多久了？ | -
@@ -124,3 +124,4 @@ Z Thanks for being so patient. Sorry again. | 謝謝你們這麼有耐心，再�
 wrong=錯的; order=點的餐; beef=牛肉; still=還; cold=冰的、冷的; soup=湯; dish=一道菜; waiting=等; drinks=飲料; rice=白飯; salad=沙拉; friend's=朋友的; food=餐點; dessert=甜點; check=帳單; chicken=雞肉; hot=熱的; tea=茶; iced=冰的; small=小的; large=大的; onions=洋蔥; thirty=三十; minutes=分鐘; let=讓; kitchen=廚房; new=新的; tonight=今晚; one's=一個是; house=（on the house＝店家招待）; else=別的; talk=講; guys=你們; look=看; supposed=應該; got=（got it＝知道了）; long=久; far=遠; way=（way too＝真的太…）; they'll=他們會; first=先; pretty=相當; maybe=可能; twenty=二十; nice=人很好; put=放; eat=吃; free=免費; course=（of course＝當然）; least=最少; problem=問題; much=很多; rush=趕; only=只
 wrong order=送錯的餐; else's=（別人）的; someone else's=別人的; undercooked=沒煮熟; middle=中間; in the middle=在中間; hair=頭髮; a hair=一根頭髮; missing=少了; missing a dish=少了一道菜; waiting for=在等; the check=帳單; check with=去問一下; ordered=點了; pork=豬肉; hot tea=熱茶; iced tea=冰茶; a small=一份小的; a large=一份大的; asked=要求; asked for=要求過; no onions=不要洋蔥; ago=…之前; thirty minutes=三十分鐘; let me=讓我、我來; have them=請他們; make you=幫你做; a new one=新的一份; right out=馬上送來; backed=（backed up＝塞住、忙不過來）; backed up=塞住、忙不過來; this one's=這個是; on the house=店家招待; anything else=別的什麼; everything else=其他的; how's everything=都還好嗎; over here=這邊; go talk to=去跟…說; so sorry=真的很抱歉; it's been=已經過了; curry=咖哩; oh no=糟糕; hey guys=嗨，兩位; take a look=看一下; supposed to be=本來應該是; got it=知道了; so far=到現在; way too long=真的太久; that's okay=沒關係; you sure=你確定嗎; being=（是…的樣子）; being so nice=這麼體諒; being so patient=這麼有耐心; patient=有耐心; so nice=真好; you got it=沒問題、馬上辦; put that in=把單子送進去; right now=現在; salad's=沙拉是; all this=這些事; you guys=你們; we're okay=我們不用; of course=應該的、當然; the least i can do=我最起碼能做的; no problem=沒問題; let me know=跟我說; need anything=需要什麼; so much=非常; no rush=不急; fix=改; fix that=改一下; you're right=你說得對; sorry again=再次抱歉; not the pork=不是豬肉; still cold=還是冰的; get you=幫你拿; for you=幫你
 been waiting=一直在等; been waiting long=等很久了
+bring=拿來; looks=看起來

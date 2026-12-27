@@ -7,11 +7,10 @@
 @voice us-m
 
 G 最常要找的地方 | 大家都知道是哪一個的地方，前面加 the。 | the restroom=洗手間; the station=車站; the exit=出口; the elevator=電梯; the front desk=飯店櫃台; the bus stop=公車站
-B Where's | …在哪裡 | where 是「哪裡」。
-J Where's the restroom? | 洗手間在哪裡？
-X Where's the station? | 車站在哪裡？
-X Where's the exit? | 出口在哪裡？
+B Where's | …在哪裡 | where 是「哪裡」。問路人的時候，前面先說 Excuse me 比較有禮貌。
 J Excuse me, where's the restroom? | 不好意思，洗手間在哪裡？
+X Excuse me, where's the station? | 不好意思，車站在哪裡？
+X Excuse me, where's the exit? | 不好意思，出口在哪裡？
 W go straight=直走; and=然後; turn left=左轉; turn right=右轉; it's=它是; it's on your left=在你的左手邊; it's on your right=在你的右手邊; down the hall=走廊走到底; yes=對; upstairs=樓上; over there=在那邊
 G 聽懂對方指的方向 | 問完對方會講一串，抓到這幾個就找得到。 | go straight=直走; turn left=左轉; turn right=右轉; on your left=在你左手邊; on your right=在你右手邊; upstairs=樓上; over there=在那邊
 H Go straight and turn right. | 直走，然後右轉。 | 直走，然後左轉。 | 在樓上右邊。
@@ -36,7 +35,7 @@ E 飯店裡找電梯 | 你剛拿到房卡，找不到電梯。 | en21 | 成功�
 > Go straight and turn right. | 直走，然後右轉。
 < Turn right? | 確認是右轉 | 右轉嗎？
 > Yes. It's next to the stairs. | 對，在樓梯旁邊。
-< Got it. Where's the restroom? | 再問洗手間 | 知道了。洗手間在哪裡？
+< Got it. Thank you. Where's the restroom? | 道謝，再問洗手間 | 知道了，謝謝。洗手間在哪裡？
 > It's on your left, over there. | 在你的左手邊，那邊。
 < Thank you. | 謝謝對方 | 謝謝。
 W right over there=就在那邊; the coffee shop=咖啡店; yep=對; no problem=不客氣; have a good one=祝你愉快; next to=在…旁邊; the stairs=樓梯; on your left=在你的左手邊

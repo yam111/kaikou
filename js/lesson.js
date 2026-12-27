@@ -1,7 +1,7 @@
 // 上課：一個畫面只做一件事，照順序一步一步走。沒教過的不會考。每一步都停著等他按，不會自己往下跳。
 // 從零開始的課、每個場合的句子、複習，全部都是同一種走法，只是步驟不同（步驟從 steps.js 或課文來）。
 // 出聲：按麥克風講，手機聽。不出聲：用點的把句子一塊一塊排出來，按「對答案」（tiles.js）。兩種都是 App 說對不對，不是他自己猜。
-import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
+import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, whom, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
 import { st, save } from './store.js';
 import { verdict, missing, romaOf, plain, hit, musing, repair, NEAR } from './match.js';
 import { preload, play } from './voice.js';
@@ -261,6 +261,10 @@ const covers = (left, way) => async (v, rate) => {
   return { got, pro };
 };
 
+// 不要這樣講的那句：外語、羅馬拼音、字面的意思、對方聽起來怎樣
+const plainLine = x => `<span class="ln" data-lang="${L()}"><span class="fo" lang="${L()}">${L() === 'ja' ? x.t.split(/\s+/).map(rubyHtml).join('') : esc(x.t)}</span>${x.r ? `<span class="ro">${esc(x.r)}</span>` : ''}</span>`;
+const wrong = x => `<div class="ng"><small>${ico('x')}先不要這樣講</small>${plainLine(x)}<p class="lit">「${esc(x.zh)}」</p>${para('why', x.why)}</div>`;
+
 // ---- 每一種步驟 ----
 const DO = {
   // 新的詞：聽 → 跟著念。不出聲：聽 → 蓋起來，日文一個音一個音排、英文挑出那個字
@@ -280,7 +284,7 @@ const DO = {
   async join(box, s, c) {
     const cs = chips(L(), s, c.own, c.dict);
     for (;;) {
-      const d = scr(box, '先聽', `${ill(art(s, cs, c))}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${s.note ? `${para('note', s.note)}` : ''}${hearBtns(s)}`, micFoot('按一下，念整句', { rest: true }));
+      const d = scr(box, '先聽', `${ill(art(s, cs, c))}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}${s.note ? `${para('note', s.note)}` : ''}${hearBtns(s)}`, micFoot('按一下，念整句', { rest: true }));
       $('.tag', d).classList.add('pre');
       const r = await follow(d, s, cs, '按一下，念整句', quiet() ? '看著念，嘴巴動就好' : '換你，念一整句');
       if (r === null) return null;
@@ -288,7 +292,7 @@ const DO = {
       if (s.read && r !== 'redo') return r === 'said' ? 'ok' : r;          // 補念：看著念一次就好
       if (r !== 'redo') break;
     }
-    return DO.recall(box, { ...s, k: 'recall', tag: `${NAME()}蓋起來，再講一次`, cue: '', note: '' }, c);
+    return DO.recall(box, { ...s, k: 'recall', tag: `${NAME()}蓋起來，再講一次`, cue: '', note: '', u: 0 }, c);      // u：能對誰講，前一頁寫過了
   },
 
   // 換一個詞：新的那個看得到，其他的只留中文，自己拼
@@ -305,7 +309,7 @@ const DO = {
     for (let miss = 0; ;) {
       if (quiet()) {
         const nu = cs.filter(x => show.has(x.k) && x.zh);                  // 還沒學過的那一塊：先告訴他是什麼意思
-        const z = await lay(box, s, c, { tag, top: `${im}${s.cue ? para('scene', s.cue) : ''}${para('ask', s.zh)}${nu.length && nu.length < cs.length ? chipsHtml(nu) : ''}`, view: `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}`, note: proud });
+        const z = await lay(box, s, c, { tag, top: `${im}${s.cue ? para('scene', s.cue) : ''}${para('ask', s.zh)}${nu.length && nu.length < cs.length ? chipsHtml(nu) : ''}`, view: `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}`, note: proud });
         if (z === 'redo') continue;
         return z === 'skip' ? 'miss' : z;
       }
@@ -333,7 +337,7 @@ const DO = {
       if (r.a === 'skip') { got = 0; break; }
       if (r.lv && !full) {
         got = peek ? 0 : 1;
-        const e = scr(box, '', `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${proud()}`, '');
+        const e = scr(box, '', `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}${proud()}`, '');
         speak(s, { v: 1, box: $('.hl', e) });
         const z = await settle(e, s, cs, r, undefined, r.n < 60 && r.n !== null ? '句子對了，發音再練一下' : r.lv === 2 || r.n >= 75 ? '講對了' : '對方聽得懂');
         if (z === null) return null;
@@ -361,7 +365,7 @@ const DO = {
 
   // 考一考：講一次，不給提示。手機沒聽出來的，看了答案自己說會不會（同一個意思常常不只一種講法）
   async check(box, s, c) {
-    const cs = chips(L(), s, c.own, c.dict), im = ill(art(s, cs, c)), ans = chipsHtml(cs, { big: true, one: true }) + para('mean', s.zh) + hearBtns(s);
+    const cs = chips(L(), s, c.own, c.dict), im = ill(art(s, cs, c)), ans = chipsHtml(cs, { big: true, one: true }) + para('mean', s.zh) + whom(s) + hearBtns(s);
     for (;;) {
       const top = im + para('ask', s.zh), q = quiet();
       let r = null, ok = false;
@@ -405,6 +409,111 @@ const DO = {
     if (cs) speak(s, { v: 0, box: $('.hl', d) });
     if (await choose(d) === null) return null;
     hush();
+    return 'ok';
+  },
+
+  // 對比：這種情況很容易這樣講 → 對方聽起來怎樣 → 那要怎麼講。不好的那句不放聲音，免得耳朵記到錯的
+  async versus(box, s, c) {
+    const cs = chips(L(), s, c.own, c.dict);
+    const top = para('say cue', s.cue) + ill(art(s, cs, c));                // 兩頁上面一樣：情況沒變，只有講的那句換掉
+    let d = scr(box, '先看這個情況', `${top}${wrong(s.bad[0])}`, next('那要怎麼講？'));
+    if (await choose(d) === null) return null;
+    d = scr(box, '這樣講就好', `${top}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}${s.note ? para('note', s.note) : ''}${hearBtns(s)}`, next('知道了'));
+    $('.tag', d).classList.add('g');
+    speak(s, { v: 0, box: $('.hl', d) });
+    if (await choose(d) === null) return null;
+    hush();
+    return 'ok';
+  },
+
+  // 選一句：這種情況會怎麼講。選錯了寫對方聽起來怎樣，可以再選；選對了停在結果，把別句為什麼不行列出來
+  async pick(box, s, c) {
+    const cs = chips(L(), s, c.own, c.dict), opts = shuffle([{ ...s, ok: 1 }, ...s.bad]);
+    let bad = 0;
+    expect('ok');
+    const d = scr(box, '你會怎麼講？', `${para('ask cue', s.cue)}<div class="opts pick say">${opts.map((o, i) => `<button data-a="${o.ok ? 'ok' : i}">${plainLine(o)}<em class="lit" hidden>「${esc(o.zh)}」</em>${o.ok ? '' : `<em class="why" hidden>${esc(o.why)}</em>`}</button>`).join('')}</div>`, `<div class="stack"><button class="lk" data-a="zh">看不懂？顯示中文</button></div>`);
+    for (;;) {
+      const a = await choose(d);
+      if (a === null) return null;
+      if (a === 'ok') break;
+      if (a === 'zh') { $$('.lit', d).forEach(e => { e.hidden = false; }); $('[data-a=zh]', d).hidden = true; continue; }
+      const b = $(`.pick [data-a="${a}"]`, d);
+      bad++;
+      b.classList.add('nope');
+      b.disabled = true;
+      $$('em', b).forEach(e => { e.hidden = false; });
+    }
+    const e = scr(box, bad ? '是這一句' : '選對了', `${para('say cue', s.cue)}${ill(art(s, cs, c))}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${s.note ? para('note', s.note) : ''}${hearBtns(s)}<div class="nos"><small>這些先不要講</small>${s.bad.map(x => `<p><b lang="${L()}">${L() === 'ja' ? x.t.split(/\s+/).map(rubyHtml).join('') : esc(x.t)}</b>「${esc(x.zh)}」${esc(x.why)}</p>`).join('')}</div>`, next());
+    $('.tag', e).classList.toggle('g', !bad);
+    speak(s, { v: 0, box: $('.hl', e) });
+    if (await choose(e) === null) return null;
+    hush();
+    return 'ok';
+  },
+
+  // 看出來（文法）：學過的句子排在一起，要看的地方亮著。先自己想，按了才看答案
+  async spot(box, s, c) {
+    const lit = (t, html) => t.split(/(<[^>]+>)/).map(p => (p[0] === '<' ? `<mark>${html(p.slice(1, -1))}</mark>` : html(p))).join('');
+    const fo = x => (L() === 'ja' ? x.hi.split(/\s+/).map(w => lit(w, rubyHtml)).join('') : lit(x.hi, esc)), ro = x => (x.hr ? `<span class="ro">${lit(x.hr, esc)}</span>` : '');
+    const d = scr(box, '先看一看', `${para('ask', s.title)}<div class="rows">${s.items.map(x => `<div class="it hl"><span class="ln" data-lang="${L()}"><span class="fo" lang="${L()}">${fo(x)}</span>${ro(x)}<span class="zh">${esc(x.zh)}</span></span>${btns(x)}</div>`).join('')}</div>`, next('看答案', 'see'), 'list spot');
+    if (await choose(d) === null) return null;
+    $('.rows', d).insertAdjacentHTML('beforebegin', `<div class="got">${para('say', s.text)}</div>`);
+    d.classList.add('seen');
+    setTag(d, '原來是這樣', 'g');
+    setFoot(d, next('知道了'));
+    if (await choose(d) === null) return null;
+    hush();
+    return 'ok';
+  },
+
+  // 變一變（文法）：一組字從這個樣子變成那個樣子，先從頭播一遍，再一個一個考。錯的只給看，不給聲音
+  async change(box, s, c) {
+    const it = s.items, html = t => (L() === 'ja' ? rubyHtml(t) : esc(t));
+    // 變的是哪一截：從前面數，第一個不一樣的地方開始亮（切在漢字的讀音中間，就整個字亮）
+    const tail = x => {
+      const a = x.was.t, b = x.t;
+      let i = 0;
+      while (i < a.length && a[i] === b[i]) i++;
+      const cut = /[^ぁ-ゖ\]]*\[[^\]]*$/.exec(b.slice(0, i));
+      if (cut) i = cut.index;
+      return i < b.length ? `${html(b.slice(0, i))}<mark>${html(b.slice(i))}</mark>` : html(b);
+    };
+    const word = (h, r) => `<span class="cw"><b lang="${L()}">${h}</b>${r ? `<i class="ro">${roma(r)}</i>` : ''}</span>`;
+    const pair = x => word(html(x.was.t), x.was.r) + ico('next') + word(tail(x), x.r);
+    const d = scr(box, s.title, `${para('say', s.text)}<div class="chg">${it.map((x, i) => `<button class="cg" data-i="${i}">${pair(x)}<em>${esc(x.zh)}</em></button>`).join('')}</div>`, next('記住了，考考我'), 'list'), all = $$('.cg', d);
+    const one = async i => {
+      all.forEach((x, j) => x.classList.toggle('on', i === j));
+      const ok = await speak(it[i].was, { v: 0 }) && await speak(it[i], { v: 0 });
+      all[i].classList.remove('on');
+      return ok;
+    };
+    let auto = true;
+    d.addEventListener('click', e => { const b = e.target.closest('.cg'); if (b) { auto = false; one(+b.dataset.i); } });
+    (async () => { await wait(450); for (let i = 0; i < it.length && auto && d.isConnected; i++) { if (!await one(i)) return; await wait(260); } })();
+    if (await choose(d) === null) return null;
+    auto = false;
+    hush();
+    const q = shuffle(it).slice(0, 5);
+    for (let n = 0; n < q.length; n++) {
+      const x = q[n], opts = shuffle([{ ...x, ok: 1 }, ...x.bad]);
+      let bad = 0;
+      expect('ok');
+      const e = scr(box, `${esc(s.ask)}　${n + 1}／${q.length}`, `<div class="cgq">${word(html(x.was.t), x.was.r)}</div>${para('mean', x.zh)}<div class="opts pick say">${opts.map((o, i) => `<button data-a="${o.ok ? 'ok' : i}">${plainLine(o)}</button>`).join('')}</div>`, '');
+      for (;;) {
+        const a = await choose(e);
+        if (a === null) return null;
+        if (a === 'ok') break;
+        bad++;
+        const b = $(`.pick [data-a="${a}"]`, e);
+        b.classList.add('nope');
+        b.disabled = true;
+      }
+      const f = scr(box, bad ? '是這一個' : '選對了', `<div class="cgq">${pair(x)}</div>${para('mean', x.zh)}${hearBtns(x)}`, next(n + 1 < q.length ? '下一個' : '下一步'));
+      $('.tag', f).classList.toggle('g', !bad);
+      speak(x, { v: 0, box: $('.hl', f) });
+      if (await choose(f) === null) return null;
+      hush();
+    }
     return 'ok';
   },
 
@@ -728,7 +837,7 @@ export async function runSteps(root, steps, c) {
   c.proud = () => proud ? false : (proud = true);
   const arts = s => (s.k === 'tell' ? [sceneOf(L(), s.no ?? c.no)] : s.k === 'talk' ? s.pic ? [s.pic] : [sceneOf(L(), s.no ?? c.no), eventOf(L(), s.no ?? c.no, 0), eventOf(L(), s.no ?? c.no, 1)] : (s.items || (s.t ? [s] : [])).flatMap(x => art(x, chips(L(), x, s.own || c.own, s.dict || c.dict), c))).filter(Boolean);
   load(q.flatMap(arts));                                                   // 這一課的圖一次抓好，斷網也看得到
-  const sounds = s => (s.k === 'tell' ? [s.ask, s.end, ...s.pts, ...s.pts.map(x => x.q)] : s.k === 'talk' ? s.lines.filter(x => x.a) : s.k === 'grid' ? s.items : s.a ? [s] : []).flatMap(x => x.a.map(src));
+  const sounds = s => (s.k === 'tell' ? [s.ask, s.end, ...s.pts, ...s.pts.map(x => x.q)] : s.k === 'talk' ? s.lines.filter(x => x.a) : s.k === 'change' ? s.items.flatMap(x => [x.was, x]) : s.items || (s.a ? [s] : [])).flatMap(x => x.a.map(src));
   for (let i = c.from || 0; i < q.length; i++) {
     bar.style.width = `${100 * i / q.length}%`;
     preload(q.slice(i, i + 3).flatMap(sounds));

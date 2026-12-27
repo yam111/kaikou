@@ -100,7 +100,7 @@ N Can you watch my bag? I'll be right back. | 可以幫我看一下包包嗎？�
 E My bag. Can you watch it for me? | 我的包包，可以幫我看一下嗎？
 W yes 她請你幫忙看一下包包，答應她
 A yes | Sure, no problem. | 好啊，沒問題。 | sure/^yes/^yeah/no problem/^okay/of course/that's okay/it's okay/that's fine
-A no | Sorry, I can't. | 不好意思，沒辦法。 | ^no/can't/^sorry
+A no | Sorry, I'm about to leave. | 不好意思，我正要走了。 | ^no/can't/^sorry/about to leave/head out
 R yes | Thank you! You're the best. | 謝謝！你人真好。
 R no | Oh, okay. No worries. | 喔，好，沒關係。
 # leave

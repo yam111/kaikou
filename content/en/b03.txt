@@ -12,20 +12,20 @@
 [骨架]
 = So we can't 〇〇? | 店員講得很客氣，其實就是不行，跟對方確認一次 | can't/cannot/not allowed
 S So we can't <take photos>? | 所以不能拍照嗎？ | 你剛舉起手機對著牆上的畫，店員就過來客氣地講了一長串。 | ~T5136445
-S So we can't <sit here>? | 所以不能坐這裡嗎？ | 你們看到一張空桌子，店員說那一桌晚一點有人要用。 | ~T5136445
+S Sorry, just to make sure, we can't <sit here>? | 不好意思，我確認一下，我們不能坐這裡，對嗎？ | 你們看到一張空桌子，店員說那一桌晚一點有人要用。 | ~T5136445
 S So we can't <bring food in>? | 所以不能帶食物進去嗎？ | 你手上拿著外面買的三明治，在門口被店員攔下來。 | ~T5136445
 S So we can't <pay in cash>? | 所以不能付現金嗎？ | 你拿出鈔票，店員指著刷卡機，跟你說不好意思。 | ~T5136445
 S So we can't <come back in>? | 所以不能再進來嗎？ | 你想先出去拿外套，門口的人說這張票只能用一次。 | ~T5136445
-S So we can't <get it to go>? | 所以不能外帶嗎？ | 你想把蛋糕帶回飯店，店員說這一種只在店裡吃。 | ~T5136445
+S Sorry, just to make sure, we can't <get it to go>? | 不好意思，我確認一下，這個不能外帶，對嗎？ | 你想把蛋糕帶回飯店，店員說這一種只在店裡吃。 | ~T5136445
 S So we can't <make a reservation>? | 所以不能訂位嗎？ | 你想先留明天的位子，店員說這裡都是現場排隊。 | ~T5136445
-= So we should 〇〇? / You want us to 〇〇? | 店員請你們做一件事，確認是不是要這樣做 | should/want us to/want me to
-S So we should <wait outside>? | 所以我們應該在外面等嗎？ | 裡面全滿，店員看著門外的長椅，講得很客氣。 | ~T4132632
-S So we should <order first>? | 所以我們應該先點餐嗎？ | 你們正要找位子坐，店員講了一長串，手比著櫃台。 | ~T4132632
-S So we should <come back later>? | 所以我們應該晚一點再來嗎？ | 廚房還沒準備好，店員說再一個小時才有東西吃。 | ~T4132632
-S So we should <pay at the counter>? | 所以我們應該到櫃台付錢嗎？ | 吃完想結帳，店員說他們不在桌邊收錢。 | ~T4132632
-S You want us to <line up here>? | 你要我們排在這裡嗎？ | 店員請你們排隊，地上貼著一條線，你指著那條線。 | ~T5288589
-S You want us to <leave our bags here>? | 你要我們把包包放在這裡嗎？ | 你們背著大背包，店員看著背包，又指指旁邊的架子。 | ~T5288589
-S You want us to <put our names down>? | 你要我們把名字寫上去嗎？ | 門口放著候位的單子和一枝筆，店員請你們先登記。 | ~T5288589
+= Should we 〇〇? | 店員請你們做一件事，確認是不是要這樣做 | should
+S Should we <wait outside>? | 我們應該在外面等嗎？ | 裡面全滿，店員看著門外的長椅，講得很客氣。 | ~T4132632
+S Should we <order first>? | 我們應該先點餐嗎？ | 你們正要找位子坐，店員講了一長串，手比著櫃台。 | ~T4132632
+S Should we <come back later>? | 我們應該晚一點再來嗎？ | 廚房還沒準備好，店員說再一個小時才有東西吃。 | ~T4132632
+S Should we <pay at the counter>? | 我們應該到櫃台付錢嗎？ | 吃完想結帳，店員說他們不在桌邊收錢。 | ~T4132632
+S Should we <line up here>? | 我們應該排在這裡嗎？ | 店員請你們排隊，地上貼著一條線，你指著那條線。 | ~T5288589
+S Should we <leave our bags here>? | 我們應該把包包放在這裡嗎？ | 你們背著大背包，店員看著背包，又指指旁邊的架子。 | ~T5288589
+S Should we <put our names down here>? | 我們應該把名字寫在這裡嗎？ | 門口放著候位的單子和一枝筆，店員請你們先登記。 | ~T5288589
 = 〇〇 is fine. | 店員問你要哪一種，說這樣就可以了 | fine/okay
 S <Paper> is fine. | 紙的就可以了。 | 店員問你袋子要紙的還是塑膠的，你想選環保一點的。 | ~T2233682
 S <One bag> is fine. | 一個袋子就可以了。 | 買了兩盒餅乾，店員問要不要分開裝，你想裝在一起。 | ~T11492718
@@ -64,7 +64,7 @@ N Hi there. I'm afraid we're full. Would you mind lining up outside? | 你們好
 N Hi, folks. If you could just line up outside for me. | 兩位好，麻煩你們先在外面排個隊。 | -
 E Could you line up outside, please? | 可以請你們在外面排隊嗎？
 W line 聽懂了，確認你們是不是應該在外面排隊
-A line | So we should line up outside? | 所以我們應該在外面排隊嗎？ | outside/line
+A line | Should we line up outside? | 我們應該在外面排隊嗎？ | outside/line
 R line | Yes, please. The line starts right by the door. | 對，麻煩你們，隊伍從門旁邊開始排。
 # wait
 C 你們排好了，店員還在旁邊。問她大概幾點可以進去。
@@ -132,3 +132,4 @@ sold out=賣完了; photos=照片; sit=坐; bring=帶; food=食物、吃的; pay
 probably=大概; closer=更接近; thirty=三十; time=時間; appreciate=感謝; because=因為; understanding=體諒; lemon=檸檬; more=再、更多; one's=（That one's＝那個是）; favorite=最喜歡的; coming=來; busy=人多、忙; table=桌子; follow=跟著; heads-up=提醒; phone=手機; perfect=太好了; card=卡; enjoy=好好享用; being=（是…的樣子）; patient=有耐心; bring food in=帶食物進去; leave our bags here=把包包放在這裡; names=名字; tap water=自來水（餐廳免費給的水）; would you mind=可以麻煩你…嗎; lining=排（隊）; lining up=排隊; line up=排隊; we ask that=想請你; cashless=不收現金; keep it to=控制在…以內; strawberry=草莓; strawberry's=草莓的是; got it=了解; asking=問; thirty-minute=三十分鐘的; folks=各位（親切的稱呼）; right by the door=就在門旁邊
 i'd say=我猜; closer to=比較接近; we'd appreciate it if=要麻煩你; paintings=畫; gone=沒了; all gone=全都沒了; slice=一塊（切好的）; slices=幾塊（切好的）; sharing=一起吃、分著吃; forks=叉子; coming right up=馬上來; this busy=這麼忙; follow me=跟我來; just a heads-up=先跟你說一聲; being so patient=這麼有耐心; come back later=晚一點再來; get it to go=外帶; make a reservation=訂位; pay in cash=付現金; pay at the counter=在櫃台付錢; wait over there=在那邊等; just so you know=先跟你說一聲; take photos=拍照; get in=進去; come back in=再進來; afraid=（I'm afraid＝不好意思）; i'm afraid=不好意思（要講壞消息）; what time=幾點; chocolate=巧克力; a small one=小的那個; be all right=可以; for understanding=你們的體諒; no more=沒有了; so sorry=真的很抱歉; put=放; paper=紙; day=天; instead=換成、改成; actually=其實; put our names down=把名字寫上去
 either day=哪一天都; get you=拿給你; do you think=你覺得; come on in=請進; right now=現在
+just to make sure=確認一下; make sure=確認

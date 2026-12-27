@@ -8,13 +8,13 @@
 @persona 你是三十四歲的美國人，在登山社認識了這位台灣朋友，今晚約好一起吃墨西哥菜。你提早到了，站在餐廳門口，肚子很餓。個性爽快、愛開玩笑，對方遲到也不會生氣。先問清楚人在哪、大概多久會到，再決定自己要怎麼等。講電話句子很短，常用 gonna。一次只問一件事。
 
 [骨架]
-= I'm running 〇〇 late. | 先說會晚到，再說晚多久 | late
-S I'm running <a little> late. | 我會晚一點到。 | 約好七點，你才剛出門，看樣子趕不上了，先打給對方。 | T2544686
-S I'm running <ten minutes> late. | 我會晚十分鐘。 | 剛剛那班公車沒趕上，下一班十分鐘後才來。 | ~T5811978
-S I'm running <half an hour> late. | 我會晚半個小時。 | 約好六點，你看了一下地圖，六點半才到得了。 | ~T5811978
-S I'm running <about an hour> late. | 我會晚一個小時左右。 | 約好六點，你還在很遠的地方，差不多七點才會到。 | ~T5811978
-S I'm running <a few minutes> late. | 我會晚幾分鐘。 | 你已經快到了，只是停車多花了一點時間。 | ~T5811978
-S I'm running <really> late. | 我會晚很多。 | 你睡過頭了，現在才起床，離約好的時間只剩五分鐘。 | ~T11963190
+= Sorry, I'm running 〇〇 late. | 先道歉，再說會晚多久 | late
+S Sorry, I'm running <a little> late. | 不好意思，我會晚一點到。 | 約好七點，你才剛出門，看樣子趕不上了，先打給對方。 | ~T2544686
+S Sorry, I'm running <ten minutes> late. | 不好意思，我會晚十分鐘。 | 剛剛那班公車沒趕上，下一班十分鐘後才來。 | ~T5811978
+S Sorry, I'm running <half an hour> late. | 不好意思，我會晚半個小時。 | 約好六點，你看了一下地圖，六點半才到得了。 | ~T5811978
+S Sorry, I'm running <about an hour> late. | 不好意思，我會晚一個小時左右。 | 約好六點，你還在很遠的地方，差不多七點才會到。 | ~T5811978
+S Sorry, I'm running <a few minutes> late. | 不好意思，我會晚幾分鐘。 | 你已經快到了，只是停車多花了一點時間。 | ~T5811978
+S Sorry, I'm running <really> late. | 不好意思，我會晚很多。 | 你睡過頭了，現在才起床，離約好的時間只剩五分鐘。 | ~T11963190
 = I'm stuck 〇〇. | 卡住了、走不開：說你被困在哪裡 | stuck
 S I'm stuck <in traffic>. | 我塞在路上。 | 你坐在計程車上，前面的車一動也不動。 | T6532240
 S I'm stuck <at work>. | 我還在上班，走不開。 | 主管臨時交代事情，朋友問你怎麼還沒到。 | ~T11501052
@@ -44,7 +44,7 @@ L I'm already here. | 我已經到了。 | already here | T6814245
 [講清楚]
 O 你跟朋友約七點在餐廳吃飯，她已經到了。路上塞車，你還在高速公路上，大概會晚二十分鐘。你想叫她先點菜，不用等你。打電話講給她聽。
 N Hey! What's up? | 嘿！怎麼了？ | -
-P I'm running about twenty minutes late. | 我會晚二十分鐘左右。 | 會晚二十分鐘左右 | twenty/20/late | ~T5811978
+P Sorry, I'm running about twenty minutes late. | 不好意思，我會晚二十分鐘左右。 | 會晚二十分鐘左右 | twenty/20/late | ~T5811978
 ? Are you almost here? | 你快到了嗎？
 P I'm stuck in really bad traffic. | 路上塞得很嚴重，我卡住了。 | 因為路上塞車 | traffic/stuck/jam | ~T6532240
 ? What happened? | 發生什麼事了？
@@ -78,7 +78,7 @@ N How late are you gonna be? | 你會晚多久？ | -
 N What time do you think you'll get here? | 你覺得幾點會到？ | -
 E How many minutes late? | 會晚幾分鐘？
 W twenty 大概會晚二十分鐘
-A twenty | I'm running about twenty minutes late. | 我會晚二十分鐘左右。 | twenty/20
+A twenty | Sorry, I'm running about twenty minutes late. | 不好意思，我會晚二十分鐘左右。 | twenty/20
 R twenty | Twenty minutes? That's not too bad. | 二十分鐘？那還好。
 # plan
 C 叫她先點菜，不用等你。聽聽看她會在哪裡。
@@ -93,7 +93,7 @@ A sorry | I'm so sorry. Thanks for waiting. | 真的很抱歉，謝謝你等我�
 R sorry | Don't worry about it. You're buying dessert, though! | 別放在心上。不過甜點你請喔！
 # battery ! <sorry
 C 你的手機快沒電了，問她可不可以快點講完。
-A low | My phone's about to die. Can we make this quick? | 我手機快沒電了，可以快點講完嗎？ | phone/die/dying/battery/quick
+A low | Sorry, my phone's about to die. Could we keep this short? | 不好意思，我手機快沒電了，可以簡短講一下嗎？ | phone/die/dying/battery/short/quick
 R low | Oh, sure. I'll be quick. | 喔，好，我講快一點。
 # cancel ! >long <plan
 N They said they can only hold our table for fifteen minutes. | 店家說，我們的位子最多只能保留十五分鐘。 | -
@@ -107,7 +107,7 @@ R push | Let me ask. ...Okay, they'll hold it till seven thirty. | 我問一下�
 Z All right, see you soon. Get here safe! | 好，等一下見，路上小心！
 
 [地雷]
-! I'm running a little late. | running late 是「快來不及了、會晚到」，通常是人還沒到，先跟對方說一聲。只說 I'm late，多半是已經遲到了。
+! Sorry, I'm running a little late. | running late 是「快來不及了、會晚到」，通常是人還沒到，先跟對方說一聲。開頭加個 Sorry，先為讓對方等你道歉。只說 I'm late，多半是已經遲到了。
 ! Can we push it to seven thirty? | push it to 通常是「往後延到」。要提早的話，美國人常說 move it up to。約時間聽到這兩個，先分清楚是往後還是往前。
 
 [字]
@@ -118,3 +118,4 @@ what's up=怎麼了; bad traffic=塞得很嚴重; what happened=發生什麼事�
 just got here=剛到; restaurant=餐廳; is it that bad=有這麼嚴重嗎; what's going on=怎麼了; ugh=唉; friday nights=星期五晚上; the worst=最慘的; how late=晚多久; what time=幾點; get here=到這裡; twenty minutes=二十分鐘; not too bad=還好; go in=進去; nah=不用啦; coffee shop=咖啡店; next door=隔壁; hate=討厭; eating alone=一個人吃; bookstore=書店; across the street=對面; thanks for waiting=謝謝你等我; don't worry about it=別放在心上; buying dessert=請吃甜點; though=不過; about to die=快沒電了; my phone's=我的手機; make this quick=快點講完; i'll be quick=我講快一點; said=說; hold our table=保留我們的位子; fifteen minutes=十五分鐘; only=只; they'll=他們會; tell them=跟他們說; ten more minutes=再十分鐘; let me ask=我問一下; that's fine=可以; hold it till=保留到; seven thirty=七點半; get here safe=路上小心
 running=（running late＝會晚到）; late=晚到、遲到; minutes=分鐘; wait=等
 almost here=快到了; wait to order=等人到了再點菜; is everything okay=沒事吧; get us some drinks=幫我們點些喝的
+keep=讓它保持; short=短

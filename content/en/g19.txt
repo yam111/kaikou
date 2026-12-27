@@ -1,0 +1,33 @@
+@no 19
+@title 兩個動作放一起：to 還是 ing
+@term 不定詞與動名詞
+@pic puzzle-piece
+@can 我喜歡做菜。我得買票。
+@win 成功！要一起去聽演唱會了
+@who Jake
+@voice us-m
+@src 英國文化協會 LearnEnglish：Verbs followed by '-ing' or infinitive | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/verbs-followed-ing-or-infinitive
+
+S want 後面又接一個動作，中間多了什麼？ | 多了 to。中文「想去」「想試」直接黏在一起，英文的 want 要接動作，中間加 to。 | I want <to go> to the beach.=我想去海邊。; I want <to try> this.=我想試試這個。
+T 有的要 to，有的要 ing | want、need、plan 後面用 to。enjoy、finish 後面用 ing。like 和 love 兩種都可以，意思差不多。
+C 後面接哪一種 | 先聽一遍，整組記起來。 | 後面接哪一種？ | want > want to go = 想去 ~ want go ~ want going; need > need to go = 得走了 ~ need go ~ need to going; plan > plan to stay = 打算待 ~ plan stay ~ plan to staying; enjoy > enjoy reading = 喜歡看書 ~ enjoy to read ~ enjoy read; finish > finish eating = 吃完 ~ finish to eat ~ finish eat
+B I enjoy | 我很喜歡（做） |
+B cooking | 做菜 |
+J I enjoy cooking. | 我喜歡做菜。
+B reading | 看書 |
+X I like reading. | 我喜歡看書。
+B I need to | 我得、我需要 |
+B buy a ticket | 買票 |
+X I need to buy a ticket. | 我得買票。
+V 跟朋友逛街，你看到一件想買的東西，跟她說。 | I want buy this. | 「我想買這個。」兩個動作黏在一起了，中間要有 to | I want to buy this. | 我想買這個。
+P 同事問你報告寫完沒。你剛寫完。 | I just finished writing it. | 我剛寫完。 | I just finished to write it. | 「我剛寫完。」聽得懂，可是 finish 後面用 ing
+P 有人問你放假都做什麼。你喜歡看書。 | I enjoy reading. | 我喜歡看書。 | I enjoy to read. | 「我喜歡看書。」聽得懂，可是 enjoy 後面用 ing | I enjoy read. | 「我喜歡看書。」兩個動作黏在一起了，read 要加 ing
+D 朋友的聚會上，Jake 跟你聊到興趣。
+> So, what do you do for fun? | 那你平常都做什麼好玩的？
+< I enjoy cooking. How about you? | 你喜歡做菜，問他呢 | 我喜歡做菜，你呢？
+> I love music! There's a concert on Friday. | 我超喜歡音樂！星期五有一場演唱會。
+< Oh, nice! What kind of music? | 真好，問是什麼樣的音樂 | 喔，真好！什麼樣的音樂？
+> Rock! Come with me! | 搖滾！跟我一起去吧！
+< Sounds good! I need to buy a ticket. | 說好，你得買票 | 好啊！我得買票。
+> I'll send you the link! | 我傳網址給你！
+W want=想; need=需要; plan=打算; enjoy=很喜歡; finish=做完; to go=去; to try=試; the beach=海邊; to the beach=去海邊; for fun=為了好玩; a concert=一場演唱會; there's=有; on friday=星期五; come with me=跟我一起來; rock=搖滾樂; i'll send you=我傳給你; the link=網址; i want=我想; i want to=我想; buy this=買這個; buy=買; i just finished=我剛做完; writing it=寫它; to write it=寫它; to read=看書; read=看書; this=這個; do=做; you=你; what do you=你…什麼; so=那

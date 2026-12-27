@@ -81,7 +81,7 @@ def rows(lang, what):
             for _, _, b in ls:
                 for w in b:
                     bag.setdefault(norm(lang, w), w)
-            yield 'zero-%s-%02d' % (lang, int(d['no'])), ls, list(bag.values())
+            yield '%s-%s-%02d' % ({400: 'man', 500: 'gram'}.get(d['base'], 'zero'), lang, int(d['no'])), ls, list(bag.values())
     if what != 'zero':
         for no, f in C.scenes(lang):
             d, ls, bag = C.parse(f), [], {}

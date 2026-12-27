@@ -1,0 +1,34 @@
+@no 15
+@title 還沒發生：I'll、going to
+@term 未來式
+@pic puzzle-piece
+@can 我今晚要待在家。我來幫你。
+@win 成功！朋友說你最好了
+@who 同事 Mia
+@voice us-f
+@src EF 英語學習資源：Future | https://www.ef.com/wwen/english-resources/english-grammar/future/
+
+S 這兩句的 'll，是已經做了，還是等一下才做？ | 等一下才做。'll 就是 will。當場決定要做什麼、說要幫人做什麼，用 I'll。 | OK, <I'll> take it.=好，我要這個。; Yes, we do. <I'll> send one up.=有，我請人送上去。
+T 早就想好的，用 going to | 當場決定的用 I'll。早就打算好的，用 I'm going to。你會聽到別人念得很快，像 gonna，是同一個意思。
+B I'm going to | 我打算、我要 |
+B stay home | 待在家 |
+B tonight | 今天晚上 |
+J I'm going to stay home tonight. | 我今晚要待在家。
+B I'll help you | 我來幫你 |
+X I'll help you! | 我來幫你！ | 同事搬著一個大箱子
+T 已經約好的，也可以用 ing | 排進行程裡的事，像明天要搬家、星期五要跟誰吃飯，也常常用 am、is、are 加 ing 講：I'm moving tomorrow。
+B What are you doing | 你…要做什麼 |
+B tomorrow | 明天 |
+X What are you doing tomorrow? | 你明天要做什麼？
+V 朋友提著好幾袋東西，你想幫忙。 | I help you. | 「我平常幫你。」少了 'll，聽起來像在講你的習慣 | I'll help you. | 我來幫你。當場決定要做，用 I'll
+P 有人問你假期的計畫。你機票都買好了，要去日本。 | I'm going to Japan. | 我要去日本。早就排好的 | I go to Japan. | 「我平常會去日本。」聽起來像在講習慣 | I will going to Japan. | 「我會去日本。」will 後面用原來的 go，不加 ing
+P 你跟朋友在家，門鈴響了，你說你去開。 | I'll get it. | 我去開。當場決定的，用 I'll | I get it. | 「我懂了。」少了 'll，意思完全不一樣
+D 星期五快下班了，同事 Mia 過來找你。
+> Any plans for tonight? | 今晚有什麼計畫嗎？
+< I'm going to stay home tonight. | 今晚要待在家 | 我今晚要待在家。
+> Me too. I'm so tired. | 我也是，好累。
+< What are you doing tomorrow? | 問她明天要做什麼 | 你明天要做什麼？
+> I'm moving! I have so many boxes. | 我要搬家！箱子好多。
+< I'll help you! | 說你去幫她 | 我來幫你！
+> Really? You're the best! | 真的嗎？你最好了！
+W i'll=我會、我來; take it=買這個; send one up=送一個上去; any plans=有什麼計畫; for tonight=今晚; me too=我也是; so tired=好累; i'm moving=我要搬家; i have=我有; so many boxes=好多箱子; you're the best=你最好了; i help you=我幫你; i'm going to japan=我要去日本; to japan=去日本; i go=我去; i will=我會; going=去; get it=去拿、去開; i get it=我懂了; japan=日本; yes, we do=有; we do=有; help you=幫你; will=會; i'm=我; to=到、去

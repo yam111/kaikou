@@ -16,14 +16,14 @@ S Could you tell her <I got the package>? | 可以跟她說包裹我收到了嗎
 S Could you tell her <I'm on my way>? | 可以跟她說我在路上了嗎？ | 她在餐廳等你，沒接手機，你打去請店員說一聲。 | ~T3467784
 S Could you tell her <I can't make it>? | 可以跟她說我去不了嗎？ | 晚上約好吃飯，你突然發燒，是她室友接的電話。 | ~T4240393
 S Could you tell her <I said hi>? | 可以幫我跟她問聲好嗎？ | 遇到老同學的哥哥，你很久沒看到老同學了。 | ~T8715677
-= When will she 〇〇? | 問她什麼時候會怎麼樣 | when will she
-S When will she <be back>? | 她什麼時候回來？ | 同事說她剛離開位子，你想等一下再打。 | T11952988
-S When will she <be free>? | 她什麼時候有空？ | 她整天都在開會，你想找個時間跟她談。 | ~T16758
-S When will she <land>? | 她的飛機什麼時候降落？ | 你要去機場接她，先打電話問她先生。 | ~T10491431
-S When will she <be done>? | 她什麼時候會忙完？ | 她在裡面上課，你在教室外面等著接她。 | ~T8723201
-S When will she <be home>? | 她什麼時候會在家？ | 打去她家，是她媽媽接的，說她還在外面。 | ~T9178936
-S When will she <get here>? | 她什麼時候會到？ | 大家都到齊了，就差她一個，你問她室友。 | ~T9181004
-S When will she <be ready>? | 她什麼時候會好？ | 你開車來接她，她還在樓上化妝，她妹妹來開門。 | ~T9440704
+= Do you know when she'll 〇〇? | 客氣地問對方知不知道她什麼時候會怎麼樣 | do you know when she'll
+S Do you know when she'll <be back>? | 你知道她什麼時候會回來嗎？ | 同事說她剛離開位子，你想等一下再打。 | ~T11952988
+S Do you know when she'll <be free>? | 你知道她什麼時候有空嗎？ | 她整天都在開會，你想找個時間跟她談。 | ~T16758
+S Do you know when she'll <land>? | 你知道她的飛機什麼時候會降落嗎？ | 你要去機場接她，先打電話問她先生。 | ~T10491431
+S Do you know when she'll <be done>? | 你知道她什麼時候會忙完嗎？ | 她在裡面上課，你在教室外面等著接她。 | ~T8723201
+S Do you know when she'll <be home>? | 你知道她什麼時候會到家嗎？ | 打去她家，是她媽媽接的，說她還在外面。 | ~T9178936
+S Do you know when she'll <get here>? | 你知道她什麼時候會到嗎？ | 大家都到齊了，就差她一個，你問她室友。 | ~T9181004
+S Do you know when she'll <be ready>? | 你知道她什麼時候會準備好嗎？ | 你開車來接她，她還在樓上化妝，她妹妹來開門。 | ~T9440704
 = Could you ask her to 〇〇? | 請人叫她做一件事：後面接動作 | ask her to
 S Could you ask her to <call me back>? | 可以請她回我電話嗎？ | 她不在，這件事你想直接跟她講。 | ~T4208497
 S Could you ask her to <check her email>? | 可以請她看一下電子郵件嗎？ | 你昨天把檔案寄給她，到現在都沒回。 | ~T4208497
@@ -69,7 +69,7 @@ R please | Hi, Alex. I'm afraid she's not at her desk. | 你好，Alex。不好�
 R ask | Hi, Alex. Sorry, she just stepped out. | 你好，Alex。不好意思，她剛離開位子。
 # back
 C 她不在。問他 Emma 什麼時候回來。
-A ask | When will she be back? | 她什麼時候回來？ | when/back/what time/how long
+A ask | Do you know when Emma will be back? | 你知道 Emma 什麼時候會回來嗎？ | when/back/what time/how long
 I She should be back around four. | 她應該四點左右回來。 | 四點左右
 I She'll be back in about thirty minutes. | 她大概三十分鐘後回來。 | 三十分鐘後左右
 I She's seeing a client, so maybe after five. | 她去見客戶，可能要五點以後。 | 去見客戶，可能五點以後
@@ -121,7 +121,7 @@ Z All right, I'll give her the message. Thanks for calling! | 好，我會幫你
 
 [地雷]
 ! Could you ask her to call me back? | 要請接電話的人叫她「做一件事」，用 ask her to，後面接動作。只是把話帶到，用 tell her，後面接一整句，像 Could you tell her I called? 說成 tell her to call me 也很常聽到，只是 ask her to 比較客氣。
-! She just stepped out. | step out 是暫時離開一下，不是下班、也不是離職。通常不會太久，可以接著問 When will she be back?
+! She just stepped out. | step out 是暫時離開一下，不是下班、也不是離職。通常不會太久，可以接著問 Do you know when she'll be back? 加上 Do you know，問起來比較客氣。
 
 [字]
 phone message=電話留言
@@ -132,3 +132,4 @@ good afternoon=午安; design team=設計部; how can i help you=有什麼可以
 alex=Alex（名字）; emma=Emma（名字）; meeting=見面、會議; same=一樣的; place=地方; call=打電話
 i got the package=包裹我收到了; land=降落; be done=忙完; be home=在家; get here=到這裡; turn down the music=把音樂關小聲; put you on hold=請你在電話上等一下; for a second=一下子; i'm afraid=不好意思、恐怕; at her desk=在她的位子上; speak to=跟…講電話; she'll=她會; bring anything=帶什麼東西
 where is it=在哪裡; it's at three=是三點
+will=會

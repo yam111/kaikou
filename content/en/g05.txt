@@ -1,0 +1,32 @@
+@no 5
+@title the：你知道我在講哪一個
+@term 定冠詞 the
+@pic puzzle-piece
+@can 那個漢堡真的很好吃。我可以關窗戶嗎？
+@win 成功！兩個人聊得很舒服
+@who 艾瑪
+@voice us-f2
+@src 英國文化協會 LearnEnglish：Articles: 'a', 'an', 'the' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the
+
+S 這幾句為什麼用 the，不用 a？ | 因為對方知道你在講哪一個：這間店的廁所、你們這一桌的帳單。兩個人都知道，就用 the。 | Excuse me, where's <the> restroom?=不好意思，廁所在哪裡？; Excuse me, where's <the> exit?=不好意思，出口在哪裡？; Can I get <the> check, please?=麻煩給我帳單。
+T 從 a 變成 the | 第一次講到，對方還不知道是哪一個，用 a。講過了，對方知道了，就換成 the。 | I had a burger. The burger was really good. | 我吃了一個漢堡。那個漢堡真的很好吃。
+B The burger was | 那個漢堡（那時候） |
+J The burger was really good. | 那個漢堡真的很好吃。
+B close | 關 |
+B the window | 窗戶 |
+X Can I close the window? | 我可以關窗戶嗎？ | 你跟朋友在房間裡，風吹進來好冷
+B the door | 門 |
+X Can you close the door, please? | 可以請你關門嗎？ | 朋友站在門旁邊
+T 有些習慣這樣講 | go to the beach、go to the gym、go to the bank 習慣放 the。go to work（上班）、go home（回家）、go to bed（睡覺）習慣不放。整組一起記就好。
+V 朋友站在門旁邊，你想請她關門。 | Can you close a door, please? | 「可以請你隨便關一扇門嗎？」a 是隨便一扇，可是你講的就是她旁邊那扇 | Can you close the door, please? | 可以請你關門嗎？兩個人都知道是哪一扇，用 the
+P 你想跟朋友說你超喜歡貓。 | I love cats. | 我超喜歡貓。講全部的貓，前面什麼都不放 | I love the cats. | 「我超喜歡那幾隻貓。」朋友會問你是哪幾隻
+P 你看到一家新開的店，想跟朋友說那家店很漂亮。朋友也在看。 | The shop is beautiful. | 那家店好漂亮。你們都在看，用 the | A shop is beautiful. | 「有一家店很漂亮。」朋友會問是哪一家
+D 午休回來，艾瑪在會議室等你。
+> Hi! How was lunch? | 嗨！午餐怎麼樣？
+< I had a burger. The burger was really good. | 吃了漢堡，那個漢堡很好吃 | 我吃了漢堡，那個漢堡真的很好吃。
+> Nice! It's a little cold in here. | 真好！這裡有點冷耶。
+< Can I close the window? | 問可不可以關窗戶 | 我可以關窗戶嗎？
+> Sure, thanks! It's really noisy outside. | 好啊，謝謝！外面真的好吵。
+< Can you close the door, please? | 她在門旁邊，請她關門 | 可以請你關門嗎？
+> Sure. Much better! | 好。好多了！
+W the=那個（你知道的）; the restroom=廁所; the exit=出口; the check=帳單; where's=在哪裡; how was=…怎麼樣; lunch=午餐; a little cold=有點冷; in here=這裡面; sure=好啊; thanks=謝謝; noisy=吵; much better=好多了; cats=貓; the cats=那幾隻貓; the shop=那家店; a shop=一家店; is=是; beautiful=漂亮; it's=它、這裡; was=（那時候）是; the burger=那個漢堡; i had a burger=我吃了一個漢堡; a burger=一個漢堡; a door=一扇門; close=關; outside=外面; it's really=真的很
