@@ -1,5 +1,5 @@
 // 上課的頁面：從零開始的一課、一個場合、複習。
-import { $, C, ico, pic, board, item, esc, choose, head, state, lit, nextZero, nextMan, isMan, taught, setBody, setQuiet, modeBtn, canHear, later, stageOf } from './ui.js';
+import { $, C, ico, pic, board, item, esc, choose, head, state, lit, nextZero, nextMan, isMan, kindOf, taught, setBody, setQuiet, modeBtn, canHear, later, stageOf } from './ui.js';
 import { st, my, level, save, plant, grade, due } from './store.js';
 import { view, go, back, redraw } from './nav.js';
 import { chips, zh } from './text.js';
@@ -32,13 +32,13 @@ function early(no) {
   return !C().zero.slice(0, 5).every(z => my().lv[z.no]?.end) ? '這裡的句子比較長。第一次學的話，先上「從零開始」會順很多。' : stageOf(no) && n < 5 ? `這裡比前面的 ${C().first.length} 個場合難。前面先上過幾個，會順很多。` : '';
 }
 // 怎麼講才禮貌：上完再看一次，這課最該記住的那件事（第一個說明）
-const keepIt = l => { const t = l.steps.find(s => s.k === 'tip'); return t ? `<div class="keep"><small>記住這件事</small><b>${esc(t.title)}</b><p>${esc(t.text)}</p></div>` : ''; };
+const keepIt = l => { const t = l.steps.find(s => s.k === 'tip'); return t ? `<div class="keep"><small>記住這件事</small><b>${esc(t.title)}</b><p>${esc(t.text)}</p>${l.term ? `<p class="tm">課本上叫：${esc(l.term)}</p>` : ''}</div>` : ''; };
 // 到期該複習的（課文改過、找不到的跳過）
 export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : d.by[no]; }); }
 
 // ---------- 從零開始、怎麼講才禮貌：一課 ----------
 view('lesson', (root, { no }) => {
-  const l = C().zby[no], lv = level(no), n = no % 100, own = taught(no), man = isMan(no), tag = man ? `怎麼講才禮貌　第 ${n} 課` : `第 ${n} 課`;
+  const l = C().zby[no], lv = level(no), n = no % 100, own = taught(no), man = isMan(no), tag = man ? `${kindOf(no)}　第 ${n} 課` : `第 ${n} 課`;
   let res = {};                                                          // 這次每一句念得多準、排得怎樣
   const sayBtn = x => { const cs = chips(L(), x, own, C().dict); return item(x, cs, ill(illOf(L(), cs, { t: x.t, no }), 'tiny'), pt(res, x)); };
   (async () => {
@@ -82,7 +82,7 @@ view('lesson', (root, { no }) => {
     });
     save();
     setBody();
-    const nx = man ? nextMan() : nextZero(), S0 = [...new Map(zeroSents(l).map(s => [s.t, s])).values()], top = S0.reduce((a, b) => b.t.length > a.t.length ? b : a), S = [top, ...S0.filter(s => s !== top)];      // 最完整的那句放最上面
+    const nx = man ? nextMan(kindOf(no)) : nextZero(), S0 = [...new Map(zeroSents(l).map(s => [s.t, s])).values()], top = S0.reduce((a, b) => b.t.length > a.t.length ? b : a), S = [top, ...S0.filter(s => s !== top)];      // 最完整的那句放最上面
     root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${skip ? '這課過關' : `${man ? '這一課' : `第 ${n} 課`}上完了`}</h1><p>${res.tl?.size && !res.pts.size ? `這 ${S.length} 句${NAME()}排得出來了${mean(res, S)}${canHear() ? '<br>能出聲的時候，到「練口說」補念，看準不準' : ''}` : `你現在會講這 ${S.length} 句${NAME()}${mean(res)}`}</p></div>${man ? keepIt(l) : ''}<div class="mine">${S.map(sayBtn).join('')}</div>${l.src ? `<p class="src">這一課的根據：<a href="${esc(l.src[1])}" target="_blank" rel="noopener">${esc(l.src[0])}</a></p>` : ''}
       <div class="foot stick"><div class="stack">${l.more?.length ? `<button class="cta" data-a="more">再練 ${l.more.length} 個情境，多開口幾次</button>` : ''}<button class="${l.more?.length ? 'sub' : 'cta'}" data-a="next">${nx ? `下一課：${esc(nx.title)}` : man ? '這一組都上完了，回首頁' : '去看真的會遇到的場合'}</button><button class="lk" data-a="home">今天先到這裡</button></div></div></div>`;
     choose(root).then(a => { if (a === 'more') go('more', { no }, { replace: true }); else if (a === 'next' && nx) go('lesson', { no: nx.no }, { replace: true }); else if (a) go('home'); });

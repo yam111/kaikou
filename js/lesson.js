@@ -451,6 +451,73 @@ const DO = {
     return 'ok';
   },
 
+  // 看出來（文法）：學過的句子排在一起，要看的地方亮著。先自己想，按了才看答案
+  async spot(box, s, c) {
+    const ja = L() === 'ja', lit = (w, h) => (w[0] === '<' ? `<mark>${h}</mark>` : h);
+    const fo = x => (ja ? x.hi.split(/\s+/).map(w => lit(w, rubyHtml(w.replace(/[<>]/g, '')))).join('') : esc(x.hi).replace(/&lt;(.+?)&gt;/g, '<mark>$1</mark>'));
+    const ro = x => { const at = x.hi.split(/\s+/); return x.r ? `<span class="ro">${x.r.split(' ').map((w, i) => lit(at[i] || '', esc(w))).join(' ')}</span>` : ''; };
+    const d = scr(box, '先看一看', `${para('ask', s.title)}<div class="rows">${s.items.map(x => `<div class="it hl"><span class="ln" data-lang="${L()}"><span class="fo" lang="${L()}">${fo(x)}</span>${ro(x)}<span class="zh">${esc(x.zh)}</span></span>${btns(x)}</div>`).join('')}</div>`, next('看答案', 'see'), 'list spot');
+    if (await choose(d) === null) return null;
+    $('.rows', d).insertAdjacentHTML('beforebegin', `<div class="got">${para('say', s.text)}</div>`);
+    d.classList.add('seen');
+    setTag(d, '原來是這樣', 'g');
+    setFoot(d, next('知道了'));
+    if (await choose(d) === null) return null;
+    hush();
+    return 'ok';
+  },
+
+  // 變一變（文法）：一組字從這個樣子變成那個樣子，先從頭播一遍，再一個一個考。錯的只給看，不給聲音
+  async change(box, s, c) {
+    const it = s.items, html = t => (L() === 'ja' ? rubyHtml(t) : esc(t));
+    // 變的是哪一截：從前面數，第一個不一樣的地方開始亮（切在漢字的讀音中間，就整個字亮）
+    const tail = x => {
+      const a = x.was.t, b = x.t;
+      let i = 0;
+      while (i < a.length && a[i] === b[i]) i++;
+      const cut = /[^ぁ-ゖ\]]*\[[^\]]*$/.exec(b.slice(0, i));
+      if (cut) i = cut.index;
+      return i < b.length ? `${html(b.slice(0, i))}<mark>${html(b.slice(i))}</mark>` : html(b);
+    };
+    const word = (h, r) => `<span class="cw"><b lang="${L()}">${h}</b>${r ? `<i class="ro">${roma(r)}</i>` : ''}</span>`;
+    const pair = x => word(html(x.was.t), x.was.r) + ico('next') + word(tail(x), x.r);
+    const d = scr(box, s.title, `${para('say', s.text)}<div class="chg">${it.map((x, i) => `<button class="cg" data-i="${i}">${pair(x)}<em>${esc(x.zh)}</em></button>`).join('')}</div>`, next('記住了，考考我'), 'list'), all = $$('.cg', d);
+    const one = async i => {
+      all.forEach((x, j) => x.classList.toggle('on', i === j));
+      const ok = await speak(it[i].was, { v: 0 }) && await speak(it[i], { v: 0 });
+      all[i].classList.remove('on');
+      return ok;
+    };
+    let auto = true;
+    d.addEventListener('click', e => { const b = e.target.closest('.cg'); if (b) { auto = false; one(+b.dataset.i); } });
+    (async () => { await wait(450); for (let i = 0; i < it.length && auto && d.isConnected; i++) { if (!await one(i)) return; await wait(260); } })();
+    if (await choose(d) === null) return null;
+    auto = false;
+    hush();
+    const q = shuffle(it).slice(0, 5);
+    for (let n = 0; n < q.length; n++) {
+      const x = q[n], opts = shuffle([{ ...x, ok: 1 }, ...x.bad]);
+      let bad = 0;
+      expect('ok');
+      const e = scr(box, `${esc(s.ask)}　${n + 1}／${q.length}`, `<div class="cgq">${word(html(x.was.t), x.was.r)}</div>${para('mean', x.zh)}<div class="opts pick say">${opts.map((o, i) => `<button data-a="${o.ok ? 'ok' : i}">${plainLine(o)}</button>`).join('')}</div>`, '');
+      for (;;) {
+        const a = await choose(e);
+        if (a === null) return null;
+        if (a === 'ok') break;
+        bad++;
+        const b = $(`.pick [data-a="${a}"]`, e);
+        b.classList.add('nope');
+        b.disabled = true;
+      }
+      const f = scr(box, bad ? '是這一個' : '選對了', `<div class="cgq">${pair(x)}</div>${para('mean', x.zh)}${hearBtns(x)}`, next(n + 1 < q.length ? '下一個' : '下一步'));
+      $('.tag', f).classList.toggle('g', !bad);
+      speak(x, { v: 0, box: $('.hl', f) });
+      if (await choose(f) === null) return null;
+      hush();
+    }
+    return 'ok';
+  },
+
   // 對方會這樣說：聽，不用講
   async listen(box, s, c) {
     const cs = chips(L(), s, c.own, c.dict);
@@ -771,7 +838,7 @@ export async function runSteps(root, steps, c) {
   c.proud = () => proud ? false : (proud = true);
   const arts = s => (s.k === 'tell' ? [sceneOf(L(), s.no ?? c.no)] : s.k === 'talk' ? s.pic ? [s.pic] : [sceneOf(L(), s.no ?? c.no), eventOf(L(), s.no ?? c.no, 0), eventOf(L(), s.no ?? c.no, 1)] : (s.items || (s.t ? [s] : [])).flatMap(x => art(x, chips(L(), x, s.own || c.own, s.dict || c.dict), c))).filter(Boolean);
   load(q.flatMap(arts));                                                   // 這一課的圖一次抓好，斷網也看得到
-  const sounds = s => (s.k === 'tell' ? [s.ask, s.end, ...s.pts, ...s.pts.map(x => x.q)] : s.k === 'talk' ? s.lines.filter(x => x.a) : s.k === 'grid' ? s.items : s.a ? [s] : []).flatMap(x => x.a.map(src));
+  const sounds = s => (s.k === 'tell' ? [s.ask, s.end, ...s.pts, ...s.pts.map(x => x.q)] : s.k === 'talk' ? s.lines.filter(x => x.a) : s.k === 'change' ? s.items.flatMap(x => [x.was, x]) : s.items || (s.a ? [s] : [])).flatMap(x => x.a.map(src));
   for (let i = c.from || 0; i < q.length; i++) {
     bar.style.width = `${100 * i / q.length}%`;
     preload(q.slice(i, i + 3).flatMap(sounds));

@@ -539,3 +539,19 @@ u{text-decoration:none}
 .scr .cue,.ng .why,.ng .lit,.opts.say em,.nos p,.keep b,.keep p{overflow-wrap:anywhere}
 .tight .ng{padding:10px 14px 11px}.tight .ng .ln .fo{font-size:19px;line-height:1.6}.tight .ng .why{font-size:16.5px;margin-top:4px}.tight .nos p{font-size:14.5px;line-height:1.5}.tight .nos{padding-top:8px}
 .tight .opts.say{gap:7px}.tight .opts.say button{padding:7px 14px 8px;min-height:50px}.tight .opts.say .ln .fo{font-size:16.5px;line-height:1.7}
+
+/* 文法：看出來（學過的句子排在一起，要看的地方亮著）、變一變（一個字從這個樣子變成那個樣子） */
+.scr mark{background:none;color:var(--lamp)}
+.spot .ln span{display:block}.spot .zh{font-size:16px;line-height:1.5;color:var(--dim)}
+.spot .fo mark{border-bottom:3px solid var(--lamp);padding:0 2px 1px}.spot .ro mark{font-weight:700}
+.got{width:100%;padding:12px 16px 13px;border-radius:16px;background:var(--wall);border:1px solid var(--line);text-align:left}
+.chg{display:grid;gap:8px;width:100%}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.1fr) auto;align-items:center;gap:10px;min-height:56px;padding:7px 14px;border-radius:14px;background:var(--plate);text-align:left}
+.cg.on{box-shadow:inset 0 0 0 2px var(--lamp)}
+.cg svg,.cgq svg{width:16px;height:16px;color:var(--dim)}
+.cw b{display:block;font:600 19px/1.5 var(--fo);color:var(--text);overflow-wrap:anywhere}.cw .ro{display:block;font-style:normal;font-size:14px;line-height:1.35;color:var(--dim)}
+.cg>.cw:first-child b{color:var(--dim);font-weight:500}
+.cg em{font-style:normal;font-size:15px;line-height:1.4;color:var(--dim);max-width:5em}
+.cgq{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}.cgq .cw{text-align:center}.cgq .cw b{font-size:clamp(24px,7.6vw,32px)}.cgq .cw .ro{font-size:16px}
+.keep .tm{font-size:14.5px;color:var(--lamp)}
+.tight .cg{min-height:44px;padding:4px 12px}.tight .cg .cw b{font-size:17px;line-height:1.4}.tight .cg .cw .ro{font-size:12.5px}.tight .chg{gap:6px}.tight .got{padding:8px 12px}.tight.spot .ask{font-size:20px;line-height:1.4}.tight.seen .ask{display:none}

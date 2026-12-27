@@ -1,0 +1,35 @@
+@no 1
+@title am、is、are 不能省
+@after 15
+@term be 動詞
+@pic puzzle-piece
+@can 我好累。她人很好。我不餓。
+@win 成功！跟新同事聊起來了
+@who 同事 Mia
+@voice us-f
+@src 英國文化協會 LearnEnglish：Present simple of 'to be' | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-to-be
+
+S 這幾句你都學過。中文沒有、英文有的，是哪一小塊？ | 'm 就是 am，'s 就是 is。中文說「真的很好吃」，沒有這個字；英文一定要有，不然句子是斷的。 | I<'m> from Taiwan.=我從台灣來。; It<'s> really good.=真的很好吃。; It<'s> cold.=好冷。
+T 看你在講誰 | 講自己用 am。講一個人、一樣東西，用 is。講「你」，還有兩個以上，用 are。平常講話會跟前面的字黏在一起。
+C 黏在一起的樣子 | 點一點，聽聽看黏起來怎麼念。那一撇是少掉一個字母的記號，不能不寫。 | 黏在一起是哪一個？ | I am > I'm = 我 ~ I'am ~ Im; you are > you're = 你 ~ your ~ you's; he is > he's = 他 ~ his ~ he're; she is > she's = 她 ~ shes ~ she're; it is > it's = 它、這個 ~ its ~ it're; we are > we're = 我們 ~ were ~ we's; they are > they're = 他們 ~ their ~ there
+V 同事問你怎麼沒精神。你想說你好累。 | I very tired. | 「我很累。」少了 am，句子是斷的。very 不能代替它 | I'm really tired. | 我好累。先說 I'm，再說怎麼樣
+B really tired | 好累 |
+J I'm really tired. | 我好累。
+B she's | 她 | 後面直接說她怎麼樣。
+B really nice | 人很好 |
+J She's really nice. | 她人很好。
+B they're | 他們 |
+X They're really nice. | 他們人很好。
+B not hungry | 不餓 | 說「不」，就在 am、is、are 後面加 not。
+X I'm not hungry. | 我不餓。 | 同事找你吃午餐，你剛吃過
+P 你跟朋友逛街，看到一件外套貴得嚇人。 | It's so expensive. | 好貴喔。東西用 it，後面接 's | It so expensive. | 「它好貴。」少了 is，句子是斷的 | Is so expensive. | 「好貴。」少了前面的 it。中文可以不說「它」，英文不行
+P 有人問你爸媽在哪裡。他們在日本。 | They're in Japan. | 他們在日本。兩個人，用 are | They in Japan. | 「他們在日本。」少了 are | They's in Japan. | 「他們在日本。」兩個以上不能用 is
+D 新同事 Mia 第一天上班，午休時跟你聊天。
+> Hi, I'm Mia. I'm new here. | 嗨，我是 Mia，我是新來的。
+< Hi, I'm Alex. Nice to meet you. | 說你的名字，很高興認識她 | 嗨，我是艾力克斯，很高興認識你。
+> Nice to meet you too! How's the team? | 我也很高興認識你！大家好相處嗎？
+< They're really nice. | 他們人很好 | 他們人很好。
+> Great! Do you want to get lunch? | 太好了！要去吃午餐嗎？
+< Sorry, I'm not hungry. How about coffee? | 你不餓，問她喝咖啡怎麼樣 | 不好意思，我不餓。喝咖啡怎麼樣？
+> Sounds good! | 好啊！
+W from Taiwan=從台灣來; really good=真的很好（吃）; cold=冷; I am=我（是）; you are=你（是）; he is=他（是）; she is=她（是）; it is=它（是）; we are=我們（是）; they are=他們（是）; so expensive=好貴; in Japan=在日本; new here=新來的; nice to meet you=很高興認識你; too=也; how's=怎麼樣; the team=這個團隊; great=太好了; do you want to=你想不想; get lunch=去吃午餐; sorry=不好意思; how about=…怎麼樣; coffee=咖啡; sounds good=聽起來不錯; Alex=艾力克斯; Mia=Mia（她的名字）; hi=嗨; really=真的; it's=它、這個; i'm=我

@@ -80,9 +80,12 @@ export function closeSheet() {
 }
 
 // ---- 課程資料 ----
-// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 怎麼講才禮貌的課
+// 編號：1～30 初階的場合、101～120 從零開始的課、201～ 和 301～ 進階的場合、401～ 怎麼講才禮貌的課、501～ 文法的課
 const DATA = {}, LATER = {};
-export const isMan = no => no > 400 && no < 500, isZero = no => (no > 100 && no < 200) || isMan(no), stageOf = no => no > 200 && no < 400 ? Math.floor(no / 100) : 0;
+// 可以跳著上的課是哪一組（不是的話是空的）
+const KIND = { 4: '怎麼講才禮貌', 5: '文法' };
+export const kindOf = no => KIND[Math.floor(no / 100)] || '';
+export const isMan = no => !!kindOf(no), isZero = no => (no > 100 && no < 200) || isMan(no), stageOf = no => no > 200 && no < 400 ? Math.floor(no / 100) : 0;
 // 一個場合裡所有的句子
 const linesOf = l => [l.say.map(k => k.s), l.hear, l.trap, l.generic, l.sim.end, l.tell ? [l.tell.ask, l.tell.end, ...l.tell.pts, ...l.tell.pts.map(p => p.q)] : [], l.sim.turns.map(t => [t.npc, t.ans, t.info, Object.values(t.react).flat(), t.easy || []].flat())].flat(2);
 function put(d, levels) {
@@ -121,10 +124,10 @@ export async function course(lang = st().lang) {
     d.more ||= [];
     d.all = !d.more.length;
     d.zero ||= [];                                                       // 從零開始的課
-    d.man ||= [];                                                        // 怎麼講才禮貌的課：走法跟從零開始一樣，只是可以跳著上
+    d.man ||= [];                                                        // 怎麼講才禮貌、文法的課：走法跟從零開始一樣，只是可以跳著上
     d.zby = Object.fromEntries([...d.zero, ...d.man].map(l => [l.no, l]));
     d.snd = {};                                                          // 教過的每一塊 → 聲音，點那一塊就念給他聽
-    for (const l of Object.values(d.zby)) for (const s of l.steps) for (const x of s.k === 'grid' ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
+    for (const l of Object.values(d.zby)) for (const s of l.steps) for (const x of ['grid', 'change'].includes(s.k) ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
     DATA[lang] = d;
   }
   learn(lang);
@@ -237,7 +240,7 @@ export function nextNo(skip = 0) {
   return 0;
 }
 // 從零開始：下一課是哪一課（全部上完是 undefined）
-export const nextZero = () => C().zero.find(l => !my().lv[l.no]?.end), nextMan = () => C().man.find(l => !my().lv[l.no]?.end);
+export const nextZero = () => C().zero.find(l => !my().lv[l.no]?.end), nextMan = kind => C().man.find(l => kindOf(l.no) === kind && !my().lv[l.no]?.end);
 // 這個場合的招牌。live：跟著對方的聲音亮
 export const board = (l, cls = '') => `<div class="board ${cls}" style="--sc:${l.sg?.c || '#1b1812'};--w:${l.sg?.w || 4}"><b class="${l.sg?.f || ''}" lang="${st().lang}">${esc(l.sign)}</b></div>`;
 

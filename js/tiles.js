@@ -63,7 +63,7 @@ export function sounds(s, no, o) {
     if (l.no > no) break;
     for (const x of l.steps) {
       if (l.no === no && x.k === 'block' && x.t === s.t) break;
-      for (const y of x.k === 'grid' ? x.items : x.k === 'block' ? [x] : []) bits(y.t).forEach(w => old.add(w));
+      for (const y of ['grid', 'change'].includes(x.k) ? x.items : x.k === 'block' ? [x] : []) bits(y.t).forEach(w => old.add(w));
       if (x.k === 'block') x.m.flat().forEach(([r, , k]) => all.set(r, hira(k)));
     }
   }

@@ -23,7 +23,7 @@ export function zeroSteps(l) {
   for (const s of l.steps) {
     const x = { ...s };
     if (s.k === 'block') fresh.add(chips(lang(), s, own)[0]?.k);
-    if (s.k === 'grid') s.items.forEach(i => fresh.add(chips(lang(), i, own)[0]?.k));
+    if (['grid', 'change'].includes(s.k)) s.items.forEach(i => fresh.add(chips(lang(), i, own)[0]?.k));
     if (['join', 'swap', 'recall'].includes(s.k)) {
       const ks = chips(lang(), s, own).map(c => c.k);
       x.rid = `z:${l.no}:${n++}`;
@@ -35,13 +35,13 @@ export function zeroSteps(l) {
   return half(out);
 }
 // 上到一半停一下：找最中間、剛好講完一句的地方，把前面學的列出來看一看、聽一聽
-const LONG = { block: 2, join: 4, swap: 2, recall: 2, listen: 1, quiz: 2, grid: 8, kana: 4, tip: 1, talk: 8, versus: 2, pick: 2 };
+const LONG = { block: 2, join: 4, swap: 2, recall: 2, listen: 1, quiz: 2, grid: 8, kana: 4, tip: 1, talk: 8, versus: 2, pick: 2, spot: 3, change: 8 };
 function half(S) {
   const len = s => s.free ? 1 : LONG[s.k], all = S.reduce((a, s) => a + len(s), 0);
   let at = 0, best = 1, sum = 0;
   S.forEach((s, i) => {
     const off = Math.abs(sum / all - .5) + (s.k === 'tip' ? .1 : 0);
-    if (i && i < S.length - 2 && ['join', 'swap', 'recall'].includes(S[i - 1].k) && ['block', 'grid', 'listen', 'quiz', 'kana', 'tip', 'pick'].includes(s.k) && off < best) { best = off; at = i; }
+    if (i && i < S.length - 2 && ['join', 'swap', 'recall'].includes(S[i - 1].k) && ['block', 'grid', 'listen', 'quiz', 'kana', 'tip', 'pick', 'change'].includes(s.k) && off < best) { best = off; at = i; }
     sum += len(s);
   });
   if (!at) return S;
@@ -54,7 +54,7 @@ function half(S) {
 export function zeroSents(l) {
   if (l.sents) return l.sents;
   const own = taught(l.no), ks = x => chips(lang(), x, own, C().dict).map(c => c.k), S = l.steps.filter(s => ['join', 'swap', 'recall'].includes(s.k)), have = new Set(S.map(s => plain(lang(), s.t))), old = new Set(S.flatMap(ks));
-  const nu = new Set(l.steps.flatMap(s => s.k === 'block' ? [ks(s)[0]] : s.k === 'grid' ? s.items.map(x => ks(x)[0]) : []));
+  const nu = new Set(l.steps.flatMap(s => s.k === 'block' ? [ks(s)[0]] : ['grid', 'change'].includes(s.k) ? s.items.map(x => ks(x)[0]) : []));
   for (const x of l.steps.flatMap(s => s.k === 'talk' ? s.lines : [])) {
     if (x.who !== 'me' || have.has(plain(lang(), x.t))) continue;
     const k = ks(x);

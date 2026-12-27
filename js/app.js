@@ -1,5 +1,5 @@
 // 開口：第一次打開、首頁、設定、分頁。
-import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet, later, nextMan } from './ui.js';
+import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet, later, nextMan, kindOf } from './ui.js';
 import { warm, EAR, log } from './ear.js';
 import { romaOf } from './match.js';
 import { points } from './rate.js';
@@ -42,11 +42,15 @@ function road(ends) {
   const stop = (k, i, t, sub, cls) => `<button data-to="${k}" class="${cls}"><i>${cls === 'ok' ? ico('ok') : i}</i><b>${t}</b><small>${sub}</small></button>`;
   return `<div class="road">${stop('zero', 1, '從零開始', `${ends}／${d.zero.length} 課`, a ? 'ok' : 'now')}${stop('scene', 2, `${d.first.length} 個場合`, n ? `初階，上完 ${n} 個` : '初階', b ? 'ok' : a ? 'now' : '')}${more.length ? stop('more', 3, '進階場合', m ? `上完 ${m}／${more.length} 個` : `${more.length} 個`, m >= more.length ? 'ok' : a && b ? 'now' : '') : ''}</div>`;
 }
-// 怎麼講才禮貌：上過第一課就放在上面，還沒上過課的放在「從零開始」下面，不跟第一課搶
-function manRow() {
-  const S = C().man, n = S.filter(l => my().lv[l.no]?.end).length;
-  return S.length ? `<button class="row1" data-tab="manners">${pic('chats-circle')}<span><b>怎麼講才禮貌</b><small>${n ? `上完 ${n}／${S.length} 課` : `哪句太直接，換成哪一句。${S.length} 課`}</small></span>${ico('next')}</button>` : '';
-}
+// 可以跳著上的課，一組一列：上過第一課就放在上面，還沒上過課的放在「從零開始」下面，不跟第一課搶
+const KINDS = {
+  怎麼講才禮貌: ['chats-circle', '哪句太直接，換成哪一句', '話沒講錯，對方聽了還是可能不舒服。每一課講一種情況：哪一句先不要講，換成哪一句。照順序上，或挑最常遇到的都可以。'],
+  文法: ['puzzle-piece', '學過的句子，為什麼這樣講', '你已經會講的句子，為什麼是這樣排、別的字怎麼換進去。一課只講一件事，照順序上最順。'],
+};
+const manRows = () => Object.entries(KINDS).map(([k, [p, sub]]) => {
+  const S = C().man.filter(l => kindOf(l.no) === k), n = S.filter(l => my().lv[l.no]?.end).length;
+  return S.length ? `<button class="row1" data-kind="${k}">${pic(p)}<span><b>${k}</b><small>${n ? `上完 ${n}／${S.length} 課` : `${sub}。${S.length} 課`}</small></span>${ico('next')}</button>` : '';
+}).join('');
 const moreNos = () => C().more.flatMap(s => s.groups.flatMap(g => g.nos));
 // 一段場合照主題分組，一組一格。s：第幾段（0 初階）
 const tiles = (gs, s) => `<div class="grp">${gs.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}" data-s="${s}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
@@ -63,11 +67,11 @@ view('home', (root, { to }) => {
     ${hero}
     ${ends ? `<button class="row1" data-tab="talk">${ill('chat', 'tiny')}<span><b>練口說</b><small>${saidToday() ? `今天開口 ${saidToday()} 次，再練一輪` : '對方問你馬上回，再演兩段情境'}</small></span>${ico('next')}</button>` : ''}
     ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>先複習 ${rv} 句</b><small>之前上過的，快忘了</small></span>${ico('next')}</button>` : ''}
-    ${ends ? manRow() : ''}
+    ${ends ? manRows() : ''}
     ${road(ends)}
     <h2 class="sec" id="zero">從零開始<i>${can ? `會講 ${can} 句` : `${zs.length} 課`}</i>${zs.length - ends > 2 ? '<button class="lk" data-check>先考一考</button>' : ''}</h2>
     <div class="path">${zs.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no - 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>
-    ${ends ? '' : manRow()}
+    ${ends ? '' : manRows()}
     <h2 class="sec" id="scene">真的會遇到的場合<i>${d.first.length} 個，初階</i></h2>
     <p class="secp">上完「從零開始」再來最順。急著用也可以直接挑。</p>
     ${tiles(d.groups, 0)}
@@ -84,6 +88,7 @@ view('home', (root, { to }) => {
     else if (b.hasAttribute('data-check')) go('check');
     else if (b.dataset.no) go('level', { no: +b.dataset.no });
     else if (b.dataset.g) go('group', { i: +b.dataset.g, s: +b.dataset.s });
+    else if (b.dataset.kind) go('manners', { k: b.dataset.kind });
     else if (b.dataset.tab) go(b.dataset.tab);
     else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); if (!st().set.quiet) warm(st().lang); redraw(); $('#view').scrollTop = 0; idle(); } else if (b.hasAttribute('data-set-open')) settings();
   };
@@ -96,12 +101,12 @@ view('group', (root, { i, s }) => {
   root.onclick = e => { const b = e.target.closest('[data-no]'); if (b) go('level', { no: +b.dataset.no }); };
 });
 
-// ---------- 怎麼講才禮貌：可以從頭上，也可以挑最常遇到的 ----------
-view('manners', root => {
-  const S = C().man, z = nextMan();
-  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>怎麼講才禮貌</h1><span class="ic"></span></div>
-    <p class="secp mn">話沒講錯，對方聽了還是可能不舒服。每一課講一種情況：哪一句先不要講，換成哪一句。照順序上，或挑最常遇到的都可以。</p>
-    <div class="path">${S.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no % 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>`;
+// ---------- 怎麼講才禮貌、文法：可以從頭上，也可以挑著上 ----------
+view('manners', (root, { k = '怎麼講才禮貌' }) => {
+  const S = C().man.filter(l => kindOf(l.no) === k), z = nextMan(k), early = l => l.after && !my().lv[100 + l.after]?.end;
+  root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="回去">${ico('back')}</button><h1>${k}</h1><span class="ic"></span></div>
+    <p class="secp mn">${KINDS[k][2]}</p>
+    <div class="path">${S.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no % 100}</i><span><b>${esc(l.title)}</b><small>${early(l) ? `「從零開始」上完第 ${l.after} 課再來最順` : esc(l.can)}</small></span></button>`; }).join('')}</div>`;
   root.onclick = e => { const b = e.target.closest('[data-z]'); if (b) go('lesson', { no: +b.dataset.z }); };
 });
 
