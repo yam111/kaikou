@@ -40,7 +40,7 @@ def kk(ph):
 
 
 # 字典第一種念法不是課文裡的意思，或不是台灣課本的寫法：自己指定
-FIX = {'a': 'ə', 'the': 'ðə', 'an': 'ən', 'and': 'ænd', 'to': 'tu', 'of': 'əv', 'for': 'fɔr', 'excuse': 'ɪkˋskjuz', 'use': 'juz', 'live': 'lɪv', 'read': 'rid', 'close': 'kloz', 'coffee': 'ˋkɔfi',
+FIX = {'a': 'ə', 'the': 'ðə', 'an': 'ən', 'and': 'ænd', 'to': 'tu', 'of': 'əv', 'for': 'fɔr', 'excuse': 'ɪkˋskjuz', 'use': 'juz', 'live': 'lɪv', 'read': 'rid', 'wind': 'wɪnd', 'close': 'kloz', 'coffee': 'ˋkɔfi',
        'wifi': 'ˋwaɪˏfaɪ', 'fi': 'faɪ', 'wi': 'waɪ', 'pop': 'pɑp', 'k': 'ke', 'unsweetened': 'ʌnˋswitn̩d', 'minibar': 'ˋmɪnɪˏbɑr', 'lowercase': 'ˋloɚˏkes', 'ramen': 'ˋrɑmən', 'aids': 'edz',
        'id': 'ˋaɪˋdi', 'perfect': 'ˋpɝfɪkt', 'refund': 'ˋriˏfʌnd', 'refunds': 'ˋriˏfʌndz', 'refills': 'ˋrifɪlz', 'separate': 'ˋsɛprət', 'used': 'just', 'discount': 'ˋdɪskaʊnt', 'discounts': 'ˋdɪskaʊnts', 'insert': 'ɪnˋsɝt',
        'sunscreen': 'ˋsʌnˏskrin', 'umbrella': 'ʌmˋbrɛlə', 'upset': 'ʌpˋsɛt', 'sometimes': 'ˋsʌmˏtaɪmz', 'enjoy': 'ɪnˋdʒɔɪ', 'enjoying': 'ɪnˋdʒɔɪɪŋ', 'exit': 'ˋɛksɪt', 'february': 'ˋfɛbruˏɛri', 'thirty': 'ˋθɝti', 'usually': 'ˋjuʒuəli', 'actually': 'ˋæktʃuəli',
@@ -53,7 +53,7 @@ FIX.update({d + s: v + z for d, v in {'monday': 'ˋmʌnˏde', 'tuesday': 'ˋtuz�
 FIX.update(x.split('=') for x in ("aww=ɔ coulda=ˋkʊdə couldja=ˋkʊdʒə coupla=ˋkʌplə cuppa=ˋkʌpə didja=ˋdɪdʒə letcha=ˋlɛtʃə meetcha=ˋmitʃə shoulda=ˋʃʊdə sorta=ˋsɔrtə whaddaya=ˋwʌdəjə whatcha=ˋwʌtʃə "
                                   "where'dja=ˋwɛrdʒə woulda=ˋwʊdə wouldja=ˋwʊdʒə kinda=ˋkaɪndə outta=ˋaʊtə lemme=ˋlɛmi 'im=ɪm 'er=ɚ").split())
 # 同一個字換個地方念法就不同。「live music」＝後面接 music 的 live；「so+close」＝前面是 so 的 close
-NEXT = {'live music': 'laɪv', 'live shows': 'laɪv', 'live show': 'laɪv', 'better+live': 'laɪv', 'close to': 'klos', 'so+close': 'klos', 'stay+close': 'klos', "you're+close": 'klos', 'guys+close': 'klos', 'too+close': 'klos', 'very+close': 'klos',
+NEXT = {'live from': 'laɪv', 'used the': 'juzd', 'read it': 'rɛd', 'live music': 'laɪv', 'live shows': 'laɪv', 'live show': 'laɪv', 'better+live': 'laɪv', 'close to': 'klos', 'so+close': 'klos', 'stay+close': 'klos', "you're+close": 'klos', 'guys+close': 'klos', 'too+close': 'klos', 'very+close': 'klos',
         **{w + '+close': 'klos' for w in ("seem", "was", "is", "i'm", "they're", "pretty")}, "haven't+used": 'juzd', "should've+used": 'juzd', 'used up': 'juzd', 'could+refund': 'rɪˋfʌnd', "should've+read": 'rɛd', "haven't+read": 'rɛd'}
 W = r"(?<![0-9a-z'])[a-z]+(?:'[a-z]+)*"                                     # 22nd 的 nd 不是一個字
 _d = {}

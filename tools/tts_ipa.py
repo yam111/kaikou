@@ -2,6 +2,7 @@
 # 語音辨識（tts_check.py en）抓不到「拼法一樣、念法不同」的字：live 住／現場、close 關／近，寫出來都一樣，這個抓得到。
 #   python tools/tts_ipa.py hear          聽（聽過的記住，只聽新的）
 #   python tools/tts_ipa.py gate          聲音跟音標念法不同的，要 0 個。聲音錯就在 tools/tts_fix.json 換個寫法（close → cloze），音標錯就改 tools/kk.py 的 FIX、NEXT
+#   python tools/tts_ipa.py other [0.9] [ok]  聲音比較像另一個字、意思就變了的（can't 念成 can）；看過沒問題的加 ok 記起來
 #   python tools/tts_ipa.py show [0.75]   離字典最遠的列出來看（單獨一個短字常常只是模型聽不準）
 # 模型：facebook/wav2vec2-lv-60-espeak-cv-ft（Apache 2.0），放 C:/tmp/kaikou/model_en；字典用 kk.py 那份。聽到的放 C:/tmp/kaikou/tts/heard_ipa.json
 import itertools, json, os, re, subprocess, sys
@@ -207,11 +208,47 @@ def gate():
     return len(bad) + len(miss)
 
 
+
+# 逐句看過沒問題的（自然連音、模型聽岔）：{代號: [聽成什麼…]}。看過一批沒問題就 other .9 ok 記起來，下次只列新的
+OKAY = os.path.join(ROOT, 'tools', 'heard_ok.json')
+
+
+def other(least=.9, keep=False):
+    """整句的聲音聽起來更像「另一個字」，意思就變了的：was 念成 is、could 念成 can、has 念成 is。
+    語音辨識聽成別的字、音標模型也覺得那個字比較像，兩邊都這樣才算。改法：tools/tts_fix.json 在那個字後面加逗號（What does, your friend like?）"""
+    import difflib
+    he, done, bad = json.load(open('C:/tmp/kaikou/tts/heard_en.json', encoding='utf-8')), json.load(open(OUT, encoding='utf-8')), []
+    fine = json.load(open(OKAY, encoding='utf-8')) if os.path.exists(OKAY) else {}
+    for h, x in E.items():
+        if h not in he or h not in done:
+            continue
+        a, b = toks(x['text']), toks(re.sub(r'\d+', ' ', he[h]))
+        if a == b or len(a) < 2:
+            continue
+        for t, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+            if t != 'replace' or j - i > 2 or l - k > 2 or not all(prons(w) for w in a[i:j] + b[k:l]):
+                continue
+            c = [min(best(' '.join(v), flat(y.split()))[0] for y in done[h]) for v in (a, a[:i] + b[k:l] + a[j:])]
+            if c[1] <= c[0] - least and ' '.join(b[k:l]) not in fine.get(h, []):
+                bad.append((' '.join(a[i:j]), ' '.join(b[k:l]), x['v'][6:9], h, x['text'], done[h][0]))
+    print('聲音比較像另一個字的 %d 處' % len(bad))
+    for r in bad:
+        print('  %s → 聽起來像 %s ｜ %s %s ｜ %s ｜ %s' % r)
+    if keep:
+        fine = {h: w for h, w in fine.items() if h in E}
+        for r in bad:
+            fine[r[3]] = sorted({*fine.get(r[3], []), r[1]})
+        json.dump(fine, open(OKAY, 'w', encoding='utf-8', newline=''), ensure_ascii=False, indent=0)
+    return len(bad)
+
+
 if __name__ == '__main__':
     c = sys.argv[1]
     if c == 'hear':
         hear()
     elif c == 'show':
         show(float(sys.argv[2]) if len(sys.argv) > 2 else .75)
+    elif c == 'other':
+        other(float(sys.argv[2]) if len(sys.argv) > 2 else .9, 'ok' in sys.argv)
     else:
         sys.exit(1 if gate() else 0)
