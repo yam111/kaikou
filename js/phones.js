@@ -45,7 +45,7 @@ function word(w, K, prev, next) {
 }
 
 const NAMES = new Set(['リン', 'alex', 'lin']);
-const enWords = c => c.h.replace(/&(quot|lt|gt);/g, '').replace(/&amp;/g, '&').replace(/<[^>]+>/g, '').toLowerCase().replace(/’/g, "'").split(/\s+/).map(w => w.replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '').replace(/s'$/, 's'));
+const enWords = c => c.h.replace(/&(quot|lt|gt);/g, '').replace(/&amp;/g, '&').replace(/<[^>]+>/g, '').toLowerCase().replace(/’/g, "'").split(/\s+/).map(w => w.replace(/^[^a-z0-9$]+|[^a-z0-9']+$/g, '').replace(/s'$/, 's'));
 // 回傳 { ph: [[第幾格, 音], …], of: [每一格屬於第幾塊] }；有名字（講自己的）或查不到的字就回傳 null
 export function phones(lang, x, cs) {
   const ph = [], of = [], ws = [], all = lang === 'ja' ? [] : cs.flatMap(enWords).filter(Boolean);

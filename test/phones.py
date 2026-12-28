@@ -9,6 +9,7 @@ OUT = 'C:/tmp/kaikou/pron/ph_map.json'
 JS = """async lang => { const T = await import('./js/text.js'), P = await import('./js/phones.js'), U = await import('./js/ui.js'), d = (await U.later(lang), kk.C()), el = document.createElement('div'), own = U.taught(999), all = new Map(), out = [];
   for (const l of [...d.zero, ...d.man]) for (const s of [...l.steps, ...(l.more || [])]) for (const x of [s, ...(s.items || []), ...(s.lines || [])]) if (x.t && !all.has(x.t)) all.set(x.t, [x, s.k === 'block', own]);
   for (const l of d.levels) { const w = U.taught(999, l.word); for (const x of [l.say.map(k => k.s), l.sim.turns.map(t => t.ans), l.tell?.pts || []].flat(3)) if (x.t && !all.has(x.t)) all.set(x.t, [x, false, w]); }
+  for (const lv of d.exams) { await U.exams(lv.id, lang); for (const x of Object.values(d.xs[lv.id].items)) for (const y of x.k === 'repeat' || x.k === 'aloud1' ? [x] : x.k === 'aloud2' ? x.x : x.k === 'reply' ? x.ans : []) if (!all.has(y.t)) all.set(y.t, [y.gl ? y : { ...y, gl: d.xs[lv.id].gl }, false, {}]); }      // 考試的口說
   for (const [t, [x, big, w]] of all) { const cs = T.chips(lang, x, w, d.common), p = P.phones(lang, x, cs); if (!p) { out.push([t]); continue; }
     el.innerHTML = T.chipsHtml(cs); const a = el.querySelectorAll(lang === 'ja' ? '.ro u' : '.fo u').length; let b = p.of.length;
     if (big) { el.innerHTML = T.bigHtml(lang, x); b = el.querySelectorAll(lang === 'ja' ? '.bt i' : '.one u').length; }

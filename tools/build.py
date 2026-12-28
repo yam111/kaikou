@@ -2,6 +2,7 @@
 import hashlib, json, os, re, subprocess, sys
 import course as C
 import exam
+import gept
 import extra
 import gloss
 import kk
@@ -186,17 +187,25 @@ def main():
                 x['r'], x['a'] = C.romaji(x['t']), [au(x, 'f')]
                 x['v'] = [{'t': t, 'zh': zh, 'r': C.romaji(t), 'a': [au({'t': t}, 'm')]} for t, zh in x['v']]
             out['kana'] = {x['c']: {'r': x['r'], 'a': au({'t': x['c'], **x}, 'f', -10)} for x in extra.kana()}
-        f = os.path.join(C.ROOT, 'data', 'ja_x.json')                     # 考日檢：自成一包，閒著的時候才抓
-        if lang == 'ja' and os.path.exists(exam.SRC):
-            x = exam.pack(lang, au, voices)
-            json.dump(x, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-            out['exam'] = {'lv': x['lv'], 'n': len(x['items']), 'kinds': len(x['kinds']), 'mock': len(x['mock'])}
-            print('考日檢 %s：%d 題、模擬考 %d 回、檔案 %.0f KB' % (x['lv'], len(x['items']), len(x['mock']), os.path.getsize(f) / 1024))
-        tl, own = tiles.pack(lang), {k: int(name.split('-')[2][:1]) if name[:3] == 'adv' else 's' if name[:5] == 'story' else 't' if name[:4] == 'show' else 0 for name, ls, _ in tiles.rows(lang, '') for k, _, _ in ls}
+        tl, own = tiles.pack(lang), {k: int(name.split('-')[2][:1]) if name[:3] == 'adv' else 's' if name[:5] == 'story' else 't' if name[:4] == 'show' else name.split('-')[1] if name[:4] == 'exam' else 0 for name, ls, _ in tiles.rows(lang, '') for k, _, _ in ls}
         out['tiles'] = {k: v for k, v in tl.items() if not own.get(k)}   # 不出聲排句子：每一句還有哪些排法也對、多放哪幾塊用不到的
         no = []
         if lang == 'en':                                                 # 音標：一打開就要的跟課文放一起，進階場合才用到的字放在那一包
             out['kk'], no = kk.table(out)
+        out['exams'] = []
+        for lv, m in {'ja': [('n5', exam)], 'en': [('g1', gept)]}[lang]:      # 考日檢、考英檢：一級一包，閒著的時候才抓
+            if not os.path.exists(m.SRC):
+                continue
+            x = m.pack(lang, au, voices)
+            x['tiles'] = {k: v for k, v in tl.items() if own.get(k) == lv}
+            if lang == 'en':
+                x['kk'], n = kk.table(x, out['kk'])
+                x['kk'].update(kk.digits(y['t'] for q in x['items'].values() for y in ([q] if q['k'] in ('repeat', 'aloud1') else q['x'] if q['k'] == 'aloud2' else q['ans'] if q['k'] == 'reply' else [])))      # 要他念的句子裡的數字
+                no += n
+            f = os.path.join(C.ROOT, 'data', '%s_%s.json' % (lang, lv))
+            json.dump(x, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            out['exams'].append({'id': lv, 'n': len(x['items']), 'kinds': len(x['kinds']), 'mock': len(x['mock'])})
+            print('%s：考試 %s %d 題、模擬考 %d 回、會考的字 %d 個、檔案 %.0f KB' % (lang, x['lv'], len(x['items']), len(x['mock']), sum(len(s['ws']) for s in x['words']), os.path.getsize(f) / 1024))
         for i in (2, 3):
             f = os.path.join(C.ROOT, 'data', '%s%d.json' % (lang, i))
             if ds[i]:

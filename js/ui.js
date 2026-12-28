@@ -134,10 +134,10 @@ export function tales(kind = 's', lang = st().lang) {
     if (st().lang === lang) learn(lang);
   }).catch(e => { TALE[k] = null; throw e; });
 }
-// 考日檢的題目（data/ja_x.json）：自成一包，跟課文分開。點一個字查得到中文，是因為那張對照表也放進 d.sby
-export function exams() {
-  const d = DATA.ja;
-  return TALE.x ||= read('ja_x').then(p => { d.x = p; d.sby.x5 = { gl: p.gl }; }).catch(e => { TALE.x = null; throw e; });
+// 考試的題目：一級一包（data/ja_n5.json、data/en_g1.json），跟課文分開，放進 d.xs（級別 → 題目）。點一個字查得到中文，是因為那張對照表也放進 d.sby
+export function exams(id, lang = st().lang) {
+  const d = DATA[lang], k = `${lang}_${id}`;
+  return TALE[k] ||= read(k).then(p => { d.xs[id] = p; d.sby['x' + id] = { gl: p.gl }; join(d, p); }).catch(e => { TALE[k] = null; throw e; });
 }
 const learn = lang => { const d = DATA[lang]; if (d.lex) setLexicon(d.lex); setWords(lang, Object.values(d.zby).flatMap(l => Object.keys(l.word)), Object.keys(d.dict)); };      // 比對用的詞典
 const usedLater = lang => Object.keys(st()[lang].lv).some(n => stageOf(+n));
@@ -153,6 +153,8 @@ export async function course(lang = st().lang) {
     d.zero ||= [];                                                       // 從零開始的課
     d.story ||= [];                                                      // 讀故事的目錄，一本一本
     d.show ||= [];                                                       // 聽短劇的目錄，一齣一齣
+    d.exams ||= [];                                                      // 有哪幾級的考試
+    d.xs = {};
     d.sby = {};
     d.man ||= [];                                                        // 怎麼講才禮貌、文法的課：走法跟從零開始一樣，只是可以跳著上
     d.zby = Object.fromEntries([...d.zero, ...d.man].map(l => [l.no, l]));
@@ -269,7 +271,7 @@ document.addEventListener('click', e => {
 });
 // 英文的音標（KK）。prev、next：前後的字（live music 跟 I live 念法不同）
 export function kkOf(t, prev, next) {
-  const K = C().kk || {}, W = t.toLowerCase().replace(/’/g, "'").replace(/[^a-z' -]/g, '').split(' ').filter(Boolean);
+  const K = C().kk || {}, W = t.toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9:$' -]/g, '').split(' ').filter(Boolean);
   return W.map((x, i) => kkAt(K, x, W[i - 1] || prev, W[i + 1] || next) || x.split('-').map(y => K[y] || '').join('-')).join(' ')
     .replace(/ɚ([ˋˏ]?)(?=[ɑæəʌɔɛeɪiouʊɝɚ])/g, 'ə$1r').replace(/^[\s-]+$/, '');      // 課本寫 around [əˋraʊnd]，不寫 [ɚˋaʊnd]
 }

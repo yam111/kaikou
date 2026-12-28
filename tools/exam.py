@@ -468,7 +468,7 @@ RO = dict(x.split('=') for x in 'は=ha|すう=suu|おはようございます=o
 
 
 def pack(lang, au, voices):
-    """→ data/ja_x.json 的內容。au(句子, 聲音, 語速) → 聲音代號；聽力的整題混成一個檔（tools/mix.py）"""
+    """→ data/ja_n5.json 的內容。au(句子, 聲音, 語速) → 聲音代號；聽力的整題混成一個檔（tools/mix.py）"""
     import mix
     D, kd = json.load(open(SRC, encoding='utf-8')), json.load(open(os.path.join(C.ROOT, 'content', 'ja', 'n5_kinds.json'), encoding='utf-8'))
     PA = json.load(open(os.path.join(C.ROOT, 'content', 'ja', 'n5_pa.json'), encoding='utf-8'))

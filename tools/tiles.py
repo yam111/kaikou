@@ -116,6 +116,17 @@ def rows(lang, what):
             yield 'show-%s-%02d' % (lang, int(d['no'])), ls, list({norm(lang, w): w for g in d['pages'] for x in g['x'] if x.get('who') for w in bits(lang, x['t'])}.values())
 
 
+    if what in ('', 'exam') and lang == 'en':                             # 考英檢的口說：要他念的每一句、回答問題的第一個範例
+        import gept
+        ss = [s for x in gept.load(('repeat', 'aloud1', 'aloud2', 'reply')).values() for s in ([x] if 't' in x else x.get('x') or [x['a'][0]])]
+        bag = list({norm(lang, w): w for s in ss for w in bits(lang, s['t'].replace('_', ' '))}.values())
+        for n in range(0, len(ss), 24):
+            ls = []
+            for s in ss[n:n + 24]:
+                one(ls, s['t'].replace('_', ' '), s['zh'])
+            yield 'exam-g1-%02d' % (n // 24), ls, bag[n * 3 % max(1, len(bag) - 160):][:160]
+
+
 NAME = {'ja': '日文', 'en': '英文'}
 MAKE_HEAD = '''你是嚴格的%(n)s母語老師，教過很多零基礎的台灣人。
 下面是一個學%(n)s的 App 的「排句子」題目：畫面上寫一句中文，學生用點的，把幾塊%(n)s照順序排成那句話。每一題有編號、中文、正確答案（一塊一塊用「 / 」隔開%(ruby)s）。
@@ -276,7 +287,7 @@ def pack(lang):
 
 def main():
     cmd, args = sys.argv[1], sys.argv[2:]
-    langs, what = [a for a in args if a in ('ja', 'en')] or ['ja', 'en'], next((a for a in args if a in ('zero', 'scene', 'story', 'show')), '')
+    langs, what = [a for a in args if a in ('ja', 'en')] or ['ja', 'en'], next((a for a in args if a in ('zero', 'scene', 'story', 'show', 'exam')), '')
     jobs = [(l, *r) for l in langs for r in rows(l, what)]
     if cmd == 'run':
         with cf.ThreadPoolExecutor(int(os.environ.get('N', 3))) as ex:

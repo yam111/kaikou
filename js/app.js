@@ -12,7 +12,7 @@ import './stage.js';
 import './pocket.js';
 import { nextEp, EP, sayOf } from './story.js';
 import './show.js';
-import './exam.js';
+import { exRow } from './exam.js';
 import './kana.js';
 import './words.js';
 import { watch } from './fit.js';
@@ -67,11 +67,8 @@ const showRows = () => C().show.map((b, i) => {
   const n = b.list.filter(e => my().lv[e.no]?.end).length, e = nextEp(b), mid = e && my().lv[e.no]?.at;
   return `<button class="row1" data-show="${i}">${pic('television-simple')}<span><b>聽短劇</b><small>${mid ? `接著聽第 ${EP(e.no)} 集：${esc(e.zh)}` : n ? `聽完 ${n}／${b.list.length} 集` : `《${esc(b.zh)}》練聽平常講話的速度。講快黏在一起的，一句一句拆給你看。${b.list.length} 集`}</small></span>${ico('next')}</button>`;
 }).join('');
-// 考日檢：做過幾題、模擬考考了幾回
-const examRow = () => {
-  const e = C().exam, x = my().ex, n = Object.keys(x?.q || {}).length, m = Object.values(x?.m || {}).filter(r => r.end?.length === 3 && r.end.every(Boolean)).length;
-  return e ? `<button class="row1" data-jlpt>${pic('exam')}<span><b>考日檢 ${e.lv}</b><small>${n || m ? `${n ? `練過 ${n} 題` : ''}${n && m ? '，' : ''}${m ? `模擬考考了 ${m} 回` : ''}` : `${e.kinds} 種題目一種一種練，再照真的時間考 ${e.mock} 回。${e.n} 題`}</small></span>${ico('next')}</button>` : '';
-};
+// 考試：一級一列
+const examRow = () => C().exams.map(exRow).join('');
 const moreNos = () => C().more.flatMap(s => s.groups.flatMap(g => g.nos));
 // 一段場合照主題分組，一組一格。s：第幾段（0 初階）
 const tiles = (gs, s) => `<div class="grp">${gs.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}" data-s="${s}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
@@ -112,7 +109,7 @@ view('home', (root, { to }) => {
     else if (b.dataset.kind) go('manners', { k: b.dataset.kind });
     else if (b.dataset.book) go('book', { i: +b.dataset.book });
     else if (b.dataset.show) go('show', { i: +b.dataset.show });
-    else if (b.hasAttribute('data-jlpt')) go('jlpt');
+    else if (b.dataset.ex) go('exhome', { lv: b.dataset.ex });
     else if (b.dataset.tab) go(b.dataset.tab);
     else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); if (!st().set.quiet) warm(st().lang); redraw(); $('#view').scrollTop = 0; idle(); } else if (b.hasAttribute('data-set-open')) settings();
   };
@@ -208,7 +205,7 @@ $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.d
 
 // ---------- 開機 ----------
 // 進階的場合、故事、短劇：畫面都好了、閒著的時候先抓下來，之後沒網路也能上
-const idle = () => setTimeout(async () => { for (const f of [later, () => tales('s'), () => tales('t'), ...C().exam ? [exams] : []]) await f().catch(() => {}); }, 3000);
+const idle = () => setTimeout(async () => { for (const f of [later, () => tales('s'), () => tales('t'), ...C().exams.map(e => () => exams(e.id))]) await f().catch(() => {}); }, 3000);
 (async () => {
   setBody();
   watch($('#view'));

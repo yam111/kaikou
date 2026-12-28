@@ -1,0 +1,22 @@
+# 只有一個 AI 有意見、看過確定題目沒問題的：題號　為什麼（python tools/gept.py show -a 看得到它們說什麼）
+g1-talk-0-7 hot and round 是在提示披薩的樣子，廣告這樣講通
+g1-talk-1-8 早上那張有公雞和日出，傍晚那張是下班走路回家，分得出來
+g1-cloze-3-3 didn't find a drop of water inside＝帳篷裡連一滴水都沒有，講得通；前後文是在說膠帶有用
+g1-read-3-3 選項是用初級的字解釋 leaves，不是在教火車離站怎麼講
+g1-read-6-3 最少收兩小時（2,400）再加打包 600，只有 3,000 對
+g1-order-2-10 either bus＝兩班裡隨便哪一班，後面本來就不加冠詞
+g1-pic-2-1 on her knees＝放在腿上，英式美式都懂；lap 不在初級字表
+g1-pic-3-2 traveling 是官方字表的字，問搭什麼交通工具講得通
+g1-talk-2-2 narrow opening 是故意用形容的，圖上就是還書口
+g1-talk-2-6 breaks the eggs 講得通，crack 比較難
+g1-talk-2-7 flat bread 是在提示披薩的樣子，dough 比較難
+g1-vocab-8-11 five to zero 有人這樣講，考的就是 zero 這個字
+g1-cloze-0-2 後面一句就說是他自己跑去撿，it 是球，看得出來
+g1-read-2-2 問代名詞指什麼，用初級的字 mean 問
+g1-read-3-2 問代名詞指什麼，用初級的字 mean 問
+g1-repeat-1-28 use online＝放到網路上用，前後文夠清楚
+g1-aloud1-1-15 practice the guitar 是正常講法
+g1-aloud1-1-18 three missing socks＝找不到的那三隻，講得通
+g1-reply-0-8 用完整句回答是考試的示範
+g1-reply-3-8 send messages 是初級的講法，text 當動詞比較難
+g1-reply-3-7 第一種回答故意用最簡單的整句，是給不會講的人先學的

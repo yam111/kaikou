@@ -45,8 +45,10 @@ FIX = {'a': 'ə', 'the': 'ðə', 'an': 'ən', 'and': 'ænd', 'to': 'tu', 'of': '
        'id': 'ˋaɪˋdi', 'perfect': 'ˋpɝfɪkt', 'refund': 'ˋriˏfʌnd', 'refunds': 'ˋriˏfʌndz', 'refills': 'ˋrifɪlz', 'separate': 'ˋsɛprət', 'used': 'just', 'discount': 'ˋdɪskaʊnt', 'discounts': 'ˋdɪskaʊnts', 'insert': 'ɪnˋsɝt',
        'sunscreen': 'ˋsʌnˏskrin', 'umbrella': 'ʌmˋbrɛlə', 'upset': 'ʌpˋsɛt', 'sometimes': 'ˋsʌmˏtaɪmz', 'enjoy': 'ɪnˋdʒɔɪ', 'enjoying': 'ɪnˋdʒɔɪɪŋ', 'exit': 'ˋɛksɪt', 'february': 'ˋfɛbruˏɛri', 'thirty': 'ˋθɝti', 'usually': 'ˋjuʒuəli', 'actually': 'ˋæktʃuəli',
        'bought': 'bɔt', 'dog': 'dɔg', 'dogs': 'dɔgz', 'boss': 'bɔs', 'cost': 'kɔst', 'costs': 'kɔsts', 'cough': 'kɔf', 'august': 'ˋɔgəst', 'awesome': 'ˋɔsəm', 'awful': 'ˋɔfəl', 'boston': 'ˋbɔstən',
+       'ktv': 'ˋkeˋtiˋvi', 'meowed': 'mɪˋaʊd', 'quacked': 'kwækt', 'stomachache': 'ˋstʌməkˏek', 'toothache': 'ˋtuθˏek', 'yilan': 'ˏiˋlɑn', 'daan': 'ˋdɑˋɑn', 'hualien': 'ˏhwɑˋljɛn', 'taichung': 'ˏtaɪˋtʃʊŋ', 'tainan': 'ˏtaɪˋnɑn', 'mrt': 'ˋɛmˋɑrˋti', 'nt': 'ˋɛnˋti', 'pe': 'ˋpiˋi',
        'soft': 'sɔft', 'raw': 'rɔ', 'curry': 'ˋkɝi', 'chi': 'tʃi', 'whew': 'hju', 'korean': 'kəˋriən', 'engineer': 'ˏɛndʒəˋnɪr', 'undercooked': 'ˏʌndɚˋkʊkt', 'coworker': 'ˋkoˏwɝkɚ', 'coworkers': 'ˋkoˏwɝkɚz', 'cookout': 'ˋkʊkˏaʊt', "aren't": 'ɑrnt', "weren't": 'wɝnt',
        'bandmate': 'ˋbændˏmet', 'bandmates': 'ˋbændˏmets', 'esim': 'ˋiˏsɪm', 'esims': 'ˋiˏsɪmz', 'homeroom': 'ˋhomˏrum', 'iv': 'ˋaɪˋvi', 'oof': 'uf', 'railcard': 'ˋrelˏkɑrd', 'waitlist': 'ˋwetˏlɪst',
+       'wound': 'wund', 'tear': 'tɪr', 'lead': 'lid', 'buffet': 'bəˋfe', 'record': 'ˋrɛkɚd', 'row': 'ro',
        'atm': 'ˋeˋtiˋɛm', 'lowkey': 'ˋloˏki', 'shallows': 'ˋʃæloz', 'surfs': 'sɝfs', 'weeknight': 'ˋwikˏnaɪt', 'update': 'ˋʌpˏdet', 'blanket': 'ˋblæŋkɪt', "we're": 'wɪr', 'mooncake': 'ˋmunˏkek', 'mooncakes': 'ˋmunˏkeks', 'mahjong': 'ˋmɑˋdʒɔŋ', 'hoodie': 'ˋhʊdi', 'clothespins': 'ˋklozˏpɪnz', 'clothespin': 'ˋklozˏpɪn', 'mapo': 'ˋmɑpo', 'changi': 'ˋtʃɑŋi', 'gst': 'ˋdʒiˋɛsˋti', 'ii': 'tu'}
 FIX.update({d + s: v + z for d, v in {'monday': 'ˋmʌnˏde', 'tuesday': 'ˋtuzˏde', 'wednesday': 'ˋwɛnzˏde', 'thursday': 'ˋθɝzˏde', 'friday': 'ˋfraɪˏde', 'saturday': 'ˋsætɚˏde', 'sunday': 'ˋsʌnˏde'}.items() for s, z in (('', ''), ('s', 'z'))})
 # 講快黏在一起的字：字典沒有、或字典標錯的（kinda、outta、lemme）
@@ -54,7 +56,8 @@ FIX.update(x.split('=') for x in ("aww=ɔ coulda=ˋkʊdə couldja=ˋkʊdʒə cou
                                   "where'dja=ˋwɛrdʒə woulda=ˋwʊdə wouldja=ˋwʊdʒə kinda=ˋkaɪndə outta=ˋaʊtə lemme=ˋlɛmi 'im=ɪm 'er=ɚ").split())
 # 同一個字換個地方念法就不同。「live music」＝後面接 music 的 live；「so+close」＝前面是 so 的 close
 NEXT = {'live from': 'laɪv', 'used the': 'juzd', 'read it': 'rɛd', 'live music': 'laɪv', 'live shows': 'laɪv', 'live show': 'laɪv', 'better+live': 'laɪv', 'close to': 'klos', 'so+close': 'klos', 'stay+close': 'klos', "you're+close": 'klos', 'guys+close': 'klos', 'too+close': 'klos', 'very+close': 'klos',
-        **{w + '+close': 'klos' for w in ("seem", "was", "is", "i'm", "they're", "pretty")}, "haven't+used": 'juzd', "should've+used": 'juzd', 'used up': 'juzd', 'could+refund': 'rɪˋfʌnd', "should've+read": 'rɛd', "haven't+read": 'rɛd'}
+        **{w + '+close': 'klos' for w in ("seem", "was", "is", "i'm", "they're", "pretty")}, "haven't+used": 'juzd', "should've+used": 'juzd', 'used up': 'juzd', 'could+refund': 'rɪˋfʌnd', "should've+read": 'rɛd', "haven't+read": 'rɛd',
+        **{'used ' + w: 'juzd' for w in ('it', 'bookstore', 'one', 'books', 'two')}, 'each+use': 'jus', 'read her': 'rɛd', "you've+read": 'rɛd', 'record your': 'rɪˋkɔrd', 'game+live': 'laɪv'}
 W = r"(?<![0-9a-z'])[a-z]+(?:'[a-z]+)*"                                     # 22nd 的 nd 不是一個字
 _d = {}
 
@@ -115,3 +118,32 @@ def table(data, have=()):
     txt = json.dumps(data, ensure_ascii=False).lower().replace('<', '').replace('>', '').replace('’', "'")
     out.update({k: v for k, v in NEXT.items() if k not in have and re.search(r'\b%s\b' % k.replace('+', ' '), txt)})
     return {k: v for k, v in out.items() if v}, [w for w in ws if not out[w]]
+
+# 要他念的句子裡有數字（6:30、500、June 8th）：念出來是哪幾個字的音標。沒有這個，那一句念完打不出分數，點數字也看不到怎麼念
+_ONE = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+_TEN = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split()
+_TH = {'one': 'first', 'two': 'second', 'three': 'third', 'five': 'fifth', 'eight': 'eighth', 'nine': 'ninth', 'twelve': 'twelfth'}
+
+
+def num(n):
+    if n < 20:
+        return [_ONE[n]]
+    if n < 100:
+        return [_TEN[n // 10]] + ([_ONE[n % 10]] if n % 10 else [])
+    return [_ONE[n // 100], 'hundred'] + (num(n % 100) if n % 100 else [])
+
+
+def digits(texts):
+    """→ {'6:30': 'sɪks ˋθɝtɪ'}。只收幾點幾分、三位數以內、第幾；年份和電話念法不一定，不收"""
+    out = {}
+    for t in texts:
+        for k in re.findall(r"(?<![\w$.,:-])(\d{1,2}:\d\d|\d{1,3}(?:st|nd|rd|th)?)(?![\d$,:-])\b", t.lower()):
+            if ':' in k:
+                h, m = map(int, k.split(':'))
+                w = num(h) + (["o'clock"] if not m else ['oh'] + num(m) if m < 10 else num(m))
+            else:
+                w = num(int(re.match(r'\d+', k)[0]))
+                if not k.isdigit():
+                    w[-1] = _TH.get(w[-1]) or (w[-1][:-1] + 'ieth' if w[-1].endswith('y') else w[-1] + 'th')
+            out[k] = ' '.join(one(x) for x in w)
+    return out

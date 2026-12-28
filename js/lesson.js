@@ -855,3 +855,6 @@ export async function runSteps(root, steps, c) {
   bar.style.width = '100%';
   return miss;
 }
+// 考試的口說（exsay.js）也用同一套收音、打分數、排句子
+export { say, ear, settle, lay, micFoot };
+export const bestOf = t => P.get(t);

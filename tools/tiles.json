@@ -752,6 +752,34 @@
 "ok": [],
 "zh": "小一點的房間也可以。"
 },
+"en a strong wind blew my hat into the river yesterday": {
+"g": {
+"a strong wind yesterday blew my hat into the river": {
+"gpt": 1,
+"sonnet": 1
+},
+"yesterday a strong wind blew my hat into the river": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"yesterday a strong wind blew my hat into the river",
+"a strong wind yesterday blew my hat into the river"
+],
+"x": [
+"went",
+"lost",
+"moved",
+"bridge"
+]
+},
+"ok": [
+"yesterday a strong wind blew my hat into the river"
+],
+"zh": "昨天一陣強風吹得我的帽子掉進河裡了。"
+},
 "en a t-shirt": {
 "made": {
 "alt": [],
@@ -1090,6 +1118,45 @@
 ],
 "zh": "加一顆蛋和一些牛奶。"
 },
+"en after my run i felt a little dizzy for a few minutes": {
+"g": {
+"after my run for a few minutes i felt a little dizzy": {
+"gpt": 1,
+"sonnet": 1
+},
+"for a few minutes after my run i felt a little dizzy": {
+"gpt": 2,
+"sonnet": 2
+},
+"i felt a little dizzy after my run for a few minutes": {
+"gpt": 1,
+"sonnet": 2
+},
+"i felt a little dizzy for a few minutes after my run": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"for a few minutes after my run i felt a little dizzy",
+"i felt a little dizzy for a few minutes after my run",
+"i felt a little dizzy after my run for a few minutes",
+"after my run for a few minutes i felt a little dizzy"
+],
+"x": [
+"days",
+"years",
+"woke",
+"walked"
+]
+},
+"ok": [
+"i felt a little dizzy for a few minutes after my run",
+"i felt a little dizzy after my run for a few minutes"
+],
+"zh": "我跑完步後有點頭暈，過了幾分鐘才好。"
+},
 "en after that i charge by the hour": {
 "g": {
 "i charge by the hour after that": {
@@ -1183,6 +1250,46 @@
 "don't mix too much after you add the flour"
 ],
 "zh": "加了麵粉以後，不要拌過頭。"
+},
+"en after you cross the bridge turn left at the second light": {
+"g": {
+"after you cross the bridge at the second light turn left": {
+"gpt": 2,
+"sonnet": 1
+},
+"at the second light after you cross the bridge turn left": {
+"gpt": 2,
+"sonnet": 1
+},
+"turn left after you cross the bridge at the second light": {
+"gpt": 1,
+"sonnet": 0
+},
+"turn left at the second light after you cross the bridge": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"turn left at the second light after you cross the bridge",
+"after you cross the bridge at the second light turn left",
+"at the second light after you cross the bridge turn left",
+"turn left after you cross the bridge at the second light"
+],
+"x": [
+"first",
+"next",
+"last",
+"stop"
+]
+},
+"ok": [
+"turn left at the second light after you cross the bridge",
+"after the bridge turn left at the second light",
+"after you cross the bridge at the second light turn left"
+],
+"zh": "過橋之後，在第二個紅綠燈左轉。"
 },
 "en again": {
 "made": {
@@ -2462,6 +2569,45 @@
 ],
 "zh": "你有空嗎"
 },
+"en are you free after lunch tomorrow": {
+"g": {
+"after lunch tomorrow are you free": {
+"gpt": 2,
+"sonnet": 1
+},
+"are you free tomorrow after lunch": {
+"gpt": 2,
+"sonnet": 2
+},
+"tomorrow after lunch are you free": {
+"gpt": 2,
+"sonnet": 1
+},
+"tomorrow are you free after lunch": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"are you free tomorrow after lunch",
+"tomorrow are you free after lunch",
+"after lunch tomorrow are you free",
+"tomorrow after lunch are you free"
+],
+"x": [
+"yesterday",
+"dinner",
+"is",
+"was"
+]
+},
+"ok": [
+"are you free tomorrow after lunch",
+"tomorrow are you free after lunch"
+],
+"zh": "你明天吃完午餐有空嗎？"
+},
 "en are you free after work": {
 "g": {
 "after work are you free": {
@@ -2888,6 +3034,56 @@
 ],
 "zh": "在店裡，How are you? 就是「你好」。"
 },
+"en at first i could only play with one hand": {
+"g": {
+"at first i could play only with one hand": {
+"gpt": 2,
+"sonnet": 1
+},
+"at first i could play with one hand only": {
+"gpt": 2,
+"sonnet": 1
+},
+"at first i could play with only one hand": {
+"gpt": 2,
+"sonnet": 2
+},
+"i could only play with one hand at first": {
+"gpt": 2,
+"sonnet": 2
+},
+"i could play only with one hand at first": {
+"gpt": 2,
+"sonnet": 1
+},
+"i could play with only one hand at first": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"at first i could play with only one hand",
+"at first i could play only with one hand",
+"at first i could play with one hand only",
+"i could only play with one hand at first",
+"i could play with only one hand at first",
+"i could play only with one hand at first"
+],
+"x": [
+"ear",
+"sing",
+"hear",
+"was"
+]
+},
+"ok": [
+"i could only play with one hand at first",
+"at first i could play with only one hand",
+"i could play with only one hand at first"
+],
+"zh": "一開始，我只能用一隻手彈琴。"
+},
 "en at first i felt better but then the cough came back": {
 "g": {
 "at first i felt better but the cough then came back": {
@@ -3190,6 +3386,39 @@
 ],
 "zh": "晚上我看影片，自己學會了剪輯。"
 },
+"en at nine my wife joins me for breakfast": {
+"g": {
+"for breakfast my wife joins me at nine": {
+"gpt": 2,
+"sonnet": 1
+},
+"my wife joins me at nine for breakfast": {
+"gpt": 2,
+"sonnet": 2
+},
+"my wife joins me for breakfast at nine": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"my wife joins me for breakfast at nine",
+"my wife joins me at nine for breakfast",
+"for breakfast my wife joins me at nine"
+],
+"x": [
+"brings",
+"takes",
+"invited",
+"sister"
+]
+},
+"ok": [
+"my wife joins me for breakfast at nine"
+],
+"zh": "九點的時候，太太會來陪我吃早餐。"
+},
 "en at the bus stop": {
 "made": {
 "alt": [],
@@ -3406,6 +3635,29 @@
 "i used to eat here all the time back then"
 ],
 "zh": "那時候，我常常在這裡吃。"
+},
+"en basketball is my favorite sport": {
+"g": {
+"my favorite sport is basketball": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"my favorite sport is basketball"
+],
+"x": [
+"player",
+"players",
+"likes",
+"play"
+]
+},
+"ok": [
+"my favorite sport is basketball"
+],
+"zh": "籃球是我最喜歡的運動。"
 },
 "en before": {
 "made": {
@@ -3662,6 +3914,85 @@
 ],
 "zh": "吃堅果以前，我這一天剛好花了三十美元。"
 },
+"en before we start please turn to page 15 in your textbook": {
+"g": {
+"before we start please turn in your textbook to page 15": {
+"gpt": 2,
+"sonnet": 1
+},
+"before we start turn in your textbook to page 15 please": {
+"gpt": 2,
+"sonnet": 1
+},
+"before we start turn to page 15 in your textbook please": {
+"gpt": 2,
+"sonnet": 2
+},
+"in your textbook please turn to page 15 before we start": {
+"gpt": 2,
+"sonnet": 1
+},
+"in your textbook turn to page 15 before we start please": {
+"gpt": 2,
+"sonnet": 1
+},
+"please before we start turn to page 15 in your textbook": {
+"gpt": 2,
+"sonnet": 1
+},
+"please turn in your textbook to page 15 before we start": {
+"gpt": 2,
+"sonnet": 1
+},
+"please turn to page 15 in your textbook before we start": {
+"gpt": 2,
+"sonnet": 2
+},
+"turn in your textbook to page 15 before we start please": {
+"gpt": 2,
+"sonnet": 1
+},
+"turn in your textbook to page 15 please before we start": {
+"gpt": 2,
+"sonnet": 1
+},
+"turn to page 15 in your textbook before we start please": {
+"gpt": 2,
+"sonnet": 2
+},
+"turn to page 15 in your textbook please before we start": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"please turn to page 15 in your textbook before we start",
+"before we start turn to page 15 in your textbook please",
+"turn to page 15 in your textbook before we start please",
+"turn to page 15 in your textbook please before we start",
+"please before we start turn to page 15 in your textbook",
+"before we start please turn in your textbook to page 15",
+"please turn in your textbook to page 15 before we start",
+"before we start turn in your textbook to page 15 please",
+"turn in your textbook to page 15 before we start please",
+"turn in your textbook to page 15 please before we start",
+"in your textbook please turn to page 15 before we start",
+"in your textbook turn to page 15 before we start please"
+],
+"x": [
+"20",
+"30",
+"finish",
+"printed"
+]
+},
+"ok": [
+"please turn to page 15 in your textbook before we start",
+"before we start turn to page 15 in your textbook please"
+],
+"zh": "開始之前，請大家把課本翻到第十五頁。"
+},
 "en bottles and cans go in a separate bin": {
 "g": {
 "cans and bottles go in a separate bin": {
@@ -3864,6 +4195,23 @@
 },
 "ok": [],
 "zh": "可是，他是從這裡寄的。"
+},
+"en but i can run faster than most of the other players": {
+"made": {
+"alt": [],
+"x": [
+"shortest",
+"quieter",
+"player",
+"takes"
+]
+},
+"ok": [
+"but i run faster than most of the other players",
+"but i can run faster than most other players",
+"but i run faster than most other players"
+],
+"zh": "不過，我跑得比其他大部分的球員都快。"
 },
 "en but i can't": {
 "made": {
@@ -4695,6 +5043,29 @@
 "ok": [],
 "zh": "我可以問是什麼事嗎？"
 },
+"en can i borrow your notes from our last english class": {
+"g": {
+"can i borrow your english notes from our last class": {
+"gpt": 0,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"can i borrow your english notes from our last class"
+],
+"x": [
+"textbook",
+"quiz",
+"pictures",
+"has"
+]
+},
+"ok": [
+"can i borrow your notes from last english class"
+],
+"zh": "我可以借你上次英文課的筆記嗎？"
+},
 "en can i call you back": {
 "made": {
 "alt": [],
@@ -5130,6 +5501,40 @@
 },
 "ok": [],
 "zh": "可以給我一支叉子嗎？"
+},
+"en can i get a hamburger without onions please": {
+"g": {
+"can i get a hamburger please without onions": {
+"gpt": 1,
+"sonnet": 1
+},
+"can i please get a hamburger without onions": {
+"gpt": 2,
+"sonnet": 2
+},
+"please can i get a hamburger without onions": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"can i please get a hamburger without onions",
+"please can i get a hamburger without onions",
+"can i get a hamburger please without onions"
+],
+"x": [
+"gave",
+"taken",
+"soup",
+"shoes"
+]
+},
+"ok": [
+"can i please get a hamburger without onions",
+"can i get a hamburger without onions"
+],
+"zh": "我想點一個漢堡，可以不要加洋蔥嗎？"
 },
 "en can i get a hot coffee": {
 "g": {
@@ -6127,6 +6532,34 @@
 },
 "ok": [],
 "zh": "可以刷卡嗎？"
+},
+"en can i pay for these apples with my credit card": {
+"g": {
+"can i pay with my credit card for these apples": {
+"gpt": 2,
+"sonnet": 2
+},
+"for these apples can i pay with my credit card": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"can i pay with my credit card for these apples",
+"for these apples can i pay with my credit card"
+],
+"x": [
+"bought",
+"costs",
+"cookies",
+"eggs"
+]
+},
+"ok": [
+"can i pay with my credit card for these apples"
+],
+"zh": "買這些蘋果可以刷我的信用卡嗎？"
 },
 "en can i pay in cash": {
 "made": {
@@ -7278,6 +7711,53 @@
 "ok": [],
 "zh": "可以約別的地方嗎？"
 },
+"en can we meet tomorrow": {
+"g": {
+"tomorrow can we meet": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"tomorrow can we meet"
+],
+"x": [
+"yesterday",
+"Does",
+"starts",
+"meeting"
+]
+},
+"ok": [],
+"zh": "我們明天可以見面嗎？"
+},
+"en can we move our meeting to ten tomorrow": {
+"g": {
+"can we move our meeting tomorrow to ten": {
+"gpt": 0,
+"sonnet": 0
+},
+"tomorrow can we move our meeting to ten": {
+"gpt": 0,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"can we move our meeting tomorrow to ten",
+"tomorrow can we move our meeting to ten"
+],
+"x": [
+"nine",
+"twelve",
+"yesterday",
+"starts"
+]
+},
+"ok": [],
+"zh": "我們可以把會議改到明天十點嗎？"
+},
 "en can we push it to seven": {
 "made": {
 "alt": [],
@@ -7537,6 +8017,27 @@
 ],
 "zh": "可以在轉角放我下車嗎？"
 },
+"en can you hear me": {
+"g": {
+"you can hear me": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"you can hear me"
+],
+"x": [
+"Does",
+"sing",
+"swallow",
+"gave"
+]
+},
+"ok": [],
+"zh": "你聽得到我說話嗎？"
+},
 "en can you help me": {
 "made": {
 "alt": [],
@@ -7720,6 +8221,35 @@
 "ok": [],
 "zh": "可以開窗嗎？"
 },
+"en can you pick me up at the station at 630": {
+"g": {
+"at 630 can you pick me up at the station": {
+"gpt": 2,
+"sonnet": 1
+},
+"can you pick me up at 630 at the station": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"can you pick me up at 630 at the station",
+"at 630 can you pick me up at the station"
+],
+"x": [
+"830",
+"1015",
+"hotel",
+"hospital"
+]
+},
+"ok": [
+"can you pick me up at 630 at the station",
+"at 630 can you pick me up at the station"
+],
+"zh": "你可以六點半到車站接我嗎？"
+},
 "en can you play and sing at the same time": {
 "g": {
 "can you sing and play at the same time": {
@@ -7852,6 +8382,48 @@
 "can you play this"
 ],
 "zh": "你會彈這首嗎？"
+},
+"en can you please feed the cat": {
+"g": {
+"can you feed the cat please": {
+"gpt": 2,
+"sonnet": 2
+},
+"please can you feed the cat": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"can you feed the cat please",
+"please can you feed the cat"
+],
+"x": [
+"Does",
+"ate",
+"taken",
+"gave"
+]
+},
+"ok": [
+"can you feed the cat please",
+"can you feed the cat"
+],
+"zh": "可以麻煩你餵一下貓嗎？"
+},
+"en can you print three more copies": {
+"made": {
+"alt": [],
+"x": [
+"twelve",
+"ten",
+"nine",
+"Does"
+]
+},
+"ok": [],
+"zh": "你可以再印三份嗎？"
 },
 "en can you see me waving": {
 "g": {
@@ -10476,6 +11048,21 @@
 ],
 "zh": "星期五以前，可以先準備好車子嗎？"
 },
+"en could you help me move this table into the kitchen": {
+"made": {
+"alt": [],
+"x": [
+"from",
+"without",
+"gave",
+"taken"
+]
+},
+"ok": [
+"could you help move this table into the kitchen"
+],
+"zh": "可以幫我把這張桌子搬到廚房裡嗎？"
+},
 "en could you help me with my bags": {
 "made": {
 "alt": [],
@@ -10516,6 +11103,19 @@
 ],
 "zh": "今晚的飯店，可以請您幫忙嗎？"
 },
+"en could you hold my bag": {
+"made": {
+"alt": [],
+"x": [
+"wallet",
+"hat",
+"shoes",
+"taken"
+]
+},
+"ok": [],
+"zh": "可以幫我拿一下包包嗎？"
+},
 "en could you hold this for me": {
 "made": {
 "alt": [],
@@ -10530,6 +11130,59 @@
 "could you hold this"
 ],
 "zh": "可以幫我拿一下這個嗎？"
+},
+"en could you leave the onions off my sandwich please": {
+"g": {
+"could you please leave the onions off my sandwich": {
+"gpt": 2,
+"sonnet": 2
+},
+"please could you leave the onions off my sandwich": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"could you please leave the onions off my sandwich",
+"please could you leave the onions off my sandwich"
+],
+"x": [
+"leaves",
+"inside",
+"salt",
+"cookies"
+]
+},
+"ok": [
+"could you please leave the onions off my sandwich",
+"could you leave the onions off my sandwich",
+"could you leave onions off my sandwich please"
+],
+"zh": "我的三明治可以不要加洋蔥嗎？"
+},
+"en could you let me off at the next corner": {
+"g": {
+"at the next corner could you let me off": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"at the next corner could you let me off"
+],
+"x": [
+"last",
+"second",
+"bridge",
+"entrance"
+]
+},
+"ok": [
+"at the next corner could you let me off"
+],
+"zh": "可以讓我在下一個路口下車嗎？"
 },
 "en could you make it in a separate pot": {
 "made": {
@@ -11392,6 +12045,54 @@
 ],
 "zh": "番茄切大塊，蛋加點鹽打散。"
 },
+"en dad did you feed the dog before you went to bed": {
+"g": {
+"before you went to bed dad did you feed the dog": {
+"gpt": 2,
+"sonnet": 2
+},
+"before you went to bed did you feed the dog dad": {
+"gpt": 2,
+"sonnet": 2
+},
+"dad before you went to bed did you feed the dog": {
+"gpt": 2,
+"sonnet": 2
+},
+"did you feed the dog before you went to bed dad": {
+"gpt": 2,
+"sonnet": 2
+},
+"did you feed the dog dad before you went to bed": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"did you feed the dog before you went to bed dad",
+"did you feed the dog dad before you went to bed",
+"dad before you went to bed did you feed the dog",
+"before you went to bed dad did you feed the dog",
+"before you went to bed did you feed the dog dad"
+],
+"x": [
+"eat",
+"ate",
+"woke",
+"asleep"
+]
+},
+"ok": [
+"did you feed the dog before you went to bed dad",
+"dad before you went to bed did you feed the dog",
+"before you went to bed did you feed the dog dad",
+"dad did you feed the dog before bed",
+"did you feed the dog before bed dad",
+"dad before bed did you feed the dog"
+],
+"zh": "爸，你睡前有餵狗嗎？"
+},
 "en danny can you play on friday": {
 "g": {
 "can you play danny on friday": {
@@ -11798,6 +12499,29 @@
 ],
 "zh": "你有鎖門嗎？"
 },
+"en did you put the milk back in the refrigerator after breakfast": {
+"g": {
+"after breakfast did you put the milk back in the refrigerator": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"after breakfast did you put the milk back in the refrigerator"
+],
+"x": [
+"made",
+"found",
+"forgot",
+"shared"
+]
+},
+"ok": [
+"after breakfast did you put the milk back in the refrigerator"
+],
+"zh": "你吃完早餐有把牛奶放回冰箱嗎？"
+},
 "en did you say fifteen or fifty": {
 "g": {
 "did you say fifty or fifteen": {
@@ -12060,6 +12784,19 @@
 "did you say thursday or tuesday"
 ],
 "zh": "你剛剛說星期二還是星期四？"
+},
+"en dinner is almost ready": {
+"made": {
+"alt": [],
+"x": [
+"starts",
+"early",
+"hurts",
+"We're"
+]
+},
+"ok": [],
+"zh": "晚餐快好了。"
 },
 "en dinner was great rose i've gotta go": {
 "g": {
@@ -12929,6 +13666,32 @@
 "ok": [],
 "zh": "有停車場嗎？"
 },
+"en do you have these shoes in a larger size": {
+"g": {
+"do you have a larger size in these shoes": {
+"gpt": 2,
+"sonnet": 2
+},
+"in these shoes do you have a larger size": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"do you have a larger size in these shoes",
+"in these shoes do you have a larger size"
+],
+"x": [
+"shirts",
+"socks",
+"jacket",
+"has"
+]
+},
+"ok": [],
+"zh": "這款鞋子有大一點的尺寸嗎？"
+},
 "en do you have this in a larger size": {
 "g": {
 "do you have a larger size in this": {
@@ -13079,6 +13842,54 @@
 },
 "ok": [],
 "zh": "這個有現貨嗎？"
+},
+"en do you have this shirt in a larger size": {
+"g": {
+"do you have a larger size in this shirt": {
+"gpt": 2,
+"sonnet": 2
+},
+"do you have a size larger in this shirt": {
+"gpt": 2,
+"sonnet": 2
+},
+"do you have this in a larger shirt size": {
+"gpt": 0,
+"sonnet": 1
+},
+"do you have this shirt in a size larger": {
+"gpt": 2,
+"sonnet": 2
+},
+"in this shirt do you have a larger size": {
+"gpt": 1,
+"sonnet": 1
+},
+"in this shirt do you have a size larger": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"do you have a larger size in this shirt",
+"do you have this shirt in a size larger",
+"do you have a size larger in this shirt",
+"do you have this in a larger shirt size",
+"in this shirt do you have a larger size",
+"in this shirt do you have a size larger"
+],
+"x": [
+"Does",
+"short",
+"warmer",
+"better"
+]
+},
+"ok": [
+"do you have a larger size in this shirt"
+],
+"zh": "這件襯衫有大一點的尺寸嗎？"
 },
 "en do you have those in black": {
 "made": {
@@ -14068,6 +14879,21 @@
 "ok": [],
 "zh": "沒預約可以直接過去嗎？"
 },
+"en do you think it's too expensive": {
+"made": {
+"alt": [],
+"x": [
+"costs",
+"price",
+"pay",
+"spend"
+]
+},
+"ok": [
+"you think it's too expensive"
+],
+"zh": "你覺得這個太貴了嗎？"
+},
 "en do you wanna go over the songs with me": {
 "made": {
 "alt": [],
@@ -14097,6 +14923,50 @@
 "you want"
 ],
 "zh": "你要…嗎"
+},
+"en do you want eggs or just toast for breakfast": {
+"g": {
+"do you want eggs for breakfast or just toast": {
+"gpt": 2,
+"sonnet": 2
+},
+"do you want just toast for breakfast or eggs": {
+"gpt": 2,
+"sonnet": 1
+},
+"do you want just toast or eggs for breakfast": {
+"gpt": 2,
+"sonnet": 2
+},
+"for breakfast do you want eggs or just toast": {
+"gpt": 2,
+"sonnet": 2
+},
+"for breakfast do you want just toast or eggs": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"for breakfast do you want eggs or just toast",
+"do you want eggs for breakfast or just toast",
+"do you want just toast or eggs for breakfast",
+"for breakfast do you want just toast or eggs",
+"do you want just toast for breakfast or eggs"
+],
+"x": [
+"cookies",
+"apples",
+"ate",
+"tastes"
+]
+},
+"ok": [
+"for breakfast do you want eggs or just toast",
+"you want eggs or just toast for breakfast"
+],
+"zh": "你早餐想吃蛋，還是只吃吐司就好？"
 },
 "en do you want it bright and fun": {
 "g": {
@@ -14396,6 +15266,46 @@
 ],
 "zh": "要不要去喝杯咖啡？"
 },
+"en do you want to go bowling after work on friday": {
+"g": {
+"after work on friday do you want to go bowling": {
+"gpt": 2,
+"sonnet": 2
+},
+"do you want to go bowling on friday after work": {
+"gpt": 2,
+"sonnet": 2
+},
+"on friday after work do you want to go bowling": {
+"gpt": 2,
+"sonnet": 2
+},
+"on friday do you want to go bowling after work": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"do you want to go bowling on friday after work",
+"on friday do you want to go bowling after work",
+"on friday after work do you want to go bowling",
+"after work on friday do you want to go bowling"
+],
+"x": [
+"Sunday",
+"leaves",
+"rode",
+"watched"
+]
+},
+"ok": [
+"do you want to go bowling on friday after work",
+"you want to go bowling after work on friday",
+"you want to go bowling on friday after work"
+],
+"zh": "你星期五下班後想去打保齡球嗎？"
+},
 "en do you want to go for a walk": {
 "made": {
 "alt": [],
@@ -14692,6 +15602,29 @@
 "does it have shrimp"
 ],
 "zh": "裡面有蝦子嗎？"
+},
+"en does it hurt when you swallow": {
+"g": {
+"when you swallow does it hurt": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"when you swallow does it hurt"
+],
+"x": [
+"cough",
+"sing",
+"ate",
+"tastes"
+]
+},
+"ok": [
+"when you swallow does it hurt"
+],
+"zh": "你吞東西的時候會痛嗎？"
 },
 "en does it open": {
 "made": {
@@ -15127,6 +16060,21 @@
 ],
 "zh": "這班公車有停博物館嗎？"
 },
+"en does this bus stop near the main entrance to the hospital": {
+"made": {
+"alt": [],
+"x": [
+"leaves",
+"reaches",
+"hotel",
+"park"
+]
+},
+"ok": [
+"does this bus stop near the main hospital entrance"
+],
+"zh": "這班公車會停在醫院正門附近嗎？"
+},
 "en does this come in a bigger size": {
 "made": {
 "alt": [],
@@ -15378,6 +16326,58 @@
 ],
 "zh": "這班車有停博物館嗎？"
 },
+"en does this train stop in tainan before it reaches kaohsiung": {
+"g": {
+"before it reaches kaohsiung does this train stop in tainan": {
+"gpt": 2,
+"sonnet": 1
+},
+"before this train reaches kaohsiung does it stop in tainan": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"before it reaches kaohsiung does this train stop in tainan",
+"before this train reaches kaohsiung does it stop in tainan"
+],
+"x": [
+"leaves",
+"went",
+"Taipei",
+"Tokyo"
+]
+},
+"ok": [
+"before it reaches kaohsiung does this train stop in tainan",
+"does this train stop in tainan before kaohsiung"
+],
+"zh": "這班火車到高雄之前會停台南嗎？"
+},
+"en does your throat hurt when you drink cold water": {
+"g": {
+"when you drink cold water does your throat hurt": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"when you drink cold water does your throat hurt"
+],
+"x": [
+"knee",
+"felt",
+"tastes",
+"ate"
+]
+},
+"ok": [
+"when you drink cold water does your throat hurt"
+],
+"zh": "你喝冰水的時候，喉嚨會痛嗎？"
+},
 "en don't drink alcohol with it": {
 "made": {
 "alt": [],
@@ -15391,6 +16391,51 @@
 "ok": [],
 "zh": "吃這個藥的時候，不要喝酒。"
 },
+"en don't forget to take out the trash before you leave": {
+"g": {
+"before you leave don't forget to take out the trash": {
+"gpt": 2,
+"sonnet": 2
+},
+"before you leave don't forget to take the trash out": {
+"gpt": 2,
+"sonnet": 2
+},
+"don't forget before you leave to take out the trash": {
+"gpt": 1,
+"sonnet": 1
+},
+"don't forget before you leave to take the trash out": {
+"gpt": 1,
+"sonnet": 1
+},
+"don't forget to take the trash out before you leave": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"don't forget to take the trash out before you leave",
+"before you leave don't forget to take out the trash",
+"before you leave don't forget to take the trash out",
+"don't forget before you leave to take out the trash",
+"don't forget before you leave to take the trash out"
+],
+"x": [
+"inside",
+"off",
+"leaves",
+"went"
+]
+},
+"ok": [
+"don't forget to take the trash out before you leave",
+"before you leave don't forget to take out the trash",
+"before you leave don't forget to take the trash out"
+],
+"zh": "出門前別忘了把垃圾拿出去。"
+},
 "en don't forget your coat": {
 "made": {
 "alt": [],
@@ -15403,6 +16448,19 @@
 },
 "ok": [],
 "zh": "別忘了外套。"
+},
+"en don't forget your keys": {
+"made": {
+"alt": [],
+"x": [
+"wallet",
+"bag",
+"shoes",
+"left"
+]
+},
+"ok": [],
+"zh": "別忘了帶鑰匙。"
 },
 "en don't go back": {
 "made": {
@@ -16692,6 +17750,34 @@
 ],
 "zh": "每天，有好幾百位駕駛看到這個人。大家叫他「國王」。"
 },
+"en every morning she rides to the market near her house": {
+"g": {
+"she rides every morning to the market near her house": {
+"gpt": 2,
+"sonnet": 1
+},
+"she rides to the market near her house every morning": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"she rides to the market near her house every morning",
+"she rides every morning to the market near her house"
+],
+"x": [
+"ride",
+"buys",
+"sleeps",
+"brings"
+]
+},
+"ok": [
+"she rides to the market near her house every morning"
+],
+"zh": "每天早上，她都會騎車去家裡附近的市場。"
+},
 "en every time we talk on the phone we end up fighting": {
 "g": {
 "we end up fighting every time we talk on the phone": {
@@ -16714,6 +17800,42 @@
 "we end up fighting every time we talk on the phone"
 ],
 "zh": "每次講電話，我們最後都會吵架。"
+},
+"en every wednesday evening i meet my friends at the park": {
+"g": {
+"every wednesday evening at the park i meet my friends": {
+"gpt": 2,
+"sonnet": 1
+},
+"i meet my friends at the park every wednesday evening": {
+"gpt": 2,
+"sonnet": 2
+},
+"i meet my friends every wednesday evening at the park": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i meet my friends at the park every wednesday evening",
+"i meet my friends every wednesday evening at the park",
+"every wednesday evening at the park i meet my friends"
+],
+"x": [
+"joins",
+"brings",
+"takes",
+"waited"
+]
+},
+"ok": [
+"i meet my friends at the park every wednesday evening",
+"i meet my friends every wednesday evening at the park",
+"every wednesday evening i meet friends at the park",
+"i meet friends at the park every wednesday evening"
+],
+"zh": "每個星期三晚上，我都會跟朋友在公園碰面。"
 },
 "en everyone asked if i was okay": {
 "made": {
@@ -18273,6 +19395,29 @@
 ],
 "zh": "明天早上五點半，麻煩你。"
 },
+"en for a few minutes the whole sky was pink": {
+"g": {
+"the whole sky was pink for a few minutes": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"the whole sky was pink for a few minutes"
+],
+"x": [
+"minute",
+"months",
+"green",
+"songs"
+]
+},
+"ok": [
+"the whole sky was pink for a few minutes"
+],
+"zh": "有那麼幾分鐘，整片天空都是粉紅色的。"
+},
 "en for fun": {
 "made": {
 "alt": [],
@@ -19033,6 +20178,41 @@
 "ok": [],
 "zh": "有人把我的錢包送來嗎？"
 },
+"en have a safe trip and call me when you get home": {
+"g": {
+"call me when you get home and have a safe trip": {
+"gpt": 2,
+"sonnet": 2
+},
+"have a safe trip and when you get home call me": {
+"gpt": 2,
+"sonnet": 2
+},
+"when you get home call me and have a safe trip": {
+"gpt": 0,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"have a safe trip and when you get home call me",
+"call me when you get home and have a safe trip",
+"when you get home call me and have a safe trip"
+],
+"x": [
+"stay",
+"got",
+"went",
+"leave"
+]
+},
+"ok": [
+"have a safe trip call me when you get home",
+"have a safe trip and when you get home call me",
+"call me when you get home and have a safe trip"
+],
+"zh": "一路平安，到家記得打電話給我喔！"
+},
 "en have fun": {
 "made": {
 "alt": [],
@@ -19367,6 +20547,29 @@
 "ok": [],
 "zh": "你有試過跟老闆談談嗎？"
 },
+"en he always waves when i ride by": {
+"g": {
+"when i ride by he always waves": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"when i ride by he always waves"
+],
+"x": [
+"rides",
+"waited",
+"says",
+"takes"
+]
+},
+"ok": [
+"when i ride by he always waves"
+],
+"zh": "每次我騎車經過，他都會跟我揮手。"
+},
 "en he gets up earlier than me": {
 "made": {
 "alt": [],
@@ -19380,6 +20583,34 @@
 "ok": [],
 "zh": "他比我早起。"
 },
+"en he likes the box that the bed came in": {
+"made": {
+"alt": [],
+"x": [
+"come",
+"took",
+"made",
+"knows"
+]
+},
+"ok": [
+"he likes the box the bed came in"
+],
+"zh": "牠喜歡的是當初裝那張床的箱子。"
+},
+"en he likes to sleep under the mango tree": {
+"made": {
+"alt": [],
+"x": [
+"on",
+"into",
+"after",
+"goes"
+]
+},
+"ok": [],
+"zh": "牠喜歡在那棵芒果樹下睡覺。"
+},
 "en he lives by himself": {
 "made": {
 "alt": [],
@@ -19392,6 +20623,19 @@
 },
 "ok": [],
 "zh": "他一個人住。"
+},
+"en he never sleeps in it": {
+"made": {
+"alt": [],
+"x": [
+"sit",
+"hide",
+"likes",
+"says"
+]
+},
+"ok": [],
+"zh": "牠從來不睡那張床。"
 },
 "en he played for two minutes and they said next": {
 "g": {
@@ -20171,6 +21415,48 @@
 "ok": [],
 "zh": "這是確認信，上面寫兩張床。"
 },
+"en hey amy how's your new job going": {
+"g": {
+"amy hey how's your new job going": {
+"gpt": 2,
+"sonnet": 1
+},
+"hey how's your new job going amy": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"hey how's your new job going amy",
+"amy hey how's your new job going"
+],
+"x": [
+"went",
+"wasn't",
+"Did",
+"trip"
+]
+},
+"ok": [
+"hey amy how's your new job",
+"hey how's your new job going amy"
+],
+"zh": "嘿，艾咪，新工作還順利嗎？"
+},
+"en hey how was your weekend": {
+"made": {
+"alt": [],
+"x": [
+"We're",
+"Does",
+"starts",
+"weeks"
+]
+},
+"ok": [],
+"zh": "嗨，週末過得怎麼樣？"
+},
 "en hey i love your jacket": {
 "made": {
 "alt": [],
@@ -20595,6 +21881,19 @@
 "looking for gifts for my coworkers"
 ],
 "zh": "我在找要送同事的禮物。"
+},
+"en hi i'm your neighbor": {
+"made": {
+"alt": [],
+"x": [
+"our",
+"her",
+"We're",
+"was"
+]
+},
+"ok": [],
+"zh": "嗨，我是你的鄰居。"
 },
 "en hi lin are you ready for the show": {
 "g": {
@@ -21160,6 +22459,50 @@
 "ok": [],
 "zh": "你呢？你週末都怎麼過？"
 },
+"en how cold will it get in taipei this weekend": {
+"g": {
+"how cold will it get this weekend in taipei": {
+"gpt": 2,
+"sonnet": 2
+},
+"in taipei how cold will it get this weekend": {
+"gpt": 2,
+"sonnet": 2
+},
+"in taipei this weekend how cold will it get": {
+"gpt": 2,
+"sonnet": 1
+},
+"this weekend how cold will it get in taipei": {
+"gpt": 2,
+"sonnet": 2
+},
+"this weekend in taipei how cold will it get": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"how cold will it get this weekend in taipei",
+"this weekend how cold will it get in taipei",
+"in taipei how cold will it get this weekend",
+"in taipei this weekend how cold will it get",
+"this weekend in taipei how cold will it get"
+],
+"x": [
+"Tainan",
+"Kaohsiung",
+"Tokyo",
+"month"
+]
+},
+"ok": [
+"how cold will it get this weekend in taipei",
+"this weekend how cold will it get in taipei"
+],
+"zh": "台北這個週末會冷到什麼程度？"
+},
 "en how did you end up here": {
 "made": {
 "alt": [],
@@ -21426,6 +22769,35 @@
 },
 "ok": [],
 "zh": "機場要怎麼去？"
+},
+"en how do i get to the airport from here": {
+"g": {
+"from here how do i get to the airport": {
+"gpt": 2,
+"sonnet": 1
+},
+"how do i get from here to the airport": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"how do i get from here to the airport",
+"from here how do i get to the airport"
+],
+"x": [
+"Does",
+"goes",
+"zoo",
+"taken"
+]
+},
+"ok": [
+"from here how do i get to the airport",
+"how do i get from here to the airport"
+],
+"zh": "從這裡要怎麼去機場？"
 },
 "en how do i get to the beach": {
 "made": {
@@ -21788,6 +23160,29 @@
 },
 "ok": [],
 "zh": "塞車的話要多久？"
+},
+"en how long have you and your best friend known each other": {
+"g": {
+"how long have your best friend and you known each other": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"how long have your best friend and you known each other"
+],
+"x": [
+"has",
+"knows",
+"felt",
+"grew"
+]
+},
+"ok": [
+"how long have you known your best friend"
+],
+"zh": "你跟你最好的朋友認識多久了？"
 },
 "en how long is the wait": {
 "made": {
@@ -22319,6 +23714,19 @@
 "ok": [],
 "zh": "這個多少錢？"
 },
+"en how much is this hat": {
+"made": {
+"alt": [],
+"x": [
+"are",
+"Does",
+"these",
+"shoes"
+]
+},
+"ok": [],
+"zh": "這頂帽子多少錢？"
+},
 "en how much longer will it be": {
 "made": {
 "alt": [],
@@ -22710,6 +24118,19 @@
 ],
 "zh": "我上課老是睡著，所以被老師罵。"
 },
+"en i always take my phone": {
+"made": {
+"alt": [],
+"x": [
+"borrow",
+"give",
+"close",
+"drink"
+]
+},
+"ok": [],
+"zh": "我一定會帶手機。"
+},
 "en i am pushing marcus are you pushing": {
 "g": {
 "are you pushing i am pushing marcus": {
@@ -22831,6 +24252,36 @@
 },
 "ok": [],
 "zh": "我吃太多了"
+},
+"en i baked twelve cookies but i only ate one": {
+"g": {
+"i baked twelve cookies but i ate only one": {
+"gpt": 2,
+"sonnet": 2
+},
+"i only ate one but i baked twelve cookies": {
+"gpt": 2,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"i baked twelve cookies but i ate only one"
+],
+"x": [
+"four",
+"three",
+"bought",
+"eat"
+]
+},
+"ok": [
+"i baked twelve cookies but only ate one",
+"i baked twelve cookies but i ate only one",
+"i baked twelve cookies but ate only one",
+"i only ate one but i baked twelve cookies"
+],
+"zh": "我烤了十二片餅乾，但只吃了一片。"
 },
 "en i booked a big car but our bags won't fit in this one": {
 "g": {
@@ -23077,6 +24528,19 @@
 "ok": [],
 "zh": "我買了"
 },
+"en i bought a new bag": {
+"made": {
+"alt": [],
+"x": [
+"jacket",
+"house",
+"card",
+"shirts"
+]
+},
+"ok": [],
+"zh": "我買了一個新包包。"
+},
 "en i bought a t-shirt": {
 "made": {
 "alt": [],
@@ -23274,6 +24738,21 @@
 },
 "ok": [],
 "zh": "這件襯衫我在這裡買的，可是不合身。"
+},
+"en i bought two shirts and the second one was half price": {
+"made": {
+"alt": [],
+"x": [
+"costs",
+"pay",
+"four",
+"six"
+]
+},
+"ok": [
+"i bought two shirts and the second was half price"
+],
+"zh": "我買了兩件襯衫，第二件是半價。"
 },
 "en i brought some dessert": {
 "made": {
@@ -24582,6 +26061,34 @@
 },
 "ok": [],
 "zh": "我好期待。"
+},
+"en i check my phone first": {
+"g": {
+"first i check my phone": {
+"gpt": 2,
+"sonnet": 2
+},
+"i first check my phone": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"first i check my phone",
+"i first check my phone"
+],
+"x": [
+"second",
+"last",
+"report",
+"card"
+]
+},
+"ok": [
+"first i check my phone"
+],
+"zh": "我會先看一下手機。"
 },
 "en i cook for a living": {
 "g": {
@@ -26021,6 +27528,42 @@
 "ok": [],
 "zh": "我喜歡做菜，你呢？"
 },
+"en i exercise twice a week": {
+"g": {
+"twice a week i exercise": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"twice a week i exercise"
+],
+"x": [
+"weeks",
+"month",
+"weekend",
+"night"
+]
+},
+"ok": [
+"twice a week i exercise"
+],
+"zh": "我一週運動兩次。"
+},
+"en i feel a little dizzy": {
+"made": {
+"alt": [],
+"x": [
+"looks",
+"hurts",
+"much",
+"is"
+]
+},
+"ok": [],
+"zh": "我覺得有點頭暈。"
+},
 "en i feel awful": {
 "made": {
 "alt": [],
@@ -26085,6 +27628,31 @@
 },
 "ok": [],
 "zh": "我想吐。"
+},
+"en i feel much better after a short nap": {
+"g": {
+"after a short nap i feel much better": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"after a short nap i feel much better"
+],
+"x": [
+"looks",
+"hurts",
+"larger",
+"warmer"
+]
+},
+"ok": [
+"after a short nap i feel much better",
+"i feel much better after a nap",
+"after a nap i feel much better"
+],
+"zh": "睡個午覺之後，我覺得好多了。"
 },
 "en i feel tired": {
 "made": {
@@ -26236,6 +27804,50 @@
 "ok": [],
 "zh": "我的工作是修電腦。"
 },
+"en i found three missing socks under the couch this morning": {
+"g": {
+"i found three missing socks this morning under the couch": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning i found three missing socks under the couch": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning under the couch i found three missing socks": {
+"gpt": 2,
+"sonnet": 1
+},
+"under the couch i found three missing socks this morning": {
+"gpt": 2,
+"sonnet": 1
+},
+"under the couch this morning i found three missing socks": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"this morning i found three missing socks under the couch",
+"i found three missing socks this morning under the couch",
+"this morning under the couch i found three missing socks",
+"under the couch this morning i found three missing socks",
+"under the couch i found three missing socks this morning"
+],
+"x": [
+"six",
+"15",
+"20",
+"looked"
+]
+},
+"ok": [
+"this morning i found three missing socks under the couch",
+"i found three missing socks this morning under the couch"
+],
+"zh": "我今天早上在沙發底下找到了三隻不見的襪子。"
+},
 "en i get hot and then i get cold": {
 "g": {
 "i get cold and then i get hot": {
@@ -26259,6 +27871,29 @@
 "i get cold then i get hot"
 ],
 "zh": "一下熱、一下冷。"
+},
+"en i get up and make coffee for my husband and me": {
+"g": {
+"i get up and make coffee for me and my husband": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i get up and make coffee for me and my husband"
+],
+"x": [
+"made",
+"cooking",
+"buys",
+"He"
+]
+},
+"ok": [
+"i get up and make coffee for me and my husband"
+],
+"zh": "我起床後會煮咖啡給我和先生喝。"
 },
 "en i get why he quit but i miss him": {
 "g": {
@@ -26418,6 +28053,21 @@
 "it wasn't me but i get why you're mad"
 ],
 "zh": "我懂你為什麼生氣，可是不是我做的。"
+},
+"en i give her half of my beef": {
+"made": {
+"alt": [],
+"x": [
+"gives",
+"him",
+"us",
+"she"
+]
+},
+"ok": [
+"i give her half my beef"
+],
+"zh": "我則把一半的牛肉分給她。"
 },
 "en i go about once a month": {
 "g": {
@@ -26874,6 +28524,66 @@
 ],
 "zh": "垃圾那段我聽懂了，後面就沒跟上。"
 },
+"en i got up at seven yesterday": {
+"g": {
+"at seven yesterday i got up": {
+"gpt": 2,
+"sonnet": 1
+},
+"i got up yesterday at seven": {
+"gpt": 2,
+"sonnet": 1
+},
+"yesterday at seven i got up": {
+"gpt": 2,
+"sonnet": 1
+},
+"yesterday i got up at seven": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"yesterday i got up at seven",
+"i got up yesterday at seven",
+"yesterday at seven i got up",
+"at seven yesterday i got up"
+],
+"x": [
+"nine",
+"twelve",
+"630",
+"1015"
+]
+},
+"ok": [
+"yesterday i got up at seven",
+"i got up yesterday at seven"
+],
+"zh": "我昨天七點起床。"
+},
+"en i grew up in a small town by the sea": {
+"g": {
+"i grew up by the sea in a small town": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i grew up by the sea in a small town"
+],
+"x": [
+"got",
+"woke",
+"put",
+"felt"
+]
+},
+"ok": [],
+"zh": "我在一個海邊的小鎮長大。"
+},
 "en i had": {
 "made": {
 "alt": [],
@@ -26909,6 +28619,32 @@
 "i had a burger the burger really was good"
 ],
 "zh": "我吃了漢堡，那個漢堡真的很好吃。"
+},
+"en i had beef noodles": {
+"made": {
+"alt": [],
+"x": [
+"eggs",
+"toast",
+"cookies",
+"popcorn"
+]
+},
+"ok": [],
+"zh": "我吃了牛肉麵。"
+},
+"en i had dinner with my family": {
+"made": {
+"alt": [],
+"x": [
+"breakfast",
+"sandwich",
+"pie",
+"toast"
+]
+},
+"ok": [],
+"zh": "我跟家人一起吃晚餐。"
 },
 "en i had fried rice": {
 "made": {
@@ -27723,6 +29459,48 @@
 "ok": [],
 "zh": "我六點就要起床。"
 },
+"en i have to leave work early to see the dentist today": {
+"g": {
+"i have to leave work early today to see the dentist": {
+"gpt": 2,
+"sonnet": 2
+},
+"to see the dentist i have to leave work early today": {
+"gpt": 2,
+"sonnet": 2
+},
+"to see the dentist today i have to leave work early": {
+"gpt": 2,
+"sonnet": 1
+},
+"today i have to leave work early to see the dentist": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"today i have to leave work early to see the dentist",
+"i have to leave work early today to see the dentist",
+"to see the dentist today i have to leave work early",
+"to see the dentist i have to leave work early today"
+],
+"x": [
+"teacher",
+"went",
+"leaves",
+"has"
+]
+},
+"ok": [
+"today i have to leave work early to see the dentist",
+"i have to leave work early today to see the dentist",
+"i have to leave early to see the dentist today",
+"i have to leave early today to see the dentist",
+"today i have to leave early to see the dentist"
+],
+"zh": "我今天得提早下班去看牙醫。"
+},
 "en i have to return it by five but i won't make it": {
 "g": {
 "i have to return it but i won't make it by five": {
@@ -27743,6 +29521,29 @@
 },
 "ok": [],
 "zh": "我五點以前要還車，可是會來不及。"
+},
+"en i have to stay late because two people are sick": {
+"g": {
+"because two people are sick i have to stay late": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"because two people are sick i have to stay late"
+],
+"x": [
+"has",
+"wasn't",
+"went",
+"four"
+]
+},
+"ok": [
+"because two people are sick i have to stay late"
+],
+"zh": "有兩個人生病了，所以我得晚一點才能下班。"
 },
 "en i have to take this three times a day after meals": {
 "g": {
@@ -28507,6 +30308,19 @@
 "ok": [],
 "zh": "我只是不知道該怎麼跟他們說。"
 },
+"en i just finished a book about dogs": {
+"made": {
+"alt": [],
+"x": [
+"finish",
+"bought",
+"watched",
+"borrow"
+]
+},
+"ok": [],
+"zh": "我剛看完一本跟狗有關的書。"
+},
 "en i just got a cat": {
 "made": {
 "alt": [],
@@ -28819,6 +30633,19 @@
 "just need the cheapest one"
 ],
 "zh": "我只要最便宜的那個。"
+},
+"en i just read a book about dogs": {
+"made": {
+"alt": [],
+"x": [
+"bought",
+"borrow",
+"shared",
+"watched"
+]
+},
+"ok": [],
+"zh": "我剛讀了一本跟狗有關的書。"
 },
 "en i just started a new job": {
 "made": {
@@ -29188,6 +31015,19 @@
 "ok": [],
 "zh": "我喜歡"
 },
+"en i like being alone": {
+"made": {
+"alt": [],
+"x": [
+"washing",
+"bowling",
+"lived",
+"went"
+]
+},
+"ok": [],
+"zh": "我喜歡自己一個人。"
+},
 "en i like both": {
 "made": {
 "alt": [],
@@ -29272,6 +31112,92 @@
 "ok": [],
 "zh": "我喜歡貓。"
 },
+"en i like christmas best": {
+"made": {
+"alt": [],
+"x": [
+"Sundays",
+"bowling",
+"English",
+"movies"
+]
+},
+"ok": [],
+"zh": "我最喜歡聖誕節。"
+},
+"en i like cool sunny weather best": {
+"g": {
+"i like sunny cool weather best": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i like sunny cool weather best"
+],
+"x": [
+"warmer",
+"expensive",
+"wrong",
+"was"
+]
+},
+"ok": [],
+"zh": "我最喜歡涼爽又晴朗的天氣。"
+},
+"en i like dumplings best": {
+"made": {
+"alt": [],
+"x": [
+"need",
+"find",
+"hear",
+"had"
+]
+},
+"ok": [],
+"zh": "我最喜歡吃水餃。"
+},
+"en i like fall best": {
+"made": {
+"alt": [],
+"x": [
+"bought",
+"watched",
+"helped",
+"shared"
+]
+},
+"ok": [],
+"zh": "我最喜歡秋天。"
+},
+"en i like green tea": {
+"made": {
+"alt": [],
+"x": [
+"apple",
+"pie",
+"toast",
+"eggs"
+]
+},
+"ok": [],
+"zh": "我喜歡喝綠茶。"
+},
+"en i like ice cream": {
+"made": {
+"alt": [],
+"x": [
+"bought",
+"shared",
+"watched",
+"found"
+]
+},
+"ok": [],
+"zh": "我喜歡吃冰淇淋。"
+},
 "en i like japanese food": {
 "made": {
 "alt": [],
@@ -29297,6 +31223,19 @@
 },
 "ok": [],
 "zh": "我喜歡聽音樂。"
+},
+"en i like mangoes best": {
+"made": {
+"alt": [],
+"x": [
+"apples",
+"eggs",
+"cookies",
+"toast"
+]
+},
+"ok": [],
+"zh": "我最喜歡吃芒果。"
 },
 "en i like movies": {
 "made": {
@@ -29366,6 +31305,19 @@
 "i like video games"
 ],
 "zh": "我喜歡打電動。"
+},
+"en i like pop music": {
+"made": {
+"alt": [],
+"x": [
+"swimming",
+"photos",
+"shirts",
+"cookies"
+]
+},
+"ok": [],
+"zh": "我喜歡流行音樂。"
 },
 "en i like quiet places better than famous ones": {
 "made": {
@@ -29706,6 +31658,19 @@
 ],
 "zh": "我喜歡看日本動畫。"
 },
+"en i like winter better": {
+"made": {
+"alt": [],
+"x": [
+"swimming",
+"Sundays",
+"weekend",
+"breakfast"
+]
+},
+"ok": [],
+"zh": "我比較喜歡冬天。"
+},
 "en i like winter too": {
 "made": {
 "alt": [],
@@ -29872,6 +31837,19 @@
 },
 "ok": [],
 "zh": "我住"
+},
+"en i live in tainan": {
+"made": {
+"alt": [],
+"x": [
+"at",
+"on",
+"into",
+"from"
+]
+},
+"ok": [],
+"zh": "我住在台南。"
 },
 "en i live in taipei": {
 "made": {
@@ -30350,6 +32328,19 @@
 ],
 "zh": "我好喜歡你的外套。"
 },
+"en i love your new haircut": {
+"made": {
+"alt": [],
+"x": [
+"I've",
+"We're",
+"looks",
+"need"
+]
+},
+"ok": [],
+"zh": "我好喜歡你的新髮型！"
+},
 "en i love your place": {
 "made": {
 "alt": [],
@@ -30364,6 +32355,42 @@
 "love your place"
 ],
 "zh": "我好喜歡你家。"
+},
+"en i loved drawing when i was little": {
+"g": {
+"when i was little i loved drawing": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"when i was little i loved drawing"
+],
+"x": [
+"love",
+"swimming",
+"sick",
+"cold"
+]
+},
+"ok": [
+"when i was little i loved drawing"
+],
+"zh": "我小時候很喜歡畫畫。"
+},
+"en i make a cup of coffee and sit on my balcony": {
+"made": {
+"alt": [],
+"x": [
+"bowls",
+"noodles",
+"made",
+"sleeps"
+]
+},
+"ok": [],
+"zh": "我會泡杯咖啡，坐在家裡的陽台上。"
 },
 "en i make videos for a living": {
 "g": {
@@ -30475,6 +32502,30 @@
 },
 "ok": [],
 "zh": "我沒趕上末班車。"
+},
+"en i missed the last train by just two minutes": {
+"g": {
+"i just missed the last train by two minutes": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i just missed the last train by two minutes"
+],
+"x": [
+"three",
+"weeks",
+"first",
+"next"
+]
+},
+"ok": [
+"i just missed the last train by two minutes",
+"i missed the last train by two minutes"
+],
+"zh": "我只差兩分鐘就趕上末班火車了。"
 },
 "en i mostly use maps and watch videos": {
 "g": {
@@ -30756,6 +32807,47 @@
 },
 "ok": [],
 "zh": "我要把訂位改到星期天。"
+},
+"en i need your report by noon on friday": {
+"g": {
+"by noon on friday i need your report": {
+"gpt": 2,
+"sonnet": 2
+},
+"i need your report on friday by noon": {
+"gpt": 2,
+"sonnet": 1
+},
+"on friday by noon i need your report": {
+"gpt": 2,
+"sonnet": 1
+},
+"on friday i need your report by noon": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i need your report on friday by noon",
+"on friday i need your report by noon",
+"by noon on friday i need your report",
+"on friday by noon i need your report"
+],
+"x": [
+"Saturday",
+"Sundays",
+"night",
+"830"
+]
+},
+"ok": [
+"i need your report by noon friday",
+"i need your report on friday by noon",
+"by noon on friday i need your report",
+"on friday i need your report by noon"
+],
+"zh": "我最晚星期五中午就要拿到你的報告。"
 },
 "en i needed money": {
 "made": {
@@ -31040,6 +33132,29 @@
 "ok": [],
 "zh": "我的工作是刷油漆。"
 },
+"en i plan to start swimming again next week": {
+"g": {
+"next week i plan to start swimming again": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"next week i plan to start swimming again"
+],
+"x": [
+"month",
+"weeks",
+"last",
+"went"
+]
+},
+"ok": [
+"next week i plan to start swimming again"
+],
+"zh": "我打算下週重新開始游泳。"
+},
 "en i play for an hour every night before bed": {
 "g": {
 "before bed every night i play for an hour": {
@@ -31142,6 +33257,88 @@
 ],
 "zh": "我每天都練。"
 },
+"en i practice for fifteen minutes after dinner every night": {
+"g": {
+"after dinner every night i practice for fifteen minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"after dinner i practice every night for fifteen minutes": {
+"gpt": 2,
+"sonnet": 1
+},
+"after dinner i practice for fifteen minutes every night": {
+"gpt": 2,
+"sonnet": 2
+},
+"every night after dinner i practice for fifteen minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"every night i practice after dinner for fifteen minutes": {
+"gpt": 2,
+"sonnet": 1
+},
+"every night i practice for fifteen minutes after dinner": {
+"gpt": 2,
+"sonnet": 2
+},
+"i practice after dinner every night for fifteen minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"i practice after dinner for fifteen minutes every night": {
+"gpt": 2,
+"sonnet": 1
+},
+"i practice every night after dinner for fifteen minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"i practice every night for fifteen minutes after dinner": {
+"gpt": 2,
+"sonnet": 1
+},
+"i practice for fifteen minutes every night after dinner": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i practice for fifteen minutes every night after dinner",
+"i practice after dinner for fifteen minutes every night",
+"i practice after dinner every night for fifteen minutes",
+"i practice every night after dinner for fifteen minutes",
+"i practice every night for fifteen minutes after dinner",
+"every night i practice for fifteen minutes after dinner",
+"every night i practice after dinner for fifteen minutes",
+"every night after dinner i practice for fifteen minutes",
+"after dinner i practice for fifteen minutes every night",
+"after dinner i practice every night for fifteen minutes",
+"after dinner every night i practice for fifteen minutes"
+],
+"x": [
+"before",
+"lunch",
+"weeks",
+"twelve"
+]
+},
+"ok": [
+"i practice for fifteen minutes every night after dinner",
+"every night after dinner i practice for fifteen minutes",
+"every night i practice for fifteen minutes after dinner",
+"after dinner every night i practice for fifteen minutes",
+"after dinner i practice for fifteen minutes every night",
+"i practice fifteen minutes after dinner every night",
+"i practice fifteen minutes every night after dinner",
+"every night after dinner i practice fifteen minutes",
+"every night i practice fifteen minutes after dinner",
+"after dinner every night i practice fifteen minutes"
+],
+"zh": "我每天晚上吃完飯都會練十五分鐘。"
+},
 "en i practice on my phone": {
 "g": {
 "on my phone i practice": {
@@ -31219,6 +33416,106 @@
 "ok": [],
 "zh": "我在火車上練。"
 },
+"en i practice the guitar for 20 minutes every night after dinner": {
+"g": {
+"after dinner every night i practice the guitar for 20 minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"after dinner i practice the guitar every night for 20 minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"after dinner i practice the guitar for 20 minutes every night": {
+"gpt": 2,
+"sonnet": 2
+},
+"every night after dinner i practice the guitar for 20 minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"every night i practice the guitar after dinner for 20 minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"every night i practice the guitar for 20 minutes after dinner": {
+"gpt": 2,
+"sonnet": 2
+},
+"for 20 minutes after dinner every night i practice the guitar": {
+"gpt": 2,
+"sonnet": 1
+},
+"for 20 minutes after dinner i practice the guitar every night": {
+"gpt": 1,
+"sonnet": 1
+},
+"for 20 minutes every night after dinner i practice the guitar": {
+"gpt": 2,
+"sonnet": 1
+},
+"for 20 minutes every night i practice the guitar after dinner": {
+"gpt": 1,
+"sonnet": 1
+},
+"i practice the guitar after dinner every night for 20 minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"i practice the guitar after dinner for 20 minutes every night": {
+"gpt": 2,
+"sonnet": 2
+},
+"i practice the guitar every night after dinner for 20 minutes": {
+"gpt": 2,
+"sonnet": 2
+},
+"i practice the guitar every night for 20 minutes after dinner": {
+"gpt": 2,
+"sonnet": 2
+},
+"i practice the guitar for 20 minutes after dinner every night": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i practice the guitar for 20 minutes after dinner every night",
+"i practice the guitar every night after dinner for 20 minutes",
+"i practice the guitar every night for 20 minutes after dinner",
+"i practice the guitar after dinner every night for 20 minutes",
+"i practice the guitar after dinner for 20 minutes every night",
+"every night after dinner i practice the guitar for 20 minutes",
+"after dinner every night i practice the guitar for 20 minutes",
+"every night i practice the guitar for 20 minutes after dinner",
+"every night i practice the guitar after dinner for 20 minutes",
+"after dinner i practice the guitar for 20 minutes every night",
+"after dinner i practice the guitar every night for 20 minutes",
+"for 20 minutes every night after dinner i practice the guitar",
+"for 20 minutes after dinner every night i practice the guitar",
+"for 20 minutes every night i practice the guitar after dinner",
+"for 20 minutes after dinner i practice the guitar every night"
+],
+"x": [
+"15",
+"six",
+"twice",
+"hour"
+]
+},
+"ok": [
+"i practice the guitar for 20 minutes after dinner every night",
+"every night after dinner i practice the guitar for 20 minutes",
+"after dinner every night i practice the guitar for 20 minutes",
+"every night i practice the guitar for 20 minutes after dinner",
+"after dinner i practice the guitar for 20 minutes every night",
+"i practice the guitar 20 minutes every night after dinner",
+"i practice guitar for 20 minutes every night after dinner",
+"every night after dinner i practice guitar for 20 minutes"
+],
+"zh": "我每天晚上吃完飯都會練二十分鐘吉他。"
+},
 "en i practice with a friend on weekends": {
 "g": {
 "i practice on weekends with a friend": {
@@ -31248,6 +33545,19 @@
 ],
 "zh": "我週末跟朋友一起練。"
 },
+"en i prefer the countryside": {
+"made": {
+"alt": [],
+"x": [
+"downtown",
+"park",
+"river",
+"hospital"
+]
+},
+"ok": [],
+"zh": "我比較喜歡鄉下。"
+},
 "en i pressed cancel but nothing happened": {
 "made": {
 "alt": [],
@@ -31260,6 +33570,42 @@
 },
 "ok": [],
 "zh": "我按了取消，可是沒反應。"
+},
+"en i printed three copies but we need four": {
+"g": {
+"i printed three but we need four copies": {
+"gpt": 2,
+"sonnet": 2
+},
+"we need four but i printed three copies": {
+"gpt": 1,
+"sonnet": 1
+},
+"we need four copies but i printed three": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i printed three but we need four copies",
+"we need four copies but i printed three",
+"we need four but i printed three copies"
+],
+"x": [
+"twelve",
+"six",
+"bought",
+"baked"
+]
+},
+"ok": [
+"i printed three but we need four",
+"we need four copies but i printed three",
+"we need four but i printed three copies",
+"we need four but i printed three"
+],
+"zh": "我印了三份，但我們需要四份。"
 },
 "en i pushed the button but the doors won't open": {
 "made": {
@@ -31353,6 +33699,31 @@
 ],
 "zh": "我放了一張二十元鈔買票。"
 },
+"en i read books almost every day": {
+"g": {
+"almost every day i read books": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"almost every day i read books"
+],
+"x": [
+"week",
+"month",
+"weekend",
+"night"
+]
+},
+"ok": [
+"i read almost every day",
+"almost every day i read books",
+"almost every day i read"
+],
+"zh": "我幾乎每天都會看書。"
+},
 "en i really like hiking": {
 "made": {
 "alt": [],
@@ -31410,6 +33781,34 @@
 ],
 "zh": "我昨天在機場租了車。"
 },
+"en i ride my bicycle to work every morning": {
+"g": {
+"every morning i ride my bicycle to work": {
+"gpt": 2,
+"sonnet": 2
+},
+"i ride my bicycle every morning to work": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"every morning i ride my bicycle to work",
+"i ride my bicycle every morning to work"
+],
+"x": [
+"rides",
+"takes",
+"evening",
+"hour"
+]
+},
+"ok": [
+"every morning i ride my bicycle to work"
+],
+"zh": "我每天早上都騎腳踏車上班。"
+},
 "en i said healthy not sad": {
 "g": {
 "healthy i said not sad": {
@@ -31449,6 +33848,29 @@
 "ok": [],
 "zh": "我看了、我看到"
 },
+"en i saw a doctor last week": {
+"g": {
+"last week i saw a doctor": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"last week i saw a doctor"
+],
+"x": [
+"teacher",
+"friend",
+"dog",
+"hospital"
+]
+},
+"ok": [
+"last week i saw a doctor"
+],
+"zh": "我上星期去看了醫生。"
+},
 "en i saw a movie": {
 "made": {
 "alt": [],
@@ -31461,6 +33883,19 @@
 },
 "ok": [],
 "zh": "我看了一部電影。"
+},
+"en i saw a movie called blue moon": {
+"made": {
+"alt": [],
+"x": [
+"see",
+"had",
+"ticket",
+"report"
+]
+},
+"ok": [],
+"zh": "我看了一部叫《藍月亮》的電影。"
 },
 "en i saw a movie last night": {
 "g": {
@@ -32067,6 +34502,31 @@
 "last year i started"
 ],
 "zh": "我去年開始的。"
+},
+"en i started taking piano lessons three months ago": {
+"g": {
+"three months ago i started taking piano lessons": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"three months ago i started taking piano lessons"
+],
+"x": [
+"takes",
+"songs",
+"fifteen",
+"studied"
+]
+},
+"ok": [
+"three months ago i started taking piano lessons",
+"i started piano lessons three months ago",
+"three months ago i started piano lessons"
+],
+"zh": "我三個月前開始上鋼琴課。"
 },
 "en i started three months ago": {
 "g": {
@@ -33245,6 +35705,21 @@
 "ok": [],
 "zh": "我試著按取消，可是沒反應。"
 },
+"en i try to get more sleep": {
+"made": {
+"alt": [],
+"x": [
+"got",
+"went",
+"woke",
+"felt"
+]
+},
+"ok": [
+"i try to sleep more"
+],
+"zh": "我會盡量多睡一點。"
+},
 "en i twisted my ankle": {
 "made": {
 "alt": [],
@@ -33349,6 +35824,96 @@
 "ok": [],
 "zh": "我以前在餐廳工作。"
 },
+"en i usually check my messages": {
+"g": {
+"i check my messages usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"usually i check my messages": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i check my messages",
+"i check my messages usually"
+],
+"x": [
+"print",
+"leave",
+"sing",
+"had"
+]
+},
+"ok": [
+"usually i check my messages"
+],
+"zh": "我通常會看訊息。"
+},
+"en i usually check my phone": {
+"g": {
+"i check my phone usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"usually i check my phone": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i check my phone",
+"i check my phone usually"
+],
+"x": [
+"textbook",
+"jacket",
+"knee",
+"tooth"
+]
+},
+"ok": [
+"usually i check my phone"
+],
+"zh": "我通常會看一下手機。"
+},
+"en i usually eat lunch at home": {
+"g": {
+"i eat lunch at home usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"i eat lunch usually at home": {
+"gpt": 2,
+"sonnet": 1
+},
+"usually i eat lunch at home": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i eat lunch at home",
+"i eat lunch at home usually",
+"i eat lunch usually at home"
+],
+"x": [
+"breakfast",
+"eggs",
+"sandwich",
+"toast"
+]
+},
+"ok": [
+"usually i eat lunch at home",
+"i eat lunch at home usually"
+],
+"zh": "我通常在家吃午餐。"
+},
 "en i usually eat lunch at my desk": {
 "g": {
 "i eat lunch at my desk usually": {
@@ -33405,6 +35970,280 @@
 ],
 "zh": "我大多很晚才下班。"
 },
+"en i usually get up around nine": {
+"g": {
+"around nine i usually get up": {
+"gpt": 2,
+"sonnet": 1
+},
+"i get up around nine usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"i get up usually around nine": {
+"gpt": 2,
+"sonnet": 1
+},
+"usually around nine i get up": {
+"gpt": 2,
+"sonnet": 1
+},
+"usually i get up around nine": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i get up around nine",
+"i get up usually around nine",
+"i get up around nine usually",
+"around nine i usually get up",
+"usually around nine i get up"
+],
+"x": [
+"six",
+"830",
+"15",
+"20"
+]
+},
+"ok": [
+"usually i get up around nine",
+"i get up around nine usually"
+],
+"zh": "我通常九點左右起床。"
+},
+"en i usually go there with my sister on friday nights": {
+"g": {
+"i go there on friday nights with my sister usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"i go there usually on friday nights with my sister": {
+"gpt": 1,
+"sonnet": 1
+},
+"i go there with my sister on friday nights usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"i go there with my sister usually on friday nights": {
+"gpt": 2,
+"sonnet": 1
+},
+"i usually go there on friday nights with my sister": {
+"gpt": 2,
+"sonnet": 2
+},
+"on friday nights i go there with my sister usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"on friday nights i usually go there with my sister": {
+"gpt": 2,
+"sonnet": 2
+},
+"on friday nights usually i go there with my sister": {
+"gpt": 1,
+"sonnet": 1
+},
+"usually i go there on friday nights with my sister": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually i go there with my sister on friday nights": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually on friday nights i go there with my sister": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i usually go there on friday nights with my sister",
+"usually i go there with my sister on friday nights",
+"usually i go there on friday nights with my sister",
+"on friday nights i usually go there with my sister",
+"usually on friday nights i go there with my sister",
+"on friday nights usually i go there with my sister",
+"i go there with my sister usually on friday nights",
+"i go there usually on friday nights with my sister",
+"i go there with my sister on friday nights usually",
+"i go there on friday nights with my sister usually",
+"on friday nights i go there with my sister usually"
+],
+"x": [
+"Sunday",
+"mornings",
+"she",
+"us"
+]
+},
+"ok": [
+"on friday nights i usually go there with my sister",
+"i usually go there on friday nights with my sister",
+"usually i go there with my sister on friday nights",
+"friday nights i usually go there with my sister"
+],
+"zh": "我通常星期五晚上會跟妹妹去那裡。"
+},
+"en i usually go to bed around eleven": {
+"g": {
+"around eleven i usually go to bed": {
+"gpt": 2,
+"sonnet": 1
+},
+"i go to bed around eleven usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"i go to bed usually around eleven": {
+"gpt": 2,
+"sonnet": 1
+},
+"usually around eleven i go to bed": {
+"gpt": 2,
+"sonnet": 1
+},
+"usually i go to bed around eleven": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i go to bed around eleven",
+"around eleven i usually go to bed",
+"usually around eleven i go to bed",
+"i go to bed usually around eleven",
+"i go to bed around eleven usually"
+],
+"x": [
+"going",
+"starts",
+"nine",
+"twelve"
+]
+},
+"ok": [
+"usually i go to bed around eleven",
+"i go to bed around eleven usually"
+],
+"zh": "我通常十一點左右睡覺。"
+},
+"en i usually have eggs and toast for breakfast": {
+"g": {
+"for breakfast i usually have eggs and toast": {
+"gpt": 2,
+"sonnet": 2
+},
+"for breakfast i usually have toast and eggs": {
+"gpt": 2,
+"sonnet": 2
+},
+"for breakfast usually i have eggs and toast": {
+"gpt": 2,
+"sonnet": 1
+},
+"for breakfast usually i have toast and eggs": {
+"gpt": 2,
+"sonnet": 1
+},
+"i have eggs and toast for breakfast usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"i have toast and eggs for breakfast usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"i usually have toast and eggs for breakfast": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually for breakfast i have eggs and toast": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually for breakfast i have toast and eggs": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually i have eggs and toast for breakfast": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually i have toast and eggs for breakfast": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i have eggs and toast for breakfast",
+"i have eggs and toast for breakfast usually",
+"for breakfast i usually have eggs and toast",
+"for breakfast usually i have eggs and toast",
+"usually for breakfast i have eggs and toast",
+"i usually have toast and eggs for breakfast",
+"usually i have toast and eggs for breakfast",
+"i have toast and eggs for breakfast usually",
+"for breakfast i usually have toast and eggs",
+"for breakfast usually i have toast and eggs",
+"usually for breakfast i have toast and eggs"
+],
+"x": [
+"lunch",
+"before",
+"after",
+"had"
+]
+},
+"ok": [
+"usually i have eggs and toast for breakfast",
+"for breakfast i usually have eggs and toast",
+"i usually have toast and eggs for breakfast",
+"for breakfast i usually have toast and eggs",
+"usually i have toast and eggs for breakfast"
+],
+"zh": "我早餐通常吃蛋和吐司。"
+},
+"en i usually sleep about seven hours": {
+"g": {
+"i sleep about seven hours usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"i sleep usually about seven hours": {
+"gpt": 1,
+"sonnet": 1
+},
+"usually i sleep about seven hours": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i sleep about seven hours",
+"i sleep about seven hours usually",
+"i sleep usually about seven hours"
+],
+"x": [
+"four",
+"twelve",
+"20",
+"15"
+]
+},
+"ok": [
+"usually i sleep about seven hours"
+],
+"zh": "我通常睡七個小時左右。"
+},
 "en i usually start around ten": {
 "g": {
 "around ten i usually start": {
@@ -33442,6 +36281,91 @@
 "usually i start around ten"
 ],
 "zh": "我大多十點左右開始。"
+},
+"en i usually stay home and read": {
+"g": {
+"i stay home and read usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"usually i stay home and read": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i stay home and read",
+"i stay home and read usually"
+],
+"x": [
+"going",
+"starts",
+"eat",
+"swimming"
+]
+},
+"ok": [
+"usually i stay home and read",
+"i stay home and read usually"
+],
+"zh": "我通常會待在家看書。"
+},
+"en i usually take a quieter road along the river": {
+"g": {
+"i take a quieter road along the river usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"usually i take a quieter road along the river": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i take a quieter road along the river",
+"i take a quieter road along the river usually"
+],
+"x": [
+"takes",
+"rides",
+"knows",
+"gives"
+]
+},
+"ok": [
+"usually i take a quieter road along the river"
+],
+"zh": "我通常會走河邊那條比較安靜的路。"
+},
+"en i usually take the bus to work": {
+"g": {
+"i take the bus to work usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"usually i take the bus to work": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually i take the bus to work",
+"i take the bus to work usually"
+],
+"x": [
+"drive",
+"driving",
+"goes",
+"from"
+]
+},
+"ok": [
+"usually i take the bus to work"
+],
+"zh": "我通常搭公車去上班。"
 },
 "en i usually take the train to work": {
 "g": {
@@ -33617,6 +36541,19 @@
 },
 "ok": [],
 "zh": "我想要"
+},
+"en i want a new wallet": {
+"made": {
+"alt": [],
+"x": [
+"jacket",
+"textbook",
+"sandwich",
+"tooth"
+]
+},
+"ok": [],
+"zh": "我想要一個新錢包。"
 },
 "en i want pizza": {
 "made": {
@@ -33836,6 +36773,19 @@
 "ok": [],
 "zh": "我想去夜市。"
 },
+"en i want to learn to swim": {
+"made": {
+"alt": [],
+"x": [
+"run",
+"paint",
+"borrow",
+"send"
+]
+},
+"ok": [],
+"zh": "我想學游泳。"
+},
 "en i want to open my own shop someday": {
 "g": {
 "i want to someday open my own shop": {
@@ -33897,6 +36847,19 @@
 },
 "ok": [],
 "zh": "大家講得很快的時候，我想聽得懂。"
+},
+"en i want to visit japan": {
+"made": {
+"alt": [],
+"x": [
+"went",
+"going",
+"Taipei",
+"Tainan"
+]
+},
+"ok": [],
+"zh": "我想去日本玩。"
 },
 "en i want to work in design": {
 "made": {
@@ -35096,6 +38059,29 @@
 ],
 "zh": "我昨天看了一部電影。"
 },
+"en i watched tv at home": {
+"g": {
+"at home i watched tv": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"at home i watched tv"
+],
+"x": [
+"in",
+"on",
+"into",
+"near"
+]
+},
+"ok": [
+"at home i watched tv"
+],
+"zh": "我在家看電視。"
+},
 "en i went back to look but they weren't there": {
 "made": {
 "alt": [],
@@ -35183,6 +38169,19 @@
 ],
 "zh": "去年秋天，我去了芝加哥。"
 },
+"en i went to hualien": {
+"made": {
+"alt": [],
+"x": [
+"Kaohsiung",
+"Tokyo",
+"leaves",
+"invited"
+]
+},
+"ok": [],
+"zh": "我去了花蓮。"
+},
 "en i went to new york": {
 "made": {
 "alt": [],
@@ -35195,6 +38194,19 @@
 },
 "ok": [],
 "zh": "我去了紐約。"
+},
+"en i went to tainan": {
+"made": {
+"alt": [],
+"x": [
+"go",
+"going",
+"Taipei",
+"leave"
+]
+},
+"ok": [],
+"zh": "我去了台南。"
 },
 "en i went to the beach": {
 "made": {
@@ -35387,6 +38399,55 @@
 },
 "ok": [],
 "zh": "早知道就多拍一點照片。"
+},
+"en i woke up twice last night because my knee hurt": {
+"g": {
+"because my knee hurt i woke up twice last night": {
+"gpt": 2,
+"sonnet": 2
+},
+"because my knee hurt last night i woke up twice": {
+"gpt": 2,
+"sonnet": 2
+},
+"i woke up twice because my knee hurt last night": {
+"gpt": 2,
+"sonnet": 2
+},
+"last night because my knee hurt i woke up twice": {
+"gpt": 2,
+"sonnet": 1
+},
+"last night i woke up twice because my knee hurt": {
+"gpt": 2,
+"sonnet": 2
+},
+"twice last night i woke up because my knee hurt": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"last night i woke up twice because my knee hurt",
+"because my knee hurt i woke up twice last night",
+"because my knee hurt last night i woke up twice",
+"last night because my knee hurt i woke up twice",
+"twice last night i woke up because my knee hurt",
+"i woke up twice because my knee hurt last night"
+],
+"x": [
+"throat",
+"tooth",
+"morning",
+"lost"
+]
+},
+"ok": [
+"last night i woke up twice because my knee hurt",
+"because my knee hurt i woke up twice last night"
+],
+"zh": "我昨晚因為膝蓋痛，醒了兩次。"
 },
 "en i won't spoil it i promise": {
 "g": {
@@ -37948,6 +41009,19 @@
 ],
 "zh": "我要湯，再一份沙拉。"
 },
+"en i'll have the soup please": {
+"made": {
+"alt": [],
+"x": [
+"gave",
+"taken",
+"missed",
+"Does"
+]
+},
+"ok": [],
+"zh": "麻煩給我一份湯。"
+},
 "en i'll have the steak": {
 "made": {
 "alt": [],
@@ -38265,6 +41339,43 @@
 "i'll take one each"
 ],
 "zh": "每種我各要一個。"
+},
+"en i'll take out the trash after i finish washing the dishes": {
+"g": {
+"after i finish washing the dishes i'll take out the trash": {
+"gpt": 2,
+"sonnet": 2
+},
+"after i finish washing the dishes i'll take the trash out": {
+"gpt": 2,
+"sonnet": 2
+},
+"i'll take the trash out after i finish washing the dishes": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'll take the trash out after i finish washing the dishes",
+"after i finish washing the dishes i'll take out the trash",
+"after i finish washing the dishes i'll take the trash out"
+],
+"x": [
+"bowling",
+"socks",
+"watched",
+"forgot"
+]
+},
+"ok": [
+"after i finish washing the dishes i'll take out the trash",
+"i'll take out the trash after washing the dishes",
+"after washing the dishes i'll take out the trash",
+"i'll take out the trash after i finish the dishes",
+"after i finish the dishes i'll take out the trash"
+],
+"zh": "我洗完碗就會去倒垃圾。"
 },
 "en i'll take that one too": {
 "g": {
@@ -40094,6 +43205,19 @@
 ],
 "zh": "我這個週末要試做一道新的菜。"
 },
+"en i'm going to visit my parents": {
+"made": {
+"alt": [],
+"x": [
+"goes",
+"ask",
+"feed",
+"are"
+]
+},
+"ok": [],
+"zh": "我打算去看我爸媽。"
+},
 "en i'm gonna go get some drinks": {
 "made": {
 "alt": [],
@@ -41280,6 +44404,27 @@
 ],
 "zh": "我學英文是因為我最好的朋友住這裡。"
 },
+"en i'm learning english for work": {
+"g": {
+"for work i'm learning english": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"for work i'm learning english"
+],
+"x": [
+"job",
+"trip",
+"party",
+"report"
+]
+},
+"ok": [],
+"zh": "我是為了工作才學英文的。"
+},
 "en i'm leaving at six on sunday morning where should i put the key": {
 "g": {
 "at six on sunday morning i'm leaving where should i put the key": {
@@ -41762,6 +44907,19 @@
 },
 "ok": [],
 "zh": "我在找這本書。"
+},
+"en i'm nervous about my interview": {
+"made": {
+"alt": [],
+"x": [
+"dizzy",
+"late",
+"are",
+"hurts"
+]
+},
+"ok": [],
+"zh": "想到要面試，我就很緊張。"
 },
 "en i'm new here": {
 "made": {
@@ -43371,6 +46529,79 @@
 ],
 "zh": "對不起，我不是故意要讓你不開心的。"
 },
+"en i'm sorry i gave you the wrong address": {
+"g": {
+"i gave you the wrong address i'm sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i gave you the wrong address i'm sorry"
+],
+"x": [
+"call",
+"ticket",
+"taken",
+"goes"
+]
+},
+"ok": [
+"sorry i gave you the wrong address",
+"i gave you the wrong address i'm sorry",
+"i gave you the wrong address sorry"
+],
+"zh": "不好意思，我給錯地址了。"
+},
+"en i'm sorry i missed your call": {
+"g": {
+"i missed your call i'm sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i missed your call i'm sorry"
+],
+"x": [
+"gave",
+"taken",
+"starts",
+"Does"
+]
+},
+"ok": [
+"sorry i missed your call"
+],
+"zh": "不好意思，我沒接到你的電話。"
+},
+"en i'm sorry i'm late": {
+"g": {
+"i'm late i'm sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i'm late i'm sorry"
+],
+"x": [
+"early",
+"are",
+"was",
+"missed"
+]
+},
+"ok": [
+"i'm late i'm sorry",
+"sorry i'm late",
+"i'm late sorry"
+],
+"zh": "不好意思，我遲到了。"
+},
 "en i'm starving what do you wanna eat": {
 "g": {
 "what do you wanna eat i'm starving": {
@@ -43786,6 +47017,47 @@
 "in taiwan i'm usually a medium"
 ],
 "zh": "我在台灣通常穿 M 號。"
+},
+"en i'm usually the shortest player on my team": {
+"g": {
+"i'm the shortest player on my team usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"on my team i'm usually the shortest player": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually i'm the shortest player on my team": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually on my team i'm the shortest player": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"usually i'm the shortest player on my team",
+"on my team i'm usually the shortest player",
+"usually on my team i'm the shortest player",
+"i'm the shortest player on my team usually"
+],
+"x": [
+"players",
+"faster",
+"quieter",
+"most"
+]
+},
+"ok": [
+"usually i'm the shortest player on my team",
+"on my team i'm usually the shortest player",
+"i'm usually the shortest on my team",
+"on my team i'm usually the shortest"
+],
+"zh": "我通常是我們隊上最矮的球員。"
 },
 "en i'm visiting from taiwan": {
 "made": {
@@ -44662,6 +47934,34 @@
 ],
 "zh": "我從昨天開始發燒。"
 },
+"en i've had this cough for almost two weeks": {
+"g": {
+"for almost two weeks i've had this cough": {
+"gpt": 2,
+"sonnet": 2
+},
+"i've had this cough for two weeks almost": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"for almost two weeks i've had this cough",
+"i've had this cough for two weeks almost"
+],
+"x": [
+"week",
+"years",
+"minutes",
+"nights"
+]
+},
+"ok": [
+"for almost two weeks i've had this cough"
+],
+"zh": "我已經咳了快兩個星期了。"
+},
 "en i've had three projects at the same time this month": {
 "g": {
 "i've had three projects this month at the same time": {
@@ -44929,6 +48229,27 @@
 },
 "ok": [],
 "zh": "碎片我都撿起來了。"
+},
+"en i've studied english for two years": {
+"g": {
+"for two years i've studied english": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"for two years i've studied english"
+],
+"x": [
+"weeks",
+"nights",
+"three",
+"four"
+]
+},
+"ok": [],
+"zh": "我學英文兩年了。"
 },
 "en if a year doesn't work out i'll try three months": {
 "g": {
@@ -45678,6 +48999,50 @@
 ],
 "zh": "下雨的話，我們就改去博物館吧。"
 },
+"en if it rains tonight we can eat inside": {
+"g": {
+"if it rains we can eat inside tonight": {
+"gpt": 2,
+"sonnet": 2
+},
+"tonight if it rains we can eat inside": {
+"gpt": 2,
+"sonnet": 2
+},
+"tonight we can eat inside if it rains": {
+"gpt": 2,
+"sonnet": 2
+},
+"we can eat inside if it rains tonight": {
+"gpt": 2,
+"sonnet": 2
+},
+"we can eat inside tonight if it rains": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"we can eat inside if it rains tonight",
+"tonight if it rains we can eat inside",
+"if it rains we can eat inside tonight",
+"tonight we can eat inside if it rains",
+"we can eat inside tonight if it rains"
+],
+"x": [
+"ate",
+"stay",
+"sunny",
+"cold"
+]
+},
+"ok": [
+"we can eat inside if it rains tonight",
+"if it rains we can eat inside tonight"
+],
+"zh": "如果今晚下雨，我們可以在室內吃飯。"
+},
 "en if it rains we'll go next weekend": {
 "g": {
 "we'll go next weekend if it rains": {
@@ -46214,6 +49579,81 @@
 "i'll send you a quote today if that sounds good"
 ],
 "zh": "您覺得可以的話，我今天就傳報價單給您。"
+},
+"en if the baby is asleep please close the door quietly": {
+"g": {
+"close the door quietly if the baby is asleep please": {
+"gpt": 2,
+"sonnet": 1
+},
+"close the door quietly please if the baby is asleep": {
+"gpt": 2,
+"sonnet": 1
+},
+"if the baby is asleep close the door quietly please": {
+"gpt": 2,
+"sonnet": 2
+},
+"if the baby is asleep please quietly close the door": {
+"gpt": 2,
+"sonnet": 2
+},
+"if the baby is asleep quietly close the door please": {
+"gpt": 2,
+"sonnet": 1
+},
+"please close the door quietly if the baby is asleep": {
+"gpt": 2,
+"sonnet": 2
+},
+"please if the baby is asleep close the door quietly": {
+"gpt": 2,
+"sonnet": 1
+},
+"please if the baby is asleep quietly close the door": {
+"gpt": 2,
+"sonnet": 1
+},
+"please quietly close the door if the baby is asleep": {
+"gpt": 2,
+"sonnet": 2
+},
+"quietly close the door if the baby is asleep please": {
+"gpt": 2,
+"sonnet": 1
+},
+"quietly close the door please if the baby is asleep": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"if the baby is asleep please quietly close the door",
+"if the baby is asleep close the door quietly please",
+"if the baby is asleep quietly close the door please",
+"please close the door quietly if the baby is asleep",
+"please quietly close the door if the baby is asleep",
+"close the door quietly please if the baby is asleep",
+"quietly close the door please if the baby is asleep",
+"close the door quietly if the baby is asleep please",
+"quietly close the door if the baby is asleep please",
+"please if the baby is asleep close the door quietly",
+"please if the baby is asleep quietly close the door"
+],
+"x": [
+"wasn't",
+"has",
+"knows",
+"woke"
+]
+},
+"ok": [
+"please close the door quietly if the baby is asleep",
+"if the baby is asleep please quietly close the door",
+"please quietly close the door if the baby is asleep"
+],
+"zh": "如果寶寶睡著了，請輕輕把門關上。"
 },
 "en if the bus is late let's walk instead": {
 "g": {
@@ -50837,6 +54277,19 @@
 ],
 "zh": "是十分鐘前，在咖啡店發生的。"
 },
+"en it has a big window that faces the yard": {
+"made": {
+"alt": [],
+"x": [
+"looks",
+"goes",
+"are",
+"door"
+]
+},
+"ok": [],
+"zh": "廚房有一扇面向院子的大窗戶。"
+},
 "en it hurts the most when i bend over": {
 "g": {
 "when i bend over it hurts the most": {
@@ -51246,6 +54699,29 @@
 ],
 "zh": "可能會變得更糟。"
 },
+"en it might rain again tonight": {
+"g": {
+"tonight it might rain again": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"tonight it might rain again"
+],
+"x": [
+"yesterday",
+"was",
+"goes",
+"windy"
+]
+},
+"ok": [
+"tonight it might rain again"
+],
+"zh": "今晚可能又會下雨。"
+},
 "en it might rain all day": {
 "made": {
 "alt": [],
@@ -51635,6 +55111,27 @@
 "started when i fell"
 ],
 "zh": "跌倒的時候開始的。"
+},
+"en it takes five extra minutes but i love the view": {
+"g": {
+"it takes five minutes extra but i love the view": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"it takes five minutes extra but i love the view"
+],
+"x": [
+"hour",
+"minute",
+"six",
+"eighty"
+]
+},
+"ok": [],
+"zh": "雖然要多花五分鐘，但我很喜歡沿途的風景。"
 },
 "en it turned out he was at the next table he saw everything": {
 "g": {
@@ -52047,6 +55544,29 @@
 ],
 "zh": "很棒，最後大家一起唱。"
 },
+"en it was hot and sunny": {
+"g": {
+"it was sunny and hot": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"it was sunny and hot"
+],
+"x": [
+"cold",
+"rainy",
+"old",
+"sick"
+]
+},
+"ok": [
+"it was sunny and hot"
+],
+"zh": "昨天很熱，太陽也很大。"
+},
 "en it was in my coat pocket my coat was on the chair": {
 "g": {
 "my coat was on the chair it was in my coat pocket": {
@@ -52454,6 +55974,45 @@
 "it was late i didn't want to wake you up"
 ],
 "zh": "那時候很晚了，我不想吵醒你。"
+},
+"en it was sunny when i left the house this morning": {
+"g": {
+"it was sunny this morning when i left the house": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning it was sunny when i left the house": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning when i left the house it was sunny": {
+"gpt": 2,
+"sonnet": 2
+},
+"when i left the house this morning it was sunny": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"when i left the house this morning it was sunny",
+"this morning it was sunny when i left the house",
+"this morning when i left the house it was sunny",
+"it was sunny this morning when i left the house"
+],
+"x": [
+"night",
+"rains",
+"cold",
+"wasn't"
+]
+},
+"ok": [
+"when i left the house this morning it was sunny",
+"this morning it was sunny when i left the house"
+],
+"zh": "我今天早上出門的時候，天氣還很好。"
 },
 "en it was supposed to be a medium but it's a large": {
 "g": {
@@ -54359,6 +57918,31 @@
 ],
 "zh": "這裡乾燥多了。"
 },
+"en it's much warmer today than it was yesterday": {
+"g": {
+"today it's much warmer than it was yesterday": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"today it's much warmer than it was yesterday"
+],
+"x": [
+"better",
+"larger",
+"looks",
+"tastes"
+]
+},
+"ok": [
+"today it's much warmer than it was yesterday",
+"it's much warmer today than yesterday",
+"today it's much warmer than yesterday"
+],
+"zh": "今天比昨天暖和多了。"
+},
 "en it's my first day here": {
 "made": {
 "alt": [],
@@ -54685,6 +58269,21 @@
 ],
 "zh": "沒關係，我晚點再打回去。"
 },
+"en it's on june 8th": {
+"made": {
+"alt": [],
+"x": [
+"at",
+"in",
+"by",
+"after"
+]
+},
+"ok": [
+"it's june 8th"
+],
+"zh": "我的生日是六月八號。"
+},
 "en it's on the receipt": {
 "made": {
 "alt": [],
@@ -54908,6 +58507,29 @@
 "really noisy next door"
 ],
 "zh": "隔壁很吵。"
+},
+"en it's really windy today": {
+"g": {
+"today it's really windy": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"today it's really windy"
+],
+"x": [
+"yesterday",
+"warmer",
+"rain",
+"looks"
+]
+},
+"ok": [
+"today it's really windy"
+],
+"zh": "今天風真的很大。"
 },
 "en it's right here in the paper there's a photo too": {
 "g": {
@@ -56586,6 +60208,29 @@
 ],
 "zh": "昨天晚上八點左右，我在一家餐廳。"
 },
+"en last summer my wife and i took the train to hualien": {
+"g": {
+"my wife and i took the train to hualien last summer": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"my wife and i took the train to hualien last summer"
+],
+"x": [
+"takes",
+"taking",
+"stayed",
+"husband"
+]
+},
+"ok": [
+"my wife and i took the train to hualien last summer"
+],
+"zh": "去年夏天，我和太太搭火車去花蓮。"
+},
 "en last time it took me an hour to find a hotel": {
 "g": {
 "it took me an hour last time to find a hotel": {
@@ -56613,6 +60258,51 @@
 "it took me an hour to find a hotel last time"
 ],
 "zh": "我上次找飯店找了一個小時。"
+},
+"en last week we made a pizza at my apartment": {
+"g": {
+"at my apartment last week we made a pizza": {
+"gpt": 2,
+"sonnet": 1
+},
+"at my apartment we made a pizza last week": {
+"gpt": 2,
+"sonnet": 1
+},
+"last week at my apartment we made a pizza": {
+"gpt": 2,
+"sonnet": 2
+},
+"we made a pizza at my apartment last week": {
+"gpt": 2,
+"sonnet": 2
+},
+"we made a pizza last week at my apartment": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"we made a pizza at my apartment last week",
+"we made a pizza last week at my apartment",
+"last week at my apartment we made a pizza",
+"at my apartment last week we made a pizza",
+"at my apartment we made a pizza last week"
+],
+"x": [
+"make",
+"cook",
+"brings",
+"buys"
+]
+},
+"ok": [
+"we made a pizza at my apartment last week",
+"last week we made pizza at my apartment",
+"we made pizza at my apartment last week"
+],
+"zh": "上星期，我們在我家做了個披薩。"
 },
 "en lemon is fine": {
 "made": {
@@ -57655,6 +61345,34 @@
 ],
 "zh": "小琳，你現在講話好快。"
 },
+"en lisa has invited six friends to her birthday party": {
+"made": {
+"alt": [],
+"x": [
+"15",
+"20",
+"met",
+"helped"
+]
+},
+"ok": [
+"lisa invited six friends to her birthday party"
+],
+"zh": "麗莎已經邀了六個朋友來參加她的生日派對。"
+},
+"en lisa just laughed and called our favorite pizza place": {
+"made": {
+"alt": [],
+"x": [
+"says",
+"invited",
+"helped",
+"waited"
+]
+},
+"ok": [],
+"zh": "麗莎只是笑了笑，就打電話給我們最喜歡的披薩店。"
+},
 "en listening is the hardest part people talk so fast": {
 "g": {
 "people talk so fast listening is the hardest part": {
@@ -57690,6 +61408,19 @@
 "people talk so fast the hardest part is listening"
 ],
 "zh": "最難的是聽，大家講話都好快。"
+},
+"en listening to music helps me feel calm": {
+"made": {
+"alt": [],
+"x": [
+"cold",
+"sick",
+"old",
+"asleep"
+]
+},
+"ok": [],
+"zh": "聽音樂能讓我放鬆下來。"
 },
 "en luckily it was sunday so nobody was there": {
 "g": {
@@ -57846,6 +61577,30 @@
 "your sentences are so short marcus but everyone understands"
 ],
 "zh": "馬庫斯，你講的句子好短，可是大家都聽得懂。"
+},
+"en max looked at it for a minute and then walked away": {
+"g": {
+"for a minute max looked at it and then walked away": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"for a minute max looked at it and then walked away"
+],
+"x": [
+"watch",
+"waited",
+"laughed",
+"hour"
+]
+},
+"ok": [
+"max looked at it for a minute then walked away",
+"max looked at it for a minute and walked away"
+],
+"zh": "麥克斯盯著箱子看了一分鐘，然後就走掉了。"
 },
 "en may i ask who's calling": {
 "g": {
@@ -58255,6 +62010,45 @@
 ],
 "zh": "貝爾先生，是為了那本書嗎？"
 },
+"en my alarm goes off at six every morning": {
+"g": {
+"at six every morning my alarm goes off": {
+"gpt": 2,
+"sonnet": 2
+},
+"every morning at six my alarm goes off": {
+"gpt": 2,
+"sonnet": 2
+},
+"every morning my alarm goes off at six": {
+"gpt": 2,
+"sonnet": 2
+},
+"my alarm goes off every morning at six": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"my alarm goes off every morning at six",
+"every morning my alarm goes off at six",
+"at six every morning my alarm goes off",
+"every morning at six my alarm goes off"
+],
+"x": [
+"seven",
+"eleven",
+"twenty",
+"five"
+]
+},
+"ok": [
+"every morning my alarm goes off at six",
+"my alarm goes off every morning at six"
+],
+"zh": "我的鬧鐘每天早上六點響。"
+},
 "en my apartment is small but it's quiet": {
 "g": {
 "my apartment is quiet but it's small": {
@@ -58305,6 +62099,29 @@
 },
 "ok": [],
 "zh": "我的包包"
+},
+"en my best friend is amy": {
+"g": {
+"amy is my best friend": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"amy is my best friend"
+],
+"x": [
+"wife",
+"daughter",
+"dad",
+"parents"
+]
+},
+"ok": [
+"amy is my best friend"
+],
+"zh": "我最好的朋友是艾咪。"
 },
 "en my best friend is really smart": {
 "g": {
@@ -58377,6 +62194,32 @@
 ],
 "zh": "我哥很迷運動。"
 },
+"en my cat max has a soft blue bed beside my desk": {
+"g": {
+"beside my desk my cat max has a soft blue bed": {
+"gpt": 2,
+"sonnet": 1
+},
+"max my cat has a soft blue bed beside my desk": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"max my cat has a soft blue bed beside my desk",
+"beside my desk my cat max has a soft blue bed"
+],
+"x": [
+"likes",
+"takes",
+"sleeps",
+"knows"
+]
+},
+"ok": [],
+"zh": "我的貓叫麥克斯，牠在我書桌旁有張軟軟的藍色小床。"
+},
 "en my coat was on the chair with my phone in the pocket": {
 "g": {
 "my coat with my phone in the pocket was on the chair": {
@@ -58440,6 +62283,143 @@
 ],
 "zh": "我爸話很少。"
 },
+"en my dad still knows where the crabs hide": {
+"made": {
+"alt": [],
+"x": [
+"known",
+"felt",
+"has",
+"wasn't"
+]
+},
+"ok": [],
+"zh": "我爸到現在還知道螃蟹都躲在哪裡。"
+},
+"en my daughter likes to sit beside me and sing": {
+"g": {
+"my daughter likes to sit and sing beside me": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"my daughter likes to sit and sing beside me"
+],
+"x": [
+"goes",
+"hear",
+"drive",
+"swimming"
+]
+},
+"ok": [],
+"zh": "我女兒喜歡坐在我旁邊唱歌。"
+},
+"en my daughter lost her first tooth at dinner last night": {
+"g": {
+"at dinner last night my daughter lost her first tooth": {
+"gpt": 2,
+"sonnet": 2
+},
+"last night at dinner my daughter lost her first tooth": {
+"gpt": 2,
+"sonnet": 2
+},
+"last night my daughter lost her first tooth at dinner": {
+"gpt": 2,
+"sonnet": 2
+},
+"my daughter lost her first tooth last night at dinner": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"last night my daughter lost her first tooth at dinner",
+"at dinner last night my daughter lost her first tooth",
+"last night at dinner my daughter lost her first tooth",
+"my daughter lost her first tooth last night at dinner"
+],
+"x": [
+"morning",
+"knee",
+"throat",
+"found"
+]
+},
+"ok": [
+"last night my daughter lost her first tooth at dinner",
+"at dinner last night my daughter lost her first tooth",
+"last night at dinner my daughter lost her first tooth"
+],
+"zh": "我女兒昨晚吃晚餐的時候掉了第一顆牙。"
+},
+"en my daughter walked to school with her friends this morning": {
+"g": {
+"my daughter walked to school this morning with her friends": {
+"gpt": 2,
+"sonnet": 2
+},
+"my daughter walked with her friends to school this morning": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning my daughter walked to school with her friends": {
+"gpt": 2,
+"sonnet": 2
+},
+"this morning my daughter walked with her friends to school": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"this morning my daughter walked to school with her friends",
+"this morning my daughter walked with her friends to school",
+"my daughter walked with her friends to school this morning",
+"my daughter walked to school this morning with her friends"
+],
+"x": [
+"rode",
+"moved",
+"night",
+"parents"
+]
+},
+"ok": [
+"this morning my daughter walked to school with her friends",
+"my daughter walked with her friends to school this morning",
+"this morning my daughter walked with her friends to school"
+],
+"zh": "我女兒今天早上跟朋友一起走路去上學。"
+},
+"en my family and i live in a small house on a quiet street": {
+"g": {
+"my family and i live on a quiet street in a small house": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"my family and i live on a quiet street in a small house"
+],
+"x": [
+"into",
+"larger",
+"kitchen",
+"are"
+]
+},
+"ok": [
+"my family and i live on a quiet street in a small house"
+],
+"zh": "我和家人住在一條安靜的小街上，房子不大。"
+},
 "en my family i want to watch it with them": {
 "g": {
 "i want to watch it with them my family": {
@@ -58483,6 +62463,29 @@
 },
 "ok": [],
 "zh": "我爸的放著很舊的口香糖。"
+},
+"en my favorite color is blue": {
+"g": {
+"blue is my favorite color": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"blue is my favorite color"
+],
+"x": [
+"jacket",
+"shirts",
+"house",
+"card"
+]
+},
+"ok": [
+"blue is my favorite color"
+],
+"zh": "我最喜歡藍色。"
 },
 "en my favorite is the moon festival it's in september or october": {
 "g": {
@@ -58558,6 +62561,52 @@
 ],
 "zh": "我最喜歡中秋節，在九月或十月。"
 },
+"en my favorite part is hearing my friends cheer when i score": {
+"g": {
+"hearing my friends cheer is my favorite part when i score": {
+"gpt": 2,
+"sonnet": 2
+},
+"hearing my friends cheer when i score is my favorite part": {
+"gpt": 2,
+"sonnet": 2
+},
+"my favorite part when i score is hearing my friends cheer": {
+"gpt": 2,
+"sonnet": 2
+},
+"when i score hearing my friends cheer is my favorite part": {
+"gpt": 2,
+"sonnet": 1
+},
+"when i score my favorite part is hearing my friends cheer": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"hearing my friends cheer when i score is my favorite part",
+"when i score my favorite part is hearing my friends cheer",
+"when i score hearing my friends cheer is my favorite part",
+"my favorite part when i score is hearing my friends cheer",
+"hearing my friends cheer is my favorite part when i score"
+],
+"x": [
+"taking",
+"being",
+"sings",
+"says"
+]
+},
+"ok": [
+"hearing my friends cheer when i score is my favorite part",
+"my favorite is hearing my friends cheer when i score",
+"hearing my friends cheer when i score is my favorite",
+"my favorite part is hearing friends cheer when i score"
+],
+"zh": "我最喜歡在得分的時候聽到朋友們歡呼。"
+},
 "en my favorite part is seeing the finished video": {
 "g": {
 "seeing the finished video is my favorite part": {
@@ -58580,6 +62629,75 @@
 "seeing the finished video is my favorite part"
 ],
 "zh": "我最喜歡的是看到做好的影片。"
+},
+"en my favorite restaurant is a small place near my office": {
+"g": {
+"a small place near my office is my favorite restaurant": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"a small place near my office is my favorite restaurant"
+],
+"x": [
+"wasn't",
+"has",
+"dentist",
+"textbook"
+]
+},
+"ok": [
+"a small place near my office is my favorite restaurant"
+],
+"zh": "我最喜歡的餐廳是辦公室附近的一家小店。"
+},
+"en my favorite room is the kitchen": {
+"g": {
+"the kitchen is my favorite room": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"the kitchen is my favorite room"
+],
+"x": [
+"was",
+"are",
+"table",
+"door"
+]
+},
+"ok": [
+"the kitchen is my favorite room"
+],
+"zh": "家裡我最喜歡的地方就是廚房。"
+},
+"en my favorite sport is swimming": {
+"g": {
+"swimming is my favorite sport": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"swimming is my favorite sport"
+],
+"x": [
+"driving",
+"meeting",
+"was",
+"are"
+]
+},
+"ok": [
+"swimming is my favorite sport"
+],
+"zh": "我最喜歡的運動是游泳。"
 },
 "en my feet hurt": {
 "made": {
@@ -58732,6 +62850,22 @@
 "ok": [],
 "zh": "我朋友在那家店裡。"
 },
+"en my friend lisa and i met in a cooking class": {
+"made": {
+"alt": [],
+"x": [
+"known",
+"knows",
+"invited",
+"helped"
+]
+},
+"ok": [
+"i met my friend lisa in a cooking class",
+"my friend lisa and i met in cooking class"
+],
+"zh": "我跟朋友麗莎是在烹飪課上認識的。"
+},
 "en my friend loves coffee": {
 "made": {
 "alt": [],
@@ -58862,6 +62996,34 @@
 "ok": [],
 "zh": "我朋友的班機取消了。"
 },
+"en my friends and i meet for brunch every other sunday": {
+"g": {
+"every other sunday my friends and i meet for brunch": {
+"gpt": 2,
+"sonnet": 2
+},
+"my friends and i meet every other sunday for brunch": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"every other sunday my friends and i meet for brunch",
+"my friends and i meet every other sunday for brunch"
+],
+"x": [
+"day",
+"summer",
+"joins",
+"brings"
+]
+},
+"ok": [
+"every other sunday my friends and i meet for brunch"
+],
+"zh": "我和朋友每隔一個星期天就會約出來吃早午餐。"
+},
 "en my gate just changed": {
 "made": {
 "alt": [],
@@ -58903,6 +63065,29 @@
 "my grandma really is a good cook"
 ],
 "zh": "我奶奶很會做菜。"
+},
+"en my grandmother is eighty and she still rides her bicycle": {
+"g": {
+"my grandmother still rides her bicycle and she is eighty": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"my grandmother still rides her bicycle and she is eighty"
+],
+"x": [
+"ride",
+"sleeps",
+"buys",
+"likes"
+]
+},
+"ok": [
+"my grandmother is eighty and still rides her bicycle"
+],
+"zh": "我奶奶八十歲了，還是會騎腳踏車。"
 },
 "en my head hurts": {
 "made": {
@@ -58997,6 +63182,19 @@
 "last name's chen"
 ],
 "zh": "我姓陳。"
+},
+"en my left ear hurts": {
+"made": {
+"alt": [],
+"x": [
+"hear",
+"looks",
+"tastes",
+"starts"
+]
+},
+"ok": [],
+"zh": "我左耳會痛。"
 },
 "en my little sister is really shy": {
 "g": {
@@ -59127,6 +63325,47 @@
 },
 "ok": [],
 "zh": "名單上有我的名字。"
+},
+"en my parents have lived in tainan for 30 years": {
+"g": {
+"for 30 years my parents have lived in tainan": {
+"gpt": 2,
+"sonnet": 2
+},
+"my parents have lived for 30 years in tainan": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"for 30 years my parents have lived in tainan",
+"my parents have lived for 30 years in tainan"
+],
+"x": [
+"Taipei",
+"Kaohsiung",
+"days",
+"moved"
+]
+},
+"ok": [
+"for 30 years my parents have lived in tainan"
+],
+"zh": "我爸媽在台南住了三十年了。"
+},
+"en my parents live in tainan": {
+"made": {
+"alt": [],
+"x": [
+"Kaohsiung",
+"Tokyo",
+"grew",
+"rented"
+]
+},
+"ok": [],
+"zh": "我爸媽住在台南。"
 },
 "en my parents live in taipei": {
 "made": {
@@ -59389,6 +63628,19 @@
 "ok": [],
 "zh": "我的訂房資料在手機裡。"
 },
+"en my room is small but bright": {
+"made": {
+"alt": [],
+"x": [
+"cold",
+"old",
+"sick",
+"asleep"
+]
+},
+"ok": [],
+"zh": "我的房間雖然小，但是很明亮。"
+},
 "en my room smells like smoke": {
 "made": {
 "alt": [],
@@ -59630,6 +63882,32 @@
 },
 "ok": [],
 "zh": "我的錢包在後面口袋。"
+},
+"en my wife still has a photo of it on her phone": {
+"g": {
+"my wife has a photo of it on her phone still": {
+"gpt": 1,
+"sonnet": 1
+},
+"on her phone my wife still has a photo of it": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"on her phone my wife still has a photo of it",
+"my wife has a photo of it on her phone still"
+],
+"x": [
+"husband",
+"takes",
+"buys",
+"saw"
+]
+},
+"ok": [],
+"zh": "我太太的手機裡還留著一張當時的天空照。"
 },
 "en near here": {
 "made": {
@@ -60500,6 +64778,29 @@
 "ok": [],
 "zh": "沒有，我沒有買。"
 },
+"en no i don't have any pets": {
+"g": {
+"i don't have any pets no": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i don't have any pets no"
+],
+"x": [
+"had",
+"dog",
+"cat",
+"kids"
+]
+},
+"ok": [
+"no i don't have pets"
+],
+"zh": "沒有，我沒養寵物。"
+},
 "en no i don't have anything to declare": {
 "g": {
 "i don't have anything to declare no": {
@@ -60678,6 +64979,19 @@
 "ok": [],
 "zh": "沒有，我什麼都喜歡。"
 },
+"en no i like my job": {
+"made": {
+"alt": [],
+"x": [
+"teacher",
+"dad",
+"wife",
+"friend"
+]
+},
+"ok": [],
+"zh": "不想，我喜歡現在的工作。"
+},
 "en no i missed it who won": {
 "g": {
 "no who won i missed it": {
@@ -60721,6 +65035,34 @@
 },
 "ok": [],
 "zh": "沒有，我只有卡。"
+},
+"en no i usually drink tea": {
+"g": {
+"no i drink tea usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"no usually i drink tea": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"no usually i drink tea",
+"no i drink tea usually"
+],
+"x": [
+"ate",
+"baked",
+"bought",
+"tastes"
+]
+},
+"ok": [
+"no usually i drink tea"
+],
+"zh": "不喝，我通常喝茶。"
 },
 "en no i watched videos at night and taught myself": {
 "g": {
@@ -61096,6 +65438,36 @@
 "i'm okay thanks"
 ],
 "zh": "不用，謝謝。"
+},
+"en no i'm usually on time": {
+"g": {
+"no i'm on time usually": {
+"gpt": 1,
+"sonnet": 1
+},
+"no usually i'm on time": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"no usually i'm on time",
+"no i'm on time usually"
+],
+"x": [
+"wasn't",
+"has",
+"got",
+"days"
+]
+},
+"ok": [
+"no usually i'm on time",
+"no i'm on time usually",
+"i'm usually on time"
+],
+"zh": "不會，我通常都很準時。"
 },
 "en no i'm vegetarian": {
 "made": {
@@ -63554,6 +67926,45 @@
 ],
 "zh": "沒事！那個……你的名字怎麼拼？"
 },
+"en now i can use both hands to play a few simple songs": {
+"g": {
+"i can now use both hands to play a few simple songs": {
+"gpt": 2,
+"sonnet": 2
+},
+"i can use both hands now to play a few simple songs": {
+"gpt": 2,
+"sonnet": 1
+},
+"i can use both hands to play a few simple songs now": {
+"gpt": 2,
+"sonnet": 2
+},
+"i now can use both hands to play a few simple songs": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i can now use both hands to play a few simple songs",
+"i now can use both hands to play a few simple songs",
+"i can use both hands now to play a few simple songs",
+"i can use both hands to play a few simple songs now"
+],
+"x": [
+"sing",
+"hear",
+"goes",
+"was"
+]
+},
+"ok": [
+"i can now use both hands to play a few simple songs",
+"i can use both hands to play a few simple songs now"
+],
+"zh": "現在我可以用雙手彈幾首簡單的歌了。"
+},
 "en now i have a cat": {
 "g": {
 "i have a cat now": {
@@ -63610,6 +68021,61 @@
 ],
 "zh": "現在我有借書證了。"
 },
+"en now i take my daughter to the same beach every summer": {
+"g": {
+"every summer i now take my daughter to the same beach": {
+"gpt": 2,
+"sonnet": 1
+},
+"every summer i take my daughter to the same beach now": {
+"gpt": 2,
+"sonnet": 2
+},
+"every summer now i take my daughter to the same beach": {
+"gpt": 2,
+"sonnet": 2
+},
+"i now take my daughter to the same beach every summer": {
+"gpt": 2,
+"sonnet": 2
+},
+"i take my daughter to the same beach every summer now": {
+"gpt": 2,
+"sonnet": 2
+},
+"i take my daughter to the same beach now every summer": {
+"gpt": 1,
+"sonnet": 1
+},
+"now every summer i take my daughter to the same beach": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i now take my daughter to the same beach every summer",
+"i take my daughter to the same beach every summer now",
+"i take my daughter to the same beach now every summer",
+"now every summer i take my daughter to the same beach",
+"every summer now i take my daughter to the same beach",
+"every summer i now take my daughter to the same beach",
+"every summer i take my daughter to the same beach now"
+],
+"x": [
+"brings",
+"gives",
+"him",
+"she"
+]
+},
+"ok": [
+"i take my daughter to the same beach every summer now",
+"every summer now i take my daughter to the same beach",
+"now every summer i take my daughter to the same beach"
+],
+"zh": "現在每年夏天，我都會帶女兒去那個海灘。"
+},
 "en now is fine i'll pay by card": {
 "g": {
 "i'll pay by card now is fine": {
@@ -63660,6 +68126,76 @@
 "it always reminds me of that time now"
 ],
 "zh": "現在一聽，都會讓我想起那個時候。"
+},
+"en now we cook dinner together once a month": {
+"g": {
+"now once a month we cook dinner together": {
+"gpt": 2,
+"sonnet": 2
+},
+"now we cook dinner once a month together": {
+"gpt": 1,
+"sonnet": 1
+},
+"once a month now we cook dinner together": {
+"gpt": 2,
+"sonnet": 2
+},
+"once a month we cook dinner together now": {
+"gpt": 2,
+"sonnet": 2
+},
+"once a month we now cook dinner together": {
+"gpt": 2,
+"sonnet": 1
+},
+"we cook dinner once a month together now": {
+"gpt": 1,
+"sonnet": 1
+},
+"we cook dinner together now once a month": {
+"gpt": 1,
+"sonnet": 1
+},
+"we cook dinner together once a month now": {
+"gpt": 2,
+"sonnet": 2
+},
+"we now cook dinner once a month together": {
+"gpt": 1,
+"sonnet": 1
+},
+"we now cook dinner together once a month": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"we now cook dinner together once a month",
+"we cook dinner together once a month now",
+"we cook dinner together now once a month",
+"now we cook dinner once a month together",
+"we now cook dinner once a month together",
+"we cook dinner once a month together now",
+"once a month now we cook dinner together",
+"once a month we now cook dinner together",
+"once a month we cook dinner together now",
+"now once a month we cook dinner together"
+],
+"x": [
+"cooking",
+"made",
+"hour",
+"day"
+]
+},
+"ok": [
+"we cook dinner together once a month now",
+"we now cook dinner together once a month",
+"now once a month we cook dinner together"
+],
+"zh": "現在我們每個月會一起做一次晚餐。"
 },
 "en oat milk please": {
 "made": {
@@ -65391,6 +69927,59 @@
 ],
 "zh": "最後一天，我會把鑰匙放在信箱裡。"
 },
+"en on our first morning we got up before five": {
+"g": {
+"we got up before five on our first morning": {
+"gpt": 2,
+"sonnet": 2
+},
+"we got up on our first morning before five": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we got up before five on our first morning",
+"we got up on our first morning before five"
+],
+"x": [
+"seven",
+"eleven",
+"come",
+"taking"
+]
+},
+"ok": [
+"we got up before five on our first morning"
+],
+"zh": "到花蓮的第一個早上，我們不到五點就起床了。"
+},
+"en on rainy days i like to paint pictures of birds": {
+"g": {
+"i like to paint pictures of birds on rainy days": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i like to paint pictures of birds on rainy days"
+],
+"x": [
+"watched",
+"felt",
+"socks",
+"bicycles"
+]
+},
+"ok": [
+"i like to paint pictures of birds on rainy days",
+"on rainy days i like to paint birds",
+"i like to paint birds on rainy days"
+],
+"zh": "下雨天，我喜歡畫鳥。"
+},
 "en on saturday": {
 "made": {
 "alt": [],
@@ -65405,6 +69994,116 @@
 "saturday"
 ],
 "zh": "星期六"
+},
+"en on saturday mornings i turn off my phone for an hour": {
+"g": {
+"for an hour on saturday mornings i turn my phone off": {
+"gpt": 2,
+"sonnet": 1
+},
+"for an hour on saturday mornings i turn off my phone": {
+"gpt": 2,
+"sonnet": 1
+},
+"i turn my phone off for an hour on saturday mornings": {
+"gpt": 2,
+"sonnet": 2
+},
+"i turn my phone off on saturday mornings for an hour": {
+"gpt": 2,
+"sonnet": 2
+},
+"i turn off my phone for an hour on saturday mornings": {
+"gpt": 2,
+"sonnet": 2
+},
+"i turn off my phone on saturday mornings for an hour": {
+"gpt": 2,
+"sonnet": 2
+},
+"on saturday mornings i turn my phone off for an hour": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"on saturday mornings i turn my phone off for an hour",
+"i turn off my phone for an hour on saturday mornings",
+"i turn my phone off for an hour on saturday mornings",
+"i turn off my phone on saturday mornings for an hour",
+"i turn my phone off on saturday mornings for an hour",
+"for an hour on saturday mornings i turn off my phone",
+"for an hour on saturday mornings i turn my phone off"
+],
+"x": [
+"minute",
+"evening",
+"Sunday",
+"rides"
+]
+},
+"ok": [
+"i turn off my phone for an hour on saturday mornings",
+"on saturday mornings i turn my phone off for an hour",
+"i turn my phone off for an hour on saturday mornings",
+"saturday mornings i turn off my phone for an hour",
+"saturday mornings i turn my phone off for an hour"
+],
+"zh": "每到星期六早上，我都會把手機關機一個小時。"
+},
+"en on sundays i ride with her": {
+"g": {
+"i ride on sundays with her": {
+"gpt": 2,
+"sonnet": 1
+},
+"i ride with her on sundays": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i ride with her on sundays",
+"i ride on sundays with her"
+],
+"x": [
+"rides",
+"takes",
+"came",
+"sleeps"
+]
+},
+"ok": [
+"i ride with her on sundays"
+],
+"zh": "每到星期天，我就會跟她一起騎車。"
+},
+"en on sundays my wife and i take our kids to the park": {
+"g": {
+"my wife and i take our kids to the park on sundays": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"my wife and i take our kids to the park on sundays"
+],
+"x": [
+"went",
+"rode",
+"walked",
+"bought"
+]
+},
+"ok": [
+"my wife and i take our kids to the park on sundays",
+"sundays my wife and i take our kids to the park",
+"my wife and i take our kids to the park sundays"
+],
+"zh": "每個星期天，我跟太太都會帶孩子去公園。"
 },
 "en on the last day we could just sleep in": {
 "g": {
@@ -65787,6 +70486,73 @@
 "ok": [],
 "zh": "還是要看別部電影？"
 },
+"en other times i just watch the people on the street": {
+"g": {
+"i just watch the people on the street other times": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i just watch the people on the street other times"
+],
+"x": [
+"looked",
+"hearing",
+"knows",
+"likes"
+]
+},
+"ok": [
+"other times i just watch people on the street"
+],
+"zh": "有時候我就只是看看街上的行人。"
+},
+"en our flight to tokyo leaves at 830 tomorrow morning": {
+"g": {
+"at 830 tomorrow morning our flight to tokyo leaves": {
+"gpt": 2,
+"sonnet": 1
+},
+"our flight to tokyo leaves tomorrow morning at 830": {
+"gpt": 2,
+"sonnet": 2
+},
+"our flight to tokyo tomorrow morning leaves at 830": {
+"gpt": 2,
+"sonnet": 2
+},
+"tomorrow morning at 830 our flight to tokyo leaves": {
+"gpt": 2,
+"sonnet": 1
+},
+"tomorrow morning our flight to tokyo leaves at 830": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"our flight to tokyo leaves tomorrow morning at 830",
+"tomorrow morning our flight to tokyo leaves at 830",
+"at 830 tomorrow morning our flight to tokyo leaves",
+"tomorrow morning at 830 our flight to tokyo leaves",
+"our flight to tokyo tomorrow morning leaves at 830"
+],
+"x": [
+"reaches",
+"1015",
+"night",
+"Taipei"
+]
+},
+"ok": [
+"tomorrow morning our flight to tokyo leaves at 830",
+"our flight to tokyo leaves tomorrow morning at 830"
+],
+"zh": "我們飛東京的班機明天早上八點半起飛。"
+},
 "en our food": {
 "made": {
 "alt": [],
@@ -65799,6 +70565,91 @@
 },
 "ok": [],
 "zh": "我們的餐點"
+},
+"en our house was just across the street from the beach": {
+"g": {
+"just across the street from our house was the beach": {
+"gpt": 2,
+"sonnet": 1
+},
+"just across the street from the beach was our house": {
+"gpt": 2,
+"sonnet": 1
+},
+"the beach was just across the street from our house": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"the beach was just across the street from our house",
+"just across the street from the beach was our house",
+"just across the street from our house was the beach"
+],
+"x": [
+"wasn't",
+"has",
+"leaves",
+"reaches"
+]
+},
+"ok": [
+"our house was across the street from the beach"
+],
+"zh": "我們家以前就在海灘的馬路對面。"
+},
+"en our meeting starts at nine": {
+"g": {
+"at nine our meeting starts": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"at nine our meeting starts"
+],
+"x": [
+"ten",
+"twelve",
+"start",
+"yesterday"
+]
+},
+"ok": [],
+"zh": "我們九點開始開會。"
+},
+"en our teacher gave us ten minutes to finish the quiz": {
+"g": {
+"the teacher gave us ten minutes to finish our quiz": {
+"gpt": 2,
+"sonnet": 2
+},
+"to finish our quiz the teacher gave us ten minutes": {
+"gpt": 0,
+"sonnet": 1
+},
+"to finish the quiz our teacher gave us ten minutes": {
+"gpt": 0,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"the teacher gave us ten minutes to finish our quiz",
+"to finish the quiz our teacher gave us ten minutes",
+"to finish our quiz the teacher gave us ten minutes"
+],
+"x": [
+"twelve",
+"20",
+"days",
+"years"
+]
+},
+"ok": [],
+"zh": "老師給我們十分鐘把小考寫完。"
 },
 "en outside is fine": {
 "made": {
@@ -66008,6 +70859,81 @@
 "call the police please"
 ],
 "zh": "請幫我報警！"
+},
+"en please check your ticket before you get on the train": {
+"g": {
+"before you get on the train check your ticket please": {
+"gpt": 2,
+"sonnet": 2
+},
+"before you get on the train please check your ticket": {
+"gpt": 2,
+"sonnet": 2
+},
+"before you get on your train check the ticket please": {
+"gpt": 0,
+"sonnet": 1
+},
+"before you get on your train please check the ticket": {
+"gpt": 0,
+"sonnet": 1
+},
+"check the ticket before you get on your train please": {
+"gpt": 0,
+"sonnet": 1
+},
+"check the ticket please before you get on your train": {
+"gpt": 0,
+"sonnet": 1
+},
+"check your ticket before you get on the train please": {
+"gpt": 2,
+"sonnet": 2
+},
+"check your ticket please before you get on the train": {
+"gpt": 2,
+"sonnet": 1
+},
+"please before you get on the train check your ticket": {
+"gpt": 2,
+"sonnet": 1
+},
+"please before you get on your train check the ticket": {
+"gpt": 0,
+"sonnet": 1
+},
+"please check the ticket before you get on your train": {
+"gpt": 0,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"before you get on the train please check your ticket",
+"before you get on the train check your ticket please",
+"check your ticket please before you get on the train",
+"check your ticket before you get on the train please",
+"please before you get on the train check your ticket",
+"please check the ticket before you get on your train",
+"before you get on your train please check the ticket",
+"before you get on your train check the ticket please",
+"check the ticket please before you get on your train",
+"check the ticket before you get on your train please",
+"please before you get on your train check the ticket"
+],
+"x": [
+"off",
+"print",
+"gave",
+"was"
+]
+},
+"ok": [
+"before you get on the train please check your ticket",
+"please before you get on the train check your ticket",
+"check your ticket before you get on the train please"
+],
+"zh": "上火車前，請先確認一下車票。"
 },
 "en please don't call the room it's a surprise": {
 "g": {
@@ -66485,6 +71411,51 @@
 ],
 "zh": "請讓我出送洗的錢。"
 },
+"en please send me the report before our meeting at 1015": {
+"g": {
+"before our meeting at 1015 please send me the report": {
+"gpt": 2,
+"sonnet": 2
+},
+"before our meeting at 1015 send me the report please": {
+"gpt": 2,
+"sonnet": 2
+},
+"please before our meeting at 1015 send me the report": {
+"gpt": 2,
+"sonnet": 1
+},
+"send me the report before our meeting at 1015 please": {
+"gpt": 2,
+"sonnet": 2
+},
+"send me the report please before our meeting at 1015": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"send me the report before our meeting at 1015 please",
+"send me the report please before our meeting at 1015",
+"before our meeting at 1015 please send me the report",
+"before our meeting at 1015 send me the report please",
+"please before our meeting at 1015 send me the report"
+],
+"x": [
+"printed",
+"borrow",
+"carry",
+"830"
+]
+},
+"ok": [
+"before our meeting at 1015 please send me the report",
+"please send me the report before our 1015 meeting",
+"before our 1015 meeting please send me the report"
+],
+"zh": "請在我們十點十五分開會前把報告寄給我。"
+},
 "en please stop him": {
 "g": {
 "stop him please": {
@@ -66765,6 +71736,29 @@
 },
 "ok": [],
 "zh": "真的嗎？那你怎麼做？"
+},
+"en remember to lock the door tonight": {
+"g": {
+"tonight remember to lock the door": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"tonight remember to lock the door"
+],
+"x": [
+"left",
+"taken",
+"keys",
+"yesterday"
+]
+},
+"ok": [
+"tonight remember to lock the door"
+],
+"zh": "今晚記得鎖門。"
 },
 "en right now": {
 "made": {
@@ -67108,6 +72102,31 @@
 "ok": [],
 "zh": "七點見。"
 },
+"en see you at the party on saturday": {
+"g": {
+"see you on saturday at the party": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"see you on saturday at the party"
+],
+"x": [
+"Friday",
+"yesterday",
+"last",
+"hear"
+]
+},
+"ok": [
+"see you on saturday at the party",
+"see you at the party saturday",
+"see you saturday at the party"
+],
+"zh": "星期六聚會見！"
+},
 "en separate checks please": {
 "g": {
 "checks separate please": {
@@ -67131,6 +72150,35 @@
 ],
 "zh": "分開算，麻煩你。"
 },
+"en she always has to wait for me at the top of the hill": {
+"g": {
+"at the top of the hill she always has to wait for me": {
+"gpt": 2,
+"sonnet": 1
+},
+"she always has to wait at the top of the hill for me": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"she always has to wait at the top of the hill for me",
+"at the top of the hill she always has to wait for me"
+],
+"x": [
+"waited",
+"says",
+"takes",
+"rides"
+]
+},
+"ok": [
+"at the top of the hill she always has to wait for me",
+"she always has to wait at the top of the hill for me"
+],
+"zh": "她每次都得在坡頂等我。"
+},
 "en she asks did you eat": {
 "g": {
 "did you eat she asks": {
@@ -67153,6 +72201,98 @@
 "did you eat she asks"
 ],
 "zh": "她問：「你吃了沒？」"
+},
+"en she brings the toast and i make more coffee": {
+"g": {
+"i make more coffee and she brings the toast": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [],
+"x": [
+"gives",
+"takes",
+"buys",
+"made"
+]
+},
+"ok": [
+"i make more coffee and she brings the toast",
+"she brings toast and i make more coffee",
+"i make more coffee and she brings toast"
+],
+"zh": "她把吐司拿過來，我再多泡點咖啡。"
+},
+"en she buys fresh fruit and vegetables for the family": {
+"g": {
+"for the family she buys fresh fruit and vegetables": {
+"gpt": 2,
+"sonnet": 2
+},
+"for the family she buys fresh vegetables and fruit": {
+"gpt": 2,
+"sonnet": 2
+},
+"she buys fresh vegetables and fruit for the family": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"she buys fresh vegetables and fruit for the family"
+],
+"x": [
+"brings",
+"takes",
+"likes",
+"rides"
+]
+},
+"ok": [
+"she buys fresh vegetables and fruit for the family",
+"she buys the family fresh fruit and vegetables",
+"she buys the family fresh vegetables and fruit",
+"for the family she buys fresh fruit and vegetables",
+"for the family she buys fresh vegetables and fruit"
+],
+"zh": "她會買新鮮的蔬果給家人吃。"
+},
+"en she buys fresh fruit and vegetables for the week": {
+"g": {
+"for the week she buys fresh fruit and vegetables": {
+"gpt": 2,
+"sonnet": 1
+},
+"for the week she buys fresh vegetables and fruit": {
+"gpt": 2,
+"sonnet": 1
+},
+"she buys fresh vegetables and fruit for the week": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"she buys fresh vegetables and fruit for the week",
+"for the week she buys fresh fruit and vegetables",
+"for the week she buys fresh vegetables and fruit"
+],
+"x": [
+"cooking",
+"rides",
+"likes",
+"cook"
+]
+},
+"ok": [
+"she buys fresh vegetables and fruit for the week",
+"for the week she buys fresh fruit and vegetables"
+],
+"zh": "她會買一個星期要吃的新鮮蔬果。"
 },
 "en she calls me because i always pick up": {
 "g": {
@@ -67261,6 +72401,21 @@
 },
 "ok": [],
 "zh": "她給我一個大袋子。"
+},
+"en she gives me some of her noodles": {
+"made": {
+"alt": [],
+"x": [
+"give",
+"him",
+"us",
+"knows"
+]
+},
+"ok": [
+"she gives me some noodles"
+],
+"zh": "她會分一些麵給我。"
 },
 "en she had raw oysters for lunch yesterday": {
 "g": {
@@ -67580,6 +72735,29 @@
 },
 "ok": [],
 "zh": "她說她肚子痛。"
+},
+"en she says i need more exercise": {
+"g": {
+"i need more exercise she says": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i need more exercise she says"
+],
+"x": [
+"talk",
+"sings",
+"likes",
+"taking"
+]
+},
+"ok": [
+"i need more exercise she says"
+],
+"zh": "她說我得多運動。"
 },
 "en she says it hurts right here": {
 "g": {
@@ -70260,6 +75438,44 @@
 ],
 "zh": "以前吃頭痛藥，起過一次疹子。"
 },
+"en some mornings i see a man fishing under the bridge": {
+"g": {
+"i see a man fishing under the bridge some mornings": {
+"gpt": 2,
+"sonnet": 2
+},
+"i see a man under the bridge fishing some mornings": {
+"gpt": 1,
+"sonnet": 1
+},
+"some mornings i see a man under the bridge fishing": {
+"gpt": 2,
+"sonnet": 1
+},
+"some mornings under the bridge i see a man fishing": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i see a man fishing under the bridge some mornings",
+"some mornings i see a man under the bridge fishing",
+"i see a man under the bridge fishing some mornings",
+"some mornings under the bridge i see a man fishing"
+],
+"x": [
+"evening",
+"rides",
+"sleeps",
+"looked"
+]
+},
+"ok": [
+"i see a man fishing under the bridge some mornings"
+],
+"zh": "有時候早上，我會看到一個人在橋下釣魚。"
+},
 "en some water": {
 "made": {
 "alt": [],
@@ -70491,6 +75707,35 @@
 ],
 "zh": "有時候會。我會想念那些人。"
 },
+"en sometimes i read a few pages of a book": {
+"g": {
+"i read a few pages of a book sometimes": {
+"gpt": 2,
+"sonnet": 2
+},
+"i sometimes read a few pages of a book": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i sometimes read a few pages of a book",
+"i read a few pages of a book sometimes"
+],
+"x": [
+"watch",
+"looked",
+"bowls",
+"knows"
+]
+},
+"ok": [
+"i sometimes read a few pages of a book",
+"i read a few pages of a book sometimes"
+],
+"zh": "有時候我會看幾頁書。"
+},
 "en sometimes it's a real question": {
 "g": {
 "it's a real question sometimes": {
@@ -70547,6 +75792,35 @@
 "sometimes i went to see the sunrise last month"
 ],
 "zh": "有時候會去，上個月就去看了日出。"
+},
+"en sometimes she sings faster than i can play": {
+"g": {
+"she sings faster than i can play sometimes": {
+"gpt": 2,
+"sonnet": 2
+},
+"she sometimes sings faster than i can play": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"she sometimes sings faster than i can play",
+"she sings faster than i can play sometimes"
+],
+"x": [
+"better",
+"warmer",
+"sing",
+"hear"
+]
+},
+"ok": [
+"she sometimes sings faster than i can play",
+"she sings faster than i can play sometimes"
+],
+"zh": "有時候她唱得太快，我都快彈不過來了。"
 },
 "en sorry": {
 "made": {
@@ -72422,6 +77696,29 @@
 "i just want us to have a good time sorry"
 ],
 "zh": "不好意思，我只是想讓大家玩得開心。"
+},
+"en sorry i missed your call": {
+"g": {
+"i missed your call sorry": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i missed your call sorry"
+],
+"x": [
+"meeting",
+"interview",
+"gave",
+"taken"
+]
+},
+"ok": [
+"i missed your call sorry"
+],
+"zh": "不好意思，我沒接到你的電話。"
 },
 "en sorry i only have a hundred": {
 "g": {
@@ -76275,6 +81572,30 @@
 "ok": [],
 "zh": "幫我們拍照"
 },
+"en take care and drive safely": {
+"g": {
+"drive safely and take care": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"drive safely and take care"
+],
+"x": [
+"taken",
+"gave",
+"starts",
+"hurts"
+]
+},
+"ok": [
+"drive safely and take care",
+"take care drive safely"
+],
+"zh": "保重，開車小心喔！"
+},
 "en take two tablets every six hours": {
 "g": {
 "every six hours take two tablets": {
@@ -76464,6 +81785,47 @@
 "can i use the restroom thank you"
 ],
 "zh": "謝謝。可以借一下洗手間嗎？"
+},
+"en thank you for dinner": {
+"made": {
+"alt": [],
+"x": [
+"lunch",
+"party",
+"me",
+"gave"
+]
+},
+"ok": [],
+"zh": "謝謝你請我吃晚餐。"
+},
+"en thank you for driving me home": {
+"made": {
+"alt": [],
+"x": [
+"drive",
+"goes",
+"my",
+"gave"
+]
+},
+"ok": [],
+"zh": "謝謝你開車載我回家。"
+},
+"en thank you for helping me find my wallet": {
+"made": {
+"alt": [],
+"x": [
+"gave",
+"taken",
+"check",
+"ticket"
+]
+},
+"ok": [
+"thank you for helping find my wallet"
+],
+"zh": "謝謝你幫我找到皮夾。"
 },
 "en thank you is there an atm near here": {
 "g": {
@@ -77165,6 +82527,29 @@
 },
 "ok": [],
 "zh": "那個"
+},
+"en that blue jacket costs 500 dollars more than this one": {
+"g": {
+"that blue one costs 500 dollars more than this jacket": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"that blue one costs 500 dollars more than this jacket"
+],
+"x": [
+"pay",
+"bought",
+"half",
+"830"
+]
+},
+"ok": [
+"that blue jacket costs 500 more than this one"
+],
+"zh": "那件藍色外套比這件貴五百元。"
 },
 "en that doesn't include the music": {
 "made": {
@@ -79633,6 +85018,19 @@
 ],
 "zh": "星期五學校停課。"
 },
+"en the shortest way to my office takes me down a busy road": {
+"made": {
+"alt": [],
+"x": [
+"rides",
+"gives",
+"knows",
+"says"
+]
+},
+"ok": [],
+"zh": "走最短的路去辦公室，會經過一條車很多的馬路。"
+},
 "en the shower isn't working": {
 "made": {
 "alt": [],
@@ -80265,6 +85663,73 @@
 ],
 "zh": "我們有四個人，住在車站旁邊的飯店。"
 },
+"en there are four people in my family": {
+"g": {
+"in my family there are four people": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"in my family there are four people"
+],
+"x": [
+"three",
+"ten",
+"twelve",
+"was"
+]
+},
+"ok": [
+"in my family there are four people",
+"there are four in my family"
+],
+"zh": "我家有四個人。"
+},
+"en there are two bedrooms upstairs and a kitchen downstairs": {
+"g": {
+"there are two bedrooms upstairs and a downstairs kitchen": {
+"gpt": 2,
+"sonnet": 1
+},
+"there are two upstairs bedrooms and a downstairs kitchen": {
+"gpt": 2,
+"sonnet": 1
+},
+"there are two upstairs bedrooms and a kitchen downstairs": {
+"gpt": 2,
+"sonnet": 1
+},
+"upstairs there are two bedrooms and a kitchen downstairs": {
+"gpt": 1,
+"sonnet": 0
+},
+"upstairs there are two bedrooms and downstairs a kitchen": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"upstairs there are two bedrooms and downstairs a kitchen",
+"upstairs there are two bedrooms and a kitchen downstairs",
+"there are two upstairs bedrooms and a kitchen downstairs",
+"there are two bedrooms upstairs and a downstairs kitchen",
+"there are two upstairs bedrooms and a downstairs kitchen"
+],
+"x": [
+"three",
+"ten",
+"table",
+"was"
+]
+},
+"ok": [
+"upstairs there are two bedrooms and a kitchen downstairs"
+],
+"zh": "樓上有兩間臥室，樓下有一間廚房。"
+},
 "en there are two of us": {
 "made": {
 "alt": [],
@@ -80509,6 +85974,30 @@
 },
 "ok": [],
 "zh": "裡面有一雙鞋子。"
+},
+"en there's a park near my home": {
+"g": {
+"near my home there's a park": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"near my home there's a park"
+],
+"x": [
+"hospital",
+"bridge",
+"river",
+"hotel"
+]
+},
+"ok": [
+"near my home there's a park",
+"there's a park near home"
+],
+"zh": "我家附近有一座公園。"
 },
 "en there's a picture frame inside": {
 "g": {
@@ -81667,6 +87156,34 @@
 "ok": [],
 "zh": "這是我第三次來這裡。"
 },
+"en this is the best apple pie i've ever had": {
+"g": {
+"this apple pie is the best i've ever had": {
+"gpt": 2,
+"sonnet": 2
+},
+"this is the best apple pie i've had ever": {
+"gpt": 1,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"this is the best apple pie i've had ever"
+],
+"x": [
+"apples",
+"tastes",
+"cookies",
+"sandwich"
+]
+},
+"ok": [
+"this is the best apple pie i've had",
+"this apple pie is the best i've ever had"
+],
+"zh": "這是我吃過最好吃的蘋果派！"
+},
 "en this is where i work": {
 "made": {
 "alt": [],
@@ -81702,6 +87219,44 @@
 "this jacket is nice but a little small"
 ],
 "zh": "這件外套很好看，可是有點小。"
+},
+"en this morning i found him asleep in a big paper bag": {
+"g": {
+"i found him asleep in a big paper bag this morning": {
+"gpt": 2,
+"sonnet": 2
+},
+"i found him asleep this morning in a big paper bag": {
+"gpt": 2,
+"sonnet": 1
+},
+"i found him this morning asleep in a big paper bag": {
+"gpt": 2,
+"sonnet": 1
+},
+"this morning i found him in a big paper bag asleep": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i found him asleep in a big paper bag this morning",
+"i found him this morning asleep in a big paper bag",
+"i found him asleep this morning in a big paper bag",
+"this morning i found him in a big paper bag asleep"
+],
+"x": [
+"mornings",
+"sleeps",
+"He",
+"waited"
+]
+},
+"ok": [
+"i found him asleep in a big paper bag this morning"
+],
+"zh": "今天早上，我發現牠睡在一個大紙袋裡。"
 },
 "en this one is": {
 "made": {
@@ -81799,6 +87354,34 @@
 "ok": [],
 "zh": "這裡到處都是狗。"
 },
+"en this soup tastes better with a little more salt": {
+"g": {
+"this soup with a little more salt tastes better": {
+"gpt": 1,
+"sonnet": 1
+},
+"with a little more salt this soup tastes better": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"with a little more salt this soup tastes better",
+"this soup with a little more salt tastes better"
+],
+"x": [
+"costs",
+"eggs",
+"apples",
+"cookies"
+]
+},
+"ok": [
+"with a little more salt this soup tastes better"
+],
+"zh": "這碗湯再加一點鹽會更好喝。"
+},
 "en this time i'm going up north to see the snow": {
 "g": {
 "i'm going to see the snow up north this time": {
@@ -81861,6 +87444,27 @@
 },
 "ok": [],
 "zh": "那些、那雙"
+},
+"en those twenty minutes are my favorite part of the day": {
+"g": {
+"those twenty minutes of the day are my favorite part": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"those twenty minutes of the day are my favorite part"
+],
+"x": [
+"minute",
+"fifteen",
+"months",
+"sport"
+]
+},
+"ok": [],
+"zh": "那二十分鐘是我一天中最喜歡的時光。"
 },
 "en three please": {
 "made": {
@@ -82268,6 +87872,19 @@
 "two please"
 ],
 "zh": "兩台，麻煩你。"
+},
+"en two hot dogs please": {
+"made": {
+"alt": [],
+"x": [
+"three",
+"ten",
+"shoes",
+"copies"
+]
+},
+"ok": [],
+"zh": "麻煩給我兩個熱狗。"
 },
 "en two more nights please": {
 "g": {
@@ -82690,6 +88307,19 @@
 ],
 "zh": "我們會一起在外面烤肉。"
 },
+"en we always order two bowls of beef noodle soup": {
+"made": {
+"alt": [],
+"x": [
+"six",
+"15",
+"20",
+"gives"
+]
+},
+"ok": [],
+"zh": "我們每次都點兩碗牛肉麵。"
+},
 "en we ate everything": {
 "made": {
 "alt": [],
@@ -82702,6 +88332,42 @@
 },
 "ok": [],
 "zh": "我們全部吃光了。"
+},
+"en we both burned our chicken on the first day": {
+"g": {
+"on the first day we both burned our chicken": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"on the first day we both burned our chicken"
+],
+"x": [
+"cook",
+"made",
+"smelled",
+"forgot"
+]
+},
+"ok": [
+"on the first day we both burned our chicken"
+],
+"zh": "第一天上課，我們兩個都把雞肉燒焦了。"
+},
+"en we both think we get the better deal": {
+"made": {
+"alt": [],
+"x": [
+"us",
+"has",
+"knows",
+"gives"
+]
+},
+"ok": [],
+"zh": "我們兩個都覺得自己比較賺。"
 },
 "en we can decide the rest when we get there": {
 "g": {
@@ -82887,6 +88553,19 @@
 "ok": [],
 "zh": "我們會吃一種圓圓的餅，叫月餅。"
 },
+"en we forgot about it until we smelled smoke": {
+"made": {
+"alt": [],
+"x": [
+"looked",
+"laughed",
+"waited",
+"called"
+]
+},
+"ok": [],
+"zh": "我們把披薩的事忘了，直到聞到煙味才想起來。"
+},
 "en we have a big dinner together": {
 "made": {
 "alt": [],
@@ -83039,6 +88718,32 @@
 "ok": [],
 "zh": "我們會一起看月亮。"
 },
+"en we looked for little crabs under the rocks": {
+"g": {
+"under the rocks we looked for little crabs": {
+"gpt": 2,
+"sonnet": 1
+},
+"we looked under the rocks for little crabs": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"we looked under the rocks for little crabs",
+"under the rocks we looked for little crabs"
+],
+"x": [
+"knows",
+"leaves",
+"birds",
+"socks"
+]
+},
+"ok": [],
+"zh": "我們會在石頭底下找小螃蟹。"
+},
 "en we love old towns and we love taking photos": {
 "g": {
 "we love taking photos and we love old towns": {
@@ -83168,6 +88873,29 @@
 "ok": [],
 "zh": "我們是朋友介紹認識的。"
 },
+"en we moved our desks closer to the window yesterday": {
+"g": {
+"yesterday we moved our desks closer to the window": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"yesterday we moved our desks closer to the window"
+],
+"x": [
+"walked",
+"rode",
+"lived",
+"bought"
+]
+},
+"ok": [
+"yesterday we moved our desks closer to the window"
+],
+"zh": "昨天我們把辦公桌搬得離窗戶近一點。"
+},
 "en we only have one day just tomorrow": {
 "g": {
 "just tomorrow we have only one day": {
@@ -83268,6 +88996,48 @@
 },
 "ok": [],
 "zh": "我們會一起打麻將。"
+},
+"en we play on the court near the river": {
+"g": {
+"we play near the river on the court": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we play near the river on the court"
+],
+"x": [
+"player",
+"players",
+"rides",
+"sleeps"
+]
+},
+"ok": [],
+"zh": "我們在河邊的球場打球。"
+},
+"en we rented two bicycles and rode along the coast": {
+"g": {
+"we rented and rode two bicycles along the coast": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we rented and rode two bicycles along the coast"
+],
+"x": [
+"walked",
+"moved",
+"bought",
+"four"
+]
+},
+"ok": [],
+"zh": "我們租了兩輛腳踏車，沿著海岸騎。"
 },
 "en we should": {
 "made": {
@@ -83414,6 +89184,50 @@
 "ok": [],
 "zh": "我們再等一下比較好。"
 },
+"en we sit by the window and talk about our plans for the day": {
+"g": {
+"by the window we sit and talk about our plans for the day": {
+"gpt": 2,
+"sonnet": 1
+},
+"we sit and talk about our plans for the day by the window": {
+"gpt": 1,
+"sonnet": 1
+},
+"we sit and talk by the window about our plans for the day": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"we sit and talk by the window about our plans for the day",
+"we sit and talk about our plans for the day by the window",
+"by the window we sit and talk about our plans for the day"
+],
+"x": [
+"says",
+"sings",
+"taking",
+"lessons"
+]
+},
+"ok": [],
+"zh": "我們會坐在窗邊，聊聊今天有什麼安排。"
+},
+"en we stayed in a small hotel": {
+"made": {
+"alt": [],
+"x": [
+"staying",
+"apartment",
+"bedrooms",
+"came"
+]
+},
+"ok": [],
+"zh": "我們住在一間小旅館。"
+},
 "en we take the number 7 bus": {
 "made": {
 "alt": [],
@@ -83430,6 +89244,88 @@
 ],
 "zh": "我們搭 7 號公車。"
 },
+"en we usually have about twenty minutes together before he leaves for work": {
+"g": {
+"before he leaves for work usually we have about twenty minutes together": {
+"gpt": 2,
+"sonnet": 1
+},
+"before he leaves for work we usually have about twenty minutes together": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually before he leaves for work we have about twenty minutes together": {
+"gpt": 2,
+"sonnet": 2
+},
+"usually we have about twenty minutes together before he leaves for work": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"usually we have about twenty minutes together before he leaves for work",
+"before he leaves for work we usually have about twenty minutes together",
+"usually before he leaves for work we have about twenty minutes together",
+"before he leaves for work usually we have about twenty minutes together"
+],
+"x": [
+"minute",
+"fifteen",
+"takes",
+"staying"
+]
+},
+"ok": [
+"before he leaves for work we usually have about twenty minutes together",
+"usually we have about twenty minutes together before he leaves for work"
+],
+"zh": "先生出門上班前，我們通常有二十分鐘左右可以相處。"
+},
+"en we usually send messages to each other": {
+"g": {
+"usually we send messages to each other": {
+"gpt": 2,
+"sonnet": 2
+},
+"we send messages to each other usually": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"usually we send messages to each other",
+"we send messages to each other usually"
+],
+"x": [
+"borrow",
+"paint",
+"eat",
+"drink"
+]
+},
+"ok": [
+"usually we send messages to each other",
+"we usually send each other messages",
+"usually we send each other messages"
+],
+"zh": "我們通常會互傳訊息。"
+},
+"en we walked to the beach and waited for the sun to come up": {
+"made": {
+"alt": [],
+"x": [
+"wait",
+"came",
+"taking",
+"started"
+]
+},
+"ok": [],
+"zh": "我們走到海邊等太陽升起。"
+},
 "en we watch the fireworks together": {
 "made": {
 "alt": [],
@@ -83444,6 +89340,29 @@
 "we watch fireworks together"
 ],
 "zh": "我們會一起看煙火。"
+},
+"en we watched two old movies and shared a bag of popcorn": {
+"g": {
+"we shared a bag of popcorn and watched two old movies": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"we shared a bag of popcorn and watched two old movies"
+],
+"x": [
+"watch",
+"six",
+"15",
+"cook"
+]
+},
+"ok": [
+"we shared a bag of popcorn and watched two old movies"
+],
+"zh": "我們看了兩部老電影，還一起吃了一包爆米花。"
 },
 "en we went to school together": {
 "made": {
@@ -83714,6 +89633,34 @@
 "ok": [],
 "zh": "我們在北邊入口。"
 },
+"en we're going to spend three nights in tainan next month": {
+"g": {
+"next month we're going to spend three nights in tainan": {
+"gpt": 2,
+"sonnet": 2
+},
+"we're going to spend three nights next month in tainan": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"next month we're going to spend three nights in tainan",
+"we're going to spend three nights next month in tainan"
+],
+"x": [
+"four",
+"weeks",
+"Taipei",
+"last"
+]
+},
+"ok": [
+"next month we're going to spend three nights in tainan"
+],
+"zh": "我們下個月打算在台南住三個晚上。"
+},
 "en we're going to the airport": {
 "made": {
 "alt": [],
@@ -83839,6 +89786,39 @@
 },
 "ok": [],
 "zh": "我們就直接回飯店了。"
+},
+"en we're leaving early tomorrow": {
+"g": {
+"early tomorrow we're leaving": {
+"gpt": 2,
+"sonnet": 1
+},
+"tomorrow we're leaving early": {
+"gpt": 2,
+"sonnet": 2
+},
+"we're leaving tomorrow early": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"tomorrow we're leaving early",
+"we're leaving tomorrow early",
+"early tomorrow we're leaving"
+],
+"x": [
+"yesterday",
+"last",
+"was",
+"starts"
+]
+},
+"ok": [
+"tomorrow we're leaving early"
+],
+"zh": "我們明天要早點出發。"
 },
 "en we're next to a coffee shop": {
 "made": {
@@ -86672,6 +92652,32 @@
 "ok": [],
 "zh": "你想什麼時候去？"
 },
+"en when ben moved we helped him carry his boxes upstairs": {
+"g": {
+"we helped him carry his boxes upstairs when ben moved": {
+"gpt": 1,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"we helped him carry his boxes upstairs when ben moved"
+],
+"x": [
+"us",
+"she",
+"gives",
+"brings"
+]
+},
+"ok": [
+"we helped him carry his boxes upstairs when ben moved",
+"when ben moved we helped him carry boxes upstairs",
+"when ben moved we helped carry his boxes upstairs",
+"we helped carry his boxes upstairs when ben moved"
+],
+"zh": "班搬家的時候，我們幫他把箱子搬上樓。"
+},
 "en when do i have to bring it back": {
 "made": {
 "alt": [],
@@ -86763,6 +92769,81 @@
 "i listened to it every day when i moved to a new city"
 ],
 "zh": "我搬到新城市的時候，每天都聽。"
+},
+"en when i was a kid i often went there with my dad": {
+"g": {
+"i often went there with my dad when i was a kid": {
+"gpt": 2,
+"sonnet": 2
+},
+"i went there often with my dad when i was a kid": {
+"gpt": 2,
+"sonnet": 2
+},
+"i went there with my dad often when i was a kid": {
+"gpt": 2,
+"sonnet": 1
+},
+"often when i was a kid i went there with my dad": {
+"gpt": 2,
+"sonnet": 1
+},
+"when i was a kid i went there often with my dad": {
+"gpt": 2,
+"sonnet": 2
+},
+"when i was a kid i went there with my dad often": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i often went there with my dad when i was a kid",
+"when i was a kid i went there often with my dad",
+"when i was a kid i went there with my dad often",
+"i went there often with my dad when i was a kid",
+"i went there with my dad often when i was a kid",
+"often when i was a kid i went there with my dad"
+],
+"x": [
+"wasn't",
+"she",
+"felt",
+"knows"
+]
+},
+"ok": [
+"i often went there with my dad when i was a kid",
+"when i was a kid i went there often with my dad"
+],
+"zh": "我小時候常跟爸爸去那裡。"
+},
+"en when i wash the dishes i can see our dog outside": {
+"g": {
+"i can see our dog outside when i wash the dishes": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i can see our dog outside when i wash the dishes"
+],
+"x": [
+"hear",
+"feed",
+"check",
+"was"
+]
+},
+"ok": [
+"i can see our dog outside when i wash the dishes",
+"when i wash dishes i can see our dog outside",
+"i can see our dog outside when i wash dishes",
+"when i wash the dishes i see our dog outside"
+],
+"zh": "我洗碗的時候，可以看到我們家的狗在外面。"
 },
 "en when it's ready could you let me know": {
 "g": {
@@ -87098,6 +93179,61 @@
 "could you put it in our room when we go out for dinner"
 ],
 "zh": "我們出去吃晚餐的時候，可以放到我們房間嗎？"
+},
+"en when we got to the hotel our room wasn't ready yet": {
+"g": {
+"our room wasn't ready yet when we got to the hotel": {
+"gpt": 2,
+"sonnet": 2
+},
+"our room wasn't yet ready when we got to the hotel": {
+"gpt": 2,
+"sonnet": 2
+},
+"the room wasn't ready yet when we got to our hotel": {
+"gpt": 2,
+"sonnet": 2
+},
+"the room wasn't yet ready when we got to our hotel": {
+"gpt": 2,
+"sonnet": 2
+},
+"when we got to our hotel the room wasn't ready yet": {
+"gpt": 2,
+"sonnet": 2
+},
+"when we got to our hotel the room wasn't yet ready": {
+"gpt": 2,
+"sonnet": 2
+},
+"when we got to the hotel our room wasn't yet ready": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"our room wasn't ready yet when we got to the hotel",
+"when we got to the hotel our room wasn't yet ready",
+"our room wasn't yet ready when we got to the hotel",
+"when we got to our hotel the room wasn't ready yet",
+"the room wasn't ready yet when we got to our hotel",
+"when we got to our hotel the room wasn't yet ready",
+"the room wasn't yet ready when we got to our hotel"
+],
+"x": [
+"lived",
+"reaches",
+"flight",
+"asleep"
+]
+},
+"ok": [
+"our room wasn't ready yet when we got to the hotel",
+"when we got to the hotel our room wasn't ready",
+"our room wasn't ready when we got to the hotel"
+],
+"zh": "我們到飯店的時候，房間還沒準備好。"
 },
 "en when will it be running again": {
 "made": {
@@ -88036,6 +94172,19 @@
 "ok": [],
 "zh": "車站在哪裡？"
 },
+"en where's the train station": {
+"made": {
+"alt": [],
+"x": [
+"Which",
+"are",
+"goes",
+"ticket"
+]
+},
+"ok": [],
+"zh": "火車站在哪裡？"
+},
 "en which aisle are they in": {
 "g": {
 "in which aisle are they": {
@@ -88057,6 +94206,34 @@
 "ok": [],
 "zh": "在第幾排？"
 },
+"en which bus goes to the zoo": {
+"made": {
+"alt": [],
+"x": [
+"go",
+"get",
+"are",
+"airport"
+]
+},
+"ok": [
+"which bus to the zoo"
+],
+"zh": "哪一班公車有到動物園？"
+},
+"en which color looks better": {
+"made": {
+"alt": [],
+"x": [
+"larger",
+"tastes",
+"hurts",
+"starts"
+]
+},
+"ok": [],
+"zh": "哪個顏色比較好看？"
+},
 "en which flight can we take": {
 "made": {
 "alt": [],
@@ -88069,6 +94246,29 @@
 },
 "ok": [],
 "zh": "我們可以搭哪一班？"
+},
+"en which of these two photos should i use online": {
+"g": {
+"of these two photos which should i use online": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"of these two photos which should i use online"
+],
+"x": [
+"three",
+"print",
+"bought",
+"Did"
+]
+},
+"ok": [
+"of these two photos which should i use online"
+],
+"zh": "這兩張照片，你覺得我該用哪一張放在網路上？"
 },
 "en which one is better for kids": {
 "g": {
@@ -92010,6 +98210,71 @@
 "ok": [],
 "zh": "有，我買了一件 T 恤。你呢？"
 },
+"en yes i call my mom almost every day": {
+"g": {
+"yes almost every day i call my mom": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"yes almost every day i call my mom"
+],
+"x": [
+"dad",
+"wife",
+"daughter",
+"friend"
+]
+},
+"ok": [
+"yes i call mom almost every day",
+"yes almost every day i call my mom",
+"yes almost every day i call mom"
+],
+"zh": "有，我幾乎每天都會打電話給媽媽。"
+},
+"en yes i can cook dinner by myself": {
+"made": {
+"alt": [],
+"x": [
+"lunch",
+"before",
+"after",
+"was"
+]
+},
+"ok": [
+"yes i can cook dinner myself",
+"i can cook dinner by myself",
+"i can cook dinner myself"
+],
+"zh": "會，我會自己煮晚餐。"
+},
+"en yes i can drive": {
+"g": {
+"i can drive yes": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i can drive yes"
+],
+"x": [
+"Does",
+"Did",
+"going",
+"went"
+]
+},
+"ok": [
+"yes i drive"
+],
+"zh": "會，我會開車。"
+},
 "en yes i can sorry my internet just went out": {
 "g": {
 "i can yes my internet just went out sorry": {
@@ -92074,6 +98339,19 @@
 ],
 "zh": "可以。不好意思，我的網路剛剛斷了。"
 },
+"en yes i can swim": {
+"made": {
+"alt": [],
+"x": [
+"run",
+"paint",
+"drink",
+"eat"
+]
+},
+"ok": [],
+"zh": "會，我會游泳。"
+},
 "en yes i do": {
 "g": {
 "i do yes": {
@@ -92098,6 +98376,27 @@
 "i do yes"
 ],
 "zh": "有。"
+},
+"en yes i especially like dogs": {
+"g": {
+"yes i like dogs especially": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"yes i like dogs especially"
+],
+"x": [
+"birds",
+"bicycles",
+"movies",
+"apples"
+]
+},
+"ok": [],
+"zh": "喜歡，我特別喜歡狗。"
 },
 "en yes i had one coke": {
 "g": {
@@ -92466,6 +98765,21 @@
 ],
 "zh": "喜歡，我喜歡電影。你呢？"
 },
+"en yes i like staying at home": {
+"made": {
+"alt": [],
+"x": [
+"school",
+"work",
+"hotel",
+"park"
+]
+},
+"ok": [
+"yes i like staying home"
+],
+"zh": "喜歡，我喜歡待在家裡。"
+},
 "en yes i lost something": {
 "g": {
 "i lost something yes": {
@@ -92486,6 +98800,32 @@
 },
 "ok": [],
 "zh": "對，我掉了東西。"
+},
+"en yes i love flying": {
+"made": {
+"alt": [],
+"x": [
+"bowling",
+"washing",
+"bicycles",
+"movies"
+]
+},
+"ok": [],
+"zh": "喜歡，我很愛坐飛機。"
+},
+"en yes i love hot peppers": {
+"made": {
+"alt": [],
+"x": [
+"eggs",
+"toast",
+"apples",
+"cookies"
+]
+},
+"ok": [],
+"zh": "喜歡，我很愛吃辣椒。"
 },
 "en yes i love music": {
 "g": {
@@ -92545,6 +98885,36 @@
 },
 "ok": [],
 "zh": "要！我超喜歡披薩。"
+},
+"en yes i love taking photos": {
+"made": {
+"alt": [],
+"x": [
+"paint",
+"watch",
+"read",
+"drink"
+]
+},
+"ok": [
+"i love taking photos"
+],
+"zh": "喜歡，我很愛拍照。"
+},
+"en yes i love walking": {
+"made": {
+"alt": [],
+"x": [
+"bowling",
+"washing",
+"run",
+"paint"
+]
+},
+"ok": [
+"i love walking"
+],
+"zh": "喜歡，我很愛走路。"
 },
 "en yes i study every day": {
 "g": {
@@ -92799,6 +99169,27 @@
 "yes it's my third time visiting from taiwan"
 ],
 "zh": "對，我從台灣來玩，這是第三次了。"
+},
+"en yes i've been pretty busy": {
+"g": {
+"i've been pretty busy yes": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"i've been pretty busy yes"
+],
+"x": [
+"sick",
+"cold",
+"safe",
+"expensive"
+]
+},
+"ok": [],
+"zh": "對，我最近滿忙的。"
 },
 "en yes i've sent two emails but nobody's replied": {
 "g": {
@@ -93621,6 +100012,29 @@
 },
 "ok": [],
 "zh": "昨天"
+},
+"en yesterday i put the box on top of his bed": {
+"g": {
+"i put the box on top of his bed yesterday": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"i put the box on top of his bed yesterday"
+],
+"x": [
+"beside",
+"took",
+"made",
+"brings"
+]
+},
+"ok": [
+"i put the box on top of his bed yesterday"
+],
+"zh": "昨天，我把箱子放在牠的床上。"
 },
 "en you both hate spicy food so let's get sushi": {
 "made": {
@@ -94490,6 +100904,34 @@
 },
 "ok": [],
 "zh": "你應該先打電話的！"
+},
+"en you sing really well": {
+"g": {
+"really you sing well": {
+"gpt": 1,
+"sonnet": 0
+},
+"you really sing well": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"you really sing well",
+"really you sing well"
+],
+"x": [
+"better",
+"best",
+"safely",
+"hear"
+]
+},
+"ok": [
+"you really sing well"
+],
+"zh": "你唱歌真的很好聽！"
 },
 "en you too": {
 "made": {

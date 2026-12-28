@@ -1,0 +1,24190 @@
+{
+"002cc247ea": {
+"gpt": {
+"0": [
+"Does this hotel serve breakfast, and is it free?",
+[
+"Does this hotel serve breakfast and is it free?",
+"Does this hotel serve breakfast, and is breakfast free?",
+"Does this hotel serve breakfast and is breakfast free?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Does this hotel serve breakfast, and is it free?",
+[],
+2,
+"指示要求把兩個問句硬接成一句，略生硬；and is it free 的 it 指飯店還是早餐不清楚，容易誤會"
+]
+},
+"sonnet": {
+"0": [
+"Does this hotel serve breakfast, and is it free?",
+[
+"Does this hotel serve breakfast and is it free?",
+"Does this hotel serve breakfast, and is the breakfast free?"
+],
+2,
+""
+]
+}
+},
+"004ae1cec5": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+"小建議：She lived alone 文法沒錯，但若 Amy 現在仍獨居，美國人較常說 She lives alone"
+]
+}
+},
+"004c203829": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"0054bd580e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"028346536f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"0327731780": {
+"gpt": {
+"0": [
+"Ben not only painted the walls but also fixed the door.",
+[
+"Ben not only painted the walls, but also fixed the door.",
+"Ben did not only paint the walls but also fix the door."
+],
+2,
+"指示中的 not_only 和 but_also 應寫成 not only 和 but also。"
+]
+},
+"haiku": {
+"0": [
+"Ben not only painted the walls but also fixed the door.",
+[],
+2,
+"指示的 not_only、but_also 有底線，看不懂符號，但應理解為 not only、but also"
+]
+},
+"sonnet": {
+"0": [
+"Ben not only painted the walls but also fixed the door.",
+[],
+2,
+"指示中的「not_only」「but_also」多了底線，建議改成空格"
+]
+}
+},
+"03a43967b7": {
+"gpt": {
+"0": [
+"We spent 40 minutes waiting for a table.",
+[
+"We spent 40 minutes waiting to get a table.",
+"We spent 40 minutes waiting to be seated at a table."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"We spent 40 minutes waiting for a table.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"We spent 40 minutes waiting for a table.",
+[
+"We spent 40 minutes waiting to get a table."
+],
+2,
+""
+]
+}
+},
+"03a8e771d4": {
+"gpt": {
+"0": [
+"I bought a camera that fits in my pocket.",
+[
+"I bought a camera which fits in my pocket.",
+"I bought a camera, which fits in my pocket."
+],
+2,
+"「補充說明」容易讓人理解為非限定關係子句，這種用法須加逗號且只能用 which，與指示允許使用 that 容易產生混淆。"
+]
+},
+"haiku": {
+"0": [
+"I bought a camera that fits in my pocket.",
+[
+"I bought a camera which fits in my pocket."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I bought a camera that fits in my pocket.",
+[
+"I bought a camera which fits in my pocket.",
+"I bought a camera, which fits in my pocket."
+],
+2,
+"「補充說明」容易讓人以為要寫加逗號的非限定子句，但指示又允許 that（加逗號後不能用 that）；建議改成「用 which 或 that 說明這台相機小到能放進口袋」"
+]
+}
+},
+"041b44404e": {
+"gpt": {
+"0": [
+"Kevin said that he could fix the fan.",
+[
+"Kevin said that he could repair the fan."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Kevin said that he could fix the fan.",
+[
+"Kevin said that he was able to fix the fan."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Kevin said that he could fix the fan.",
+[],
+2,
+""
+]
+}
+},
+"04321641d5": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"047f5a2f03": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0540c8c84a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+1,
+"\"It comes out of the oven hot and round.\" 的 hot and round 並列形容 pizza 很怪，可改 \"It comes out of the oven piping hot.\""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"057f7a1265": {
+"gpt": {
+"0": [
+"This chair is more comfortable than my old one.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This chair is more comfortable than my old one.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This chair is more comfortable than my old one.",
+[],
+2,
+""
+]
+}
+},
+"05aa3dec7b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"067642c7f4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"06bc36f3d0": {
+"gpt": {
+"0": [
+"The meeting is on Friday, isn't it?",
+[
+"The meeting is on Friday, is it?"
+],
+2,
+"同為肯定形式的附加問句也能用來確認剛得知的消息，語氣不同，指示未限定。"
+]
+},
+"haiku": {
+"0": [
+"The meeting is on Friday, isn't it?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The meeting is on Friday, isn't it?",
+[],
+2,
+""
+]
+}
+},
+"06d18225c1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"06ffe82d77": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0716daab87": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"07348aa088": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"073be822ad": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"07adef39d1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"07c2f011e1": {
+"gpt": {
+"0": [
+"It took Amy 30 minutes to wash her car.",
+[
+"It took Amy thirty minutes to wash her car.",
+"It took Amy half an hour to wash her car.",
+"It took Amy a half hour to wash her car.",
+"It took 30 minutes for Amy to wash her car.",
+"It took thirty minutes for Amy to wash her car.",
+"It took half an hour for Amy to wash her car.",
+"It took a half hour for Amy to wash her car."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"It took Amy 30 minutes to wash her car.",
+[
+"It took 30 minutes for Amy to wash her car."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"It took Amy 30 minutes to wash her car.",
+[
+"It took 30 minutes for Amy to wash her car."
+],
+2,
+""
+]
+}
+},
+"08d1b638a7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"09012a696b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0996e60e1b": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"0a03e0be66": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"C 的 No 和 I was there last week 前後矛盾，干擾性較弱。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0a8a5331d8": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0af09fedf7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0b6c3f2582": {
+"gpt": {
+"0": [
+"I will call the dentist tomorrow.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I will call the dentist tomorrow.",
+[
+"I will phone the dentist tomorrow."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I will call the dentist tomorrow.",
+[
+"I will be calling the dentist tomorrow."
+],
+2,
+""
+]
+}
+},
+"0bd825a858": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0bf224d8c4": {
+"gpt": {
+"0": [
+"If it rains tomorrow, we'll cancel the picnic.",
+[
+"If it should rain tomorrow, we'll cancel the picnic.",
+"If it happens to rain tomorrow, we'll cancel the picnic.",
+"If it does rain tomorrow, we'll cancel the picnic."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"If it rains tomorrow, we'll cancel the picnic.",
+[
+"If it's raining tomorrow, we'll cancel the picnic."
+],
+2,
+"原句的 may 不能放進 if 子句，要改成 rains"
+]
+},
+"sonnet": {
+"0": [
+"If it rains tomorrow, we'll cancel the picnic.",
+[
+"If it does rain tomorrow, we'll cancel the picnic."
+],
+2,
+""
+]
+}
+},
+"0d393606c0": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0eeb50dd88": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"0eec017a75": {
+"gpt": {
+"0": [
+"What a beautiful cake you made for Mom!",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"What a beautiful cake you made for Mom!",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"What a beautiful cake you made for Mom!",
+[],
+2,
+""
+]
+}
+},
+"0eef2d6368": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"0f19994505": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"106551bd6e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"108385c465": {
+"gpt": {
+"0": [
+"I forgot what time the movie starts.",
+[
+"I forgot what time the movie started.",
+"I forgot what time the movie is scheduled to start.",
+"I forgot what time the movie will start."
+],
+2,
+"指示中的 What_time 應寫成 what time。未交代電影是否已開演，started 也可解讀為間接問句的時態回移。"
+]
+},
+"haiku": {
+"0": [
+"I forgot what time the movie starts.",
+[
+"I forgot what time the movie begins."
+],
+2,
+"指示寫的 What_time 有底線，看不懂符號，但應理解為 what time 兩字"
+]
+},
+"sonnet": {
+"0": [
+"I forgot what time the movie starts.",
+[
+"I forgot what time the movie will start."
+],
+2,
+"指示中的「What_time」多了底線，大寫 W 也和句中用法不一致，建議改成「what time」"
+]
+}
+},
+"10b5fe1bb2": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1163b1b7f3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"12251dea36": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"126152fa04": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"12698705c4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1281e61ad5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"12913e520b": {
+"gpt": {
+"0": [
+"These tomatoes are grown by local farmers.",
+[
+"These tomatoes are cultivated by local farmers."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"These tomatoes are grown by local farmers.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"These tomatoes are grown by local farmers.",
+[],
+2,
+""
+]
+}
+},
+"12fdf9cc91": {
+"gpt": {
+"0": [
+"Which of these three bags is the most expensive?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Which of these three bags is the most expensive?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Which of these three bags is the most expensive?",
+[],
+2,
+""
+]
+}
+},
+"130b472dd4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"標題 Two Nights 暗示住兩晚，內文只寫 last weekend，沒寫住幾晚，不影響作答"
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"13ab17a982": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"13db46f461": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"140cf8ffdf": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"146e9a3fb2": {
+"gpt": {
+"0": [
+"What a great way to start the weekend!",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"What a great way to start the weekend!",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"What a great way to start the weekend!",
+[],
+2,
+""
+]
+}
+},
+"151172f136": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"159fff105f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"16c6f76759": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"16d2330120": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"170b3ed0be": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"176b70b5f2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"問句稍嫌冗長，可簡化為 Which Korean class can Lisa take after work?"
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"問代名詞的指涉時，用 What does \"it\" refer to in Lisa's question about the fee? 更精確。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+1,
+"答案明確。但問代名詞指什麼，美國人通常用 refer to，建議改為 What does \"it\" refer to in Lisa's question about the fee?"
+]
+}
+},
+"17ad413eb9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1806b272b3": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"184b21e33d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"18c615a586": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"18d21a0857": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"18d6f86a2c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1937aa051c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"19c1f8ff68": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"不影響作答；開頭的 flat tire 容易讓人先想到汽車，到第三句才知道是腳踏車，可改成 Can you fix the flat tire on my bicycle today?"
+]
+}
+},
+"19e122aed7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"19e83134e6": {
+"gpt": {
+"0": [
+"Although the restaurant was full, we only waited ten minutes.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Although the restaurant was full, we only waited ten minutes.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Although the restaurant was full, we only waited ten minutes.",
+[],
+2,
+""
+]
+}
+},
+"1a4e15624b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1a572faa70": {
+"gpt": {
+"0": [
+"You can pay in cash or by credit card.",
+[
+"You can pay either in cash or by credit card.",
+"You can pay in cash or with a credit card.",
+"You can pay with cash or a credit card.",
+"You can pay cash or by credit card."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"You can pay in cash or by credit card.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"You can pay in cash or by credit card.",
+[
+"You can pay either in cash or by credit card."
+],
+2,
+""
+]
+}
+},
+"1af3e70024": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+1,
+"A：「send messages to each other」生硬，美國人會說「We usually text each other.」"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1afa522ee2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1ba93e539e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+"題目有問題：「早上看到 YES」與文中「睡前才翻回 NO」的規則矛盾，卡片狀態解釋不通。但依上下文，B 最合理；C 不符合文中的重設時間，所以不算通。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1bb977f953": {
+"gpt": {
+"0": [
+"Amy took the photos.",
+[
+"Amy took the photographs.",
+"Amy took the pictures."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Amy took the photos.",
+[
+"Amy took the pictures."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Amy took the photos.",
+[],
+2,
+""
+]
+}
+},
+"1bd842af9c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1c612b899f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1c76075adb": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1c7c024868": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1ccded0c9e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1cdc0084a0": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1d0398a440": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1daafd0083": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1dbabd7b25": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1de8e05eb6": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1df95fe7c1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1e234435b5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1f12a8e274": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"1f2cf0115f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+"用字小建議，不改也可以：第二個回答的 the color of the leaves 改成 the colors of the leaves，講秋天葉子變色時更常用複數"
+]
+}
+},
+"1f39a87730": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1f889ede9b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1faa54c3ce": {
+"gpt": {
+"0": [
+"He doesn't drink coffee after lunch.",
+[
+"He does not drink coffee after lunch."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"He doesn't drink coffee after lunch.",
+[
+"He does not drink coffee after lunch."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"He doesn't drink coffee after lunch.",
+[
+"He does not drink coffee after lunch."
+],
+2,
+""
+]
+}
+},
+"1fc2b0a306": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"1ff99257db": {
+"gpt": {
+"0": [
+"I saw a man drop his wallet.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I saw a man drop his wallet.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I saw a man drop his wallet.",
+[],
+2,
+""
+]
+}
+},
+"215f2cbabd": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"22614addcf": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"2317e6dcf1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"cut it into eight triangles 可以理解，但美國人通常會說 cut it into eight slices。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"稿子 \"a large, round piece of flat bread\" 不是美式說法，會讓人想到 flatbread 或 naan，美國人會說 \"pizza dough\" 或 \"crust.\""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"做披薩是從麵團開始，不是從已經是麵包的 flat bread 開始，改成 They start with a large, round piece of flat dough."
+]
+}
+},
+"231a66f542": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"23463fa77c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2356193736": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2356a88b0f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"238896244b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"238c406ed1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"238f7b4d84": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"題目用 \"their team\"，對話用 \"we\"，人稱不一致，可改成 \"our team\""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"答案可確定，但指球隊時美國人通常說 \"They're\"，不說 \"It's\"；問句建議改為 \"How is their team doing after the shot?\"，選項改為 \"They're tied.\"、\"They're two points behind.\"、\"They're ahead by one point.\""
+]
+}
+},
+"23e76c1670": {
+"gpt": {
+"0": [
+"Why is the pool closed?",
+[
+"Why's the pool closed?",
+"Why is it that the pool is closed?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Why is the pool closed?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Why is the pool closed?",
+[
+"Why is the swimming pool closed?"
+],
+2,
+""
+]
+}
+},
+"241ba59f97": {
+"gpt": {
+"0": [
+"The package was delivered to the wrong address.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The package was delivered to the wrong address.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The package was delivered to the wrong address.",
+[],
+2,
+""
+]
+}
+},
+"24a78a65a1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"24ac93073f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"24dbe000f1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2552bb92d5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖稿只交代左右順序，繪圖時要確保銀行和飯店正對面。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"257a0cb71b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"259aa5ee92": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"25aed66ced": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+"文中沒說兩盒各裝什麼，要靠「Sure enough… too」和她拿回一黑一棕來推。B 最合理，但情節可以寫得更清楚。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"25e997c88a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"269c746a66": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"光看低掛的紅太陽不容易分辨日出和日落，建議三張圖都加上標示上午或下午的時鐘。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖 A 與圖 B 都是低太陽配屋頂，只靠烏鴉和公雞區分日落與日出，容易看錯，建議加上時鐘或讓差異更明顯。另外台灣冬天六點前太陽早已下山，若設定在台灣，可避免同時提六點和日落。"
+]
+}
+},
+"269f2d8397": {
+"gpt": {
+"0": [
+"The hotel has neither a pool nor a gym.",
+[
+"The hotel has neither a swimming pool nor a gym.",
+"The hotel has neither pool nor gym."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The hotel has neither pool nor gym.",
+[
+"The hotel has neither a pool nor gym.",
+"The hotel has neither the pool nor gym."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The hotel has neither a pool nor a gym.",
+[
+"The hotel has neither pool nor gym."
+],
+2,
+""
+]
+}
+},
+"286b4c545a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"286ffae101": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"28bc3fac16": {
+"gpt": {
+"0": [
+"You can order either online or by phone.",
+[
+"You can order either on the Internet or by phone.",
+"You can order either over the Internet or by phone."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"You can order either online or by phone.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"You can order either online or by phone.",
+[],
+2,
+""
+]
+}
+},
+"292d4e6d8d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"答案要推算：週五到、住兩晚，週日才離開，稿子沒有直接說飛機日期"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2957f47cbe": {
+"gpt": {
+"0": [
+"The man who fixed my car is my neighbor.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The man who fixed my car is my neighbor.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The man who fixed my car is my neighbor.",
+[],
+2,
+""
+]
+}
+},
+"296afa60da": {
+"gpt": {
+"0": [
+"When will the new bakery open?",
+[
+"When is the new bakery going to open?",
+"When is the new bakery opening?",
+"When will the new bakery be opening?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"When will the new bakery open?",
+[
+"When is the new bakery going to open?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"When will the new bakery open?",
+[
+"When is the new bakery going to open?",
+"When is the new bakery opening?",
+"When does the new bakery open?",
+"When will the new bakery be opening?"
+],
+2,
+"指示沒有限定時態或保留 will，多種問法都成立"
+]
+}
+},
+"298461237c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"299324579c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"29b8caf591": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"29fb4b9b2c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2a17c4f8a7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2aa0c02dab": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2aac02f7ba": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2ab8d6d2e9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2acd13dda0": {
+"gpt": {
+"0": [
+"The bus that goes to the airport stops here.",
+[
+"The bus which goes to the airport stops here."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The bus that goes to the airport stops here.",
+[
+"The bus which goes to the airport stops here."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The bus that goes to the airport stops here.",
+[
+"The bus which goes to the airport stops here."
+],
+2,
+""
+]
+}
+},
+"2b8caca048": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2b974837e1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"2bd60c9089": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"2c5b00804f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"Subject 已直接提示寫信目的，若要考全文理解，建議刪除主旨。"
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"標示為 [letter]，題幹也稱 letter，但格式（From／To／Subject）是 email；不影響作答，建議統一改成 [email] 和 \"this email\""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2c78ec5a40": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"2cb0cab84d": {
+"gpt": {
+"0": [
+"This is one of the oldest buildings in town.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This is one of the oldest buildings in town.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This is one of the oldest buildings in town.",
+[],
+2,
+""
+]
+}
+},
+"2cc5cc2658": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"不影響作答；\"No, even the cars...\" 轉得稍快，可改為 \"No, it's the traffic. Even the cars next to us haven't moved in ten minutes.\""
+]
+}
+},
+"2d54681e05": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"表格沒有明寫每天對應哪位，只能靠欄位對齊推測（Monday 對 Kevin、Tuesday 對 Lisa、Wednesday 對 Amy）。若沒有欄位線，這題會看不出答案，建議標出對應。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2d56af09d9": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"B：I can cut it with a spoon 可改成 you can cut it with a spoon，比較像一般人的說法"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"2d7199759f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2ed8c10110": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"2eddd89520": {
+"gpt": {
+"0": [
+"I used to drive to work every day.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I used to drive to work every day.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I used to drive to work every day.",
+[],
+2,
+""
+]
+}
+},
+"2eec1be48b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2f019c915a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2f36a385b9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"2f70692e52": {
+"gpt": {
+"0": [
+"There are three people waiting outside.",
+[
+"There are three people who are waiting outside.",
+"There are 3 people waiting outside.",
+"There are 3 people who are waiting outside."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"There are three people waiting outside.",
+[
+"There're three people waiting outside."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"There are three people waiting outside.",
+[],
+2,
+""
+]
+}
+},
+"307f6b66d7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"308211c503": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"美國人講比分多說 five to nothing，five to zero 聽得懂但較不道地；可改題幹為 The final score was five to（　）. We didn't score at all.，或保留原句並把正答改成 nothing"
+]
+}
+},
+"30d4e6940f": {
+"gpt": {
+"0": [
+"We bought fresh fruit here last week.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"We bought fresh fruit here last week.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"We bought fresh fruit here last week.",
+[],
+2,
+""
+]
+}
+},
+"317bd83ad9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"與第 2 題使用相同的三張圖，答案也都是披薩。另 C 圖的起司牽絲看起來像熱披薩，建議改畫盒裡剩下的兩片冷披薩。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3185b2c873": {
+"gpt": {
+"0": [
+"It takes my husband ten minutes to fall asleep.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"It takes my husband ten minutes to fall asleep.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"It takes my husband ten minutes to fall asleep.",
+[],
+2,
+""
+]
+}
+},
+"31ba2dd2cb": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3238567bf4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"323859d121": {
+"gpt": {
+"0": [
+"If the weather is nice, we can eat outside.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"If the weather is nice, we can eat outside.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"If the weather is nice, we can eat outside.",
+[],
+2,
+""
+]
+}
+},
+"324bd619e8": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖說的 YOU 未指定性別，須確認畫出來的是男性，才能配合問題中的 the man。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖的說明只寫 YOU，沒寫性別；題目和選項用 the man / He，圖要明顯畫成男性，否則改用中性問法或指定角色性別"
+]
+}
+},
+"3286cce7b5": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"32a6220b0b": {
+"gpt": {
+"0": [
+"What did Kevin order?",
+[
+"What was it that Kevin ordered?",
+"What was ordered by Kevin?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"What did Kevin order?",
+[
+"What was ordered by Kevin?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"What did Kevin order?",
+[],
+2,
+""
+]
+}
+},
+"32a90b4805": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"32a97082e6": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"33009de215": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"食譜是兩人份，要自己乘以二換算成四人份，題目沒有說明需要換算"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3381b0c8c0": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"33ada59b9c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"33db23fc3e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"341f9d4a22": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"345341fbde": {
+"gpt": {
+"0": [
+"The nurse told me to take a deep breath.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The nurse told me to take a deep breath.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The nurse told me to take a deep breath.",
+[],
+2,
+""
+]
+}
+},
+"3482d09333": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"34a2852028": {
+"gpt": {
+"0": [
+"Walking my dog every morning helps me wake up.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Walking my dog every morning helps me wake up.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Walking my dog every morning helps me wake up.",
+[],
+2,
+""
+]
+}
+},
+"3551fa08a2": {
+"gpt": {
+"0": [
+"My uncle used to own a small bookstore.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"My uncle used to own a small bookstore.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"My uncle used to own a small bookstore.",
+[],
+2,
+""
+]
+}
+},
+"35b5e84832": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"35e74a1845": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"3625cb0446": {
+"gpt": {
+"0": [
+"Could you tell me how to get to the airport?",
+[
+"Could you tell how to get me to the airport?"
+],
+2,
+"另解文法成立，但意思不同，答案不唯一"
+]
+},
+"haiku": {
+"0": [
+"Could you tell me how to get to the airport?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Could you tell me how to get to the airport?",
+[],
+2,
+""
+]
+}
+},
+"362ab2b734": {
+"gpt": {
+"0": [
+"Can I charge my phone here?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Can I charge my phone here?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Can I charge my phone here?",
+[],
+2,
+""
+]
+}
+},
+"362c888da5": {
+"gpt": {
+"0": [
+"The music was so loud that we couldn't hear each other.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The music was so loud that we couldn't hear each other.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The music was so loud that we couldn't hear each other.",
+[],
+2,
+""
+]
+}
+},
+"3644015760": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"原文只說下午三點半回到學校，未明確指定接孩子的時間。建議補上 Please pick up your child at school at 3:30 p.m."
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+"無（D 是干擾項：David 是 Emma 的舅舅，不是哥哥）"
+],
+"2": [
+0,
+[],
+2,
+"信中沒寫明接送時間，要從 3:30 返校時間推論；Lisa 5:00 才下班，容易讓人誤選 A。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"36ac9b32d5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"36afd07003": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖 A 的失物招領處和火車背景跟餐廳情境無關，建議只畫紅色雨傘，讓三張圖的構圖一致。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"選項 A 文字裡夾了插畫指示（「They must look exactly like in the attached pictures…」），不該出現在題目裡，要刪掉。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"選項 C 的圖片描述混入製圖指示（THE RED UMBRELLA 的定義、「attached pictures」、三種專色等），若這段會給考生看到必須刪掉，只留「失物招領櫃台上一把收好的紅色長傘，木製彎柄」"
+]
+}
+},
+"36cc08b398": {
+"gpt": {
+"0": [
+"This building used to be a bank.",
+[
+"This building used to serve as a bank.",
+"This building used to function as a bank.",
+"This building used to be used as a bank."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This building used to be a bank.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This building used to be a bank.",
+[],
+2,
+""
+]
+}
+},
+"376f5d7a69": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"題目問 the rain，文中只寫 heavy rain 到 5 點，嚴格說 5 點後的小雨沒寫。"
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"37b3eb47e9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"37c266ba8b": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"37ec60ca14": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"381e26e8ed": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"3858b3c7b4": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"3884cb2853": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"38b7876e90": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"38f258b376": {
+"gpt": {
+"0": [
+"This box is too heavy for me to lift.",
+[
+"This box is too heavy for me to lift up."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This box is too heavy for me to lift.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This box is too heavy for me to lift.",
+[],
+2,
+""
+]
+}
+},
+"3900db8c0e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3983648b70": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"3a6cf02f71": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"3aa1735fe8": {
+"gpt": {
+"0": [
+"That song always makes me think of home.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"That song always makes me think of home.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"That song always makes me think of home.",
+[],
+2,
+""
+]
+}
+},
+"3b620c2a62": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"\"How many people is the cake for?\" 稍微不自然，可改成 \"How many people will the cake serve?\""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3b6f8602e1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"3bf5b02c48": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3c5df3f34e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3ca752cb5e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3cd60d2691": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3d5d6d34d7": {
+"gpt": {
+"0": [
+"While Kevin was making coffee, I was cutting fruit.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"While Kevin was making coffee, I was cutting fruit.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"While Kevin was making coffee, I was cutting fruit.",
+[
+"While Kevin made coffee, I was cutting fruit."
+],
+2,
+""
+]
+}
+},
+"3d9d157c72": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3df112881a": {
+"gpt": {
+"0": [
+"Either Amy or Kevin can drive us to the airport.",
+[
+"Either Amy or Kevin is able to drive us to the airport."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Either Amy or Kevin can drive us to the airport.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Either Amy or Kevin can drive us to the airport.",
+[],
+2,
+""
+]
+}
+},
+"3e1b76cb65": {
+"gpt": {
+"0": [
+"Ben's funny face made the baby laugh.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Ben's funny face made the baby laugh.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Ben's funny face made the baby laugh.",
+[],
+2,
+""
+]
+}
+},
+"3e61d7d4ac": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3eaebad2e2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3ee10c8c2f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"B 圖缺少明顯的廚房特徵，建議加上爐子和平底鍋，並改成一般家庭的廚房。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"圖與題目不符：題目說是 \"our house\"，選項 A 畫的是 private guesthouse（有鑰匙、拖鞋），應畫成家裡的廚房。其他兩個選項更不合，所以仍選 A。稿子 \"he breaks the eggs\" 美國人多說 \"cracks the eggs.\""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"打蛋通常說 crack，改成 He cracks the eggs, and I cook them. 圖 B 的鑰匙和拖鞋像玄關，建議拿掉，加上爐子和平底鍋，讓廚房更明顯"
+]
+}
+},
+"3f3001f035": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"3f4d69b057": {
+"gpt": {
+"0": [
+"Who found my wallet?",
+[
+"Who was it that found my wallet?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Who found my wallet?",
+[
+"Who was it that found my wallet?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Who found my wallet?",
+[],
+2,
+""
+]
+}
+},
+"3f9169c42f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+1,
+"\"I can't drive\" 字面像是完全不會開車，應改 \"I can't drive it\"。圖說用了英式拼法 \"tyre\" 和 \"car park\"，美式應為 tire 和 parking lot。"
+]
+}
+},
+"3fb2d928aa": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+"口語自然，但書面標點建議改成 I'm sorry I'm late. 或 I'm sorry. I'm late."
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+"標點：逗號把兩個子句硬接在一起，建議改成 I'm sorry I'm late."
+]
+}
+},
+"3fb3abfe5b": {
+"gpt": {
+"0": [
+"As soon as I get home at six, I'll start dinner.",
+[
+"As soon as I arrive home at six, I'll start dinner.",
+"As soon as I'm home at six, I'll start dinner.",
+"As soon as I am home at six, I'll start dinner."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"As soon as I get home at six, I'll start dinner.",
+[
+"As soon as I'm home at six, I'll start dinner."
+],
+2,
+"原句的 I'll get home 放進 as soon as 子句要改成 I get home"
+]
+},
+"sonnet": {
+"0": [
+"As soon as I get home at six, I'll start dinner.",
+[
+"As soon as I'm home at six, I'll start dinner."
+],
+2,
+""
+]
+}
+},
+"3fe4304e85": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"4050ae9063": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"40661692c2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖稿中的 YOU 未交代性別，需確認畫中人物是成年男性。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖的說明只寫 YOU，沒交代性別和年齡，題目卻問 the man；請確認圖上明顯是成年男子，否則改成符合圖中人物的稱呼"
+]
+}
+},
+"40b881b925": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"413f82c2d2": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"41abf2607e": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"41d327ff37": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"「listening to songs」有點怪，改成「listening to music」；「My husband, however, needs」太書面，改成「But my husband needs a quiet room to sleep.」；選項 C 的「CAT CLOCK = …」是製圖指示，若考生會看到要刪掉"
+]
+}
+},
+"4200091ae4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4230f764d6": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"42429179fb": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"43353d1e39": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"435042b7cf": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"435232a561": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"43b06d14c2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"440b92b274": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"稿子說了兩次時間（in ten minutes、at six o'clock），稍有累贅，可改成 \"We close at six o'clock.\""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"narrow opening 不像美國人的說法，改成 Just drop them in the book return slot by the steps outside. 圖上那本裝在紙袋、抽出一半的舊書容易讓人分心，建議拿掉"
+]
+}
+},
+"441cac6126": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"442320ca35": {
+"gpt": {
+"0": [
+"You can take either bus to the airport.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"You can take either bus to the airport.",
+[
+"You can either take bus to the airport."
+],
+1,
+"bus 前沒有冠詞，「either bus」較生硬"
+]
+},
+"sonnet": {
+"0": [
+"You can take either bus to the airport.",
+[],
+2,
+""
+]
+}
+},
+"4514a5f518": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"45954876b0": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"45ca41e3ec": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4616fe0b8e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4629feb3e0": {
+"gpt": {
+"0": [
+"This couch is as comfortable as my bed.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This couch is as comfortable as my bed.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This couch is as comfortable as my bed.",
+[],
+2,
+""
+]
+}
+},
+"46a8af00e9": {
+"gpt": {
+"0": [
+"This is the tallest building on this street.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This is the tallest building on this street.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This is the tallest building on this street.",
+[],
+2,
+""
+]
+}
+},
+"47230b488f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"482a06a1eb": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"485eee0856": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"無。\"nice and soft\" 稍不精準，起司遇熱通常說 \"nice and melty\"，但仍可接受。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"48800feb24": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"489234e895": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖片要清楚畫出兩人正從公車下來，否則只看見他們站在公車旁，無法確定搭什麼車來。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖上要清楚畫出公車和兩人剛下車的動作，只畫兩人站在路邊會看不出答案"
+]
+}
+},
+"48a340962e": {
+"gpt": {
+"0": [
+"Who did Eric invite to the barbecue?",
+[
+"Who was invited to the barbecue by Eric?",
+"Who was it that Eric invited to the barbecue?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Who did Eric invite to the barbecue?",
+[
+"Who was invited to the barbecue by Eric?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Who did Eric invite to the barbecue?",
+[
+"Whom did Eric invite to the barbecue?"
+],
+2,
+""
+]
+}
+},
+"48cc823c9e": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+"小問題：第二個回答從走路到車站直接跳到 until I get off the train，中間沒提上車。可改為 On the train, I read the news on my phone."
+]
+}
+},
+"48d145f858": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"49c55e8853": {
+"gpt": {
+"0": [
+"My sister can swim as fast as I can.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"My sister can swim as fast as I can.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"My sister can swim as fast as I can.",
+[],
+2,
+""
+]
+}
+},
+"49f38ff207": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"49f433e49a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4a9878f9d3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4aa15ef53f": {
+"gpt": {
+"0": [
+"Did Lisa get my message, and can she work tonight?",
+[
+"Did Lisa get my message and can she work tonight?",
+"Did Lisa receive my message, and can she work tonight?",
+"Did Lisa receive my message and can she work tonight?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Did Lisa get my message, and can she work tonight?",
+[],
+2,
+"指示要求把兩個問句用 and 硬接成一句，母語者通常會分成兩句問，句子會顯得生硬"
+]
+},
+"sonnet": {
+"0": [
+"Did Lisa get my message, and can she work tonight?",
+[
+"Did Lisa get my message and can she work tonight?"
+],
+2,
+""
+]
+}
+},
+"4aabaf04e1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4ae10b2500": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"\"action\" 在這句指游泳的動作，B 是最接近的選項，但題目沒有更貼切的說法，題意稍微模糊"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4b2b85a2fa": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4b54edb4f2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4bf6d025ec": {
+"gpt": {
+"0": [
+"It is dangerous for children to play near this road.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"It is dangerous for children to play near this road.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"It is dangerous for children to play near this road.",
+[],
+2,
+""
+]
+}
+},
+"4cd6292c60": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4cd7eaae4e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案沒問題；但選項 C（沒有窗戶的房間）對話完全沒提，誘答力很弱，可改成 A room with a view of the street."
+]
+}
+},
+"4d86a9a8f4": {
+"gpt": {
+"0": [
+"The blue jacket is cheaper than the black jacket.",
+[
+"The blue jacket is 300 dollars cheaper than the black jacket.",
+"The blue jacket is $300 cheaper than the black jacket.",
+"The blue jacket is 25 percent cheaper than the black jacket."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The blue jacket is cheaper than the black jacket.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The blue jacket is cheaper than the black jacket.",
+[
+"The blue jacket is 300 dollars cheaper than the black jacket.",
+"The blue jacket is much cheaper than the black jacket."
+],
+2,
+""
+]
+}
+},
+"4e5b51d907": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4e9b2980d1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4ea1582c5c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4f00aeffb5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"不影響作答；在商店換貨，\"exchange this blue shirt for a larger one\" 比 \"trade\" 更常見，可考慮改"
+]
+}
+},
+"4f1deb3c92": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4f5ba6aae4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4fa672001b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"4faddb38c6": {
+"gpt": {
+"0": [
+"After the movie ended, we walked home.",
+[
+"After the movie had ended, we walked home."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"After the movie ended, we walked home.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"After the movie ended, we walked home.",
+[
+"After the movie had ended, we walked home."
+],
+2,
+""
+]
+}
+},
+"4fb69dfaae": {
+"gpt": {
+"0": [
+"You don't have to bring your own towels.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"You don't have to bring your own towels.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"You don't have to bring your own towels.",
+[],
+2,
+""
+]
+}
+},
+"506575d856": {
+"gpt": {
+"0": [
+"The room was not only clean but also quiet.",
+[
+"The room was not only clean, but also quiet."
+],
+2,
+"指示中的 not_only 和 but_also 應寫成 not only 和 but also。"
+]
+},
+"haiku": {
+"0": [
+"The room was not only clean but also quiet.",
+[],
+2,
+"指示的 not_only、but_also 有底線，看不懂符號，但應理解為 not only、but also"
+]
+},
+"sonnet": {
+"0": [
+"The room was not only clean but also quiet.",
+[],
+2,
+"指示中的「not_only」「but_also」多了底線，學生可能以為要照著寫，建議改成空格"
+]
+}
+},
+"508024a4ec": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"稍微不清楚：闹钟设在晚上 7 点，早上没响，所以睡过头，逻辑成立，但稿子没说明。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"50af018733": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5124cd3dee": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"515f9db75e": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"518598591a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"518f748db7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"51e5697a9c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"524c71f1bc": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"52e954f052": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"圖的英文用字是英式（tyre、car park），錄音是美式（tire）。改成 tire、parking lot。圖中有備胎和千斤頂，可能讓人覺得他自己能換，和「不能開車」的理由稍微衝突，可以拿掉備胎。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖 A 旁邊有備胎和千斤頂，看起來可以自己換胎，和 I can't drive it 及請哥哥或弟弟來接不太搭，建議拿掉"
+]
+}
+},
+"53532443f2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5358099974": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"537d21a4ad": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5391be3fb1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"53b1a8e833": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"543ea9ef84": {
+"gpt": {
+"0": [
+"Our flight was canceled because of the storm.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Our flight was canceled because of the storm.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Our flight was canceled because of the storm.",
+[],
+2,
+""
+]
+}
+},
+"545578e19b": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5478210033": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"54be578b4c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"54de50686b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5632c907b9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5647cbffc1": {
+"gpt": {
+"0": [
+"Do you know where I can buy some stamps?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Do you know where I can buy some stamps?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Do you know where I can buy some stamps?",
+[],
+2,
+""
+]
+}
+},
+"564958038a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"56853b2574": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"56f7b86c67": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"57451ed743": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5862aaf732": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"593e17afbd": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"59417e1583": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"B：開頭 Yes, I do 後面沒有直接說「待在家」，語意仍可接受，可補成 \"I usually stay home and sleep in...\" 會更切題。"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+1,
+"用字／邏輯：第二個回答的 every morning 會包含休假日，和後面的 sleep in 矛盾；改成 I have to get up at six on workdays."
+]
+}
+},
+"5aad53e274": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5ad25f8044": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5b03593172": {
+"gpt": {
+"0": [
+"We'll send you an email when your order is ready.",
+[
+"We'll send you an email when your order's ready."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"We'll send you an email when your order is ready.",
+[
+"We'll send you an email when your order's ready."
+],
+2,
+"原句的 will be ready 放進 when 子句時要改成 is ready"
+]
+},
+"sonnet": {
+"0": [
+"We'll send you an email when your order is ready.",
+[
+"We'll send you an email when your order's ready.",
+"We'll send you an email when the order is ready."
+],
+2,
+""
+]
+}
+},
+"5b075c7a9f": {
+"gpt": {
+"0": [
+"The woman with a red umbrella is waiting outside.",
+[
+"The woman with the red umbrella is waiting outside."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The woman with a red umbrella is waiting outside.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The woman with a red umbrella is waiting outside.",
+[
+"The woman with the red umbrella is waiting outside."
+],
+2,
+""
+]
+}
+},
+"5b0d394542": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖表標題多了兩個底線，改成 Hours at the Gym This Week。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"圖表標題 Hours at the_Gym This_Week 含底線，應改成空格"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖表標題「Hours at the_Gym This_Week」多了底線，應改為「Hours at the Gym This Week」"
+]
+}
+},
+"5b13c1ce12": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5b3a2dc1f7": {
+"gpt": {
+"0": [
+"What is Anna carrying?",
+[
+"What's Anna carrying?",
+"What is it that Anna is carrying?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"What is Anna carrying?",
+[
+"What's Anna carrying?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"What is Anna carrying?",
+[],
+2,
+""
+]
+}
+},
+"5b3eb10a58": {
+"gpt": {
+"0": [
+"I was so hungry that I ate two sandwiches.",
+[
+"I was so hungry that I had two sandwiches."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I was so hungry that I ate two sandwiches.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I was so hungry that I ate two sandwiches.",
+[],
+2,
+""
+]
+}
+},
+"5b878b687c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5c0c51b5cf": {
+"gpt": {
+"0": [
+"Do you know where the clean towels are?",
+[
+"Do you know where the clean towels are located?",
+"Do you know where to find the clean towels?",
+"Do you know where I can find the clean towels?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Do you know where the clean towels are?",
+[
+"Do you know where clean towels are?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Do you know where the clean towels are?",
+[
+"Do you know where the clean towels are kept?"
+],
+2,
+""
+]
+}
+},
+"5c1d1ab967": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5cb2c6c827": {
+"gpt": {
+"0": [
+"Could you lend me your phone for a minute?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Could you lend me your phone for a minute?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Could you lend me your phone for a minute?",
+[],
+2,
+""
+]
+}
+},
+"5cb2ee374f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5d38438e69": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5d4b9c8819": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5d545017e9": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5d851f1148": {
+"gpt": {
+"0": [
+"Lisa has been a nurse since 2018.",
+[
+"Lisa has since 2018 been a nurse.",
+"Lisa since 2018 has been a nurse.",
+"Lisa has been since 2018 a nurse."
+],
+2,
+"時間副詞片語可以移位，另解較偏書面語，答案不唯一"
+]
+},
+"haiku": {
+"0": [
+"Lisa has been a nurse since 2018.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Lisa has been a nurse since 2018.",
+[
+"Lisa has since 2018 been a nurse."
+],
+2,
+"另一排法文法正確，但語氣正式、生硬，閱卷時應考慮是否給分"
+]
+}
+},
+"5d99428796": {
+"gpt": {
+"0": [
+"I took a taxi because I missed the last bus.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I took a taxi because I missed the last bus.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I took a taxi because I missed the last bus.",
+[],
+2,
+""
+]
+}
+},
+"5d9b0b00e7": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5db1ec5520": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5dfa208d03": {
+"gpt": {
+"0": [
+"It is hard for me to read this menu.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"It is hard for me to read this menu.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"It is hard for me to read this menu.",
+[],
+2,
+""
+]
+}
+},
+"5e84436b69": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5ec11dd7e7": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5ef27ffba8": {
+"gpt": {
+"0": [
+"Did you finish filling out the form?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Did you finish filling out the form?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Did you finish filling out the form?",
+[],
+2,
+""
+]
+}
+},
+"5ef61859dd": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5f55b1b6b3": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5f655113ed": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"5f733ff9fb": {
+"gpt": {
+"0": [
+"Your office is bigger than mine.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Your office is bigger than mine.",
+[
+"Your office is larger than mine."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Your office is bigger than mine.",
+[],
+2,
+""
+]
+}
+},
+"5fd6b6736e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"5fea32aef6": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"6086778c19": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"60b70d95c7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"617af75b60": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"61c0af8b53": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"61c16f231f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"61d5dc5566": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"62994afc9c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"62b0d28e89": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"對話未明確交代購物情境，問題改成 Which towel will the woman take? 更嚴謹。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"對話沒有明說是在買東西（也可能是在家拿毛巾），問句的 buy 建議改為 \"Which towel does the woman want?\""
+]
+}
+},
+"62d7192249": {
+"gpt": {
+"0": [
+"One of the two printers in our office is broken.",
+[
+"One of the 2 printers in our office is broken."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"One of the two printers in our office is broken.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"One of the two printers in our office is broken.",
+[],
+2,
+""
+]
+}
+},
+"62fc4d818d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"632ebf4251": {
+"gpt": {
+"0": [
+"I can't swim, and my brother can't either.",
+[
+"I can't swim, and my brother can't, either."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I can't swim, and my brother can't either.",
+[
+"I can't swim, and my brother can't, either."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I can't swim, and my brother can't either.",
+[
+"I can't swim, and my brother can't, either."
+],
+2,
+""
+]
+}
+},
+"63a2a3c03c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"63b87e360e": {
+"gpt": {
+"0": [
+"The armchair isn't as comfortable as the sofa.",
+[
+"The armchair isn't as comfortable as the sofa is."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The armchair isn't as comfortable as the sofa.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The armchair isn't as comfortable as the sofa.",
+[],
+2,
+""
+]
+}
+},
+"645b81b606": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+"英文自然，但與第12題幾乎重複，建議改成 I'm sorry I forgot your birthday."
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"與第12題相同，建議只留一題"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+"與第 12 題幾乎重複，建議兩題擇一"
+]
+}
+},
+"64af386964": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"64b806e21c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"64e96ee911": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"658a69c7c8": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"661fb5522f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"670264c84a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"672bf931d7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"688576666f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"68bb5ab4ee": {
+"gpt": {
+"0": [
+"I think that the rain will stop before noon.",
+[
+"I think that it will stop raining before noon.",
+"I think that it'll stop raining before noon.",
+"I think that the rain is going to stop before noon.",
+"I think that it will stop before noon.",
+"I think that it'll stop before noon."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I think that the rain will stop before noon.",
+[
+"I think that it will stop raining before noon."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I think that the rain will stop before noon.",
+[
+"I think that it will stop before noon.",
+"I think that it will stop raining before noon.",
+"I think that the rain is going to stop before noon."
+],
+2,
+"提示沒有給主詞，可接受的寫法不只一種，閱卷時需一併給分"
+]
+}
+},
+"69515845f0": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"698c44c3da": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"構圖須讓考生看得見女人背後的生日卡，否則無法從圖中確認答案。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"題幹用 hiding，選項 C 用 holding，動詞不一致。建議 C 改成 She's hiding it behind her back."
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案明確。題目問 hiding，正解卻用 holding，建議改成 She's hiding it behind her back.，讓三個選項句型一致。"
+]
+}
+},
+"699cb62e92": {
+"gpt": {
+"0": [
+0,
+[],
+1,
+"their new neighbor next door 稍顯累贅，改成 What does their new next-door neighbor do? 更自然。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"題目 \"their new neighbor next door\" 有點累贅，\"next door\" 和 \"neighbor\" 重複；可改成 \"What does the new neighbor next door do?\""
+]
+}
+},
+"699ff30ccc": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6a72f1384a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"6ad07a53bd": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6b14acc367": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6c25533d86": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"A 只說片名，略短，可補一句劇情；B 結尾 \"too\" 稍拗，可改成 \"It reminded me of how my parents met.\""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"6cab7d9e69": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6d19f7a76c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"6d464f30ec": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6d69ed4604": {
+"gpt": {
+"0": [
+"The woman who found your wallet is my neighbor.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The woman who found your wallet is my neighbor.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The woman who found your wallet is my neighbor.",
+[],
+2,
+""
+]
+}
+},
+"6da148be5a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6daa66958e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6daf642fb7": {
+"gpt": {
+"0": [
+"The tickets are not expensive.",
+[
+"The tickets aren't expensive."
+],
+2,
+"指示未明確說明是否接受縮寫，若要求完整寫出 not，應註明不可縮寫"
+]
+},
+"haiku": {
+"0": [
+"The tickets are not expensive.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The tickets are not expensive.",
+[
+"The tickets aren't expensive."
+],
+2,
+"指示要求「加上 not」，縮寫 aren't 是否給分宜在評分標準中註明"
+]
+}
+},
+"6df599cb15": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"6e3ae94359": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"6e3bd4e653": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"B 圖寫 at night，但聽力稿說早上六點，建議改成 early in the morning, while it’s still dark。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案明確。\"until it's soft\" 改成 \"until it's smooth\" 較像麵包師傅的說法；材料只有麵粉、水、鹽，沒提酵母，可改為 \"flour, water, yeast, and a little salt\"。"
+]
+}
+},
+"6e3d522cb2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6ef09b4dc0": {
+"gpt": {
+"0": [
+"Please wash your hands before you touch the food.",
+[
+"Please wash before your hands touch the food."
+],
+2,
+"答案不唯一，wash 可作不及物動詞，your hands 可作 touch 的主詞。"
+]
+},
+"haiku": {
+"0": [
+"Please wash your hands before you touch the food.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Please wash your hands before you touch the food.",
+[],
+2,
+""
+]
+}
+},
+"6f179d9089": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6f709bc308": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"問代名詞指涉時，改成 What does \"it\" refer to in the last sentence? 更精確。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"6f9587636c": {
+"gpt": {
+"0": [
+"We waited outside until the store opened at ten.",
+[
+"We waited outside until the store opened its doors at ten."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"We waited outside until the store opened at ten.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"We waited outside until the store opened at ten.",
+[],
+2,
+""
+]
+}
+},
+"706d6853c6": {
+"gpt": {
+"0": [
+"Emma washed and dried the dishes.",
+[
+"Emma washed and then dried the dishes."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Emma washed and dried the dishes.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Emma washed and dried the dishes.",
+[],
+2,
+""
+]
+}
+},
+"707cfd6dbc": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7086023e88": {
+"gpt": {
+"0": [
+"How much rice do we need?",
+[
+"How much rice do we require?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"How much rice do we need?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How much rice do we need?",
+[],
+2,
+""
+]
+}
+},
+"70f8b8c36d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7122b11207": {
+"gpt": {
+"0": [
+"Why don't we meet outside the theater?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Why don't we meet outside the theater?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Why don't we meet outside the theater?",
+[],
+2,
+""
+]
+}
+},
+"71b7b4efc7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"71c43c8c6a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"71e124934b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"720c2a8153": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"72796227cd": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"72c04d7201": {
+"gpt": {
+"0": [
+"My parents are going to move to Tainan next month.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"My parents are going to move to Tainan next month.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"My parents are going to move to Tainan next month.",
+[
+"My parents are going to be moving to Tainan next month."
+],
+2,
+"原句說上個月已搬到台南，改寫後變成下個月才要搬，同一情境下前後矛盾，建議換原句"
+]
+}
+},
+"73050d49b3": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"734da6d114": {
+"gpt": {
+"0": [
+"I heard Lisa call my name twice.",
+[
+"I heard Lisa call out my name twice."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I heard Lisa call my name twice.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I heard Lisa call my name twice.",
+[
+"I heard Lisa call out my name twice."
+],
+2,
+""
+]
+}
+},
+"744c0bc618": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"74a20236e7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"74ab731205": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"C 圖混有電動輔助自行車，建議改成一輛普通自行車，讓運動和上坡費力的線索更明確。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"圖 B 的車架有大電池，是電動自行車，與稿子說的「爬坡很費力、能運動」不合。圖中是租來的車隊，與「她每天騎的這台」也不完全一致，建議改成一般自行車的圖。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖 A 是租車店前的三台車，其中一台是電動車，和自己每天騎車上班、順便運動的內容不太合，建議改成一台一般腳踏車，停在河邊步道"
+]
+}
+},
+"74df7b91a6": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"74fc87d7e3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7517fd7b0d": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"755d7452c1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7578644d13": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"757c8ae086": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7591bec0a6": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"763991fc19": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"763d98eb40": {
+"gpt": {
+"0": [
+"There is a hole in the bottom of my bag.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"There is a hole in the bottom of my bag.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"There is a hole in the bottom of my bag.",
+[],
+2,
+""
+]
+}
+},
+"764e8f274e": {
+"gpt": {
+"0": [
+"Where does Lisa keep her glasses?",
+[
+"Where is it that Lisa keeps her glasses?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Where does Lisa keep her glasses?",
+[
+"Where does Lisa put her glasses?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Where does Lisa keep her glasses?",
+[],
+2,
+""
+]
+}
+},
+"7688800b44": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"76b8e83be5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"76eb5c731a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"蛋糕取貨的時間沒寫，若取貨在 7:30 前會衝突，不過不影響答案"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"76f6a80bf5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"776b201d1b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"77991ccc3d": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7803135754": {
+"gpt": {
+"0": [
+"There are three people waiting for you downstairs.",
+[
+"There three people are waiting for you downstairs."
+],
+2,
+"答案不唯一，There 若作地點副詞，另一排法也成立，但需要上下文。"
+]
+},
+"haiku": {
+"0": [
+"There are three people waiting for you downstairs.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"There are three people waiting for you downstairs.",
+[],
+2,
+""
+]
+}
+},
+"785ce5f4ad": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"78c336c0c8": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"78d9cf8aa1": {
+"gpt": {
+"0": [
+"Kevin is tall enough to reach the top shelf.",
+[
+"Kevin is tall enough to be able to reach the top shelf."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Kevin is tall enough to reach the top shelf.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Kevin is tall enough to reach the top shelf.",
+[],
+2,
+""
+]
+}
+},
+"791e4aafeb": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7940aa20aa": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7a59bddaff": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7a6fd33a43": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7a733ae542": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7a89f2fbe1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7a9a2058d1": {
+"gpt": {
+"0": [
+"We reached the station before the train left.",
+[
+"We reached the station before the train had left.",
+"We reached the station before the train departed."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"We reached the station before the train left.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"We reached the station before the train left.",
+[],
+2,
+""
+]
+}
+},
+"7b838a0f43": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7b869a0b25": {
+"gpt": {
+"0": [
+"I spent 30 minutes cleaning the kitchen.",
+[
+"I spent 30 minutes cleaning up the kitchen.",
+"I spent 30 minutes on cleaning the kitchen."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I spent 30 minutes cleaning the kitchen.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I spent 30 minutes cleaning the kitchen.",
+[
+"I spent 30 minutes cleaning up the kitchen."
+],
+2,
+""
+]
+}
+},
+"7baf03d14a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7c05f07154": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7c2fe77911": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+1,
+"第二個回答介紹劇情太突兀，A man got on... 聽起來像在講真人真事。可改為 It's about a man who gets on the wrong bus and meets his future wife."
+]
+}
+},
+"7c51c39e45": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7c5dce1108": {
+"gpt": {
+"0": [
+"This is the best restaurant in town.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This is the best restaurant in town.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This is the best restaurant in town.",
+[],
+2,
+""
+]
+}
+},
+"7c6a6ef7bf": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"對話有點繞：媽媽給女生的是手套，給男生的是毛衣，要聽到最後才能確定。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7c849f362b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"只有圖 B 有雪景和圍巾，考生光聽最後兩句就能選對，建議統一三張圖的背景和配件。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"音檔沒說 cow，只能從 milk、grass、big bucket 推論。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案不受影響，但「She wears it」的 She 緊接在 My daughter 後面，可能被聽成女兒，可改為「Daisy wears it when it snows.」；圖 C 是遠景，牛和圍巾要畫得夠大才看得清楚"
+]
+}
+},
+"7ccf07bbbc": {
+"gpt": {
+"0": [
+"How often does Mr. Lin wash his car?",
+[
+"How often does Mr. Lin wash his own car?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"How often does Mr. Lin wash his car?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How often does Mr. Lin wash his car?",
+[],
+2,
+""
+]
+}
+},
+"7d0760552b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7d20c76d3d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7d586de026": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7efef3f241": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7f50e0cbc4": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+1,
+"「three missing socks」語意不清，像是襪子本身失蹤。改為：I found three of my missing socks under the couch this morning."
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7f6ae36d29": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"7f77ab4b82": {
+"gpt": {
+"0": [
+"Don't put that bowl in the microwave.",
+[
+"Don't put that bowl into the microwave.",
+"Don't put that bowl inside the microwave.",
+"Don't put that bowl in the microwave oven."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Don't put that bowl in the microwave.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Don't put that bowl in the microwave.",
+[],
+2,
+""
+]
+}
+},
+"7fc032399a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"7ff981b36f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖 A 畫的是自助洗衣店，建議改成宿舍的公共洗衣房，並畫出烘衣機。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"音檔只說 the room，沒說 laundry room，要從 machines 和 clothes 推論；圖是商業自助洗衣店，宿舍不會叫 laundromat；音檔提到 dryers，圖中卻只有洗衣機。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"稿子是宿舍洗衣間，圖卻寫成美國的自助洗衣店，而且只有洗衣機、沒有稿子提到的烘衣機；建議改成「宿舍洗衣間，有洗衣機和烘衣機」"
+]
+}
+},
+"807a9b03cf": {
+"gpt": {
+"0": [
+"I went to the post office to mail a package.",
+[
+"I went to the post office in order to mail a package.",
+"I went to the post office so as to mail a package."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I went to the post office to mail a package.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I went to the post office to mail a package.",
+[
+"I went to the post office in order to mail a package."
+],
+2,
+""
+]
+}
+},
+"80869c0e4a": {
+"gpt": {
+"0": [
+"The shoes that I ordered online are too small.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The shoes that I ordered online are too small.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The shoes that I ordered online are too small.",
+[],
+2,
+""
+]
+}
+},
+"809728e041": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"80a4800e40": {
+"gpt": {
+"0": [
+"My boss let me leave work early.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"My boss let me leave work early.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"My boss let me leave work early.",
+[],
+2,
+""
+]
+}
+},
+"80a8fb072a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"80b94a853c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"81009fd7bc": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8118c811fb": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8142d7e5b0": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8162edcb8d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8164b718cf": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8207e861ec": {
+"gpt": {
+"0": [
+"How long did the meeting last?",
+[
+"How long did the meeting last for?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"How long did the meeting last?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How long did the meeting last?",
+[],
+2,
+""
+]
+}
+},
+"8208ac807e": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8235413048": {
+"gpt": {
+"0": [
+"I was too tired to drive home.",
+[
+"I was too tired to drive myself home."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I was too tired to drive home.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I was too tired to drive home.",
+[],
+2,
+""
+]
+}
+},
+"82582bce88": {
+"gpt": {
+"0": [
+"Please turn down the music.",
+[
+"Please turn the music down.",
+"Please lower the volume of the music.",
+"Please turn down the volume of the music."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Please turn down the music.",
+[
+"Please turn the music down."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Please turn down the music.",
+[
+"Please turn the music down."
+],
+2,
+""
+]
+}
+},
+"82aa812642": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"82e99e162f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"82ef928bef": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8368e36f11": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8388b438a0": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"843c68360d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8462e4d18f": {
+"gpt": {
+"0": [
+"How often are these towels changed?",
+[
+"How often do these towels get changed?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"How often are these towels changed?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How often are these towels changed?",
+[],
+2,
+""
+]
+}
+},
+"8474a51239": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"84bcc2a1ae": {
+"gpt": {
+"0": [
+"Amy was one of the three nurses who helped me.",
+[
+"Amy was one of the 3 nurses who helped me."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Amy was one of the three nurses who helped me.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Amy was one of the three nurses who helped me.",
+[],
+2,
+""
+]
+}
+},
+"85d324c211": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"「Anything that fits in your pocket can go in with you」寫得太寬，護照、手機也放得進口袋，但 A 是背包、C 是行李箱，正確答案不受影響。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"85d440b3dc": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8618af87e4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"「on her knees」聽得懂但稍怪，也容易聯想到「跪著」；建議選項改為「The map is on her lap.」"
+]
+}
+},
+"86ddfed3c6": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"86e196d1bf": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"B：「the rice that was left from lunch」可改為「the leftover rice from lunch」"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"86e28a8dc9": {
+"gpt": {
+"0": [
+"The pool has been closed since last Friday.",
+[
+"The pool has since last Friday been closed.",
+"The pool since last Friday has been closed."
+],
+2,
+"時間副詞片語可以移位，另解較偏書面語，答案不唯一"
+]
+},
+"haiku": {
+"0": [
+"The pool has been closed since last Friday.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The pool has been closed since last Friday.",
+[
+"The pool has since last Friday been closed."
+],
+2,
+"另一排法文法正確，但語氣正式、生硬，閱卷時應考慮是否給分"
+]
+}
+},
+"870061afd6": {
+"gpt": {
+"0": [
+"I was too tired to cook dinner.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I was too tired to cook dinner.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I was too tired to cook dinner.",
+[],
+2,
+""
+]
+}
+},
+"87480b47ee": {
+"gpt": {
+"0": [
+"I hope to hear from you soon.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I hope to hear from you soon.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I hope to hear from you soon.",
+[],
+2,
+""
+]
+}
+},
+"8759c34cd4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8763882b78": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"選項 C 的 \"steak\" 與稿子的 \"a big piece of beef with the bone\" 不完全一致，可改為 \"a big raw piece of beef with a bone in it\"。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"英文自然。干擾圖（起司、鬆餅早餐）太弱，不聽也猜得到老虎吃肉。建議換成雞肉、魚等其他肉類。"
+]
+}
+},
+"878daf57b2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"地圖須將銀行和麵包店上下對齊，才能明確判斷 right across from。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8793ddbc67": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"88a7b3712f": {
+"gpt": {
+"0": [
+"This store sells both new and used books.",
+[
+"This store sells both new and secondhand books.",
+"This store sells both new and second-hand books."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This store sells both new and used books.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This store sells both new and used books.",
+[],
+2,
+""
+]
+}
+},
+"88ba8b53f1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"88ec08636f": {
+"gpt": {
+"0": [
+"Why don't we share a large pizza?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Why don't we share a large pizza?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Why don't we share a large pizza?",
+[],
+2,
+""
+]
+}
+},
+"88f2f92541": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"893de605fb": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8966b99b0d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"89977cfbb4": {
+"gpt": {
+"0": [
+"To catch the last train, Tom took a taxi.",
+[
+"To make the last train, Tom took a taxi.",
+"To be able to catch the last train, Tom took a taxi."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"To catch the last train, Tom took a taxi.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"To catch the last train, Tom took a taxi.",
+[],
+2,
+""
+]
+}
+},
+"8a227e6a86": {
+"gpt": {
+"0": [
+"Lisa can type as fast as Kevin.",
+[
+"Lisa can type just as fast as Kevin.",
+"Lisa can type exactly as fast as Kevin."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Lisa can type as fast as Kevin.",
+[
+"Lisa can type just as fast as Kevin."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Lisa can type as fast as Kevin.",
+[
+"Lisa can type just as fast as Kevin."
+],
+2,
+""
+]
+}
+},
+"8a47f605b3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"this weekend 沒說具體哪一天，all day 指的是哪一天不夠明確，建議改成 It's going to rain all weekend."
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8ad3304360": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8b05310cf4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8b90a073e8": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖稿中的 YOU 未交代性別，需確認畫中人物是成年男性。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖的說明只寫 YOU，沒交代性別和年齡，題目卻問 the man；請確認圖上明顯是成年男子"
+]
+}
+},
+"8be7ac17b1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8ce75bb483": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8db69d910b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8e06a412ae": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8e61f10489": {
+"gpt": {
+"0": [
+"I was so tired that I couldn't cook dinner.",
+[
+"I was so tired that I couldn't make dinner.",
+"I was so tired that I couldn't prepare dinner."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I was so tired that I couldn't cook dinner.",
+[
+"I was so tired that I could not cook dinner."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I was so tired that I couldn't cook dinner.",
+[],
+2,
+""
+]
+}
+},
+"8eac56a082": {
+"gpt": {
+"0": [
+"I work on Saturdays, and my wife does too.",
+[
+"I work on Saturdays, and my wife does, too.",
+"I work on Saturdays, and my wife does as well.",
+"I work on Saturdays, and my wife does also."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I work on Saturdays, and my wife does too.",
+[
+"I work on Saturdays, and my wife does as well.",
+"I work on Saturdays, and my wife does, too."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I work on Saturdays, and my wife does too.",
+[
+"I work on Saturdays, and my wife does, too.",
+"I work on Saturdays, and my wife does as well."
+],
+2,
+""
+]
+}
+},
+"8ec2cd387f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8ef06161ce": {
+"gpt": {
+"0": [
+"Please don't leave until I'm back at six.",
+[
+"Please don't leave until I am back at six.",
+"Please don't leave until I get back at six.",
+"Please don't leave until I come back at six."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Please don't leave until I'm back at six.",
+[
+"Please don't leave until I am back at six."
+],
+2,
+"原句的 I'll be back 放進 until 子句要改成 I'm back（時間子句不用未來式）"
+]
+},
+"sonnet": {
+"0": [
+"Please don't leave until I'm back at six.",
+[
+"Please don't leave until I am back at six.",
+"Please don't leave until I get back at six.",
+"Please don't leave until I come back at six."
+],
+2,
+""
+]
+}
+},
+"8fc76763d9": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"未點明菜名，可補 \"a big pot of beef and tomato noodle soup\"（非錯誤）"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"8fcbde33dc": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"8ff525b9b8": {
+"gpt": {
+"0": [
+"Nina has owned this apartment since 2020.",
+[
+"Nina's owned this apartment since 2020.",
+"Nina has been the owner of this apartment since 2020."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Nina has owned this apartment since 2020.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Nina has owned this apartment since 2020.",
+[
+"Nina's owned this apartment since 2020."
+],
+2,
+""
+]
+}
+},
+"90105f9a30": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9034a0108c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"90655e15e3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"90b94e8137": {
+"gpt": {
+"0": [
+"Look! A duck is crossing the road.",
+[
+"Look! A duck's crossing the road."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Look! A duck is crossing the road.",
+[
+"Look! A duck's crossing the road."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Look! A duck is crossing the road.",
+[
+"Look! A duck's crossing the road."
+],
+2,
+""
+]
+}
+},
+"9109bb9671": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"附圖未提供，只能依文字描述判斷。NEIGHBOUR 是英式拼法，美國人會寫 NEIGHBOR"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"915f19bf60": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"B：We want to ride 可改成 We're going to ride，和前句的 going to 一致（非必改）"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"919fe4f708": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"91daf20f85": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"題目的 their 指代不清。稿子裡 next door 的是說話者一家，新住戶的鄰居並沒有提到。若指說話者的新鄰居，答案是 cook；若指新住戶的鄰居，稿中沒有答案。建議改成 What does your new next-door neighbor do?"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"923336a870": {
+"gpt": {
+"0": [
+"Do you know where the nearest bus stop is?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Do you know where the nearest bus stop is?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Do you know where the nearest bus stop is?",
+[],
+2,
+""
+]
+}
+},
+"92630c113a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"92ae7c82df": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"935a9f966a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"935f778bc2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"938badd47b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"93eb702429": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"94c3dfc1b9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"94d87b7906": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"956682f67b": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"958d93fb20": {
+"gpt": {
+"0": [
+"My hands were full, so Ben opened the door for me.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"My hands were full, so Ben opened the door for me.",
+[],
+2,
+"指示裡的「班」應是 Ben 的打字錯誤"
+]
+},
+"sonnet": {
+"0": [
+"My hands were full, so Ben opened the door for me.",
+[],
+2,
+""
+]
+}
+},
+"95b139e7d2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"96b7c4024b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"96d272220b": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"97096e416e": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9729a6c81c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9804c96814": {
+"gpt": {
+"0": [
+"The box is too heavy for me to lift.",
+[],
+2,
+"原句沒有 for me，指示中的「保留」應改成「使用」。"
+]
+},
+"haiku": {
+"0": [
+"The box is too heavy for me to lift.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The box is too heavy for me to lift.",
+[],
+2,
+""
+]
+}
+},
+"980db24980": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"982a558854": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"98376185f7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9849b6b4f7": {
+"gpt": {
+"0": [
+"How nice to see you!",
+[
+"How very nice to see you!"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"How nice to see you!",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How nice to see you!",
+[],
+2,
+""
+]
+}
+},
+"984e6e3e2f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"98853ae68e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"988e480c57": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9979ae1d81": {
+"gpt": {
+"0": [
+"I used to be afraid of dogs.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I used to be afraid of dogs.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I used to be afraid of dogs.",
+[],
+2,
+""
+]
+}
+},
+"9a0553da72": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9ab3b7c454": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9acd4255ec": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9af80c4533": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9b1d0363ca": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9b29bebdd5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案明確；後句的 one／the other 指「兩份中的一份」，前句只提到 this letter，稍微跳了一下但口語可接受。若要更順，可改成 to make a copy of this letter，選項隨之調整"
+]
+}
+},
+"9b5e70010c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9c1a1b4e2a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9c45c2a340": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9ca4e54f7f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9caee06386": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9d1057b133": {
+"gpt": {
+"0": [
+"I don't know where Kevin parked the car.",
+[
+"I don't know where it was that Kevin parked the car."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I don't know where Kevin parked the car.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I don't know where Kevin parked the car.",
+[],
+2,
+""
+]
+}
+},
+"9d53dda305": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"題目問 evening class，但稿子沒說課程在晚上；painting 只寫 on Wednesdays，要改成 on Wednesday evenings 或 on Wednesday nights，才對得上「只有晚上有空」。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9d54ccf5f1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9d7970f0b2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9dd5872350": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9de86d2878": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9ded085e59": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"9e45ae258e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"選項 C 的飯店圖和第 4 題的選項 A 完全相同，重複使用，建議換掉。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"「walk down to the sea」聽得懂，但美國人口語更常說「walk down to the beach」，建議改用 beach"
+]
+}
+},
+"9ed7ca98f8": {
+"gpt": {
+"0": [
+"Do you know when the last train leaves?",
+[
+"Do you know what time the last train leaves?",
+"Do you know when the last train departs?",
+"Do you know what time the last train departs?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Do you know when the last train leaves?",
+[
+"Do you know what time the last train leaves?",
+"Do you know when the last train departs?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Do you know when the last train leaves?",
+[],
+2,
+""
+]
+}
+},
+"9ef5211e2f": {
+"gpt": {
+"0": [
+"Neither the fan nor the air conditioner works.",
+[
+"Neither the fan nor the AC works."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Neither the fan nor the air conditioner works.",
+[
+"Neither the fan nor air conditioner works."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Neither the fan nor the air conditioner works.",
+[],
+2,
+""
+]
+}
+},
+"9f0815e46c": {
+"gpt": {
+"0": [
+"It takes me twenty minutes to walk to work.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"It takes me twenty minutes to walk to work.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"It takes me twenty minutes to walk to work.",
+[],
+2,
+""
+]
+}
+},
+"9f0cae9edf": {
+"gpt": {
+"0": [
+"Please make sure the stove is off.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Please make sure the stove is off.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Please make sure the stove is off.",
+[],
+2,
+""
+]
+}
+},
+"9f740b0a92": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"9f8af17a5d": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a0d1afdfbd": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a0f27b2587": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a19e15b36f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a248831cd4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a26401d275": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a345b70753": {
+"gpt": {
+"0": [
+"Two brothers run this cafe.",
+[
+"Two brothers operate this cafe."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Two brothers run this cafe.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Two brothers run this cafe.",
+[],
+2,
+""
+]
+}
+},
+"a3a27c2495": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a3d95e102e": {
+"gpt": {
+"0": [
+"I'll call you after I get off the train.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I'll call you after I get off the train.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I'll call you after I get off the train.",
+[],
+2,
+""
+]
+}
+},
+"a3f149553d": {
+"gpt": {
+"0": [
+"How long has Emma lived in Tainan?",
+[
+"How long has Emma lived in Tainan now?",
+"How long has Emma lived in Tainan so far?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"How long has Emma lived in Tainan?",
+[
+"How long has Emma lived in Tainan now?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How long has Emma lived in Tainan?",
+[
+"How long has Emma lived in Tainan now?"
+],
+2,
+""
+]
+}
+},
+"a40631fb35": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a528cf1702": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a574786123": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a5a2b97dcf": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a5cad41467": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a624a957f5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a882fba670": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a89b59d38f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a8a3bb0159": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a8bd10a61e": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a99444daad": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"a995107d22": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"a9c997e0ea": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"aa1b1520b9": {
+"gpt": {
+"0": [
+"The hotel gave us a room with a view.",
+[
+"The hotel gave us a view with a room."
+],
+2,
+"另一種排法文法正確，但語意不太自然，答案不唯一。"
+]
+},
+"haiku": {
+"0": [
+"The hotel gave us a room with a view.",
+[
+"The hotel gave a room with a view to us."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The hotel gave us a room with a view.",
+[],
+2,
+""
+]
+}
+},
+"ab302ffe5c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+1,
+"「practice the guitar」略怪，說 practice guitar 或 practice playing the guitar 較自然。改為：I practice guitar for 20 minutes every night after dinner."
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ab30d0c1cf": {
+"gpt": {
+"0": [
+"My phone doesn't work here.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"My phone doesn't work here.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"My phone doesn't work here.",
+[],
+2,
+""
+]
+}
+},
+"abe3190a12": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ac13f39cf8": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ac5b10afed": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"行程表中的底線應改為空格，例如 9:00 a.m. 和 Visit the market."
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"排版錯誤：活動欄有底線（Visit the_market、Visit a_temple、Lunch by the_river、Return to Tainan_Station），應改成空格。"
+],
+"1": [
+0,
+[],
+2,
+"文中沒寫「搭車去船邊」，要從 \"get to the boat before 2:30\" 推論，屬於需要推論的題目。"
+],
+"2": [
+0,
+[],
+2,
+"無（需由 2:30 加上 \"takes one hour\" 推算）"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"時間表出現底線（9:00_a.m.、the_market、Tainan_Station 等），應改成空格。時間和活動建議排成兩欄表格"
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ac9aec201a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"accf144d85": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"acd7276ae5": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ae34d2bb8c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ae66880997": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ae93ffb221": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"af18768dff": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"af2350d402": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+"無。B（Before）文法可以，但「還沒給找零他就還錢」不合邏輯，所以不通。"
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"af3a2039ea": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"afb2fcc4ea": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"aff50557b7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"選項C的句子較鬆散（\"two short curved lines... because it is ringing\"），但不影響作答"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"無（可選的小修：listening to songs in bed 改成 listening to music in bed 更道地）"
+]
+}
+},
+"b02d125b7e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b067b3a19c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b0864ef55c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"b14cc2fd09": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"b1d3339fec": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b2b770008a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b3033baad0": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"選項 A 的 apple pie 是另外加 $2 的，不算 chicken sandwich 內含的選擇，但寫法容易讓人誤會，可以把 A 改掉"
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b35a29abd7": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"b36cbd1146": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"b39c344802": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b3f00f34cf": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"b419f86504": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b452bf4849": {
+"gpt": {
+"0": [
+0,
+[
+1
+],
+2,
+"圖 B 的低空紅日和長影也可能是清晨，靜態圖看不出烏鴉正在回家。建議把圖 B 改成太陽高掛的正午。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[
+1
+],
+2,
+"圖 A 的低垂紅太陽和長影子也很像清晨，「烏鴉回家」從靜態圖很難看出來，考生可能分不出 A 和 B；建議把 A 改成太陽高掛的中午"
+]
+}
+},
+"b462832cdf": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"無。稿子沒有說出節日名稱，但吃月餅、賞月就是中秋節。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"可作答。圖 C 沒有家人，卻問家人怎麼慶祝，可考慮畫一家人在月下烤肉、切月餅。多數美國人不熟中秋節和月餅，但憑滿月和烤肉仍選得出來"
+]
+}
+},
+"b5067681f5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"圖說沒寫 SATO 的性別，只能從「next to her」推出是女生。建議圖說明確寫 SATO 是女性，否則答案 C 沒有明確依據。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b518b86115": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b5286ec64d": {
+"gpt": {
+"0": [
+"I took a taxi because I missed the last bus.",
+[
+"I took a taxi because I had missed the last bus.",
+"I took a taxi because I'd missed the last bus."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I took a taxi because I missed the last bus.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I took a taxi because I missed the last bus.",
+[
+"I took a taxi because I had missed the last bus.",
+"I took a taxi because I'd missed the last bus."
+],
+2,
+""
+]
+}
+},
+"b6c2a9b2c1": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"b6fdd45b17": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"稿子 \"get off through the back door\" 聽得懂，但美國公車多說 \"exit through the rear door\"。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b6feebbce3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"D 的 The paper flower 與原文複數不一致，建議改成 The paper flowers."
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b72703aefc": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b75b6f2c25": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b80192e14c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b8137962fe": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b8190a2e83": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b82a8c8832": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b989a4bc03": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"b9f3608cf6": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"bb49eb807e": {
+"gpt": {
+"0": [
+"Ben left the house without locking the door.",
+[
+"Ben left the house without having locked the door.",
+"Ben left the house without locking the door behind him."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Ben left the house without locking the door.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Ben left the house without locking the door.",
+[
+"Ben left the house without having locked the door."
+],
+2,
+""
+]
+}
+},
+"bb61d0357b": {
+"gpt": {
+"0": [
+"My husband enjoys reading to our daughter.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"My husband enjoys reading to our daughter.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"My husband enjoys reading to our daughter.",
+[],
+2,
+""
+]
+}
+},
+"bb6de5e72c": {
+"gpt": {
+"0": [
+"These shoes cost me 40 dollars.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"These shoes cost me 40 dollars.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"These shoes cost me 40 dollars.",
+[],
+2,
+""
+]
+}
+},
+"bc0004ad8e": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"bc86d00627": {
+"gpt": {
+"0": [
+"This is the best pizza I've ever had.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This is the best pizza I've ever had.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This is the best pizza I've ever had.",
+[],
+2,
+""
+]
+}
+},
+"bc9e188bdc": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"bcab48908d": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"A 回答了問題但細節少，可補 \"We went to a restaurant.\" 之類；B \"spent my last birthday\" 可改 \"spent my birthday\"，last 已隱含。"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"bd12b27295": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"bd2af2759a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"bddf825695": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"be01ffbc5d": {
+"gpt": {
+"0": [
+"Everyone has to wear a mask here.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Everyone has to wear a mask here.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Everyone has to wear a mask here.",
+[],
+2,
+""
+]
+}
+},
+"be254acf88": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"be71c45506": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"兩人生日同一天，用單數 birthday 可以接受，但用複數 birthdays 更常見。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"be85ef1515": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"be95f1490c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"beacbd30ae": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"bee72838a0": {
+"gpt": {
+"0": [
+"The baby woke up as soon as the phone rang.",
+[
+"The baby woke up as soon as the phone started ringing.",
+"The baby woke up as soon as the phone began to ring."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The baby woke up as soon as the phone rang.",
+[
+"The baby woke up as soon as the phone started ringing."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The baby woke up as soon as the phone rang.",
+[],
+2,
+""
+]
+}
+},
+"bf88edfa3e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"稿子 \"I add one more thing\" 要聽者從 \"sweet\" 推出是糖，不夠直接，可改成 \"I add some sugar.\"；\"until I can't see it anymore\" 美國人會說 \"until it dissolves.\""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"可作答。mix it in 聽得懂，但飲料加糖更常說 stir，可改成 I stir it with a spoon until I can't see it anymore."
+]
+}
+},
+"bf8cc66564": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"bf93c4622a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"bfc4b6c853": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"c053a87794": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c081ab5294": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"\"from start to finish\" 指整個班次，題目沒有明說，稍微模糊"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c0c9ed0037": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"選項 A 的 \"lifts\" 是英式說法，美式應為 \"elevators\"。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"英文沒問題。圖 C 有單人大床、菸蒂和床的圖示，對初級考生不適合，建議換成一般客房。圖 A 的「講話很快」線條與題目無關，可刪。"
+]
+}
+},
+"c17c174dcd": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c1a70fff25": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c27d0db42b": {
+"gpt": {
+"0": [
+"You didn't order coffee, did you?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"You didn't order coffee, did you?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"You didn't order coffee, did you?",
+[],
+2,
+""
+]
+}
+},
+"c289c67276": {
+"gpt": {
+"0": [
+"The woman who found my dog called me.",
+[],
+2,
+"「保留原來的其他用字」與改寫要求有衝突，必須刪掉 and，並依提示把 A 改成 The。"
+]
+},
+"haiku": {
+"0": [
+"The woman who found my dog called me.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The woman who found my dog called me.",
+[],
+2,
+""
+]
+}
+},
+"c3044ed8dc": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c3065dd009": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"圖說寫 YOU，未交代畫面中是否有男性，應改成 A man is walking down the stairs. 另外，B 沒有回答方向，建議將問題改成 What is the man doing?"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"圖說寫的是 YOU，沒有寫性別，題幹卻問 the man。建議圖說改成 a man，或題幹改成 the person。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"圖的描述只寫 YOU，沒說是男性，若畫面看不出性別，the man 和 He 會讓考生困惑，應把人物畫成明顯的男性，或改用中性說法。另外 A（坐在樓梯上）沒有回答 Which way，建議題目改成 What is the man doing?"
+]
+}
+},
+"c306be58ae": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"c3b893fd62": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c3e50efd35": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c46c332cf2": {
+"gpt": {
+"0": [
+"How much does it cost to fix this screen?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"How much does it cost to fix this screen?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How much does it cost to fix this screen?",
+[],
+2,
+""
+]
+}
+},
+"c61ba17091": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"選項 A 開頭「A a big box」有重複字，像排版錯誤；選項用 cinema，美國人通常說 movie theater。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c64254c6ce": {
+"gpt": {
+"0": [
+"When did Ben sell his scooter?",
+[
+"When was it that Ben sold his scooter?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"When did Ben sell his scooter?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"When did Ben sell his scooter?",
+[],
+2,
+""
+]
+}
+},
+"c6b7f91b7d": {
+"gpt": {
+"0": [
+"We decided to sell our old car.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"We decided to sell our old car.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"We decided to sell our old car.",
+[],
+2,
+""
+]
+}
+},
+"c7a5aab49d": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"c8088a6311": {
+"gpt": {
+"0": [
+"Amy ran faster than Ben did.",
+[
+"Amy ran the same distance faster than Ben did.",
+"Amy ran the 5 kilometers faster than Ben did."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Amy ran faster than Ben did.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Amy ran faster than Ben did.",
+[
+"Amy ran 5 kilometers faster than Ben did."
+],
+2,
+""
+]
+}
+},
+"c858d99894": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"無（waitress 略偏舊，現代多說 server，但選項裡沒有更好的）"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"c908d4cdc0": {
+"gpt": {
+"0": [
+"How many tickets did Judy buy?",
+[
+"How many tickets were bought by Judy?",
+"How many tickets did Judy purchase?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"How many tickets did Judy buy?",
+[
+"How many tickets did Judy purchase?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How many tickets did Judy buy?",
+[],
+2,
+""
+]
+}
+},
+"c99c342486": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"對話沒說其他人是她的朋友，也只確定訂位時間。問題改成 What time is the woman's reservation? 更精確。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"對話沒說同行的是朋友，題目的 the woman and her friends 可改成 the woman's group，或直接問 What time is the woman's table for?"
+]
+}
+},
+"ca0257ac59": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+"在登機門確認座位時，boarding pass 比 ticket 更精確"
+],
+"2": [
+0,
+[],
+2,
+"後文直接出現兩次 wing，容易讓考生直接找到答案"
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ca7388449e": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ca80702d46": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ca860ef5a1": {
+"gpt": {
+"0": [
+"I never give my phone number to strangers.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I never give my phone number to strangers.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I never give my phone number to strangers.",
+[],
+2,
+""
+]
+}
+},
+"ca8a082156": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+"短答自然，但沒有明確表達比較偏好，建議改成 I prefer being alone."
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"caa9336000": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cabc5103ab": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cae2af6424": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cbfcf6675b": {
+"gpt": {
+"0": [
+"I brought my lunch to work yesterday.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I brought my lunch to work yesterday.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I brought my lunch to work yesterday.",
+[],
+2,
+""
+]
+}
+},
+"cc050faab2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cc44223d26": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"稿子沒有說出運動名稱，只能從 long board 和 waves 推斷；選項 A 也沒有畫出衝浪板，答案主要靠排除其他選項得出。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"\"Where does she practice it?\" 聽起來像在問練習訓練的場地，有點生硬，建議改成 \"Where does she do this sport?\"。圖 B 沒有衝浪板或人，但仍可判斷答案。"
+]
+}
+},
+"cc48597b09": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cc7beae917": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cdb6abd66d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cdf32f2384": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cf201b8753": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cf4811c2b9": {
+"gpt": {
+"0": [
+"One of the guests left her phone in the bathroom.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"One of the guests left her phone in the bathroom.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"One of the guests left her phone in the bathroom.",
+[],
+2,
+""
+]
+}
+},
+"cf99aec1b1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cfc205ad98": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"cffa3fb51a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d016ea8293": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d0327a2a5b": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"d047b1110a": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"daily 和 seven days a week 語意重複，但可用來強調每天都檢查。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"無（seven days a week 與 daily 語意略重複，但不算錯）"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d074fb6809": {
+"gpt": {
+"0": [
+"We have known Mr. Lin for ten years.",
+[
+"We've known Mr. Lin for ten years.",
+"We have been acquainted with Mr. Lin for ten years."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"We have known Mr. Lin for ten years.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"We have known Mr. Lin for ten years.",
+[
+"We've known Mr. Lin for ten years."
+],
+2,
+""
+]
+}
+},
+"d148c5bd8b": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"d1509e116c": {
+"gpt": {
+"0": [
+"Sleeping with the lights on is hard.",
+[
+"Sleeping while the lights are on is hard.",
+"Sleeping with the lights turned on is hard."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Sleeping with the lights on is hard.",
+[
+"Sleeping with the light on is hard."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Sleeping with the lights on is hard.",
+[],
+2,
+""
+]
+}
+},
+"d18a961d9d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d1b5f099ec": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d1b7718eb5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d3172ee66d": {
+"gpt": {
+"0": [
+"Could you give me your email address?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Could you give me your email address?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Could you give me your email address?",
+[],
+2,
+""
+]
+}
+},
+"d3237a87f7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"後句的 afraid、nervous 和選項 A、B 重複，考生可直接刪去；可把選項改成 angry、sleepy"
+]
+}
+},
+"d37a8444ed": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d388e405b9": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"d3edb3247c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"d3fea6a814": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"d42d23fa9c": {
+"gpt": {
+"0": [
+"My wife usually takes the first train to work.",
+[
+"My wife usually first takes the train to work."
+],
+2,
+"first 也可以當副詞表示動作順序，另解意思不同，答案不唯一"
+]
+},
+"haiku": {
+"0": [
+"My wife usually takes the first train to work.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"My wife usually takes the first train to work.",
+[],
+2,
+""
+]
+}
+},
+"d5133b23f2": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d5401cc009": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d57d4fd472": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d5b45ff6ee": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d650d2d3c9": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"d6c4f36788": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d6ce855ab3": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"d70fce642c": {
+"gpt": {
+"0": [
+"I think that the milk is still good.",
+[
+"I think that the milk's still good."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I think that the milk is still good.",
+[
+"I think that the milk's still good.",
+"I think that milk is still good."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I think that the milk is still good.",
+[],
+2,
+""
+]
+}
+},
+"d79c548c01": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d79cdd58c8": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"d7f6d95667": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d80c21a6b3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"无"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d83b35a528": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+1,
+"Goes away from the station 意思正確，但描述火車離站較自然的說法是 Pulls out of the station."
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+1,
+"把答案代回去「My train goes away from the station at nine」聽起來有點怪。建議 B 改成 Leaves the station and starts its trip.，但題幹考的是 leaves，選項要改用 Starts its trip from the station. 避免重複用字"
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"d8d71d3252": {
+"gpt": {
+"0": [
+"This is the bus that goes to the airport.",
+[
+"This is the bus that is going to the airport.",
+"This is the bus that's going to the airport."
+],
+2,
+"指示未限定時態，一般現在式和現在進行式都符合。"
+]
+},
+"haiku": {
+"0": [
+"This is the bus that goes to the airport.",
+[
+"This is the bus that will go to the airport."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This is the bus that goes to the airport.",
+[
+"This is the bus that is going to the airport.",
+"This is the bus that's going to the airport.",
+"This is the bus that will go to the airport."
+],
+2,
+"指示只說「用 go」，沒有限定時態，所以不只一種答案；若只收 goes，建議註明「用現在簡單式」"
+]
+}
+},
+"d8ecf06e18": {
+"gpt": {
+"0": [
+"He washes his hands before he cooks.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"He washes his hands before he cooks.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"He washes his hands before he cooks.",
+[],
+2,
+"指示「把說話的人從我換成他」不精確，改寫並沒有換說話者，建議改為「把主詞 I 換成 He，其他相關的字一起改」"
+]
+}
+},
+"d8fb0b40a0": {
+"gpt": {
+"0": [
+"At 92, my grandmother is the oldest in my family.",
+[
+"At 92, my grandmother is the oldest person in my family.",
+"At 92, my grandmother is the oldest one in my family.",
+"At 92, my grandmother is the eldest in my family."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"At 92, my grandmother is the oldest in my family.",
+[
+"At 92, my grandmother is the oldest person in my family."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"At 92, my grandmother is the oldest person in my family.",
+[
+"At 92, my grandmother is the oldest in my family."
+],
+2,
+""
+]
+}
+},
+"d94aaf3904": {
+"gpt": {
+"0": [
+"There is a pool at the hotel.",
+[
+"There's a pool at the hotel.",
+"There is a swimming pool at the hotel.",
+"There's a swimming pool at the hotel."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"There is a pool at the hotel.",
+[
+"There's a pool at the hotel.",
+"There is a swimming pool at the hotel.",
+"There's a swimming pool at the hotel."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"There is a pool at the hotel.",
+[
+"There's a pool at the hotel.",
+"There is a swimming pool at the hotel.",
+"There's a swimming pool at the hotel."
+],
+2,
+""
+]
+}
+},
+"d96a43f434": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"da9a6d958b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"dabd5d5b94": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"daf9e44769": {
+"gpt": {
+"0": [
+"Both Amy and her husband work at the hospital.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Both Amy and her husband work at the hospital.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Both Amy and her husband work at the hospital.",
+[],
+2,
+""
+]
+}
+},
+"db377de4c5": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"db3dce0bd7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"dba5287d58": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"dbeb7abc9d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案沒問題；問句的 should 容易讓人聯想到期限（Sunday），建議改為 \"When will the package arrive if the man chooses the faster service?\""
+]
+}
+},
+"dbf86d0721": {
+"gpt": {
+"0": [
+"Dad is reading the newspaper now.",
+[
+"Dad's reading the newspaper now.",
+"Dad is reading the paper now.",
+"Dad's reading the paper now."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Dad is reading the newspaper now.",
+[
+"Dad is reading the paper now",
+"Dad's reading the newspaper now"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Dad is reading the newspaper now.",
+[
+"Dad's reading the newspaper now."
+],
+2,
+""
+]
+}
+},
+"dc4b6bdfbc": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"dc9b7f637f": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+1,
+"A 照搬問句、像課本句，美國人會說 \"Yes, I do. I love it.\"；B 自然，\"sleep in\" 和 \"make a big breakfast\" 都很道地。"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"dcd374f06a": {
+"gpt": {
+"0": [
+"The tent is big enough for six people to sleep in.",
+[
+"The tent is large enough for six people to sleep in.",
+"The tent is big enough for six to sleep in."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The tent is big enough for six people to sleep in.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The tent is big enough for six people to sleep in.",
+[],
+2,
+""
+]
+}
+},
+"dd5d1a695f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"dd7d8c1f6b": {
+"gpt": {
+"0": [
+"Where is Tom waiting?",
+[
+"Where is it that Tom is waiting?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Where is Tom waiting?",
+[
+"Where is Tom waiting right now?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Where is Tom waiting?",
+[],
+2,
+""
+]
+}
+},
+"de4d4599ca": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"de57d270d0": {
+"gpt": {
+"0": [
+"Don't leave your keys in the car.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Don't leave your keys in the car.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Don't leave your keys in the car.",
+[],
+2,
+""
+]
+}
+},
+"dec7f36909": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+1,
+"題目有問題：空格要的意思是「沒有一滴水漏進帳篷」，選項裡沒有 let 或 keep。B find 是唯一文法上通的選項，但語意不對。建議改成 \"didn't keep a single drop of water out\"，把選項 B 換成 keep"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"dee9488d4c": {
+"gpt": {
+"0": [
+"The soup was so hot that I burned my tongue.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The soup was so hot that I burned my tongue.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The soup was so hot that I burned my tongue.",
+[],
+2,
+""
+]
+}
+},
+"defa09327f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+1,
+"答案明確。但 What does \"one\" mean 不如 What does \"one\" refer to 自然，建議改用後者。"
+]
+}
+},
+"df33b68cb9": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"df89b721ee": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"df8db84e18": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e0559855d8": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e06664bd32": {
+"gpt": {
+"0": [
+"How many people did you invite to the wedding?",
+[
+"How many people did invite you to the wedding?",
+"How many did you people invite to the wedding?",
+"How did you invite many people to the wedding?",
+"How did many people invite you to the wedding?",
+"How did you people invite many to the wedding?",
+"How did many invite you people to the wedding?"
+],
+2,
+"答案不唯一，did 可表強調，how 可問方式，you people 可作一組，many 可當代名詞，部分排法需要特定語境。"
+]
+},
+"haiku": {
+"0": [
+"How many people did you invite to the wedding?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"How many people did you invite to the wedding?",
+[],
+2,
+""
+]
+}
+},
+"e06864262a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"B：「It was his first cake.」意思不清楚、很拗口，可改成「It was the first cake he had ever made.」"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+1,
+"用字：第二個回答的 It was his first cake 語意不清，像是「他的第一個蛋糕」；改成 It was the first cake he had ever made."
+]
+}
+},
+"e0d4ccc6f7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+"原文 The 7:00 show is full. 可以接受，但美國人更常說 The 7:00 show is sold out."
+],
+"2": [
+0,
+[],
+2,
+"原文只提到 theater 和 show，也可能是舞台劇，無法確定是電影。建議將 theater 首次出現時改為 movie theater."
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+"文中只說 theater 和 show，沒有明說是電影。不影響作答，若要更嚴謹，可把 The 7:00 show 改成 The 7:00 movie"
+]
+}
+},
+"e0d6976c37": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"文中提到 the lamp in the photo，但題目沒有附照片。建議附圖，或改成 The desk lamp is free with the desk"
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e0e048a6a9": {
+"gpt": {
+"0": [
+"The clerk asked us to sign here.",
+[
+"The clerk asked to sign us here."
+],
+2,
+"答案不唯一，sign 也可作及物動詞表示簽下某人，但另一排法需要特殊語境。"
+]
+},
+"haiku": {
+"0": [
+"The clerk asked us to sign here.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The clerk asked us to sign here.",
+[],
+2,
+""
+]
+}
+},
+"e0ee100596": {
+"gpt": {
+"0": [
+"Ben gave me the tickets.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Ben gave me the tickets.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Ben gave me the tickets.",
+[],
+2,
+""
+]
+}
+},
+"e109f3c005": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e127f76a19": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+"與第46題相同，建議只留一題"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+"與第 46 題幾乎重複，建議兩題擇一"
+]
+}
+},
+"e12ff397d9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"對話未明確交代是計程車，問題改成 Where will the woman get out of the car? 更嚴謹。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e1f39e214d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e28cc824c4": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e2adf77910": {
+"gpt": {
+"0": [
+"I can lend you my umbrella if you need one.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I can lend you my umbrella if you need one.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I can lend you my umbrella if you need one.",
+[],
+2,
+""
+]
+}
+},
+"e40e20989c": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"e4208223d7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+"東出口封閉不代表不能在出口外見面。建議把最後一句改成 Look for me right outside the only open exit.，讓答案更明確。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+"題目有問題：原答案 D（東門）與文中「東門封閉維修」矛盾，只有 B（西門）合理。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e4873f58c2": {
+"gpt": {
+"0": [
+"Growing your own vegetables is fun.",
+[
+"Growing vegetables yourself is fun.",
+"Growing your own veggies is fun."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Growing your own vegetables is fun.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Growing your own vegetables is fun.",
+[],
+2,
+""
+]
+}
+},
+"e4bbd30ec2": {
+"gpt": {
+"0": [
+"Ben's funny face made the baby laugh.",
+[
+"Ben's funny face made the baby start laughing."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Ben's funny face made the baby laugh.",
+[],
+1,
+"原句二 The baby laughed because of it. 說得通但稍生硬，較自然的是 laughed at it。"
+]
+}
+},
+"e569689b01": {
+"gpt": {
+"0": [
+"We have to get to the airport by six.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"We have to get to the airport by six.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"We have to get to the airport by six.",
+[],
+2,
+""
+]
+}
+},
+"e56fe7f67d": {
+"gpt": {
+"0": [
+"This box is too heavy for me to lift.",
+[
+"This box is for me too heavy to lift."
+],
+2,
+"另解可將 for me 當作表示個人觀點的插入語，但語序較不自然"
+]
+},
+"haiku": {
+"0": [
+"This box is too heavy for me to lift.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This box is too heavy for me to lift.",
+[],
+2,
+""
+]
+}
+},
+"e5f16bccc3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e607c3b1a7": {
+"gpt": {
+"0": [
+"I was answering emails while the mechanic was fixing my car.",
+[
+"I was answering emails while the mechanic was repairing my car."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I was answering emails while the mechanic was fixing my car.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I was answering emails while the mechanic was fixing my car.",
+[
+"I was answering emails while the mechanic fixed my car."
+],
+2,
+""
+]
+}
+},
+"e64c5c7b60": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"車內景象可能與火車相似，建議畫出公車司機和方向盤，讓考生能明確辨認。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+1,
+"答案明確，但 How are these two women traveling? 用在車內場景有點生硬，像在問旅行方式。建議改成 Where are the two women?，選項改為 They're on a train. / They're on a bus. / They're in a taxi."
+]
+}
+},
+"e6b88ff143": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e75f37bca7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"女方最後只是提議，男方尚未表示同意。問題改成 Where does the woman suggest they eat at the end of the conversation? 更嚴謹。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e7af5ad0a6": {
+"gpt": {
+"0": [
+"Lisa said that she was making dinner.",
+[
+"Lisa said that she was preparing dinner.",
+"Lisa said that she was in the middle of making dinner."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Lisa said that she was making dinner.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Lisa said that she was making dinner.",
+[],
+2,
+""
+]
+}
+},
+"e7d4c5e0c9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e8092645ab": {
+"gpt": {
+"0": [
+"Neither of these keys fits the lock.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Neither of these keys fits the lock.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Neither of these keys fits the lock.",
+[],
+2,
+""
+]
+}
+},
+"e81fff2f6d": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"e860d148c7": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+1,
+"A：Yes, I can cook dinner by myself 有點累贅，改成 Yes, I can. 或 Yes, I can cook by myself.；B 無"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"e87197d750": {
+"gpt": {
+"0": [
+"This is the cafe where we first met.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This is the cafe where we first met.",
+[
+"This is the cafe, where we first met."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This is the cafe where we first met.",
+[],
+2,
+""
+]
+}
+},
+"e912ba6eb6": {
+"gpt": {
+"0": [
+"Why did Paul walk home?",
+[
+"Why did Paul go home on foot?",
+"Why was it that Paul walked home?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Why did Paul walk home?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Why did Paul walk home?",
+[
+"Why did Paul go home on foot?"
+],
+2,
+""
+]
+}
+},
+"e9a4705403": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"e9ba377110": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ea72d3ec34": {
+"gpt": {
+"0": [
+"The desk is as wide as the table.",
+[
+"The desk is just as wide as the table.",
+"The desk is exactly as wide as the table."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The desk is as wide as the table.",
+[
+"The desk is just as wide as the table.",
+"The desk is exactly as wide as the table."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The desk is as wide as the table.",
+[
+"The desk is just as wide as the table.",
+"The desk is exactly as wide as the table."
+],
+2,
+""
+]
+}
+},
+"ead1b95e7e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"題幹的 email address 直接露出答案字 email，可改成 Just type in my address and click Send."
+]
+}
+},
+"eb716f7c2d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"eb781070ea": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"eba470d9d7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ec07ceef50": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ec84116c34": {
+"gpt": {
+"0": [
+"This house was built by my grandfather.",
+[
+"This house was constructed by my grandfather."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"This house was built by my grandfather.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"This house was built by my grandfather.",
+[],
+2,
+""
+]
+}
+},
+"ed20b31f26": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ed353e60bc": {
+"gpt": {
+"0": [
+"The hotel where we stayed is near the beach.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The hotel where we stayed is near the beach.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The hotel where we stayed is near the beach.",
+[],
+2,
+""
+]
+}
+},
+"ed558dd3d9": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ed75bb9fae": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"eddccbaeb2": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ee10d8d83b": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"eea0d6bafc": {
+"gpt": {
+"0": [
+"Please call me if you find my keys.",
+[
+"Please call me if you happen to find my keys.",
+"Please call me if you should find my keys.",
+"Please call me if you do find my keys."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Please call me if you find my keys.",
+[],
+2,
+"原句的 might 不能放進 if 子句，要改成 find"
+]
+},
+"sonnet": {
+"0": [
+"Please call me if you find my keys.",
+[
+"Please call me if you should find my keys.",
+"Please call me if you happen to find my keys."
+],
+2,
+""
+]
+}
+},
+"eebf681fe3": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"eebfbc548d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+"C 圖只有站務員，沒畫出等車的乘客，建議加上站在黃線後的乘客。"
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"無。圖上沒有稿子提到的藍色標誌，稿子說台南，圖卻是日本站，但不影響選擇。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案可選，但圖 C 是日本車站，稿子講的是往台南的車；圖中主角是站務員，看不到候車旅客、黃線或藍色牌子。建議改成台灣月台，畫出排隊候車的乘客。"
+]
+}
+},
+"eef14879e7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"選項 B 用了英式拼法 \"aeroplane\"，美國人會寫 \"airplane\"。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案明確。小瑕疵：台北東邊的山很少積雪，圖 C 的雪山與稿子不太搭；人在山區上空卻說城市在「below us」也略怪，可改成 \"you can see the city\"，圖中的雪可拿掉。"
+]
+}
+},
+"ef04ee574f": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ef30251ae5": {
+"gpt": {
+"0": [
+"I was taking a shower when the phone rang.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"I was taking a shower when the phone rang.",
+[
+"I was taking a shower when the phone started ringing."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"I was taking a shower when the phone rang.",
+[],
+2,
+""
+]
+}
+},
+"ef64140ce6": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ef9cf0a6e6": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"efd8325f24": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"eff5b7304d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f0171b8077": {
+"gpt": {
+"0": [
+"Do you know the guy who is wearing a red cap?",
+[
+"Do you know the guy who's wearing a red cap?",
+"Do you know the guy who has on a red cap?"
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Do you know the guy who's wearing a red cap?",
+[
+"Do you know the guy who is wearing a red cap?"
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Do you know the guy who's wearing a red cap?",
+[
+"Do you know the guy who is wearing a red cap?"
+],
+2,
+""
+]
+}
+},
+"f027059997": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"f03f5307b7": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f098586e4d": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f09aa0a75a": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"f0b4d9bf60": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f0efd2bb58": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"f16314de41": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f1b7f1e94c": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+],
+"3": [
+0,
+[],
+1,
+"答案可由後文推出，但單寫 I had to bring it back 語意不夠清楚，因為前一句剛說 Max 把球放在我腳邊，讀者會不知道是把什麼帶回哪裡；建議改成 I was the one who had to bring it back"
+]
+}
+},
+"f1c878e4f1": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"對話有點繞：女生一開始說 \"Can you work for me on Friday night?\"，但最後答應的是週六早上的班，角色要想一下。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f32b47c48d": {
+"gpt": {
+"0": [
+"Taking the bus is cheaper than taking a taxi.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Taking the bus is cheaper than taking a taxi.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Taking the bus is cheaper than taking a taxi.",
+[],
+2,
+""
+]
+}
+},
+"f330abd467": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+"題目問 learn to do next，對話說 practice，略有出入；但 A、B 對話中已經會了，只有 C 合理。"
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"答案沒問題；台詞的 \"that little space\" 沒有明確指涉對象，建議改為 \"Getting the car into a small space between two cars.\""
+]
+}
+},
+"f37a7547a4": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"f3ebbf1d25": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"f44f132047": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"題目預設對話者是服務生和客人，聽力只有一句話，考生要到看見選項 C 才知道場景；答案仍唯一，可不改，若要更清楚可把題幹改成 \"Excuse me, there's too much salt in this soup.\""
+]
+}
+},
+"f4960fc578": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f4f2cb3233": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f589c30dba": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"f5da898820": {
+"gpt": {
+"0": [
+"What a great idea!",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"What a great idea!",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"What a great idea!",
+[],
+2,
+""
+]
+}
+},
+"f61c672619": {
+"gpt": {
+"0": [
+"I liked the color, but the jacket was too small.",
+[],
+2,
+"指示中的 the_jacket 應寫成 the jacket，兩個字之間不應有底線。"
+]
+},
+"haiku": {
+"0": [
+"I liked the color, but the jacket was too small.",
+[],
+2,
+"指示寫「保留 the_jacket」，我理解為保留 the jacket"
+]
+},
+"sonnet": {
+"0": [
+"I liked the color, but the jacket was too small.",
+[],
+2,
+"指示裡的「the_jacket」多了底線，應寫成「the jacket」，否則學生可能以為要照抄底線"
+]
+}
+},
+"f6337f7930": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"f771f8acfe": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f77e0b7c17": {
+"gpt": {
+"0": [
+"Amy canceled her trip because her son was sick.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Amy canceled her trip because her son was sick.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Amy canceled her trip because her son was sick.",
+[],
+2,
+""
+]
+}
+},
+"f7c3b65990": {
+"gpt": {
+"0": [
+"The music was so loud that we couldn't hear each other.",
+[
+"The music was so loud that we could not hear each other."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The music was so loud that we couldn't hear each other.",
+[
+"The music was so loud that we could not hear each other."
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The music was so loud that we couldn't hear each other.",
+[
+"The music was so loud that we could not hear each other."
+],
+2,
+""
+]
+}
+},
+"f7dd35d928": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+"不影響作答；\"Part of the tower is missing\" 單獨看可能像塔本身缺了一塊，可改為 \"Part of the tower isn't in the picture.\""
+]
+}
+},
+"f813f4b565": {
+"gpt": {
+"0": [
+"Sharing a car saves us money.",
+[
+"Sharing one car saves us money."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Sharing a car saves us money.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Sharing a car saves us money.",
+[],
+2,
+""
+]
+}
+},
+"f87ed82060": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f8ce2cb4c7": {
+"gpt": {
+"0": [
+"Can you send us the photos?",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"Can you send us the photos?",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"Can you send us the photos?",
+[],
+2,
+""
+]
+}
+},
+"f983852a77": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"f9a3b0d863": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"f9df740b43": {
+"gpt": {
+"0": [
+"The fish was the most expensive of the three dishes we ordered.",
+[
+"The fish was the most expensive one of the three dishes we ordered.",
+"The fish was the most expensive dish of the three dishes we ordered."
+],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"The fish was the most expensive of the three dishes we ordered.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"The fish was the most expensive of the three dishes we ordered.",
+[
+"The fish was the most expensive one of the three dishes we ordered."
+],
+2,
+""
+]
+}
+},
+"fa038e9c04": {
+"gpt": {
+"0": [
+0,
+[],
+1,
+"it 指的是麵團，但前面沒提到 dough。建議改成 Then I press and fold the dough with both hands until it’s smooth."
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"fa71ca83cb": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"fa9a2ac434": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+1,
+"「use online」太籠統，建議改為 Which of these two photos should I post online?"
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"fb22b6b71d": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"fb4f09147b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"fc8fb7b283": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"fcb3792704": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"fcf0aad32d": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"fdc8fbd06e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"fe244742cc": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"febff5ba35": {
+"gpt": {
+"0": [
+"My boss let me leave work early.",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"My boss let me leave work early.",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"My boss let me leave work early.",
+[],
+2,
+""
+]
+}
+},
+"ff433ad28b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[
+2
+],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+],
+"1": [
+0,
+[],
+2,
+""
+],
+"2": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ff616967bf": {
+"gpt": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+"",
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+"",
+[],
+2,
+""
+]
+}
+},
+"ff8184702b": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+},
+"ffbfc6568e": {
+"gpt": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"haiku": {
+"0": [
+0,
+[],
+2,
+""
+]
+},
+"sonnet": {
+"0": [
+0,
+[],
+2,
+""
+]
+}
+}
+}
