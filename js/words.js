@@ -54,6 +54,7 @@ const lightUp = b => { b.classList.add('at'); wait(500).then(() => b.classList.r
 const TEXT = {
   n5: { top: '日檢 N5 沒有公布要考哪些字，這裡是大家常用的整理。', parts: ['一組一組'], src: '單字表整理自 <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>，中文、提醒、例句是這裡另外寫的。' },
   n4: { top: '日檢 N4 沒有公布要考哪些字，這裡是大家常用的整理。N5 的字不在裡面，那些也會考。', parts: ['一組一組'], src: '單字表整理自 <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>，中文、提醒、例句是這裡另外寫的。' },
+  n3: { top: '日檢沒有公布 N3 必考單字。這裡整理生活、工作和閱讀常遇到的詞，N5、N4 的字也要複習。', parts: ['一組一組'], src: '選詞參考 <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a> 和本課教材，中文和例句另行編寫。' },
   g1: { top: '全民英檢官方公布的初級字表，全部都在這裡，越常用的排越前面。', parts: ['最常用的', '第二常用的', '比較少用的'], src: '有哪些字照<a href="https://www.lttc.ntu.edu.tw/tw/vocabulary" target="_blank" rel="noopener">全民英檢官網的初級字表</a>，分組、中文、提醒、例句是這裡另外寫的。' },
   g2: { top: '全民英檢官方公布的中級字表，比初級多出來的字全部都在這裡，越常用的排越前面。初級的字也會考，不在裡面。', parts: ['最常用的', '第二常用的', '比較少用的'], src: '有哪些字照<a href="https://www.lttc.ntu.edu.tw/tw/vocabulary" target="_blank" rel="noopener">全民英檢官網的中級字表</a>，分組、中文、提醒、例句是這裡另外寫的。' },
 };

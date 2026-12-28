@@ -32,6 +32,13 @@ const PLAN = {
     pass: '真的分數會另外換算，對幾題算過，主辦單位沒有公布。及格要總分 90（滿分 180），而且文字、文法和閱讀至少 38（滿分 120），聽力至少 19（滿分 60）。六成是我們抓的目標。',
     src: '題數和時間照<a href="https://jlpt.jp/e/topics/202009091599642827.html" target="_blank" rel="noopener">官網 2020 年 12 月起的公告</a>，真的考試每次可能差一兩題。題目是自己出的，不是考古題。',
   },
+  n3: {
+    row: '考日檢 N3', name: '日檢 N3', intro: '練接近平常速度的日常對話，讀懂通知、說明和長一點的文章。比 N4 多了讀長文、聽整段話抓主旨。日檢沒有口說題。',
+    parts: [{ secs: [0, 1, 2] }], key: (no, p) => 'n3-' + no + '-' + p, goal: .6,
+    rows: [['文字、單字和文法', [0], ['bunpo', 'narabe', 'tanbun']], ['閱讀', [], ['yomu1', 'yomu2', 'yomu3', 'joho']], ['聽力', [2]]],
+    pass: '正式考試總分要到 95（滿分 180），文字單字和文法、閱讀、聽力各要到 19（各滿分 60）。分數會另外換算。這裡列出答對題數，六成是練習目標。',
+    src: '題型和時間參考<a href="https://www.jlpt.jp/guideline/pdf/n3.pdf" target="_blank" rel="noopener">日檢官方出題說明</a>。每回練 101 題，正式考試題數可能略有不同。題目都是另外寫的。',
+  },
   g1: {
     row: '考英檢 初級', name: '全民英檢 初級', intro: '全民英檢最基本的一級，聽得懂、看得懂、會用簡單的日常英文就能考。先考聽力和閱讀，過了才能考寫作和口說。',
     parts: [{ name: '聽力和閱讀', secs: [0, 1] }, { name: '寫作', secs: [2] }, { name: '口說', secs: [3] }], key: (no, p) => `g1-${no}-${p}`, goal: .7, rows: [['聽力', [0]], ['閱讀', [1]]],
@@ -54,7 +61,7 @@ const lg = () => ` lang="${st().lang}"`, ja = () => st().lang === 'ja';
 
 export const K = k => X().kinds.find(y => y.k === k), subs = x => x.q || [x], NO = () => `x${LV}`;
 export const rec = () => { const e = (my().ex ||= {}); e.q ||= {}; e.m ||= {}; return e; };
-const HAND = { ...WRITE, ...COMPOSE, ...SAY }, MUTE = new Set(['hatsuwa', 'sokuji', 'pic']);      // HAND：不是用選的那幾種；MUTE：選項只念出來，考卷上沒有寫
+const HAND = { ...WRITE, ...COMPOSE, ...SAY }, MUTE = new Set(['gaiyo', 'hatsuwa', 'sokuji', 'pic']);      // HAND：不是用選的那幾種；MUTE：選項只念出來，考卷上沒有寫
 const gaps = x => !!x.q && !x.q[0].t;                                       // 文章裡挖空格的（短文填空）
 const plain = t => bare(st().lang, t).replace(/[{}]/g, ''), rate = () => st().set.rate;
 const X0 = (right, mode) => `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button>${right || '<span class="sp"></span>'}${mode ? modeBtn() : '<span class="ic"></span>'}</div>`;
@@ -113,7 +120,7 @@ function slots(x, a = [], done) {
 const who = v => `<i class="mf ${v}">${v === 'f' ? '女' : '男'}</i>`;
 // 聽力的稿子：對完答案才看得到
 const script = x => {
-  const top = (s, j) => s ? `<p class="fo"${lg()} data-l="0-${j}">${tx(s, { tap: true })}</p>${lit(s.zh, true)}` : '', last = x.k === 'conv' || x.k === 'mono';      // 對話、一段話：放完才問
+  const top = (s, j) => s ? `<p class="fo"${lg()} data-l="0-${j}">${tx(s, { tap: true })}</p>${lit(s.zh, true)}` : '', last = x.k === 'gaiyo' || x.k === 'conv' || x.k === 'mono';      // 對話、一段話：放完才問
   return `<div class="paper scp">${top(x.sit, 0)}${last ? '' : top(x.ask, 1)}${[x.say].flat().filter(Boolean).map((s, j) => `<p class="fo"${lg()} data-l="1-${j}">${s.v ? who(s.v) : ''}${tx(s, { tap: true })}</p>${lit(s.zh, true)}`).join('')}${last ? top(x.ask, 1) : ''}</div>`;
 };
 // 整題：A 是他選的（一小題一個），done 對完答案了，n 是考卷上的題號
@@ -133,7 +140,7 @@ const tell = x => { expect(HAND[x.k] ? HAND[x.k].tell(x) : x.k === 'narabe' ? { 
 
 // 放聲音：念到選項第幾個，那顆就亮；稿子念到哪一句，那句就亮。m：聽力的整題，或是把文章整篇念出來
 export async function sound(d, x, r = rate(), m = x.mix) {
-  const tl = m.tl || [], s = $('.exs', d), w = $('.wave', d), word = ja() ? { 0: x.ask ? '先聽問題' : '先聽情況', 1: x.say ? '現在在講話' : '', 2: '問題再講一次', 3: '選哪一個講法' } : { 0: '先聽問題', 1: x.k === 'qa' ? '聽這一句' : x.say ? '現在在講話' : '', 2: '現在問問題', 3: '哪一句跟圖一樣' };
+  const tl = m.tl || [], s = $('.exs', d), w = $('.wave', d), word = x.k === 'gaiyo' ? { 0: '先聽情況', 1: '現在在講話', 2: '現在問問題', 3: '聽四個選項' } : ja() ? { 0: x.ask ? '先聽問題' : '先聽情況', 1: x.say ? '現在在講話' : '', 2: '問題再講一次', 3: '選哪一個講法' } : { 0: '先聽問題', 1: x.k === 'qa' ? '聽這一句' : x.say ? '現在在講話' : '', 2: '現在問問題', 3: '哪一句跟圖一樣' };
   let at = '';
   w?.classList.add('on');
   const ok = await play(url(m.a), { rate: r, len: tl.length ? tl[tl.length - 1][1] + 1 : 0, onTime: t => {
@@ -407,9 +414,9 @@ view('marks', (root, { no, part = 0, lv }) => {
   const r = rec().m[plan().key(no, part)];
   if (!over(r, part)) return go('mock', { no, part, lv: LV }, { replace: true });
   const M = marks(no, part), S = X().secs[secsOf(part)[0]], own = S.write ? M.some(m => m.k.k === 'trans') ? composeMarks : writeMarks : S.say ? sayMarks : null, late = r.left.some(s => s < 0), ids = M.flatMap(m => m.ids), G = plan().goal;
-  const R = own ? [] : plan().rows.map(([t, ss]) => { const l = M.filter(m => ss.includes(m.k.sec)); return [t, l.reduce((a, m) => a + m.ok, 0), l.reduce((a, m) => a + m.n, 0)]; }), low = R.filter(y => y[1] / y[2] < G), sums = [1, 2].map(i => R.reduce((a, y) => a + y[i], 0));
+  const R = own ? [] : plan().rows.map(([t, ss, kinds]) => { const l = M.filter(m => ss.includes(m.k.sec) || kinds?.includes(m.k.k)); return [t, l.reduce((a, m) => a + m.ok, 0), l.reduce((a, m) => a + m.n, 0)]; }), low = R.filter(y => y[1] / y[2] < G), sums = [1, 2].map(i => R.reduce((a, y) => a + y[i], 0));
   const weak = own ? [] : M.filter(m => m.ok / m.n < .7).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 3), ten = '零一二三四五六七八九'[G * 10];
-  root.innerHTML = head(title(no, part)) + `<div class="exmk" style="--goal:${G * 100}%">${own ? own.html(M, r, late) : `<div class="res"><h1>${sums[1]} 題，對了 ${sums[0]} 題</h1><p>${low.length ? `${low.map(y => y[0]).join('和')}還不到${ten}成，先補下面這幾種。` : `兩邊都有${ten}成以上，照這樣去考，有機會過。`}${late ? '有一段超過時間才寫完，真的考試要再快一點。' : ''}</p></div>
+  root.innerHTML = head(title(no, part)) + `<div class="exmk" style="--goal:${G * 100}%">${own ? own.html(M, r, late) : `<div class="res"><h1>${sums[1]} 題，對了 ${sums[0]} 題</h1><p>${low.length ? `${low.map(y => y[0]).join('和')}還不到${ten}成，先補下面這幾種。` : LV === 'n3' ? `各項都達到${ten}成的練習目標。正式考試會另外換算分數。` : `各項都有${ten}成以上，照這樣去考，有機會過。`}${late ? '有一段超過時間才寫完，真的考試要再快一點。' : ''}</p></div>
     ${R.map(y => `<div class="exm"><span><b>${y[0]}</b><small>${y[2]} 題對 ${y[1]} 題</small></span><i><i class="${y[1] / y[2] >= G ? 'ok' : ''}" style="width:${100 * y[1] / y[2]}%"></i></i><em>${Math.round(100 * y[1] / y[2])}%</em></div>`).join('')}
     <p class="secp">${plan().pass}</p>`}
     ${weak.length ? `<h2 class="sec">先補這幾種</h2><div class="path">${weak.map(m => `<button data-k="${m.k.k}"><span><b>${esc(m.k.name)}</b><small>${m.n} 題對 ${m.ok} 題</small></span>${ico('next')}</button>`).join('')}</div>` : ''}
@@ -429,7 +436,8 @@ view('marks', (root, { no, part = 0, lv }) => {
 // 首頁那一列：練過幾題、模擬考考了幾回。題目還沒下載也看得到，所以只看記錄（日檢 N5 的題目代號前面沒有寫級數）
 export function exRow(e) {
   const P = PLAN[e.id], x = my().ex, mine = i => e.id === 'n5' ? !/^[a-z]\d-/.test(i) : i.startsWith(`${e.id}-`), n = Object.keys(x?.q || {}).filter(mine).length, no = [...Array(e.mock).keys()], m = no.filter(i => ended(x?.m?.[P.key(i, 0)], P.parts[0].secs.length)).length;
-  return `<button class="row1" data-ex="${e.id}">${pic('exam')}<span><b>${P.row}</b><small>${n || m ? `${n ? `練過 ${n} 題` : ''}${n && m ? '，' : ''}${m ? `模擬考考了 ${m} 回` : ''}` : `${e.kinds} 種題目一種一種練，再照真的時間考 ${e.mock} 回。${e.n} 題`}</small></span>${ico('next')}</button>`;
+  const count = e.questions ? `${e.n} 組，共 ${e.questions} 題` : `${e.n} 題`;
+  return `<button class="row1" data-ex="${e.id}">${pic('exam')}<span><b>${P.row}</b><small>${n || m ? `${n ? `練過 ${n} ${e.questions ? '組' : '題'}` : ''}${n && m ? '，' : ''}${m ? `模擬考考了 ${m} 回` : ''}` : `${e.kinds} 種題目一種一種練，再照真的時間考 ${e.mock} 回。${count}`}</small></span>${ico('next')}</button>`;
 }
 view('exhome', (root, { lv }) => {
   if (!use(lv)) return load(root);

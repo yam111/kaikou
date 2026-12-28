@@ -1,5 +1,5 @@
 # 考日檢、考英檢：一種一種練、模擬考、成績，還有看得懂假名。
-#   python test/exam.py [n5|n4|g1|g2] …    哪一級（不寫＝n5）
+#   python test/exam.py [n5|n4|n3|g1|g2] …    哪一級（不寫＝n5）
 #   python test/exam.py drill [題型…]   每一種從說明頁走到結果頁：第一題答錯、第二題跳過、其他答對；寫的和說的走 hand()
 #   python test/exam.py mock [第幾回]   一段一段走完：中間離開再回來、留幾題沒寫、時間到了、成績跟自己算的一樣
 #   python test/exam.py talk [第幾回]   英檢的寫作和口說模擬考：走完，總分照公式
@@ -15,7 +15,7 @@ from walk import FAST
 sys.stdout.reconfigure(encoding='utf-8')
 EL = "(()=>{const P=HTMLMediaElement.prototype,f=P.play;P.play=function(){window.__el=this;return f.apply(this,arguments)}})();"
 bad, roll, tot, seen = collections.Counter(), collections.Counter(), 0, set()
-LV = next((a for a in sys.argv[1:] if a in ('n5', 'n4', 'g1', 'g2')), 'n5')
+LV = next((a for a in sys.argv[1:] if a in ('n5', 'n4', 'n3', 'g1', 'g2')), 'n5')
 LANG, XS = 'ja' if LV[0] == 'n' else 'en', "kk.C().xs['%s']" % LV
 KEY = lambda no, part=0: no if LV == 'n5' else '%s-%d-%d' % (LV, no, part)                         # 模擬考記在哪一格
 QUIET = {'v': 1, 'lang': LANG, 'set': {'quiet': True}, 'seen': {'hi': 1, 'how': 1, 'ka': 1, 'mic': 1, 'sc': 9}}
@@ -100,7 +100,7 @@ def pick(t, ok, wrong=False):
 
 
 # 聽力放的時候要寫出來的：現在放到哪裡
-HEARD = {'kadai': ['先聽問題', '現在在講話', '問題再講一次'], 'point': ['先聽問題', '現在在講話', '問題再講一次'], 'hatsuwa': ['選項1', '選項2', '選項3', '先聽情況'], 'pic': ['先聽問題', '選項A', '選項B', '選項C'] + ['選項D'] * (LV == 'g2'), 'qa': [], 'conv': ['現在在講話'], 'mono': ['現在在講話', '現在問問題'], 'talk': ['先聽問題']}
+HEARD = {'gaiyo': ['先聽情況', '現在在講話', '現在問問題', '選項1', '選項2', '選項3', '選項4'], 'kadai': ['先聽問題', '現在在講話', '問題再講一次'], 'point': ['先聽問題', '現在在講話', '問題再講一次'], 'hatsuwa': ['選項1', '選項2', '選項3', '先聽情況'], 'pic': ['先聽問題', '選項A', '選項B', '選項C'] + ['選項D'] * (LV == 'g2'), 'qa': [], 'conv': ['現在在講話'], 'mono': ['現在在講話', '現在問問題'], 'talk': ['先聽問題']}
 
 
 def lay(t):
@@ -233,7 +233,7 @@ def drill(kinds, state=None, ear=DEAF):
             t.p.evaluate("document.querySelector('#sheet [data-close]').click()")
             t.p.wait_for_timeout(400)
         else:
-            t.no('沒有示範的題目') if k not in ('tanbun', 'yomu1', 'yomu2', 'joho') else None
+            t.no('沒有示範的題目') if k not in ('tanbun', 'yomu1', 'yomu2', 'yomu3', 'joho') else None
         if k in WRITE + SAY:
             hand(t, k, name); continue
         t.tap('[data-a=go]')
@@ -318,7 +318,7 @@ def mock(no):
                         t.no('放完了沒有寫')
                 else:
                     t.p.wait_for_timeout(250)
-            if n < 4 or k in ('tanbun', 'yomu2', 'joho', 'hatsuwa', 'cloze', 'read'):
+            if n < 4 or k in ('tanbun', 'yomu2', 'yomu3', 'joho', 'hatsuwa', 'cloze', 'read'):
                 t.look()
             wrong = n % 3 == 1
             if n != blank:
@@ -366,6 +366,14 @@ def mock(no):
     t.look()
     got = t.p.evaluate("(()=>[...document.querySelectorAll('.sec3')].map(e=>[e.childNodes[0].data,e.querySelector('i').innerText]))()")
     K = t.p.evaluate("%s.kinds.map(k=>[k.k,k.name])" % XS)
+    if LV == 'n3':
+        sections = ('yomi kaki bun onaji youho bunpo narabe tanbun', 'yomu1 yomu2 yomu3 joho', 'kadai point gaiyo hatsuwa sokuji')
+        expected = ['%d 題對 %d 題' % (n, sum(right[k] for k in keys.split())) for n, keys in zip((57, 16, 28), sections)]
+        shown = t.p.locator('.exm small').all_inner_texts()
+        if shown != expected or len(got) != 17 or sum(total.values()) != 101:
+            t.no('分項題數或得分不對', [shown, expected, len(got), sum(total.values())])
+        if t.p.locator('.res h1').inner_text() != '101 題，對了 %d 題' % sum(right.values()):
+            t.no('日檢總題數或得分不對', sum(right.values()))
     for (k, name), (a, b) in zip(K, got):
         if a != name or b != '%d／%d' % (right[k], total[k]):
             t.no('成績算錯', [k, b, right[k], total[k]])
@@ -455,7 +463,7 @@ def words(ids):
         t.p.wait_for_timeout(250)
     print('會考的字', len(S), '組', sum(s[2] for s in S), '個，每一組都看過', flush=True)
     for i, name, n, ex in S:
-        if i not in (ids or {'n5': '0AWV', 'n4': 'AQT', 'g1': ('g000', 'g040', 'g079'), 'g2': ('h000', 'h115', 'h231')}[LV]):
+        if i not in (ids or {'n5': '0AWV', 'n4': 'AQT', 'n3': 'ABC', 'g1': ('g000', 'g040', 'g079'), 'g2': ('h000', 'h115', 'h231')}[LV]):
             continue
         t.at = '認字 ' + name
         for r in range(2):                                                 # 一組走兩輪：第一輪每一頁都看，答錯一題、看答案一題

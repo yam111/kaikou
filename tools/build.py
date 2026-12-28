@@ -193,7 +193,7 @@ def main():
         if lang == 'en':                                                 # 音標：一打開就要的跟課文放一起，進階場合才用到的字放在那一包
             out['kk'], no = kk.table(out)
         out['exams'] = []
-        for lv, m in {'ja': [('n5', exam), ('n4', exam)], 'en': [('g1', gept), ('g2', gept)]}[lang]:      # 考日檢、考英檢：一級一包，閒著的時候才抓
+        for lv, m in {'ja': [('n5', exam), ('n4', exam), ('n3', exam)], 'en': [('g1', gept), ('g2', gept)]}[lang]:      # 考日檢、考英檢：一級一包，閒著的時候才抓
             m.use(lv)
             if not os.path.exists(m.SRC):
                 continue
@@ -206,6 +206,8 @@ def main():
             f = os.path.join(C.ROOT, 'data', '%s_%s.json' % (lang, lv))
             json.dump(x, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
             out['exams'].append({'id': lv, 'n': len(x['items']), 'kinds': len(x['kinds']), 'mock': len(x['mock'])})
+            if lv == 'n3':
+                out['exams'][-1]['questions'] = sum(len(item.get('q') or [item]) for item in x['items'].values())
             print('%s：考試 %s %d 題、模擬考 %d 回、會考的字 %d 個、檔案 %.0f KB' % (lang, x['lv'], len(x['items']), len(x['mock']), sum(len(s['ws']) for s in x['words']), os.path.getsize(f) / 1024))
         for i in (2, 3):
             f = os.path.join(C.ROOT, 'data', '%s%d.json' % (lang, i))
