@@ -33,11 +33,15 @@ async def say(ws, x):
     return buf
 
 
-def trim(buf, sr=24000):
+def small(buf, p, i=()):
+    """存檔順便壓小：變動位元率，聲音一樣、檔案是原來的六成五（整個網站只能放 1 GB）。要直接寫到檔案，檔頭才會寫對有幾秒"""
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *i, '-i', '-', '-map_metadata', '-1', '-id3v2_version', '0', '-ac', '1', '-c:a', 'libmp3lame', '-q:a', '7', '-compression_level', '0', '-f', 'mp3', p], input=buf, capture_output=True, check=True, creationflags=0x08000000)
+
+
+def trim(buf, p, sr=24000):
     """「飴からね。」→ 只留「飴」：最後一段沒聲音的地方（か 前面閉住那一下）剪開，尾巴收掉"""
-    ff = lambda i, o, b: subprocess.run(['ffmpeg', '-v', 'error', *i, '-i', '-', *o, '-'], input=b, capture_output=True, check=True, creationflags=0x08000000).stdout
     raw = ['-f', 'f32le', '-ac', '1', '-ar', str(sr)]
-    y, w = np.frombuffer(ff([], raw, buf), np.float32), sr // 200
+    y, w = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', *raw, '-'], input=buf, capture_output=True, check=True, creationflags=0x08000000).stdout, np.float32), sr // 200
     on = np.array([np.sqrt((y[i:i + w] ** 2).mean()) for i in range(0, len(y) - w, w)])
     on = np.where(on > .06 * on.max())[0]
     k = [a for a, b in zip(on, on[1:]) if b - a > 5 and on[-1] - b > 22]          # 沒聲音 0.025 秒以上，後面還有 0.11 秒以上的聲音
@@ -45,7 +49,7 @@ def trim(buf, sr=24000):
         raise RuntimeError('找不到剪的地方')
     z = y[:(k[-1] + 1) * w].copy()
     z[-sr // 50:] *= np.linspace(1, 0, sr // 50)
-    return ff(raw, ['-b:a', '48k', '-f', 'mp3'], np.concatenate([z, np.zeros(sr // 8, np.float32)]).tobytes())
+    small(np.concatenate([z, np.zeros(sr // 8, np.float32)]).tobytes(), p, raw)
 
 
 async def worker(q, stat, ses):
@@ -58,14 +62,14 @@ async def worker(q, stat, ses):
                 while not q.empty():
                     p, x, k = q.get_nowait()
                     try:
-                        buf = trim(await say(ws, {**x, 'text': x['cut']})) if x.get('cut') else await say(ws, x)
+                        buf = await say(ws, {**x, 'text': x.get('cut') or x['text']})
+                        await asyncio.to_thread(trim if x.get('cut') else small, buf, p + '.tmp')
                     except Exception:
                         if k < 8:
                             q.put_nowait((p, x, k + 1))
                         else:
                             stat['bad'].append(p)
                         raise
-                    open(p + '.tmp', 'wb').write(buf)
                     os.replace(p + '.tmp', p)
                     stat['ok'] += 1
                     wait = 1
