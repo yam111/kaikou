@@ -5,11 +5,12 @@
 #   python tools/check.py run|show zero [ja|en] [課…]   「從零開始」的課（外語、中文、說明都看）
 #   python tools/check.py run|show man [ja|en] [課…]    「怎麼講才禮貌」的課
 #   python tools/check.py run|show gram [ja|en] [課…]   文法課（規則、變化、故意放的錯句都看）
-#   python tools/check.py run|show story [ja|en] [話…]  讀故事（課文、點字跳出來的中文、題目、小提示都看）
+#   python tools/check.py run|show story [ja|en] [話…]  讀故事、讀文章（1～12 故事、13～24 文章；課文、點字跳出來的中文、題目、小提示都看）
 #   python tools/check.py run|show show [ja|en] [集…]   聽短劇（台詞、講快會變成怎樣、選項、點字、題目都看）
 #   python tools/check.py run|show boss [ja|en]       對主管、客戶換一句（content/<語言>/_boss.txt）
 #   python tools/check.py run new                 只問剛改過的句子，不分關卡一次問完（改很多關、每關只改一兩句的時候用，省很多次）
-#   python tools/check.py gate                   上線前的關卡：每一句都要四個問完、沒有人說 bad，不然就擋下來
+#   python tools/check.py gate                   上線前的關卡：每一句都要四個問完；兩個以上說 bad 的一定要改，只有一個說 bad 的看過、沒問題就用 pass 放行
+#   python tools/check.py pass 理由 句子裡的字…   只有一個說 bad、看過覺得沒問題的，記下理由放行（tools/passed.json），之後不再擋
 import concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, threading, time
 import course as C
 
@@ -17,6 +18,7 @@ W = 'C:/tmp/kaikou/check/'
 ASK = 'C:/tmp/lang_method/test/ask.py'
 MODELS = (os.environ.get('KK_MODELS') or 'haiku sonnet opus gpt').split()      # KK_MODELS=gpt：這次只問這一個
 DB = os.path.join(C.ROOT, 'tools', 'checked.json')          # 句子 → {模型: [判定, 理由, 建議]}，進 git，之後查得到誰說了什麼
+OKS = os.path.join(C.ROOT, 'tools', 'passed.json')         # 只有一個 AI 說錯、人看過沒問題的：句子 → 理由。句子一改就不算了
 lock = threading.Lock()
 
 HEAD = {
@@ -107,6 +109,19 @@ STORY = {
 第 1～4 話句子故意很短，用現在式；第 5～8 話長一點，還是用現在式；第 9～12 話跟一般小說一樣，用過去式寫。
 ''',
 }
+ARTICLE = {
+    'ja': '''你是嚴格的日文母語編輯，在日本生活，編過給外國人看的分級讀物，也很清楚公告、食譜、網友評論、飯店的信、新聞、藥盒說明、雜誌文章真的會怎麼寫。
+下面是寫給台灣初學者看的短文，照生活裡真的會看到的樣子寫，讓他以後在日本看得懂。他會照著念，也會把裡面的講法學起來用，所以每一句都要是日本人在這種地方真的會這樣寫的。
+第 1～4 篇很短（公告、食譜、評論、說明），第 5～8 篇長一點（信、新聞、部落格、藥的說明），第 9～12 篇是雜誌、報紙、訪問的寫法（用普通形）。新聞、店家、人物都是編的。
+''',
+    'en': '''你是嚴格的英文母語編輯，在美國生活，編過給外國人看的分級讀物，也很清楚公告、食譜、網友評論、旅館的信、新聞、藥盒說明、雜誌文章真的會怎麼寫。
+下面是寫給台灣初學者看的短文，照生活裡真的會看到的樣子寫，讓他以後在美國看得懂。他會照著念，也會把裡面的講法學起來用，所以每一句都要是美國人在這種地方真的會這樣寫的。
+第 1～4 篇很短（公告、食譜、評論、說明），第 5～8 篇長一點（信、新聞、部落格、藥的說明），第 9～12 篇是雜誌、報紙、訪問的寫法。新聞、店家、人物都是編的。
+''',
+}
+ARTICLE_MORE = '''8. 標「標題」「第幾步」的，就是那張紙、那個畫面上真的會有的標題和步驟；公告、食譜、藥盒上不寫成完整的句子是正常的，不算錯。
+9. 內容有沒有講錯：做菜的步驟、吃藥要注意的事、禮貌的講法、文化上的說明，照著做會出問題、會得罪人的，才算 bad。
+'''
 STORY_ASK = '''每一條的寫法：（第幾話第幾頁，旁白還是誰講的）外語 ＝ 中文　點字：外語→中文；外語→中文
 「點字」是讀的人點那個字的時候跳出來的中文，只寫那個字、那一小塊在這一句裡是什麼意思。
 逐條檢查：
@@ -365,43 +380,50 @@ def zero_rows(args=()):
 
 
 def story_rows(args=()):
-    """讀故事，三話一批（前後文一起看）：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
+    """讀故事、讀文章，三話一批（前後文一起看）：(名稱, 語言, 題目開頭, [(代號, 是誰, 句子)])"""
     import story as S
     nos = [int(a) % 600 for a in args if a.isdigit()]
     for lang in [a for a in args if a in ('ja', 'en')] or ['ja', 'en']:
-        com, ds, f = S.known(lang), [d for d in S.load(lang) if not nos or int(d['no']) in nos], lambda t: show_t(lang, t)
-        for at in range(0, len(ds), 3):
-            ls, seen = [], set()
-            for d in ds[at:at + 3]:
-                g, no = S.gloss(d, com), int(d['no'])
+        every, f = [d for d in S.load(lang) if not nos or int(d['no']) in nos], lambda t: show_t(lang, t)
+        groups = {}
+        for d in every:
+            groups.setdefault(S.book(lang, d['no'])[0]['from'], []).append(d)
+        for ds in groups.values():
+            art = bool(S.book(lang, ds[0]['no'])[0].get('u'))               # 是文章：叫「第幾篇」，題目開頭也換一種
+            u, what = ('篇', '文章') if art else ('話', '故事')
+            for at in range(0, len(ds), 3):
+                ls, seen = [], set()
+                for d in ds[at:at + 3]:
+                    g, no = S.gloss(d, S.known(lang, d['no'])), S.book(lang, d['no'])[1]
 
-                def dots(x):
-                    return '；'.join('%s→%s' % (f(k), z) for k, z in dict.fromkeys((k if n > 1 else w, z) for w, k, z, _, n in S.tap(lang, x, g, d['g1']) if z))      # 只有一個字的寫畫面上看到的那個字（代號可能是「どう か」）
+                    def dots(x):
+                        return '；'.join('%s→%s' % (f(k), z) for k, z in dict.fromkeys((k if n > 1 else w, z) for w, k, z, _, n in S.tap(lang, x, g, d['g1']) if z))      # 只有一個字的寫畫面上看到的那個字（代號可能是「どう か」）
 
-                def add(who, s):
-                    k = key('story' + lang + who + s)
-                    if k not in seen:
-                        seen.add(k)
-                        ls.append((k, who, '（%s）%s' % (who, s)))
-                one = lambda x: '%s ＝ %s　點字：%s' % (f(x['t']), x['zh'], dots(x))
-                add('第 %d 話標題' % no, '%s ＝ %s' % (f(d['title']), d['zh']))
-                for x in d['new']:
-                    add('第 %d 話新字' % no, '%s ＝ %s%s' % (f(x['t']), x['zh'], '　說明：' + x['note'] if x['note'] else ''))
-                for i, pg in enumerate(d['pages']):
-                    for x in pg['x']:
-                        who = d['cast'].get(x.get('who'), {}).get('zh') or x.get('who')
-                        add('第 %d 話第 %d 頁，%s' % (no, i + 1, who + '講的' if who else '聲音效果' if x.get('sfx') else '紙上的字' if x.get('paper') else '旁白'), '%s ＝ %s' % (f(x['t']), x['zh']) if x.get('paper') == 1 else one(x))
-                for a in d['asks']:
-                    part, at = d['pages'][a['at'][0]]['x'], a['at'][1]
-                    src = '　'.join(('★' if i == at else '') + f(y['t']) for i, y in enumerate(part) if at - 4 <= i <= at + 3)      # 有的題目要看前後幾句才知道
-                    o = ['%s%s' % (f(y['t']) + ' ＝ ' if y.get('t') else '', y['zh']) for y in a['opts']]
-                    add('第 %d 話題目' % no, '%s%s　對：%s　錯：%s　錯：%s　（故事這一段：%s。主要看★那一句）' % (f(a['t']) + ' ＝ ' if a.get('t') else '', a['zh'], *o, src))
-                if d['tip']:
-                    t = d['tip']
-                    add('第 %d 話小提示' % no, '%s：%s　例：%s ＝ %s' % (t['title'], t['text'], f(t['t']), t['zh']))
-                for x in d['say']:
-                    add('第 %d 話，他自己講' % no, one(x))
-            yield 'story-%s-%02d' % (lang, int(ds[at]['no'])), lang, '%s\n%s\n這幾話是：\n%s\n' % (STORY[lang], STORY_ASK, '\n'.join('第 %d 話《%s》：%s' % (int(d['no']), d['zh'], d['sum']) for d in ds[at:at + 3])), ls
+                    def add(who, s):
+                        k = key('story' + lang + who + s)
+                        if k not in seen:
+                            seen.add(k)
+                            ls.append((k, who, '（%s）%s' % (who, s)))
+                    one = lambda x: '%s ＝ %s　點字：%s' % (f(x['t']), x['zh'], dots(x))
+                    add('第 %d %s標題' % (no, u), '%s ＝ %s' % (f(d['title']), d['zh']))
+                    for x in d['new']:
+                        add('第 %d %s新字' % (no, u), '%s ＝ %s%s' % (f(x['t']), x['zh'], '　說明：' + x['note'] if x['note'] else ''))
+                    for i, pg in enumerate(d['pages']):
+                        for x in pg['x']:
+                            who = d['cast'].get(x.get('who'), {}).get('zh') or x.get('who')
+                            add('第 %d %s第 %d 頁，%s' % (no, u, i + 1, who + ('寫的' if art and pg.get('on') else '講的') if who else '聲音效果' if x.get('sfx') else '紙上的字' if x.get('paper') else '標題' if x.get('h') else '第 %d 步' % x['n'] if x.get('n') else {'paper': '紙上的字', 'web': '畫面上的字'}.get(pg.get('on'), '內文') if art else '旁白'), '%s ＝ %s' % (f(x['t']), x['zh']) if x.get('paper') == 1 else one(x))
+                    for a in d['asks']:
+                        part, p = d['pages'][a['at'][0]]['x'], a['at'][1]
+                        src = '　'.join(('★' if i == p else '') + f(y['t']) for i, y in enumerate(part) if p - 4 <= i <= p + 3)      # 有的題目要看前後幾句才知道
+                        o = ['%s%s' % (f(y['t']) + ' ＝ ' if y.get('t') else '', y['zh']) for y in a['opts']]
+                        add('第 %d %s題目' % (no, u), '%s%s　對：%s　錯：%s　錯：%s　（%s這一段：%s。主要看★那一句）' % (f(a['t']) + ' ＝ ' if a.get('t') else '', a['zh'], *o, what, src))
+                    if d['tip']:
+                        t = d['tip']
+                        add('第 %d %s小提示' % (no, u), '%s：%s　例：%s ＝ %s' % (t['title'], t['text'], f(t['t']), t['zh']))
+                    for x in d['say']:
+                        add('第 %d %s，他自己講' % (no, u), one(x))
+                num = lambda d: S.book(lang, d['no'])[1]
+                yield 'story-%s-%02d' % (lang, int(ds[at]['no'])), lang, '%s\n%s%s\n這幾%s是：\n%s\n' % ((ARTICLE if art else STORY)[lang], STORY_ASK.replace('第幾話第幾頁', '第幾篇第幾頁').replace('母語者寫故事會不會', '母語者在這種地方會不會').replace('那一段故事', '那一段文章').replace('把故事講一遍', '用自己的話講給別人聽') if art else STORY_ASK, ARTICLE_MORE if art else '', u, '\n'.join('第 %d %s《%s》：%s%s' % (num(d), u, d['zh'], d['sum'], '（%s）' % d['src'] if d.get('src') else '') for d in ds[at:at + 3])), ls
 
 
 def play_rows(args=()):
@@ -537,20 +559,48 @@ def run(args):
     print('問完了')
 
 
-def gate():
-    """每一句的狀況：(還沒四個問完的, 有人說 bad 的)，各是 [(哪裡, 句子)]"""
-    db, wait, bad = load(), [], []
-    def see(where, ls):
-        for k, _, s in ls:
-            r = db.get(k, {})
-            if len(r) < 4:
-                wait.append((where, s))
-            if any(v[0] == 'bad' for v in r.values()):
-                bad.append((where, s))
+def fine(k, r, ok):
+    """這一句過不過：沒有人說 bad，或只有一個說、而且看過放行了"""
+    n = sum(v[0] == 'bad' for v in r.values())
+    return not n or n == 1 and k in ok
+
+
+def passes():
+    return json.load(open(OKS, encoding='utf-8')) if os.path.exists(OKS) else {}
+
+
+def rows():
+    """關卡要看的每一句：(哪裡, 句子的編號, 句子)"""
     for lang, f in files([]):
-        see(lang + os.path.basename(f)[:-4], lines(C.parse(f)))
+        yield from ((lang + os.path.basename(f)[:-4], k, s) for k, _, s in lines(C.parse(f)))
     for name, _, _, ls in [*more(), *zero_rows(), *story_rows(), *play_rows(), *boss_rows()]:
-        see(name, ls)
+        yield from ((name, k, s) for k, _, s in ls)
+
+
+def let(args):
+    """pass 理由 字…：把只有一個 AI 說錯、句子裡有這些字的放行"""
+    db, ok = load(), passes()
+    for x in args[1:]:
+        hit = [(w, k, s) for w, k, s in rows() if x in s and any(v[0] == 'bad' for v in db.get(k, {}).values())]
+        if len({k for _, k, _ in hit}) != 1:
+            sys.exit('「%s」對到 %d 句，要剛好一句' % (x, len({k for _, k, _ in hit})))
+        w, k, s = hit[0]
+        if sum(v[0] == 'bad' for v in db[k].values()) > 1:
+            sys.exit('兩個以上的 AI 說錯，要改，不能放行：%s %s' % (w, s[:60]))
+        ok[k] = [s[:80], args[0]]
+        print('放行 %s %s' % (w, s[:60]))
+    json.dump(dict(sorted(ok.items())), open(OKS, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0)
+
+
+def gate():
+    """每一句的狀況：(還沒四個問完的, 有人說 bad、還沒放行的)，各是 [(哪裡, 句子)]"""
+    db, ok, wait, bad = load(), passes(), [], []
+    for where, k, s in rows():
+        r = db.get(k, {})
+        if len(r) < 4:
+            wait.append((where, s))
+        if not fine(k, r, ok):
+            bad.append((where, s))
     return wait, bad
 
 
@@ -565,7 +615,7 @@ def show_gate(args):
 
 
 def show(args):
-    db, tot, bad, wait = load(), 0, 0, 0
+    db, ok, tot, bad, wait = load(), passes(), 0, 0, 0
     if GROUPS & set(args):
         for name, lang, _, ls in (more() if 'more' in args else boss_rows(args) if 'boss' in args else story_rows(args) if 'story' in args else play_rows(args) if 'show' in args else zero_rows(args)):
             print('== ' + name)
@@ -573,7 +623,7 @@ def show(args):
                 r = db.get(k, {})
                 tot += 1
                 wait += len(r) < 4
-                b = [m for m in r if r[m][0] == 'bad']
+                b = [m for m in r if r[m][0] == 'bad' and not fine(k, r, ok)]
                 n = [m for m in r if r[m][0] == 'note']
                 if b or len(n) >= 3:
                     bad += bool(b)
@@ -589,7 +639,7 @@ def show(args):
             r = db.get(k, {})
             tot += 1
             wait += len(r) < 4
-            b = [m for m in r if r[m][0] == 'bad']
+            b = [m for m in r if r[m][0] == 'bad' and not fine(k, r, ok)]
             n = [m for m in r if r[m][0] == 'note']
             if b or (kind.startswith('學習者') and len(n) >= 3) or ('all' in args and len(n) >= 2):
                 bad += bool(b)
@@ -603,4 +653,4 @@ if __name__ == '__main__':
     if sys.prefix == sys.base_prefix:
         sys.exit(subprocess.run([C.VENV, os.path.abspath(__file__)] + sys.argv[1:]).returncode)
     sys.stdout.reconfigure(encoding='utf-8')
-    {'run': run, 'show': show, 'gate': show_gate}[sys.argv[1]](sys.argv[2:])
+    {'run': run, 'show': show, 'gate': show_gate, 'pass': let}[sys.argv[1]](sys.argv[2:])

@@ -73,6 +73,11 @@ TAP = """(pick) => {
 }"""
 
 
+def ep(no):
+    """故事 601～612 叫「話」，文章 613～624 叫「篇」，都從 1 數起"""
+    return (no - 612, '篇') if no > 612 else (no - 600, '話')
+
+
 def main():
     tot, bad, roll = 0, collections.Counter(), collections.Counter()
     for arg in [x for x in sys.argv[1:] if x != 'quiet'] or ['ja', 'en']:
@@ -167,7 +172,7 @@ def main():
                         p.evaluate('kk.go("book",{i:%d})' % i)
                         p.wait_for_timeout(250)
                         t = p.evaluate("document.querySelector('.bk .cta').innerText")
-                        if '接著讀第 %d 話' % (no % 100) not in t:
+                        if '接著讀第 %d %s' % ep(no) not in t:
                             no_('目錄沒有寫接著讀', t)
                         tap('.bk .cta', 600)
                         t = p.evaluate("document.querySelector('.cov .cta')?.innerText")
@@ -211,7 +216,7 @@ def main():
                     no_('記住這件事的字', r[1][:3])
                 tap('.foot [data-a=next]')
                 t = p.evaluate("document.querySelector('.res')?.innerText.replace(/\\s+/g,' ')") or ''
-                if '第 %d 話讀完了' % (no % 100) not in t:
+                if '第 %d %s讀完了' % ep(no) not in t:
                     no_('沒有到讀完那一頁', t)
                 look()
                 if p.evaluate('!kk.my().lv[%d]?.end||kk.my().lv[%d].at!==undefined' % (no, no)):

@@ -1,0 +1,65 @@
+@no 20
+@title The Back of the Box
+@zh 感冒藥的盒子背面
+@sum 美國的感冒藥，盒子背面全是字。先看這幾行：吃幾顆、隔多久、吃了不能做什麼。
+@src 藥是編的，寫法跟真的一樣。真的要吃藥，看你手上那一盒，不清楚就問藥師。
+@lv 2
+@voice us-f
+@cast the customer=us-m 客人; the pharmacist=us-f2 藥師
+
+B a tablet | 一顆藥 |
+B every 6 hours | 每 6 個小時 |
+B sleepy | 想睡 | 藥盒上也常寫 drowsy，意思一樣。
+B a warning | 警告、要注意的事 |
+B a pharmacist | 藥師 |
+
+P en-r20-1 | 紙
+# Cold and Flu Tablets | 感冒、流感的藥
+- For fever, sore throat, cough, and runny nose | 發燒、喉嚨痛、咳嗽、流鼻水
+- Adults: Take 2 tablets every 6 hours. | 大人：每 6 個小時吃 2 顆。
+- Do not take more than 8 tablets in 24 hours. | 24 小時內，不要吃超過 8 顆。
+- Do not give this to children under 12. | 不要給未滿 12 歲的小孩吃。
+
+P - | 紙
+# Warnings | 注意
+- This medicine may make you sleepy. | 這個藥可能會讓你想睡。
+- Do not drive after you take it. | 吃了以後不要開車。
+- Do not drink alcohol with it. | 吃這個藥的時候，不要喝酒。
+- Do not take it with other cold medicine. | 不要跟別的感冒藥一起吃。
+- If you're pregnant, ask a doctor first. | 如果懷孕了，先問醫生。
+- Keep out of reach of children. | 請放在小孩拿不到的地方。
+
+P - | 紙
+# Stop Use and Ask a Doctor If | 有下面的情形，停藥去問醫生
+- your fever lasts more than 3 days | 發燒超過 3 天
+- you do not feel better after 7 days | 過了 7 天，還是沒有比較好
+- your skin turns red | 皮膚變紅
+
+P -
+- At the drugstore, a man asked the pharmacist a question. | 在藥局，一位先生問了藥師一個問題。
+> the customer | "It says every six hours. So do I have to wake up at two in the morning?" | 「上面寫每六個小時。那我半夜兩點要起床吃嗎？」
+> the pharmacist | "No, no. If you're asleep, stay asleep." | 「不用不用。睡著了就繼續睡。」
+> the pharmacist | "Take it when you wake up. Just wait at least six hours each time." | 「醒來再吃就好。每次至少隔六個小時就對了。」
+> the customer | "So I don't need my alarm clock?" | 「所以，不用設鬧鐘？」
+> the pharmacist | "Please turn it off. Sleep is medicine, too." | 「請關掉吧。睡覺也是藥。」
+- He bought the medicine and a new pillow. | 他買了藥，還買了一個新枕頭。
+
+q What's the most you can take in 24 hours? | 24 小時內最多可以吃幾顆？ | 8 tablets=8 顆 | 2 tablets=2 顆 | 12 tablets=12 顆 | 1-4
+q Why shouldn't you drive after you take it? | 吃了以後為什麼不要開車？ | You might get sleepy=可能會想睡 | You might get hungry=可能會肚子餓 | You might get a cough=可能會咳嗽 | 2-2
+q You've had a fever for four days. What should you do? | 發燒四天了，該怎麼辦？ | Stop taking it and ask a doctor=停藥，去問醫生 | Take 4 more tablets=再多吃 4 顆 | Drink some wine=喝一點酒 | 3-2
+q Does the man have to wake up at 2 a.m.? | 那位先生半夜兩點要起床嗎？ | No, he can sleep=不用，可以繼續睡 | Yes, every night=要，每天晚上 | Yes, but only once=要，但只有一次 | 4-3
+
+T every 加時間，是每隔多久 | every six hours 是每六個小時一次。藥盒、公車站都這樣寫：every ten minutes 就是每十分鐘一班。 | The bus comes every ten minutes. | 公車每十分鐘一班。
+
+S Take two tablets every six hours. | 每六個小時吃兩顆。 | en-r20-1
+S Don't take more than eight in one day. | 一天不要吃超過八顆。 | en-r20-1
+S Don't drink alcohol with it. | 吃這個藥的時候，不要喝酒。 | en-r20-1
+S It may make you sleepy. | 可能會讓你想睡。 | en-r20-1
+
+W 1-1 cold=感冒; 1-2 for=用來緩解; 1-3 take=吃（藥）; 1-3 2=2（念 two）; 1-4 do not take=不要吃; 1-4 more than=超過; 1-4 8=8（念 eight）; 1-4 in 24 hours=24小時內; 1-5 do not=不要; 1-5 to=（給誰）; 1-5 under 12=未滿12歲
+W 2-2 may=可能會; 2-2 make=讓; 2-2 you=你; 2-3 do not=不要; 2-3 you=你; 2-3 take it=吃了這個藥; 2-4 do not=不要; 2-4 with it=吃這個藥時; 2-5 do not=不要; 2-5 take it=吃這個藥; 2-5 with=跟…一起; 2-5 cold medicine=感冒藥; 2-6 you're pregnant=你懷孕了; 2-6 first=先
+W 3-1 stop use=停藥; 3-2 more than=超過; 3-2 3=3（念 three）; 3-3 you=你; 3-3 do not feel better=還沒覺得好一點; 3-3 7=7（念 seven）
+W 4-1 asked=問了; 4-2 it says=上面寫著; 4-2 every six hours=每六個小時; 4-2 have to=一定要; 4-2 wake up=醒來; 4-2 at two in the morning=在半夜兩點; 4-3 no=不用; 4-3 you're asleep=你睡著了; 4-3 stay asleep=繼續睡; 4-4 take=吃（藥）; 4-4 when=…的時候; 4-4 you=你; 4-4 wake up=醒來; 4-4 just=就; 4-4 wait=等; 4-4 time=次; 4-5 don't=不; 4-6 please=請; 4-6 sleep=睡覺; 4-7 he=他
+W q1 what's=是幾顆; q1 you=你; q1 can=可以; q1 take=吃（藥）; q1 in=在…內; q1 24=24（念 twenty-four）; q1-1 8=8（念 eight）; q1-2 2=2（念 two）; q1-3 12=12（念 twelve）; q2 you=你; q2 take=吃（藥）; q2-1 you=你; q2-1 get sleepy=開始想睡; q2-2 you=你; q2-2 get hungry=開始肚子餓; q2-3 you=你; q2-3 get a cough=開始咳嗽; q3 you've had=你已經有; q3 a fever=發燒; q3 for four days=四天了; q3 you=你; q3-1 stop taking it=停藥; q3-2 take=吃（藥）; q3-2 4 more=再多四顆; q4 does=…嗎; q4 have to=必須; q4 wake up=醒來; q4 2 a.m=凌晨 2 點（念 two a.m.）; q4-1 no=不用; q4-1 he=他; q4-1 can=可以; q4-2 yes=要; q4-3 yes=要
+W s1 take=吃（藥）; s1 every=每隔; s2 don't=不要; s2 take=吃（藥）; s2 more than=超過; s2 in one day=一天內; s3 don't=不要; s3 with it=吃這個藥時; s4 may=可能會; s4 make=讓; s4 you=你
+W t every=每隔

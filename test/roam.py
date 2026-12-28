@@ -10,7 +10,7 @@ lang, deep = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2
 ja = lang == 'ja'
 # 上過幾課、有幾句到期、認過幾個字：每一種按鈕都會出現
 S = {'v': 1, 'lang': lang, 'set': {'quiet': True}, 'seen': {'hi': 1, 'how': 1, 'mic': 1, 'ka': 1}, lang: {
-    'lv': {str(n): {'end': 1, 'at': 1} for n in (101, 102, 103, 1, 2, 601, 701, 401, 501)}, 'item': {'z:101:1:0': {'s': 1, 'due': 5, 'n': 1}, 'z:101:2:0': {'s': 1, 'due': 5, 'n': 1, 'q': 1}}, 'mine': [],
+    'lv': {str(n): {'end': 1, 'at': 1} for n in (101, 102, 103, 1, 2, 601, 613, 701, 401, 501)}, 'item': {'z:101:1:0': {'s': 1, 'due': 5, 'n': 1}, 'z:101:2:0': {'s': 1, 'due': 5, 'n': 1, 'q': 1}}, 'mine': [],
     **({'wd': {'これ': [2, 9], 'それ': [2, 9]}, 'kn': {'あ': 2}} if ja else {})}}
 START = ['home', 'talk', 'review', 'pocket'] + (['jlpt', 'words', 'kanas'] if ja else [])
 # 一顆按鈕是哪一種：它的樣子＋按下去靠的是哪個 data-；同一種只按第一顆

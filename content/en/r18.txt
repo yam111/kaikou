@@ -1,0 +1,69 @@
+@no 18
+@title Heavy Snow Tonight
+@zh 今晚大雪
+@sum 大雪前的新聞。幾點開始下、學校停不停課、今天晚上要先做什麼。
+@src 新聞是編的，寫法跟真的一樣。下大雪以前搶買麵包和牛奶，美國人真的會這樣。
+@lv 2
+@voice us-f
+@cast the store manager=us-m2 店長; a man=us-m 一位先生
+
+B heavy snow | 大雪 | 雨下得很大也是 heavy rain。
+B a storm | 暴風雪、暴風雨 |
+B closed | 停課、沒開 |
+B the power | 電 | the power goes out 就是停電。
+B stay home | 待在家 |
+
+P en-r18-1 | 網
+# Heavy Snow Is Coming Tonight | 今晚有大雪
+- A big winter storm is coming to Maple Falls tonight. | 今天晚上，有一場很大的暴風雪會到楓葉鎮。
+- The snow will start around 8 p.m. | 大概晚上 8 點開始下。
+- It won't stop until Friday afternoon. | 要到星期五下午才會停。
+- We could get 10 to 14 inches. That's about 25 to 35 centimeters. | 可能會積 10 到 14 英寸，大約是 25 到 35 公分。
+
+P - | 網
+# Schools and Roads | 學校和道路
+- All schools will be closed on Friday. | 所有學校星期五停課。
+- The buses will stop running at 9 tonight. | 公車今晚 9 點停開。
+- If you don't have to drive, stay home. | 如果不是非開車不可，就待在家。
+- If you have to go out, put a warm blanket in the car. | 如果一定要出門，車上放一條保暖的毯子。
+
+P - | 網
+# Before the Snow Starts | 下雪以前
+- Charge your phone. The power might go out. | 手機先充電。可能會停電。
+- Get enough food and water for three days. | 準備夠吃三天的食物和水。
+- Find your flashlight now, not in the dark. | 手電筒現在就找出來，不要等停電了才摸黑找。
+- Call your older neighbors. Do they need anything? | 打給年紀大的鄰居，問問他們缺不缺東西。
+
+P -
+- At the supermarket, the line was very long. | 超市裡，隊伍排得很長。
+> the store manager | "The bread is gone, and the milk is gone. It happens every time." | 「麵包沒了，牛奶也沒了。每次都這樣。」
+- It's true. Before a big storm, many Americans buy bread and milk. | 是真的。暴風雪來之前，很多美國人都去買麵包和牛奶。
+- People joke that everyone is making French toast. | 大家都開玩笑說，每個人都要做法式吐司。
+- We asked one man, "What did you get?" | 我們問一位先生：「您買到了什麼？」
+> a man | "Eleven cans of corn. That's all they had." | 「十一罐玉米。只剩這個了。」
+
+P - | 網
+- We'll have more news at 10. | 10 點會有更多消息。
+- Stay warm, and stay safe. | 注意保暖，注意安全。
+- And if you need corn, ask that man. | 如果你需要玉米，去問那位先生。
+
+q When will the snow start? | 雪什麼時候開始下？ | Around 8 tonight=今晚大概 8 點 | On Friday afternoon=星期五下午 | Around 10 tonight=今晚大概 10 點 | 1-3
+q What will happen on Friday? | 星期五會怎麼樣？ | The schools will be closed=學校停課 | The buses will be free=公車免費 | The stores will have more milk=店裡會有更多牛奶 | 2-2
+q Why should you charge your phone? | 為什麼要先幫手機充電？ | The power might go out=可能會停電 | The bus might be late=公車可能會晚到 | The phone might get wet=手機可能會弄濕 | 3-2
+q What did the man buy? | 那位先生買了什麼？ | Corn=玉米 | Bread and milk=麵包和牛奶 | French toast=法式吐司 | 4-6
+
+T might 是可能會 | 還不確定的事，用 might 或 could，意思是可能會。用 will，就是會。新聞裡差很多，聊天時也一樣。 | I might be late. | 我可能會晚到。
+
+S A big storm is coming tonight. | 今天晚上有很大的暴風雪。 | en-r18-1
+S The schools will be closed on Friday. | 星期五學校停課。 | en-r18-1
+S The power might go out. | 可能會停電。 | en-r18-1
+S If you don't have to drive, stay home. | 如果不是非開車不可，就待在家。 | en-r18-1
+
+W 1-2 winter storm=暴風雪; 1-3 around=大約; 1-3 8=8 點（念 eight）; 1-3 p.m=晚上; 1-4 won't stop until=要到…才會停; 1-5 we=我們這裡; 1-5 could=可能會; 1-5 get=積雪達; 1-5 10=10（念 ten）; 1-5 14=14（念 fourteen）; 1-5 that's=那就是; 1-5 about=大約; 1-5 25=25（念 twenty-five）; 1-5 35=35（念 thirty-five）
+W 2-2 be closed=停課; 2-3 stop running=停開; 2-3 9=9 點（念 nine）; 2-4 you=你; 2-4 don't have to=不必; 2-5 you=你; 2-5 have to=一定要; 2-5 go out=出門; 2-5 a=一條
+W 3-1 before=在…之前; 3-2 go out=停電; 3-3 get=準備; 3-4 in the dark=在黑暗中; 3-5 they=他們; 3-5 anything=任何東西
+W 4-1 line=隊伍; 4-1 was=當時是; 4-2 is gone=沒了; 4-2 happens=發生; 4-3 it's=這是; 4-3 before=在…之前; 4-3 a=一場; 4-4 people=大家; 4-4 is making=正在做; 4-5 asked=問了; 4-5 you=您; 4-5 get=買到; 4-6 of=（不用翻）; 4-6 they=他們
+W 5-1 we'll=我們會; 5-1 10=10 點（念 ten）; 5-2 stay warm=注意保暖; 5-2 stay safe=注意安全; 5-3 and=還有; 5-3 you=你
+W q1 when=什麼時候; q1-1 around=大約; q1-1 8=8 點（念 eight）; q1-3 around=大約; q1-3 10=10 點（念 ten）; q2-1 be closed=停課; q2-2 be free=免費; q3 you=你; q3-1 go out=停電; q3-2 be late=晚到
+W s1 a=一場; s2 be closed=停課; s3 go out=停電; s4 you=你; s4 don't have to=不必
+W t be late=晚到

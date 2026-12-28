@@ -1,0 +1,73 @@
+@no 19
+@title New York for $30 a Day
+@zh 一天只花 30 美元玩紐約
+@sum 紐約什麼都貴。他給自己 30 美元玩一整天，每一塊錢都記下來。
+@src 遊記是編的。渡輪和公園免費、地鐵一趟 3 美元，照 2026 年查到的寫；吃的是大概的價錢。
+@lv 2
+@voice us-m
+
+B expensive | 貴 |
+B one ride | 搭一趟 | 坐一次車、一次船，都叫 a ride。
+B a slice | 一片 | 披薩、蛋糕、麵包都用這個。
+B the ferry | 渡輪 |
+B exactly | 剛好、一點不差 |
+
+P en-r19-1
+# New York for $30 a Day | 一天 30 美元玩紐約
+- Everyone says New York is expensive. | 大家都說紐約很貴。
+- They're right. | 他們說得沒錯。
+- So I made a rule: thirty dollars for the whole day. | 所以我定了一個規則：一整天只能花三十美元。
+- Here's what I did, and what I paid. | 以下是我做了什麼、花了多少。
+
+P -
+# Morning: $8 | 早上：8 美元
+- I took the subway downtown. One ride is $3. | 我搭地鐵往南走。搭一趟 3 美元。
+- I got a bagel and a coffee from a cart for about $5. | 我在餐車買了貝果和咖啡，大約 5 美元。
+- Then I got on the Staten Island Ferry. | 然後，我搭上史坦頓島渡輪。
+- It's free. Really free. You don't even need a ticket. | 免費，真的免費，連票都不用。
+- From the boat, I saw the Statue of Liberty. | 從船上，我看到了自由女神。
+
+P -
+# Afternoon: $7 | 下午：7 美元
+- I took the subway again. That's another $3. | 我又搭了地鐵，又是 3 美元。
+- For lunch, I got a big slice of cheese pizza for about $4. | 午餐，我買了一大片起司披薩，大約 4 美元。
+- I ate it on the street, like everyone else. | 我跟大家一樣，在街上吃。
+- Then I walked the High Line. | 然後，我去走高線公園。
+- It used to be a train track. Now it's a park above the street. | 它以前是鐵路，現在是街道上方的一座公園。
+- That's free, too. | 那裡也是免費的。
+
+P -
+# Evening: $15 | 晚上：15 美元
+- One more ride: $3. Dumplings in Chinatown: about $6. | 再搭一趟車：3 美元。中國城的餃子：大約 6 美元。
+- The ride home was $3. That made $27. | 回去的車是 3 美元。加起來 27 美元。
+- In the station, a woman was playing the violin. | 車站裡，有一位女士在拉小提琴。
+- She was so good that I missed my train. | 她拉得太好，害我錯過了一班車。
+- I gave her my last three dollars. | 我把最後的三塊錢給了她。
+- So my day cost exactly thirty dollars. | 所以，我這一天剛好花了三十美元。
+
+P -
+# One More Thing | 還有一件事
+- Back at the hotel, I felt very proud. | 回到飯店，我覺得自己很厲害。
+- I was hungry, so I ate the nuts in my room. | 我肚子餓，就吃了房間裡的堅果。
+- The nuts were fourteen dollars. | 那包堅果十四美元。
+
+q How much is the ferry? | 渡輪要多少錢？ | It's free=免費 | It's $3=3 美元 | It's $30=30 美元 | 2-5
+q What did he see from the boat? | 他從船上看到了什麼？ | The Statue of Liberty=自由女神 | The High Line=高線公園 | Chinatown=中國城 | 2-6
+q What was the High Line before? | 高線公園以前是什麼？ | A train track=鐵路 | A street market=街上的市場 | A hotel=飯店 | 3-6
+q How much were the nuts? | 那包堅果多少錢？ | Fourteen dollars=14 美元 | Four dollars=4 美元 | Thirty dollars=30 美元 | 5-4
+
+T free 有兩個意思 | 講價錢的時候，free 是免費；講人的時候，free 是有空。看前後在講什麼，就不會弄錯。 | The ferry is free. Are you free on Sunday? | 渡輪是免費的。你星期天有空嗎？
+
+S The Staten Island Ferry is free. | 史坦頓島渡輪是免費的。 | en-r19-1
+S You can see the Statue of Liberty from the boat. | 從船上看得到自由女神。 | en-r19-1
+S A big slice of pizza is about four dollars. | 一大片披薩大約四美元。 | en-r19-1
+S Before the nuts, my day cost exactly thirty dollars. | 吃堅果以前，我這一天剛好花了三十美元。 | en-r19-1
+
+W 1-1 for=花; 1-1 30=30 美元（念 thirty dollars）; 1-1 a day=每天; 1-2 says=說; 1-3 they're right=他們說得對; 1-4 made=訂了; 1-4 for the whole day=供一整天用; 1-5 here's=以下是; 1-5 what i did=我做了什麼; 1-5 what i paid=我花了多少
+W 2-1 8=8 美元（念 eight dollars）; 2-2 took=搭了; 2-2 downtown=往南邊; 2-2 3=3 美元（念 three dollars）; 2-3 got=買了; 2-3 a bagel=一個貝果; 2-3 a coffee=一杯咖啡; 2-3 a cart=一台餐車; 2-3 for=花了; 2-3 about=大約; 2-3 5=5 美元（念 five dollars）; 2-4 then=然後; 2-4 got on=搭上了; 2-5 really=真的; 2-5 you=你; 2-5 don't even need=連…都不用
+W 3-1 7=7 美元（念 seven dollars）; 3-2 took=搭了; 3-2 another=又是; 3-2 3=3 美元（念 three dollars）; 3-3 for lunch=當午餐; 3-3 got=買了; 3-3 a big slice of=一大片; 3-3 for=花了; 3-3 about=大約; 3-3 4=4 美元（念 four dollars）; 3-4 like=跟…一樣; 3-5 then=然後; 3-5 high line=高線公園; 3-6 used to be=以前是; 3-6 it's=它是
+W 4-1 15=15 美元（念 fifteen dollars）; 4-2 one more ride=再搭一趟車; 4-2 3=3 美元（念 three dollars）; 4-2 about=大約; 4-2 6=6 美元（念 six dollars）; 4-3 ride home=回家的車程; 4-3 was=當時要; 4-3 3=3 美元（念 three dollars）; 4-3 that made=這樣加起來是; 4-3 27=27 美元（念 twenty-seven dollars）; 4-4 was playing=當時正在拉; 4-5 was so good that=拉得好到讓…; 4-5 missed=錯過了; 4-5 train=地鐵列車; 4-6 her=她; 4-6 last=最後的; 4-7 day=這一天; 4-7 exactly=剛好
+W 5-2 back at=回到; 5-3 was hungry=當時肚子餓; 5-4 were=當時要
+W q1-2 3=3 美元（念 three dollars）; q1-3 30=30 美元（念 thirty dollars）; q2 he=他; q2-2 high line=高線公園; q3 was=以前是; q3 high line=高線公園; q3 before=以前; q3-2 street market=街頭市集; q4 how much were=…多少錢
+W s2 you=你; s2 can see=看得到; s3 a big slice of=一大片; s3 about=大約; s4 before=在…之前; s4 day=這一天; s4 exactly=剛好
+W t are you=你…嗎; t free=有空

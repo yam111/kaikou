@@ -10,7 +10,7 @@ import { dueItems, fetching } from './path.js';
 import './talk.js';
 import './stage.js';
 import './pocket.js';
-import { nextEp } from './story.js';
+import { nextEp, EP, sayOf } from './story.js';
 import './show.js';
 import './exam.js';
 import './kana.js';
@@ -56,15 +56,16 @@ const manRows = () => Object.entries(KINDS).map(([k, [p, sub]]) => {
   const S = C().man.filter(l => kindOf(l.no) === k), n = S.filter(l => my().lv[l.no]?.end).length;
   return S.length ? `<button class="row1" data-kind="${k}">${pic(p)}<span><b>${k}</b><small>${n ? `上完 ${n}／${S.length} 課` : `${sub}。${S.length} 課`}</small></span>${ico('next')}</button>` : '';
 }).join('');
-// 讀故事：一本一列
+// 讀故事、讀文章：一本一列
 const bookRows = () => C().story.map((b, i) => {
   const n = b.list.filter(e => my().lv[e.no]?.end).length, e = nextEp(b), mid = e && my().lv[e.no]?.at;
-  return `<button class="row1" data-book="${i}">${pic('book-open-text')}<span><b>讀故事</b><small>${mid ? `接著讀第 ${e.no % 100} 話：${esc(e.zh)}` : n ? `讀完 ${n}／${b.list.length} 話` : `《${esc(b.zh)}》一頁一頁聽著讀，不懂的字點一下就有中文。${b.list.length} 話`}</small></span>${ico('next')}</button>`;
+  const u = b.u || '話';
+  return `<button class="row1" data-book="${i}">${pic(b.u ? 'newspaper' : 'book-open-text')}<span><b>${sayOf(u).open}</b><small>${mid ? `接著讀第 ${EP(e.no)} ${u}：${esc(e.zh)}` : n ? `讀完 ${n}／${b.list.length} ${u}` : `${b.row ? esc(b.row) : `《${esc(b.zh)}》一頁一頁聽著讀，不懂的字點一下就有中文。`}${b.list.length} ${u}`}</small></span>${ico('next')}</button>`;
 }).join('');
 // 聽短劇：一齣一列
 const showRows = () => C().show.map((b, i) => {
   const n = b.list.filter(e => my().lv[e.no]?.end).length, e = nextEp(b), mid = e && my().lv[e.no]?.at;
-  return `<button class="row1" data-show="${i}">${pic('television-simple')}<span><b>聽短劇</b><small>${mid ? `接著聽第 ${e.no % 100} 集：${esc(e.zh)}` : n ? `聽完 ${n}／${b.list.length} 集` : `《${esc(b.zh)}》練聽平常講話的速度。講快黏在一起的，一句一句拆給你看。${b.list.length} 集`}</small></span>${ico('next')}</button>`;
+  return `<button class="row1" data-show="${i}">${pic('television-simple')}<span><b>聽短劇</b><small>${mid ? `接著聽第 ${EP(e.no)} 集：${esc(e.zh)}` : n ? `聽完 ${n}／${b.list.length} 集` : `《${esc(b.zh)}》練聽平常講話的速度。講快黏在一起的，一句一句拆給你看。${b.list.length} 集`}</small></span>${ico('next')}</button>`;
 }).join('');
 // 考日檢：做過幾題、模擬考考了幾回
 const examRow = () => {

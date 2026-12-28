@@ -1,0 +1,71 @@
+@no 15
+@title Reviews of The Corner Cup
+@zh 咖啡店的評論
+@sum 同一家咖啡店，有人給五顆星，有人給一顆。奇怪的是，兩個人講的是同一件事。
+@lv 1
+@voice us-f
+@cast Mia=us-f2 米亞; Carl=us-m2 卡爾; Ben=us-m 小班; Owner=us-of 老闆
+
+B a review | 評論 |
+B full of | 到處都是 |
+B a muffin | 瑪芬蛋糕 | 一個人吃的小蛋糕。
+B one bite | 一口 |
+B a seat | 座位 |
+
+P en-r15-1 | 網
+# The Corner Cup | 街角咖啡
+- Open every day, 7 a.m. to 6 p.m. | 每天營業，早上 7 點到晚上 6 點
+- Coffee, tea, and fresh muffins | 咖啡、茶、新鮮的瑪芬
+- Free Wi-Fi | 免費無線網路
+- Dogs are welcome! | 歡迎帶狗來！
+
+P - | 網
+* ★★★★★ | 五顆星
+> Mia | This place is full of dogs! | 這裡到處都是狗！
+> Mia | A big brown dog sat on my feet. | 有一隻棕色大狗坐在我的腳上。
+> Mia | The coffee is great, too. | 咖啡也很棒。
+> Mia | Best day ever. | 有史以來最棒的一天。
+
+P - | 網
+* ★☆☆☆☆ | 一顆星
+> Carl | This place is full of dogs. | 這裡到處都是狗。
+> Carl | A big brown dog ate my muffin. | 有一隻棕色大狗吃了我的瑪芬。
+> Carl | That muffin was four dollars. | 那個瑪芬四塊錢。
+> Carl | I didn't get one bite. | 我連一口都沒吃到。
+
+P - | 網
+* ★★★★☆ | 四顆星
+> Ben | The coffee is good, and the people are nice. | 咖啡好喝，人也很好。
+> Ben | But the Wi-Fi is really slow. | 可是，網路真的很慢。
+> Ben | And there aren't many seats. | 座位也不多。
+> Ben | Come early, and bring a book. | 早點來，帶一本書。
+
+P - | 網
+> Owner | We're so sorry, Carl. | 卡爾，真的很抱歉。
+> Owner | Please come back. Your next muffin is free. | 請再來一次。下一個瑪芬免費。
+* ★★★★☆ | 四顆星
+> Carl | I went back today, and I got my free muffin. | 我今天又去了，拿到了免費的瑪芬。
+> Carl | It was really good. | 真的很好吃。
+> Carl | The brown dog was there, too. | 那隻棕色的狗也在。
+> Carl | This time, we shared. | 這次，我們一起吃。
+
+Q 可以帶狗去嗎？ | 可以 | 不行 | 只有早上可以 | 1-5
+Q 米亞為什麼給五顆星？ | 她喜歡狗，咖啡也好喝 | 網路很快 | 瑪芬不用錢 | 2-2
+Q 卡爾為什麼只給一顆星？ | 狗吃了他的瑪芬 | 咖啡太貴 | 店員不客氣 | 3-3
+Q 小班覺得哪裡不好？ | 網路很慢 | 咖啡不好喝 | 狗太多 | 4-3
+Q 第二次去，卡爾的瑪芬是誰吃的？ | 他和狗一起吃 | 又被狗吃掉 | 他自己吃光 | 5-7
+
+T 看評論，先找大家都提到的事 | 米亞和卡爾都說到處是狗，那應該就是真的。好不好，看你喜不喜歡狗。小班先誇了兩句，but 後面是他不滿意的地方。 | The coffee is good, but the Wi-Fi is slow. | 咖啡好喝，可是網路很慢。
+
+S The coffee is great. | 咖啡很棒。 | en-r15-1
+S But the Wi-Fi is really slow. | 可是網路真的很慢。 | en-r15-1
+S This place is full of dogs. | 這裡到處都是狗。 | en-r15-1
+S Come early, because there aren't many seats. | 早點來，因為座位不多。 | en-r15-1
+
+W 1-2 open=營業; 1-2 every day=每天; 1-2 p.m=晚上; 1-5 are welcome=歡迎…來
+W 2-3 a=一隻; 2-3 feet=雙腳; 2-5 day=一天
+W 3-3 a=一隻; 3-4 was=當時賣; 3-5 get=吃到
+W 4-2 good=好喝; 4-2 people=人; 4-2 nice=親切的; 4-3 really=真的; 4-4 and=而且; 4-4 there aren't=沒有; 4-5 a=一本
+W 5-1 we're=我們; 5-2 please=請; 5-2 next=下一個; 5-4 got=拿到了; 5-5 was=是（當時）; 5-5 really=真的; 5-5 good=好吃; 5-6 was=當時在; 5-7 this time=這次
+W s2 really=真的; s4 there aren't=沒有
+W t good=好喝

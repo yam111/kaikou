@@ -587,6 +587,29 @@ u{text-decoration:none}
 /* 紙條、招牌：淺色的一張紙，故事裡真的寫在紙上的 */
 .sn.slip{justify-self:center;max-width:100%;padding:13px 20px 14px;border-radius:4px;background:#efe6d0;color:#2a2318;box-shadow:0 8px 22px #0007;transform:rotate(-.7deg);text-align:center}
 .slip rt{color:#6b5f48}.slip .ro{color:#6b5f48}.slip .zh,.zh1 .slip .zh{display:block;color:#5c513d;font-size:14.5px}.slip .w.on{color:#9a4a10}.slip .w.at{background:#d9a64766}
+/* 還沒念到的紙條：字變淡，紙不要變灰。文章裡的紙條是要讀的，中文等他按了才出來 */
+.run .sn.slip:not(.now){opacity:1}.run .sn.slip:not(.now) .ln,.run .sn.slip:not(.now) .by{opacity:.5}
+.tx.art .slip .zh{display:none}.tx.art.zh1 .slip .zh{display:block}
+/* 整頁就是一張紙：公告、食譜、藥盒（paper），或手機上看的評論、信、新聞（web） */
+.tx.sheet{gap:11px;padding:20px 18px 22px;color:#2a2318;box-shadow:0 10px 26px #0007}
+.sheet.paper{border-radius:3px;background:linear-gradient(#f4ecd9,#ece2ca)}
+.sheet.web{border-radius:18px;background:#eef0f3;color:#1f2530}
+.sheet rt,.sheet .ro{color:#6b5f48}.sheet.web rt,.sheet.web .ro{color:#5d6675}
+.sheet .zh{color:#5c513d}.sheet.web .zh{color:#515b6b}
+.sheet .w.on{color:#9a4a10}.sheet .w.at{background:#d9a64766}
+.sheet .by{color:#6b5f48}.sheet.web .by{color:#46516a}
+.sheet .sn.said{border-color:#c5b797}.sheet.web .sn.said{border-color:#b9c2d0}
+/* 標題：紙上的置中、底下一條線；手機上的靠左 */
+.sn.h .ln .fo{font-weight:700;font-size:22px}
+.sheet.paper .sn.h{text-align:center;padding-bottom:9px;margin-bottom:3px;border-bottom:2px solid #2a231826;border-radius:0}
+.tx:not(.sheet) .sn.h{margin-top:4px}.tx:not(.sheet) .sn.h .fo{color:var(--lamp)}
+/* 第幾步：前面一個圓圈數字 */
+.sn.st{padding-left:39px}.sn.st:before{content:attr(data-n);position:absolute;left:0;top:7px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--fo);background:#2a2318;color:#f4ecd9}
+.sheet.web .sn.st:before{background:#1f2530;color:#eef0f3}
+[data-lang=en] .sn.st:before{top:2px}
+/* 幾顆星 */
+.sn.only .fo{font-size:21px;letter-spacing:.09em;color:#c07a12}.sn.only .zh,.zh1 .sn.only .zh{display:block;font-size:13.5px;line-height:1.4}
+.cov .note.src{font-size:14.5px;color:var(--dim)}
 /* 電話響、敲東西的聲音：不是寫在紙上的，斜斜地浮在那裡 */
 .sn.sfx{justify-self:center;text-align:center;transform:rotate(-2.2deg)}.sn.sfx .ln .fo{font-size:21px;font-weight:700;letter-spacing:.07em;color:var(--lamp)}.sfx .zh,.zh1 .sfx .zh{display:block;color:#a9b2c2;font-size:14.5px}
 /* 下面：點到的那一句、聽、慢、中文 */

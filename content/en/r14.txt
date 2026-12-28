@@ -1,0 +1,67 @@
+@no 14
+@title Easy Banana Pancakes
+@zh 香蕉鬆餅的做法
+@sum 一份簡單的食譜：要準備什麼、照什麼順序做。最後看看，翻得太用力會怎樣。
+@lv 1
+@voice us-f
+
+B mash | 壓成泥 |
+B mix | 攪拌 |
+B batter | 麵糊 | 拌好了、還沒煎的那一碗。
+B a pan | 平底鍋 |
+B flip | 翻面 |
+
+P en-r14-1 | 紙
+# Easy Banana Pancakes | 簡單的香蕉鬆餅
+- Makes ten small pancakes | 可以做十片小鬆餅
+- 2 very ripe bananas | 2 根很熟的香蕉
+- 1 cup of flour | 1 杯麵粉
+- 2 teaspoons of baking powder | 2 茶匙泡打粉
+- 1 egg | 1 顆蛋
+- 1 cup of milk | 1 杯牛奶
+- A little butter for the pan | 一點奶油，煎的時候用
+
+P - | 紙
+1 Mash the bananas in a big bowl. | 在大碗裡，把香蕉壓成泥。
+2 Add the egg and the milk. Mix well. | 加蛋和牛奶，攪拌均勻。
+3 Add the flour and the baking powder. | 加麵粉和泡打粉。
+4 Mix a little. Don't mix too much. | 稍微拌一下，不要拌過頭。
+5 Put some butter in a hot pan. | 鍋子熱了，放一點奶油。
+6 Pour in some batter. Wait for bubbles. | 倒一些麵糊進去，等它冒泡泡。
+7 Flip it! Cook for one more minute. | 翻面！再煎一分鐘。
+
+P - | 紙
+# Tips | 小訣竅
+- Black bananas are the best. They're very sweet. | 變黑的香蕉最好，很甜。
+- Small lumps are OK. | 有一點小顆粒，沒關係。
+- The first pancake is always ugly. | 第一片永遠很醜。
+- That one is for the cook. | 那一片是給做的人吃的。
+
+P -
+- I tried this today. | 我今天試做了。
+- My bananas were black. Good. | 我的香蕉是黑的。很好。
+- I saw the bubbles. Good. | 我看到泡泡了。很好。
+- I flipped it really high. | 我翻得超級高。
+- Now it's on the ceiling. | 現在它在天花板上。
+- My dog is waiting under it. | 我的狗在下面等著。
+- The second one was perfect. | 第二片很完美。
+
+Q 一開始要先做什麼？ | 把香蕉壓成泥 | 把奶油放進鍋子 | 加麵粉 | 2-1
+Q 加了麵粉以後，要怎麼拌？ | 稍微拌一下就好 | 拌到完全沒有顆粒 | 不用拌 | 2-4
+Q 麵糊倒進鍋子，要等到什麼？ | 冒泡泡 | 變黑 | 奶油不見 | 2-6
+Q 哪一種香蕉最好？ | 變黑的 | 綠色的 | 特別大的 | 3-2
+Q 他的第一片鬆餅，現在在哪裡？ | 天花板上 | 狗的肚子裡 | 盤子裡 | 4-5
+
+T 食譜直接用動詞開頭 | Mash、Add、Mix，都是在一步一步教你做，不是兇你。真的要請人幫忙，前面加 Can you，後面加 please。 | Can you mix this, please? | 可以幫我攪拌一下嗎？
+
+S First, mash the bananas. | 先把香蕉壓成泥。 | en-r14-1
+S Add an egg and some milk. | 加一顆蛋和一些牛奶。 | en-r14-1
+S After you add the flour, don't mix too much. | 加了麵粉以後，不要拌過頭。 | en-r14-1
+S When you see bubbles, flip it. | 看到泡泡就翻面。 | en-r14-1
+
+W 1-3 2=2（念 two）; 1-4 of=（不用翻）; 1-5 of=（不用翻）; 1-7 of=（不用翻）; 1-8 a little=一點
+W 2-2 mix=攪拌; 2-2 well=均勻; 2-4 mix=攪拌; 2-4 a little=稍微; 2-4 don't=不要; 2-6 some=一些; 2-6 wait for=等待; 2-7 cook=煎; 2-7 one more minute=再一分鐘
+W 3-2 the best=最好; 3-3 ok=沒關係; 3-4 first=第一; 3-5 that one=那一片; 3-5 cook=做鬆餅的人
+W 4-2 were=當時是; 4-4 really=很; 4-4 high=高; 4-5 it's=它在; 4-7 second one=第二片; 4-7 was=當時是
+W s1 first=先; s2 an=一顆; s3 after=…以後; s3 you=你; s3 don't=不要; s3 mix=攪拌; s4 when=…的時候; s4 you=你
+W t can you=可以請你…嗎; t mix=攪拌; t please=麻煩你了

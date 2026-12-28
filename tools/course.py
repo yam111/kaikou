@@ -236,7 +236,7 @@ def romaji(t):
                 r = r.lstrip()
         out.append(r + tail)
     s = ' '.join(x for x in out if x)
-    return re.sub(r'\s+([,.?!])', r'\1', s)
+    return re.sub(r'([!?])\.', r'\1', re.sub(r'\s+([,.?!])', r'\1', s))          # 「すみません！」。→ sumimasen! 後面不要再一個點
 
 
 _tag = None

@@ -195,7 +195,7 @@ export function reviewStep(id) {
     return s && { ...s, k: 'recall', cue: s.cue || '', rid: id, own: taught(+no) };
   }
   if (type === 'f') { const f = d.sby[no]?.fast[+key]; return f ? { ...shuffle(f.ex)[0], k: 'catch', f, rid: id, no: +no } : null; }      // 聽一次，選意思。每次換一句
-  if (type === 'r') { const s = d.sby[no], x = s?.say[+key]; return x ? { ...x, k: 'recall', cue: `故事「${s.title.zh}」裡的`, rid: id, own: s.word, art: x.pic, no: +no } : null; }
+  if (type === 'r') { const s = d.sby[no], x = s?.say[+key]; return x ? { ...x, k: 'recall', cue: `${+no > 612 ? '文章' : '故事'}「${s.title.zh}」裡的`, rid: id, own: s.word, art: x.pic, no: +no } : null; }
   const l = d.by[no];
   if (!l) return null;
   const own = taught(999, l.word), dict = d.common;

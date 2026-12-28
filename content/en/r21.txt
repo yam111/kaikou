@@ -1,0 +1,68 @@
+@no 21
+@title The Smallest Pocket
+@zh 牛仔褲上最小的口袋
+@sum 牛仔褲右邊的口袋裡，還有一個小小的口袋。手機放不下，它到底要放什麼？
+@src 口袋以前放什麼、打仗時改了什麼，照 Levi's 公司網站寫的。
+@lv 3
+@voice us-m
+
+B tiny | 很小很小的 |
+B a pocket watch | 懷錶 | 放在口袋裡的錶，不是戴在手上。
+B a chain | 鏈子 |
+B work clothes | 工作服 |
+B gum | 口香糖 |
+
+P en-r21-1
+- Look at the right front pocket of your jeans. | 看看你的牛仔褲，右前方那個口袋。
+- There's another pocket inside it, and it's tiny. | 裡面還有一個口袋，很小很小。
+- A phone won't fit. You can put a key in, but it's hard to get it out. | 手機放不下。鑰匙放得進去，可是很難拿出來。
+- So why is it there? | 那，它為什麼在那裡？
+- Many people think it's for coins. That's a good guess, but it's wrong. | 很多人以為是放硬幣的。猜得不錯，可是猜錯了。
+
+P -
+- To find the answer, we have to go back to the late 1800s. | 要找答案，得回到十九世紀末。
+- Back then, jeans were work clothes, and they had to be strong. | 那時候，牛仔褲是工作服，一定要耐穿。
+- Many men had a watch, but they didn't wear it on their wrist. | 很多男人有錶，可是不是戴在手腕上。
+- They carried a pocket watch on a chain. | 他們帶的是懷錶，接著一條鏈子。
+- Levi's put a small pocket on its jeans, just for that watch. | Levi's 就在牛仔褲上做了一個小口袋，專門放那只錶。
+- It's still called the watch pocket. | 到現在，它還是叫做「錶袋」。
+
+P -
+- Later, people started to wear watches on their wrists. | 後來，大家開始把錶戴在手腕上。
+- The pocket watch went away, but the little pocket stayed. | 懷錶不見了，小口袋卻留了下來。
+- During World War II, the company had to save metal for the war. | 二次大戰的時候，公司必須把金屬省下來打仗用。
+- So it took the small metal pieces off the watch pocket. | 所以，它把錶袋上的小金屬零件（鉚釘）拿掉了。
+- But it never took off the pocket. | 可是，口袋一直沒有拿掉。
+
+P -
+- Today, people put all kinds of things in it: coins, tickets, even rings. | 現在，大家放什麼的都有：硬幣、票，甚至戒指。
+- Some people never notice it at all. | 有些人從來沒注意到它。
+- I asked my father, "What do you keep in yours?" | 我問我爸：「你的都放什麼？」
+- He thought about it. Then he stuck a finger in and pulled out some very old gum. | 他想了一下，把一根手指伸進去，拿出一片很舊的口香糖。
+- "I was looking for that," he said. | 「我一直在找這個，」他說。
+
+P -
+- Maybe that's the real answer. | 也許，這才是真正的答案。
+- The pocket lost its first job about a hundred years ago. | 這個口袋，大約一百年前就丟了第一份工作。
+- But it's still here, and it's still ready to help. | 可是它還在，也還是隨時可以幫忙。
+
+q What was the tiny pocket for at first? | 那個小口袋，一開始是放什麼的？ | A pocket watch=懷錶 | Coins=硬幣 | A phone=手機 | 2-5
+q In the late 1800s, what were jeans? | 十九世紀末，牛仔褲是什麼？ | Work clothes=工作服 | Expensive clothes=很貴的衣服 | Clothes for children=小孩的衣服 | 2-2
+q What did the company do during World War II? | 二次大戰的時候，公司做了什麼？ | It took off some metal pieces=拿掉一些金屬零件 | It stopped making jeans=不做牛仔褲了 | It made the pocket bigger=把口袋做大 | 3-4
+q What was in his father's tiny pocket? | 他爸爸的小口袋裡有什麼？ | Old gum=很舊的口香糖 | A watch=錶 | Nothing=什麼都沒有 | 4-4
+
+T Back then 是那時候 | 先說是什麼時候，再用 Back then 接下去。後面的動詞用過去的樣子：were、had、lived。 | I came here ten years ago. Back then, I didn't speak any English. | 我是十年前來的。那時候，我一句英文都不會說。
+
+S There's a tiny pocket in your jeans. | 你的牛仔褲上有一個很小的口袋。 | en-r21-1
+S It was for a pocket watch. | 它以前是放懷錶的。 | en-r21-1
+S Today, some people put coins in it. | 現在有些人拿來放硬幣。 | en-r21-1
+S My father keeps old gum in his. | 我爸的放著很舊的口香糖。 | en-r21-1
+
+W 1-1 right=右邊的; 1-1 front=前面的; 1-2 another=另一個; 1-3 you=你; 1-3 can=可以; 1-3 put a key in=把鑰匙放進去; 1-3 it's hard to=要…很難; 1-3 get it out=把它拿出來; 1-5 people=人; 1-5 for=用來放; 1-5 wrong=錯的
+W 2-1 answer=答案; 2-1 have to=必須; 2-1 go back to=回到; 2-1 late 1800s=十九世紀末; 2-2 back then=那時候; 2-2 were=當時是; 2-2 they=它們; 2-2 had to be=當時必須; 2-3 watch=錶; 2-3 they=他們; 2-4 they=他們; 2-5 put=做了; 2-5 just for=專門用來放; 2-5 watch=懷錶; 2-6 still=仍然; 2-6 called=叫做; 2-6 watch pocket=錶袋
+W 3-1 people=大家; 3-1 started to=開始了; 3-2 pocket watch=懷錶; 3-3 save=省下; 3-4 took=拿掉了; 3-4 off=從…上; 3-4 watch pocket=錶袋; 3-5 never took off=從沒拿掉過
+W 4-1 today=現在; 4-1 people=大家; 4-1 things=東西; 4-1 even=甚至; 4-1 rings=戒指; 4-2 people=人; 4-2 at all=一點也（不）; 4-3 asked=問了; 4-3 you=你; 4-4 he=他; 4-4 thought about it=想了一下; 4-4 then=然後; 4-4 stuck a finger in=把一根手指伸進去; 4-4 pulled out=拿出來; 4-4 old=舊的; 4-5 was looking for=一直在找; 4-5 he=他; 4-5 said=說了
+W 5-1 answer=答案; 5-2 lost=丟了; 5-2 first=第一; 5-2 about=大約; 5-2 a hundred=一百; 5-3 it's still here=它還在這裡; 5-3 it's still=它仍然; 5-3 ready to=隨時可以
+W q1 was=以前是; q1 for=用來放…的; q2 in the late 1800s=在十九世紀末; q2 were=當時是; q3-1 took off=拿掉了; q3-2 stopped making=不再做了; q3-3 made=讓…變得; q4 was in=當時在…裡; q4 his=他的; q4-1 old=舊的
+W s1 in=在…上; s2 was for=以前是用來放; s3 today=現在; s3 people=人; s4 old=舊的; s4 his=他的口袋
+W t back then=那時候; t didn't speak any english=一句英文都不會說

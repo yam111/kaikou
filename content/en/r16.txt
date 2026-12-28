@@ -1,0 +1,66 @@
+@no 16
+@title How to Use the Washer
+@zh 洗衣機怎麼用
+@sum 牆上的說明：先做什麼、投多少錢、幾點以前要洗。旁邊還有人在找襯衫。
+@lv 1
+@voice us-m
+
+B a washer | 洗衣機 |
+B a dryer | 烘衣機 |
+B soap | 肥皂、洗衣精 |
+B quarters | 25 分的硬幣 | 四個就是一塊錢。
+B a note | 紙條 |
+
+P en-r16-1 | 紙
+# How to Use the Washer | 洗衣機怎麼用
+1 Put in your clothes. | 把衣服放進去。
+2 Add your soap here. | 洗衣精加在這裡。
+3 Close the door. | 關門。
+4 Pick hot, warm, or cold water. | 選熱水、溫水或冷水。
+5 Put in your quarters. | 投 25 分的硬幣。
+6 Press "Start." | 按「開始」。
+
+P - | 紙
+# Prices | 價錢
+- Small washer: $4 | 小洗衣機：4 塊錢
+- Big washer: $7 | 大洗衣機：7 塊錢
+- Dryer: 25 cents for 6 minutes | 烘衣機：25 分錢，6 分鐘
+- No quarters? Use the change machine. | 沒有 25 分的硬幣？用換錢機。
+- It's next to the front door. | 在大門旁邊。
+
+P - | 紙
+# Please Read This | 請看這裡
+- Don't wash shoes. | 不要洗鞋子。
+- Don't leave your clothes in the dryer. | 不要把衣服留在烘衣機裡。
+- Other people are waiting. | 別人在等。
+- The last wash is at 9 p.m. | 最後一次洗衣是晚上 9 點。
+- We close at 10 p.m. | 我們晚上 10 點關門。
+
+P -
+- There's a note on a dryer. | 有一台烘衣機上，貼著一張紙條。
+= Did you take my blue shirt? It was in this dryer. | 你拿了我的藍襯衫嗎？它本來在這台烘衣機裡。
+- Under that, there's an answer. | 下面有人回了。
+= I'm so sorry! It was with my clothes. It's on the table. | 真的很抱歉！它混在我的衣服裡。我放在桌上了。
+- Under that, there's one more note. | 再下面，還有一張。
+= Thank you! That's my shirt. But now it's very, very small. | 謝謝！是我的襯衫沒錯。可是，現在變得好小好小。
+- Next time, pick cold water. | 下次，選冷水。
+
+Q 門關好以後，接下來做什麼？ | 選水溫 | 投錢 | 按「開始」 | 1-5
+Q 用大洗衣機洗一次，多少錢？ | 7 塊錢 | 4 塊錢 | 25 分錢 | 2-3
+Q 沒有 25 分的硬幣，怎麼辦？ | 用大門旁邊的換錢機 | 刷卡就好 | 回家拿 | 2-5
+Q 晚上 9 點半去，還可以洗嗎？ | 不行，最後一次是 9 點 | 可以，10 點才關門 | 可以，整個晚上都開 | 3-5
+Q 那件藍襯衫，最後怎麼了？ | 變小了 | 找不到了 | 變成白色 | 4-6
+
+T 換零錢怎麼說 | quarter 是 25 分的硬幣，四個一塊錢。洗衣店、停車的機器常常只收這種。跟店員換，就這樣說。 | Can I get some quarters, please? | 可以換一些 25 分的硬幣嗎？
+
+S Put in your clothes and add some soap. | 放衣服進去，加洗衣精。 | en-r16-1
+S Pick cold water. | 選冷水。 | en-r16-1
+S Do you have any quarters? | 你有 25 分的硬幣嗎？ | en-r16-1
+S The last wash is at 9 p.m. | 最後一次洗衣是晚上 9 點。 | en-r16-1
+
+W 1-2 put in=放進去; 1-3 soap=洗衣精; 1-4 close=關上; 1-5 warm=溫的; 1-6 put in=投進去
+W 2-2 4=4 塊錢（念 four dollars）; 2-3 7=7 塊錢（念 seven dollars）; 2-4 25=25（念 twenty-five）; 2-4 6=6（念 six）; 2-5 no=沒有; 2-5 change machine=換幣機; 2-6 it's=它在; 2-6 front door=大門
+W 3-1 please=請; 3-1 read=看; 3-2 don't=不要; 3-2 wash=洗; 3-3 don't=不要; 3-4 people=人; 3-5 last=最後一次; 3-5 wash=洗衣; 3-5 9 p.m=晚上 9 點（念 nine p.m.）; 3-6 close=打烊; 3-6 10 p.m=晚上 10 點（念 ten p.m.）
+W 4-2 did you take=你拿了…嗎; 4-2 blue=藍色的; 4-2 was=本來在; 4-3 answer=回覆; 4-4 i'm so sorry=我真的很抱歉; 4-4 was with=當時跟…在一起; 4-4 it's=它在; 4-5 one more=再一張; 4-6 it's=它; 4-7 next time=下次
+W s1 put in=放進去; s1 soap=洗衣精; s3 do you have any=你有…嗎; s4 last=最後一次; s4 wash=洗衣; s4 9 p.m=晚上 9 點（念 nine p.m.）
+W t can i get=我可以換…嗎; t please=麻煩你了

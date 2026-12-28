@@ -1,4 +1,4 @@
-// 讀故事：一本書十二話，一話五、六頁。先認幾個新的字 → 一頁一頁聽著讀 → 回答幾題 → 記住一個講法 →（想的話）把故事講一遍。
+// 讀故事、讀文章：一本書十二話（文章叫篇），一話五、六頁。先認幾個新的字 → 一頁一頁聽著讀 → 回答幾題 → 記住一個講法 →（想的話）把故事講一遍。
 // 跟上課不一樣的地方：不用開口，可以往前翻；不懂的字點一下，中文就跳出來（每一句的每個字，打包的時候就查好了，tools/story.py）。
 // 一頁念完就停在那裡，按了才翻頁。目錄、認新字、一頁、一題，聽短劇（show.js）也用這裡的。
 import { $, $$, C, ico, pic, head, esc, wait, shuffle, choose, speak, stop, url, follow, hearBtns, btns, item, tales } from './ui.js';
@@ -14,10 +14,15 @@ import { hold } from './fit.js';
 
 export const line = (lang, x, o) => line0(lang, x, { nb: true, ...o });     // 日文照一段一段換行
 const L = () => st().lang;
-export const EP = no => no % 100;
-const bookOf = no => [...C().story, ...C().show].find(b => b.list.some(e => e.no === no));
+// 第幾話：在那一本裡排第幾個（故事 601～612，文章 613～624）
+export const EP = no => { const b = bookOf(no); return b ? b.list.findIndex(e => e.no === no) + 1 : no % 100; };
+export const bookOf = no => [...C().story, ...C().show].find(b => b.list.some(e => e.no === no));
 export const epOf = no => bookOf(no)?.list.find(e => e.no === no), after = no => { const l = bookOf(no).list; return l[l.findIndex(x => x.no === no) + 1]; };      // 下一話
 const endOf = no => !!my().lv[no]?.end;
+// 故事一個叫「話」，文章一個叫「篇」；其他講法也跟著換
+const SAY = { 話: { it: '故事', tell: '把故事講一遍', again: '再把故事講一遍', open: '讀故事' }, 篇: { it: '文章', tell: '講給別人聽', again: '再講給別人聽一次', open: '讀文章' } };
+export const U = no => bookOf(no)?.u || '話';
+export const sayOf = u => SAY[u || '話'];
 // 這本書現在該讀哪一話：讀到一半的、還沒讀的第一話；全部讀完是空的
 export const nextEp = b => b.list.find(e => my().lv[e.no]?.at && !endOf(e.no)) || b.list.find(e => !endOf(e.no));
 
@@ -32,7 +37,7 @@ function shelf(root, b, { title, u, v, to }) {
     ${b.lvs.map(([n, t]) => `<h3 class="sec3">${esc(t)}</h3><div class="path scn2 eps">${b.list.filter(e => e.lv === n).map(e => { const ok = endOf(e.no); return `<button data-no="${e.no}" class="${ok ? 'ok' : e === nx ? 'now' : ''}"><i>${ok ? ico('ok') : ''}</i><span><b>${EP(e.no)}　${esc(e.zh)}</b><small>${zhHtml(e.sum)}</small></span>${ill(e.pic, 'tiny')}</button>`; }).join('')}</div>`).join('')}`;
   root.onclick = e => { const x = e.target.closest('[data-no]'); if (x) go(to, { no: +x.dataset.no }); };
 }
-view('book', (root, { i = 0 }) => shelf(root, C().story[i], { title: '讀故事', u: '話', v: '讀', to: 'tale' }));
+view('book', (root, { i = 0 }) => { const b = C().story[i], u = b.u || '話'; shelf(root, b, { title: sayOf(u).open, u, v: '讀', to: 'tale' }); });
 view('show', (root, { i = 0 }) => shelf(root, C().show[i], { title: '聽短劇', u: '集', v: '聽', to: 'play' }));
 
 // ---------- 一話 ----------
@@ -44,8 +49,8 @@ export function known(s) {
 let zhOn = false;                                                          // 「看中文」開著沒：翻頁還是一樣，換一話就關掉
 
 view('tale', (root, { no }) => {
-  const d = C(), e = epOf(no);
-  if (!d.sby[no]) return fetching(root, () => tales('s'), '正在下載故事');
+  const d = C(), e = epOf(no), u = U(no), W = sayOf(u);
+  if (!d.sby[no]) return fetching(root, () => tales('s'), `正在下載${W.it}`);
   const s = d.sby[no], lv = level(no), own = s.word, c0 = { own, dict: d.dict, no, noun: true };
   const steps = [{ k: 'words' }, ...s.pages.map((p, i) => ({ k: 'page', p, i })), ...s.asks.map((q, i) => ({ k: 'ask', q, i })), { k: 'keep' }];
   let right = 0;                                                           // 第一次就選對的有幾題
@@ -55,9 +60,9 @@ view('tale', (root, { no }) => {
   (async () => {
     const mid = lv.at && !lv.end, [n, all] = known(s), few = n / all < .35, lk = (a, t) => `<button class="lk" data-a="${a}">${t}</button>`;
     root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><span class="sp"></span><span class="ic"></span></div>
-      <div class="scr in cov"><div class="tag">第 ${EP(no)} 話</div><div class="mid">${ill(e.pic, 'pl')}<h1 class="big">${esc(s.title.zh)}</h1>${line(L(), s.title, { zh: false })}<p class="say">${zhHtml(s.sum)}</p>
-        <p class="note">這一話有 ${all} 個不同的字，你學過 ${n} 個。${few ? '還不熟沒關係，' : ''}不會的點一下，中文就跳出來。</p>${few && !my().lv[110]?.end ? '<p class="note">想輕鬆一點，先上「從零開始」再來讀，會順很多。</p>' : ''}</div>
-      <div class="foot"><div class="stack"><button class="cta" data-a="go">${mid ? '接著上次讀' : lv.end ? '再讀一次' : '開始讀'}</button>${mid ? lk('top', '從頭讀') : lv.end ? lk('tell', '把故事講一遍') : ''}</div></div></div>`;
+      <div class="scr in cov"><div class="tag">第 ${EP(no)} ${u}</div><div class="mid">${ill(e.pic, 'pl')}<h1 class="big">${esc(s.title.zh)}</h1>${line(L(), s.title, { zh: false })}<p class="say">${zhHtml(s.sum)}</p>${s.src ? `<p class="note src">${zhHtml(s.src)}</p>` : ''}
+        <p class="note">這一${u}有 ${all} 個不同的字，你學過 ${n} 個。${few ? '還不熟沒關係，' : ''}不會的點一下，中文就跳出來。</p>${few && !my().lv[110]?.end ? '<p class="note">想輕鬆一點，先上「從零開始」再來讀，會順很多。</p>' : ''}</div>
+      <div class="foot"><div class="stack"><button class="cta" data-a="go">${mid ? '接著上次讀' : lv.end ? '再讀一次' : '開始讀'}</button>${mid ? lk('top', '從頭讀') : lv.end ? lk('tell', W.tell) : ''}</div></div></div>`;
     load(s.pages.map(p => p.pic).filter(Boolean));                         // 這一話的圖一次抓好
     preload([s.title, ...s.new].map(x => url(x.a[0])));
     if (!st().set.hush) wait(450).then(() => { const b = $('.cov .ln', root); if (b) speak(s.title, { v: 0, box: b }); });
@@ -93,10 +98,10 @@ view('tale', (root, { no }) => {
     save();
     const nx = after(no), told = lv.told, q = s.asks.length;
     root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><span class="sp"></span><span class="ic"></span></div>
-      <div class="scr in"><div class="res"><div class="kou on"></div><h1>第 ${EP(no)} 話讀完了</h1><p>${tried.size < q ? '' : right === q ? `${q} 題都一次就答對` : right ? `${q} 題，一次就答對 ${right} 題` : '題目都看過了，再讀一次會更清楚'}</p></div>
+      <div class="scr in"><div class="res"><div class="kou on"></div><h1>第 ${EP(no)} ${u}讀完了</h1><p>${tried.size < q ? '' : right === q ? `${q} 題都一次就答對` : right ? `${q} 題，一次就答對 ${right} 題` : '題目都看過了，再讀一次會更清楚'}</p></div>
       <div class="keep"><small>記住這件事</small><b>${esc(s.tip.title)}</b><p>${esc(s.tip.text)}</p></div>
-      <h2 class="sec">這一話的新字</h2><div class="mine">${s.new.map(x => `<div class="it tw">${plainLine(x)}<b>${esc(x.zh)}</b>${btns(x)}</div>`).join('')}</div>
-      <div class="foot stick"><div class="stack">${told && nx ? '' : `<button class="cta" data-a="tell">把故事講一遍（${s.say.length} 句）</button>`}${nx ? `<button class="${told ? 'cta' : 'sub'}" data-a="next">下一話：${esc(nx.zh)}</button>` : ''}${told && nx ? '<button class="sub" data-a="tell">再把故事講一遍</button>' : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
+      <h2 class="sec">這一${u}的新字</h2><div class="mine">${s.new.map(x => `<div class="it tw">${plainLine(x)}<b>${esc(x.zh)}</b>${btns(x)}</div>`).join('')}</div>
+      <div class="foot stick"><div class="stack">${told && nx ? '' : `<button class="cta" data-a="tell">${W.tell}（${s.say.length} 句）</button>`}${nx ? `<button class="${told ? 'cta' : 'sub'}" data-a="next">下一${u}：${esc(nx.zh)}</button>` : ''}${told && nx ? `<button class="sub" data-a="tell">${W.again}</button>` : ''}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     choose(root).then(a => { if (a === 'tell') tell(); else if (a === 'next') go('tale', { no: nx.no }, { replace: true }); else if (a) back(); });
   }
 
@@ -113,9 +118,9 @@ view('tale', (root, { no }) => {
     save();
     const nx = after(no), t = total(c, s.say);
     root.innerHTML = `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><span class="sp"></span><span class="ic"></span></div>
-      <div class="scr in"><div class="res"><div class="kou on"></div><h1>第 ${EP(no)} 話，你${c.tl?.size && !c.pts?.size ? '排得出來' : '講得出來'}了</h1><p>${t ? `${t}。` : ''}這幾句明天會回來考你。</p></div>
+      <div class="scr in"><div class="res"><div class="kou on"></div><h1>第 ${EP(no)} ${u}，你${c.tl?.size && !c.pts?.size ? '排得出來' : '講得出來'}了</h1><p>${t ? `${t}。` : ''}這幾句明天會回來考你。</p></div>
       <div class="mine">${s.say.map(x => { const cs = chips(L(), x, own, C().dict); return item(x, cs, ill(x.pic, 'tiny'), pt(c, x)); }).join('')}</div>
-      <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">下一話：${esc(nx.zh)}</button>` : '<button class="cta" data-a="up">回目錄</button>'}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
+      <div class="foot stick"><div class="stack">${nx ? `<button class="cta" data-a="next">下一${u}：${esc(nx.zh)}</button>` : '<button class="cta" data-a="up">回目錄</button>'}<button class="lk" data-a="up">先到這裡</button></div></div></div>`;
     const a = await choose(root);
     if (a === 'next') go('tale', { no: nx.no }, { replace: true }); else if (a) back();
   }
@@ -157,11 +162,12 @@ function flip(root) {
 // 打開就從第一句念起，念到哪一句、哪個字就亮到哪；點一個字：聲音停住，字的中文跳出來，整句的中文在下面。
 // 回傳 next、prev；離開是 null。at：前面有沒有得翻回去；go：最後一頁那顆按鈕寫什麼
 export async function page(box, s, p, i, at, go = '讀完了，考考我') {
-  const X = p.x, says = X.map((x, k) => k).filter(k => X[k].a), who = s.mix || s.lv < 3;
+  const X = p.x, says = X.map((x, k) => k).filter(k => X[k].a), art = U(s.no) === '篇', who = s.mix || s.lv < 3 || art;
   // 紙上寫的、只給看的：「　」隔開的一截一截，「／」是換行
   const slip = x => { const cut = (t, f) => t.split('／').map(r => `<span class="lr">${r.split('　').map(y => `<span class="ph">${f(y)}</span>`).join(' ')}</span>`).join(''); return `<div class="ln" data-lang="${L()}"><p class="fo" lang="${L()}">${cut(x.t, L() === 'ja' ? rubyHtml : esc)}</p><p class="zh">${cut(x.zh, esc)}</p></div>`; };
-  const one = (x, k) => `<div class="sn${x.sfx ? ' sfx' : x.paper ? ' slip' : x.who ? ' said' : ''}" data-k="${k}">${x.who && who ? `<small class="by">${s.face ? ill(s.face[x.who], 'av') : ''}${esc(s.cast[x.who] || x.who)}</small>` : ''}${x.a ? line(L(), x) : slip(x)}${x.f ? `<p class="fst">聽起來像 <b lang="${L()}">${esc(x.f)}</b></p>` : ''}</div>`;
-  const d = scr(box, '', `${ill(p.pic, 'pl')}<div class="tx${zhOn ? ' zh1' : ''}">${X.map(one).join('')}</div>`,
+  // 文章裡同一個人連著講好幾句，名字寫一次就好
+  const one = (x, k) => `<div class="sn${x.sfx ? ' sfx' : x.paper && !(p.on && x.paper === 1) ? ' slip' : x.who ? ' said' : ''}${x.h ? ' h' : ''}${x.n ? ' st' : ''}${p.on && x.paper === 1 ? ' only' : ''}" data-k="${k}"${x.n ? ` data-n="${x.n}"` : ''}>${x.who && who && !(art && X[k - 1]?.who === x.who) ? `<small class="by">${s.face ? ill(s.face[x.who], 'av') : ''}${esc(s.cast[x.who] || x.who)}</small>` : ''}${x.a ? line(L(), x) : slip(x)}${x.f ? `<p class="fst">聽起來像 <b lang="${L()}">${esc(x.f)}</b></p>` : ''}</div>`;
+  const d = scr(box, '', `${p.on ? '' : ill(p.pic, 'pl')}<div class="tx${art ? ' art' : ''}${zhOn ? ' zh1' : ''}${p.on ? ` sheet ${p.on}` : ''}">${X.map(one).join('')}</div>`,
     `<div class="pick1" hidden></div><div class="ctl"><button data-c="play"></button><button data-c="slow" aria-pressed="${!!st().set.slowly}">${ico('slow')}慢一點</button><button data-c="zh" aria-pressed="${zhOn}">${ico('zh')}看中文</button></div><div class="two">${at ? '<button class="sub" data-a="prev">上一頁</button>' : ''}<button class="cta" data-a="next">${i + 1 < s.pages.length ? '下一頁' : go}</button></div>`, 'tale'), m = $('.mid', d), tx = $('.tx', d), els = $$('.sn', d), pl = $('[data-c=play]', d), pick = $('.pick1', d);
   $('.tag', d).remove();
   let run = 0, on = false, now = 0, hand = false;                          // now：念到 says 的第幾個；hand：他自己捲過，就不要再把畫面拉走
@@ -239,7 +245,7 @@ export async function ask(box, s, q, i, mark) {
   let first = true;
   expect('ok');
   const d = scr(box, `第 ${i + 1} 題，共 ${s.asks.length} 題`, `${fo ? `<div class="qf hl">${line(L(), q, { zh: false })}<p class="lit" hidden>${esc(q.zh)}</p></div>` : para('ask', q.zh)}<div class="opts pick say">${opts.map((o, j) => `<button data-a="${o.ok ? 'ok' : j}">${o.t ? `${plainLine(o)}<em class="lit" hidden>${esc(o.zh)}</em>` : esc(o.zh)}</button>`).join('')}</div><div class="hintp"></div>`,
-    `<div class="stack">${fo ? '<button class="lk" data-a="zh">看不懂？顯示中文</button>' : ''}<button class="lk" data-a="prev">${i ? '回上一題' : show ? '回去再聽一次' : '翻回去看故事'}</button></div>`, 'askp');
+    `<div class="stack">${fo ? '<button class="lk" data-a="zh">看不懂？顯示中文</button>' : ''}<button class="lk" data-a="prev">${i ? '回上一題' : show ? '回去再聽一次' : `翻回去看${sayOf(U(s.no)).it}`}</button></div>`, 'askp');
   preload([q, ...q.opts, src, ...(s.asks[i + 1] ? [s.asks[i + 1]] : [])].filter(x => x.a).map(x => url(x.a[0])));
   if (fo && !st().set.hush) wait(300).then(() => { if (d.isConnected) speak(q, { v: 0 }); });
   for (;;) {
@@ -252,7 +258,7 @@ export async function ask(box, s, q, i, mark) {
     const b = $(`.pick [data-a="${a}"]`, d);
     b.classList.add('nope');
     b.disabled = true;
-    setTag(d, show ? '不是這個，剛剛是這樣講的' : '不是這個，故事裡是這樣寫的');
+    setTag(d, show ? '不是這個，剛剛是這樣講的' : `不是這個，${sayOf(U(s.no)).it}裡是這樣寫的`);
     $('.hintp', d).innerHTML = proof(false);
     $('.hintp', d).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     if (src.a) speak(src, { v: 0 });

@@ -1,0 +1,67 @@
+@no 23
+@title The Last Bus of the Night
+@zh 半夜最後一班公車
+@sum 訪問開末班公車的司機：半夜都是誰在搭？有沒有忘不了的乘客？
+@src 這篇訪問是編的。
+@lv 3
+@voice us-f
+@cast Reporter=us-f 記者; Walt=us-om 華特
+
+B a driver | 司機 |
+B a passenger | 乘客 |
+B a stop | 站、站牌 | 公車站用 stop，火車站用 station。
+B fall asleep | 睡著 |
+B retire | 退休 |
+
+P en-r23-1
+- Walt Greene has driven the Number 9 bus for 22 years. | 華特・葛林開 9 號公車，開了 22 年。
+- His last trip leaves downtown at 12:40 in the morning. | 他的最後一班，半夜 12 點 40 分從市中心開出。
+- One night, we rode with him and asked him some questions. | 有一天晚上，我們上了他的車，問了他幾個問題。
+> Reporter | Who takes the bus at that hour? | 那個時間，都是誰在搭？
+> Walt | Nurses, cooks, students. People who clean offices. | 護士、廚師、學生，還有打掃辦公室的人。
+> Walt | I know their names, and I know their stops. | 我知道他們的名字，也知道他們在哪一站下車。
+
+P -
+> Reporter | Do people fall asleep and miss their stop? | 會有人睡著、坐過站嗎？
+> Walt | All the time. There's a young cook named Leo. | 常常有。有個年輕的廚師，叫里歐。
+> Walt | He's asleep before I close the door. | 我門都還沒關，他就睡著了。
+> Walt | So when we get to his stop, I say, "Leo, your bed is calling." | 所以到了他那一站，我就說：「里歐，你的床在叫你了。」
+> Reporter | Every night? | 每天晚上嗎？
+> Walt | Every night, for four years. | 每天晚上，四年了。
+
+P -
+> Reporter | Is there a passenger you'll never forget? | 有沒有您忘不了的乘客？
+> Walt | One winter, an old woman got on and sat right behind me. | 有一年冬天，一位老太太上了車，就坐在我正後方。
+> Walt | She rode to the last stop. Then she rode all the way back. | 她坐到最後一站，然後又一路坐回來。
+> Walt | I asked, "Are you lost, ma'am?" | 我問她：「女士，您迷路了嗎？」
+> Walt | She said, "No. My heat is broken, and your bus is warm." | 她說：「沒有。我家暖氣壞了，你的車上很暖。」
+> Reporter | What did you do? | 那您怎麼做？
+> Walt | I turned up the heat. The next day, I went over and fixed hers. | 我把暖氣開大。隔天，我去她家把暖氣修好了。
+
+P -
+> Reporter | You're going to retire next month. What will you miss? | 您下個月就要退休了。您會想念什麼？
+> Walt | The quiet. And the people in it. | 那份安靜，還有安靜裡的那些人。
+> Reporter | And what won't you miss? | 那，不會想念的呢？
+> Walt | Red lights. There are 31 of them on this road. I've counted. | 紅燈。這條路上有 31 個，我數過。
+- When we got off, he said one more thing. | 我們下車的時候，他又說了一句話。
+> Walt | Tell the new driver about Leo, OK? | 記得跟新來的司機說里歐的事，好嗎？
+
+q What does Walt do for Leo? | 華特幫里歐做什麼？ | He wakes him up at his stop=到站的時候叫醒他 | He cooks dinner for him=煮晚餐給他吃 | He drives him to work=載他去上班 | 2-4
+q Why did the old woman stay on the bus? | 老太太為什麼一直坐在車上？ | Her home was cold=她家很冷 | She was lost=她迷路了 | She fell asleep=她睡著了 | 3-5
+q What did Walt do the next day? | 隔天，華特做了什麼？ | He fixed her heat=幫她把暖氣修好 | He gave her a coat=送她一件外套 | He gave her a free ticket=送她一張免費車票 | 3-7
+q What does Walt want the new driver to do? | 華特希望新來的司機做什麼？ | Wake Leo up=叫醒里歐 | Fix the heat=修暖氣 | Count the red lights=數紅燈 | 2-4
+
+T 怎麼叫不認識的人 | ma'am 是對女士、sir 是對先生，很客氣。不過有些女士會覺得被叫老了，所以不確定的時候，只說 Excuse me 最安全。 | Excuse me. Is this seat taken? | 不好意思，這個位子有人坐嗎？
+
+S Walt drives the last bus of the night. | 華特開半夜的最後一班公車。 | en-r23-1
+S One passenger always falls asleep. | 有一位乘客每次都睡著。 | en-r23-1
+S Walt wakes him up at his stop. | 到站的時候，華特會叫醒他。 | en-r23-1
+S Walt is going to retire next month. | 華特下個月就要退休了。 | en-r23-1
+
+W 1-1 number 9=9號; 1-2 his=他的; 1-2 last=最後的; 1-2 downtown=市中心; 1-2 in the morning=凌晨; 1-3 one night=有一天晚上; 1-3 rode with him=搭了他的車; 1-3 asked=問了; 1-3 him=他; 1-4 who=誰; 1-4 takes=搭; 1-4 hour=時候; 1-5 cooks=廚師; 1-5 people who=…的人; 1-6 know=知道; 1-6 stops=下車的站
+W 2-1 do=會…嗎; 2-1 people=人; 2-1 miss their stop=坐過站; 2-2 all the time=常常; 2-2 cook=廚師; 2-3 he's asleep=他睡著了; 2-3 before=在…之前; 2-3 close=關上; 2-4 when=…的時候; 2-4 get to=到達; 2-4 his=他的; 2-4 stop=下車的站; 2-4 say=說
+W 3-1 is there=有…嗎; 3-1 you'll never forget=您永遠不會忘記; 3-2 one winter=有一年冬天; 3-2 old=年老的; 3-2 right behind=就在…正後方; 3-3 last stop=最後一站; 3-3 then=然後; 3-4 asked=問了; 3-4 are you lost=您迷路了嗎; 3-5 said=說了; 3-5 no=沒有; 3-6 what did you do=您做了什麼; 3-7 went over=去了她家
+W 4-1 you're going to=您就要; 4-1 you=您; 4-1 miss=想念; 4-2 quiet=安靜; 4-2 people=人; 4-3 you=您; 4-3 miss=想念; 4-4 red lights=紅燈; 4-4 31 of them=31個紅燈; 4-5 when=…的時候; 4-5 he=他; 4-5 said=說了; 4-6 tell=告訴; 4-6 ok=好嗎
+W q1-1 he=他; q1-1 his=他的; q1-1 stop=下車的站; q1-2 he=他; q1-2 cooks=煮; q1-2 him=他; q1-3 he=他; q1-3 drives=開車載; q1-3 him=他; q2 old=年老的; q2 stay=留在; q2-1 her=她的; q2-1 was cold=當時很冷; q2-2 was lost=當時迷路了; q3-1 he=他; q3-1 her=她的; q3-2 he=他; q3-2 her=她; q3-2 a=一件; q3-3 he=他; q3-3 her=她; q3-3 a=一張; q4 want=希望; q4 new driver=新來的司機; q4 do=做; q4-1 wake leo up=叫醒里歐; q4-2 heat=暖氣; q4-3 red lights=紅燈
+W s1 last=最後一班; s2 falls asleep=睡著; s3 his=他的; s3 stop=下車的站; s4 is going to=就要
+W t excuse me=不好意思; t is this seat taken=這位子有人坐嗎

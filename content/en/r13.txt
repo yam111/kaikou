@@ -1,0 +1,71 @@
+@no 13
+@title Signs by the Elevator
+@zh 電梯旁邊的公告
+@sum 公寓電梯旁貼了幾張紙：電梯要停用、有人送沙發。兩件事湊在一起，就麻煩了。
+@lv 1
+@voice us-f
+
+B out of service | 停用、不能用 | 電梯、廁所、提款機都會這樣寫。
+B the stairs | 樓梯 |
+B a package | 包裹 |
+B free | 免費 |
+B a couch | 沙發 |
+
+P en-r13-1 | 紙
+# Elevator Out of Service | 電梯停用
+- Date: Thursday, December 10 | 日期：12 月 10 日（四）
+- Time: 9 a.m. to 5 p.m. | 時間：早上 9 點到下午 5 點
+- Please use the stairs. | 請走樓梯。
+- We're sorry for the inconvenience. | 造成不便，非常抱歉。
+
+P - | 紙
+# Packages | 包裹
+- Is there a package for you? | 有你的包裹嗎？
+- Please check the list. | 請看名單。
+- Pick it up within five days. | 請在五天內來拿。
+- Please don't take other people's packages. | 請不要拿別人的包裹。
+- Yes, we have cameras. | 沒錯，我們有監視器。
+
+P - | 紙
+# Free Couch! | 沙發免費送！
+- It's big, green, and very comfortable. | 又大、又綠、又很舒服。
+- It's on the seventh floor. | 在七樓。
+- Do you want it? It's yours. | 你想要嗎？就是你的了。
+- But you have to carry it. | 不過，要自己搬。
+- Apartment 7C | 7C 室
+
+P - | 紙
+# Still Free! | 還是免費！
+- The couch is still here. | 沙發還在這裡。
+- We really need the space. | 我們真的需要那個空間。
+- Take it, and we'll give you a pizza. | 搬走它，我們就請你吃一個披薩。
+- Apartment 7C | 7C 室
+
+P -
+- Under that, there's a note. | 那張紙下面，有人留言。
+= Deal! I'll come on Thursday. 1A | 一言為定！我星期四去搬。1A
+- Under that, there's one more note. | 再下面，又有一則留言。
+= Thursday? Read the other sign! 5B | 星期四？去看另外那張公告！5B
+= Oh, no. How about Friday? 1A | 糟了。那星期五呢？1A
+= Friday is good. See you then! 7C | 星期五可以。到時候見！7C
+
+Q 電梯哪一天停用？ | 12 月 10 日，星期四 | 每個星期四 | 星期五 | 1-2
+Q 包裹要在幾天內拿走？ | 五天 | 七天 | 九天 | 2-4
+Q 沙發在幾樓？ | 七樓 | 一樓 | 五樓 | 3-3
+Q 搬走沙發的人，還可以得到什麼？ | 一個披薩 | 一筆錢 | 一個包裹 | 4-4
+Q 1A 的人為什麼改成星期五去搬？ | 星期四電梯停用 | 星期四他要上班 | 7C 的人星期四不在家 | 5-4
+
+T out of service 是停用、不能用 | 電梯、廁所、提款機、販賣機上都會看到。有寫日期和時間，就是那一段時間不能用；沒有寫，就是現在不能用。 | The elevator is out of service. | 電梯停用了。
+
+S The elevator is out of service on Thursday. | 電梯星期四停用。 | en-r13-1
+S We have to use the stairs. | 我們得走樓梯。 | en-r13-1
+S There's a free couch on the seventh floor. | 七樓有一張免費的沙發。 | en-r13-1
+S But you have to carry it. | 不過要自己搬。 | en-r13-1
+
+W 1-1 out of service=停用; 1-2 10=10 日（念 tenth）; 1-3 9=9（念 nine）; 1-3 5=5（念 five）; 1-3 p.m=下午; 1-4 please=請; 1-4 use the stairs=走樓梯; 1-5 we're sorry=我們很抱歉; 1-5 for=因為…
+W 2-2 is there=有…嗎; 2-2 you=你; 2-3 please=請; 2-5 please=請; 2-5 don't=不要; 2-5 take=拿; 2-6 yes=沒錯
+W 3-2 it's=它; 3-3 it's on=它在; 3-3 seventh floor=七樓; 3-4 you=你; 3-4 it's yours=就是你的了; 3-5 you=你; 3-5 have to=必須; 3-6 apartment 7c=7C 室（念 seven C）
+W 4-1 still=還是; 4-2 still=還; 4-3 really=真的; 4-4 take=搬走; 4-4 and=就; 4-4 we'll=我們會; 4-4 you=你; 4-5 apartment 7c=7C 室（念 seven C）
+W 5-2 i'll=我會; 5-2 on=在…那天; 5-2 1a=1A 室（念 one A）; 5-3 one more=再一則; 5-4 read=看; 5-4 the other=另外那張; 5-4 sign=公告; 5-4 5b=5B 室（念 five B）; 5-5 no=糟了; 5-5 1a=1A 室（念 one A）; 5-6 good=可以; 5-6 see you then=到時候見; 5-6 7c=7C 室（念 seven C）
+W s1 out of service=停用; s1 on=在…那天; s2 have to=得; s2 use the stairs=走樓梯; s3 a=一張; s3 on=在; s3 seventh floor=七樓; s4 you=你; s4 have to=必須
+W t out of service=停用

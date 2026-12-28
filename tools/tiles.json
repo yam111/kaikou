@@ -221,6 +221,44 @@
 "ok": [],
 "zh": "……你是故意的。"
 },
+"en a big slice of pizza is about four dollars": {
+"made": {
+"alt": [],
+"x": [
+"fourteen",
+"thirty",
+"were",
+"ate"
+]
+},
+"ok": [
+"a big pizza slice is about four dollars"
+],
+"zh": "一大片披薩大約四美元。"
+},
+"en a big storm is coming tonight": {
+"g": {
+"tonight a big storm is coming": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"tonight a big storm is coming"
+],
+"x": [
+"will",
+"won't",
+"running",
+"afternoon"
+]
+},
+"ok": [
+"tonight a big storm is coming"
+],
+"zh": "今天晚上有很大的暴風雪。"
+},
 "en a bigger size": {
 "g": {
 "a size bigger": {
@@ -437,6 +475,27 @@
 "oat milk latte please"
 ],
 "zh": "拿鐵換燕麥奶，麻煩你。"
+},
+"en a library book came back 52 years late": {
+"g": {
+"52 years late a library book came back": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"52 years late a library book came back"
+],
+"x": [
+"books",
+"year",
+"week",
+"ago"
+]
+},
+"ok": [],
+"zh": "一本圖書館的書晚了 52 年才還。"
 },
 "en a little sorry would you mind speaking up a bit": {
 "g": {
@@ -1006,6 +1065,31 @@
 ],
 "zh": "其實，我覺得是這邊。"
 },
+"en add an egg and some milk": {
+"g": {
+"add some milk and an egg": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"add some milk and an egg"
+],
+"x": [
+"flour",
+"butter",
+"batter",
+"bananas"
+]
+},
+"ok": [
+"add some milk and an egg",
+"add an egg and milk",
+"add milk and an egg"
+],
+"zh": "加一顆蛋和一些牛奶。"
+},
 "en after that i charge by the hour": {
 "g": {
 "i charge by the hour after that": {
@@ -1076,6 +1160,29 @@
 "other people started asking me for help after that"
 ],
 "zh": "後來，其他人也開始來找我幫忙。"
+},
+"en after you add the flour don't mix too much": {
+"g": {
+"don't mix too much after you add the flour": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"don't mix too much after you add the flour"
+],
+"x": [
+"Mash",
+"cook",
+"Pour",
+"Flip"
+]
+},
+"ok": [
+"don't mix too much after you add the flour"
+],
+"zh": "加了麵粉以後，不要拌過頭。"
 },
 "en again": {
 "made": {
@@ -2751,6 +2858,36 @@
 "ok": [],
 "zh": "在飯店"
 },
+"en at a store how are you just means hello": {
+"g": {
+"how are you at a store just means hello": {
+"gpt": 2,
+"sonnet": 2
+},
+"how are you just means hello at a store": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"how are you just means hello at a store",
+"how are you at a store just means hello"
+],
+"x": [
+"bank",
+"bus",
+"apartment",
+"elevator"
+]
+},
+"ok": [
+"how are you just means hello at a store",
+"at a store how are you means hello",
+"how are you means hello at a store"
+],
+"zh": "在店裡，How are you? 就是「你好」。"
+},
 "en at first i felt better but then the cough came back": {
 "g": {
 "at first i felt better but the cough then came back": {
@@ -3492,6 +3629,39 @@
 ],
 "zh": "走以前，我會把垃圾拿出去。"
 },
+"en before the nuts my day cost exactly thirty dollars": {
+"g": {
+"before the nuts my day cost thirty dollars exactly": {
+"gpt": 2,
+"sonnet": 2
+},
+"my day cost exactly thirty dollars before the nuts": {
+"gpt": 2,
+"sonnet": 2
+},
+"my day cost thirty dollars exactly before the nuts": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"my day cost exactly thirty dollars before the nuts",
+"before the nuts my day cost thirty dollars exactly",
+"my day cost thirty dollars exactly before the nuts"
+],
+"x": [
+"three",
+"fourteen",
+"$27",
+"paid"
+]
+},
+"ok": [
+"my day cost exactly thirty dollars before the nuts"
+],
+"zh": "吃堅果以前，我這一天剛好花了三十美元。"
+},
 "en bottles and cans go in a separate bin": {
 "g": {
 "cans and bottles go in a separate bin": {
@@ -3514,6 +3684,19 @@
 "cans and bottles go in a separate bin"
 ],
 "zh": "瓶子和罐子要放另一個桶子。"
+},
+"en breakfast is free": {
+"made": {
+"alt": [],
+"x": [
+"be",
+"gets",
+"Parking",
+"open"
+]
+},
+"ok": [],
+"zh": "早餐免費。"
 },
 "en but a wheel just came off my suitcase and i can't roll it": {
 "made": {
@@ -4168,6 +4351,65 @@
 "but every day the lie got bigger"
 ],
 "zh": "可是那個謊話一天比一天大。"
+},
+"en but the wi-fi is really slow": {
+"g": {
+"but the wi-fi really is slow": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"but the wi-fi really is slow"
+],
+"x": [
+"are",
+"aren't",
+"didn't",
+"fresh"
+]
+},
+"ok": [
+"but the wi-fi really is slow"
+],
+"zh": "可是網路真的很慢。"
+},
+"en but they sent $52 anyway": {
+"g": {
+"but anyway they sent $52": {
+"gpt": 0,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"but anyway they sent $52"
+],
+"x": [
+"$950",
+"cents",
+"charged",
+"pay"
+]
+},
+"ok": [
+"they sent $52 anyway"
+],
+"zh": "可是他們還是寄了 52 美元。"
+},
+"en but you have to carry it": {
+"made": {
+"alt": [],
+"x": [
+"use",
+"check",
+"give",
+"list"
+]
+},
+"ok": [],
+"zh": "不過要自己搬。"
 },
 "en but you've been coming here for five years": {
 "g": {
@@ -8190,6 +8432,31 @@
 },
 "ok": [],
 "zh": "咖啡加牛奶，麻煩你。"
+},
+"en come early because there aren't many seats": {
+"g": {
+"because there aren't many seats come early": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"because there aren't many seats come early"
+],
+"x": [
+"are",
+"is",
+"was",
+"didn't"
+]
+},
+"ok": [
+"because there aren't many seats come early",
+"come early there aren't many seats",
+"there aren't many seats come early"
+],
+"zh": "早點來，因為座位不多。"
 },
 "en come on give me your bag everybody's waiting you're gonna love them": {
 "g": {
@@ -12370,6 +12637,22 @@
 ],
 "zh": "你們有明信片嗎？"
 },
+"en do you have any quarters": {
+"made": {
+"alt": [],
+"x": [
+"cents",
+"minutes",
+"shoes",
+"clothes"
+]
+},
+"ok": [
+"do you have quarters",
+"you have any quarters"
+],
+"zh": "你有 25 分的硬幣嗎？"
+},
 "en do you have any sugar": {
 "made": {
 "alt": [],
@@ -15095,6 +15378,19 @@
 ],
 "zh": "這班車有停博物館嗎？"
 },
+"en don't drink alcohol with it": {
+"made": {
+"alt": [],
+"x": [
+"drive",
+"give",
+"wake",
+"stay"
+]
+},
+"ok": [],
+"zh": "吃這個藥的時候，不要喝酒。"
+},
 "en don't forget your coat": {
 "made": {
 "alt": [],
@@ -15182,6 +15478,29 @@
 },
 "ok": [],
 "zh": "不要用跑的。"
+},
+"en don't take more than eight in one day": {
+"g": {
+"in one day don't take more than eight": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"in one day don't take more than eight"
+],
+"x": [
+"6",
+"7",
+"12",
+"days"
+]
+},
+"ok": [
+"in one day don't take more than eight"
+],
+"zh": "一天不要吃超過八顆。"
 },
 "en don't use the elevator": {
 "made": {
@@ -17660,6 +17979,29 @@
 "first i went to the bank and then i bought tickets"
 ],
 "zh": "先去了銀行，然後買了票。"
+},
+"en first mash the bananas": {
+"g": {
+"mash the bananas first": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"mash the bananas first"
+],
+"x": [
+"Add",
+"mix",
+"Pour",
+"Flip"
+]
+},
+"ok": [
+"mash the bananas first"
+],
+"zh": "先把香蕉壓成泥。"
 },
 "en first put one on your spoon": {
 "g": {
@@ -22514,6 +22856,21 @@
 ],
 "zh": "我訂的是大車，可是這台放不下我們的行李。"
 },
+"en i booked a hotel near the beach": {
+"made": {
+"alt": [],
+"x": [
+"booking",
+"flight",
+"shuttle",
+"deposit"
+]
+},
+"ok": [
+"i booked a beach hotel"
+],
+"zh": "我訂了海邊的旅館。"
+},
 "en i booked a nonsmoking room but it smells like smoke": {
 "g": {
 "it smells like smoke but i booked a nonsmoking room": {
@@ -23084,6 +23441,58 @@
 "i can't straighten my knee but can bend it"
 ],
 "zh": "膝蓋可以彎，可是伸不直。"
+},
+"en i can cancel for free until march 10": {
+"g": {
+"i can cancel until march 10 for free": {
+"gpt": 2,
+"sonnet": 1
+},
+"until march 10 i can cancel for free": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"until march 10 i can cancel for free",
+"i can cancel until march 10 for free"
+],
+"x": [
+"After",
+"12",
+"14",
+"pay"
+]
+},
+"ok": [
+"until march 10 i can cancel for free",
+"i can cancel until march 10 for free"
+],
+"zh": "到 3 月 10 日為止都可以免費取消。"
+},
+"en i can check in after 3 p.m": {
+"g": {
+"after 3 p.m i can check in": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"after 3 p.m i can check in"
+],
+"x": [
+"out",
+"a.m",
+"11",
+"by"
+]
+},
+"ok": [
+"after 3 p.m i can check in"
+],
+"zh": "下午 3 點以後可以入住。"
 },
 "en i can do thirty seconds for two hundred": {
 "g": {
@@ -46347,6 +46756,29 @@
 ],
 "zh": "如果可以住任何地方，你想住哪裡？"
 },
+"en if you don't have to drive stay home": {
+"g": {
+"stay home if you don't have to drive": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"stay home if you don't have to drive"
+],
+"x": [
+"did",
+"had",
+"running",
+"closed"
+]
+},
+"ok": [
+"stay home if you don't have to drive"
+],
+"zh": "如果不是非開車不可，就待在家。"
+},
 "en if you shake it too much it'll explode": {
 "g": {
 "it'll explode if you shake it too much": {
@@ -50744,6 +51176,21 @@
 "ok": [],
 "zh": "讓我好想去那裡。"
 },
+"en it may make you sleepy": {
+"made": {
+"alt": [],
+"x": [
+"asleep",
+"sore",
+"red",
+"pregnant"
+]
+},
+"ok": [
+"may make you sleepy"
+],
+"zh": "可能會讓你想睡。"
+},
 "en it might be a little late": {
 "made": {
 "alt": [],
@@ -51422,6 +51869,19 @@
 "it was easier to follow than expected"
 ],
 "zh": "比我想的好懂。"
+},
+"en it was for a pocket watch": {
+"made": {
+"alt": [],
+"x": [
+"is",
+"were",
+"wrist",
+"chain"
+]
+},
+"ok": [],
+"zh": "它以前是放懷錶的。"
 },
 "en it was fun": {
 "made": {
@@ -58002,6 +58462,27 @@
 "i want to watch it with my family"
 ],
 "zh": "我的家人，我想跟他們一起看。"
+},
+"en my father keeps old gum in his": {
+"g": {
+"in his my father keeps old gum": {
+"gpt": 2,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"in his my father keeps old gum"
+],
+"x": [
+"keep",
+"its",
+"coins",
+"tickets"
+]
+},
+"ok": [],
+"zh": "我爸的放著很舊的口香糖。"
 },
 "en my favorite is the moon festival it's in september or october": {
 "g": {
@@ -65221,6 +65702,19 @@
 ],
 "zh": "我們有一個人腳受傷，走不動。"
 },
+"en one passenger always falls asleep": {
+"made": {
+"alt": [],
+"x": [
+"fall",
+"miss",
+"forget",
+"stops"
+]
+},
+"ok": [],
+"zh": "有一位乘客每次都睡著。"
+},
 "en one slice is fine we're sharing": {
 "g": {
 "we're sharing one slice is fine": {
@@ -65382,6 +65876,19 @@
 "perfect see you friday"
 ],
 "zh": "太棒了！星期五見！"
+},
+"en pick cold water": {
+"made": {
+"alt": [],
+"x": [
+"hot",
+"warm",
+"soap",
+"dryer"
+]
+},
+"ok": [],
+"zh": "選冷水。"
 },
 "en pills upset my stomach if i haven't eaten": {
 "g": {
@@ -66024,6 +66531,43 @@
 "thanks pretty good how about you"
 ],
 "zh": "很不錯，謝謝。你呢？"
+},
+"en put in your clothes and add some soap": {
+"g": {
+"add some soap and put in your clothes": {
+"gpt": 0,
+"sonnet": 0
+},
+"add some soap and put your clothes in": {
+"gpt": 0,
+"sonnet": 0
+},
+"put your clothes in and add some soap": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"put your clothes in and add some soap"
+],
+"x": [
+"Press",
+"close",
+"pick",
+"Read"
+]
+},
+"ok": [
+"put your clothes in and add some soap",
+"put in your clothes and add soap",
+"put your clothes in and add soap",
+"add some soap and put in your clothes",
+"add some soap and put your clothes in",
+"add soap and put in your clothes",
+"add soap and put your clothes in"
+],
+"zh": "放衣服進去，加洗衣精。"
 },
 "en put one on your spoon and bite a little hole in it": {
 "made": {
@@ -69946,6 +70490,35 @@
 "i miss the people sometimes"
 ],
 "zh": "有時候會。我會想念那些人。"
+},
+"en sometimes it's a real question": {
+"g": {
+"it's a real question sometimes": {
+"gpt": 2,
+"sonnet": 2
+},
+"it's sometimes a real question": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"it's sometimes a real question",
+"it's a real question sometimes"
+],
+"x": [
+"answer",
+"person",
+"headache",
+"apartment"
+]
+},
+"ok": [
+"it's sometimes a real question",
+"it's a real question sometimes"
+],
+"zh": "有時候是真的在問你。"
 },
 "en sometimes last month i went to see the sunrise": {
 "g": {
@@ -75702,6 +76275,31 @@
 "ok": [],
 "zh": "幫我們拍照"
 },
+"en take two tablets every six hours": {
+"g": {
+"every six hours take two tablets": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"every six hours take two tablets"
+],
+"x": [
+"3",
+"8",
+"days",
+"give"
+]
+},
+"ok": [
+"every six hours take two tablets",
+"take two every six hours",
+"every six hours take two"
+],
+"zh": "每六個小時吃兩顆。"
+},
 "en talking to friends really helps": {
 "g": {
 "really talking to friends helps": {
@@ -78017,6 +78615,21 @@
 ],
 "zh": "最近的那一家，麻煩你。"
 },
+"en the coffee is great": {
+"made": {
+"alt": [],
+"x": [
+"are",
+"aren't",
+"slow",
+"brown"
+]
+},
+"ok": [
+"coffee is great"
+],
+"zh": "咖啡很棒。"
+},
 "en the cough gets worse at night": {
 "g": {
 "at night the cough gets worse": {
@@ -78066,6 +78679,31 @@
 "ok": [],
 "zh": "門"
 },
+"en the elevator is out of service on thursday": {
+"g": {
+"on thursday the elevator is out of service": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"on thursday the elevator is out of service"
+],
+"x": [
+"have",
+"Under",
+"December",
+"stairs"
+]
+},
+"ok": [
+"on thursday the elevator is out of service",
+"the elevator is out of service thursday",
+"thursday the elevator is out of service"
+],
+"zh": "電梯星期四停用。"
+},
 "en the elevator isn't working": {
 "made": {
 "alt": [],
@@ -78078,6 +78716,19 @@
 },
 "ok": [],
 "zh": "電梯壞了。"
+},
+"en the family doesn't have to pay": {
+"made": {
+"alt": [],
+"x": [
+"charged",
+"charging",
+"sent",
+"stopped"
+]
+},
+"ok": [],
+"zh": "這家人不用付錢。"
 },
 "en the fever comes and goes": {
 "made": {
@@ -78477,6 +79128,22 @@
 ],
 "zh": "國王用手指敲我們的歌。"
 },
+"en the last wash is at 9 p.m": {
+"made": {
+"alt": [],
+"x": [
+"10",
+"6",
+"Next",
+"are"
+]
+},
+"ok": [
+"last wash is at 9 p.m",
+"the last wash is 9 p.m"
+],
+"zh": "最後一次洗衣是晚上 9 點。"
+},
 "en the light isn't working": {
 "made": {
 "alt": [],
@@ -78858,6 +79525,21 @@
 },
 "zh": "披薩店的人給我一個大盒子。"
 },
+"en the power might go out": {
+"made": {
+"alt": [],
+"x": [
+"get",
+"gone",
+"coming",
+"running"
+]
+},
+"ok": [
+"power might go out"
+],
+"zh": "可能會停電。"
+},
 "en the power's out at the hotel so we can't go back": {
 "g": {
 "at the hotel the power's out so we can't go back": {
@@ -78923,6 +79605,34 @@
 "ok": [],
 "zh": "隔壁那間可以。"
 },
+"en the schools will be closed on friday": {
+"g": {
+"on friday the schools will be closed": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"on friday the schools will be closed"
+],
+"x": [
+"is",
+"was",
+"running",
+"until"
+]
+},
+"ok": [
+"on friday the schools will be closed",
+"the schools will be closed friday",
+"friday the schools will be closed",
+"schools will be closed on friday",
+"on friday schools will be closed",
+"schools will be closed friday"
+],
+"zh": "星期五學校停課。"
+},
 "en the shower isn't working": {
 "made": {
 "alt": [],
@@ -78959,6 +79669,19 @@
 "snow's going to get heavier in the afternoon"
 ],
 "zh": "下午雪會變大。"
+},
+"en the staten island ferry is free": {
+"made": {
+"alt": [],
+"x": [
+"were",
+"be",
+"expensive",
+"subway"
+]
+},
+"ok": [],
+"zh": "史坦頓島渡輪是免費的。"
 },
 "en the store did you lock it": {
 "g": {
@@ -79045,6 +79768,29 @@
 },
 "ok": [],
 "zh": "票有正常出來。"
+},
+"en the title is how to remember everything": {
+"g": {
+"how to remember everything is the title": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"how to remember everything is the title"
+],
+"x": [
+"remembers",
+"forget",
+"doesn't",
+"had"
+]
+},
+"ok": [
+"how to remember everything is the title"
+],
+"zh": "書名是《如何記住每一件事》。"
 },
 "en the toilet won't flush": {
 "made": {
@@ -79298,6 +80044,40 @@
 "i'll have the burger then"
 ],
 "zh": "那我要漢堡。"
+},
+"en then people stop and wait for your answer": {
+"g": {
+"people stop and then wait for your answer": {
+"gpt": 0,
+"sonnet": 0
+},
+"people stop and wait for your answer then": {
+"gpt": 1,
+"sonnet": 1
+},
+"people then stop and wait for your answer": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"people then stop and wait for your answer",
+"people stop and then wait for your answer",
+"people stop and wait for your answer then"
+],
+"x": [
+"question",
+"walked",
+"went",
+"looked"
+]
+},
+"ok": [
+"people then stop and wait for your answer",
+"people stop and wait for your answer then"
+],
+"zh": "那時候，對方會停下來等你回答。"
 },
 "en then the cat jumped on new york and it fell down": {
 "g": {
@@ -79642,6 +80422,29 @@
 ],
 "zh": "對面有一家便利商店。"
 },
+"en there's a free couch on the seventh floor": {
+"g": {
+"on the seventh floor there's a free couch": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"on the seventh floor there's a free couch"
+],
+"x": [
+"package",
+"packages",
+"Under",
+"pizza"
+]
+},
+"ok": [
+"on the seventh floor there's a free couch"
+],
+"zh": "七樓有一張免費的沙發。"
+},
 "en there's a king in front of the store": {
 "g": {
 "in front of the store there's a king": {
@@ -79748,6 +80551,29 @@
 },
 "ok": [],
 "zh": "裡面有一個小禮物。"
+},
+"en there's a tiny pocket in your jeans": {
+"g": {
+"in your jeans there's a tiny pocket": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"in your jeans there's a tiny pocket"
+],
+"x": [
+"was",
+"were",
+"its",
+"wrists"
+]
+},
+"ok": [
+"in your jeans there's a tiny pocket"
+],
+"zh": "你的牛仔褲上有一個很小的口袋。"
 },
 "en there's also a mug inside and it's fragile": {
 "g": {
@@ -80960,6 +81786,19 @@
 ],
 "zh": "這個比那個便宜。"
 },
+"en this place is full of dogs": {
+"made": {
+"alt": [],
+"x": [
+"are",
+"aren't",
+"dog",
+"muffins"
+]
+},
+"ok": [],
+"zh": "這裡到處都是狗。"
+},
 "en this time i'm going up north to see the snow": {
 "g": {
 "i'm going to see the snow up north this time": {
@@ -81117,6 +81956,35 @@
 "i slept until noon today and that really helped"
 ],
 "zh": "今天我睡到中午，真的好多了。"
+},
+"en today some people put coins in it": {
+"g": {
+"some people put coins in it today": {
+"gpt": 2,
+"sonnet": 1
+},
+"some people today put coins in it": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"some people put coins in it today",
+"some people today put coins in it"
+],
+"x": [
+"took",
+"pulled",
+"rings",
+"tickets"
+]
+},
+"ok": [
+"some people put coins in it today",
+"some people today put coins in it"
+],
+"zh": "現在有些人拿來放硬幣。"
 },
 "en together please": {
 "made": {
@@ -81677,6 +82545,69 @@
 "ok": [],
 "zh": "等一下"
 },
+"en walt drives the last bus of the night": {
+"made": {
+"alt": [],
+"x": [
+"driven",
+"rode",
+"leaves",
+"went"
+]
+},
+"ok": [
+"walt drives the last night bus"
+],
+"zh": "華特開半夜的最後一班公車。"
+},
+"en walt is going to retire next month": {
+"g": {
+"next month walt is going to retire": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"next month walt is going to retire"
+],
+"x": [
+"are",
+"went",
+"last",
+"years"
+]
+},
+"ok": [
+"next month walt is going to retire"
+],
+"zh": "華特下個月就要退休了。"
+},
+"en walt wakes him up at his stop": {
+"g": {
+"at his stop walt wakes him up": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"at his stop walt wakes him up"
+],
+"x": [
+"he",
+"hers",
+"off",
+"behind"
+]
+},
+"ok": [
+"walt wakes him at his stop",
+"at his stop walt wakes him up",
+"at his stop walt wakes him"
+],
+"zh": "到站的時候，華特會叫醒他。"
+},
 "en want to eat": {
 "made": {
 "alt": [],
@@ -82068,6 +82999,19 @@
 },
 "ok": [],
 "zh": "我們有四個行李箱，可以嗎？"
+},
+"en we have to use the stairs": {
+"made": {
+"alt": [],
+"x": [
+"check",
+"carry",
+"Elevator",
+"floor"
+]
+},
+"ok": [],
+"zh": "我們得走樓梯。"
 },
 "en we like old towns better than big cities": {
 "made": {
@@ -86286,6 +87230,31 @@
 "could you help me with this when you have time"
 ],
 "zh": "您有空的時候，可以幫我看一下這個嗎？"
+},
+"en when you see bubbles flip it": {
+"g": {
+"flip it when you see bubbles": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"flip it when you see bubbles"
+],
+"x": [
+"saw",
+"flipped",
+"Mash",
+"mix"
+]
+},
+"ok": [
+"flip it when you see bubbles",
+"flip when you see bubbles",
+"when you see bubbles flip"
+],
+"zh": "看到泡泡就翻面。"
 },
 "en where are the batteries": {
 "made": {
@@ -92847,6 +93816,42 @@
 "ok": [],
 "zh": "你可以扶著我。"
 },
+"en you can say good thanks you": {
+"made": {
+"alt": [],
+"x": [
+"said",
+"told",
+"asked",
+"thought"
+]
+},
+"ok": [],
+"zh": "你可以說：「很好，謝謝。你呢？」"
+},
+"en you can see the statue of liberty from the boat": {
+"g": {
+"from the boat you can see the statue of liberty": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"from the boat you can see the statue of liberty"
+],
+"x": [
+"saw",
+"took",
+"walked",
+"train"
+]
+},
+"ok": [
+"from the boat you can see the statue of liberty"
+],
+"zh": "從船上看得到自由女神。"
+},
 "en you can sing that's great": {
 "g": {
 "can you sing that's great": {
@@ -93795,6 +94800,39 @@
 ],
 "zh": "你的聲音好小。"
 },
+"ja 1日[いちにち] 3回[さんかい] 食後[しょくご] に 飲[の]みます": {
+"g": {
+"1日[いちにち] に 3回[さんかい] 食後[しょくご] 飲[の]みます": {
+"gpt": 1,
+"sonnet": 1
+},
+"食後[しょくご] 1日[いちにち] に 3回[さんかい] 飲[の]みます": {
+"gpt": 2,
+"sonnet": 1
+},
+"食後[しょくご] に 1日[いちにち] 3回[さんかい] 飲[の]みます": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"食後[しょくご] に 1日[いちにち] 3回[さんかい] 飲[の]みます",
+"1日[いちにち] に 3回[さんかい] 食後[しょくご] 飲[の]みます",
+"食後[しょくご] 1日[いちにち] に 3回[さんかい] 飲[の]みます"
+],
+"x": [
+"食間[しょっかん]",
+"3日[みっか]",
+"3錠[さんじょう]",
+"二回分[にかいぶん]"
+]
+},
+"ok": [
+"食後 に 1日 3回 飲みます"
+],
+"zh": "一天 3 次，飯後吃。"
+},
 "ja IT[アイティー] 関係[かんけい] の 仕事[しごと] を して います": {
 "made": {
 "alt": [],
@@ -94651,6 +95689,21 @@
 "ちょっと 心配[しんぱい] です あさって 飛行機[ひこうき] に 乗[の]る ので"
 ],
 "zh": "後天要搭飛機，所以有點擔心。"
+},
+"ja あした の 昼[ひる] ごろ 上陸[じょうりく] する かも しれません": {
+"made": {
+"alt": [],
+"x": [
+"朝[あさ]",
+"今夜[こんや]",
+"欠航[けっこう]",
+"運休[うんきゅう]"
+]
+},
+"ok": [
+"あした 昼[ひる] ごろ 上陸[じょうりく] する かも しれません"
+],
+"zh": "明天中午左右，說不定會登陸。"
 },
 "ja あそこ です か": {
 "made": {
@@ -99643,6 +100696,27 @@
 "ok": [],
 "zh": "看起來很好吃吧。只是好像要等一個小時。"
 },
+"ja おかず の 味[あじ] が 混[ま]ざらない ように 入[い]れます": {
+"g": {
+"入[い]れます おかず の 味[あじ] が 混[ま]ざらない ように": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"入[い]れます おかず の 味[あじ] が 混[ま]ざらない ように"
+],
+"x": [
+"色[いろ]",
+"形[かたち]",
+"仕切[しき]る",
+"切[き]る"
+]
+},
+"ok": [],
+"zh": "放它是為了不讓菜的味道混在一起。"
+},
 "ja おじいさん が 階段[かいだん] で 転[ころ]びました": {
 "g": {
 "階段[かいだん] で おじいさん が 転[ころ]びました": {
@@ -100641,6 +101715,19 @@
 },
 "ok": [],
 "zh": "是給不認識這家店的人看的影片，對吧。"
+},
+"ja お弁当[べんとう] の 緑[みどり] の 葉[は]っぱ は バラン と いいます": {
+"made": {
+"alt": [],
+"x": [
+"茶色[ちゃいろ]い",
+"卵焼[たまごや]き",
+"からあげ",
+"値段[ねだん]"
+]
+},
+"ok": [],
+"zh": "便當裡綠色的葉子，叫做「バラン」。"
 },
 "ja お弁当[べんとう] を 持[も]って 行[い]こう と 思[おも]って います": {
 "made": {
@@ -113599,6 +114686,22 @@
 "ちょっと なんて 答えたら いい か わからなくて すみません"
 ],
 "zh": "不好意思，我有點不知道該怎麼回答……"
+},
+"ja すみません は とても 便利[べんり] な 言葉[ことば] です": {
+"made": {
+"alt": [],
+"x": [
+"大[おお]きい",
+"小[ちい]さい",
+"悪[わる]い",
+"教科書[きょうかしょ]"
+]
+},
+"ok": [
+"すみません は 便利 な 言葉 です",
+"すみません は とても 便利 です"
+],
+"zh": "「すみません」是很方便的一句話。"
 },
 "ja すみません ひらがな で 書[か]いて もらえます か": {
 "g": {
@@ -128543,6 +129646,41 @@
 ],
 "zh": "先關火，再盛到盤子裡。"
 },
+"ja まず 肉[にく] と 玉[たま]ねぎ を 炒[いた]めます": {
+"g": {
+"まず 玉[たま]ねぎ と 肉[にく] を 炒[いた]めます": {
+"gpt": 2,
+"sonnet": 2
+},
+"玉[たま]ねぎ と 肉[にく] を まず 炒[いた]めます": {
+"gpt": 2,
+"sonnet": 2
+},
+"肉[にく] と 玉[たま]ねぎ を まず 炒[いた]めます": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"まず 玉[たま]ねぎ と 肉[にく] を 炒[いた]めます",
+"肉[にく] と 玉[たま]ねぎ を まず 炒[いた]めます",
+"玉[たま]ねぎ と 肉[にく] を まず 炒[いた]めます"
+],
+"x": [
+"切[き]ります",
+"煮[に]ます",
+"混[ま]ぜます",
+"入[い]れます"
+]
+},
+"ok": [
+"まず 玉ねぎ と 肉 を 炒めます",
+"肉 と 玉ねぎ を まず 炒めます",
+"玉ねぎ と 肉 を まず 炒めます"
+],
+"zh": "先炒肉和洋蔥。"
+},
 "ja まず 荷物[にもつ] を 置[お]いて それから 海[うみ] に 行[い]きました": {
 "g": {
 "荷物[にもつ] を まず 置[お]いて それから 海[うみ] に 行[い]きました": {
@@ -131602,6 +132740,29 @@
 ],
 "zh": "我想變得更會講。"
 },
+"ja もともと は 本物[ほんもの] の 葉[は] でした": {
+"g": {
+"本物[ほんもの] の 葉[は] でした もともと は": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"本物[ほんもの] の 葉[は] でした もともと は"
+],
+"x": [
+"プラスチック",
+"形[かたち]",
+"色[いろ]",
+"味[あじ]"
+]
+},
+"ok": [
+"もともと 本物 の 葉 でした"
+],
+"zh": "它原本是真的葉子。"
+},
 "ja もともと バンド を やって いました": {
 "g": {
 "バンド を もともと やって いました": {
@@ -134065,6 +135226,45 @@
 ],
 "zh": "我應該已經取消了才對。"
 },
+"ja キャンセル は 3日[みっか] 前[まえ] まで 無料[むりょう] です": {
+"g": {
+"3日[みっか] 前[まえ] まで は キャンセル 無料[むりょう] です": {
+"gpt": 2,
+"sonnet": 2
+},
+"3日[みっか] 前[まえ] まで キャンセル は 無料[むりょう] です": {
+"gpt": 2,
+"sonnet": 2
+},
+"キャンセル 3日[みっか] 前[まえ] まで は 無料[むりょう] です": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"3日[みっか] 前[まえ] まで キャンセル は 無料[むりょう] です",
+"3日[みっか] 前[まえ] まで は キャンセル 無料[むりょう] です",
+"キャンセル 3日[みっか] 前[まえ] まで は 無料[むりょう] です"
+],
+"x": [
+"2日[ふつか]",
+"前日[ぜんじつ]",
+"当日[とうじつ]",
+"半分[はんぶん]"
+]
+},
+"ok": [
+"3日 前 まで キャンセル は 無料 です",
+"3日 前 まで は キャンセル 無料 です",
+"3日 前 まで キャンセル 無料 です",
+"キャンセル は 3日 前 まで 無料",
+"キャンセル 3日 前 まで 無料 です",
+"3日 前 まで キャンセル 無料",
+"3日 前 まで は キャンセル 無料"
+],
+"zh": "3 天前取消都不用錢。"
+},
 "ja キャンセル料[りょう] は かかります か": {
 "made": {
 "alt": [],
@@ -134673,6 +135873,23 @@
 ],
 "zh": "過了便利商店，還沒到紅綠燈的地方。"
 },
+"ja コース を 選[えら]んで お金[かね] を 入[い]れます": {
+"made": {
+"alt": [],
+"x": [
+"洗剤[せんざい]",
+"洗濯物[せんたくもの]",
+"閉[し]めます",
+"入[はい]ります"
+]
+},
+"ok": [
+"コース 選んで お金 を 入れます",
+"コース を 選んで お金 入れます",
+"コース 選んで お金 入れます"
+],
+"zh": "選洗法，投錢。"
+},
 "ja コーヒー": {
 "made": {
 "alt": [],
@@ -134901,6 +136118,44 @@
 "ゴミ の 日 は 分かった んです が あと が ちょっと"
 ],
 "zh": "丟垃圾的日子我聽懂了，後面就不太懂了。"
+},
+"ja ゴミ は 朝[あさ] 8時[はちじ] まで に 出[だ]します": {
+"g": {
+"ゴミ 朝[あさ] 8時[はちじ] まで に は 出[だ]します": {
+"gpt": 1,
+"sonnet": 1
+},
+"朝[あさ] 8時[はちじ] まで に は ゴミ 出[だ]します": {
+"gpt": 1,
+"sonnet": 1
+},
+"朝[あさ] 8時[はちじ] まで に ゴミ は 出[だ]します": {
+"gpt": 2,
+"sonnet": 1
+},
+"朝[あさ] ゴミ は 8時[はちじ] まで に 出[だ]します": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"朝[あさ] 8時[はちじ] まで に ゴミ は 出[だ]します",
+"朝[あさ] ゴミ は 8時[はちじ] まで に 出[だ]します",
+"朝[あさ] 8時[はちじ] まで に は ゴミ 出[だ]します",
+"ゴミ 朝[あさ] 8時[はちじ] まで に は 出[だ]します"
+],
+"x": [
+"1時[いちじ]",
+"4時[よじ]",
+"午後[ごご]",
+"夜[よる]"
+]
+},
+"ok": [
+"朝 8時 まで に ゴミ は 出します"
+],
+"zh": "垃圾要在早上 8 點以前拿出去。"
 },
 "ja ゴミ箱[ばこ] が 少[すく]ない のに 町[まち] が きれい で びっくりしました": {
 "made": {
@@ -135542,6 +136797,23 @@
 },
 "ok": [],
 "zh": "我停在超市的停車場。"
+},
+"ja スープ が 最高[さいこう] です": {
+"made": {
+"alt": [],
+"x": [
+"麺[めん]",
+"チャーシュー",
+"席[せき]",
+"かばん"
+]
+},
+"ok": [
+"スープ が 最高",
+"スープ 最高 です",
+"スープ 最高"
+],
+"zh": "湯頭超棒。"
 },
 "ja スープ だけ 別[べつ] に 入[い]れて もらえます か": {
 "g": {
@@ -136714,6 +137986,21 @@
 ],
 "zh": "馬桶沒辦法沖水。"
 },
+"ja トイレ の 水[みず] も 流[なが]せません": {
+"made": {
+"alt": [],
+"x": [
+"紙[かみ]",
+"ゴミ",
+"来[き]ます",
+"あります"
+]
+},
+"ok": [
+"トイレ も 流せません"
+],
+"zh": "廁所也不能沖水。"
+},
 "ja トイレ は どこ です か": {
 "g": {
 "どこ です か トイレ は": {
@@ -137559,6 +138846,29 @@
 ],
 "zh": "可以傳麵包的名字給我嗎？"
 },
+"ja パン屋[や]さん は 夜中[よなか] の 二時[にじ] に 起[お]きます": {
+"g": {
+"夜中[よなか] の 二時[にじ] に パン屋[や]さん は 起[お]きます": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"夜中[よなか] の 二時[にじ] に パン屋[や]さん は 起[お]きます"
+],
+"x": [
+"七時[しちじ]",
+"六時半[ろくじはん]",
+"昼[ひる]",
+"何時[なんじ]"
+]
+},
+"ok": [
+"夜中 の 二時 に パン屋さん は 起きます"
+],
+"zh": "麵包店老闆半夜兩點起床。"
+},
 "ja ビール お願[ねが]いします": {
 "made": {
 "alt": [],
@@ -137889,6 +139199,29 @@
 ],
 "zh": "麻煩接櫃台。"
 },
+"ja プラスチック です から 食[た]べられません": {
+"g": {
+"食[た]べられません プラスチック です から": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"食[た]べられません プラスチック です から"
+],
+"x": [
+"食[た]べよう",
+"かんだ",
+"植物[しょくぶつ]",
+"料理[りょうり]"
+]
+},
+"ok": [
+"食べられません プラスチック です から"
+],
+"zh": "它是塑膠，所以不能吃。"
+},
 "ja プラスチック の もの です": {
 "made": {
 "alt": [],
@@ -137916,6 +139249,21 @@
 },
 "ok": [],
 "zh": "布丁？"
+},
+"ja プレゼント を もらったら ありがとうございます と 言[い]います": {
+"made": {
+"alt": [],
+"x": [
+"あげたら",
+"お願[ねが]いします",
+"謝[あやま]る",
+"降[お]ります"
+]
+},
+"ok": [
+"プレゼント もらったら ありがとうございます と 言います"
+],
+"zh": "收到禮物，要說「ありがとうございます」。"
 },
 "ja プール は 何時[なんじ] まで 開[あ]いて います か": {
 "g": {
@@ -154372,6 +155720,30 @@
 "ok": [],
 "zh": "我們是在之前的公司認識的。"
 },
+"ja 前[まえ] の 日[ひ] に 水[みず] を ためて おきます": {
+"g": {
+"水[みず] を 前[まえ] の 日[ひ] に ためて おきます": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"水[みず] を 前[まえ] の 日[ひ] に ためて おきます"
+],
+"x": [
+"日[ひ]にち",
+"時間[じかん]",
+"貼[は]って",
+"探[さが]して"
+]
+},
+"ok": [
+"水 を 前 の 日 に ためて おきます",
+"前 の 日 水 を ためて おきます"
+],
+"zh": "前一天先存水。"
+},
 "ja 割[わ]り勘[かん] に しましょう か": {
 "made": {
 "alt": [],
@@ -158536,6 +159908,29 @@
 "ok": [],
 "zh": "推薦台灣炸雞排，比臉還大。"
 },
+"ja 台風[たいふう] が 九州[きゅうしゅう] に 近[ちか]づいて います": {
+"g": {
+"九州[きゅうしゅう] に 台風[たいふう] が 近[ちか]づいて います": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"九州[きゅうしゅう] に 台風[たいふう] が 近[ちか]づいて います"
+],
+"x": [
+"近[ちか]づかないで",
+"いました",
+"決[き]まって",
+"聞[き]こえて"
+]
+},
+"ok": [
+"九州[きゅうしゅう] に 台風[たいふう] が 近[ちか]づいて います"
+],
+"zh": "颱風正在接近九州。"
+},
 "ja 台風[たいふう] が 来[く]る そう です よ": {
 "made": {
 "alt": [],
@@ -159868,6 +161263,29 @@
 "ok": [],
 "zh": "鹽放太多會太鹹。"
 },
+"ja 塩[しお] を 入[い]れ忘[わす]れた パン が 全部[ぜんぶ] 売[う]れました": {
+"g": {
+"塩[しお] を 入[い]れ忘[わす]れた パン 全部[ぜんぶ] が 売[う]れました": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"塩[しお] を 入[い]れ忘[わす]れた パン 全部[ぜんぶ] が 売[う]れました"
+],
+"x": [
+"味[あじ]",
+"皮[かわ]",
+"捨[す]てたんです",
+"並[なら]べました"
+]
+},
+"ok": [
+"塩 を 入れ忘れた パン 全部 売れました"
+],
+"zh": "忘了放鹽的麵包，全部賣光了。"
+},
 "ja 声[こえ] が よく 聞[き]こえない んです が": {
 "g": {
 "よく 声[こえ] が 聞[き]こえない んです が": {
@@ -160225,6 +161643,21 @@
 "外 出て いい です か"
 ],
 "zh": "可以出門嗎？"
+},
+"ja 外[そと] に 出[で]ない ほう が いい です": {
+"made": {
+"alt": [],
+"x": [
+"出[で]かける",
+"食[た]べる",
+"近[ちか]づいて",
+"遅[おそ]い"
+]
+},
+"ok": [
+"外[そと] に 出[で]ない ほう が いい"
+],
+"zh": "不要出門比較好。"
 },
 "ja 外[そと] に 出[で]ましょう": {
 "made": {
@@ -161123,6 +162556,19 @@
 ],
 "zh": "為了夢想，我在做兩份工作。"
 },
+"ja 夢[ゆめ] は 朝[あさ] まで 寝[ね]る こと です": {
+"made": {
+"alt": [],
+"x": [
+"昼[ひる]",
+"夜中[よなか]",
+"並[なら]ぶ",
+"呼[よ]ぶ"
+]
+},
+"ok": [],
+"zh": "他的夢想是一覺睡到早上。"
+},
 "ja 大[おお]きい スーツケース が 二[ふた]つ あります": {
 "g": {
 "あります 大[おお]きい スーツケース が 二[ふた]つ": {
@@ -161168,6 +162614,29 @@
 },
 "ok": [],
 "zh": "在大路口附近。"
+},
+"ja 大[おお]きい 失敗[しっぱい] を した とき は すみません では 足[た]りません": {
+"g": {
+"すみません では 大[おお]きい 失敗[しっぱい] を した とき は 足[た]りません": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"すみません では 大[おお]きい 失敗[しっぱい] を した とき は 足[た]りません"
+],
+"x": [
+"小[ちい]さい",
+"ありがとう",
+"お願[ねが]いします",
+"ありません"
+]
+},
+"ok": [
+"大きい 失敗 を した とき すみません では 足りません"
+],
+"zh": "犯了大錯的時候，說「すみません」不夠。"
 },
 "ja 大[おお]きい 木[き] が 見[み]えます か": {
 "made": {
@@ -165000,6 +166469,30 @@
 ],
 "zh": "山手線是幾號月台？"
 },
+"ja 山本[やまもと]さん は 一番[いちばん] の 札[ふだ] を もらいました": {
+"g": {
+"一番[いちばん] の 札[ふだ] を 山本[やまもと]さん は もらいました": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"一番[いちばん] の 札[ふだ] を 山本[やまもと]さん は もらいました"
+],
+"x": [
+"田村[たむら]さん",
+"番台[ばんだい]",
+"機械[きかい]",
+"行[い]った"
+]
+},
+"ok": [
+"山本[やまもと]さん 一番[いちばん] の 札[ふだ] を もらいました",
+"山本[やまもと]さん は 一番[いちばん] の 札[ふだ] もらいました"
+],
+"zh": "山本先生收到了一號的牌子。"
+},
 "ja 山登[やまのぼ]り が 大好[だいす]き なんです": {
 "g": {
 "大好[だいす]き なんです 山登[やまのぼ]り が": {
@@ -165621,6 +167114,48 @@
 "店 に 忘れた か 分かりません"
 ],
 "zh": "是不是忘在店裡，我不確定。"
+},
+"ja 店[みせ] の 人[ひと] を 呼[よ]ぶ とき も お礼[れい] を 言[い]う とき も 使[つか]います": {
+"g": {
+"お礼[れい] を 言[い]う とき も 店[みせ] の 人[ひと] を 呼[よ]ぶ とき も 使[つか]います": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"お礼[れい] を 言[い]う とき も 店[みせ] の 人[ひと] を 呼[よ]ぶ とき も 使[つか]います"
+],
+"x": [
+"謝[あやま]る",
+"注文[ちゅうもん]",
+"部長[ぶちょう]",
+"降[お]ります"
+]
+},
+"ok": [
+"お礼 を 言う とき も 店 の 人 を 呼ぶ とき も 使います"
+],
+"zh": "叫店員的時候、道謝的時候都用。"
+},
+"ja 店[みせ] は せまい です けど おいしい です": {
+"made": {
+"alt": [],
+"x": [
+"硬[かた]い",
+"柔[やわ]らかい",
+"駅[えき]",
+"電車[でんしゃ]"
+]
+},
+"ok": [
+"店 は せまい けど おいしい です",
+"店 は せまい けど おいしい",
+"店 せまい です けど おいしい です",
+"店 せまい けど おいしい です",
+"店 せまい けど おいしい"
+],
+"zh": "店裡很窄，不過很好吃。"
 },
 "ja 店内[てんない] で お願[ねが]いします": {
 "made": {
@@ -168054,6 +169589,29 @@
 "新宿駅[しんじゅくえき] 東口[ひがしぐち] お願[ねが]いします"
 ],
 "zh": "麻煩到新宿車站東口。"
+},
+"ja 新幹線[しんかんせん] は 朝[あさ] から 止[と]まります": {
+"g": {
+"朝[あさ] から 新幹線[しんかんせん] は 止[と]まります": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"朝[あさ] から 新幹線[しんかんせん] は 止[と]まります"
+],
+"x": [
+"今夜[こんや]",
+"昼[ひる]",
+"飛行機[ひこうき]",
+"バス"
+]
+},
+"ok": [
+"朝[あさ] から 新幹線[しんかんせん] は 止[と]まります"
+],
+"zh": "新幹線早上開始停開。"
 },
 "ja 新幹線[しんかんせん] ほど 速[はや]く ない です": {
 "made": {
@@ -173198,6 +174756,23 @@
 ],
 "zh": "來得及搭最後一班公車嗎？"
 },
+"ja 最後[さいご] の 日[ひ] は 400人[よんひゃくにん] が 来[き]ました": {
+"made": {
+"alt": [],
+"x": [
+"50人[ごじゅうにん]",
+"80年[はちじゅうねん]",
+"60年[ろくじゅうねん]",
+"11時[じゅういちじ]"
+]
+},
+"ok": [
+"最後[さいご] の 日[ひ] は 400人[よんひゃくにん] 来[き]ました",
+"最後[さいご] の 日[ひ] 400人[よんひゃくにん] が 来[き]ました",
+"最後[さいご] の 日[ひ] 400人[よんひゃくにん] 来[き]ました"
+],
+"zh": "最後一天來了 400 個人。"
+},
 "ja 最後[さいご] の 日[ひ] は お任[まか]せ します": {
 "made": {
 "alt": [],
@@ -173936,6 +175511,38 @@
 "ok": [],
 "zh": "早上有點不行…。"
 },
+"ja 朝[あさ] は 人[ひと] が ほとんど いませんでした": {
+"g": {
+"人[ひと] が 朝[あさ] は ほとんど いませんでした": {
+"gpt": 1,
+"sonnet": 1
+},
+"朝[あさ] は ほとんど 人[ひと] が いませんでした": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"朝[あさ] は ほとんど 人[ひと] が いませんでした",
+"人[ひと] が 朝[あさ] は ほとんど いませんでした"
+],
+"x": [
+"いりません",
+"あります",
+"聞[き]こえました",
+"さびしかった"
+]
+},
+"ok": [
+"朝 は ほとんど 人 が いませんでした",
+"朝 人 が ほとんど いませんでした",
+"朝 ほとんど 人 が いませんでした",
+"朝 は 人 ほとんど いませんでした",
+"朝 は ほとんど 人 いませんでした"
+],
+"zh": "早上幾乎沒有人。"
+},
 "ja 朝[あさ] は 六時[ろくじ] 起[お]き なんです": {
 "made": {
 "alt": [],
@@ -174201,6 +175808,19 @@
 ],
 "zh": "早餐不用。"
 },
+"ja 朝食[ちょうしょく] も 付[つ]いて います": {
+"made": {
+"alt": [],
+"x": [
+"見[み]て",
+"焼[や]いて",
+"探[さが]して",
+"お待[ま]ちして"
+]
+},
+"ok": [],
+"zh": "也附早餐。"
+},
 "ja 朝食付[ちょうしょくつ]き で 予約[よやく] した はず なんです が": {
 "made": {
 "alt": [],
@@ -174303,6 +175923,30 @@
 "もう 少し 早く 届けて もらえません か 木曜日 に 帰る ので"
 ],
 "zh": "我星期四就要回去，可以再早一點送到嗎？"
+},
+"ja 木曜日[もくようび] の 午後[ごご] 水[みず] が 止[と]まります": {
+"g": {
+"水[みず] が 木曜日[もくようび] の 午後[ごご] 止[と]まります": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"水[みず] が 木曜日[もくようび] の 午後[ごご] 止[と]まります"
+],
+"x": [
+"月曜日[げつようび]",
+"水曜日[すいようび]",
+"金曜日[きんようび]",
+"夜[よる]"
+]
+},
+"ok": [
+"水 が 木曜日 の 午後 止まります",
+"木曜日 午後 水 が 止まります"
+],
+"zh": "星期四下午會停水。"
 },
 "ja 本[ほん] も 少[すこ]し ぬらして しまいました すみません": {
 "g": {
@@ -175419,6 +177063,40 @@
 ],
 "zh": "過了橋，還沒到醫院的地方。"
 },
+"ja 機械[きかい] が 古[ふる]くて もう 直[なお]せない そう です": {
+"g": {
+"もう 機械[きかい] が 古[ふる]くて 直[なお]せない そう です": {
+"gpt": 0,
+"sonnet": 1
+},
+"機械[きかい] が もう 古[ふる]くて 直[なお]せない そう です": {
+"gpt": 0,
+"sonnet": 1
+},
+"機械[きかい] が 古[ふる]くて 直[なお]せない もう そう です": {
+"gpt": 0,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"もう 機械[きかい] が 古[ふる]くて 直[なお]せない そう です",
+"機械[きかい] が もう 古[ふる]くて 直[なお]せない そう です"
+],
+"x": [
+"なくなる",
+"できた",
+"止[と]めた",
+"見[み]つかった"
+]
+},
+"ok": [
+"機械[きかい] が 古[ふる]くて 直[なお]せない もう そう です",
+"もう 機械[きかい] が 古[ふる]くて 直[なお]せない そう です",
+"機械[きかい] が もう 古[ふる]くて 直[なお]せない そう です"
+],
+"zh": "聽說機器太舊，已經修不好了。"
+},
 "ja 次[つぎ] に トマト を 炒[いた]めて 砂糖[さとう] を 少[すこ]し 入[い]れます": {
 "g": {
 "トマト を 次[つぎ] に 炒[いた]めて 少[すこ]し 砂糖[さとう] を 入[い]れます": {
@@ -175607,6 +177285,27 @@
 "次 の 日 から 咳 と 熱 が 出て きました"
 ],
 "zh": "隔天開始，又發燒又咳嗽。"
+},
+"ja 次[つぎ] の 日[ひ] は もっと おいしい です": {
+"g": {
+"もっと おいしい の は 次[つぎ] 日[ひ] です": {
+"gpt": 0,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"もっと おいしい の は 次[つぎ] 日[ひ] です"
+],
+"x": [
+"おいしく",
+"食[た]べやすく",
+"溶[と]けません",
+"ありません"
+]
+},
+"ok": [],
+"zh": "隔天更好吃。"
 },
 "ja 次[つぎ] の 木曜日[もくようび] 青[あお]い 傘[かさ] が 来[き]ました": {
 "g": {
@@ -177212,6 +178911,19 @@
 ],
 "zh": "水放太多，味道會變淡。"
 },
+"ja 水[みず] を 入[い]れて 15分[じゅうごふん] 煮[に]ます": {
+"made": {
+"alt": [],
+"x": [
+"10分[じゅっぷん]",
+"1時間[いちじかん]",
+"炒[いた]めます",
+"混[ま]ぜます"
+]
+},
+"ok": [],
+"zh": "加水，煮 15 分鐘。"
+},
 "ja 水[みず] を 飲[の]ませた ほう が いい です か": {
 "made": {
 "alt": [],
@@ -177243,6 +178955,33 @@
 "水族館[すいぞくかん] の 行[い]き方[かた] 教[おし]えて もらえます か"
 ],
 "zh": "可以告訴我怎麼去水族館嗎？"
+},
+"ja 水曜日[すいようび] は お休[やす]み です": {
+"g": {
+"お休[やす]み は 水曜日[すいようび] です": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"お休[やす]み は 水曜日[すいようび] です"
+],
+"x": [
+"木曜日[もくようび]",
+"午前[ごぜん]",
+"午後[ごご]",
+"11時[じゅういちじ]"
+]
+},
+"ok": [
+"お休み は 水曜日 です",
+"水曜日 は お休み",
+"水曜日 お休み です",
+"お休み は 水曜日",
+"水曜日 お休み"
+],
+"zh": "星期三公休。"
 },
 "ja 水曜日[すいようび] まで に 送[おく]って いただけます か": {
 "g": {
@@ -177412,6 +179151,29 @@
 ],
 "zh": "不用洗喔。"
 },
+"ja 洗剤[せんざい] は 自動[じどう] で 入[はい]ります": {
+"g": {
+"自動[じどう] で 洗剤[せんざい] は 入[はい]ります": {
+"gpt": 2,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"自動[じどう] で 洗剤[せんざい] は 入[はい]ります"
+],
+"x": [
+"洗濯物[せんたくもの]",
+"お金[かね]",
+"選[えら]びます",
+"いりません"
+]
+},
+"ok": [
+"洗剤 自動 で 入ります"
+],
+"zh": "洗衣精會自動加。"
+},
 "ja 洗濯機[せんたくき] の 使[つか]い方[かた] を 教[おし]えて ください": {
 "made": {
 "alt": [],
@@ -177449,6 +179211,23 @@
 "洗濯機 自由 に 使って いい です か"
 ],
 "zh": "洗衣機可以自由使用嗎？"
+},
+"ja 洗濯物[せんたくもの] を 入[い]れて ドア を 閉[し]めます": {
+"made": {
+"alt": [],
+"x": [
+"洗剤[せんざい]",
+"お金[かね]",
+"スタートボタン",
+"コース"
+]
+},
+"ok": [
+"洗濯物 入れて ドア を 閉めます",
+"洗濯物 を 入れて ドア 閉めます",
+"洗濯物 入れて ドア 閉めます"
+],
+"zh": "放衣服進去，關門。"
 },
 "ja 洗濯物[せんたくもの] を 外[そと] に 干[ほ]して も かまいません か": {
 "g": {
@@ -177670,6 +179449,21 @@
 "海 行こう と 思って います"
 ],
 "zh": "我打算去海邊。"
+},
+"ja 海[うみ] の 近[ちか]く の ホテル を 予約[よやく] しました": {
+"made": {
+"alt": [],
+"x": [
+"確認[かくにん]",
+"キャンセル",
+"チェックイン",
+"チェックアウト"
+]
+},
+"ok": [
+"海 の 近く の ホテル 予約 しました"
+],
+"zh": "我訂了海邊的飯店。"
 },
 "ja 海[うみ] の 近[ちか]く の 水族館[すいぞくかん] に 行[い]きたいんです が": {
 "g": {
@@ -178046,6 +179840,22 @@
 "ok": [],
 "zh": "請把火關小。"
 },
+"ja 火[ひ] を 止[と]めて から ルー を 入[い]れます": {
+"made": {
+"alt": [],
+"x": [
+"肉[にく]",
+"野菜[やさい]",
+"炒[いた]めます",
+"煮[に]ます"
+]
+},
+"ok": [
+"火 を 止めて ルー を 入れます",
+"ルー を 火 を 止めて から 入れます"
+],
+"zh": "關火以後，再放咖哩塊。"
+},
 "ja 炒[いた]めすぎる と 硬[かた]く なります": {
 "made": {
 "alt": [],
@@ -178245,6 +180055,21 @@
 },
 "ok": [],
 "zh": "烤太久會變得黑黑的。"
+},
+"ja 焼[や]きたて の パン は ぱちぱち 鳴[な]ります": {
+"made": {
+"alt": [],
+"x": [
+"ひび",
+"拍手[はくしゅ]",
+"始[はじ]まります",
+"なりました"
+]
+},
+"ok": [
+"焼きたて パン は ぱちぱち 鳴ります"
+],
+"zh": "剛出爐的麵包會劈哩啪啦地響。"
 },
 "ja 焼[や]き肉[にく] が 食[た]べたい です": {
 "made": {
@@ -179894,6 +181719,19 @@
 ],
 "zh": "只在市區的話，一日券比較便宜嗎？"
 },
+"ja 町[まち] の 銭湯[せんとう] が なくなりました": {
+"made": {
+"alt": [],
+"x": [
+"店[みせ]",
+"番台[ばんだい]",
+"下駄箱[げたばこ]",
+"機械[きかい]"
+]
+},
+"ok": [],
+"zh": "鎮上的澡堂沒有了。"
+},
 "ja 画面[がめん] が 固[かた]まって いる んです が": {
 "made": {
 "alt": [],
@@ -180340,6 +182178,21 @@
 ],
 "zh": "有吃了不會想睡的藥嗎？"
 },
+"ja 眠[ねむ]く なる こと が あります": {
+"made": {
+"alt": [],
+"x": [
+"かゆく",
+"悪[わる]く",
+"なった",
+"ならない"
+]
+},
+"ok": [
+"眠く なる こと あります"
+],
+"zh": "有時候會想睡。"
+},
 "ja 眠[ねむ]れない ほど じゃ ない です": {
 "made": {
 "alt": [],
@@ -180456,6 +182309,30 @@
 "着物 着た こと あります か"
 ],
 "zh": "你穿過和服嗎？"
+},
+"ja 知[し]らない おばあさん と 猫[ねこ] の 話[はなし] を しました": {
+"g": {
+"猫[ねこ] の 話[はなし] を 知[し]らない おばあさん と しました": {
+"gpt": 2,
+"sonnet": 0
+}
+},
+"made": {
+"alt": [
+"猫[ねこ] の 話[はなし] を 知[し]らない おばあさん と しました"
+],
+"x": [
+"話[はな]しかけられました",
+"書[か]きます",
+"言[い]って",
+"撮[と]りました"
+]
+},
+"ok": [
+"猫 の 話 を 知らない おばあさん と しました",
+"知らない おばあさん と 猫 の 話 しました"
+],
+"zh": "跟一位不認識的老奶奶聊了貓的事。"
 },
 "ja 短[みじか]い 動画[どうが] を 編集[へんしゅう]する 仕事[しごと] を して います": {
 "made": {
@@ -182845,6 +184722,21 @@
 ],
 "zh": "是細細硬硬的東西。"
 },
+"ja 終[お]わったら すぐ に 出[だ]します": {
+"made": {
+"alt": [],
+"x": [
+"入[い]れます",
+"入[はい]ります",
+"閉[し]めます",
+"押[お]します"
+]
+},
+"ok": [
+"終わったら すぐ 出します"
+],
+"zh": "洗好了就馬上拿出來。"
+},
 "ja 終[お]わり方[かた] が 急[きゅう] だった の が 少[すこ]し 残念[ざんねん] でした": {
 "made": {
 "alt": [],
@@ -185073,6 +186965,24 @@
 ],
 "zh": "忘記吃藥的話怎麼辦？"
 },
+"ja 薬[くすり] を 飲[の]む とき は お酒[さけ] を 飲[の]まないで ください": {
+"made": {
+"alt": [],
+"x": [
+"前[まえ]",
+"あと",
+"食[た]べて",
+"しないで"
+]
+},
+"ok": [
+"薬 を 飲む とき お酒 を 飲まないで ください",
+"薬 を 飲む とき は お酒 飲まないで ください",
+"薬 を 飲む とき お酒 は 飲まないで ください",
+"薬 飲む とき は お酒 を 飲まないで ください"
+],
+"zh": "吃藥的時候，請不要喝酒。"
+},
 "ja 薬[くすり] を 飲[の]んだら 熱[ねつ] は 少[すこ]し 下[さ]がりました": {
 "g": {
 "熱[ねつ] は 薬[くすり] を 飲[の]んだら 少[すこ]し 下[さ]がりました": {
@@ -185458,6 +187368,21 @@
 },
 "ok": [],
 "zh": "……開走了。"
+},
+"ja 行[い]って よかった です": {
+"made": {
+"alt": [],
+"x": [
+"行[い]きたい",
+"起[お]きて",
+"食[た]べて",
+"言[い]って"
+]
+},
+"ok": [
+"行って よかった"
+],
+"zh": "還好有去。"
 },
 "ja 行[い]ってきまーす": {
 "made": {
@@ -188222,6 +190147,57 @@
 },
 "ok": [],
 "zh": "我週末也常常要上班。"
+},
+"ja 週末[しゅうまつ] 一人[ひとり] で 京都[きょうと] に 行[い]きました": {
+"g": {
+"一人[ひとり] で 週末[しゅうまつ] 京都[きょうと] に 行[い]きました": {
+"gpt": 2,
+"sonnet": 1
+},
+"京都[きょうと] に 週末[しゅうまつ] 一人[ひとり] で 行[い]きました": {
+"gpt": 2,
+"sonnet": 1
+},
+"京都[きょうと] 週末[しゅうまつ] に 一人[ひとり] で 行[い]きました": {
+"gpt": 1,
+"sonnet": 1
+},
+"週末[しゅうまつ] に 一人[ひとり] で 京都[きょうと] 行[い]きました": {
+"gpt": 1,
+"sonnet": 1
+},
+"週末[しゅうまつ] に 京都[きょうと] 一人[ひとり] で 行[い]きました": {
+"gpt": 1,
+"sonnet": 1
+},
+"週末[しゅうまつ] 京都[きょうと] に 一人[ひとり] で 行[い]きました": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"週末[しゅうまつ] 京都[きょうと] に 一人[ひとり] で 行[い]きました",
+"週末[しゅうまつ] に 一人[ひとり] で 京都[きょうと] 行[い]きました",
+"週末[しゅうまつ] に 京都[きょうと] 一人[ひとり] で 行[い]きました",
+"一人[ひとり] で 週末[しゅうまつ] 京都[きょうと] に 行[い]きました",
+"京都[きょうと] に 週末[しゅうまつ] 一人[ひとり] で 行[い]きました",
+"京都[きょうと] 週末[しゅうまつ] に 一人[ひとり] で 行[い]きました"
+],
+"x": [
+"行[い]きたい",
+"来[こ]られなく",
+"撮[と]りました",
+"いませんでした"
+]
+},
+"ok": [
+"週末 京都 に 一人 で 行きました",
+"一人 で 週末 京都 に 行きました",
+"京都 に 週末 一人 で 行きました",
+"週末 一人 で 京都 行きました"
+],
+"zh": "週末我一個人去了京都。"
 },
 "ja 遅[おく]れそう です": {
 "made": {
@@ -192106,6 +194082,34 @@
 "ok": [],
 "zh": "不能喝"
 },
+"ja 飲[の]んだ あと は 運転[うんてん] しないで ください": {
+"g": {
+"運転[うんてん] は 飲[の]んだ あと しないで ください": {
+"gpt": 1,
+"sonnet": 1
+},
+"飲[の]んだ あと 運転[うんてん] は しないで ください": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"飲[の]んだ あと 運転[うんてん] は しないで ください",
+"運転[うんてん] は 飲[の]んだ あと しないで ください"
+],
+"x": [
+"前[まえ]",
+"飲[の]む",
+"して",
+"相談[そうだん]"
+]
+},
+"ok": [
+"飲んだ あと 運転 しないで ください"
+],
+"zh": "吃了以後，請不要開車。"
+},
 "ja 餃子[ぎょうざ] を 作[つく]った こと が あります か": {
 "made": {
 "alt": [],
@@ -192224,6 +194228,62 @@
 "ホテル まで 駅 から 歩きました"
 ],
 "zh": "我從車站走到飯店。"
+},
+"ja 駅[えき] から 歩[ある]いて 3分[さんぷん] です": {
+"g": {
+"歩[ある]いて 駅[えき] から 3分[さんぷん] です": {
+"gpt": 1,
+"sonnet": 1
+}
+},
+"made": {
+"alt": [
+"歩[ある]いて 駅[えき] から 3分[さんぷん] です"
+],
+"x": [
+"30分[さんじゅっぷん]",
+"1時間[いちじかん]",
+"9時[くじ]",
+"11時[じゅういちじ]"
+]
+},
+"ok": [
+"歩いて 駅 から 3分 です",
+"駅 から 歩いて 3分"
+],
+"zh": "從車站走路 3 分鐘。"
+},
+"ja 駅[えき] から 無料[むりょう] の バス が あります": {
+"g": {
+"無料[むりょう] の バス が 駅[えき] から あります": {
+"gpt": 1,
+"sonnet": 1
+},
+"駅[えき] から の 無料[むりょう] バス が あります": {
+"gpt": 2,
+"sonnet": 2
+}
+},
+"made": {
+"alt": [
+"無料[むりょう] の バス が 駅[えき] から あります",
+"駅[えき] から の 無料[むりょう] バス が あります"
+],
+"x": [
+"料金[りょうきん]",
+"お部屋[へや]",
+"和室[わしつ]",
+"朝食[ちょうしょく]"
+]
+},
+"ok": [
+"駅 から 無料 バス が あります",
+"駅 から 無料 の バス あります",
+"駅 から 無料 バス あります",
+"無料 の バス が 駅 から あります",
+"無料 バス が 駅 から あります"
+],
+"zh": "從車站有免費巴士。"
 },
 "ja 駅[えき] が 広[ひろ]くて びっくりしました": {
 "made": {

@@ -1,0 +1,72 @@
+@no 24
+@title "How Are You?" Isn't a Question
+@zh 「How are you?」不是在問你
+@sum 剛到美國，店員問他好不好，他就真的講了。講完才發現，後面排了六個人。
+@lv 3
+@voice us-m
+@cast the cashier=us-f2 店員; my neighbor=us-of 鄰居
+
+B a cashier | 收銀員、結帳的店員 |
+B a headache | 頭痛 |
+B a neighbor | 鄰居 |
+B practiced | 練習了 |
+B the difference | 不一樣的地方 |
+
+P en-r24-1
+- In my first week in America, I went out to buy milk. | 到美國的第一個星期，我出門去買牛奶。
+- The cashier smiled at me. | 收銀員對我笑。
+> the cashier | "Hi! How are you?" | 「嗨！你好嗎？」
+- What a kind person, I thought. So I told her. | 我心想，這個人真好。所以，我就告訴她了。
+- I told her about my headache, my new apartment, and the noise upstairs. | 我講了我的頭痛、我的新公寓，還有樓上的吵鬧聲。
+- When I finished, she was still smiling. | 我講完的時候，她還在笑。
+- There were six people behind me. | 我後面排了六個人。
+
+P -
+- That night, I asked my neighbor about it. | 那天晚上，我去問了我的鄰居。
+> my neighbor | "Oh, no. It isn't really a question." | 「哎呀，那其實不是在問你。」
+> my neighbor | "It just means 'hello.' You say, 'Good, thanks. You?' and that's it." | 「就是『你好』的意思。你說『Good, thanks. You?』，這樣就好了。」
+- "But what if I'm not good?" I asked. | 「可是，如果我不好呢？」我問。
+> my neighbor | "Then you're good for four seconds." | 「那你就先好個四秒鐘。」
+
+P -
+- So I practiced. "Good, thanks. You?" | 所以我就練習。「Good, thanks. You?」
+- I said it at the bank, on the bus, and in the elevator. | 在銀行說，在公車上說，在電梯裡也說。
+- One day, a man said, "How's it going?" and walked right past me. | 有一天，一個男的說了一句「How's it going?」，就從我旁邊走過去了。
+- "Good, thanks. You?" I said to his back. | 「Good, thanks. You?」我對著他的背說。
+- He didn't stop. That's normal, too. | 他沒有停下來。那也很正常。
+
+P -
+- But sometimes, it really is a question. | 可是有時候，那真的是在問你。
+- Last winter, I was sick for two weeks. | 去年冬天，我病了兩個星期。
+- When I went out again, my neighbor put down her bags and looked at me. | 我再出門的時候，鄰居放下手上的袋子，看著我。
+> my neighbor | "How are you doing? Really." | 「你還好嗎？說真的。」
+- You can hear the difference. | 你聽得出來，不一樣。
+- People who want the real answer stop and wait for it. | 真的想知道的人，會停下來等你說。
+
+P -
+- I still buy my milk at the same store. | 我還是在同一家店買牛奶。
+- Yesterday, the same cashier asked, "How are you?" | 昨天，同一個收銀員問我：「How are you?」
+- "Good, thanks," I said. "You?" | 「Good, thanks，」我說，「You?」
+> the cashier | "Good! And how's the noise upstairs?" | 「很好！對了，樓上還吵嗎？」
+- She remembered. | 她還記得。
+
+q What did he do when the cashier asked, "How are you?" | 店員問 How are you?，他怎麼做？ | He told her his problems=把煩惱都告訴她 | He said nothing=什麼都沒說 | He said, "Good, thanks."=說了 Good, thanks. | 1-5
+q What does "How are you?" usually mean at a store? | 在店裡，How are you? 通常是什麼意思？ | Hello=你好 | Are you sick?=你生病了嗎？ | What do you want?=你要什麼？ | 2-3
+q How do you know when it's a real question? | 怎麼知道對方是真的在問？ | The person stops and waits=對方會停下來等你說 | The person talks very fast=對方講得很快 | The person is a cashier=對方是收銀員 | 4-6
+q What did the cashier remember? | 店員還記得什麼？ | The noise upstairs=樓上很吵 | His name=他的名字 | The price of milk=牛奶的價錢 | 5-4
+
+T 店員、鄰居問 How are you? | 回 Good, thanks. You? 就好，不用把真的狀況講出來。對方沒停下來聽，也不是沒禮貌，大家都這樣。 | Good, thanks. You? | 很好，謝謝。你呢？
+
+S At a store, "How are you?" just means "hello." | 在店裡，How are you? 就是「你好」。 | en-r24-1
+S You can say, "Good, thanks. You?" | 你可以說：「很好，謝謝。你呢？」 | en-r24-1
+S Sometimes, it's a real question. | 有時候是真的在問你。 | en-r24-1
+S Then people stop and wait for your answer. | 那時候，對方會停下來等你回答。 | en-r24-1
+
+W 1-1 first=第一; 1-1 went out=出門了; 1-2 smiled at=對…笑了; 1-4 what a kind person=這個人真親切; 1-4 thought=當時心想; 1-4 her=她; 1-5 her=她; 1-6 when=…的時候; 1-6 was=當時在; 1-6 still=還; 1-7 people=人
+W 2-1 asked=問了; 2-2 no=不是啦; 2-2 really=其實; 2-3 just=就; 2-3 hello=你好; 2-3 you say=你就說; 2-3 you=你呢; 2-3 that's it=這樣就好了; 2-4 what if=如果…呢; 2-4 i'm not good=我不好; 2-4 asked=問了; 2-5 then=那麼; 2-5 you're good=你很好
+W 3-1 you=你呢; 3-2 said=說了; 3-3 one day=有一天; 3-3 said=說了; 3-3 right=直接; 3-4 you=你呢; 3-4 said=說了; 3-4 his=他的; 3-4 back=背; 3-5 he=他; 3-5 stop=停下來
+W 4-1 really=真的; 4-2 last winter=去年冬天; 4-2 was sick=生病了; 4-3 when=…的時候; 4-3 went out=出門了; 4-3 her=她的; 4-3 looked at=看著; 4-4 how are you doing=你還好嗎; 4-4 really=說真的; 4-5 you=你; 4-5 can hear=聽得出來; 4-6 people=人; 4-6 who=…的人; 4-6 answer=答案; 4-6 stop=停下來; 4-6 wait for=等待
+W 5-1 still=還是; 5-1 the same=同一家; 5-2 the same=同一位; 5-2 asked=問了; 5-3 said=說了; 5-3 you=你呢; 5-4 and=對了; 5-5 remembered=還記得
+W q1 he=他; q1 when=…的時候; q1 asked=問了; q1-1 he=他; q1-1 her=她; q1-1 his=他的; q1-2 he=他; q1-2 said nothing=什麼都沒說; q1-3 he=他; q1-3 said=說了; q2-1 hello=你好; q2-2 are you=你…嗎; q2-3 you=你; q3 how=怎麼; q3 you=你; q3 know=知道; q3 when=什麼時候; q4 remember=記得; q4-2 his=他的
+W s1 just=就; s1 hello=你好; s2 you can say=你可以說; s2 you=你呢; s4 then=那時候; s4 people=人們; s4 stop=停下來; s4 wait for=等待; s4 answer=回答
+W t you=你呢

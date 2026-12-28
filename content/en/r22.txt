@@ -1,0 +1,60 @@
+@no 22
+@title Fifty-Two Years Late
+@zh 晚了五十二年
+@sum 圖書館收到一本還回來的書。照規定，五十二年前就要還了。
+@src 這則新聞是編的，寫法跟美國的地方新聞一樣。
+@lv 3
+@voice us-f
+@cast Ms. Ortiz=us-of 歐提茲館長
+
+B due | 到期、該還了 | due date 就是最慢要還的那一天。
+B borrowed | 借了 | 是跟別人借。借給別人是 lend。
+B a fine | 罰款 | 跟 I'm fine 的 fine 同一個字。
+B a librarian | 圖書館員 |
+B returned | 還回去、還回來 |
+
+P en-r22-1 | 網
+- A library book came home to Blue Harbor last week. It was 52 years late. | 上星期，一本圖書館的書回到了藍港鎮。晚了 52 年。
+- Someone left it in the return box, in a brown paper bag. | 有人把它裝在棕色紙袋裡，放進還書箱。
+- The card inside said the book was due on October 4, 1974. | 裡面的卡片上寫著，這本書 1974 年 10 月 4 日就該還了。
+- The title of the book is "How to Remember Everything." | 書名叫《如何記住每一件事》。
+
+P - | 網
+- Ana Ortiz, the head librarian, opened the bag herself. | 館長安娜・歐提茲親手打開紙袋。
+> Ms. Ortiz | "First I saw the date. Then I saw the title. I laughed so hard that I had to sit down." | 「我先看到日期，再看到書名，笑到得坐下來。」
+- There was also a short letter in the bag. | 袋子裡還有一封短短的信。
+= My mother borrowed this book when I was a baby. She always said she was going to return it. | 我還是嬰兒的時候，我媽媽借了這本書。她一直都說要拿去還。
+
+P - | 網
+- In 1974, the library charged five cents a day for a late book. | 1974 年，書晚還一天，圖書館收五分錢。
+- After 52 years, the fine would be about $950. | 過了 52 年，罰款大概是 950 美元。
+- But the library stopped charging fines three years ago, so the family doesn't have to pay. | 不過，圖書館三年前就不收罰款了，所以這家人不用付錢。
+- They sent $52 anyway, one dollar for each year. | 他們還是寄來了 52 美元，一年一塊錢。
+
+P - | 網
+- The book is now in a glass case by the front door. | 那本書，現在放在大門旁邊的玻璃櫃裡。
+- Since then, people have returned eleven more old books. | 從那以後，又有人還了十一本舊書。
+> Ms. Ortiz | "One of them was only six years late. We didn't even tell the newspaper." | 「有一本只晚了六年，我們連報社都沒說。」
+- There's still one mystery. | 還有一個謎沒解開。
+- On the last page, someone wrote a phone number and the words "Don't forget!" | 最後一頁，有人寫了一個電話號碼，旁邊寫著「不要忘記！」
+- Nobody remembers whose number it is. | 沒有人記得那是誰的號碼。
+
+q When was the book due? | 這本書什麼時候該還？ | In 1974=1974 年 | Last week=上星期 | Three years ago=三年前 | 1-3
+q Who borrowed the book? | 書是誰借的？ | The letter writer's mother=寫信的人的媽媽 | The head librarian=館長 | A baby=一個嬰兒 | 2-4
+q How much does the family have to pay? | 這家人必須付多少錢？ | Nothing=不用付 | About $950=大約 950 美元 | Five cents=五分錢 | 3-3
+q Why did Ms. Ortiz laugh? | 歐提茲館長為什麼笑？ | Someone forgot to return a book about remembering=有人忘了還一本教人記住事情的書 | The letter was very funny=信寫得很好笑 | The book was very small=書很小一本 | 1-4
+
+T 晚了多久，放在 late 前面 | ten minutes late 是晚了十分鐘，two days late 是晚了兩天。遲到了，先說 Sorry，再說晚了多久。 | Sorry, I'm ten minutes late. | 不好意思，我晚了十分鐘。
+
+S A library book came back 52 years late. | 一本圖書館的書晚了 52 年才還。 | en-r22-1
+S The title is "How to Remember Everything." | 書名是《如何記住每一件事》。 | en-r22-1
+S The family doesn't have to pay. | 這家人不用付錢。 | en-r22-1
+S But they sent $52 anyway. | 可是他們還是寄了 52 美元。 | en-r22-1
+
+W 1-1 a=一本; 1-1 came home=回家了; 1-1 was 52 years late=晚了52年; 1-2 left=放了; 1-2 return box=還書箱; 1-2 paper bag=紙袋; 1-3 said=寫著; 1-3 was due=當時就該還了; 1-3 on=在…那天; 1-3 4=4 日（念 fourth）; 1-4 remember=記住
+W 2-1 opened=打開了; 2-1 bag=袋子; 2-2 first=先; 2-2 then=然後; 2-2 laughed so hard that=笑得太厲害，結果; 2-2 sit down=坐下來; 2-3 bag=袋子; 2-4 when=…的時候; 2-4 was=當時是; 2-4 said=說了; 2-4 was going to=當時打算
+W 3-1 in=在…年; 3-1 a day=每天; 3-1 for=因…而收費; 3-1 late=晚還的; 3-2 fine=罰款; 3-2 would be=算起來會是; 3-2 about=大約; 3-3 stopped charging=不再收了; 3-3 doesn't have to=不用; 3-4 they=他們; 3-4 52=52 美元（念 fifty-two dollars）; 3-4 one dollar for each year=每年一美元
+W 4-1 front door=大門; 4-2 since then=從那以後; 4-2 people=人們; 4-2 have returned=還回來了; 4-2 eleven more=另外十一本; 4-2 old=舊的; 4-3 one of them=其中一本; 4-3 was only six years late=只晚了六年才還; 4-3 didn't even tell=連…都沒告訴; 4-4 still=仍然; 4-5 last=最後的; 4-5 wrote=寫了; 4-5 phone number=電話號碼; 4-5 don't=不要; 4-6 number=號碼
+W q1 when=什麼時候; q1 was=原本是; q1 due=該還; q1-1 in=在…年; q2 who=誰; q3 have to=必須; q3-1 nothing=一毛都不用付; q3-2 about=大約; q4-1 forgot=忘了; q4-1 return=還; q4-2 was=當時是; q4-3 was=當時是
+W s1 came back=還回來了; s1 late=晚了; s2 remember=記住; s3 doesn't have to=不用; s4 they=他們; s4 52=52 美元（念 fifty-two dollars）
+W t sorry=不好意思; t i'm=我; t late=遲到了
