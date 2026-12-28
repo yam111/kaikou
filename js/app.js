@@ -13,6 +13,7 @@ import './pocket.js';
 import { nextEp, EP, sayOf } from './story.js';
 import './show.js';
 import { exRow } from './exam.js';
+import { replyRow } from './reply.js';
 import './kana.js';
 import './words.js';
 import { watch } from './fit.js';
@@ -95,6 +96,7 @@ view('home', (root, { to }) => {
     ${tiles(d.groups, 0)}
     ${d.more.length ? `<h2 class="sec" id="more">進階場合<i>${moreNos().length} 個</i></h2>
     <p class="secp">比前面長。每個場合多一段練習：把一件事從頭講清楚，漏掉的對方會問你。</p>
+    ${replyRow()}
     ${d.more.map(x => `<h3 class="sec3">${esc(x.title)}</h3><p class="secp">${esc(x.sub)}</p>${tiles(x.groups, x.id)}`).join('')}
     ${d.more.length < 2 ? '<p class="secp end">再難一點的 45 個（把事情講清楚、講理由，像退換貨、改班機、聊電影心得）還在做。</p>' : ''}` : ''}`;
   if (to) setTimeout(() => $('#' + to, root)?.scrollIntoView());               // 從「練口說」過來：直接停在那一段
