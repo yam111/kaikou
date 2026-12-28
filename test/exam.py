@@ -419,7 +419,7 @@ def words(ids):
             t.no('字數或例句數不對', [a, n, b, ex])
         t.look()
         m, bad1 = t.p.evaluate("""() => { const tip = document.querySelector('#tip'), bad = []; let n = 0;
-          for (const w of document.querySelectorAll('#view .wx .w')) { n++; document.body.click(); w.click(); const r = tip.getBoundingClientRect(); if (!tip.classList.contains('on') || !/[一-鿿]/.test(tip.innerText) || r.left < 0 || r.right > innerWidth + 1) bad.push(w.innerText + '→' + tip.innerText); }
+          for (const w of document.querySelectorAll('#view .wx .w')) { n++; document.body.click(); w.click(); const r = tip.getBoundingClientRect(); if (!tip.classList.contains('on') || !/[一-鿿]|(^|\\n)(KTV|i)$/.test(tip.innerText.trim()) || r.left < 0 || r.right > innerWidth + 1) bad.push(w.innerText + '→' + tip.innerText); }
           document.body.click(); return [n, bad]; }""")
         if ex and (bad1 or not m):
             t.no('例句點字', bad1[:4] or '一個字都沒有')
