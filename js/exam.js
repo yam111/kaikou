@@ -1,6 +1,6 @@
 // 考試：這個考試考什麼 → 一種一種題目練 → 真的題數、真的時間考一次。日檢（tools/exam.py）和英檢（tools/gept.py）同一套，一級一包（data/ja_n5.json、data/en_g1.json）。
 // 選項的順序打包的時候就打亂好了。寫作在 exwrite.js，開口講的在 exsay.js，這裡是用選的。一題 x：
-//   一句話的   { k, t, zh, g, o, a, why, au }　t 裡的 {…} 是劃線的詞、（　） 是空格。排句子是 { pre, o, post, seq, star }
+//   一句話的   { k, t, zh, g, o, a, why, au }　t 裡的 {…} 是劃線的詞、（　） 是空格。考一個詞怎麼用的，t 是那個詞、u 是用對的那一句。排句子是 { pre, o, post, seq, star }
 //   一篇文章的 { k, x: [一句…], tb: 一張表, q: [{ t, zh, o, oz, a, why }…] }；有好幾篇的放在 ps: [{ x, title, tb }…]
 //   聽力的     { k, sit, ask, say, o, oz, a, why, mix: { a: 聲音, tl: 第幾秒是哪一句 } }；選圖的 pics 是三張圖
 // 做過的記在 my().ex：q 每一題（n 做過幾次、r 上次對不對、at 什麼時候），m 模擬考（a 選了什麼、left 每一段剩幾秒、end 交卷了沒）。
@@ -23,6 +23,12 @@ const PLAN = {
     row: '考日檢 N5', name: '日檢 N5', intro: '五級裡最基本的一級，看得懂、聽得懂簡單的日文就能考。全部用選的，不考開口講。', kana: true,
     parts: [{ secs: [0, 1, 2] }], key: no => `${no}`, goal: .6, rows: [['文字、文法和閱讀', [0, 1]], ['聽力', [2]]],
     pass: '真的分數會另外換算，對幾題算過，主辦單位沒有公布。及格要總分 80（滿分 180），而且文字、文法和閱讀至少 38（滿分 120），聽力至少 19（滿分 60）。六成是我們抓的目標。',
+    src: '題數和時間照<a href="https://jlpt.jp/e/topics/202009091599642827.html" target="_blank" rel="noopener">官網 2020 年 12 月起的公告</a>，真的考試每次可能差一兩題。題目是自己出的，不是考古題。',
+  },
+  n4: {
+    row: '考日檢 N4', name: '日檢 N4', intro: '比 N5 高一級。平常生活的短文看得懂，對方慢慢講聽得懂，就能考。全部用選的，不考開口講。',
+    parts: [{ secs: [0, 1, 2] }], key: (no, p) => `n4-${no}-${p}`, goal: .6, rows: [['文字、文法和閱讀', [0, 1]], ['聽力', [2]]],
+    pass: '真的分數會另外換算，對幾題算過，主辦單位沒有公布。及格要總分 90（滿分 180），而且文字、文法和閱讀至少 38（滿分 120），聽力至少 19（滿分 60）。六成是我們抓的目標。',
     src: '題數和時間照<a href="https://jlpt.jp/e/topics/202009091599642827.html" target="_blank" rel="noopener">官網 2020 年 12 月起的公告</a>，真的考試每次可能差一兩題。題目是自己出的，不是考古題。',
   },
   g1: {
@@ -48,7 +54,12 @@ const X0 = (right, mode) => `<div class="hd"><button class="ic" data-back aria-l
 const lk = (a, t) => `<button class="lk" data-a="${a}">${t}</button>`;
 
 // ---------- 一題怎麼畫 ----------
-export const jp = t => t.split(' ').filter(Boolean).map(w => ja() ? rubyHtml(w) : esc(w)).join(' ');      // 考卷的寫法：詞和詞中間空一格
+// 考卷的寫法：詞和詞中間空一格。N4 起簡單的漢字不標假名（題型的 kj）、閱讀的詞中間不空格（ns）；對完答案再照平常標、照平常空，才看得出一個一個詞
+let hid = '', sep = ' ';
+const ODD = new Set(['上手', '下手', '大人', '昨日', '明日', '今朝', '田舎']);      // 念法特別的，考卷上也會標
+const rb = w => ja() ? rubyHtml(hid ? w.replace(/([一-鿿々]+)\[[^\]]+\]/g, (m, k) => !ODD.has(k) && [...k].every(c => hid.includes(c)) ? k : m) : w) : esc(w);
+export const jp = t => t.split(' ').filter(Boolean).map(w => w.split(/(\{[^}]*\})/).map(p => p[0] === '{' ? `<u>${rb(p.slice(1, -1))}</u>` : rb(p)).join('')).join(sep);
+const asPaper = (x, done, f) => { const k = K(x.k); hid = done ? '' : k?.kj || ''; sep = !done && k?.ns ? '<wbr>' : ' '; try { return f(); } finally { hid = ''; sep = ' '; } };
 // 一句話。hide：劃線的詞先不標假名；fill：空格放進去的字；tap：每個字點得開；key：第幾塊要亮起來
 export function tx(s, { hide = false, fill = [], tap = false, key = -1 } = {}) {
   let z = 0;
@@ -61,16 +72,18 @@ export function tx(s, { hide = false, fill = [], tap = false, key = -1 } = {}) {
     }).join('');
     const word = w.replace(/[{}]/g, '').replace(/（([１-４　]*)）/g, (a, b) => (put([a, b]) || '').replace(/ /g, ja() ? '' : ' '));
     return `${i && /^[A-DＡ-Ｄ]「/.test(w) ? '<br>' : ''}<span class="${tap && g !== undefined ? `w${z - 1 === key ? ' key' : ''}" data-w="${esc(word)}" data-z="${g}` : 'wd'}">${h}</span>`;
-  }).join(' ');
+  }).join(sep);
 }
 export const lit = (zh, on) => `<p class="lit"${on ? '' : ' hidden'}>${zhHtml(zh)}</p>`;
 // 一段文章：換段落的那一句寫著 p
 function paper(x, o, done, from = 0) {
   const ps = [], no = done && /第\s*\d/.test((x.q || []).map(q => q.why.join()).join());
   x.x.forEach((s, i) => { if (s.p || !ps.length) ps.push([]); ps[ps.length - 1].push([s, no ? `<sup>${i + 1}</sup>` : '', i]); });
-  return `<div class="paper">${done && x.fz ? `<small class="fz">${esc(x.fz)}</small>` : ''}${x.title ? `<h4${lg()}>${jp(x.title)}</h4>${done ? lit(x.tz, true) : ''}` : ''}${ps.map(p => `<p class="fo"${lg()}>${p.map(([s, n, i]) => `<span data-l="1-${i + from}">${n}${tx(s, o)}</span>`).join(' ')}</p>${lit(p.map(([s]) => s.zh).join(''), false)}`).join('')}${x.tb && !x.q ? grid(x.tb, done) : ''}</div>`;
+  return `<div class="paper">${done && x.fz ? `<small class="fz">${esc(x.fz)}</small>` : ''}${x.title ? `<h4${lg()}>${jp(x.title)}</h4>${done ? lit(x.tz, true) : ''}` : ''}${ps.map(p => `<p class="fo"${lg()}>${p.map(([s, n, i]) => `<span data-l="1-${i + from}">${n}${tx(s, o)}</span>`).join(sep)}</p>${lit(p.map(([s]) => s.zh).join(''), false)}`).join('')}${x.tb && !x.q ? grid(x.tb, done) : ''}</div>`;
 }
-const grid = (tb, done) => `<div class="tw1"><table><tr>${tb.head.map((h, i) => `<th${lg()}>${jp(h)}${done ? `<small>${esc(tb.hz[i])}</small>` : ''}</th>`).join('')}</tr>${tb.rows.map(r => `<tr>${r.map(c => `<td${lg()}>${jp(String(c))}</td>`).join('')}</tr>`).join('')}</table></div>`;
+// 格子裡可以換行的地方：8:00〜／12:00、火曜日・／金曜日、大人／（13歳以上）。欄位多的字小一點（css 的 .c5），小手機也不會撐出去
+const cell = c => jp(String(c)).replace(/[〜~・](?=[^<>]*(<|$))/g, '$&<wbr>').replace(/（(?=[^<>]*(<|$))/g, '<wbr>（');
+export const grid = (tb, done) => `<div class="tw1 c${tb.head.length}"><table><tr>${tb.head.map((h, i) => `<th${lg()}>${cell(h)}${done ? `<small>${esc(tb.hz[i])}</small>` : ''}</th>`).join('')}</tr>${tb.rows.map(r => `<tr>${r.map(c => `<td${lg()}>${cell(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
 const table = (tb, o, done) => `<div class="paper tb"><h4${lg()}>${jp(tb.title)}</h4>${done ? lit(tb.tz, true) : ''}${grid(tb, done)}${tb.note.map(s => `<p class="fo nt"${lg()}>${tx(s, o)}</p>${lit(s.zh, false)}`).join('')}</div>`;
 // 三個、四個選項。對完答案：正確的亮起來，每一個都寫為什麼。選圖的（pics）三張排一排，對完答案一張一列
 const mark = i => ja() ? i + 1 : 'ABCD'[i];
@@ -97,13 +110,14 @@ const script = x => {
   return `<div class="paper scp">${top(x.sit, 0)}${last ? '' : top(x.ask, 1)}${[x.say].flat().filter(Boolean).map((s, j) => `<p class="fo"${lg()} data-l="1-${j}">${s.v ? who(s.v) : ''}${tx(s, { tap: true })}</p>${lit(s.zh, true)}`).join('')}${last ? top(x.ask, 1) : ''}</div>`;
 };
 // 整題：A 是他選的（一小題一個），done 對完答案了，n 是考卷上的題號
-function body(x, A, done, n = 0) {
+const body = (x, A, done, n = 0) => asPaper(x, done, () => bodyOf(x, A, done, n));
+function bodyOf(x, A, done, n) {
   if (HAND[x.k]) return HAND[x.k].body(x, A, done, n);
   const k = x.k, fill = done ? subs(x).map(q => q.o[q.a]) : A.map((a, j) => subs(x)[j].o[a]), o = { tap: done, fill, hide: k === 'yomi' && !done };
   if (k === 'narabe') return slots(x, A[0], done);
   if (x.mix) return `<div class="ear">${k === 'hatsuwa' ? `<div class="arw" style="--x:${x.pa?.[0] ?? 50}%;--y:${x.pa?.[1] ?? 20}%;--m:${Math.max(0, 34 - 2 * (x.pa?.[1] ?? 20))}px">${ill(x.pic, 'pl')}${x.pa ? '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 2h8v13h6L12 28 2 15h6z"/></svg>' : ''}</div>` : x.card ? exCard(x.card, done) : x.pic ? ill(x.pic, 'pl') : ''}<button class="wave" data-re aria-label="${done ? '再聽一次' : '放聲音'}">${ico('play')}</button><p class="note exs"></p></div>${opts(x, x, 0, A[0], done)}${done ? `<h3 class="sec3">剛剛講的話</h3>${script(x)}` : ''}`;
   if (x.q) return `${x.ps ? x.ps.map((p, i) => paper(p, o, done, x.ps.slice(0, i).reduce((a, y) => a + y.x.length, 0))).join('') : paper(x, o, done)}${x.tb ? table(x.tb, o, done) : ''}${done ? `<div class="rz">${x.rd ? `<button class="lk snd" data-rd>${ico('play')}<b>念給我聽</b></button>` : ''}<button class="lk" data-zh>看整篇中文</button></div>` : ''}${x.q.map((q, j) => quiz(x, q, j, A[j], done, n)).join('')}`;
-  return `<p class="fo exq${k === 'onaji' ? ' ul' : ''}"${lg()}>${tx(x, o)}</p>${done ? lit(x.zh, true) : ''}${opts(x, x, 0, A[0], done)}`;
+  return `<p class="fo exq${k === 'onaji' ? ' ul' : ''}"${lg()}>${tx(x, o)}</p>${done ? lit(x.zh, true) : ''}${done && x.u ? `<p class="fo exq sm"${lg()}>${tx(x.u, { tap: true })}</p>${lit(x.u.zh, true)}` : ''}${opts(x, x, 0, A[0], done)}`;
 }
 const ok1 = (x, q, a) => HAND[x.k] ? HAND[x.k].ok(x, a) : x.k === 'narabe' ? a?.[x.star - 1] === x.a : a === q.a;
 export const hits = (x, A) => subs(x).filter((q, j) => ok1(x, q, A?.[j])).length;
@@ -132,7 +146,7 @@ export async function sound(d, x, r = rate(), m = x.mix) {
 // 排句子：點一塊、點一格
 function arrange(m, x, A, after) {
   const a = (A[0] ||= [null, null, null, null]);
-  const draw = () => { $('.nara', m).parentElement.replaceChildren(...new DOMParser().parseFromString(slots(x, a), 'text/html').body.childNodes); };
+  const draw = () => { $('.nara', m).parentElement.replaceChildren(...new DOMParser().parseFromString(asPaper(x, false, () => slots(x, a)), 'text/html').body.childNodes); };
   m.addEventListener('click', e => {
     const p = e.target.closest('[data-p]'), s = e.target.closest('[data-s]');
     if (!p && !s || m.dataset.done) return;

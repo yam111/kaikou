@@ -1,4 +1,5 @@
-# 考日檢的題目：檢查、請別的 AI 不看答案做一次、打包。題目在 content/ja/n5.json，寫法和出題順序看 content/EXAM.md。
+# 考日檢的題目：檢查、請別的 AI 不看答案做一次、打包。題目在 content/ja/n5.json、n4.json，寫法和出題順序看 content/EXAM.md。
+# 前面加哪一級：python tools/exam.py n4 lint（不寫＝n5）
 #   python tools/exam.py lint                     寫法、假名、選項、有沒有超出 N5
 #   python tools/exam.py solve gpt|haiku|sonnet   不給答案，請這個 AI 自己做一次，再說別的選項通不通、日文自不自然
 #   python tools/exam.py show                     有人選的跟答案不一樣、或說別的也通的
@@ -7,24 +8,36 @@
 #   python tools/exam.py gate                     上線前要全部是 0
 # 會考的字在 content/ja/n5_words.json（一組一組的單字，每個字一句例句），lint、say、gate 會一起看。
 # 每個 AI 做過的記在 tools/exam_seen.json（題目改一個字就要重問）。
-import hashlib, json, os, random, re, subprocess, sys, unicodedata, concurrent.futures as cf
+import hashlib, json, os, random, re, subprocess, sys, unicodedata, concurrent.futures as cf, time
 import course as C
 
-SRC = os.path.join(C.ROOT, 'content', 'ja', 'n5.json')
 SEEN = os.path.join(C.ROOT, 'tools', 'exam_seen.json')
-SAYF = os.path.join(C.ROOT, 'content', 'ja', 'n5_say.json')              # 考卷上的句子 → 平常的寫法（有漢字），拿去合成聲音的
-WORDS = os.path.join(C.ROOT, 'content', 'ja', 'n5_words.json')            # 會考的字：一組一組，w 平常的寫法、k 念法、t 考卷上的寫法、j 有漢字的寫法、n 提醒、no 同一組裡意思太近不能一起當選項的、l 第一次在哪一課學到
-W = 'C:/tmp/kaikou/n5/'                                                   # 問 AI 的題目和回答放這裡
+LEVELS = ('n5', 'n4')
+
+
+def use(lv):
+    """換一級：題目、念法、單字、題型說明、箭頭都換成那一級的檔案"""
+    global LV, SRC, SAYF, WORDS, KDS, PAF, W, KINDS
+    J = lambda n: os.path.join(C.ROOT, 'content', 'ja', lv + n)
+    LV, SRC, W = lv, J('.json'), 'C:/tmp/kaikou/%s/' % lv                  # W：問 AI 的題目和回答放這裡
+    SAYF = J('_say.json')                                                  # 考卷上的句子 → 平常的寫法（有漢字），拿去合成聲音的
+    WORDS = J('_words.json')                                               # 會考的字：一組一組，w 平常的寫法、k 念法、t 考卷上的寫法、j 有漢字的寫法、n 提醒、no 同一組裡意思太近不能一起當選項的、l 第一次在哪一課學到
+    KDS, PAF = J('_kinds.json'), J('_pa.json')
+    KINDS = [k for k in ALL if k != 'youho' or lv != 'n5']
+
+
 ASK = 'C:/tmp/lang_method/test/ask.py'
 MODELS = ('gpt', 'haiku')                                                 # 至少這兩個都要做對
-KINDS = ['yomi', 'kaki', 'bun', 'onaji', 'bunpo', 'narabe', 'tanbun', 'yomu1', 'yomu2', 'joho', 'kadai', 'point', 'hatsuwa', 'sokuji']
-NAME = dict(yomi='漢字怎麼念', kaki='寫成漢字、片假名', bun='填一個最合適的詞', onaji='意思差不多的說法', bunpo='一句話填空（文法）', narabe='排句子，問 ★ 那一格', tanbun='短文填空', yomu1='讀短文', yomu2='讀中篇文章', joho='看表格找答案', kadai='聽對話：接下來要做什麼', point='聽對話：抓重點', hatsuwa='看圖（用文字說明情況）選該怎麼講', sokuji='聽一句，選怎麼回')
+ALL = ['yomi', 'kaki', 'bun', 'onaji', 'youho', 'bunpo', 'narabe', 'tanbun', 'yomu1', 'yomu2', 'joho', 'kadai', 'point', 'hatsuwa', 'sokuji']
+NAME = dict(yomi='漢字怎麼念', kaki='寫成漢字、片假名', bun='填一個最合適的詞', onaji='意思差不多的說法', youho='這個詞怎麼用', bunpo='一句話填空（文法）', narabe='排句子，問 ★ 那一格', tanbun='短文填空', yomu1='讀短文', yomu2='讀中篇文章', joho='看表格找答案', kadai='聽對話：接下來要做什麼', point='聽對話：抓重點', hatsuwa='看圖（用文字說明情況）選該怎麼講', sokuji='聽一句，選怎麼回')
 KJ = set('一二九七人入八十三上下口大女山川土千子小中五六円天手日月木水火出右四左本白目立万今分午友少父北半古外母休先名年気百耳男花見足車会多毎行西何来社言学空金雨安国店東長前南後食校時高週魚買道間話電飲聞語読生新駅書')      # N5 會用到的漢字（舊 4 級的範圍，Jonathan Waller 整理的表）
+KJ4 = set('力工夕文犬正田元公切太引心方牛止兄冬台市広用世主代写去字早村町赤不仕光同回池考肉自色体作図声売弟走近林青音地有死京夜妹姉明歩画知室思海茶首民以夏家弱紙通強教理鳥黒住医究者研森場朝答楽所事使始服物乗屋度待持界発県送重起院終習転進軽運開集業漢歌親頭顔病好低別注洋特便働意味勉旅員都動悪族寒暑着短野合風問暗銀題館料映私帰春昼秋計区建英飯曜遠門品急真薬堂説試借洗験産質貸菜')      # N4 多出來的（舊 3 級）
 BL = re.compile(r'（[　 ]*）')
 sha = lambda s: hashlib.sha1(s.encode()).hexdigest()
 
 
-def load(kinds=KINDS):
+def load(kinds=None):
+    kinds = kinds or KINDS
     return {x['id']: x for x in json.load(open(SRC, encoding='utf-8'))['items'] if x['k'] in kinds}
 
 
@@ -40,6 +53,7 @@ def qs(x):
 
 def full(x):
     """單句的題目把答案放回去"""
+    if x['k'] == 'youho': return x['u']['t']
     if x['k'] == 'narabe': return re.sub(' (?=[。？！])', '', ' '.join(p for p in [x['pre'], *x['s'], x['post']] if p))
     return BL.sub(lambda m: x['o'][0], x['t']).replace('{', '').replace('}', '')
 
@@ -47,7 +61,7 @@ def full(x):
 def sents(x):
     """每一個有 t/g/zh 的句子"""
     out = []
-    for k in ('sit', 'ask'):
+    for k in ('sit', 'ask', 'u'):
         if isinstance(x.get(k), dict): out.append(x[k])
     s = x.get('say')
     out += s if isinstance(s, list) else [s] if s else []
@@ -66,10 +80,14 @@ def same(s):
     return s
 
 
+def sets():
+    return json.load(open(WORDS, encoding='utf-8'))['sets'] if os.path.exists(WORDS) else []
+
+
 def lint_words():
     """單字表：念法、寫法、例句 → 有問題的 [(字, 哪裡)]"""
     out, seen = [], set()
-    for s in json.load(open(WORDS, encoding='utf-8'))['sets']:
+    for s in sets():
         for i, x in enumerate(s['ws']):
             B = lambda m: out.append((f"{s['t']} {x['w']}", m)); key = (x['w'], x['k'])
             if key in seen: B('重複')
@@ -78,7 +96,7 @@ def lint_words():
             for f in ('t', 'j'):
                 if f in x and C.hira(C.kana(x[f]).replace('～', '')) != C.hira(k): B(f"{x[f]} 念 {C.kana(x[f])}，表上是 {x['k']}")
                 if f in x and re.search('[一-鿿々]', re.sub(r'[一-鿿々]+\[[ぁ-んァ-ヶー]+\]', '', x[f])): B('漢字沒標假名 ' + x[f])
-            if set(re.findall('[一-鿿]', x['t'])) - KJ: B('超出 N5 的漢字 ' + x['t'])
+            if set(re.findall('[一-鿿]', x['t'])) - KJ - (KJ4 if LV != 'n5' else set()): B('超出範圍的漢字 ' + x['t'])
             sm = set(x['zh']) & C.SIMP - KJ - set('会国来学里')
             if sm: B('簡體字 ' + ''.join(sm))
             if any(j == i or not 0 <= j < len(s['ws']) or i not in s['ws'][j].get('no', []) for j in x.get('no', [])): B('意思太近的那幾個沒有對上')
@@ -97,15 +115,19 @@ def lint(D):
     bad, warn = {}, {}
     B = lambda i, m: bad.setdefault(i, []).append(m); Q = lambda i, m: warn.setdefault(i, []).append(m)
     for i, x in D.items():
-        k = x['k']; voc = k in ('yomi', 'kaki', 'bun', 'onaji')
+        k = x['k']; voc = k in ('yomi', 'kaki', 'bun', 'onaji', 'youho')
         for j, q in qs(x):
             o = x['s'] if k == 'narabe' else q.get('o', [])
             n = 3 if k in ('hatsuwa', 'sokuji') else 4
             if len(o) != n or len(set(map(C.plain, o))) != n: B(i, f'選項要 {n} 個、不能一樣：{o}')
             if len(q.get('why', [])) != (1 if k in ('yomi', 'kaki', 'narabe') else n): B(i, f"說明 {len(q.get('why', []))} 個")
-            if k in ('onaji', 'yomu1', 'yomu2', 'joho', 'kadai', 'point', 'hatsuwa', 'sokuji') and len(q.get('oz', [])) != n: B(i, '選項的中文不夠')
+            if k in ('onaji', 'youho', 'yomu1', 'yomu2', 'joho', 'kadai', 'point', 'hatsuwa', 'sokuji') and len(q.get('oz', [])) != n: B(i, '選項的中文不夠')
         if k in ('yomi', 'kaki') and not re.search(r'\{[^{}]+\}', x['t']): B(i, '沒有標要考的詞')
         if k in ('bun', 'bunpo') and len(BL.findall(x['t'])) != 1: B(i, '空格不是一個')
+        if k == 'youho':
+            if any(len(re.findall(r'\{[^{}]+\}', o)) != 1 for o in x['o']): B(i, '每一句都要用大括號標出那個詞')
+            if C.hira(C.plain(x['o'][0]).replace('{', '').replace('}', '')) != C.hira(C.plain(x['u']['t'])): B(i, '用對的那一句兩邊寫的不一樣')
+        if LV != 'n5' and 'q' in x and len(x['q']) != dict(tanbun=4, yomu1=1, yomu2=3, joho=2)[k]: B(i, f"{len(x['q'])} 小題")
         if k == 'tanbun':
             s = ' '.join(y['t'] for y in x['x'])
             if [s.count(f'（{c}）') for c in '１２３４'] != [1] * 4 or len(x['q']) != 4: B(i, '四個空格沒有對上')
@@ -120,9 +142,9 @@ def lint(D):
             left = re.sub(r'[一-鿿々]+\[[ぁ-んァ-ヶー]+\]', '', t)
             if re.search('[一-鿿々]', left): B(i, '漢字沒標假名：' + t)
             ks = set(re.findall('[一-鿿]', t))
-            if voc and k != 'yomi' and ks: B(i, '這種題目不能有漢字：' + t)
-            if k == 'yomi' and set(re.findall('[一-鿿]', re.sub(r'\{.*?\}', '', t))): B(i, '別的字不能是漢字：' + t)
-            if ks - KJ - {'々'}: Q(i, '超出 N5 的漢字 ' + ''.join(ks - KJ) + '：' + t)
+            if voc and k != 'yomi' and (ks if LV == 'n5' else ks - KJ): B(i, '這種題目不能有這些漢字：' + t)
+            if k == 'yomi' and set(re.findall('[一-鿿]', re.sub(r'\{.*?\}', '', t))) - (set() if LV == 'n5' else KJ): B(i, '別的字不能是漢字：' + t)
+            if ks - KJ - {'々'} and (LV == 'n5' or k == 'yomi' and ks - KJ - KJ4): Q(i, '超出範圍的漢字 ' + ''.join(ks - KJ) + '：' + t)
             if re.search(r'[一-鿿]\[', t):
                 a, b = C.kana(t), C.reading(C.plain(t))
                 if a and b and same(a) != same(b): Q(i, f'讀音再看一次：{t}　斷詞念 {b}')
@@ -139,16 +161,16 @@ def lint(D):
         sm = set(zh) & C.SIMP - KJ - set('会国来学')
         if sm: Q(i, '簡體字 ' + ''.join(sm))
         if k in ('yomu1', 'yomu2', 'tanbun'):
-            n = len(re.sub(r'[\s、。「」]', '', ''.join(C.plain(s['t']) for s in x['x']))); lo, hi = dict(yomu1=(55, 115), yomu2=(200, 300), tanbun=(150, 290))[k]
+            n = len(re.sub(r'[\s、。「」]', '', ''.join(C.plain(s['t']) for s in x['x']))); lo, hi = (dict(yomu1=(55, 115), yomu2=(200, 300), tanbun=(150, 290)) if LV == 'n5' else dict(yomu1=(100, 210), yomu2=(380, 520), tanbun=(240, 380)))[k]
             if not lo <= n <= hi: Q(i, f'{n} 個字')
     return bad, warn
 
 
-HEADQ = '''你是日本人，也是日檢 N5 的審題老師。下面 %d 題請你自己作答，再審題。答案我沒有寫，不要猜我想要哪一個，照日文對不對來選。
+HEADQ = '''你是日本人，也是日檢 %s 的審題老師。下面 %d 題請你自己作答，再審題。答案我沒有寫，不要猜我想要哪一個，照日文對不對來選。
 每一題輸出一行，用 ｜ 分開五格，不要別的字：
 題號｜你的答案（選項的代號）｜還有哪些選項也說得通（日本人看了也會接受的才寫代號，都不通寫 無）｜日文自然嗎（把答案放進去以後，2＝自然、1＝有點怪、0＝日本人不會這樣講）｜哪裡有問題（題目本身有問題、看不出答案、日文怪在哪、怎麼改；沒有就寫 無）
 '''
-ASKQ = dict(yomi='看劃線（大括號）的詞怎麼念。', kaki='大括號裡的詞，正確的寫法是哪一個。「也說得通」：在這一句裡也可以那樣寫。', bun='（　）放哪一個詞最合適。', onaji='哪一句跟題目那句意思最接近。', bunpo='（　）放哪一個。', narabe='四塊排進 ＿ 裡，答案寫「★ 那一格的代號」，第三格寫：有沒有別的排法也對（有就寫出那個排法的四個代號，沒有寫 無）。', tanbun='每個空格各答一題，題號照我寫的。', yomu1='讀文章答題。', yomu2='讀文章答題。', joho='看條件和表答題。', kadai='這是聽力題的稿子，讀完對話答題。', point='這是聽力題的稿子，讀完答題。', hatsuwa='看圖選該怎麼講，圖用文字寫出來。選的是講話的那個人該講哪一句。', sokuji='對方講了一句，選最自然的回答。')
+ASKQ = dict(yomi='看劃線（大括號）的詞怎麼念。', kaki='大括號裡的詞，正確的寫法是哪一個。「也說得通」：在這一句裡也可以那樣寫。', bun='（　）放哪一個詞最合適。', onaji='哪一句跟題目那句意思最接近。', youho='每一句都用到題目那個詞（大括號），選用得對的那一句。「也說得通」：日本人平常也會那樣用這個詞。「日文自然嗎」只看你選的那一句。', bunpo='（　）放哪一個。', narabe='四塊排進 ＿ 裡，答案寫「★ 那一格的代號」，第三格寫：有沒有別的排法也對（有就寫出那個排法的四個代號，沒有寫 無）。', tanbun='每個空格各答一題，題號照我寫的。', yomu1='讀文章答題。', yomu2='讀文章答題。', joho='看條件和表答題。', kadai='這是聽力題的稿子，讀完對話答題。', point='這是聽力題的稿子，讀完答題。', hatsuwa='看圖選該怎麼講，圖用文字寫出來。選的是講話的那個人該講哪一句。', sokuji='對方講了一句，選最自然的回答。')
 AB = 'ABCD'
 
 
@@ -156,8 +178,8 @@ def ask_text(x, j, q, salt):
     k = x['k']; P = C.plain if k != 'yomi' else (lambda t: C.plain(t))
     J = lambda ss: '\n'.join((f"{dict(f='女', m='男').get(s.get('v'), '')}：" if s.get('v') else '') + C.plain(s['t']) for s in ss)
     o = x['s'] if k == 'narabe' else q['o']; od = order(x, len(o), salt, j)
-    opt = '　'.join(f'{AB[n]} {C.plain(o[m])}' for n, m in enumerate(od))
-    if k in ('yomi', 'kaki', 'bun', 'onaji', 'bunpo'): b = re.sub(r'\[[^\]]*\]', '', x['t']) if k == 'yomi' else C.plain(x['t']) if k != 'kaki' else x['t']
+    opt = ('\n' if k == 'youho' else '　').join(f'{AB[n]} {C.plain(o[m])}' for n, m in enumerate(od))
+    if k in ('yomi', 'kaki', 'bun', 'onaji', 'youho', 'bunpo'): b = re.sub(r'\[[^\]]*\]', '', x['t']) if k == 'yomi' else C.plain(x['t']) if k != 'kaki' else x['t']
     elif k == 'narabe': b = f"{C.plain(x['pre'])} {' '.join('★' if n + 1 == x['star'] else '＿' for n in range(4))} {C.plain(x['post'])}"
     elif k == 'tanbun': b = J(x['x']) + f"\n→ 空格（{'１２３４'[j]}）" if j == 0 else f"（同一篇）→ 空格（{'１２３４'[j]}）"
     elif k in ('yomu1', 'yomu2'): b = (J(x['x']) if j == 0 else '（同一篇）') + '\n問：' + C.plain(q['t'])
@@ -178,6 +200,20 @@ def db():
     return json.load(open(SEEN, encoding='utf-8')) if os.path.exists(SEEN) else {}
 
 
+def keep(model, res):
+    """存試做的結果：每次重讀再加上去，兩個 AI 可以同時跑"""
+    lock = SEEN + '.lock'
+    for _ in range(600):
+        try: fd = os.open(lock, os.O_CREAT | os.O_EXCL); break
+        except (FileExistsError, PermissionError): time.sleep(.1)
+    else: raise SystemExit('✗ 等不到 ' + lock + '（上次中斷留下的話，刪掉再跑）')
+    try:
+        S = db()
+        for h, r in res.items(): S.setdefault(h, {})[model] = {str(j): v for j, v in r.items()}
+        json.dump(S, open(SEEN + '.tmp', 'w', encoding='utf-8', newline=''), ensure_ascii=False, indent=0, sort_keys=True); os.replace(SEEN + '.tmp', SEEN)
+    finally: os.close(fd); os.remove(lock)
+
+
 def solve(model, D, kinds):
     S = db(); jobs = []
     for k in kinds:
@@ -191,7 +227,7 @@ def solve(model, D, kinds):
         for x in xs:
             for j, q in qs(x):
                 no += 1; t, od = ask_text(x, j, q, model); info[no] = (x, j, od); txt.append(f'{no}. {t}')
-        q = HEADQ % no + f'題型：{NAME[k]}。{ASKQ[k]}\n\n' + '\n\n'.join(txt)
+        q = HEADQ % (LV.upper(), no) + f'題型：{NAME[k]}。{ASKQ[k]}\n\n' + '\n\n'.join(txt)
         f = f'{W}q/s_{model}_{k}_{sha(q)[:8]}'
         for _ in range(2):
             if not os.path.exists(f + '.a'):
@@ -217,8 +253,7 @@ def solve(model, D, kinds):
 
     with cf.ThreadPoolExecutor(int(os.environ.get('N', 5))) as ex:
         for k, xs, res in ex.map(one, jobs):
-            for h, r in res.items(): S.setdefault(h, {})[model] = {str(j): v for j, v in r.items()}
-            json.dump(S, open(SEEN, 'w', encoding='utf-8', newline=''), ensure_ascii=False, indent=0, sort_keys=True)
+            keep(model, res)
             print(k, len(xs), '題，回來', len(res), flush=True)
 
 
@@ -251,7 +286,7 @@ def brief(x):
 
 def ask_why(D, kinds):
     """請 GPT 看中文、說明、每一塊的中文有沒有寫錯 → 印出來，人再決定改不改"""
-    H = '''下面是給台灣人練日檢 N5 的題目，答案和說明都寫好了。請當日文老師檢查「中文」和「說明」：
+    H = '''下面是給台灣人練日檢 ''' + LV.upper() + ''' 的題目，答案和說明都寫好了。請當日文老師檢查「中文」和「說明」：
 - 句子的中文翻譯有沒有翻錯、漏掉、講反。
 - 選項的中文有沒有錯。
 - 說明有沒有講錯（日文老師會說「不是這樣」的），或是說明跟那個選項對不上。
@@ -339,7 +374,7 @@ def count(n, c):
         t = {2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか', 6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか', 10: 'とおか', 14: 'じゅうよっか', 20: 'はつか', 24: 'にじゅうよっか'}
         return [] if n == 1 else [t[n]] if n in t else [x + 'にち' for x in end(n7='しち', n9='く')]      # 一日 有兩種念法，寫假名
     k = {'回': 'かい', '階': 'かい', '個': 'こ', 'か月': 'かげつ', 'ヶ月': 'かげつ', 'キロ': 'きろ', '冊': 'さつ', '歳': 'さい', '週間': 'しゅうかん', 'センチ': 'せんち', '本': 'ほん', '杯': 'はい', '匹': 'ひき', '分': 'ふん', '分間': 'ふんかん', 'ページ': 'ぺーじ',
-         '枚': 'まい', '台': 'だい', '度': 'ど', '番': 'ばん', 'メートル': 'めーとる', 'グラム': 'ぐらむ', '番目': 'ばんめ', '': ''}.get(c)
+         '枚': 'まい', '台': 'だい', '度': 'ど', '番': 'ばん', 'メートル': 'めーとる', 'グラム': 'ぐらむ', '番目': 'ばんめ', '代': 'だい', '': ''}.get(c)
     if k is None: return []
     if not k or k[0] not in 'かきくけこさしすせそはひふへほ' and c != 'ページ': return [b + k]
     p, v = dict(zip('はひふへほ', 'ぱぴぷぺぽ')), dict(zip('はひふへほ', 'ばびぶべぼ'))
@@ -353,7 +388,7 @@ def count(n, c):
 
 
 NUM = '[0-9０-９一二三四五六七八九十百千万]+'
-UNIT = '時間|年間|週間|分間|番目|か月|ヶ月|ページ|センチ|メートル|グラム|キロ|[月日時年円人つ回階個冊歳本杯匹分枚台度番]?'
+UNIT = '時間|年間|週間|分間|番目|か月|ヶ月|ページ|センチ|メートル|グラム|キロ|[月日時年円人つ回階個冊歳本杯匹分枚台代度番]?'
 
 
 def std(w, k):
@@ -364,15 +399,29 @@ def std(w, k):
     return k in rs
 
 
+def counted(num, u, r):
+    """數字＋單位實際怎麼念。r 是標的念法：8時[じ]、9時半[くじはん]、2時半[じはん]、1日[ついたち] 都有人寫"""
+    n = numval(num)
+    for i in range(len(u), 0, -1):
+        c = count(n, u[:i])
+        if not c: continue
+        if any(r.startswith(x) for x in c): return r                       # 連數字一起標的
+        if i == len(u): return c[0]
+        k = next((k for k in range(len(c[0])) if r.startswith(c[0][k:])), len(c[0]))
+        return c[0] + r[len(c[0]) - k:]                                    # いちじ＋じはん → いちじはん
+    return r if n == 1 and u == '日' or r.startswith(numkana(n)) else numkana(n) + r
+
+
 def kana(t):
-    """8時[じ] 這種，前面的數字留著"""
+    """8時[じ] 這種，前面的數字留著；3日[みっか] 這種連數字一起標的，照標的念"""
+    t = re.sub(r'([0-9][0-9,]*)([一-鿿々]+)\[([^\]]*)\]', lambda m: f'{m[2]}[{m[3]}]' if counted(*m.groups()) == m[3] else m[0], t)
     return C.kana(re.sub(r'([0-9]+)(?=[^ \[\]0-9]+\[)', r'\1 ', t))
 
 
 def spell(t):
     """實際怎麼念（聽聲音有沒有念錯的時候要對的）：8時[じ]半[はん] → はちじ半[はん]；助詞的 は、へ 念 わ、え"""
     U = {'かい': '回', 'まい': '枚', 'さい': '歳', 'ばん': '番', 'キロ': 'キロ'}
-    t = re.sub(r'([0-9][0-9,]*)(?:([^ \[\]0-9,ぁ-んァ-ヶ]+)\[[^\]]*\]|(%s))' % '|'.join(U), lambda m: C.hira(count(numval(m[1]), m[2] or U[m[3]])[0]), t)
+    t = re.sub(r'([0-9][0-9,]*)(?:([一-鿿々]+)\[([^\]]*)\]|(%s))' % '|'.join(U), lambda m: C.hira(counted(m[1], m[2] or U[m[4]], m[3] or '')), t)
     t = re.sub('では(?=あり|な[いか])', 'でわ', t)
     t = re.sub(r'へ(?=[のはも]\W*(?: |$))', 'え', t)                         # 母への → ははえの
     return ' '.join(w if re.fullmatch('はは\\W*', w) else re.sub(r'([はへ])(?=\W*$)', lambda m: 'わえ'['はへ'.index(m[1])], w) for w in t.split(' '))
@@ -413,6 +462,9 @@ def mend(t, y):
             out += w if re.fullmatch('[ァ-ヶー]{2,}', w) else toks[i][0]; chk += toks[i][1]; i += 1; continue
         a, b = to(at[i][0]), to(at[j - 1][1]); k, w = K[a:b], ''.join(x[0] for x in toks[i:j])
         out += w if SURE.get(w) == H[a:b] or std(w, H[a:b]) else k; chk += H[a:b]; i = j
+    for W, r in re.findall(r'([一-鿿々]+)\[([ぁ-ん]+)\]', t):                # は入れる（はいれる 斷詞念 いれる，只在前面補了一個 は）→ 整個寫假名
+        for p in (r[:i] + W for i in range(1, len(r))):
+            if p in out and same(C.hira(C.reading(out.replace(p, r, 1)) or '')) == same(H): out = out.replace(p, r, 1)
     return tts(out, H), chk == H
 
 
@@ -464,14 +516,14 @@ NARR, WHO, SLOW = 'of', {'f': 'f2', 'm': 'm'}, -8                         # 出�
 
 
 # 單字的羅馬拼音：照規則轉會不對的（は 單獨一個會變成 wa），還有長的要分開寫才看得懂的
-RO = dict(x.split('=') for x in 'は=ha|すう=suu|おはようございます=ohayō gozaimasu|ありがとうございます=arigatō gozaimasu|おねがいします=onegai shimasu|よろしくおねがいします=yoroshiku onegai shimasu|ごちそうさまでした=gochisōsama deshita|しつれいします=shitsurei shimasu|おだいじに=odaiji ni|おめでとうございます=omedetō gozaimasu|どういたしまして=dō itashimashite|コピーする=kopī suru|おとこのこ=otoko no ko|おんなのこ=onna no ko'.split('|'))
+RO = dict(x.split('=') for x in 'は=ha|または=matawa|じつは=jitsuwa|すう=suu|おはようございます=ohayō gozaimasu|ありがとうございます=arigatō gozaimasu|おねがいします=onegai shimasu|よろしくおねがいします=yoroshiku onegai shimasu|ごちそうさまでした=gochisōsama deshita|しつれいします=shitsurei shimasu|おだいじに=odaiji ni|おめでとうございます=omedetō gozaimasu|どういたしまして=dō itashimashite|コピーする=kopī suru|おとこのこ=otoko no ko|おんなのこ=onna no ko'.split('|'))
 
 
 def pack(lang, au, voices):
     """→ data/ja_n5.json 的內容。au(句子, 聲音, 語速) → 聲音代號；聽力的整題混成一個檔（tools/mix.py）"""
     import mix
-    D, kd = json.load(open(SRC, encoding='utf-8')), json.load(open(os.path.join(C.ROOT, 'content', 'ja', 'n5_kinds.json'), encoding='utf-8'))
-    PA = json.load(open(os.path.join(C.ROOT, 'content', 'ja', 'n5_pa.json'), encoding='utf-8'))
+    D, kd = json.load(open(SRC, encoding='utf-8')), json.load(open(KDS, encoding='utf-8'))
+    PA = json.load(open(PAF, encoding='utf-8')) if os.path.exists(PAF) else {}
     SAY, gl, out = json.load(open(SAYF, encoding='utf-8')) if os.path.exists(SAYF) else {}, {}, {}      # 全部假名的句子，念的時候用平常的寫法才不會念錯
 
     def talk(t, v, rate=0):
@@ -509,6 +561,9 @@ def pack(lang, au, voices):
             s = put({'t': full(x), 'g': x['g'], 'zh': x['zh']})
             y = {'pre': x['pre'], 'post': x['post'], 'o': [x['s'][i] for i in od], 'seq': [od.index(i) for i in range(4)], 'star': x['star'], **s, 'why': x['why'], 'au': talk(full(x), v, -4)}
             y['a'] = y['seq'][x['star'] - 1]
+        elif k == 'youho':                                                 # u：用對的那一句，對完答案每個字點得開
+            od = pick(x, x, 0, x['o'])
+            y = {**put({'t': x['t'], 'g': [x['zh']], 'zh': x['zh']}), 'zh': f"{x['j']}：{x['zh']}" if x['j'] != x['t'] else x['zh'], 'u': put(x['u']), 'o': [x['o'][i] for i in od], 'oz': [x['oz'][i] for i in od], 'a': od.index(0), 'why': [x['why'][i] for i in od], 'au': talk(x['u']['t'], v, -4)}
         elif 'q' in x:
             ans = [q['o'][0] for q in x['q']]
             y = {'x': [put(s, ans if k == 'tanbun' else ()) for s in x['x']], 'q': []}
@@ -535,14 +590,14 @@ def pack(lang, au, voices):
                 for j, o in enumerate(y['o']):
                     P += [(3, j, talk('一[いち]。 二[に]。 三[さん]。'.split()[j], NARR), 1.0 if not j else .9), (3, j, talk(o, WHO[me], SLOW), .3)]
             y['mix'] = seq(P)
-            if x.get('pic'): y['pic'], y['pa'] = pic_of(x), PA[x['id']]      # 箭頭的尖端：從左邊、從上面算起的百分比
+            if x.get('pic'): y['pic'], y['pa'] = pic_of(x), PA.get(x['id'], [50, 20])      # 箭頭的尖端：從左邊、從上面算起的百分比
         else:
             od = pick(x, x, 0, x['o']); one = len(x['why']) == 1
             y = {**put(x, x['o']), 'o': [x['o'][i] for i in od], **({'oz': [x['oz'][i] for i in od]} if 'oz' in x else {}), 'a': od.index(0), 'why': x['why'] if one else [x['why'][i] for i in od], 'au': talk(full(x), v, -4)}
         out[x['id']] = {'id': x['id'], 'k': k, **y}
     ws = []                                                                # 會考的字：i 記錄用的代號、a 單字的聲音、x 例句（at 是第幾塊）
-    many = [x['w'] for s in json.load(open(WORDS, encoding='utf-8'))['sets'] for x in s['ws']]
-    for s in json.load(open(WORDS, encoding='utf-8'))['sets']:
+    many = [x['w'] for s in sets() for x in s['ws']]
+    for s in sets():
         o = []
         for x in s['ws']:
             w = x['w'].strip('～'); y = {'i': x['w'] if many.count(x['w']) == 1 else f"{x['w']}:{x['k']}", 't': x['t'], 'zh': x['zh'], 'r': RO.get(x['k']) or C.romaji(C.plain(x['k'].strip('～')))}
@@ -555,28 +610,34 @@ def pack(lang, au, voices):
             o.append(y)
         ws.append({'id': s['id'], 't': s['t'], 'ws': o})
     for k in kd['kinds']:
-        k['r'] = dict(tanbun=1, yomu1=3, yomu2=1, joho=2, kadai=4, point=4, hatsuwa=5, sokuji=6, onaji=8, narabe=6).get(k['k'], 10)
+        if LV != 'n5': k.update({'kj': ''.join(sorted(KJ | KJ4 if k['k'] in ('yomu1', 'yomu2', 'joho') else KJ))} if k['sec'] < 2 else {}, **({'ns': 1} if k['k'] in ('yomu1', 'yomu2', 'joho') else {}))      # kj：考卷上不標假名的漢字；ns：詞和詞中間不空格
+        k['r'] = dict(tanbun=1, yomu1=3, yomu2=1, joho=2 if LV == 'n5' else 1, kadai=4, point=4, hatsuwa=5, sokuji=6, onaji=8, youho=6, narabe=6).get(k['k'], 10)
         k['ex'] = D['ex'].get(k['k'])
     return {'lv': kd['lv'], 'secs': kd['secs'], 'kinds': kd['kinds'], 'items': out, 'drill': D['drill'], 'mock': D['mock'], 'words': ws, 'gl': [list(g) for g in gl]}
 
 
 def pic_of(x):
-    return 'x5_' + x['id'].split('-', 1)[1].replace('-', '_')
+    return f"x{x['id'][1]}_" + x['id'].split('-', 2)[2].replace('-', '_') if x['id'][0] == 'n' else 'x5_' + x['id'].split('-', 1)[1].replace('-', '_')
 
 
 def art():
     """看圖題用到的插圖"""
-    return {pic_of(x) for x in load(['hatsuwa']).values()}
+    old, out = LV, set()
+    for lv in LEVELS:
+        use(lv)
+        if os.path.exists(SRC): out |= {pic_of(x) for x in load(['hatsuwa']).values()}
+    use(old)
+    return out
 
 
 def gate():
     D = load(); b, w = lint(D); S = db()
     no = [i for i, x in D.items() if not all(m in S.get(key(x), {}) for m in MODELS)]
-    bad = [i for i, x in D.items() if x['id'] not in OK and verdict(x, S)]
+    bad = [i for i, x in D.items() if x['id'] not in ok4() and verdict(x, S)]
     J = json.load(open(SRC, encoding='utf-8')); used = [i for m in J['mock'] for ids in m.values() for i in ids] + [i for ids in J['drill'].values() for i in ids] + list(J['ex'].values())
     print(f'共 {len(D)} 題；寫法要改 {len(b)}；還沒兩個 AI 都做過 {len(no)}；做出來跟答案不一樣、或別的也通 {len(bad)}；重複用到 {len(used) - len(set(used))}；沒有的題目 {len(set(used) - set(D))}')
     print(' '.join((list(b) + no + bad)[:12]))
-    L = lint_words(); print(f"會考的字 {sum(len(s['ws']) for s in json.load(open(WORDS, encoding='utf-8'))['sets'])} 個；要改 {len(L)}"); [print('  ✗', *x) for x in L[:20]]
+    L = lint_words(); print(f"會考的字 {sum(len(s['ws']) for s in sets())} 個；要改 {len(L)}"); [print('  ✗', *x) for x in L[:20]]
 
 
 OK = {                                                                    # 看過、確定題目沒問題的（AI 看錯了）
@@ -586,8 +647,18 @@ OK = {                                                                    # 看�
     'bun-0-8', 'bun-2-1', 'bun-2-5', 'bun-2-9',                           # 說日期講兩次、顏色接在 おなじ 後面怪：是為了看得出答案，日本人會這樣講
 }
 
+
+def ok4():
+    """N4 起看過沒問題的寫在 tools/exam_ok.txt：一行一題，代號 理由"""
+    f = os.path.join(C.ROOT, 'tools', 'exam_ok.txt')
+    return OK | ({l.split()[0] for l in open(f, encoding='utf-8') if l.strip() and l[0] != '#'} if os.path.exists(f) else set())
+
+
+use('n5')
 if __name__ == '__main__':
-    a = sys.argv[1:]; D = load([k for k in a if k in KINDS] or KINDS); cmd = a[0] if a else ''
+    a = sys.argv[1:]
+    if a and a[0] in LEVELS: use(a.pop(0))
+    D = load([k for k in a if k in KINDS] or KINDS); cmd = a[0] if a else ''
     if cmd == 'lint':
         b, w = lint(D); print(len(D), '題，要改', len(b), '題，再看', len(w), '題')
         for x in lint_words(): print('✗ 單字', *x)

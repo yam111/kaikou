@@ -193,7 +193,9 @@ def main():
         if lang == 'en':                                                 # 音標：一打開就要的跟課文放一起，進階場合才用到的字放在那一包
             out['kk'], no = kk.table(out)
         out['exams'] = []
-        for lv, m in {'ja': [('n5', exam)], 'en': [('g1', gept)]}[lang]:      # 考日檢、考英檢：一級一包，閒著的時候才抓
+        for lv, m in {'ja': [('n5', exam), ('n4', exam)], 'en': [('g1', gept)]}[lang]:      # 考日檢、考英檢：一級一包，閒著的時候才抓
+            if m is exam:
+                m.use(lv)
             if not os.path.exists(m.SRC):
                 continue
             x = m.pack(lang, au, voices)

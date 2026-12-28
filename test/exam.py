@@ -1,5 +1,5 @@
 # 考日檢、考英檢：一種一種練、模擬考、成績，還有看得懂假名。
-#   python test/exam.py [n5|g1] …       哪一級（不寫＝n5）
+#   python test/exam.py [n5|n4|g1] …    哪一級（不寫＝n5）
 #   python test/exam.py drill [題型…]   每一種從說明頁走到結果頁：第一題答錯、第二題跳過、其他答對；寫的和說的走 hand()
 #   python test/exam.py mock [第幾回]   一段一段走完：中間離開再回來、留幾題沒寫、時間到了、成績跟自己算的一樣
 #   python test/exam.py talk [第幾回]   英檢的寫作和口說模擬考：走完，總分照公式
@@ -15,8 +15,8 @@ from walk import FAST
 sys.stdout.reconfigure(encoding='utf-8')
 EL = "(()=>{const P=HTMLMediaElement.prototype,f=P.play;P.play=function(){window.__el=this;return f.apply(this,arguments)}})();"
 bad, roll, tot, seen = collections.Counter(), collections.Counter(), 0, set()
-LV = next((a for a in sys.argv[1:] if a in ('n5', 'g1')), 'n5')
-LANG, XS = {'n5': 'ja', 'g1': 'en'}[LV], "kk.C().xs['%s']" % LV
+LV = next((a for a in sys.argv[1:] if a in ('n5', 'n4', 'g1')), 'n5')
+LANG, XS = {'n5': 'ja', 'n4': 'ja', 'g1': 'en'}[LV], "kk.C().xs['%s']" % LV
 KEY = lambda no, part=0: no if LV == 'n5' else '%s-%d-%d' % (LV, no, part)                         # 模擬考記在哪一格
 QUIET = {'v': 1, 'lang': LANG, 'set': {'quiet': True}, 'seen': {'hi': 1, 'how': 1, 'ka': 1, 'mic': 1, 'sc': 9}}
 DEAF, HEAR = 'window.__ear=()=>new Promise(()=>{});', "window.__ear=()=>new Promise(r=>setTimeout(()=>r([typeof window.__ok==='string'?window.__ok:(window.__ok?.say||'')]),60));"
@@ -251,7 +251,7 @@ def drill(kinds, state=None, ear=DEAF):
         h = t.p.evaluate("document.querySelector('.res h1')?.innerText")
         if h != ('%d 題，對了 %d 題' % (want, got)):
             t.no('結果寫錯', [h, want, got])
-        q = t.p.evaluate("k=>{const q=kk.my().ex.q;return Object.entries(q).filter(([i])=>i.replace('g1-','').split('-')[0]===k).map(([i,o])=>[o.n,o.r])}", k)
+        q = t.p.evaluate("k=>{const q=kk.my().ex.q;return Object.entries(q).filter(([i])=>i.replace(/^[a-z]\\d-/,'').split('-')[0]===k).map(([i,o])=>[o.n,o.r])}", k)
         if len(q) != n - (n > 1) or sum(1 - r for _, r in q) != 1:
             t.no('記錄不對', q)
         t.tap('[data-look]', 500)                                          # 這次錯的：點進去看得到說明
@@ -430,7 +430,7 @@ def words(ids):
         t.p.wait_for_timeout(250)
     print('會考的字', len(S), '組', sum(s[2] for s in S), '個，每一組都看過', flush=True)
     for i, name, n, ex in S:
-        if i not in (ids or {'n5': '0AWV', 'g1': ('g000', 'g040', 'g079')}[LV]):
+        if i not in (ids or {'n5': '0AWV', 'n4': 'AQT', 'g1': ('g000', 'g040', 'g079')}[LV]):
             continue
         t.at = '認字 ' + name
         for r in range(2):                                                 # 一組走兩輪：第一輪每一頁都看，答錯一題、看答案一題
