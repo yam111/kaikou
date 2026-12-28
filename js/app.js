@@ -32,7 +32,9 @@ view('hello', root => {
     st().lang = b.dataset.l;
     st().seen.hi = 1;
     save();
-    await course();
+    const d = await course();
+    if (st().lang !== d.lang || !root.isConnected) return;
+    idle(d);
     warm(st().lang);
     go('home');
     const z = nextZero();
@@ -113,7 +115,16 @@ view('home', (root, { to }) => {
     else if (b.dataset.show) go('show', { i: +b.dataset.show });
     else if (b.dataset.ex) go('exhome', { lv: b.dataset.ex });
     else if (b.dataset.tab) go(b.dataset.tab);
-    else if (b.dataset.lang && b.dataset.lang !== st().lang) { st().lang = b.dataset.lang; save(); await course(); if (!st().set.quiet) warm(st().lang); redraw(); $('#view').scrollTop = 0; idle(); } else if (b.hasAttribute('data-set-open')) settings();
+    else if (b.dataset.lang && b.dataset.lang !== st().lang) {
+      st().lang = b.dataset.lang;
+      save();
+      const d = await course();
+      if (st().lang !== d.lang || !root.isConnected) return;
+      if (!st().set.quiet) warm(d.lang);
+      redraw();
+      $('#view').scrollTop = 0;
+      idle(d);
+    } else if (b.hasAttribute('data-set-open')) settings();
   };
 });
 view('group', (root, { i, s }) => {
@@ -159,7 +170,7 @@ function settings() {
       if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (x) { /* 他取消了 */ } } else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
     } else if (b.hasAttribute('data-rs')) f.click();
   };
-  f.onchange = async () => { try { restore(await f.files[0].text()); await course(); closeSheet(); toast('進度還原好了'); } catch (x) { toast('這個檔案不是開口的備份'); } };
+  f.onchange = async () => { try { restore(await f.files[0].text()); idle(await course()); closeSheet(); toast('進度還原好了'); } catch (x) { toast('這個檔案不是開口的備份'); } };
 }
 // 麥克風檢查：講一句看看，白話告訴他哪裡好、哪裡不好。詳細的可以複製給幫忙修的人看
 function micCheck() {
@@ -207,14 +218,21 @@ $('#nav').onclick = e => { const b = e.target.closest('[data-n]'); if (b) go(b.d
 
 // ---------- 開機 ----------
 // 進階的場合、故事、短劇：畫面都好了、閒著的時候先抓下來，之後沒網路也能上
-const idle = () => setTimeout(async () => { for (const f of [later, () => tales('s'), () => tales('t'), ...C().exams.map(e => () => exams(e.id))]) await f().catch(() => {}); }, 3000);
+function idle({ lang, exams: levels }) {
+  // 下載途中可以切換語言。整批都用排入時那門課的語言，避免拿英檢級別去抓日文題庫。
+  setTimeout(async () => {
+    await later(lang).catch(() => {});
+    for (const kind of ['s', 't']) await tales(kind, lang).catch(() => {});
+    for (const e of levels) await exams(e.id, lang).catch(() => {});
+  }, 3000);
+}
 (async () => {
   setBody();
   watch($('#view'));
   try { await course(); } catch (e) { $('#view').innerHTML = `<div class="pg"><p class="empty">課程沒有下載下來。<br>連上網路再打開一次。</p></div>`; return; }
   go(st().seen.hi ? 'home' : 'hello', {}, { replace: true });
   if (st().seen.hi && !st().set.quiet) setTimeout(() => warm(st().lang), 500);      // 語音辨識先準備好，等一下按了就能講
-  idle();
+  if (st().seen.hi) idle(C());
   if ('serviceWorker' in navigator && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
 })();
 window.kk = { go, back, st, my, C };                                       // 自動測試用

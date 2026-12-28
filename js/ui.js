@@ -162,7 +162,7 @@ export async function course(lang = st().lang) {
     for (const l of Object.values(d.zby)) for (const s of l.steps) for (const x of ['grid', 'change'].includes(s.k) ? s.items : s.k === 'block' ? [s] : []) d.snd[chips(lang, x, l.word)[0]?.j] ??= x.a;
     DATA[lang] = d;
   }
-  learn(lang);
+  if (st().lang === lang) learn(lang);
   if (!DATA[lang].all && usedLater(lang)) await later(lang).catch(() => {});      // 上過進階的：複習、查句子都用得到，先抓好
   for (const [t, k] of [['r', 's'], ['f', 't']]) if (Object.keys(st()[lang].item).some(id => id[0] === t)) await tales(k, lang).catch(() => {});      // 故事講過一遍的句子、短劇裡講快的講法，也會回來複習
   return DATA[lang];
