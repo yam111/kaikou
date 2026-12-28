@@ -5,7 +5,7 @@
 #   念完停在那一頁，不自己翻頁；選錯了找得出故事裡那一句；選對了停住
 #   上一頁、下一頁、讀到一半離開再回來、讀完的記錄、講過的句子排進複習
 #   每種手機大小都裝得下，標點不會自己掉到下一行開頭
-import collections, sys
+import collections, re, sys
 QUIET = 'quiet' in sys.argv
 from shot import App
 from fit import SIZES
@@ -179,7 +179,7 @@ def main():
                         if t != '接著上次讀':
                             no_('封面沒有寫接著上次讀', t)
                         tap('.cov [data-a=go]')
-                        if p.locator('.tale .sn').count() != len(xs) or p.evaluate("document.querySelector('.sn .w')?.dataset.w") != xs[0].split()[0]:
+                        if p.locator('.tale .sn').count() != len(xs) or p.evaluate("document.querySelector('.sn .w')?.dataset.w") != next(w for x in xs for w in x.split() if re.search(r'\w', w)):      # ★★★ 那一行沒有字可以點
                             no_('沒有回到讀到的那一頁')
                     tap('.foot [data-a=next]')
                 for k, (ok, (pg, sn), fo) in enumerate(s['q']):

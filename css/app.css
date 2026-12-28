@@ -527,7 +527,7 @@ u{text-decoration:none}
 .ng .lit{font-size:16.5px;color:var(--dim);margin-top:3px}
 .ng .why{font-size:18px;line-height:1.6;margin-top:8px}
 .scr .cue.say{font-size:16.5px;line-height:1.6}
-.opts.say button{text-align:left;padding:11px 18px 12px}
+.opts.say{grid-template-columns:minmax(0,1fr)}.opts.say button{text-align:left;padding:11px 18px 12px}.opts.say .ln .fo{overflow-wrap:anywhere}
 .opts.say em{display:block;font-style:normal;font-weight:400;font-size:15.5px;line-height:1.5;color:var(--dim)}
 .opts.say .why{color:#ffc3b2;margin-top:3px}
 .opts.say .nope{opacity:1;text-decoration:none;background:#2b2325}
@@ -620,6 +620,7 @@ u{text-decoration:none}
 .ctl [aria-pressed=true]{background:#4a4636;box-shadow:inset 0 0 0 1.5px #6b5a35;color:var(--lamp)}
 .pick1{display:flex;align-items:center;gap:8px;width:100%;padding:8px 8px 8px 14px;border-radius:15px;background:var(--wall);border:1px solid var(--line)}
 .pick1 p{flex:1;min-width:0;font-size:15.5px;line-height:1.5}.pick1 button{flex:none;min-height:42px;padding:0 12px 0 9px}.pick1 [data-c=low]{padding:0 12px}
+@media (max-width:350px){.pick1{padding:6px 6px 6px 11px;gap:6px}.pick1 p{font-size:14.5px;line-height:1.42}.pick1 button{min-height:38px;padding:0 9px}.pick1 button svg{display:none}}
 .pick1 .tipin{text-align:center;color:var(--lamp);font-weight:600;padding:3px 6px 3px 0}
 /* 題目 */
 .askp .mid{gap:14px}.qf .fo{font-size:22px;text-wrap:balance}.askp .opts .yes.c{text-align:center}.askp .opts .yes em,.askp .opts .yes .ro{color:#6a5526}.qf .lit{margin-top:4px;font-size:16px;color:#c3cad6}
