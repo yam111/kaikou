@@ -9,13 +9,14 @@ import { scr, setTag, setFoot } from './lesson.js';
 import { TRAY, bankFoot, arrange, grade } from './tiles.js';
 import { ill } from './ill.js';
 import { X, jp, tx, lit, NO, K, sound } from './exam.js';
+import { slips } from './slips.js';
 
-const lk = (a, t) => `<button class="lk" data-a="${a}">${t}</button>`, tapping = () => !!st().set.tap;      // tap：不打字，用點的排
+export const lk = (a, t) => `<button class="lk" data-a="${a}">${t}</button>`, tapping = () => !!st().set.tap;      // tap：不打字，用點的排
 
 // ---------- 跟參考答案比 ----------
 const FULL = { "can't": 'can not', cannot: 'can not', "won't": 'will not', "shan't": 'shall not', "let's": 'let us',
   two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', fifteen: '15', twenty: '20', thirty: '30', forty: '40', fifty: '50' }, IS = /^(it|he|she|that|this|there|here|what|who|where|when|how|everything|everyone|somebody|nobody)'s$/;
-const words = t => t.replace(/[’‘]/g, "'").replace(/[^A-Za-z0-9' -]/g, ' ').split(/[\s-]+/).filter(w => /[A-Za-z0-9]/.test(w));
+export const words = t => t.replace(/[’‘]/g, "'").replace(/[^A-Za-z0-9' -]/g, ' ').split(/[\s-]+/).filter(w => /[A-Za-z0-9]/.test(w));
 // 縮寫拆開、數字換成阿拉伯數字再比：doesn't 跟 does not、I'm 跟 I am、thirty 跟 30 都對
 const open = w => { const l = w.toLowerCase(); return FULL[l] || (IS.test(l) ? l.replace("'s", ' is') : l.replace(/n't$/, ' not').replace(/'re$/, ' are').replace(/'m$/, ' am').replace(/'ll$/, ' will').replace(/'ve$/, ' have')); };
 const canon = t => words(t).flatMap((w, i) => open(w).split(' ').map(k => ({ k, w, i })));
@@ -45,7 +46,7 @@ const score = (x, a) => a?.s ?? (a?.t ? judge(x, a.t).s : 0);
 const ask = (x, tap) => `${(x.two || [x]).map((s, i) => `<p class="fo exq${x.two ? ' sm' : ''}" lang="en">${x.two ? `<i class="no">${i + 1}</i>` : ''}${tx(s, { tap })}</p>`).join('')}<p class="how">${zhHtml(x.how)}</p>`;
 const line = (x, t = '') => `<div class="wrt"><b lang="en">${esc(x.cue[0])}</b><textarea rows="1" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="把中間寫出來" placeholder="接著寫">${esc(t)}</textarea><b lang="en">${esc(x.cue[1])}</b></div>`;
 const hole = x => `<p class="fo exq cue" lang="en">${esc(x.cue ? x.cue[0] : x.pre)} <u class="ho"></u> ${esc(x.cue ? x.cue[1] : x.post)}</p>`;
-const grow = e => { e.style.height = 'auto'; e.style.height = e.scrollHeight + 2 + 'px'; };
+export const grow = e => { e.style.height = 'auto'; e.style.height = e.scrollHeight + 2 + 'px'; };
 // 中間那一段，寫的時候只寫這裡：存整句，再打開要拿得回來
 const midOf = (x, t = '') => { const [a, b] = x.cue; let s = t; if (s.startsWith(a)) s = s.slice(a.length); if (b && s.endsWith(b)) s = s.slice(0, -b.length); return s.trim(); };
 // 用點的：一塊一塊。more 是原句裡有、答案用不到的
@@ -56,11 +57,14 @@ const bricks = x => x.k === 'order'
 const paste = (x, t) => x.k === 'order' ? [x.pre, t, x.post].filter(Boolean).join(' ').replace(/ +(?=[.,?!])/g, '') : whole(x, t);
 
 // ---------- 對完答案 ----------
+// 他寫的，跟答案不一樣的字標紅；底下說差了哪幾個字
+export const red = r => `<div class="mine2 diff"><small>你寫的</small><p class="fo" lang="en">${r.me.filter((y, i, l) => !i || l[i - 1].i !== y.i).map(y => `<span class="${r.more.some(i => r.me[i].i === y.i) ? 'bad' : ''}">${esc(y.w)}</span>`).join(' ')}</p></div>`;
+export const off = r => r.you && r.less.length ? `<p class="note">${r.more.length ? '紅的不一樣，' : ''}答案有這幾個字：<b lang="en">${esc([...new Set(r.less.map(i => r.you[i].w))].join('、'))}</b></p>` : r.more.length ? '<p class="note">紅的是多出來的。</p>' : r.cap.length ? `<p class="note">字都對，<b lang="en">${esc(r.cap.join('、'))}</b> 要大寫。</p>` : '';
 const POINT = ['這一題大概 0 分', '這一題大概 1 分：有錯，可是句型對', '這一題 2 分'];
 function result(x, a) {
   const o = x.k === 'order', s = score(x, a), r = !o && a?.t ? judge(x, a.t) : null, no = r && r.s < 2;
-  const mine = no ? `<div class="mine2 no"><small>你寫的</small><p class="fo" lang="en">${r.me.filter((y, i, l) => !i || l[i - 1].i !== y.i).map(y => `<span class="${r.more.some(i => r.me[i].i === y.i) ? 'bad' : ''}">${esc(y.w)}</span>`).join(' ')}</p></div>` : o && a?.t && s < 2 && a.no ? `<div class="mine2 no"><small>你排的</small><p class="fo" lang="en">${esc(a.t)}</p></div>` : '';
-  const miss = no && r.you && r.less.length ? `<p class="note">${r.more.length ? '紅的不一樣，' : ''}答案有這幾個字：<b lang="en">${esc([...new Set(r.less.map(i => r.you[i].w))].join('、'))}</b></p>` : no && r.more.length ? '<p class="note">紅的是多出來的。</p>' : no && r.cap.length ? `<p class="note">字都對，<b lang="en">${esc(r.cap.join('、'))}</b> 要大寫。</p>` : '';
+  const mine = no ? red(r) : o && a?.t && s < 2 && a.no ? `<div class="mine2 diff"><small>你排的</small><p class="fo" lang="en">${esc(a.t)}</p></div>` : '';
+  const miss = no ? off(r) : '';
   const same = !o && r && r.ans !== x.ans[0] && r.s === 2 ? r.ans : '', rest = (x.ans || []).slice(1).filter(y => y !== same);
   return `${mine}${miss}<div class="paper"><p class="fo exq" lang="en">${tx(x.s, { tap: true })}</p>${lit(x.s.zh, true)}<button class="lk snd" data-au>${ico('play')}念給我聽</button></div>
     <p class="why2">${zhHtml(x.why[0])}</p>${rest.length || same ? `<p class="note">這樣寫也對：<br>${[same, ...rest].filter(Boolean).slice(0, 3).map(y => `<b lang="en">${esc(y)}</b>`).join('<br>')}</p>` : ''}`;
@@ -148,29 +152,31 @@ const a0 = A => A?.[0]?.t || '';
 
 // ---------- 看三張圖寫一段 ----------
 const LEVEL = ['沒有寫，或等於沒有寫', '只寫到一件事；文法、用字錯太多，很難看懂', '只寫到一部分，有讓人看不懂或誤會的地方；文法、用字都有錯，要很有耐心才看得懂', '大致寫到了，可是意思沒有講完整；文法、用字有錯，有一點影響看懂', '大致都寫到了；文法、用字有錯，不影響看懂', '三張圖都寫對了；文法、用字幾乎沒有錯'];
-const nw = t => words(t).length;
+export const nw = t => words(t).length, sentences = t => (t.match(/[^.!?\n]+[.!?]*["”]?/g) || []).map(s => s.trim()).filter(s => /[A-Za-z]/.test(s));      // 一句一句拆開
 const count = (m, t) => { const e = $('.wc', m); if (e) { const n = nw(t); e.innerHTML = `寫了 <b>${n}</b> 個字，大約 50 個`; e.classList.toggle('g', n >= 40 && n <= 65); } };
 const three = (x, cap) => `<div class="ps3${cap ? ' col' : ''}">${x.pics.map((p, i) => `<figure>${ill(p, 'op')}<figcaption>${cap ? esc(x.pz[i]) : i + 1}</figcaption></figure>`).join('')}</div>`;
 const sheetOf = (x, t = '') => `<p class="how sit">${zhHtml(x.sit)}</p>${three(x)}<div class="wrp"><textarea rows="6" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="在這裡寫" placeholder="用英文寫，三張圖都要寫到">${esc(t)}</textarea><div class="wcr"><p class="wc"></p><button class="lk" data-hp>給我一些字</button></div></div><div class="hps" hidden></div>`;
 // 寫的時候三張圖很小：點一下放大看
 const zoom = (m, x) => $$('.ps3 figure', m).forEach((f, i) => { f.onclick = () => sheet(`<div class="zoom">${ill(x.pics[i], 'pl')}</div><p class="note ctr">第 ${i + 1} 張圖</p><div class="stack"><button class="cta" data-close>回去寫</button></div>`); });
 const helpOf = (m, x) => { zoom(m, x); const b = $('[data-hp]', m), h = $('.hps', m); if (b) b.onclick = () => { h.hidden = !h.hidden; b.textContent = h.hidden ? '給我一些字' : '收起來'; h.innerHTML = x.hint.map((l, i) => `<p><i class="no">${i + 1}</i>${l.map(([e, z]) => `<span><b lang="en">${esc(e)}</b>${esc(z)}</span>`).join('')}</p>`).join(''); }; };
-// App 看得出來的：一條一條，做到打勾，沒做到說哪裡
-function check(x, t) {
-  const n = nw(t), S = t.split(/(?<=[.!?])\s+/).filter(s => /[A-Za-z]/.test(s)), low = S.filter(s => /^[^A-Za-z]*[a-z]/.test(s)), end = !/[.!?]["”]?\s*$/.test(t.trim()), i = (t.match(/(^|[\s"“])i(?=[\s'’,.!?]|$)/g) || []).length, has = x.kw.map(l => l.some(k => new RegExp(`\\b${k}\\b`, 'i').test(t)));
+// App 看得出來的：一條一條，做到打勾，沒做到說哪裡。len：[最少幾個字, 最多, 題目要幾個字]；more：這種題目另外要看的
+const li = (ok, a, b) => `<p class="${ok ? 'y' : 'n'}">${ico(ok ? 'ok' : 'x')}<span>${ok ? a : b}</span></p>`;
+export function check(t, [lo, hi, want], more = []) {
+  const n = nw(t), low = sentences(t).filter(s => /^[^A-Za-z]*[a-z]/.test(s)), end = !/[.!?]["”]?\s*$/.test(t.trim()), i = (t.match(/(^|[\s"“])i(?=[\s'’,.!?]|$)/g) || []).length;
   const kk = C().kk || {}, odd = [...new Set(words(t).filter(w => /^[a-z]/.test(w) && !kk[w.toLowerCase()] && !/\d/.test(w)))].slice(0, 6), wide = /[，。！？]/.test(t);
-  const li = (ok, a, b) => `<p class="${ok ? 'y' : 'n'}">${ico(ok ? 'ok' : 'x')}<span>${ok ? a : b}</span></p>`;
   return `<div class="chk">${[
-    li(n >= 40 && n <= 65, `寫了 ${n} 個字，長度剛好`, n < 40 ? `寫了 ${n} 個字，要大約 50 個，再多寫一兩句` : `寫了 ${n} 個字，比 50 個多不少，挑重點就好`),
-    li(has.every(Boolean), '三張圖都寫到了', `第 ${has.map((v, j) => (v ? 0 : j + 1)).filter(Boolean).join('、')} 張圖好像沒有寫到`),
+    li(n >= lo && n <= hi, `寫了 ${n} 個字，長度剛好`, n < lo ? `寫了 ${n} 個字，要大約 ${want} 個，再多寫${n < lo * .7 ? '一些' : '一兩句'}` : `寫了 ${n} 個字，比 ${want} 個多不少，挑重點就好`),
+    ...more.map(m => li(...m)),
     li(!low.length, '每一句開頭都有大寫', `這幾句開頭要大寫：<b lang="en">${low.slice(0, 3).map(s => esc(s.split(/\s+/).slice(0, 3).join(' '))).join('…、')}…</b>`),
     li(!end && !wide, '句尾都有標點', wide ? '用到中文的標點了，換成英文的 . , ! ?' : '最後一句少了句點'),
     i ? li(false, '', '單獨的 i（我）不管在哪裡都要大寫 I') : '',
-    odd.length ? li(false, '', `這幾個字 App 不認得，看一下有沒有拼錯：<b lang="en">${esc(odd.join('、'))}</b>`) : ''].join('')}</div>`;
+    odd.length ? li(false, '', `這幾個字 App 不認得，看一下有沒有拼錯：<b lang="en">${esc(odd.join('、'))}</b>`) : '',
+    ...slips(t).map(([w, why]) => li(false, '', `<u lang="en">${esc(w)}</u>　${why}`))].join('')}</div>`;
 }
+const check3 = (x, t) => { const has = x.kw.map(l => l.some(k => new RegExp(`\\b${k}\\b`, 'i').test(t))); return check(t, [40, 65, 50], [[has.every(Boolean), '三張圖都寫到了', `第 ${has.map((v, j) => (v ? 0 : j + 1)).filter(Boolean).join('、')} 張圖好像沒有寫到`]]); };
 const model = x => `<div class="paper"><h4 lang="en">${jp(x.title)}</h4>${lit(x.tz, true)}<p class="fo" lang="en">${x.x.map((s, i) => `<span data-l="1-${i}">${tx(s, { tap: true })}</span>`).join(' ')}</p>${lit(x.x.map(s => s.zh).join(''), true)}<button class="lk snd" data-rd>${ico('play')}念給我聽</button></div>`;
-const levels = lv => `<div class="lvs">${LEVEL.map((t, i) => `<button data-lv="${i}" aria-pressed="${lv === i}"><b>${i}</b><span>${t}</span></button>`).reverse().join('')}</div>`;
-const essayDone = (x, a) => `${a?.t ? `<div class="mine2"><small>你寫的</small><p class="fo" lang="en">${esc(a.t).replace(/\n/g, '<br>')}</p></div>${check(x, a.t)}` : ''}<h3 class="sec3">範文</h3>${three(x, true)}${model(x)}${a?.t ? `<h3 class="sec3">照官方的說明，自己打個級分</h3><p class="secp">文法對不對 App 看不出來。跟範文比一比，挑最像的那一個。</p>${levels(a.lv)}` : ''}`;
+export const levels = (lv, L = LEVEL) => `<div class="lvs">${L.map((t, i) => `<button data-lv="${i}" aria-pressed="${lv === i}"><b>${i}</b><span>${t}</span></button>`).reverse().join('')}</div>`;
+const essayDone = (x, a) => `${a?.t ? `<div class="mine2"><small>你寫的</small><p class="fo" lang="en">${esc(a.t).replace(/\n/g, '<br>')}</p></div>${check3(x, a.t)}` : ''}<h3 class="sec3">範文</h3>${three(x, true)}${model(x)}${a?.t ? `<h3 class="sec3">照官方的說明，自己打個級分</h3><p class="secp">文法對不對 App 看不出來。跟範文比一比，挑最像的那一個。</p>${levels(a.lv)}` : ''}`;
 function wireEssay(d, x, a, after) {
   const b = $('[data-rd]', d);
   if (b) b.onclick = () => sound(b.closest('.paper'), x, st().set.rate, x.rd);

@@ -20,3 +20,35 @@ g1-aloud1-1-18 three missing socks＝找不到的那三隻，講得通
 g1-reply-0-8 用完整句回答是考試的示範
 g1-reply-3-8 send messages 是初級的講法，text 當動詞比較難
 g1-reply-3-7 第一種回答故意用最簡單的整句，是給不會講的人先學的
+g2-pic-2-11　was second with fourteen calls 是正常的英文，只有一個 AI 想換說法
+g2-conv-2-0　the date that night 對話裡這樣問沒問題
+g2-conv-2-9　草莓是店家放的，他說的是過去拿蛋糕，自己放草莓沒有提到
+g2-conv-4-2　One bag、the second medicine 意思清楚
+g2-conv-5-5　take out 在這裡是扣掉，美國人會這樣講
+g2-conv-5-7　shake the handle 沒錯，jiggle 太難
+g2-conv-5-9　故意換一個說法（iced coffee → cold coffee）
+g2-conv-6-7　music plan 意思清楚
+g2-mono-1-6　one truck trip 意思清楚
+g2-vocab-4-5　iron pan 一般人也這樣講
+g2-vocab-5-12　poured concrete into the ground 意思清楚
+g2-vocab-7-9　as a gift 是故意加的，不然 lend 也通
+g2-read-3-0　Who was most likely the man 是考試常見的問法
+g2-reply-3-4　兩句分開說，不會看成星期天早上煮晚餐
+g2-reply2-1-8　if they want to and can 是正常的講法
+g2-reply2-3-0　多放一天假，家事可以在週末前做完，沒有矛盾
+g2-reply2-3-6　forget who a character is 是正常的講法
+g2-photo-2-3　stopping to let faster people pass 意思清楚
+g2-trans-0-4　三種寫法意思都對，AI 只是嫌少了「後來」
+g2-trans-1-0　三種寫法都對
+g2-trans-1-1　in a month 是美國人的說法，沒有錯
+g2-trans-1-2　三種寫法意思都對
+g2-trans-2-0　三種寫法意思都對
+g2-trans-2-1　小狗用 he 或 it 都可以，兩種都收進答案了
+g2-trans-2-3　each snack 意思清楚
+g2-trans-2-4　中文改成「把她逗笑」了
+g2-trans-3-0　too tired to exercise 就是累到不想運動，日常都這樣講
+g2-trans-3-1　my sister 就可以，不用特別寫 older
+g2-trans-3-2　三種寫法意思都對
+g2-photo-1-1　圖上是藍外套、紅衣服，AI 看的是舊的描述
+g2-photo-2-0　wide brick square 意思清楚
+g2-photo-0-1 haiku 說圖裡是柳橙：它看的是舊的文字描述，圖自己看過，是紅色的圓水果，範例已改成蘋果

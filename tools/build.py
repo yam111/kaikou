@@ -193,16 +193,15 @@ def main():
         if lang == 'en':                                                 # 音標：一打開就要的跟課文放一起，進階場合才用到的字放在那一包
             out['kk'], no = kk.table(out)
         out['exams'] = []
-        for lv, m in {'ja': [('n5', exam), ('n4', exam)], 'en': [('g1', gept)]}[lang]:      # 考日檢、考英檢：一級一包，閒著的時候才抓
-            if m is exam:
-                m.use(lv)
+        for lv, m in {'ja': [('n5', exam), ('n4', exam)], 'en': [('g1', gept), ('g2', gept)]}[lang]:      # 考日檢、考英檢：一級一包，閒著的時候才抓
+            m.use(lv)
             if not os.path.exists(m.SRC):
                 continue
             x = m.pack(lang, au, voices)
             x['tiles'] = {k: v for k, v in tl.items() if own.get(k) == lv}
             if lang == 'en':
                 x['kk'], n = kk.table(x, out['kk'])
-                x['kk'].update(kk.digits(y['t'] for q in x['items'].values() for y in ([q] if q['k'] in ('repeat', 'aloud1') else q['x'] if q['k'] == 'aloud2' else q['ans'] if q['k'] == 'reply' else [])))      # 要他念的句子裡的數字
+                x['kk'].update(kk.digits(y['t'] for q in x['items'].values() for y in ([q] if q['k'] in ('repeat', 'aloud1') else q['x'] if q['k'] == 'aloud2' else q['ans'] if q['k'] == 'reply' else sum(q['ans'], []) if q['k'] == 'reply2' else [s for z in q['q'] for s in z['a']] if q['k'] == 'photo' else [])))      # 要他念的句子裡的數字
                 no += n
             f = os.path.join(C.ROOT, 'data', '%s_%s.json' % (lang, lv))
             json.dump(x, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

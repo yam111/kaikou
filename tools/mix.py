@@ -468,8 +468,9 @@ def render(x):
     return fade(y.astype(np.float32), .02, .4), [[round(a, 2), round(b, 2), i, j] for a, b, i, j in tl]
 
 
-def save(y, p, rate='64k'):
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', rate, '-f', 'mp3', p + '.tmp'], input=y.astype(np.float32).tobytes(), capture_output=True)
+def save(y, p, plain=False):
+    """plain：只有人聲、都從頭放的（考試的聽力），用跟單句一樣的變動位元率，小三分之一。短劇會跳到中間放，要固定的"""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-map_metadata', '-1', '-id3v2_version', '0', '-c:a', 'libmp3lame', *(['-q:a', '7', '-compression_level', '0'] if plain else ['-b:a', '64k']), '-f', 'mp3', p + '.tmp'], input=y.astype(np.float32).tobytes(), capture_output=True)
     if r.returncode:
         raise SystemExit(r.stderr.decode('utf-8', 'replace')[-400:])
     os.replace(p + '.tmp', p)
@@ -484,7 +485,7 @@ def make(V):
         if os.path.exists(p) and (h in tl or 'both' in V[h]):
             continue
         y, t = render(V[h])
-        save(y, p, '48k' if all(x[-1] == 'studio' for x in V[h].get('parts', [['']])) else '64k')      # 只有人聲的，48k 就夠
+        save(y, p, all(x[-1] == 'studio' for x in V[h].get('parts', [['']])))
         new += 1
         if t:
             tl[h] = t

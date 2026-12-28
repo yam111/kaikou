@@ -101,9 +101,9 @@ const laid = r => ({ ok: true, good: grade(r) > 0, title: praise(r), text: r.alt
 const quizCard = q => card(null, q.ok, q.title, q.text);
 // 排一句。top：上面放什麼（圖、中文）；view：排對了給他看什麼；once：只給一次機會（考一考）
 // 排對了停在結果，想再排幾次都可以。回傳 ok 一次就排對、weak 第二次才對、miss 還不熟、skip 跳過、no（once）沒排對、redo 換成出聲；離開是 null
-async function lay(box, s, c, { tag, top, view, note, once, skip, go = s.go || '下一步' }) {
+async function lay(box, s, c, { tag, top, view, note, once, skip, help, go = s.go || '下一步' }) {
   for (let best = 0; ;) {
-    const d = scr(box, quietTag(tag), top, TRAY + bankFoot(once ? { help: [], skip } : {}), 'lay');
+    const d = scr(box, quietTag(tag), top, TRAY + bankFoot(once ? { help: [], skip } : { help, skip }), 'lay');
     showMode();
     const r = await arrange(d, bricks(s, c), { once });
     if (r === null) return null;

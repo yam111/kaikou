@@ -191,7 +191,7 @@ def gate():
             continue
         ws = toks(t)
         for i, w in enumerate(ws):
-            if w not in TELL or (w == 'used' and ws[i + 1:i + 2] == ['to']):           # used to 連著講，z 和 s 本來就分不出來
+            if w not in TELL or (w == 'used' and ws[i + 1:i + 2] and (ws[i + 1] == 'to' or ws[i + 1][0] == 's')):           # used to 連著講，z 和 s 本來就分不出來
                 continue
             want = kk.NEXT.get('%s %s' % (w, ws[i + 1] if i + 1 < len(ws) else '')) or kk.NEXT.get('%s+%s' % (ws[i - 1] if i else '', w)) or kk.one(w)
             ps = list(dict.fromkeys([tuple(p.split()) for p in MORE.get(w, [])] + prons(w)))

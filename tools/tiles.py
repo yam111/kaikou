@@ -116,15 +116,19 @@ def rows(lang, what):
             yield 'show-%s-%02d' % (lang, int(d['no'])), ls, list({norm(lang, w): w for g in d['pages'] for x in g['x'] if x.get('who') for w in bits(lang, x['t'])}.values())
 
 
-    if what in ('', 'exam') and lang == 'en':                             # 考英檢的口說：要他念的每一句、回答問題的第一個範例
+    for lv in ('g1', 'g2') if what in ('', 'exam') and lang == 'en' else ():      # 考英檢的口說：要他念的每一句、回答問題的第一個範例；中級還有翻譯的標準寫法
         import gept
-        ss = [s for x in gept.load(('repeat', 'aloud1', 'aloud2', 'reply')).values() for s in ([x] if 't' in x else x.get('x') or [x['a'][0]])]
+        gept.use(lv)
+        if not os.path.exists(gept.SRC):
+            continue
+        ss = [s for x in gept.load(('repeat', 'aloud1', 'aloud2', 'reply', 'reply2', 'photo', 'trans')).values()
+              for s in ([x] if 't' in x else x.get('x') or ([y for q in x['q'] for y in q['a']] if 'q' in x else x['a'][0] if isinstance(x['a'][0], list) else [x['a'][0]]))]
         bag = list({norm(lang, w): w for s in ss for w in bits(lang, s['t'].replace('_', ' '))}.values())
         for n in range(0, len(ss), 24):
             ls = []
             for s in ss[n:n + 24]:
                 one(ls, s['t'].replace('_', ' '), s['zh'])
-            yield 'exam-g1-%02d' % (n // 24), ls, bag[n * 3 % max(1, len(bag) - 160):][:160]
+            yield 'exam-%s-%02d' % (lv, n // 24), ls, bag[n * 3 % max(1, len(bag) - 160):][:160]
 
 
 NAME = {'ja': '日文', 'en': '英文'}

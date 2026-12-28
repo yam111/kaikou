@@ -1,5 +1,5 @@
 // 考試：這個考試考什麼 → 一種一種題目練 → 真的題數、真的時間考一次。日檢（tools/exam.py）和英檢（tools/gept.py）同一套，一級一包（data/ja_n5.json、data/en_g1.json）。
-// 選項的順序打包的時候就打亂好了。寫作在 exwrite.js，開口講的在 exsay.js，這裡是用選的。一題 x：
+// 選項的順序打包的時候就打亂好了。寫作在 exwrite.js（中級的在 excompose.js），開口講的在 exsay.js，這裡是用選的。一題 x：
 //   一句話的   { k, t, zh, g, o, a, why, au }　t 裡的 {…} 是劃線的詞、（　） 是空格。考一個詞怎麼用的，t 是那個詞、u 是用對的那一句。排句子是 { pre, o, post, seq, star }
 //   一篇文章的 { k, x: [一句…], tb: 一張表, q: [{ t, zh, o, oz, a, why }…] }；有好幾篇的放在 ps: [{ x, title, tb }…]
 //   聽力的     { k, sit, ask, say, o, oz, a, why, mix: { a: 聲音, tl: 第幾秒是哪一句 } }；選圖的 pics 是三張圖
@@ -14,6 +14,7 @@ import { ill } from './ill.js';
 import { fetching } from './path.js';
 import { exCard } from './excard.js';
 import { WRITE, writeMarks } from './exwrite.js';
+import { COMPOSE, composeMarks } from './excompose.js';
 import { SAY, sayMock, sayMarks } from './exsay.js';
 
 // ---------- 每一級不一樣的地方 ----------
@@ -37,6 +38,12 @@ const PLAN = {
     pass: '真的分數會另外換算，對幾題算過，主辦單位沒有公布。通過要兩項加起來 160 分（各 120 分滿分），而且每一項至少 72 分。七成是我們抓的目標。',
     src: '題數、時間、給分的方式照<a href="https://www.gept.org.tw/Exam_Intro/t01_introduction.asp" target="_blank" rel="noopener">全民英檢官網</a>。題目是自己出的，不是考古題。',
   },
+  g2: {
+    row: '考英檢 中級', name: '全民英檢 中級', intro: '比初級高一級。平常生活和上班會用到的英文，聽得懂、看得懂，也講得出自己的看法。先考聽力和閱讀，過了才能考寫作和口說。',
+    parts: [{ name: '聽力和閱讀', secs: [0, 1] }, { name: '寫作', secs: [2] }, { name: '口說', secs: [3] }], key: (no, p) => `g2-${no}-${p}`, goal: .7, rows: [['聽力', [0]], ['閱讀', [1]]],
+    pass: '真的分數會另外換算，對幾題算過，主辦單位沒有公布。通過要兩項加起來 160 分（各 120 分滿分），而且每一項至少 72 分。七成是我們抓的目標。',
+    src: '題數、時間、給分的方式照<a href="https://www.gept.org.tw/Exam_Intro/t02_introduction.asp" target="_blank" rel="noopener">全民英檢官網</a>。題目是自己出的，不是考古題。',
+  },
 };
 let LV = '';
 export const X = () => C().xs?.[LV], plan = () => PLAN[LV], lvOf = () => LV;
@@ -47,7 +54,7 @@ const lg = () => ` lang="${st().lang}"`, ja = () => st().lang === 'ja';
 
 export const K = k => X().kinds.find(y => y.k === k), subs = x => x.q || [x], NO = () => `x${LV}`;
 export const rec = () => { const e = (my().ex ||= {}); e.q ||= {}; e.m ||= {}; return e; };
-const HAND = { ...WRITE, ...SAY }, MUTE = new Set(['hatsuwa', 'sokuji', 'pic']);      // HAND：不是用選的那幾種；MUTE：選項只念出來，考卷上沒有寫
+const HAND = { ...WRITE, ...COMPOSE, ...SAY }, MUTE = new Set(['hatsuwa', 'sokuji', 'pic']);      // HAND：不是用選的那幾種；MUTE：選項只念出來，考卷上沒有寫
 const gaps = x => !!x.q && !x.q[0].t;                                       // 文章裡挖空格的（短文填空）
 const plain = t => bare(st().lang, t).replace(/[{}]/g, ''), rate = () => st().set.rate;
 const X0 = (right, mode) => `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button>${right || '<span class="sp"></span>'}${mode ? modeBtn() : '<span class="ic"></span>'}</div>`;
@@ -64,13 +71,13 @@ const asPaper = (x, done, f) => { const k = K(x.k); hid = done ? '' : k?.kj || '
 export function tx(s, { hide = false, fill = [], tap = false, key = -1 } = {}) {
   let z = 0;
   return s.t.split(' ').filter(Boolean).map((w, i) => {
-    const g = /[\p{L}\p{N}]|（/u.test(w) ? s.g?.[z++] : undefined, put = m => fill[m[1].trim() ? '１２３４'.indexOf(m[1].trim()) : 0];
-    const h = w.split(/(\{[^}]*\}|（[１-４　]*）)/).map(p => {
+    const g = /[\p{L}\p{N}]|（/u.test(w) ? s.g?.[z++] : undefined, put = m => fill[m[1].trim() ? '１２３４５'.indexOf(m[1].trim()) : 0];
+    const h = w.split(/(\{[^}]*\}|（[１-５　]*）)/).map(p => {
       if (p[0] === '{') return `<u>${hide ? esc(plain(p)) : jp(p.slice(1, -1))}</u>`;
-      const m = /^（([１-４　]*)）$/.exec(p), f = m && put(m);
-      return m ? `<span class="bl${f ? ' on' : ''}">${f ? jp(f) : m[1].trim() ? '１２３４'.indexOf(m[1].trim()) + 1 : ''}</span>` : jp(p);
+      const m = /^（([１-５　]*)）$/.exec(p), f = m && put(m);
+      return m ? `<span class="bl${f ? ' on' : ''}">${f ? jp(f) : m[1].trim() ? '１２３４５'.indexOf(m[1].trim()) + 1 : ''}</span>` : jp(p);
     }).join('');
-    const word = w.replace(/[{}]/g, '').replace(/（([１-４　]*)）/g, (a, b) => (put([a, b]) || '').replace(/ /g, ja() ? '' : ' '));
+    const word = w.replace(/[{}]/g, '').replace(/（([１-５　]*)）/g, (a, b) => (put([a, b]) || '').replace(/ /g, ja() ? '' : ' '));
     return `${i && /^[A-DＡ-Ｄ]「/.test(w) ? '<br>' : ''}<span class="${tap && g !== undefined ? `w${z - 1 === key ? ' key' : ''}" data-w="${esc(word)}" data-z="${g}` : 'wd'}">${h}</span>`;
   }).join(sep);
 }
@@ -95,7 +102,7 @@ function opts(x, q, j, a, done) {
   }).join('')}</div>`;
 }
 // 一小題（文章後面的）：問題＋選項
-const quiz = (x, q, j, a, done, n) => `<div class="qq" data-qq="${j}">${q.t ? `<p class="fo exq sm"${lg()}>${n ? `<i class="no">${n + j}</i>` : ''}${tx(q, { tap: done })}</p>${done ? lit(q.zh, true) : ''}` : `<p class="fo exq sm gap"${lg()}><i class="no">${n ? n + j : j + 1}</i>${tx(x.x.find(s => s.t.includes(`（${'１２３４'[j]}）`)), { fill: x.q.map((y, i) => done || i < j && x.at?.[i] !== undefined ? y.o[done ? y.a : x.at[i]] : '') })}</p>`}${opts(x, q, j, a, done)}</div>`;
+const quiz = (x, q, j, a, done, n) => `<div class="qq" data-qq="${j}">${q.t ? `<p class="fo exq sm"${lg()}>${n ? `<i class="no">${n + j}</i>` : ''}${tx(q, { tap: done })}</p>${done ? lit(q.zh, true) : ''}` : `<p class="fo exq sm gap"${lg()}><i class="no">${n ? n + j : j + 1}</i>${tx(x.x.find(s => s.t.includes(`（${'１２３４５'[j]}）`)), { fill: x.q.map((y, i) => done || i < j && x.at?.[i] !== undefined ? y.o[done ? y.a : x.at[i]] : '') })}</p>`}${opts(x, q, j, a, done)}</div>`;
 // 排句子：四格，點一塊放進去，再點一次拿出來。a：每一格放了第幾塊
 function slots(x, a = [], done) {
   const s = done ? x.seq : a, cell = i => { const v = s[i]; return `<button class="ns${i + 1 === x.star ? ' st' : ''}${v === undefined || v === null ? '' : ' on'}" data-s="${i}"${done ? ' disabled' : ''}><b lang="ja">${v === undefined || v === null ? '' : jp(x.o[v])}</b>${i + 1 === x.star ? '<i>★</i>' : ''}</button>`; };
@@ -106,7 +113,7 @@ function slots(x, a = [], done) {
 const who = v => `<i class="mf ${v}">${v === 'f' ? '女' : '男'}</i>`;
 // 聽力的稿子：對完答案才看得到
 const script = x => {
-  const top = (s, j) => s ? `<p class="fo"${lg()} data-l="0-${j}">${tx(s, { tap: true })}</p>${lit(s.zh, true)}` : '', last = x.k === 'conv';      // conv：對話放完才問
+  const top = (s, j) => s ? `<p class="fo"${lg()} data-l="0-${j}">${tx(s, { tap: true })}</p>${lit(s.zh, true)}` : '', last = x.k === 'conv' || x.k === 'mono';      // 對話、一段話：放完才問
   return `<div class="paper scp">${top(x.sit, 0)}${last ? '' : top(x.ask, 1)}${[x.say].flat().filter(Boolean).map((s, j) => `<p class="fo"${lg()} data-l="1-${j}">${s.v ? who(s.v) : ''}${tx(s, { tap: true })}</p>${lit(s.zh, true)}`).join('')}${last ? top(x.ask, 1) : ''}</div>`;
 };
 // 整題：A 是他選的（一小題一個），done 對完答案了，n 是考卷上的題號
@@ -399,7 +406,7 @@ view('marks', (root, { no, part = 0, lv }) => {
   if (!use(lv)) return load(root);
   const r = rec().m[plan().key(no, part)];
   if (!over(r, part)) return go('mock', { no, part, lv: LV }, { replace: true });
-  const M = marks(no, part), S = X().secs[secsOf(part)[0]], own = S.write ? writeMarks : S.say ? sayMarks : null, late = r.left.some(s => s < 0), ids = M.flatMap(m => m.ids), G = plan().goal;
+  const M = marks(no, part), S = X().secs[secsOf(part)[0]], own = S.write ? M.some(m => m.k.k === 'trans') ? composeMarks : writeMarks : S.say ? sayMarks : null, late = r.left.some(s => s < 0), ids = M.flatMap(m => m.ids), G = plan().goal;
   const R = own ? [] : plan().rows.map(([t, ss]) => { const l = M.filter(m => ss.includes(m.k.sec)); return [t, l.reduce((a, m) => a + m.ok, 0), l.reduce((a, m) => a + m.n, 0)]; }), low = R.filter(y => y[1] / y[2] < G), sums = [1, 2].map(i => R.reduce((a, y) => a + y[i], 0));
   const weak = own ? [] : M.filter(m => m.ok / m.n < .7).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 3), ten = '零一二三四五六七八九'[G * 10];
   root.innerHTML = head(title(no, part)) + `<div class="exmk" style="--goal:${G * 100}%">${own ? own.html(M, r, late) : `<div class="res"><h1>${sums[1]} 題，對了 ${sums[0]} 題</h1><p>${low.length ? `${low.map(y => y[0]).join('和')}還不到${ten}成，先補下面這幾種。` : `兩邊都有${ten}成以上，照這樣去考，有機會過。`}${late ? '有一段超過時間才寫完，真的考試要再快一點。' : ''}</p></div>

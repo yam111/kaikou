@@ -1,5 +1,5 @@
 # 考日檢、考英檢：一種一種練、模擬考、成績，還有看得懂假名。
-#   python test/exam.py [n5|n4|g1] …    哪一級（不寫＝n5）
+#   python test/exam.py [n5|n4|g1|g2] …    哪一級（不寫＝n5）
 #   python test/exam.py drill [題型…]   每一種從說明頁走到結果頁：第一題答錯、第二題跳過、其他答對；寫的和說的走 hand()
 #   python test/exam.py mock [第幾回]   一段一段走完：中間離開再回來、留幾題沒寫、時間到了、成績跟自己算的一樣
 #   python test/exam.py talk [第幾回]   英檢的寫作和口說模擬考：走完，總分照公式
@@ -15,12 +15,12 @@ from walk import FAST
 sys.stdout.reconfigure(encoding='utf-8')
 EL = "(()=>{const P=HTMLMediaElement.prototype,f=P.play;P.play=function(){window.__el=this;return f.apply(this,arguments)}})();"
 bad, roll, tot, seen = collections.Counter(), collections.Counter(), 0, set()
-LV = next((a for a in sys.argv[1:] if a in ('n5', 'n4', 'g1')), 'n5')
-LANG, XS = {'n5': 'ja', 'n4': 'ja', 'g1': 'en'}[LV], "kk.C().xs['%s']" % LV
+LV = next((a for a in sys.argv[1:] if a in ('n5', 'n4', 'g1', 'g2')), 'n5')
+LANG, XS = 'ja' if LV[0] == 'n' else 'en', "kk.C().xs['%s']" % LV
 KEY = lambda no, part=0: no if LV == 'n5' else '%s-%d-%d' % (LV, no, part)                         # 模擬考記在哪一格
 QUIET = {'v': 1, 'lang': LANG, 'set': {'quiet': True}, 'seen': {'hi': 1, 'how': 1, 'ka': 1, 'mic': 1, 'sc': 9}}
 DEAF, HEAR = 'window.__ear=()=>new Promise(()=>{});', "window.__ear=()=>new Promise(r=>setTimeout(()=>r([typeof window.__ok==='string'?window.__ok:(window.__ok?.say||'')]),60));"
-WRITE, SAY = ('rewrite', 'combine', 'order', 'essay'), ('repeat', 'aloud1', 'aloud2', 'reply')
+WRITE, SAY = (('trans', 'comp'), ('aloud2', 'reply', 'reply2', 'photo')) if LV == 'g2' else (('rewrite', 'combine', 'order', 'essay'), ('repeat', 'aloud1', 'aloud2', 'reply'))
 
 
 class T:
@@ -100,7 +100,7 @@ def pick(t, ok, wrong=False):
 
 
 # 聽力放的時候要寫出來的：現在放到哪裡
-HEARD = {'kadai': ['先聽問題', '現在在講話', '問題再講一次'], 'point': ['先聽問題', '現在在講話', '問題再講一次'], 'hatsuwa': ['選項1', '選項2', '選項3', '先聽情況'], 'pic': ['先聽問題', '選項A', '選項B', '選項C'], 'qa': [], 'conv': ['現在在講話'], 'talk': ['先聽問題']}
+HEARD = {'kadai': ['先聽問題', '現在在講話', '問題再講一次'], 'point': ['先聽問題', '現在在講話', '問題再講一次'], 'hatsuwa': ['選項1', '選項2', '選項3', '先聽情況'], 'pic': ['先聽問題', '選項A', '選項B', '選項C'] + ['選項D'] * (LV == 'g2'), 'qa': [], 'conv': ['現在在講話'], 'mono': ['現在在講話', '現在問問題'], 'talk': ['先聽問題']}
 
 
 def lay(t):
@@ -121,10 +121,35 @@ def hand(t, k, name):
     t.tap('[data-a=go]')
     while p.locator('.res').count() == 0:
         n += 1
-        if n > 60:
+        if n > 90:
             t.no('走不到結果頁'); break
-        if k == 'essay':
+        if k == 'trans':                                                   # 一句一句：第一句寫錯、第二句用點的，其他寫對
+            ok = p.evaluate('window.__ok')['ans']
+            for i, x in enumerate(ok):
+                t.look()
+                if i == 1:
+                    t.tap('[data-a=tap]'); lay(t); t.look(); t.tap('.foot [data-a=next]', 450)
+                    if p.locator('#view textarea').count():
+                        t.no('選了用點的，下一句又變回打字')
+                    t.tap('[data-a=type]'); continue
+                e = p.locator('#view textarea')
+                e.fill(x if i else 'xx yy'); p.wait_for_timeout(80); t.tap('[data-a=ok]', 600); t.look()
+                tag = p.evaluate("document.querySelector('.tag')?.innerText")
+                if tag != ('對了' if i else '跟範例不一樣'):
+                    t.no('對不對寫錯', [tag, x])
+                if not i:
+                    t.words('答案頁'); t.tap('[data-a=again]')
+                    if p.locator('#view textarea').input_value() != 'xx yy':
+                        t.no('再寫一次，剛剛寫的不見了')
+                    p.locator('#view textarea').fill('xx yy'); t.tap('[data-a=ok]', 600); t.tap('[data-a=mine]', 400)
+                    if '照你說的' not in p.evaluate("document.querySelector('.tag').innerText"):
+                        t.no('按「我寫的也對」沒有反應')
+                t.tap('.foot [data-a=next]')
+            t.look(); t.words('整段'); t.tap('[data-lv="4"]', 200); t.look()
+        elif k in ('essay', 'comp'):
             t.look(); t.tap('[data-a=go]'); t.look()
+            if k == 'comp':
+                t.tap('[data-hp]', 300); t.look()
             e = p.locator('#view textarea')
             e.fill('i went to the beach. We had fun and we eat ice cream'); p.wait_for_timeout(100)
             t.tap('[data-a=ok]', 600); t.look()
@@ -430,7 +455,7 @@ def words(ids):
         t.p.wait_for_timeout(250)
     print('會考的字', len(S), '組', sum(s[2] for s in S), '個，每一組都看過', flush=True)
     for i, name, n, ex in S:
-        if i not in (ids or {'n5': '0AWV', 'n4': 'AQT', 'g1': ('g000', 'g040', 'g079')}[LV]):
+        if i not in (ids or {'n5': '0AWV', 'n4': 'AQT', 'g1': ('g000', 'g040', 'g079'), 'g2': ('h000', 'h115', 'h231')}[LV]):
             continue
         t.at = '認字 ' + name
         for r in range(2):                                                 # 一組走兩輪：第一輪每一頁都看，答錯一題、看答案一題
@@ -509,7 +534,7 @@ def words(ids):
     if not all(2.9 < (now[k][1] / 1000 - t.p.evaluate('Date.now()') / 1000) / 86400 < 10.1 for k in ks if now[k][0] == 3):
         t.no('下次什麼時候考排錯了', [now[k] for k in ks])
     print('複習', p)
-    if LV == 'g1':                                                         # 先考一考：對的算會了，十天後再考；錯的才留下來認
+    if LV[0] == 'g':                                                       # 先考一考：對的算會了，十天後再考；錯的才留下來認
         i, t.at, was = S[1][0], '先考一考', wd()
         t.p.evaluate("([id,lv])=>kk.go('wquiz',{id,lv,pre:1})", [i, LV]); t.p.wait_for_timeout(450)
         if t.p.locator('[data-a=go]').count():
@@ -527,9 +552,32 @@ def words(ids):
     t.close()
 
 
-def talk(no):
-    """寫作＋口說的模擬考：寫的錯一題、空一題；說的跳過一題；中間離開再回來；總分照官網公式"""
-    t = T(ear=HEAR)
+def write2(t, no):
+    """中級的寫作：翻譯先空著、作文寫到一半離開再回來、從「還沒寫的」那張表回去寫。回傳總分應該是幾分"""
+    p, cell = t.p, '[data-m="%d"][data-p="1"]' % no
+    t.home(); t.tap(cell, 700); t.at = '寫作模擬'; t.look(); t.tap('[data-a=go]', 600)
+    want = p.evaluate("no=>{const x=%s,m=x.mock[no];return [x.items[m.trans[0]].x.map(s=>s.t).join(' '),x.items[m.comp[0]].x.map(s=>s.t).join(' ')]}" % XS, no)
+    t.look(); t.tap('.foot [data-a=next]', 350); t.look()
+    p.locator('#view textarea').fill(want[1]); p.wait_for_timeout(80); t.look()
+    p.evaluate("kk.back()"); p.wait_for_timeout(700); t.tap(cell, 700); t.tap('[data-a=go]', 600)
+    if p.locator('#view textarea').input_value() != want[1]:
+        t.no('回來，寫過的不見了')
+    t.tap('.foot [data-a=next]', 350)
+    if '還有 1 題沒寫' not in (p.evaluate("document.querySelector('#sheet.on')?.innerText") or ''):
+        t.no('沒寫的沒有列出來')
+    t.tap('.exgrid [data-j="0"]', 700); p.locator('#view textarea').fill(want[0]); p.wait_for_timeout(80); t.look()
+    t.tap('[data-sheet]', 500); t.tap('[data-j=end]', 800)
+    t.at = '寫作成績'; t.idle("document.body.dataset.v==='marks'", 5000); p.wait_for_timeout(400); t.look()
+    if p.locator('.es .mine2.diff').count():
+        t.no('整段照範例寫，還是說不一樣', p.evaluate("document.querySelector('.es .mine2.diff').innerText"))
+    p.evaluate("document.querySelectorAll('.es [data-lv=\"4\"]').forEach(b=>b.click())"); p.wait_for_timeout(300)
+    got = p.evaluate("document.querySelector('#view .res').innerText.replace(/\\s+/g,' ')")
+    if '大約 80 分' not in got:
+        t.no('寫作總分不對', got)
+    t.look(); print('寫作模擬考', no + 1, got, flush=True)
+
+
+def write1(t, no):
     p, cell = t.p, '[data-m="%d"][data-p="1"]' % no
     t.home(); t.tap(cell, 700); t.at = '寫作模擬'; t.look(); t.tap('[data-a=go]', 600)
     P = p.evaluate("no=>{const x=%s;return x.kinds.filter(k=>['rewrite','combine','order','essay'].includes(k.k)).flatMap(k=>x.mock[no][k.k].map(i=>[k.k,i]))}" % XS, no)
@@ -563,14 +611,20 @@ def talk(no):
     if '還有 1 題沒寫' not in s:
         t.no('沒寫的沒有列出來', s[:60])
     t.tap('[data-j=end]', 800)
-    marks = "document.body.dataset.v==='marks'"
-    txt = lambda: p.evaluate("document.querySelector('.tot')?.innerText")
-    t.at = '寫作成績'; t.idle(marks, 5000); p.wait_for_timeout(400); t.look()
+    t.at = '寫作成績'; t.idle("document.body.dataset.v==='marks'", 5000); p.wait_for_timeout(400); t.look()
     p.evaluate("document.querySelectorAll('.es [data-lv=\"4\"]').forEach(b=>b.click())"); p.wait_for_timeout(300)
     got, right = [p.evaluate("document.querySelector('#view .res').innerText.replace(/\\s+/g,' ')")], '大約 %d 分' % int((want / 30 + .8) * 50 + .5)
     if right not in got[0]:
         t.no('寫作總分不對', [got, right, want])
     t.look(); print('寫作模擬考', no + 1, got[0], len(P), '題', flush=True)
+
+
+def talk(no):
+    """寫作＋口說的模擬考：寫的錯一題、空一題；說的跳過一題；中間離開再回來；總分照官網公式"""
+    t = T(ear=HEAR)
+    p, marks = t.p, "document.body.dataset.v==='marks'"
+    txt = lambda: p.evaluate("document.querySelector('.tot')?.innerText")
+    (write2 if LV == 'g2' else write1)(t, no)
     t.home(); t.tap('[data-m="%d"][data-p="2"]' % no, 700); t.at = '口說模擬'; t.look(); t.tap('[data-a=go]', 700)
     if '要開口' not in p.evaluate("document.querySelector('#view').innerText"):
         t.no('不出聲沒有先說')
@@ -588,7 +642,7 @@ def talk(no):
             t.look()
         if c > 6 and not p.evaluate('window.__skip'):
             p.evaluate('window.__skip=1'); t.tap('[data-a=skip]', 500); continue
-        if p.locator('.foot .lamp').count() and '開始講' not in (p.evaluate("document.querySelector('.lamphint')?.innerText") or ''):
+        if p.locator('.foot .lamp').count() and (lambda h: '開始講' not in h or h.startswith('按一下'))(p.evaluate("document.querySelector('.lamphint')?.innerText") or ''):      # 看圖那題要自己按，別的放完就錄
             t.tap('.foot .lamp', 300)
         if not t.idle("!!document.querySelector('.foot [data-a=next]')||document.body.dataset.v==='marks'", 30000):
             t.no('錄不起來', p.evaluate("document.querySelector('.foot')?.innerText")); break
@@ -606,9 +660,9 @@ if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if x != LV]
     if not a or a[0] == 'drill':
         drill(a[1:])
-    if (not a or a[0] == 'loud') and LV == 'g1':                           # 說的四種，換成開口再走一遍
+    if (not a or a[0] == 'loud') and LV[0] == 'g':                           # 說的四種，換成開口再走一遍
         drill(a[1:] or list(SAY), {**QUIET, 'set': {'quiet': False}}, HEAR)
-    if (not a or a[0] == 'talk') and LV == 'g1':
+    if (not a or a[0] == 'talk') and LV[0] == 'g':
         talk(int(a[1]) - 1 if len(a) > 1 else 0)
     if not a or a[0] == 'mock':
         mock(int(a[1]) - 1 if len(a) > 1 else 0)
