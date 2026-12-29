@@ -250,8 +250,13 @@ export async function understand(ear, x, wants = [], { B = 8, live = false, way 
       const y = piece(rs[0][0], rs[n - 1][1]), z = new Float32Array(lead.length + y.length);
       z.set(lead); z.set(y, lead.length);
       const g = await ear.encode(z), f = await ear.free(g, B);
-      for (let i = 0; i < wants.length; i++) { const a = await ear.along([g], ear.graph([['はい', ''], ...wants[i]])), t = ear.text(a.ids); match(f[0].v - a.v, i, wants[i][0]?.includes('はい') ? t : t.replace(/^はい(?=.)/, '')); }
-      put(f[0].ids, 1);
+      // 加過引導音的錄音只能輔助比對，不能進逐字稿，也不能靠它認定使用者說了「はい」。
+      for (let i = 0; i < wants.length; i++) {
+        if (wants[i][0]?.some(t => /^(はい|ハイ)/.test(t))) continue;
+        const a = await ear.along([g], ear.graph([['はい', ''], ...wants[i]])), t = ear.text(a.ids).replace(/^(はい|ハイ)[、。\s]*/, '');
+        if (t) match(f[0].v - a.v, i, t);
+      }
+      return;
     } else {                                                               // 整段一起聽；中間有停頓，再一段一段分開聽一次
       const whole = live && n > 1 ? null : [await ear.encode(piece(rs[0][0], rs[n - 1][1]))], parts = n > 1 ? [] : null;
       let v1 = 0, v2 = 0, one = 0;
@@ -264,7 +269,7 @@ export async function understand(ear, x, wants = [], { B = 8, live = false, way 
       }
     }
     alts.sort((a, b) => a.d - b.d);
-    heard.push({ l: alts.map(a => a.t), s: best() < was && best() <= 6 ? best() - 100 : -(alts[0]?.t.length || 0) + (lead ? .5 : 0) });
+    heard.push({ l: alts.map(a => a.t), s: best() < was && best() <= 6 ? best() - 100 : -(alts[0]?.t.length || 0) });
   };
   if (live) await once(...WAYS[way]);
   else for (let i = 0; i < WAYS.length && !(best() <= 3) && !(i && k > 600 && heard.some(h => h.l.length)); i++) {      // 講超過六秒、已經聽到字了：不用再換一種聽，不然要等很久
