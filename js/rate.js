@@ -57,7 +57,7 @@ export function mini(b, x, r) {
   $('.mn', b)?.remove();
   paint(b, r.pro);
   b.classList.add('rated');
-  b.insertAdjacentHTML('beforeend', `<div class="mn">${n === null ? '' : `<b class="${tone(n)}">${n}%</b>`}${r.clip ? `<button data-h="me">${ico('play')}我念的</button>` : ''}<button data-h="ex">${ico('play')}示範</button></div>`);
+  b.insertAdjacentHTML('beforeend', `<div class="mn">${n === null ? '' : `<b class="${tone(n)}">${n}%</b>`}${r.clip ? `<button data-h="me">${ico('play')}我念的</button>` : ''}</div>`);
   wire(b, x, r.clip);
 }
 export { esc };

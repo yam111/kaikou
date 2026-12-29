@@ -1,5 +1,5 @@
 // 場合的最後一段：跟對方真的講一次。對話怎麼走在 sim.js，這裡是畫面。他每講完一句都停住，按了對方才接著講。
-import { $, $$, C, ico, lamp, hear, heardText, speak, btns, quiet, hush, esc, urls, board, nextNo, choose, wait, taught, lineOf, noMic, micErr, modeBtn, showMode, onFlip, tail } from './ui.js';
+import { $, $$, C, ico, lamp, hear, heardText, speak, btns, quiet, hush, esc, urls, board, nextNo, choose, wait, taught, lineOf, noMic, micErr, modeBtn, showMode, onFlip, tail, replayLine } from './ui.js';
 import { st, level, save, plant, grade } from './store.js';
 import { preload, play } from './voice.js';
 import { view, go } from './nav.js';
@@ -33,7 +33,8 @@ view('sim', (root, { no }) => {
   const add = (w, x) => {
     const b = document.createElement('div');
     b.className = `bub ${w} hl in`;
-    b.innerHTML = `${w === 'npc' ? `<button class="cover" data-un>${ico('play')}<span>聽聽看對方說什麼<small>點這裡看字</small></span></button>` : ''}<div class="txt">${txt(x)}</div>`;
+    b.innerHTML = `${w === 'npc' ? `<button class="cover" data-un><span>點這裡看字</span></button>` : ''}<div class="txt">${txt(x)}</div>`;
+    replayLine(b, x);
     chat.append(b);
     down();
     return b;
@@ -75,10 +76,17 @@ view('sim', (root, { no }) => {
     return { q: { ok, good: ok, title: !step.want ? '這樣回可以' : ok ? '對，就是這個意思' : '意思不一樣', text: ok ? '' : `這句是「${zh(x.zh)}」，<br>要講的是「${zh(step.want.zh)}」`, again: '重選' } };
   };
   const re = () => last ? '<button class="lk" data-a="re">再聽對方說</button>' : '', again = async () => { if (last) await speak(last[0], { v: 0, box: last[1] }); };
+  let npcLast = false;
   const ui = {
     turn(step) { window.__turn = { id: step.t.id, want: step.want?.k }; cur = { step, hint: 0 }; bar.style.width = `${100 * turnN++ / (steps.length + 1)}%`; if (!step.line) last = null; },
     async npc(x, o) {
       if (!alive()) return false;
+      if (npcLast) {
+        setFoot('<div class="stack"><button class="cta" data-a="next">聽下一句</button></div>');
+        if (await choose(d) === null) return false;
+        hush();
+      }
+      npcLast = true;
       setFoot(`<p class="wait">${esc(who)}在說話…</p>`);
       const b = last?.[0] === x ? last[1] : add('npc', x);
       if (x.o) b.classList.add('cov');                                     // 等一下要考他聽懂沒，字先蓋起來
@@ -90,6 +98,7 @@ view('sim', (root, { no }) => {
     // 換他講
     async listen(step) {
       if (!alive()) return { type: 'quit' };
+      npcLast = false;
       showMode();
       const task = step.want?.zh || step.t.cue || '回一句', heard = cur.heard ? heardText(cur.r?.alts?.[0]) : '';
       const turn = `<div class="turn${cur.heard ? ' bad' : ''}"><small>${cur.heard ? '這次沒聽清楚，想好再試' : cur.think ? '慢慢想，想好了再講' : '換你講'}</small>${para('', task)}</div>`;
@@ -120,7 +129,7 @@ view('sim', (root, { no }) => {
     async help(step, n, ans) { cur.hint = n; cur.ans = ans; cur.fresh = n >= 2; },
     // 他講完：停在他那一句。再講一次（用點的就是重選），講成別的回答就換成那一句
     async result(step, rec) {
-      const b = add('me', rec.a), o = r => ({ x: rec.a, cs: cs(rec.a), r }), take = a => { if (a !== rec.a) { rec.a = a; $('.txt', b).innerHTML = txt(a); } };
+      const b = add('me', rec.a), o = r => ({ x: rec.a, cs: cs(rec.a), r }), take = a => { if (a !== rec.a) { rec.a = a; $('.txt', b).innerHTML = txt(a); replayLine(b, a); } };
       if (!cur.r) speak(rec.a, { v: 0, box: b });                          // 用點的：念一次給他聽
       const more = async () => {
         for (;;) {
@@ -145,6 +154,7 @@ view('sim', (root, { no }) => {
       return await stay(d, b, o(cur.r ? rate(rec.a, true) : told(step, rec.a)), more) !== null && alive();
     },
     async quiz(q, opts, info) {
+      npcLast = false;
       window.__info = info.o;
       for (;;) {
         setFoot(`<div class="turn"><small>聽懂了嗎？</small>${para('', q)}</div><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div><button class="lk" data-a="re">再聽對方說</button>`);

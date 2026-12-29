@@ -192,6 +192,25 @@ export function speak(x, o = {}) {
   return p;
 }
 export { stop };
+// 點譯文或泡泡空白處聽整句，詞塊仍能單獨聽。對話重選答案時一起換掉聲音。
+export function replayLine(b, x) {
+  b._line = x;
+  if ($('.linebtns', b)) return;
+  b.insertAdjacentHTML('beforeend', `<div class="linebtns"><button data-line="all" aria-label="重聽這一整句">${ico('play')}整句</button><button data-line="slow" aria-label="放慢聽這一句">${ico('slow')}慢聽</button></div>`);
+  b.addEventListener('click', async e => {
+    const key = e.target.closest('[data-line]');
+    if (!key && e.target.closest('button,.cp,.w,.mn,.by')) return;
+    const slow = key?.dataset.line === 'slow', target = key || $('[data-line=all]', b);
+    const p = b._reading = speak(b._line, { v: 0, rate: slow ? .68 : 1, box: b });
+    b.classList.add('reading');
+    target.classList.add('on');
+    await p;
+    if (b._reading === p) {
+      b.classList.remove('reading');
+      $$('.linebtns .on', b).forEach(t => t.classList.remove('on'));
+    }
+  });
+}
 addEventListener('kk-silent', () => toast('這句的聲音抓不下來，看看有沒有網路', true));
 
 // 句子旁邊的按鈕：放、慢放、收藏
@@ -349,6 +368,16 @@ export function heardText(raw) {
 }
 export const retryText = raw => musing(st().lang, raw || '') ? '慢慢想，想好了再按麥克風' : heardText(raw) || '沒聽清楚，想好再試';
 let L = null, waiting = null;
+// 先停收音，再放示範、詞塊或自己的錄音。保留原題和已排好的字，不把喇叭的聲音算成作答。
+const replayed = new WeakSet();
+document.addEventListener('click', e => {
+  const d = e.target.closest('.scr');
+  if (!d || e.target.closest('[data-a],[data-un],[data-whom]') || !e.target.closest('.bub,.cp,[data-play],[data-slow],[data-h]')) return;
+  const b = $('.lamp', d);
+  if (!b) { if ($('.wait', d)) replayed.add(d); return; }
+  replayed.add(b);
+  if (L?.button === b) { L.replay = true; L.cancel(); }
+}, true);
 // 開始聽。xs：可能要講的句子，最該講的放第一個。ready：示範放完沒（設成自動打開的，放完才開始聽）
 // now：他剛剛按的就是「再念一次」，不用再按一次燈。o：{ sil, max, long } 一次講好幾句的時候，停多久才算講完、最長聽多久（ear.js）
 // 回傳 { alts, fit, as, pro, clip, ms }；沒聲音是 { silent:true }；中途離開是 { gone:true }
@@ -367,15 +396,17 @@ export async function hear(root, ready, xs = [], now = false, o = {}) {
       h.append(replay);
     }
   }
-  const auto = st().set.hands && !b.dataset.hold && !o.retry;
+  const reviewing = replayed.delete(root) || replayed.has(b);
+  const auto = st().set.hands && !b.dataset.hold && !o.retry && !reviewing;
   if (!now && (!auto || ready)) {                                                  // 要他自己按才開始（設定裡可以改成自動）
     delete b.dataset.hold;
     b.dataset.s = 'idle';
     hint();
-    const go = await new Promise(r => { waiting = r; b._tap = () => r(true); if (auto) ready.then(() => r(b.isConnected)); });
+    const go = await new Promise(r => { waiting = r; b._tap = () => r(true); if (auto) ready.then(() => { if (!replayed.has(b)) r(b.isConnected); }); });
     waiting = null;
     if (!go) return { gone: true };
   }
+  replayed.delete(b);
   b._tap = null;
   b.classList.remove('rest');
   b.dataset.s = 'busy';
@@ -401,10 +432,16 @@ export async function hear(root, ready, xs = [], now = false, o = {}) {
       if (h && e?.left && !$('[data-a=nomic]', h)) h.innerHTML = `下載好了會自己開始聽${root.id === 'sheet' ? '' : `<br>${NOMIC}`}`; else if (h && !e) h.textContent = '';
     },
   });
+  me.button = b;
   b._tap = () => me.finish();
   const r = await me.result;
   if (L === me) L = null;
   b._tap = null;
+  if (me.replay && b.isConnected) {
+    b.style.removeProperty('--v');
+    if (h) h.textContent = '已暫停收音，聽完再按麥克風';
+    return hear(root, null, xs, false, { ...o, retry: null });
+  }
   if (!b.isConnected || r.err === 'cancel' || r.err === 'replaced') return { gone: true };
   b.dataset.s = 'idle';
   b.style.removeProperty('--v');

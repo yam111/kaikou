@@ -1,7 +1,7 @@
 // 上課：一個畫面只做一件事，照順序一步一步走。沒教過的不會考。每一步都停著等他按，不會自己往下跳。
 // 從零開始的課、每個場合的句子、複習，全部都是同一種走法，只是步驟不同（步驟從 steps.js 或課文來）。
 // 出聲：按麥克風講，手機聽。不出聲：用點的把句子一塊一塊排出來，按「對答案」（tiles.js）。兩種都是 App 說對不對，不是他自己猜。
-import { $, $$, C, ico, pic, heardText, retryText, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, whom, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
+import { $, $$, C, ico, pic, heardText, retryText, replayLine, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, whom, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
 import { st, save } from './store.js';
 import { verdict, missing, plain, hit, musing, repair, NEAR } from './match.js';
 import { preload, play } from './voice.js';
@@ -201,7 +201,7 @@ function room(box, tag, top) {
   d.innerHTML = `<div class="tag">${tag}</div><div class="chat">${top}</div><div class="foot"></div>`;
   box.replaceChildren(d);
   const chat = $('.chat', d), down = tail(chat);
-  const add = (w, x, cs) => { const b = document.createElement('div'); b.className = `bub ${w} hl in`; b.innerHTML = `${x.by ? `<small class="by">${ill(x.pic, 'av')}${esc(x.by)}</small>` : ''}${chipsHtml(cs, { one: true })}${para('mean sm', x.zh)}`; chat.append(b); down(); return b; };      // by：好幾個人在場的時候，是誰講的
+  const add = (w, x, cs) => { const b = document.createElement('div'); b.className = `bub ${w} hl in`; b.innerHTML = `${x.by ? `<small class="by">${ill(x.pic, 'av')}${esc(x.by)}</small>` : ''}${chipsHtml(cs, { one: true })}${para('mean sm', x.zh)}`; replayLine(b, x); chat.append(b); down(); return b; };      // by：好幾個人在場的時候，是誰講的
   return { d, chat, down, add };
 }
 // 不出聲：對話裡的這一句用排的。回傳 { r 排得怎樣, g 幾分 }、{ a } 按了別的（跳過、換成出聲）；離開是 null。last：對方剛剛說的，可以再聽
@@ -674,6 +674,11 @@ export const DO = {
         await speak(x, { v: 0, rate: c.slow ? .92 : 1, box: b });
         await wait(350);
         if (!d.isConnected) return null;
+        if (nx?.who === 'npc' || nx?.who === 'act') {
+          setFoot(d, next(nx.who === 'npc' ? '聽下一句' : '繼續'));
+          if (await choose(d) === null) return null;
+          hush();
+        }
         continue;
       }
       let hint = 0, msg = '', retry = null, fresh = false, mine = null;

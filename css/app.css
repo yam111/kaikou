@@ -351,6 +351,17 @@ button.whom{display:inline-flex;align-items:center;gap:2px;min-height:44px;color
 .bub .cp{padding:4px 9px 6px;border-radius:11px}.bub .cp .fo{font-size:17px}
 .bub .mean{margin-top:8px}.bub .whom{margin-top:6px}.bub button.whom{margin:0 0 -7px}
 .bub .pb{margin-top:10px}
+.bub .mean{cursor:pointer}
+.bub .linebtns,.bub .mn{display:inline-flex;vertical-align:middle;flex-wrap:wrap;gap:5px;margin:6px 0 -4px}
+.bub .mn{margin-left:5px;max-width:100%}
+.bub .mn:empty{display:none}
+.bub .linebtns button,.bub .mn button,.heard .take{display:inline-flex;justify-content:center;align-items:center;gap:5px;padding:0 10px;min-height:42px;border-radius:13px;background:#ffffff0a;border:1px solid var(--line);color:var(--text);font-size:15px;font-weight:600}
+.bub .linebtns svg,.heard .take svg{height:18px;width:18px;color:var(--lamp)}
+.bub .linebtns button.on,.bub .linebtns button:active,.heard .take:active{background:#ffd88a20;color:var(--lamp);border-color:#ffd88a66}
+.bub.reading{border-color:#ffd88a80}
+.heard .take{margin-left:8px;min-height:38px;vertical-align:middle}
+.talkbox .bub .mn b{font-size:14px}
+.talkbox .cover{min-height:42px;color:var(--text)}
 .turn{width:100%;padding:12px 16px 13px;border-radius:17px;background:var(--plate);border-left:4px solid var(--lamp)}
 .turn small{display:block;color:var(--lamp);font-size:15px;font-weight:600}
 .turn.bad{border-left-color:#ff9f85;background:#33241f}.turn.bad small{color:#ffb39e;font-size:18px;font-weight:700}
