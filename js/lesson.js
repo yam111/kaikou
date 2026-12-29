@@ -5,7 +5,7 @@ import { $, $$, C, ico, pic, heardText, retryText, replayLine, answer, lamp, hea
 import { st, save } from './store.js';
 import { verdict, missing, plain, hit, musing, repair, NEAR } from './match.js';
 import { preload, play } from './voice.js';
-import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para, quo, czAt } from './text.js';
+import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para, quo, czAt, line } from './text.js';
 import { phones } from './phones.js';
 import { formHtml, explanation, ruleHtml, seeRule, challenge } from './usage.js';
 import { points, whole, pronunciation, paint, wipe, advice, card, compare, wire, mini } from './rate.js';
@@ -274,6 +274,15 @@ const wrong = x => `<div class="ng"><small>${ico('x')}先不要這樣講</small>
 
 // ---- 每一種步驟 ----
 export const DO = {
+  async frame(box, s, c) {
+    const rows = s.items.map(x => `<div class="it hl">${line(L(), { ...x, no: c.no })}${btns(x)}</div>`).join('');
+    const d = scr(box, '這個句型什麼時候用？',
+      `${para('say', s.title)}<div class="rows">${rows}</div>${s.note ? para('frameNote', '看第一句，' + explanation(s.note)) : ''}`,
+      `<p class="note">金色是這組句子可以替換的部分</p>${next('開始練習')}`, 'list frameStudy');
+    if (await choose(d) === null) return null;
+    hush();
+    return 'ok';
+  },
   // 看懂兩種說法，再把對話的情境換掉。錯了只解釋剛選的那一項，等他自己重選。
   async usage(box, s, c) {
     const { q, answer: right } = s;

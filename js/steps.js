@@ -5,6 +5,7 @@ import { chips } from './text.js';
 import { plain } from './match.js';
 import { best } from './sim.js';
 import { guided, ruleStep } from './usage.js';
+import { patternNote } from './patterns.js';
 
 const lang = () => st().lang;
 const size = s => s.t.split(/\s+/).length;
@@ -77,7 +78,7 @@ export function zeroSents(l) {
 // ---- 一個場合：幾個句型、聽懂對方、（進階的）把一件事講清楚、真的講一次 ----
 export const whoOf = l => l.npc.split(/[，,、]/)[0], hearOf = l => l.hear_who || whoOf(l), tellOf = l => l.tell_who || whoOf(l);      // hearOf：聽力那一段講話的人、tellOf：把事情講給誰聽（多半就是對方）
 export function partsOf(l) {
-  return [...l.say.map((k, i) => ({ id: 's' + i, title: k.use, sub: `教你講 ${Math.min(5, k.s.length)} 句` })),
+  return [...l.say.map((k, i) => ({ id: 's' + i, title: k.use, sub: `練 ${Math.min(5, k.s.length)} 句，再換情境試試` })),
     { id: 'hear', title: `聽懂${hearOf(l)}會說的話`, sub: `${l.hear.length} 句，聽得懂就好` },
     ...(l.tell ? [{ id: 'tell', title: l.tell_who ? `把事情講給${l.tell_who}聽` : '把這件事講清楚', sub: `${l.tell.pts.length} 個重點，自己從頭講到完` }] : []),
     { id: 'sim', title: `跟${whoOf(l)}真的講一次`, sub: '用剛剛學的句子把事情辦完' }];
@@ -86,13 +87,26 @@ export function frameSteps(l, k, more = false) {
   const own = taught(999, l.word), dict = C().common, sk = l.say[k], known = knownSet(), out = [];
   const S = sk.s.map((s, i) => ({ ...s, id: sid(l, k, i), rid: `s:${l.no}:${k}`, n: i })).sort((a, b) => size(a) - size(b) || a.n - b.n), use = more ? S.slice(5) : S.slice(0, 5);
   if (more) S.slice(0, 5).forEach(s => chips(lang(), s, own, dict).forEach(c => known.add(c.k)));
+  else if (use.length > 1) {
+    // 課文標明的可換部分用同色標出，兩句都能單獨聽。說明以第一句的實際用法為準。
+    const frame = x => x.t.replace(/<[^>]+>/g, '…').replace(/[、。，,.!?？！]/g, '').toLowerCase();
+    const first = use[0], other = use.slice(1).find(x => frame(x) === frame(first)) || use[1];
+    out.push({ k: 'frame', title: sk.use, items: [first, other], note: patternNote(lang(), first) });
+  }
   use.forEach((s, i) => {
     const cs = chips(lang(), s, own, dict), nu = cs.filter(c => !known.has(c.k));
     if ((!i && !more) || nu.length > 2 || nu.length === cs.length) out.push({ ...s, k: 'join', cue: '' });
     else out.push({ ...s, k: 'swap', cue: '', show: nu.map(c => c.k) });
     cs.forEach(c => known.add(c.k));
   });
-  shuffle(use).slice(0, 3).forEach(s => out.push({ ...s, k: 'recall', tag: '看情況，自己講' }));
+  const fresh = x => chips(lang(), x, own, dict).filter(c => !known.has(c.k));
+  const trial = !more && S.slice(5).sort((a, b) => fresh(a).length - fresh(b).length)[0];
+  shuffle(use).slice(0, trial ? 2 : 3).forEach(s => out.push({ ...s, k: 'recall', tag: '看情況，自己講' }));
+  if (trial) {
+    const { t, r, zh, a, u, cz, cue } = trial;
+    const nu = fresh(trial), show = nu.length < chips(lang(), trial, own, dict).length ? nu.map(c => c.k) : [];
+    out.push({ k: 'recall', trial: true, t, r, zh, a, u, cz, cue, show, hint: show.length ? 1 : 0, tag: '換個情境，自己講' });
+  }
   if (!more && k === l.say.length - 1) l.trap.forEach(t => out.push({ k: 'tip', title: '小心這一點', text: t.why, t: t.t, r: t.r, a: t.a, zh: '' }));
   return out;
 }

@@ -201,7 +201,7 @@ view('part', (root, { no, p, more }) => {
     let warm = k === 0 && !more ? warmup(no, dueItems()) : [];
     if (!more) {
       const x = sk?.s[0], im = x && ill(illOf(L(), chips(L(), x, c.own, c.dict), { t: x.t, no, noun: true }));
-      root.innerHTML = X0() + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `${im || ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(me.title)}</h1><p class="say">${tell ? zh(l.tell.open) : k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先學一句，再換掉裡面的一個詞，就會講好幾句。`}</p>${tell ? `<p class="note">先一點一點練，再自己從頭講到完。<br>漏掉的，對方會再問你。</p>` : ''}${warm.length ? `<p class="note">${esc(warmLabel(warm))}，再學新的。</p>` : ''}`, `<div class="stack"><button class="cta" data-a="go">開始</button>${warm.length ? '<button class="lk" data-a="new">不複習，直接上新的</button>' : ''}</div>`);
+      root.innerHTML = X0() + page(`${esc(l.title)}　${i + 1}／${ps.length}`, `${im || ill(sceneOf(L(), no), 'pl')}<h1 class="big">${esc(me.title)}</h1><p class="say">${tell ? zh(l.tell.open) : k < 0 ? `先看懂每一句，再聽聲音選意思。不用背，抓到關鍵的那個詞就好。` : `先看兩句怎麼換，再跟著念。最後留一個新情境，換你自己組句。`}</p>${tell ? `<p class="note">先一點一點練，再自己從頭講到完。<br>漏掉的，對方會再問你。</p>` : ''}${warm.length ? `<p class="note">${esc(warmLabel(warm))}，再學新的。</p>` : ''}`, `<div class="stack"><button class="cta" data-a="go">開始</button>${warm.length ? '<button class="lk" data-a="new">不複習，直接上新的</button>' : ''}</div>`);
       const a = await choose(root);
       if (a === null) return;
       if (a === 'new') warm = [];

@@ -57,8 +57,8 @@ export function warmLabel(steps) {
 
 export function todayText(no, warm, mid) {
   const n = doneToday().length, rule = lessonRule(no);
-  const first = mid ? '接續上次進度' : warmLabel(warm) || (rule ? '認識新詞' : '看懂例句');
-  const last = rule ? '換情境造句、對話' : isZero(no) ? '自己造句、對話' : '聽懂對方、實際對話';
+  const first = mid ? '接續上次進度' : warm.length ? (warm[0].catchup ? '補用法' : warm[0].review ? '換情境複習' : `複習 ${warm.length} 句`) : rule ? '認識新詞' : '看懂例句';
+  const last = rule ? '造句、對話' : isZero(no) ? '自己造句、對話' : '聽懂對方、實際對話';
   const steps = [first, rule && !mid && '比較用法', last].filter(Boolean);
   return `<div class="todaySteps"><b>${n ? `今天已完成 ${n} 個單元` : '今天這樣學'}</b>${steps.map((s, i) => `<span>${i ? ' → ' : ''}${esc(s)}</span>`).join('')}</div>`;
 }

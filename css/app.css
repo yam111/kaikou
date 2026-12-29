@@ -829,5 +829,8 @@ textarea{-webkit-user-select:text;user-select:text;resize:none;outline:0}
 .hero.today>.ill.pl{max-height:min(20vh,158px);margin-bottom:6px}.hero.today p{margin-bottom:10px}.hero.today h2{max-width:none;text-wrap:pretty}
 .todaySteps{padding:11px 0 14px;border-top:1px solid #ffffff20;font-size:15px;line-height:1.5;text-wrap:pretty}
 .todaySteps b{color:var(--lamp);display:block;margin-bottom:3px}.todaySteps span{color:#d4deec}.studyRoad{margin:10px 0 20px}
-.todaySteps span{display:inline-block;white-space:pre-wrap}
+.todaySteps span{display:inline-block;white-space:pre;text-wrap:nowrap}
+.frameStudy .rows{width:100%}.frameStudy .it{display:flex;gap:12px;align-items:center;justify-content:space-between}.frameStudy .ln{min-width:0;text-align:left}.frameStudy .sl{color:var(--lamp);border-bottom:2px solid #ffcf6e77}
+.frameNote{font-size:16px;line-height:1.55;text-align:left;padding:12px 15px;border-radius:14px;background:var(--wall);color:#d8e2ef}.frameStudy .foot .note{font-size:15px}.frameStudy .fo{overflow-wrap:anywhere}
+.frameStudy .pb{display:flex;flex-direction:column;gap:5px;flex:none}.frameStudy .pb .slow{display:grid;place-items:center;font-size:15px}.frameStudy .pb button{min-width:44px;min-height:44px}
 @media(max-height:710px){.hero.today{margin-top:10px;padding:16px}.hero.today>.ill.pl{max-height:15vh}.todaySteps{padding:8px 0 11px}.hero.today h2{font-size:24px}}
