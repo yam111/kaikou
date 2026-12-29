@@ -116,8 +116,8 @@ function judge(q, T) {
   return { bad: [], gap, text: gap < mine.length ? `順序都對，中間${rest.slice(1)}` : `到這裡都對${rest}` };
 }
 
-// 排一次。d：畫面（裡面有 TRAY 和 bankFoot）；o.re：「再聽對方說」要做的事；o.once：只給一次機會
-// 回傳排對了 { tries 第幾次對, help 用了幾次提示, alt }；once 沒排對 { no }；按了別的 { a }（換成出聲是 redo）；離開是 null
+// 排一次。d：畫面（裡面有 TRAY 和 bankFoot）；o.re：「再聽對方說」要做的事
+// 回傳排對了 { tries 第幾次對, help 用了幾次提示, alt }；按了別的 { a }（換成出聲是 redo）；離開是 null
 export async function arrange(d, q, o = {}) {
   const tray = $('.tray', d), bank = $('.bank', d), ok = $('[data-a=check]', d), key = t => t.k.join(' ');
   const turn = $('.turn', d), line = turn ? $('small', turn) : $('.heard', d), was0 = line.innerHTML, say = t => { line.innerHTML = t || was0; turn?.classList.toggle('bad', !!t); };      // 哪裡不對：對話裡寫在「換你」那一格，省一行
@@ -188,7 +188,6 @@ export async function arrange(d, q, o = {}) {
     if (r.ok) return end({ tries: tries + 1, help, alt: r.alt, mine: put.map(i => L() === 'ja' ? all[i].r.replace(/[,.?!]/g, '') : all[i].h.replace(/<[^>]+>/g, '')).join(' ') });
     if (r.gap === undefined) {
       tries++;
-      if (o.once) return end({ no: true });
     } else at = r.gap;                                                     // 還沒排完不算錯，下一塊放在空的那裡
     bad = r.bad;
     draw();

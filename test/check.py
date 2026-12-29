@@ -79,6 +79,8 @@ a.tap('.foot .cta', 600)
 p.evaluate('window.__miss=1;window.__pts=.3')
 a.tap('.lamp', 900)
 shot(a, '講不一樣')
+ok('沒聽清楚，先停住，不顯示答案', p.locator('.lamp').count() == 1 and not p.locator('[data-a=yes]').count())
+a.tap('[data-a=show]', 600)
 ok('沒聽出來，可以自己說會不會', p.locator('[data-a=yes]').count() == 1 and p.locator('[data-a=no]').count() == 1)
 a.tap('[data-a=yes]', 600)
 for _ in range(3):

@@ -173,10 +173,12 @@ ok('蓋起來了，要自己排（%d 塊）' % len(want()), count('.bank .tl') >
 put(*want()); check(); shot('新詞_排對')
 ok('排對了', text('.tag') == '排對了')
 
-# 考一考：只給一次機會，沒有提示
+# 考一考：可以重排、沒有逐字提示
 p.evaluate("kk.st()[kk.st().lang].lv={};kk.go('check')"); p.wait_for_timeout(500); a.tap('.foot .cta', 700)
 ok('考一考：沒有提示，右邊是「%s」' % text('[data-a=skip]'), not count('[data-a=hint]') and text('[data-a=skip]') == '不會')
 w = want(); put(*(reversed(w) if len(w) > 1 else more()[:1])); check()
+ok('考一考排錯可以重排', count('.tray') and not count('[data-a=yes]'))
+a.tap('[data-a=show]', 600)
 ok('考一考排錯：看答案，亮的是「%s」' % text('.foot .cta'), text('.foot .cta') == '還不會' and '我會，只是點錯了' in text('.foot'))
 shot('考一考_排錯')
 a.tap('.foot .cta', 700); put(*want()); check()

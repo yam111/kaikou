@@ -105,8 +105,23 @@ def cases():
         got = '沒聲音' if r['v'] < 0 else '對' if r['v'] else '不對'
         bad += got != want
         print('✓' if got == want else '✗', name, '→', got, json.dumps(r, ensure_ascii=False))
+    # 用真的聲音驗證思考時間、最後一段沒有被截斷、手動收音超時不評分。
+    for mode, pause in [('自動', 3), ('手動', 5), ('超時', 1)]:
+        x = np.concatenate([w('すみません'), z(pause), w('ラーメンお願いします')])
+        r = a.p.evaluate("""async ([b, t, mode]) => {
+          const u = Uint8Array.from(atob(b), c => c.charCodeAt(0)), pcm = Float32Array.from(new Int16Array(u.buffer), v => v / 32768);
+          window.__say = () => ({ pcm });
+          const h = E.listen({ lang:'ja', wants:[t], sil:2200, manual:mode !== '自動', max:mode === '超時' ? 1600 : 45000 });
+          if (mode === '手動') setTimeout(h.finish, 800 + pcm.length / 16);
+          const r = await h.result;
+          return { fit:r.fit?.[0], timeout:r.timeout, alts:r.alts.slice(0,1), after:performance.now() - window.__endAt };
+        }""", [base64.b64encode((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()).decode(), T, mode])
+        ok = (r.get('timeout') and not r['alts']) if mode == '超時' else r['after'] >= 0 and r.get('fit', 99) <= 3
+        bad += not ok
+        print('✓' if ok else '✗', mode, r)
     print('全部照預期' if not bad else '有 %d 個不對' % bad, a.err[:3])
     a.close()
+    assert not bad and not a.err
 
 
 def saying(lang, d):

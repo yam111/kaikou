@@ -70,7 +70,7 @@ async function load(lang) {
 // ---- 聽一次 ----
 // 時間都用「收到幾格聲音」算（一格 0.01 秒），畫面卡住也不會算錯
 class Job {
-  constructor(m) { Object.assign(this, { sil: 130, wait: 900, max: 2500, ...m, in: stream(m.rate), db: [], from: 0, live: null, busy: false, done: false, some: false, tried: 0, way: 0, memo: [] }); }
+  constructor(m) { Object.assign(this, { sil: 130, wait: 900, max: 2500, ...m, in: stream(m.rate, (m.max || 2500) / 100 + 2), db: [], from: 0, live: null, busy: false, done: false, some: false, tried: 0, way: 0, memo: [] }); }
   pcm(d) {
     if (this.done) return;
     this.in.push(d);
@@ -87,18 +87,20 @@ class Job {
   // 該不該先聽一下、是不是講完了
   async turn() {
     if (this.busy || this.done || !ear) return;
+    if (this.stop) return this.finish();
+    if (this.manual) return;                                               // 想多久由他決定。收音端限制長度，按送出才辨識
     this.busy = true;
     try {
       for (;;) {
         await rest();
-        if (this.done) break;
+        if (this.done || this.stop) break;
         const now = this.db.length, rs = voiced(this.db.slice(this.from)).map(r => [r[0] + this.from, r[1] + this.from]);
         if (!rs.length) { if (now > this.wait) await this.end(); break; }
         const end = rs[rs.length - 1][1], still = now - end, v = this.live, fresh = v && v.end >= end - 6, talk = rs.reduce((s, r) => s + r[1] - r[0], 0);
         if (now > this.max) { await this.end(); break; }
-        // 整句都講到了：停將近一秒就好，不要一念完就搶著收（這句後面還能接更長的說法，就多等一點）。該講的只講了前半：多等一下，讓他想
-        const need = fresh && v.fit <= 3 && v.more < 2 ? (v.more ? (this.near ? this.sil : 120) : 90) : fresh && (v.part || v.more) ? this.sil + 80 : this.sil;
-        // 背景一直很吵、分不出他停了沒：聽到的字兩秒半都沒變，就當他講完了（停很久才接著講的，從他重新開口那裡算起）
+        // 整句都講到了才在短暫停頓後收音。還能接著講、只講了前半就多等一下
+        const need = fresh && v.fit <= 3 && v.more < 2 ? (v.more ? this.sil : 110) : fresh && (v.part || v.more) ? this.sil + 180 : this.sil;
+        // 背景一直很吵、分不出他停了沒：比平常多等一段，從他重新開口那裡算起
         // 要連續兩次聽都沒變才算：手機很慢的時候聽一次要好幾秒，只看一次會切到還在講的人
         // 一次講好幾件事的等五秒：常常是他還在講、手機一時聽不出來。停超過一秒才算重新開口（吵的聲音忽大忽小，不算）
         const again = this.near ? rs.reduce((s, r, i) => i && r[0] - rs[i - 1][1] > 100 ? r[0] : s, 0) : rs[rs.length - 1][0];
@@ -122,7 +124,7 @@ class Job {
     const n = len(r.alts[0] || ''), news = this.near ? n > (this.far || 0) + 3 : text && text !== this.live?.text;
     if (news) this.far = n;
     this.live = { r, fit, text, end, calm, at: now, last: news ? now : this.live?.last ?? now, same: news ? 0 : (this.live?.same ?? 0) + 1, part: !!text && fit > 3 && len(text) < this.full * .9, more: fit <= 3 ? this.more(k) : 0, ms: performance.now() - t };
-    if (text && (talk > 45 && !this.slight(text, fit) || fit <= 3)) say({ id: this.id, text });      // 才剛開口時聽到的常常是亂猜的，先不寫出來
+    if (calm && r.alts[0] && talk > 45 && !this.slight(text, fit)) say({ id: this.id, text: r.alts[0] });      // 不把拿題目比出來的候選答案當作逐字稿
   }
   // 講完了：好好聽一次。回傳 false＝只是雜音，還沒開口
   async end(v = null) {
@@ -150,7 +152,12 @@ class Job {
   }
   // 一次講好幾件事的：畫面那邊先看他講到了哪幾點、照什麼順序，再叫這裡照那幾點打分數
   async score(ph) { let q = null; try { q = await ear.say.rate(this.in.out.slice((this.cut || 0) * 160, this.in.n), ph); } catch (e) { /* 打不出分數就不打 */ } say({ id: this.id, rated: q && { u: q.u, all: q.all } }); }
-  async finish() { this.stop = true; while (this.busy) await new Promise(r => setTimeout(r, 20)); if (!this.done) try { await this.end(this.live); } catch (e) { this.fail(e); } }
+  async finish() {
+    this.stop = true;
+    if (!ear) return;                                                      // 模型載完會呼叫 turn
+    while (this.busy) await new Promise(r => setTimeout(r, 20));
+    if (!this.done) try { await this.end(); } catch (e) { this.fail(e); }   // 手動送出要整段重聽，不能拿上一次停頓的半句評分
+  }
   fail(e) { if (this.done) return; this.done = true; say({ id: this.id, done: 1, err: 'broken', why: String(e?.message || e).slice(0, 200), alts: [], fit: [], as: [] }); }
 }
 

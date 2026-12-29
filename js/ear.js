@@ -79,7 +79,7 @@ export function listen(o) {
 // ---- 自己聽 ----
 // many：一次講好幾件事。wants 是各種接法（長的在前面），他可能只講其中一件；太短的算不算開口，要拿最短的那句來比。
 //   near：每一種接法差多少以內算講到；after(聽到的, 打分數)：先看講到哪幾句，再照那幾句打分數，回傳加上去的東西
-function mine(self, { lang, wants = [], phs = [], onText, onLive, onVol, onWait, many = null, sil = 1300, wait = 9000, max = 25000 }) {
+function mine(self, { lang, wants = [], phs = [], onText, onLive, onVol, onWait, many = null, manual = false, sil = 1300, wait = 9000, max = 25000 }) {
   const id = ++seq, at = Date.now();
   let m = null, sent = 0, live = false, dog = 0, rate = 0, peak = 0, un = null, asked = false, tape = [];
   const mem = { t: at, lang, want: wants[0] || '' };
@@ -100,22 +100,30 @@ function mine(self, { lang, wants = [], phs = [], onText, onLive, onVol, onWait,
   const open = () => {
     hook = got;
     m = mic((x, r) => {
-      if (self.done) return;
-      if (!sent) { rate = r; const W = wants.map(w => slots(lang, w)); send({ do: 'start', rate, wants: W, ph: phs, sil: sil / 10, wait: wait / 10, max: max / 10, ...(many ? { near: many.near, long: Math.max(1, Math.min(...W.map(w => w.reduce((n, l) => n + (l[0] || '').replace(/ /g, '').length, 0)))) } : {}) }); }
-      sent++;
+      if (self.done || asked) return;
+      if (!sent) { rate = r; const W = wants.map(w => slots(lang, w)); send({ do: 'start', rate, wants: W, ph: phs, manual, sil: sil / 10, wait: wait / 10, max: max / 10, ...(many ? { near: many.near, long: Math.max(1, Math.min(...W.map(w => w.reduce((n, l) => n + (l[0] || '').replace(/ /g, '').length, 0)))) } : {}) }); }
+      if (manual && sent / rate >= max / 1000) return self.end({ silent: true, timeout: true });
+      sent += x.length;
       let s = 0;
       for (let i = 0; i < x.length; i += 4) s += x[i] * x[i];
       const v = Math.sqrt(s / (x.length / 4));
       if (v > peak) peak = v;
       onVol?.(Math.min(1, Math.max(0, (20 * Math.log10(v + 1e-6) + 52) / 36)));
-      if (!live && (v > 0 || sent > 8)) { live = true; onLive?.(true); }
+      if (!live && (v > 0 || sent > rate * .5)) { live = true; onLive?.(true); }
       tape.push(x.slice());                                               // 留一份，等一下放給他自己聽
       send({ do: 'pcm', d: x }, [x.buffer]);
     }, why => over({ err: why }));
     m.open.catch(e => over({ err: name(e), why: `${e?.name || ''} ${e?.message || ''}`.trim() }));
     dog = setTimeout(() => { const w = EAR.lang; wk?.terminate(); wk = null; over({ err: 'broken', why: '太久沒回應' }); warm(w); }, max + 20000);
   };
-  self.finish = () => { if (!m) return; if (!sent) return self.end({}); if (!asked) { asked = true; send({ do: 'finish' }); } };
+  self.finish = () => {
+    if (!m || asked) return;
+    if (!sent) return self.end({});
+    asked = true;
+    m.close();
+    onLive?.(false, true);
+    send({ do: 'finish' });
+  };
   // 還在下載：等它好了自動開始聽
   const step = () => {
     if (self.done) return;
@@ -127,7 +135,7 @@ function mine(self, { lang, wants = [], phs = [], onText, onLive, onVol, onWait,
 }
 
 // ---- 手機、電腦內建的語音辨識：不是 iPhone、自己的還沒下載好的時候先頂著用 ----
-function phone(self, { lang, onText, onLive, sil = 1300, wait = 9000, max = 25000 }) {
+function phone(self, { lang, onText, onLive, manual = false, sil = 1300, wait = 9000, max = 25000 }) {
   let rec = null, acc = [''], now = [''], t0 = Date.now(), first = 0, last = 0, quick = 0, timer = 0, fatal = null;
   const sep = lang === 'ja' ? '' : ' ';
   const all = () => { const n = Math.max(acc.length, now.length), out = []; for (let i = 0; i < n; i++) { const s = [acc[i] ?? acc[0], now[i] ?? now[0]].filter(Boolean).join(sep).trim(); if (s && !out.includes(s)) out.push(s); } return out; };
@@ -164,7 +172,8 @@ function phone(self, { lang, onText, onLive, sil = 1300, wait = 9000, max = 2500
   timer = setInterval(() => {
     const n = Date.now();
     if (document.hidden) { t0 += 200; last += first ? 200 : 0; return; }
-    if (first ? n - last > sil : n - t0 > wait) self.end({}); else if (n - t0 > max) self.end({});
+    if (manual) { if (n - t0 > max) self.end({ silent: true, alts: [], timeout: true, ms: 0 }); }
+    else if ((first ? n - last > sil : n - t0 > wait) || n - t0 > max) self.end({});
   }, 200);
   start();
 }

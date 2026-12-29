@@ -25,8 +25,8 @@ export function plan(sim, prev) {
   return out.map(t => ({ t, want: t.want.length ? rnd(t.want) : null, line: t.npc.length ? rnd(t.npc) : null }));
 }
 
-// ui：npc(句, {rate})、listen(這一回合)、result(這一回合, 紀錄)、quiz(問題, 選項, 句)、turn(…)、generic(種類)
-// listen 回傳 {type:'say', alts} {type:'key', k} {type:'stuck'} {type:'silent'} {type:'quit'}
+// ui：npc(句, {rate})、listen(這一回合)、result(這一回合, 紀錄)、quiz(問題, 選項, 句)、turn(…)
+// listen 回傳 {type:'say', alts} {type:'key', k} {type:'stuck'} {type:'silent'} {type:'skip'} {type:'quit'}
 export async function run(level, lang, ui, steps) {
   const log = [], queue = [...steps], spoke = [];                         // spoke：這場他講過的話
   let helps = 0, repairs = 0;
@@ -34,7 +34,7 @@ export async function run(level, lang, ui, steps) {
   while (queue.length) {
     const step = queue.shift(), { t, want } = step;
     if (t.flag.includes('s') && spoke.some(h => { const m = pick(lang, t, h); return m && (!want || m.a.k === want.k); })) continue;      // s：這一點他前面已經一起講了，對方就不再問
-    let line = step.line, tries = 0, help = 0, think = 0, got = null, heard = '', said = [];
+    let line = step.line, tries = 0, help = 0, got = null, heard = '', said = [];
     const rec = { id: t.id, cue: t.cue, want: want?.zh || '', npc: line, tries: 0, help: 0, repair: 0, heard: '', a: null, ok: true };
     ui.turn(step);
     if (line && await ui.npc(line, {}) === false) return null;
@@ -47,10 +47,11 @@ export async function run(level, lang, ui, steps) {
         await ui.help(step, help, best(t, want));
         continue;
       }
-      if (r.type === 'silent') { tries++; if (line && tries % 2 && await ui.npc(line, {}) === false) return null; if (!line) ui.nudge(step); continue; }
+      if (r.type === 'skip') { got = best(t, want); rec.forced = true; heard = ''; break; }
+      if (r.type === 'silent') continue;
       said = r.alts; heard = rec.last = r.alts[0] || '';
       const hit = pick(lang, t, said), muse = musing(lang, said[0], hit && plain(lang, hit.a.t)), m = muse ? null : hit;
-      if (muse && ++think % 3) { ui.heard(heard, 'think'); continue; }      // 還在想：等他，不算講錯。連三次都是這樣就當沒聽懂，該給提示了
+      if (muse) { ui.heard(heard, 'think'); continue; }
       const ask = !t.flag.includes('r') && line && !(m && (!want || m.a.k === want.k) && repair(lang, plain(lang, m.a.t))), rep = ask && (r.alts.map(x => repair(lang, x)).find(Boolean) || (!m && repair(lang, said[0], true)));
       if (rep) {                                                         // 他開口說聽不懂：對方再講一次、放慢、或換簡單的講
         rec.repair++; repairs++;
@@ -62,16 +63,12 @@ export async function run(level, lang, ui, steps) {
       if (m) { got = m.a; heard = m.heard; spoke.push(said); break; }
       tries++; rec.tries++;
       ui.heard(heard, 'no');
-      if (help >= 2) { got = best(t, want); rec.forced = true; break; }   // 看著答案念，手機還是聽不出來就放行，不卡住
-      if (await ui.generic(tries) === false) return null;
-      if (tries >= 2 && line && t.easy) { if (await ui.npc(t.easy, {}) === false) return null; }
-      if (tries >= 3) { help = 2; helps++; await ui.help(step, 2, best(t, want)); }
     }
-    ui.heard(heard, 'ok');
+    ui.heard(heard, rec.forced ? 'skip' : 'ok');
     rec.a = got; rec.heard = heard; rec.help = help;
-    if (await ui.result(step, rec) === false) return null;                 // 停在他講的那句，按了對方才接著講。他重講成別的回答，rec.a 就換掉
+    if (!rec.forced && await ui.result(step, rec) === false) return null;                 // 停在他講的那句，按了對方才接著講。他重講成別的回答，rec.a 就換掉
     got = rec.a;
-    rec.ok = !want || got.k === want.k;
+    rec.ok = !rec.forced && (!want || got.k === want.k);
     rec.right = want ? t.ans.find(a => a.k === want.k) : got;
     const re = t.react[got.k];
     if (re?.length) { rec.reply = rnd(re); if (await ui.npc(rec.reply, {}) === false) return null; }

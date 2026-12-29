@@ -107,8 +107,12 @@ def one(a, no, shots):
     for k in range(3):
         talk(p, 'あのー天気がどうかな' if a.lang == 'ja' else 'umm banana telephone')
     until(p, IDLE, '三次沒聽懂')
-    want('沒聽懂' in foot(p) and p.locator('.hintbox .cp:not(.off)').count() > 0, '三次沒聽懂要給答案：' + foot(p))
-    snap('6沒聽懂給答案')
+    want('沒聽清楚' in foot(p) and not p.locator('.hintbox').count(), '答錯不自動給提示：' + foot(p))
+    click(p, '[data-a=hint]')
+    want(not p.locator('.hintbox .cp:not(.off)').count(), '只給提示')
+    click(p, '[data-a=hint]')
+    want(p.locator('.hintbox .cp:not(.off)').count() > 0, '自己按了才給答案')
+    snap('6自己看答案')
     talk(p, S[0])
     until(p, IDLE, '看著答案講對')
     click(p, '.mn [data-a=n0]')                                              # 再念一次剛剛那句

@@ -3,7 +3,7 @@ import { st, my, save, star, addTalk, addSaid } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
 import { esc, line, gloss, fitAt, words, chips, chipsHtml, bare, kkAt, beat } from './text.js';
-import { setLexicon, setWords } from './match.js';
+import { setLexicon, setWords, romaOf, musing } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
 import { move } from './ill.js';
@@ -341,7 +341,13 @@ export function setQuiet(q) { st().set.quiet = q; mute = false; save(); if (!q) 
 export const onFlip = () => new Promise(r => { flipped = r; });            // 等他按那一顆
 document.addEventListener('click', e => { if (!e.target.closest('[data-mode]')) return; setQuiet(!quiet()); toast(quiet() ? '不出聲：改成用點的排句子。要出聲再按一次' : '出聲：按麥克風，開口講', true); });
 const NOMIC = '<button class="lk in" data-a="nomic">先不用麥克風，繼續上課</button>';
-export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.some ? '有聽到聲音，可是聽不出來是什麼，靠近一點再講一次' : '沒聽到聲音，靠近一點再講一次';
+export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.timeout ? '錄到 45 秒了，這次沒送出。想好再按麥克風' : r.some ? '這次沒聽清楚，想好再按麥克風' : '沒聽到聲音，想好再按麥克風';
+// 只引用辨識器的第一個逐字稿，不把照題目猜出的答案寫成他講的話。
+export function heardText(raw) {
+  const t = st().lang === 'ja' ? romaOf(raw || '', C().kana) : raw;
+  return t ? `辨識成 <b>${esc(t)}</b>` : '';
+}
+export const retryText = raw => musing(st().lang, raw || '') ? '慢慢想，想好了再按麥克風' : heardText(raw) || '沒聽清楚，想好再試';
 let L = null, waiting = null;
 // 開始聽。xs：可能要講的句子，最該講的放第一個。ready：示範放完沒（設成自動打開的，放完才開始聽）
 // now：他剛剛按的就是「再念一次」，不用再按一次燈。o：{ sil, max, long } 一次講好幾句的時候，停多久才算講完、最長聽多久（ear.js）
@@ -350,7 +356,18 @@ export async function hear(root, ready, xs = [], now = false, o = {}) {
   const b = $('.lamp', root), h = $('.heard', root), t = $('.lamphint', root);
   const hint = x => { if (t) t.textContent = x || (b.classList.contains('rest') ? '先聽完' : t.dataset.t); };
   if (!b) return { gone: true };
-  const auto = st().set.hands && !b.dataset.hold;
+  const manual = st().set.manual && root.id !== 'sheet';
+  if (h) {
+    h.setAttribute('role', 'status');
+    if (o.retry?.clip && h.textContent) {
+      const replay = document.createElement('button');
+      replay.className = 'take';
+      replay.innerHTML = ico('play') + '我念的';
+      replay.onclick = () => play(o.retry.clip);
+      h.append(replay);
+    }
+  }
+  const auto = st().set.hands && !b.dataset.hold && !o.retry;
   if (!now && (!auto || ready)) {                                                  // 要他自己按才開始（設定裡可以改成自動）
     delete b.dataset.hold;
     b.dataset.s = 'idle';
@@ -367,9 +384,16 @@ export async function hear(root, ready, xs = [], now = false, o = {}) {
   let me = null;
   L = null;
   me = L = listen({
-    ...o, lang: st().lang, wants: xs.map(x => x.t), phs: o.many ? [] : xs.map(x => phones(st().lang, x, chips(st().lang, x, {}, C().common))?.ph || null),
-    onLive: (on, think) => { if (b.isConnected && L === me) { b.dataset.s = on ? 'live' : think ? 'busy' : 'idle'; hint(on ? '在聽了，講完會自己停' : think ? '聽聽看…' : ''); } },
-    onText: x => { if (h) h.textContent = x; },
+    wait: 15000, sil: 2200, ...o, ...(manual ? { manual, max: 45000 } : {}),
+    lang: st().lang, wants: xs.map(x => x.t), phs: o.many ? [] : xs.map(x => phones(st().lang, x, chips(st().lang, x, {}, C().common))?.ph || null),
+    onLive: (on, think) => {
+      if (!b.isConnected || L !== me) return;
+      b.dataset.s = on ? 'live' : think ? 'busy' : 'idle';
+      b.setAttribute('aria-label', on ? '講完了，送出' : t.dataset.t);
+      if (on && h) h.textContent = '';
+      hint(on ? manual ? '講完再按一下送出' : '在聽，講完也能按一下' : think ? '聽聽看…' : '');
+    },
+    onText: x => { if (h && !manual && x) h.innerHTML = heardText(x); },
     onVol: v => b.style.setProperty('--v', v.toFixed(2)),
     onWait: e => {                                                       // 還在下載：告訴他到哪裡了，不想等可以先不用麥克風
       if (!b.isConnected) return;
@@ -387,7 +411,7 @@ export async function hear(root, ready, xs = [], now = false, o = {}) {
   hint();
   addTalk(r.ms);
   if (r.alts?.length) addSaid();
-  if (r.err || r.silent) b.dataset.hold = 1;                             // 有狀況、沒人講話就改成等他自己按，不要一直開著麥克風
+  if (r.err || r.silent || !r.alts?.length) b.dataset.hold = 1;          // 有狀況、沒人講話就改成等他自己按，不要一直開著麥克風
   if (ERR[r.err]) toast(ERR[r.err]);
   return r;
 }

@@ -1,9 +1,9 @@
 // 上課：一個畫面只做一件事，照順序一步一步走。沒教過的不會考。每一步都停著等他按，不會自己往下跳。
 // 從零開始的課、每個場合的句子、複習，全部都是同一種走法，只是步驟不同（步驟從 steps.js 或課文來）。
 // 出聲：按麥克風講，手機聽。不出聲：用點的把句子一塊一塊排出來，按「對答案」（tiles.js）。兩種都是 App 說對不對，不是他自己猜。
-import { $, $$, C, ico, pic, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, whom, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
+import { $, $$, C, ico, pic, heardText, retryText, lamp, hear, hearBtns, speak, quiet, hush, esc, wait, shuffle, choose, whom, kkOf, noMic, micErr, lineOf, btns, modeBtn, showMode, onFlip, tail, isZero } from './ui.js';
 import { st, save } from './store.js';
-import { verdict, missing, romaOf, plain, hit, musing, repair, NEAR } from './match.js';
+import { verdict, missing, plain, hit, musing, repair, NEAR } from './match.js';
 import { preload, play } from './voice.js';
 import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para, quo, czAt } from './text.js';
 import { phones } from './phones.js';
@@ -60,23 +60,24 @@ async function ear(d, xs, ready, now, o) {
     if ('a' in q) { if (q.a === null) return null; hush(); return { a: q.a }; }
     if (q.v.gone) { if (!d.isConnected) return null; const a = await tap; if (a === null) return null; hush(); return { a }; }
     if (!q.v.err && !st().seen.mic) { st().seen.mic = 1; save(); }
-    if (q.v.alts?.length || Math.min(...(q.v.fit?.length ? q.v.fit : [99])) <= NEAR[L()]) return q;
+    if (!q.v.silent && (q.v.alts?.length || Math.min(...(q.v.fit?.length ? q.v.fit : [99])) <= NEAR[L()])) return q;
     const h = $('.heard', d);
     if (h) h.innerHTML = micErr(q.v);                                      // 麥克風不能用：讓他先不出聲也能上課
   }
 }
 // 等他講一次。回傳 { lv, heard, n 準確度, pro, clip, … }；按了旁邊的按鈕回傳 { a }，換成出聲／不出聲是 redo（這一步重畫）；離開回傳 null
-async function say(d, x, cs, ready, now) {
+async function say(d, x, cs, ready, now, retry) {
   expect(plain(L(), x.t));
   showMode();
   if (quiet()) { const a = await tapped(d); if (a === null) return null; if (a === 'said') return { lv: 2, said: true }; hush(); return { a }; }
-  const q = await ear(d, [x], ready, now);
+  const q = await ear(d, [x], ready, now, { retry });
   if (!q || q.a) return q;
   const r = verdict(L(), x, cs, q.v.alts, q.v.fit && { fit: q.v.fit[0], as: q.v.as[0] }), n = points(q.v.pro);
-  return { ...r, lv: r.level || +(n >= 80 && whole(x, cs, q.v.pro)), n, pro: q.v.pro, clip: q.v.clip };      // 字聽錯了，可是每個音都念準了：算對
+  const raw = q.v.alts[0], thinking = musing(L(), raw, plain(L(), x.t)) && r.level !== 2;
+  return { ...r, raw, lv: thinking ? 0 : r.level || +(n >= 80 && whole(x, cs, q.v.pro)), n, pro: q.v.pro, clip: q.v.clip };
 }
 // 沒聽清楚：哪一格沒聽到就框起來，並且說是哪個詞。只有一格就寫手機聽到什麼（日文寫成羅馬拼音）
-const near = r => { const t = r.sim >= .34 ? L() === 'ja' ? romaOf(r.heard, C().kana) : r.heard : ''; return t ? `手機聽到的是 <b>${esc(t)}</b>` : ''; };
+const near = r => heardText(r.raw);
 function lost(d, cs, r) {
   const m = missing(cs, r), n = m.filter(Boolean).length, el = $$('.hl .cp', d);
   if (cs.length < 2 || !n || n === cs.length) return near(r) || '跟著聲音慢慢念就好';
@@ -99,17 +100,16 @@ const quietTag = t => t.replace(/講講看|再講一次/, '排排看').replace(/
 const bricks = (s, c) => { const o = { own: c.own, dict: c.dict }; return s.m && L() === 'ja' ? sounds(s, c.no, o) : pieces(s, o); };      // 日文的新詞照音拆，其他的照詞拆
 const laid = r => ({ ok: true, good: grade(r) > 0, title: praise(r), text: r.alt ? `<b lang="${L()}">${esc(r.mine)}</b> 這樣講也對。課裡教的是上面這句` : '', again: '再排一次' });
 const quizCard = q => card(null, q.ok, q.title, q.text);
-// 排一句。top：上面放什麼（圖、中文）；view：排對了給他看什麼；once：只給一次機會（考一考）
+// 排一句。top：上面放什麼（圖、中文）；view：排對了給他看什麼；once：考一考，只能按看答案，不給逐字提示
 // 排對了停在結果，想再排幾次都可以。回傳 ok 一次就排對、weak 第二次才對、miss 還不熟、skip 跳過、no（once）沒排對、redo 換成出聲；離開是 null
 async function lay(box, s, c, { tag, top, view, note, once, skip, help, go = s.go || '下一步' }) {
   for (let best = 0; ;) {
-    const d = scr(box, quietTag(tag), top, TRAY + bankFoot(once ? { help: [], skip } : { help, skip }), 'lay');
+    const d = scr(box, quietTag(tag), top, TRAY + bankFoot(once ? { help: [['show', '看答案']], skip } : { help, skip }), 'lay');
     showMode();
-    const r = await arrange(d, bricks(s, c), { once });
+    const r = await arrange(d, bricks(s, c));
     if (r === null) return null;
     hush();
-    if (r.a) return r.a;
-    if (r.no) return 'no';
+    if (r.a) return once && r.a === 'show' ? 'no' : r.a;
     best = Math.max(best, grade(r));
     T.set(s.t, best);
     const e = scr(box, '排對了', view + (best > 1 && note?.() || ''), ''), q = laid(r);
@@ -128,6 +128,7 @@ async function lay(box, s, c, { tag, top, view, note, once, skip, help, go = s.g
 
 // 念得怎樣：左邊一圈準確度，右邊一句話說哪裡要改。box：他念的那一句，念準的亮、沒念準的紅；was：上次幾分
 function report(box, cs, r, was) {
+  if (r.wrong) return quizCard(r.wrong);
   const bad = paint(box, r.pro), n = r.n, far = r.lv < 2 && near(r), key = r.pro && (st().seen.sc || 0) < 4 ? '<small class="key">亮的念準了，<em>紅的</em>還差一點</small>' : '';      // 前幾次說明一下顏色的意思
   const text = n === null ? r.lv === 2 ? '' : far || (r.lv ? '' : lost(box, cs, r)) : n < 60 && far ? far : advice(bad) || '每個音都念到了';
   if (key) { st().seen.sc = (st().seen.sc || 0) + 1; save(); }
@@ -155,7 +156,6 @@ async function settle(d, x, cs, r, label = '按一下，再念一次', title = '
     setTag(d, title || (r.lv ? good(r) ? '講對了' : '聽得懂' : r.n >= 60 ? '差一點點' : '再念一次看看'), r.lv ? 'g' : '');
     setFoot(d, report(mid, cs, r, was) + compare(r.clip) + pair(r, x.go || '下一步'));
     wire(d, x, r.clip);
-    if (!r.lv) { let hand = false; d.addEventListener('click', () => { hand = true; }, { once: true }); wait(700).then(() => { if (!hand && $('.cmp', d)) speak(x, { v: 0, rate: .72, box: mid }); }); }      // 沒念對：放慢放一次示範，聽完再決定
     const a = await rest(d);
     if (a === null) return null;
     hush();
@@ -301,12 +301,12 @@ export const DO = {
     return DO.recall(box, { ...s, tag: nu.length === 1 ? `換成「${esc(nu[0].zh)}」，用${NAME()}講講看` : `自己拼一句，用${NAME()}講講看`, hint: 1, swap: true }, c);
   },
 
-  // 看中文，自己講。講對的詞會掀開，沒聽到的留著問號；再不行就給答案、放慢帶他念。不出聲：用排的
+  // 看中文，自己講。順序、單詞和答案由他自己點開。不出聲用排的
   async recall(box, s, c) {
     const cs = chips(L(), s, c.own, c.dict), show = new Set(s.show || []), im = ill(art(s, cs, c));
-    let hint = s.hint || 0, got = null, peek = false, msg = '', tag = s.tag || `用${NAME()}講講看`, slow = 1;      // hint：0 只有中文、1 看得到順序、2 看答案
+    let hint = s.hint || 0, got = null, peek = false, msg = '', tag = s.tag || `用${NAME()}講講看`, retry;      // hint：0 只有中文、1 看得到順序、2 看答案
     const proud = () => s.swap && !peek && c.proud?.() ? '<p class="note g">這一句沒有人教你，是你自己拼出來的。</p>' : '';
-    for (let miss = 0; ;) {
+    for (;;) {
       if (quiet()) {
         const nu = cs.filter(x => show.has(x.k) && x.zh);                  // 還沒學過的那一塊：先告訴他是什麼意思
         const z = await lay(box, s, c, { tag, top: `${im}${s.cue ? para('scene', s.cue) : ''}${para('ask', s.zh)}${nu.length && nu.length < cs.length ? chipsHtml(nu) : ''}`, view: `${im}${chipsHtml(cs, { big: true, one: true })}${para('mean', s.zh)}${whom(s)}`, note: proud });
@@ -319,7 +319,7 @@ export const DO = {
         ${hint ? chipsHtml(cs, { mask: full ? null : x => !show.has(x.k) }) : ''}${hint === 1 && !msg ? '<p class="note">想不起來，就點問號看。</p>' : full ? hearBtns(s) : ''}`,
       micFoot(full ? '按一下，跟著念' : '按一下，講講看', { help: [!full && (hint ? ['show', '看答案'] : ['hint', '提示'])], rest: full, msg }), hint ? '' : 'solo');
       let ready = null;
-      if (full) { $('.tag', d).classList.add('pre'); ready = demo(d, s, '換你，跟著念', slow); }
+      if (full) { $('.tag', d).classList.add('pre'); ready = demo(d, s, '換你，跟著念'); }
       d.addEventListener('click', e => {                                   // 點問號：只掀開那一格
         const b = e.target.closest('.cp.off'), i = b ? $$('.cp', d).indexOf(b) : -1;
         if (i < 0) return;
@@ -329,7 +329,7 @@ export const DO = {
         const h = C().snd[cs[i].j] || C().snd[cs[i].k];
         if (h) play(src(h[0]), { rate: st().set.rate });
       });
-      const r = await say(d, s, cs, ready);
+      const r = await say(d, s, cs, ready, false, retry);
       if (r === null) return null;
       if (r.a === 'redo') continue;
       if (r.a === 'hint') { hint = 1; msg = ''; continue; }
@@ -352,20 +352,17 @@ export const DO = {
         got = 0;
         break;
       }
-      miss++;
-      const m = missing(cs, r), some = m.some(Boolean) && !m.every(Boolean);
-      if (hint && !(some && miss < 2)) { hint = 2; peek = true; msg = lost(d, cs, r); slow = miss > 1 ? .72 : 1; continue; }      // 有提示還是沒講出來：給答案，帶他念
-      if (some) cs.forEach((x, i) => { if (!m[i]) show.add(x.k); });       // 有聽到的掀開，剩下的再想想
-      hint = 1;
-      tag = '再講一次';
-      msg = some ? '問號的地方沒聽到' : near(r) || '沒聽清楚，看著順序再講一次';
+      retry = r;
+      tag = '這次沒聽清楚';
+      msg = retryText(r.raw);
     }
     return got ? 'ok' : 'miss';
   },
 
-  // 考一考：講一次，不給提示。手機沒聽出來的，看了答案自己說會不會（同一個意思常常不只一種講法）
+  // 考一考：聽不出來或排錯先留在原題，自己決定要不要對照範例
   async check(box, s, c) {
     const cs = chips(L(), s, c.own, c.dict), im = ill(art(s, cs, c)), ans = chipsHtml(cs, { big: true, one: true }) + para('mean', s.zh) + whom(s) + hearBtns(s);
+    let retry = null;
     for (;;) {
       const top = im + para('ask', s.zh), q = quiet();
       let r = null, ok = false;
@@ -374,11 +371,14 @@ export const DO = {
         if (z === 'redo') continue;
         if (z !== 'no') return z === 'skip' ? 'miss' : z;
       } else {
-        r = await say(scr(box, s.tag, top, micFoot('按一下，講講看', { skip: '不會' }), 'solo'), s, cs);
+        const d = scr(box, retry ? '這次沒聽清楚' : s.tag, top, micFoot('按一下，講講看', { help: [['show', '看答案']], msg: retry ? retryText(retry.raw) : '', skip: '不會' }), 'solo');
+        r = await say(d, s, cs, null, false, retry);
         if (r === null) return null;
         if (r.a === 'redo') continue;
-        if (r.a) return 'miss';
-        ok = r.lv;
+        if (r.a && r.a !== 'show') return 'miss';
+        if (r.a === 'show') r = retry;
+        else if (!r.lv) { retry = r; continue; }
+        else ok = true;
       }
       const two = q ? '<button class="cta" data-a="no">還不會</button><button class="sub" data-a="yes">我會，只是點錯了</button>' : '<button class="cta" data-a="yes">我會，只是講得不一樣</button><button class="sub" data-a="no">還不會</button>';
       const e = scr(box, ok ? '講對了' : '這裡教的是這樣講', im + ans, ok ? next('下一句') : `${r && near(r) ? `<p class="heard">${near(r)}</p>` : ''}<div class="stack">${two}</div>`);
@@ -676,7 +676,7 @@ export const DO = {
         if (!d.isConnected) return null;
         continue;
       }
-      let hint = 0, miss = 0, msg = '', show = new Set(), slow = 1, mine = null;
+      let hint = 0, msg = '', retry = null, fresh = false, mine = null;
       const again = async () => { if (last) await speak(last[0], { v: 0, box: last[1] }); };
       for (;;) {
         if (quiet()) {
@@ -689,20 +689,19 @@ export const DO = {
           break;
         }
         const full = hint >= 2, cue = x.cue && x.cue !== x.zh && (!x.zh || x.cue.length <= 12) ? x.cue : '';      // 長的就不重複寫，中文那句已經夠清楚
-        setFoot(d, `<div class="turn${miss ? ' bad' : ''}"><small>${miss ? `${who}沒聽懂，再講一次` : `換你講${cue ? `：${esc(cue)}` : ''}`}</small>${para('', x.zh || cue)}</div>${hint ? `<div class="hintbox hl">${chipsHtml(cs, { mask: full ? null : y => !show.has(y.k), one: true })}</div>` : ''}${micFoot('按一下，開口講', { help: [last && ['re', '再聽對方說'], !full && ['hint', hint ? '看答案' : '提示']], msg })}`);
+        setFoot(d, `<div class="turn${retry ? ' bad' : ''}"><small>${retry ? '這次沒聽清楚，想好再試' : `換你講${cue ? `：${esc(cue)}` : ''}`}</small>${para('', x.zh || cue)}</div>${hint ? `<div class="hintbox hl">${chipsHtml(cs, { mask: full ? null : 'all', one: true })}</div>` : ''}${micFoot('按一下，開口講', { help: [last && ['re', '再聽對方說'], !full && ['hint', hint ? '看答案' : '提示']], msg })}`);
         down();
-        const ready = full ? (async () => { await wait(200); const h = $('.hintbox', d); if (h && $('.lamp', d)?.dataset.s !== 'live') await speak(x, { v: 0, rate: slow, box: h }); })() : null;
-        const r = await say(d, x, cs, ready);
+        const ready = fresh ? speak(x, { v: 0, box: $('.hintbox', d) }) : null;
+        fresh = false;
+        const r = await say(d, x, cs, ready, false, retry);
         if (r === null) return null;
         if (r.a === 'redo') continue;
         if (r.a === 're') { await again(); if (!d.isConnected) return null; continue; }
-        if (r.a === 'hint') { hint++; msg = ''; if (hint >= 2) res = 'miss'; continue; }
+        if (r.a === 'hint') { hint++; msg = ''; if (hint >= 2) { res = 'miss'; fresh = true; } continue; }
         if (r.a === 'skip') { res = 'miss'; break; }
-        mine = r;
-        if (r.lv || ++miss > 3) break;
-        const m = missing(cs, r), some = m.some(Boolean) && !m.every(Boolean);
-        if (some) cs.forEach((y, i) => { if (!m[i]) show.add(y.k); });
-        if (hint || miss > 1) { hint = 2; res = 'miss'; slow = .8; msg = near(r); } else { hint = 1; msg = some ? '問號的地方沒聽到' : near(r); }
+        if (r.lv) { mine = r; break; }
+        retry = r;
+        msg = retryText(r.raw);
       }
       const b = add('me', x, cs);
       if (s.whom) b.insertAdjacentHTML('beforeend', whom(x));              // 短劇的台詞課裡沒教過：講完那一句，下面寫能對誰講
@@ -752,8 +751,8 @@ export const DO = {
       };
       const todo = (at, title, bad) => `<div class="todo${bad ? ' bad' : ''}"><small>${title}</small>${all.map(o => `<p class="${o.st === 'skip' ? 'skip' : o.st ? 'ok' : o === at ? 'at' : ''}"><i>${o.st && o.st !== 'skip' ? ico('ok') : o.i + 1}</i><span>${esc(o.x.o)}</span></p>`).join('')}</div>`;
       if (!await npc(s.ask)) return null;
-      let ask = null, hint = 0, miss = 0, read = 0, think = 0, msg = '';              // ask：對方正在問哪一點；hint：1 看得到順序、2 看答案；read：看著答案還講不出來幾次
-      const fresh = m => { ask = null; hint = miss = read = think = 0; msg = m; };
+      let ask = null, hint = 0, retry = null, reveal = false, msg = '';
+      const fresh = m => { ask = retry = null; hint = 0; reveal = false; msg = m; };
       for (let left; (left = all.filter(o => !o.st)).length;) {
         const at = ask || left[0], n = left.length;
         if (quiet()) {
@@ -770,14 +769,16 @@ export const DO = {
         }
         const full = hint > 1, way = runs(left);
         expect(left.map(o => plain(L(), o.x.t)).join(' '));
-        setFoot(d, `${todo(hint || ask ? at : null, miss ? `${who}沒聽懂，再講一次` : ask ? `${who}在問你這一點` : n < N ? `還有 ${n} 點，接著講` : `換你講，把這 ${N} 點都講到`, miss)}${hint ? `<div class="hintbox hl">${chipsHtml(at.cs, { mask: full ? null : 'all', one: true })}</div>` : ''}<p class="heard">${msg}</p><div class="lrow"><span>${full ? '<button class="lk" data-a="re">再聽一次</button>' : `<button class="lk" data-a="hint">${hint ? '看答案' : '提示'}</button>`}</span>${lamp(n < N ? '按一下，接著講' : '按一下，開始講')}<span><button class="lk" data-a="${ask ? 'skip' : 'ask'}">${ask ? '跳過這點' : '讓對方問'}</button></span></div>`);
+        setFoot(d, `${todo(hint || ask ? at : null, retry ? '這次沒聽清楚，想好再試' : ask ? `${who}在問你這一點` : n < N ? `還有 ${n} 點，接著講` : `換你講，把這 ${N} 點都講到`, retry)}${hint ? `<div class="hintbox hl">${chipsHtml(at.cs, { mask: full ? null : 'all', one: true })}</div>` : ''}<p class="heard">${msg}</p><div class="lrow"><span>${full ? '<button class="lk" data-a="re">再聽一次</button>' : `<button class="lk" data-a="hint">${hint ? '看答案' : '提示'}</button>`}</span>${lamp(n < N ? '按一下，接著講' : '按一下，開始講')}<span><button class="lk" data-a="${ask ? 'skip' : 'ask'}">${ask ? '跳過這點' : '讓對方問'}</button></span></div>`);
         showMode();
         down();
-        const ready = full ? (async () => { await wait(200); const h = $('.hintbox', d); if (h && $('.lamp', d)?.dataset.s === 'idle') await speak(at.x, { v: 0, rate: read ? .8 : 1, box: h }); })() : null;
-        const q = await ear(d, way.map(glue), ready, false, { many: { near: way.map(slack), after: covers(left, way) }, sil: 1700, max: 45000 });
+        const ready = reveal ? speak(at.x, { v: 0, box: $('.hintbox', d) }) : null;
+        reveal = false;
+        const q = await ear(d, way.map(glue), ready, false, { many: { near: way.map(slack), after: covers(left, way) }, retry, sil: 2600, max: 45000 });
         if (q === null) return null;
         if (q.a) {
-          if (q.a === 'hint') hint++;
+          if (q.a === 'hint') { reveal = ++hint === 2; msg = ''; }
+          else if (q.a === 're') reveal = true;
           else if (q.a === 'ask') { fresh(''); ask = at; if (!await npc(at.x.q)) return null; } else if (q.a === 'skip') { done(at, 'skip'); fresh(''); speak(at.x, { v: 0, box: at.b }); } else if (q.a[0] === 'n') { if ((msg = await again(q.a)) === null) return null; }
           continue;
         }
@@ -789,14 +790,11 @@ export const DO = {
           fresh(hintOf(...got[got.length - 1]));
           continue;
         }
-        if (musing(L(), q.v.alts[0]) && ++think % 3) { msg = '慢慢想，想好了再按一次麥克風'; times--; continue; }
+        if (musing(L(), q.v.alts[0] || '')) { retry = q.v; msg = '慢慢想，想好了再按一次麥克風'; times--; continue; }
         const help = q.v.alts.map(a => repair(L(), a)).find(Boolean);
         if (help) { msg = ''; if (!await npc(last[0], help === 'slow' ? .75 : .9)) return null; continue; }      // 他說聽不懂：對方再講一次
-        const t = L() === 'ja' ? romaOf(q.v.alts[0] || '', C().kana) : q.v.alts[0];
-        msg = t ? `手機聽到的是 <b>${esc(t)}</b>` : '';
-        miss++;
-        if (hint > 1 && ++read > 2) { done(at, 'saw', { lv: 0, n: null, clip: q.v.clip }); fresh(''); }      // 看著答案念了三次，手機還是聽不出來：放行，不卡住
-        else if (miss > 1) hint = Math.max(hint, Math.min(2, miss - 1));      // 兩次沒聽懂給提示，三次給答案
+        retry = q.v;
+        msg = retryText(q.v.alts[0]);
       }
       if (!await npc(s.end)) return null;
       const num = k => all.filter(o => o.st === k).length, own = num('me'), clean = own === N, not = [['ask', '點對方問了才講'], ['saw', '點看了答案'], ['skip', '點跳過']].filter(x => num(x[0])).map(([k, t]) => `${num(k)} ${t}`).join('，');

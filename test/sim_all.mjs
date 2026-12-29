@@ -1,4 +1,4 @@
-// 每一關的「上場」不開畫面跑很多遍：照任務回答一定要過；亂回答不能卡死；求救句要有人理。
+// 每一關的「上場」不開畫面跑很多遍：照任務回答一定要過；亂回答不會洩題、按跳過才能往下；求救句要有人理。
 // 進階場合再加兩種：一開口就把整件事講完（後面不可以再問同一件事）、講清楚的每一點對得到自己那一點。
 // 用法：node test/sim_all.mjs [次數] [201-245]
 import { pack } from './pack.mjs';
@@ -19,14 +19,15 @@ for (const lang of ['ja', 'en']) {
       runs++;
       // 1. 照任務講；日文一半用漢字、一半用假名（手機兩種都可能給）
       const kana = lang === 'ja' && i % 2, says = a => kana ? kanaOf(a.t) : plain(lang, a.t);
-      let step = 0, asked = false;
+      let step = 0, asked = false, fails = 0;
       const ui = (mode) => ({
-        turn() {}, heard() {}, result() {}, nudge() {}, npc: async () => true, generic: async () => true, help: async () => {},
+        turn() { fails = 0; }, heard() {}, result() {}, npc: async () => true, help: async () => no(l, '沒點提示就給了提示或答案'),
         async listen(st) {
           if (++step > 200) throw new Error(`回合 ${st.t.id} 卡住`);
           seen.add(st.t.id);
           if (mode === 'ask' && st.line && !asked && !st.t.flag.includes('r')) { asked = true; return { type: 'say', alts: [lang === 'ja' ? 'すみません、もう一度お願いします' : 'Sorry, could you say that again?'] }; }
           asked = false;
+          if (mode === 'junk' && ++fails > 5) return { type: 'skip' };
           if (mode === 'junk') return Math.random() < .4 ? { type: 'silent' } : { type: 'say', alts: [lang === 'ja' ? 'あのー天気がどうかな' : 'umm banana telephone'] };
           const a = st.want ? st.t.ans.find(x => x.k === st.want.k) : st.t.ans[Math.floor(Math.random() * st.t.ans.length)];
           return { type: 'say', alts: [says(a)] };
