@@ -3,7 +3,7 @@ import { st, my, save, star, addTalk, addSaid } from './store.js';
 import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
 import { esc, line, gloss, fitAt, words, chips, chipsHtml, bare, kkAt, beat } from './text.js';
-import { setLexicon, setWords, romaOf, musing } from './match.js';
+import { setLexicon, setWords, musing } from './match.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
 import { move } from './ill.js';
@@ -370,8 +370,8 @@ const NOMIC = '<button class="lk in" data-a="nomic">先不用麥克風，繼續�
 export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.timeout ? '錄到 45 秒了，這次沒送出。想好再按麥克風' : r.some ? '這次沒聽清楚，想好再按麥克風' : '沒聽到聲音，想好再按麥克風';
 // 只引用辨識器的第一個逐字稿，不把照題目猜出的答案寫成他講的話。
 export function heardText(raw) {
-  const t = st().lang === 'ja' ? romaOf(raw || '', C().kana) : raw;
-  return t ? `辨識成 <b>${esc(t)}</b>` : '';
+  if (!raw) return '';
+  return st().lang === 'ja' ? `手機聽成 <b lang="ja">${esc(raw)}</b>` : `辨識成 <b>${esc(raw)}</b>`;
 }
 export const retryText = raw => musing(st().lang, raw || '') ? '慢慢想，想好了再按麥克風' : heardText(raw) || '沒聽清楚，想好再試';
 let L = null, waiting = null;

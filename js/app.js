@@ -194,7 +194,7 @@ function micCheck() {
       out.innerHTML = r.err ? li(0, esc(ERR[r.err] || '剛剛沒聽成功，再按一次')) : [
         li(1, '麥克風打得開'),
         g.peak > .004 ? li(1, `有收到聲音${g.peak < .02 ? '，有點小聲，靠近一點會更準' : ''}`) : li(0, '收到的聲音幾乎是空的。看看有沒有戴著藍牙耳機、或手指擋住下面的麥克風'),
-        txt ? li(1, `聽到的是「<b lang="${st().lang}">${esc(txt)}</b>」${ja && romaOf(txt, C().kana) ? `（${esc(romaOf(txt, C().kana))}）` : ''}`) : li(0, r.some ? '有聲音，可是聽不出來在講什麼' : '沒有聽到人講話'),
+        txt ? li(1, `聽到的是「<b lang="${st().lang}">${esc(txt)}</b>」${ja && st().set.roma && romaOf(txt, C().kana) ? `（${esc(romaOf(txt, C().kana))}）` : ''}`) : li(0, r.some ? '有聲音，可是聽不出來在講什麼' : '沒有聽到人講話'),
         r.fit?.[0] <= 3 ? li(1, `跟要念的這句一樣，可以上課了${r.pro ? `。發音參考 ${points(r.pro)}%` : ''}`) : txt ? li(0, '跟要念的這句不太一樣，再念一次看看') : ''].join('');
     }
   })();

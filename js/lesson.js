@@ -76,7 +76,7 @@ async function say(d, x, cs, ready, now, retry) {
   const raw = q.v.alts[0], thinking = musing(L(), raw, plain(L(), x.t)) && r.level !== 2;
   return { ...r, raw, lv: thinking ? 0 : r.level || +(n >= 80 && whole(x, cs, q.v.pro)), n, pro: q.v.pro, clip: q.v.clip };
 }
-// 沒聽清楚：哪一格沒聽到就框起來，並且說是哪個詞。只有一格就寫手機聽到什麼（日文寫成羅馬拼音）
+// 沒聽清楚時保留辨識原文，標記沒對上的詞。
 const near = r => heardText(r.raw);
 function lost(d, cs, r) {
   const m = missing(cs, r), n = m.filter(Boolean).length, el = $$('.hl .cp', d);
@@ -127,18 +127,18 @@ async function lay(box, s, c, { tag, top, view, note, once, skip, help, go = s.g
 }
 
 // 句子、手機聽成的文字、發音參考分開說。沒聽清楚不拿推測的答案打分。
-function report(box, cs, r, was) {
-  if (r.wrong) return quizCard(r.wrong);
+function report(box, x, cs, r, was) {
   const heard = near(r);
+  if (r.wrong) return quizCard({ ...r.wrong, text: (L() === 'ja' && heard ? `<span class="asr">${heard}</span>` : '') + r.wrong.text });
   if (!r.lv) {
     wipe(box);
     const where = lost(box, cs, r);
     return card(false, '沒聽清楚', [heard && `<span class="asr">${heard}</span>`, where !== heard && where].filter(Boolean).join(''));
   }
-  const bad = paint(box, r.pro), note = advice(bad);
+  const bad = paint(box, r.pro, x, cs), note = advice(bad);
   const title = r.lv === 2 ? '講對了' : '大致對上了';
   const text = heard ? `<span class="asr">${heard}</span>` : '';
-  const tip = bad ? `<span class="key">可以再聽聽「${esc(bad.txt)}」</span>` : '';
+  const tip = bad ? `<span class="key">可以再聽聽${esc(bad.where || `「${bad.txt}」`)}</span>` : '';
   return card(true, title, text + tip, pronunciation(r.n, was, note, heard));
 }
 const good = r => r.q ? r.q.good : !!r.lv;    // 可以往下了：亮的是往下那顆，不然亮的是再念一次。兩顆永遠都在
@@ -161,7 +161,7 @@ async function settle(d, x, cs, r, label = '按一下，再念一次') {
   for (;;) {
     d.classList.add('rated');
     setTag(d, r.lv ? '聽聽看，跟示範比一比' : '想好可以再念一次');
-    setFoot(d, report(mid, cs, r, was) + compare(r.clip) + pair(r, x.go || '下一步'));
+    setFoot(d, report(mid, x, cs, r, was) + compare(r.clip) + pair(r, x.go || '下一步'));
     wire(d, x, r.clip);
     const a = await rest(d);
     if (a === null) return null;
@@ -186,7 +186,7 @@ export async function stay(d, b, o, more, go = '繼續') {
   for (let was; ;) {
     const { x, cs, r } = o, chat = b.parentElement;
     mini(b, x, r);
-    setFoot(d, (r.q ? quizCard(r.q) : report(b, cs, r, was)) + pair(r, go));
+    setFoot(d, (r.q ? quizCard(r.q) : report(b, x, cs, r, was)) + pair(r, go));
     chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
     const a = await rest(d);
     if (a === null) return null;
@@ -828,7 +828,7 @@ export const DO = {
   },
 };
 // 這一點念得怎樣，一句話：哪個音要改
-const hintOf = (o, r) => { const bad = r.pro && paint(o.b, r.pro); return bad ? advice(bad) : ''; };
+const hintOf = (o, r) => { const bad = r.pro && paint(o.b, r.pro, o.x, o.cs); return bad ? esc(advice(bad)) : ''; };
 // 聽力題的喇叭。不出聲、連聲音都不能放的時候（沒帶耳機）：改成看字，這次打開期間都記得
 let SEE = false;
 const face = x => `<p class="see" lang="${L()}">${L() === 'ja' ? x.t.split(/\s+/).map(rubyHtml).join('') : esc(x.t)}</p>${x.r ? `<p class="bt">${roma(x.r)}</p>` : ''}`;

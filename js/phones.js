@@ -84,8 +84,8 @@ export function phones(lang, x, cs) {
 
 // ---- 哪裡要改：一句話講清楚 ----
 const JA = {
-  ':': t => `「${t}」要拉長，多念一拍`, cl: t => `「${t}」念完要停一小拍，再念下一個`, N: () => '「n」自己佔一拍，要念出來',
-  r: t => `「${t}」的 r 不捲舌，舌尖輕輕彈一下`, f: () => '「fu」輕輕吹氣，牙齒不要碰到嘴唇', ts: () => '「tsu」前面有個 t，像注音ㄘ，不是ㄙ',
+  ':': t => `「${t}」的長音要多留一拍`, cl: () => '遇到小「っ」或「ッ」，先留一拍，再接下一個音', N: t => `「${t}」裡的鼻音要留一拍`,
+  r: t => `念「${t}」時，舌尖輕輕彈一下，不要捲舌`, f: t => `念「${t}」時，雙唇輕輕吹氣，牙齒不要碰到嘴唇`, ts: t => `念「${t}」時，開頭像注音的「ㄘ」`,
   z: t => `「${t}」喉嚨要震動，像蜜蜂嗡嗡的聲音`, u: t => `「${t}」嘴巴不用嘟起來，放鬆就好`,
 };
 const BUZZ = { g: 'k', d: 't', b: 'p', z: 's', j: 'sh' }, QUIET = { k: 'g', t: 'd', p: 'b', s: 'z', ch: 'j' };
@@ -97,7 +97,7 @@ const EN = {
 // want 該念的音、got 聽起來像什麼（'-' 沒聽到、'' 沒有特別像別的）、txt 那一格怎麼寫
 export function tip(lang, want, got, txt) {
   if (lang === 'ja') {
-    if (got === '-' && ![':', 'cl', 'N'].includes(want)) return `「${txt}」沒聽到，每一個音都要念出來`;
+    if (got === '-' && ![':', 'cl', 'N'].includes(want)) return `「${txt}」這裡沒聽清楚，可以放慢示範再對照`;
     if (BUZZ[want] && got === BUZZ[want]) return `「${txt}」喉嚨要震動，聽起來太輕了`;
     if (QUIET[want] && got === QUIET[want]) return `「${txt}」聽起來太重了，輕一點、不要震動喉嚨`;
     return JA[want]?.(txt) || `「${txt}」不太清楚，聽一次示範比比看`;

@@ -61,7 +61,7 @@ view('sim', (root, { no }) => {
   const rate = (x, ok) => {
     const { alts = [], fit, as, pro, clip, may } = cur.r, c = cs(x), i = may.indexOf(x), v = verdict(lang, x, c, alts, fit && { fit: fit[i], as: as[i] }), me = pro && may[pro.i] === x ? pro : null, n = points(me), lv = v.level || +(n >= 80 && whole(x, c, me));
     const wrong = cur.step.want && x.k !== cur.step.want.k && ok;
-    if (wrong) return { ...v, lv: 0, n: null, clip, wrong: told(cur.step, x).q };
+    if (wrong) return { ...v, raw: alts[0], lv: 0, n: null, clip, wrong: told(cur.step, x).q };
     return ok && !lv ? { ...v, raw: alts[0], lv: 1, n: null, clip } : { ...v, raw: alts[0], lv, n, pro: me, clip };      // 對方聽懂了，可是他講得比這一句短：不拿整句來扣他分
   };
   // 不方便出聲：用點的選一句。回傳 { k 選了哪一種回答 }、{ a } 換成出聲；離開是 null

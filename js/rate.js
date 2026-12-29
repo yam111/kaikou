@@ -3,6 +3,7 @@ import { $, $$, ico, esc, speak, sheet } from './ui.js';
 import { st } from './store.js';
 import { play } from './voice.js';
 import { phones, tip } from './phones.js';
+import { kanaOf, plain } from './match.js';
 
 const L = () => st().lang, BAD = .3, SOSO = .6;
 // 準確度 0～100。日文看每一拍裡最不像的那個音（一個音錯，那一拍就不對了），英文看每一個音的平均。沒有打分數是 null
@@ -25,12 +26,22 @@ export const tone = n => n >= 75 ? 'g' : n >= 60 ? '' : 'unclear';
 const cells = box => box ? $$(L() === 'ja' ? (box.querySelector('.bt') ? '.bt i' : '.ro u') : box.querySelector('.one') ? '.one u' : '.cp .fo u', box) : [];
 export const wipe = box => { cells(box).forEach(e => e.classList.remove('ok', 'so', 'unclear')); $$('.ms', box).forEach(e => e.classList.remove('ms')); };
 // 念準的亮起來，沒念準的變紅
-export function paint(box, pro) {
+export function paint(box, pro, x, cs) {
   const el = cells(box);
   wipe(box);
   if (!pro || el.length !== pro.u.length) return null;
   let bad = null;
-  pro.u.forEach((o, k) => { if (!o) return; el[k].classList.add(o[0] < BAD ? 'unclear' : o[0] < SOSO ? 'so' : 'ok'); if (o[0] < SOSO && (!bad || o[0] < bad.o[0])) bad = { o, txt: el[k].textContent.replace(/[、。，．,.?!？！"]/g, '') }; });
+  pro.u.forEach((o, k) => { if (!o) return; el[k].classList.add(o[0] < BAD ? 'unclear' : o[0] < SOSO ? 'so' : 'ok'); if (o[0] < SOSO && (!bad || o[0] < bad.o[0])) bad = { o, k, txt: el[k].textContent.replace(/[、。，．,.?!？！"]/g, '') }; });
+  if (bad && L() === 'ja' && x && cs) {
+    // 這一拍的字用教材本身的假名。拼音和假名切不齊時只定位到詞，不亂指其中一個音。
+    const of = phones('ja', x, cs)?.of, i = of?.[bad.k], c = cs[i];
+    if (!c) return null;
+    const word = plain('ja', c.j), kana = kanaOf(c.j);
+    const beats = kana.match(/[ぁ-んァ-ヶ][ぁぃぅぇぉゃゅょァィゥェォャュョ]?[ッっー]*/g) || [];
+    const unit = x.m?.flat()[bad.k]?.[2] || (beats.join('') === kana && beats.length === of.filter(v => v === i).length ? beats[bad.k - of.indexOf(i)] : '');
+    bad.txt = unit || word;
+    bad.where = unit && unit !== word ? `「${word}」的「${unit}」` : `「${word}」`;
+  }
   return bad;
 }
 export const advice = bad => bad ? tip(L(), bad.o[1], bad.o[2], bad.txt) : '';
