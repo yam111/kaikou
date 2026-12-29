@@ -7,6 +7,7 @@ import { verdict, missing, plain, hit, musing, repair, NEAR } from './match.js';
 import { preload, play } from './voice.js';
 import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para, quo, czAt } from './text.js';
 import { phones } from './phones.js';
+import { formHtml, explanation, ruleHtml, seeRule, challenge } from './usage.js';
 import { points, whole, pronunciation, paint, wipe, advice, card, compare, wire, mini } from './rate.js';
 import { ill, illOf, load, sceneOf, eventOf } from './ill.js';
 import { pieces, sounds, TRAY, bankFoot, arrange, grade, praise } from './tiles.js';
@@ -273,6 +274,48 @@ const wrong = x => `<div class="ng"><small>${ico('x')}先不要這樣講</small>
 
 // ---- 每一種步驟 ----
 export const DO = {
+  // 看懂兩種說法，再把對話的情境換掉。錯了只解釋剛選的那一項，等他自己重選。
+  async usage(box, s, c) {
+    const { q, answer: right } = s;
+    if (!s.review) {
+      const d = scr(box, '為什麼這樣說', ruleHtml(q, s.example), next('換個情境試試') + '<button class="lk" data-a="skip">先跳過</button>', 'useStep');
+      const a = await choose(d);
+      hush();
+      if (a === null) return null;
+      if (a === 'skip') return 'skip';
+    }
+    const options = shuffle([0, 1]).map(i => `<button data-a="${i === right ? 'ok' : 'try'}">${formHtml(q[2 + i])}</button>`);
+    const prompt = para('ask cue', q[2 + right][3]);
+    const d = scr(box, s.review ? '換個情境，還記得嗎？' : '這次怎麼說？',
+      `${prompt}<div class="opts pick usePick">${options.join('')}</div><p class="useReply" role="status"></p>`,
+      '<div class="useLinks"><button class="lk" data-why>再看說明</button><button class="lk" data-a="skip">先跳過</button></div>', 'useStep');
+    let clean = true;
+    $('[data-why]', d).onclick = () => { clean = false; seeRule(s); };
+    expect('ok');
+    for (;;) {
+      const a = await choose(d);
+      if (a === null) return null;
+      if (a === 'skip') return 'skip';
+      if (a === 'ok') break;
+      clean = false;
+      answer(d, false, '再想一下，可以重選');
+      $('[data-a=try]', d).classList.add('nope');
+      $('.useReply', d).textContent = explanation(q[3 - right][2]);
+    }
+    const drill = s.review && !s.extra && challenge(C().zby[s.no], true);
+    const e = scr(box, '', `${prompt}<div class="useNote"><div class="useRow good">${formHtml(q[right + 2])}<p>${esc(explanation(q[right + 2][2]))}</p></div></div>`,
+      next(drill ? (quiet() ? '換你排一句' : '換你講一句') : s.go || '繼續') + '<button class="lk" data-why>再看說明</button>', 'useStep');
+    $('[data-why]', e).onclick = () => seeRule(s);
+    answer(e, true, clean ? '選對了' : '這次選對了');
+    if (await choose(e) === null) return null;
+    hush();
+    if (drill) {
+      const result = await DO.recall(box, drill, { ...c, own: drill.own });
+      if (result === null) return null;
+      if (result !== 'ok') return 'miss';
+    }
+    return clean ? 'ok' : 'miss';
+  },
   // 新的詞：聽 → 跟著念。不出聲：聽 → 蓋起來，日文一個音一個音排、英文挑出那個字
   async block(box, s, c) {
     const cs = chips(L(), s, c.own, c.dict), kk = L() === 'en' ? kkOf(s.t) : '', im = ill(art(s, cs, c)), big = `${im}${bigHtml(L(), s)}${kk ? `<p class="kk">${esc(kk)}</p>` : ''}${para('mean', s.zh)}`;

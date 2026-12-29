@@ -817,3 +817,12 @@ textarea{-webkit-user-select:text;user-select:text;resize:none;outline:0}
 .diffJa{display:block;font-size:15px;line-height:1.55;color:#ffce9d;word-break:normal}.diffJa .lk{display:inline-flex;align-items:center;vertical-align:middle;gap:3px;min-height:40px;padding:0 6px;font-size:15px}
 .sc .asr:has(.diffJa),.heard:has(.diffJa){max-height:min(23vh,142px);overflow-y:auto;word-break:normal;text-wrap:pretty}
 .diffJa>span{display:inline-block}.diffJa button.lk{color:var(--lamp)}
+/* 句型說明與換情境練習 */
+.useStep .foot{text-align:center}.useNote{width:100%;text-align:left}.useNote h2{font-size:23px;line-height:1.42;margin:0 0 14px;text-wrap:pretty}
+.useRow{padding:13px 16px;margin:10px 0;background:#1b2433;border:1px solid #334156;border-radius:16px}.useRow.good{border-color:#9e8250;background:#332b20}
+.useRow b,.usePick b{display:block;font:650 21px/1.45 var(--fo);overflow-wrap:anywhere;color:var(--lamp)}.useRow small,.usePick small{display:block;font-size:15px;line-height:1.5;color:#bdc9db}
+.useRow p,.useReply{font-size:17px;line-height:1.6;text-wrap:pretty;margin-top:6px}.useReply{color:#ffd0a1}.usePick button{text-align:left}.usePick .nope b{color:#ffae94}
+.useHear{display:flex;gap:9px;align-items:center;text-align:left;color:var(--lamp);font-size:16px;line-height:1.5;padding:10px 0;min-height:44px}.useHear svg{width:20px;height:20px;flex:none}
+.useLinks{display:flex;justify-content:space-between;align-items:center}.useStep .lk{min-height:44px}.useStep .mid{padding-block:6px}.useStep .usePick{width:100%}
+@media(max-height:710px){.useRow{padding:10px 13px;margin:8px 0}.useNote h2{font-size:21px;margin-bottom:8px}.useRow p{font-size:16px;line-height:1.5}.useRow b{font-size:19px}}
+.useStep .foot{gap:4px}.useStep .useLinks{width:100%}

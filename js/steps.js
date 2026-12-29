@@ -4,6 +4,7 @@ import { st, my } from './store.js';
 import { chips } from './text.js';
 import { plain } from './match.js';
 import { best } from './sim.js';
+import { guided, ruleStep } from './usage.js';
 
 const lang = () => st().lang;
 const size = s => s.t.split(/\s+/).length;
@@ -40,7 +41,7 @@ export function zeroSteps(l) {
     }
     out.push(x);
   }
-  return half(out);
+  return guided(l, half(out));
 }
 // 上到一半停一下：找最中間、剛好講完一句的地方，把前面學的列出來看一看、聽一聽
 const LONG = { block: 2, join: 4, swap: 2, recall: 2, listen: 1, quiz: 2, grid: 8, kana: 4, tip: 1, talk: 8, versus: 2, pick: 2, spot: 3, change: 8 };
@@ -190,6 +191,10 @@ export const checkSteps = () => C().zero.filter(l => !my().lv[l.no]?.end).map(l 
 // 代號 → 一步。z:課:第幾句、s:場合:句型、t:場合:對方的哪一句、v:場合（把那件事從頭講一次）、r:故事:第幾句、f:短劇:第幾個講快的講法
 export function reviewStep(id) {
   const [type, no, key] = id.split(':'), d = C();
+  if (type === 'u') {
+    const step = d.zby[no] && ruleStep(d.zby[no], true);
+    return step && { ...step, rid: id };
+  }
   if (type === 'z') {
     const s = d.zby[no] && zeroSents(d.zby[no])[+key];
     return s && { ...s, k: 'recall', cue: s.cue || '', rid: id, own: taught(+no) };

@@ -4,6 +4,7 @@ import { st, my, level, save, plant, grade, due } from './store.js';
 import { view, go, back, redraw } from './nav.js';
 import { chips, zh } from './text.js';
 import { runSteps } from './lesson.js';
+import { lessonRule, idFor, resumeAt } from './usage.js';
 import { tone } from './rate.js';
 import { mark, sum } from './tiles.js';
 import { ill, illOf, sceneOf } from './ill.js';
@@ -34,7 +35,7 @@ function early(no) {
 // 怎麼講才禮貌：上完再看一次，這課最該記住的那件事（第一個說明）
 const keepIt = l => { const t = l.steps.find(s => s.k === 'tip'); return t ? `<div class="keep"><small>記住這件事</small><b>${esc(t.title)}</b><p>${esc(t.text)}</p>${l.term ? `<p class="tm">課本上叫：${esc(l.term)}</p>` : ''}</div>` : ''; };
 // 到期該複習的（課文改過、找不到的跳過）
-export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'z' ? d.zby[no] : t === 'r' || t === 'f' ? d.sby[no] : d.by[no]; }); }
+export function dueItems() { return due().filter(id => { const [t, no] = id.split(':'), d = C(); return t === 'u' ? d.zby[no] && lessonRule(+no) : t === 'z' ? d.zby[no] : t === 'r' || t === 'f' ? d.sby[no] : d.by[no]; }); }
 
 // ---------- 從零開始、怎麼講才禮貌：一課 ----------
 view('lesson', (root, { no }) => {
@@ -62,9 +63,9 @@ view('lesson', (root, { no }) => {
       st().seen.how = 1;
       save();
     }
-    const from = a === 'top' || lv.end ? 0 : lv.at || 0;
+    const from = a === 'top' || lv.end ? 0 : resumeAt(lv, steps);
     const c = { own, dict: C().dict, who: l.who, no, slow: true, first: no === 101 && !lv.end, from, rest: () => go('home'),
-      at: i => { if (!lv.end && i > warm.length) { lv.at = i - warm.length; save(); } },
+      at: i => { if (!lv.end && i > warm.length) { lv.at = i - warm.length; lv.guided = true; save(); } },
       done: (s, r) => { if (s.rid && !s.redo && s.k === 'recall' && (s.old || my().item[s.rid])) grade(s.rid, r === 'ok' ? 2 : 0); } };
     if (await runSteps(root, [...warm, ...steps], c) === null) return;
     res = c;
@@ -74,6 +75,8 @@ view('lesson', (root, { no }) => {
   function finish(skip) {
     lv.end ||= Date.now();
     delete lv.at;
+    delete lv.guided;
+    if (lessonRule(no)) plant(idFor(no));
     zeroSents(l).forEach((x, i) => {
       const id = `z:${no}:${i}`;
       plant(id);
