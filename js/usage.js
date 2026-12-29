@@ -3,6 +3,7 @@ import { usage, place, transfer } from './usage-data.js';
 import { st, my } from './store.js';
 import { C, esc, reg, ico, taught, sheet } from './ui.js';
 import { plain } from './match.js';
+import { lessonGap, gapStep } from './particles.js';
 
 export const lessonRule = no => usage[st().lang][no - 101];
 export const idFor = no => 'u:' + no;
@@ -34,17 +35,22 @@ export function challenge(l, review = false) {
 }
 
 export function guided(l, steps) {
-  const rule = ruleStep(l);
-  if (!rule) return steps;
+  const rule = ruleStep(l), gap = lessonGap(l.no);
+  if (!rule && !gap) return steps;
   const out = [], trial = challenge(l);
   let join = 0, added = false;
   for (const s of steps) {
     if (s.k === 'join') {
       join++;
       if (l.no === 115 && st().lang === 'ja' && join === 1) out.push(ruleStep(l, false, true));
-      if (join === rule.q[1]) out.push(rule);
+      if (rule && join === rule.q[1]) out.push(rule);
     }
-    if (trial && !added && s.k === 'talk') { out.push(trial); added = true; }
+    if (!added && s.k === 'talk') {
+      const task = gap && gapStep(gap);
+      if (task) out.push(task);
+      if (trial) out.push(trial);
+      added = true;
+    }
     out.push(s);
   }
   return out;
@@ -57,7 +63,7 @@ export function resumeAt(lv, steps) {
   let i = 0, count = 0;
   while (i < steps.length && count < n) {
     const s = steps[i++];
-    if (s.k !== 'usage' && !s.trial) count++;
+    if (s.k !== 'usage' && s.k !== 'gapJa' && !s.trial) count++;
   }
   return i;
 }

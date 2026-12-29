@@ -8,6 +8,7 @@ import { preload, play } from './voice.js';
 import { chips, chipsHtml, chipHtml, bigHtml, rubyHtml, roma, para, quo, czAt, line } from './text.js';
 import { phones } from './phones.js';
 import { formHtml, explanation, ruleHtml, seeRule, challenge } from './usage.js';
+import { fill } from './particles.js';
 import { points, whole, pronunciation, paint, wipe, advice, card, compare, wire, mini } from './rate.js';
 import { ill, illOf, load, sceneOf, eventOf } from './ill.js';
 import { pieces, sounds, TRAY, bankFoot, arrange, grade, praise } from './tiles.js';
@@ -274,6 +275,7 @@ const wrong = x => `<div class="ng"><small>${ico('x')}先不要這樣講</small>
 
 // ---- 每一種步驟 ----
 export const DO = {
+  gapJa: (box, s) => fill(box, s, scr),
   async frame(box, s, c) {
     const rows = s.items.map(x => `<div class="it hl">${line(L(), { ...x, no: c.no })}${btns(x)}</div>`).join('');
     const d = scr(box, '這個句型什麼時候用？',

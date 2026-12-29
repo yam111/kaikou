@@ -9,7 +9,7 @@ CHECK = """async () => {
  const check=(ok,no,reason)=>{if(!ok)throw Error(no+' '+reason)};
  let total=0;
  for(const l of kk.C().zero){
-   const {no}=l, s=zeroSteps(l), base=s.filter(x=>x.k!=='usage'&&!x.trial);
+   const {no}=l, s=zeroSteps(l), base=s.filter(x=>!['usage','gapJa'].includes(x.k)&&!x.trial);
    const i=s.findIndex(x=>x.k==='usage'&&!x.extra), r=s[i], j=s.findIndex(x=>x.trial), v=s[j];
    check(i>=0 && j>i && j<s.findIndex(x=>x.k==='talk') && s[i+1].t===r.example.t,no,'課程順序');
    check(v.a.length && v.zh && v.cue && v.t && !v.rid && !v.hint,no,'自己講');
@@ -19,7 +19,7 @@ CHECK = """async () => {
    check(base.filter(x=>x.rid).every((x,n)=>x.rid==='z:'+no+':'+n),no,'舊複習編號');
    for(let n=0;n<base.length;n++){
       const k=resumeAt({at:n},s);
-      check(s.slice(k).find(x=>x.k!=='usage'&&!x.trial)===base[n],no,'舊進度');
+      check(s.slice(k).find(x=>!['usage','gapJa'].includes(x.k)&&!x.trial)===base[n],no,'舊進度');
       check(resumeAt({at:n,guided:true},s)===n,no,'新進度');
    }
    total++;

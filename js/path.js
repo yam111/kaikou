@@ -6,6 +6,7 @@ import { chips, zh } from './text.js';
 import { runSteps } from './lesson.js';
 import { lessonRule, idFor, resumeAt, ruleStep, challenge } from './usage.js';
 import { route, warmup, warmLabel, recordStudy } from './plan.js';
+import { sets, gapStep } from './particles.js';
 import { tone } from './rate.js';
 import { mark, sum } from './tiles.js';
 import { ill, illOf, sceneOf } from './ill.js';
@@ -45,14 +46,35 @@ view('rules', root => {
     return `<button data-rule="${l.no}"${extra ? ' data-place' : ''}><i>${extra ? ico('star') : l.no - 100}</i><span><b>${esc(s.q[0])}</b><small>${extra ? '人在教室、在教室看書' : esc(l.title)}</small></span></button>`;
   };
   root.innerHTML = head('為什麼這樣說') + `<p class="secp">選一個問題，先看兩種用法，再換情境試試。原本的上課進度會留著。</p>
-    ${L() === 'ja' ? `<h2 class="sec">容易搞混的說法</h2><div class="path">${row(C().zby[115], true)}${row(C().zby[114])}${row(C().zby[115])}</div>` : ''}
+    ${L() === 'ja' ? `<h2 class="sec">助詞和動詞怎麼選</h2><div class="path">${row(C().zby[115], true)}
+      ${sets.map(([title, cases], i) => `<button data-set="${i}"><i>${i + 1}</i><span><b>${esc(title)}</b><small>${cases.length} 個情境，試著填進句子</small></span></button>`).join('')}</div>` : ''}
     <h2 class="sec">入門每一課</h2><div class="path">${C().zero.map(l => row(l)).join('')}</div>
     <button class="sub" data-grammar>看完整的文法課</button>`;
   root.onclick = e => {
     const b = e.target.closest('[data-rule]');
     if (b) go('rule', { no: +b.dataset.rule, extra: b.hasAttribute('data-place') });
+    else if (e.target.closest('[data-set]')) go('fill', { i: +e.target.closest('[data-set]').dataset.set });
     else if (e.target.closest('[data-grammar]')) go('manners', { k: '文法' });
   };
+});
+view('fill', (root, { i }) => {
+  const [title, cases] = sets[i], tasks = cases.map(gapStep).filter(Boolean);
+  (async () => {
+    const missed = [];
+    const c = { own: taught(), dict: C().dict, done: (s, r) => { if (r !== 'ok') missed.push(s); } };
+    let queue = tasks;
+    for (;;) {
+      missed.length = 0;
+      if (await runSteps(root, queue, c) === null) return;
+      const n = missed.length;
+      root.innerHTML = X + page(esc(title), `<div class="res"><div class="kou on"></div><h1>${n ? `還有 ${n} 句可以再練` : '這次都自己填對了'}</h1><p>每一句都能回到原來的課程再學。</p></div>`,
+        `<div class="stack">${n ? '<button class="cta" data-a="again">只練剛才卡住的</button>' : ''}<button class="${n ? 'sub' : 'cta'}" data-a="back">看其他用法</button></div>`);
+      const a = await choose(root);
+      if (a === 'back') return back();
+      if (!a) return;
+      queue = [...missed];
+    }
+  })();
 });
 view('rule', (root, { no, extra }) => {
   const l = C().zby[no], rule = ruleStep(l, false, extra), trial = !extra && challenge(l);
