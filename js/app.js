@@ -1,5 +1,5 @@
 // 開口：第一次打開、首頁、設定、分頁。
-import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, nextNo, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet, later, tales, exams, nextMan, kindOf } from './ui.js';
+import { $, $$, C, course, ico, pic, sheet, closeSheet, toast, esc, setBody, canHear, state, lit, nextZero, kanaOn, earBar, lamp, hear, hush, ERR, setQuiet, later, tales, exams, nextMan, kindOf } from './ui.js';
 import { warm, EAR, log } from './ear.js';
 import { romaOf } from './match.js';
 import { points } from './rate.js';
@@ -7,6 +7,8 @@ import { ill, sceneOf, groupOf } from './ill.js';
 import { st, my, save, flush, today, backup, restore, saidToday } from './store.js';
 import { view, go, back, cur, whenShown, redraw, TABS } from './nav.js';
 import { dueItems, fetching } from './path.js';
+import { route, warmup, todayText, doneToday } from './plan.js';
+import { lessonRule } from './usage.js';
 import './talk.js';
 import './stage.js';
 import './pocket.js';
@@ -76,20 +78,24 @@ const moreNos = () => C().more.flatMap(s => s.groups.flatMap(g => g.nos));
 // 一段場合照主題分組，一組一格。s：第幾段（0 初階）
 const tiles = (gs, s) => `<div class="grp">${gs.map((g, i) => { const n = g.nos.filter(x => state(x) === 'on').length; return `<button data-g="${i}" data-s="${s}">${ill(groupOf(g.name)) || pic(GPIC[g.name])}<b>${esc(g.name)}</b><small>${n ? `${n}／${g.nos.length}` : `${g.nos.length} 個場合`}</small></button>`; }).join('')}</div>`;
 view('home', (root, { to }) => {
-  const d = C(), z = nextZero(), zs = d.zero, ends = zs.filter(l => my().lv[l.no]?.end).length, no = z ? 0 : nextNo(), nx = d.by[no], rv = Math.min(dueItems().length, 12), can = Object.keys(my().item).filter(i => i[0] === 'z').length;
-  if (no && !nx) later().then(() => { if (root.isConnected) redraw(); }, () => {});      // 前面都上完了，接下來是進階的：還沒抓下來就先抓
-  const mid = z && my().lv[z.no]?.at > 1, dark = z || no ? null : d.levels.find(l => !lit(l.no));      // 場合全部走過了：還沒亮的招牌再挑戰一次
-  const hero = z ? `<section class="hero">${ill(sceneOf(st().lang, z.no), 'pl')}<small>${ends ? '接著上' : '從這裡開始'}　第 ${z.no - 100} 課</small><h2>${esc(z.title)}</h2><p>學會講「${esc(z.can)}」</p><button class="cta" data-z="${z.no}">${mid ? '接著上次上' : '開始上課'}</button></section>`
-    : nx ? `<section class="hero">${ill(sceneOf(st().lang, nx.no), 'pl')}<small>下一個場合</small><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p><button class="cta" data-no="${nx.no}">開始</button></section>` : no ? '<section class="hero"><small>前面的都上完了</small><h2>接下來是進階場合</h2><p>正在下載，連著網路等一下就好。</p></section>' : dark ? `<section class="hero">${ill(sceneOf(st().lang, dark.no), 'pl')}<small>${d.levels.length} 個場合都走過了，招牌亮了 ${d.levels.filter(l => lit(l.no)).length} 塊</small><h2>${esc(dark.title)}</h2><p>再來一次，這次不看字。講得完，招牌就亮。</p><button class="cta" data-no="${dark.no}">挑戰</button></section>` : `<section class="hero"><h2>招牌全亮了</h2><p>現在有的都學完了。快忘的句子會出現在「複習」，記得回來看看。</p></section>`;
+  const d = C(), zs = d.zero, ends = zs.filter(l => my().lv[l.no]?.end).length, next = route(), z = d.zby[next], no = z ? 0 : next, nx = d.by[no], due = dueItems(), rv = Math.min(due.length, 12), can = Object.keys(my().item).filter(i => i[0] === 'z').length;
+  if (no && !nx) later().then(() => { if (root.isConnected) redraw(); }, () => {});
+  const mid = !!(z ? my().lv[next]?.at : no && state(no) === 'half'), dark = next ? null : d.levels.find(l => !lit(l.no));
+  const prep = warmup(next, due), label = mid ? '接著上次上' : doneToday().length ? '再學一個單元' : '開始上課';
+  const plan = todayText(next, prep, mid), rule = lessonRule(next);
+  const hero = z ? `<section class="hero today">${ill(sceneOf(st().lang, z.no), 'pl')}<small>${kindOf(z.no) || (ends ? '從零開始' : '從這裡開始')}　第 ${z.no % 100} 課</small><h2>${esc(z.title)}</h2><p>${rule ? esc(rule[0]) : `學會講「${esc(z.can)}」`}</p>${plan}<button class="cta" data-z="${z.no}">${label}</button></section>`
+    : nx ? `<section class="hero today">${ill(sceneOf(st().lang, nx.no), 'pl')}<small>${mid ? '繼續練習' : '下一個場合'}</small><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p>${plan}<button class="cta" data-no="${nx.no}">${label}</button></section>` : no ? '<section class="hero"><small>前面的都上完了</small><h2>接下來是進階場合</h2><p>正在下載，連著網路等一下就好。</p></section>' : dark ? `<section class="hero">${ill(sceneOf(st().lang, dark.no), 'pl')}<small>${d.levels.length} 個場合都走過了，招牌亮了 ${d.levels.filter(l => lit(l.no)).length} 塊</small><h2>${esc(dark.title)}</h2><p>再來一次，這次不看字。講得完，招牌就亮。</p><button class="cta" data-no="${dark.no}">挑戰</button></section>` : `<section class="hero"><h2>招牌全亮了</h2><p>現在有的都學完了。快忘的句子會出現在「複習」，記得回來看看。</p></section>`;
   root.innerHTML = `<header class="hd"><h1 class="logo">開<i class="kou" role="img" aria-label="口"></i></h1>
       <div class="seg"><button data-lang="ja" aria-pressed="${st().lang === 'ja'}">日文</button><button data-lang="en" aria-pressed="${st().lang === 'en'}">英文</button></div>
       <button class="ic" data-set-open aria-label="設定">${ico('gear')}</button></header>
     <div class="earbar"${earBar() ? '' : ' hidden'}>${earBar()}</div>
     ${hero}
+    <button class="row1" data-rules>${pic('lightbulb')}<span><b>為什麼這樣說</b><small>${st().lang === 'ja' ? '助詞和過去式，換情境練習' : '問句、單複數和過去式'}</small></span>${ico('next')}</button>
     ${ends ? `<button class="row1" data-tab="talk">${ill('chat', 'tiny')}<span><b>練口說</b><small>${saidToday() ? `今天開口 ${saidToday()} 次，再練一輪` : '對方問你馬上回，再演兩段情境'}</small></span>${ico('next')}</button>` : ''}
-    ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>先複習 ${rv} 句</b><small>之前上過的，快忘了</small></span>${ico('next')}</button>` : ''}
+    ${rv ? `<button class="row1" data-tab="review">${pic('calendar-dots')}<span><b>複習 ${rv} 題</b><small>學過的用法和句子，現在再試一次</small></span>${ico('next')}</button>` : ''}
     ${ends ? manRows() + bookRows() + showRows() + examRow() : ''}
     ${road(ends)}
+    <p class="secp studyRoad">入門先練用法和對話。接著穿插文法、禮貌說法和初階場合，再到進階場合。每一課都可以自己選。</p>
     <h2 class="sec" id="zero">從零開始<i>${can ? `會講 ${can} 句` : `${zs.length} 課`}</i>${zs.length - ends > 2 ? '<button class="lk" data-check>先考一考</button>' : ''}</h2>
     <div class="path">${zs.map(l => { const ok = my().lv[l.no]?.end; return `<button data-z="${l.no}" class="${ok ? 'ok' : l === z ? 'now' : ''}"><i>${ok ? ico('ok') : l.no - 100}</i><span><b>${esc(l.title)}</b><small>${esc(l.can)}</small></span></button>`; }).join('')}</div>
     ${ends ? '' : manRows() + bookRows() + showRows() + examRow()}
@@ -105,7 +111,8 @@ view('home', (root, { to }) => {
   root.onclick = async e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.z) go('lesson', { no: +b.dataset.z });
+    if (b.hasAttribute('data-rules')) go('rules');
+    else if (b.dataset.z) go('lesson', { no: +b.dataset.z });
     else if (b.dataset.to) $('#' + b.dataset.to, root).scrollIntoView({ behavior: 'smooth' });
     else if (b.hasAttribute('data-check')) go('check');
     else if (b.dataset.no) go('level', { no: +b.dataset.no });
