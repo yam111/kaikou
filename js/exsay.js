@@ -52,13 +52,18 @@ async function line(box, x, { first = false, go, tag }) {
       return { g: G[r], n: null };
     }
     const d = scr(box, tag, first ? horn(x) : big(x), micFoot(first ? '按一下，跟著念' : '按一下，念出來', { help: [first ? ['peek', '看字'] : ['ex', '先聽一次']], rest: first })), mid = $('.mid', d);
-    let ready = first ? twice(d, x) : null, r;
+    let ready = first ? twice(d, x) : null, r, retry, hidden = first;
     for (;;) {
-      r = await say(d, x, cs, ready, false);
+      r = await say(d, x, cs, ready, false, retry);
       ready = null;
       if (r === null) return null;
       if (r.a === 'ex') { speak(x, { v: 0, box: mid }); continue; }
-      if (r.a === 'peek') { mid.innerHTML = big(x); $('[data-a=peek]', d).style.visibility = 'hidden'; speak(x, { v: 0, box: mid }); continue; }
+      if (r.a === 'peek') { hidden = false; mid.innerHTML = big(x); $('[data-a=peek]', d).style.visibility = 'hidden'; speak(x, { v: 0, box: mid }); continue; }
+      if (hidden && !r.a && !r.lv) {
+        retry = r;
+        $('.heard', d).textContent = '沒聽清楚，想好再念。按「看字」看原句';
+        continue;
+      }
       break;
     }
     if (r.a === 'skip') return 'skip';
@@ -347,6 +352,7 @@ export async function sayMock(root, P, R, X0) {
       root.innerHTML = X0(`<div class="bar"><i style="width:${100 * i / steps.length}%"></i></div>`, true) + '<div class="box"></div>';
       const auto = k === 'repeat' || pk === 'reply', free = auto && k !== 'repeat' || k === 'photo', box = $('.box', root), name = `第 ${s.p.n} 題　${esc(K(k).name)}`, d = scr(box, name, auto ? horn(s.s).replace(/data-play="[^"]*"/, 'disabled') : k === 'aloud2' ? `<div class="exb">${text(x, { cur: s.i })}</div>` : k === 'photo' ? `${picOf(x)}<p class="how ctr2">${s.i + 1}. ${zhHtml(s.s.zh)}</p>` : big(s.s), micFoot(auto || free ? '按一下，開始講' : '按一下，念出來', { rest: auto, skip: '這題跳過' }));
       showMode();
+      d.dataset.timed = '1';
       if (free) expect(k === 'reply' ? x.ans[0].t : flat(k === 'photo' ? s.s.a : x.ans[0]));
       const ready = auto ? twice(d, s.s, () => { const b = $('.lamp', d); if (b?.dataset.s === 'idle') b.click(); }) : null;      // 放完自己開始錄，跟真的考試一樣
       const cs = free ? null : CS(s.s), r = cs ? await say(d, GL(s.s), cs, ready, false) : await ear(d, [], ready, false, k === 'reply' ? { sil: 2500, wait: 15000, max: 15000 } : LONG);

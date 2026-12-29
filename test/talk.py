@@ -49,7 +49,7 @@ a.tap('.foot .cta')
 g, n = walk(a, 'talk_%s_m' % lang, shots=pic)
 names += g
 ok('兩段情境走得完', '都講完了' in txt(a, '.res h1'), txt(a, '.res'))
-ok('有寫開口幾次、平均準確度', '開口' in txt(a, '.res p') and '平均準確度' in txt(a, '.res p'), txt(a, '.res p'))
+ok('有寫開口幾次、平均發音參考', '開口' in txt(a, '.res p') and '平均發音參考' in txt(a, '.res p'), txt(a, '.res p'))
 ok('兩段都記下來了', a.p.evaluate("JSON.stringify(kk.my().did)") == '{"101:0":1,"101:1":1}', a.p.evaluate("JSON.stringify(kk.my().did)"))
 a.tap('.foot .cta')
 ok('接著上第 2 課', a.p.evaluate("document.body.dataset.v") == 'lesson' and '第 2 課' in txt(a, '.tag'), txt(a, '.pg'))

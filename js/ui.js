@@ -32,6 +32,13 @@ const I = {
   hush: '<path d="M4 9.500v5h3.600L12.500 19V5L7.600 9.500z"/><path d="m16.500 9.500 5 5M21.500 9.500l-5 5"/>',
   zh: '<path d="M12 3.500v17M5.500 7.500h13v7h-13z"/>',
 };
+// 試過幾次仍然看得到這一答的結果，不只靠顏色提示。
+export function answer(root, ok, text) {
+  const tag = $('.tag', root);
+  tag.className = 'tag marked ' + (ok ? 'g' : 'missed');
+  tag.setAttribute('role', 'status');
+  tag.innerHTML = ico(ok ? 'ok' : 'x') + esc(text || tag.textContent);
+}
 export const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 export const pic = k => PIC[k] ? `<svg class="pi" viewBox="0 0 256 256" aria-hidden="true">${PIC[k]}</svg>` : '';
 
@@ -385,7 +392,8 @@ export async function hear(root, ready, xs = [], now = false, o = {}) {
   const b = $('.lamp', root), h = $('.heard', root), t = $('.lamphint', root);
   const hint = x => { if (t) t.textContent = x || (b.classList.contains('rest') ? '先聽完' : t.dataset.t); };
   if (!b) return { gone: true };
-  const manual = st().set.manual && root.id !== 'sheet';
+  const practice = xs.length > 0 && !root.hasAttribute('data-timed') && root.id !== 'sheet';
+  const manual = practice && st().set.manual;
   if (h) {
     h.setAttribute('role', 'status');
     if (o.retry?.clip && h.textContent) {
@@ -415,7 +423,7 @@ export async function hear(root, ready, xs = [], now = false, o = {}) {
   let me = null;
   L = null;
   me = L = listen({
-    wait: 15000, sil: 2200, ...o, ...(manual ? { manual, max: 45000 } : {}),
+    ...(practice ? { wait: 15000, sil: 2200 } : {}), ...o, ...(manual ? { manual, max: 45000 } : {}),
     lang: st().lang, wants: xs.map(x => x.t), phs: o.many ? [] : xs.map(x => phones(st().lang, x, chips(st().lang, x, {}, C().common))?.ph || null),
     onLive: (on, think) => {
       if (!b.isConnected || L !== me) return;
@@ -424,7 +432,7 @@ export async function hear(root, ready, xs = [], now = false, o = {}) {
       if (on && h) h.textContent = '';
       hint(on ? manual ? '講完再按一下送出' : '在聽，講完也能按一下' : think ? '聽聽看…' : '');
     },
-    onText: x => { if (h && !manual && x) h.innerHTML = heardText(x); },
+    onText: x => { if (h && !manual && x) h.innerHTML = practice ? heardText(x) : esc(x); },
     onVol: v => b.style.setProperty('--v', v.toFixed(2)),
     onWait: e => {                                                       // 還在下載：告訴他到哪裡了，不想等可以先不用麥克風
       if (!b.isConnected) return;

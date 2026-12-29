@@ -1,5 +1,5 @@
 // 進階場合的聽力和應答。單獨記錄每種情況，不替原課打勾或改動複習日期。
-import { $, C, choose, esc, head, hearBtns, hush, ico, item, lineOf, modeBtn, pic, reg, shuffle, taught, url } from './ui.js';
+import { $, C, answer as mark, choose, esc, head, hearBtns, hush, ico, item, lineOf, modeBtn, pic, reg, shuffle, taught, url } from './ui.js';
 import { my, save, st } from './store.js';
 import { view, go, back } from './nav.js';
 import { chips, para } from './text.js';
@@ -74,15 +74,26 @@ view('reply', (root, q) => {
       show.textContent = original.hidden ? '看原文' : '藏起原文';
       show.setAttribute('aria-expanded', !original.hidden);
     };
-    const a = await choose(d);
-    if (a === null) return;
-    hush();
+    let a, prev = null;
+    for (;;) {
+      a = await choose(d);
+      if (a === null) return;
+      hush();
+      if (a === 'show') { a = prev; break; }
+      if (opts[a] === turn) break;
+      prev = a;
+      const b = $(`.opts [data-a="${a}"]`, d);
+      b.classList.add('nope');
+      b.disabled = true;
+      mark(d, false, '這次選錯了，再聽或重選');
+      if (!$('[data-a=show]', d)) $('.foot', d).insertAdjacentHTML('beforeend', '<button class="lk" data-a="show">看答案和原因</button>');
+    }
     const right = opts[a] === turn;
     const f = scr(box, right ? '選對了' : '先聽懂對方的意思',
       `${lineOf(x, { zh: false, tap: true })}${para('mean sm', x.zh)}${hearBtns(x)}
        ${right ? '' : para('note', '你選了「' + opts[a][2] + '」。')}${para('ask', turn[2])}${para('scene', turn[3])}`,
       '<div class="stack"><button class="cta" data-a="say">練習回一句</button><button class="lk" data-a="again">這題再聽一次</button></div>');
-    $('.tag', f).classList.toggle('g', right);
+    mark(f, right, right ? '選對了' : '這次選錯了');
     const action = await choose(f);
     if (action === null) return;
     hush();

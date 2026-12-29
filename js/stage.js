@@ -156,17 +156,32 @@ view('sim', (root, { no }) => {
     async quiz(q, opts, info) {
       npcLast = false;
       window.__info = info.o;
+      setFoot(`<div class="turn"><small>聽懂了嗎？</small>${para('', q)}</div><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div><button class="lk" data-a="re">再聽對方說</button>`);
+      let first;
       for (;;) {
-        setFoot(`<div class="turn"><small>聽懂了嗎？</small>${para('', q)}</div><div class="opts">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div><button class="lk" data-a="re">再聽對方說</button>`);
         const a = await choose(d);
         if (a === null) return null;
         if (a === 're') { await speak(info, { v: 0, box: last?.[1] }); if (!alive()) return null; continue; }
+        first ??= opts[a];
+        const label = $('.turn small', foot);
+        label.setAttribute('role', 'status');
+        if (a !== 'show' && opts[a] !== info.o) {
+          const b = $(`.opts [data-a="${a}"]`, foot);
+          b.classList.add('nope');
+          b.disabled = true;
+          $('.turn', foot).classList.add('bad');
+          label.innerHTML = ico('x') + ' 選錯了，可以再聽一次';
+          if (!$('[data-a=show]', foot)) $('[data-a=re]', foot).insertAdjacentHTML('afterend', '<button class="lk" data-a="show">看答案</button>');
+          continue;
+        }
         last?.[1].classList.remove('cov');
-        $$('.opts button', foot).forEach((b, i) => { if (opts[i] === info.o) b.classList.add('yes'); else if (+a === i) b.classList.add('nope'); });
-        $('.lk', foot).remove();
+        $('.turn', foot).classList.remove('bad');
+        label.innerHTML = a === 'show' ? '對照答案' : ico('ok') + ' 答對了';
+        $$('.opts button', foot).forEach((b, i) => { b.disabled = true; if (opts[i] === info.o) b.classList.add('yes'); });
+        $$('.lk', foot).forEach(b => b.remove());
         foot.insertAdjacentHTML('beforeend', '<div class="stack"><button class="cta" data-a="go">繼續</button></div>');
         if (await choose(foot) === null) return null;
-        return opts[a];
+        return first;
       }
     },
   };

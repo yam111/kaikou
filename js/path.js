@@ -14,8 +14,8 @@ const page = (tag, mid, foot) => `<div class="scr in"><div class="tag">${tag}</d
 const top = right => `<div class="hd"><button class="ic" data-back aria-label="離開">${ico('x')}</button><span class="sp"></span>${right}</div>`;
 const X = top('<span class="ic"></span>'), X0 = () => top(modeBtn());      // X0：還沒開始上的封面，先選要不要出聲
 // 每一句念得多準（不出聲的：排得怎樣）、整課的總結。c：runSteps 記的 pts、tl
-export const pt = (c, x) => { const n = c.pts?.get(x.t); return n === undefined ? mark(c.tl?.get(x.t)) : `<small class="pt ${tone(n)}">準確度 ${n}%</small>`; };
-export const total = (c, S) => c.pts?.size ? `平均準確度 ${Math.round([...c.pts.values()].reduce((a, b) => a + b, 0) / c.pts.size)}%` : c.tl ? sum(c.tl, S) : '', mean = (c, S) => total(c, S) && `，${total(c, S)}`;
+export const pt = (c, x) => { const n = c.pts?.get(x.t); return n === undefined ? mark(c.tl?.get(x.t)) : `<small class="pt ${tone(n)}">發音參考 ${n}%</small>`; };
+export const total = (c, S) => c.pts?.size ? `平均發音參考 ${Math.round([...c.pts.values()].reduce((a, b) => a + b, 0) / c.pts.size)}%` : c.tl ? sum(c.tl, S) : '', mean = (c, S) => total(c, S) && `，${total(c, S)}`;
 // 進階的場合、故事還沒抓下來：先抓，抓好重畫這一頁。抓不到就說要連網路，可以再試
 export function fetching(root, get = later, title = '正在下載進階場合') {
   const say = (t, p, b = '') => { root.innerHTML = head('') + `<div class="none"><b>${t}</b><p>${p}</p>${b}</div>`; };

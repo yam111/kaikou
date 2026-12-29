@@ -121,6 +121,7 @@ function judge(q, T) {
 export async function arrange(d, q, o = {}) {
   const tray = $('.tray', d), bank = $('.bank', d), ok = $('[data-a=check]', d), key = t => t.k.join(' ');
   const turn = $('.turn', d), line = turn ? $('small', turn) : $('.heard', d), was0 = line.innerHTML, say = t => { line.innerHTML = t || was0; turn?.classList.toggle('bad', !!t); };      // 哪裡不對：對話裡寫在「換你」那一格，省一行
+  line.setAttribute('role', 'status');
   let all = shuffle([...q.want, ...q.more]);
   for (let n = 0; n < 9 && q.want.length > 1 && all.filter(t => !t.more).every((t, i) => t === q.want[i]); n++) all = shuffle(all);      // 洗完剛好照順序就再洗
   let put = [], at = 0, tries = 0, help = 0, bad = [];                     // at：下一塊放在哪裡（拿掉中間一塊，下一塊就補在那裡）
@@ -198,7 +199,7 @@ export async function arrange(d, q, o = {}) {
 export const grade = r => r.tries === 1 && !r.help ? 2 : r.tries + r.help < 3 ? 1 : 0;
 export const praise = r => r.help ? `排對了，用了 ${r.help} 次提示` : r.tries === 1 ? '一次就排對' : `第 ${r.tries} 次排對`;
 // 上完的結果頁：每一句後面的小字、上面那一行的總結。tl：lesson.js 記的，句子 → 0、1、2；S：只算列出來的這幾句
-export const mark = g => g === undefined ? '' : `<small class="pt ${g === 2 ? 'g' : g ? '' : 'no'}">${g === 2 ? '一次就排對' : g ? '第二次才排對' : '還不熟'}</small>`;
+export const mark = g => g === undefined ? '' : `<small class="pt ${g === 2 ? 'g' : g ? '' : 'unclear'}">${g === 2 ? '一次就排對' : g ? '第二次才排對' : '還不熟'}</small>`;
 export function sum(tl, S) {
   const g = S ? S.map(x => tl.get(x.t)).filter(v => v !== undefined) : [...tl.values()], n = g.filter(v => v === 2).length;
   return !g.length ? '' : n === g.length ? '每一句都一次就排對' : n ? `${n} 句一次就排對` : '';

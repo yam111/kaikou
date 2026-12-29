@@ -159,7 +159,7 @@ function settings() {
     ${canHear() ? `<button class="set" data-mic><span>麥克風檢查<small>講了沒反應的時候，來這裡看看是哪裡的問題</small></span>${ico('next')}</button>` : ''}
     <div class="two" style="margin-top:18px"><button class="sub" data-bk>備份進度</button><button class="sub" data-rs>還原進度</button></div>
     <input type="file" accept=".json,application/json" hidden>
-    <p class="src">你講的話在這支手機裡直接辨識，不會傳出去，錄音也不會存下來。進度只存在這支手機。<br>準確度是把你念的每一個音，拿去跟母語者的發音比出來的，語調高低還沒有算進去。<br>例句選自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR），<a href="credits.html" target="_blank">作者名單</a>。語音辨識用 ReazonSpeech、GigaSpeech 訓練的開放模型。招牌字型是 Google Fonts 的開放授權字型，圖示是 Phosphor Icons。</p>
+    <p class="src">你講的話在這支手機裡直接辨識，不會傳出去，錄音也不會存下來。進度只存在這支手機。<br>口說結果先看句子。點「看發音參考」可以看各個音的比對說明，語調高低沒有算進去。<br>例句選自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR），<a href="credits.html" target="_blank">作者名單</a>。語音辨識用 ReazonSpeech、GigaSpeech 訓練的開放模型。招牌字型是 Google Fonts 的開放授權字型，圖示是 Phosphor Icons。</p>
     <div class="stack" style="margin-top:14px"><button class="lk" style="text-align:center" data-close>關閉</button></div>`, () => { setBody(); redraw(); });
   const sh = $('#sheet'), f = $('input[type=file]', sh);
   sh.onclick = async e => {
@@ -195,7 +195,7 @@ function micCheck() {
         li(1, '麥克風打得開'),
         g.peak > .004 ? li(1, `有收到聲音${g.peak < .02 ? '，有點小聲，靠近一點會更準' : ''}`) : li(0, '收到的聲音幾乎是空的。看看有沒有戴著藍牙耳機、或手指擋住下面的麥克風'),
         txt ? li(1, `聽到的是「<b lang="${st().lang}">${esc(txt)}</b>」${ja && romaOf(txt, C().kana) ? `（${esc(romaOf(txt, C().kana))}）` : ''}`) : li(0, r.some ? '有聲音，可是聽不出來在講什麼' : '沒有聽到人講話'),
-        r.fit?.[0] <= 3 ? li(1, `跟要念的這句一樣，可以上課了${r.pro ? `。準確度 ${points(r.pro)}%` : ''}`) : txt ? li(0, '跟要念的這句不太一樣，再念一次看看') : ''].join('');
+        r.fit?.[0] <= 3 ? li(1, `跟要念的這句一樣，可以上課了${r.pro ? `。發音參考 ${points(r.pro)}%` : ''}`) : txt ? li(0, '跟要念的這句不太一樣，再念一次看看') : ''].join('');
     }
   })();
 }

@@ -43,8 +43,8 @@ view('talk', root => {
 function done(root, c, title, foot, from) {
   const S = [...c.pts].map(([t, n]) => ({ t, n })).sort((a, b) => a.n - b.n), all = c.said.filter((x, i, l) => l.findIndex(y => y.t === x.t) === i), of = x => c.pts.get(x.t);
   const how = x => of(x) ?? (c.tl.has(x.t) ? 200 + c.tl.get(x.t) : 101), list = all.sort((a, b) => how(a) - how(b)).slice(0, 8), avg = S.length ? Math.round(S.reduce((s, x) => s + x.n, 0) / S.length) : 0, n = saidToday() - from;
-  root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${title}</h1><p>${n > 0 ? `這次開口 ${n} 次，今天一共 ${saidToday()} 次${avg ? `<br>平均準確度 ${avg}%` : ''}` : c.tl.size ? `排了 ${c.tl.size} 句${NAME()}${sum(c.tl) && `，${sum(c.tl)}`}` : `練了 ${all.length} 句${NAME()}`}</p></div>
-    <div class="mine">${(S.length || c.tl.size) && list.length > 2 ? '<p class="note">最需要再練的放最上面</p>' : ''}${list.map(x => { const cs = chips(L(), x, x.own, C().dict), p = of(x); return item(x, cs, ill(illOf(L(), cs, { t: x.t, no: x.no, noun: true }), 'tiny'), p === undefined ? mark(c.tl.get(x.t)) : `<small class="pt ${tone(p)}">準確度 ${p}%</small>`); }).join('')}</div>
+  root.innerHTML = X + `<div class="scr in"><div class="res"><div class="kou on"></div><h1>${title}</h1><p>${n > 0 ? `這次開口 ${n} 次，今天一共 ${saidToday()} 次${avg ? `<br>平均發音參考 ${avg}%` : ''}` : c.tl.size ? `排了 ${c.tl.size} 句${NAME()}${sum(c.tl) && `，${sum(c.tl)}`}` : `練了 ${all.length} 句${NAME()}`}</p></div>
+    <div class="mine">${(S.length || c.tl.size) && list.length > 2 ? '<p class="note">最需要再練的放最上面</p>' : ''}${list.map(x => { const cs = chips(L(), x, x.own, C().dict), p = of(x); return item(x, cs, ill(illOf(L(), cs, { t: x.t, no: x.no, noun: true }), 'tiny'), p === undefined ? mark(c.tl.get(x.t)) : `<small class="pt ${tone(p)}">發音參考 ${p}%</small>`); }).join('')}</div>
     <div class="foot stick"><div class="stack">${foot}</div></div></div>`;
 }
 // 跑一串情境。回傳 c；中途離開是 null

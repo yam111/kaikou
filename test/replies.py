@@ -64,10 +64,13 @@ try:
     tap('[data-text]')
     assert not p.locator('[data-transcript]').is_visible()
     tap('.opts [data-a="%d"]' % ((ix + 1) % 3))
+    assert '選錯了' in p.locator('.tag').inner_text() and not p.locator('[data-a="say"]').count()
+    tap('[data-a="show"]')
     assert '你選了' in p.locator('.mid').inner_text()
     tap('[data-a="again"]')
     assert current()[0] == key
     tap('.opts [data-a="%d"]' % ((current()[1] + 1) % 3))
+    tap('[data-a="show"]')
     tap('[data-a="say"]')
     check_screen()
     for i in p.evaluate('window.__put'):

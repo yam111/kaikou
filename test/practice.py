@@ -125,10 +125,111 @@ def dialog(a):
     print('✓ 自動開麥失敗會等人按、單句回想不偷提示、手動收音有明確送出說明')
 
 
+def feedback(a):
+    p, tap = a.p, a.tap
+    start, wait, snap = exercise(a)
+    p.set_viewport_size({'width': 402, 'height': 778})
+    p.evaluate("window.__pts=.80;window.__text=null")
+    start('recall')
+    tap('.lamp')
+    wait('.sc.pass')
+    assert '講對了' in p.inner_text('.sc') and '辨識成' in p.inner_text('.sc')
+    assert '%' not in p.inner_text('.sc') and p.locator('.sc [data-score]').count()
+    assert p.evaluate("getComputedStyle(document.querySelector('.sc .ring')).animationName") == 'answerIn'
+    assert p.evaluate("""()=>{const u=document.querySelector('.rated .fo u.unclear');
+        return u && getComputedStyle(u).fontSize===getComputedStyle(u.parentNode).fontSize}""")
+    snap('句子對了')
+    tap('[data-score]')
+    assert '發音參考 80%' in p.inner_text('#sheet') and '取平均' in p.inner_text('#sheet')
+    snap('發音參考')
+    tap('#sheet [data-close]')
+    assert p.locator('.sc.pass').count() and p.evaluate("__out==='練習中'")
+    print('✓ 句子對了、發音參考 80% 分開，關掉說明還在同一句')
+    p.evaluate("window.__pts=.16;window.__text='banana telephone'")
+    tap('[data-a=again]', 600)
+    wait('.sc.retry')
+    assert '沒聽清楚' in p.inner_text('.sc') and 'banana telephone' in p.inner_text('.sc')
+    assert not p.locator('.sc [data-score]').count()
+    snap('跟讀誤判')
+    p.evaluate("window.__pts=.95;window.__text=null")
+    tap('[data-a=again]', 600)
+    wait('.sc.pass')
+    for w, h in [(390, 664), (402, 714), (402, 778)]:
+        p.set_viewport_size({'width': w, 'height': h})
+        p.wait_for_timeout(180)
+        assert p.evaluate("""() => [...document.querySelectorAll('.sc, .cmp button, .two button, [data-score]')].every(b=>{
+          const r=b.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight+1 && r.left>=0 && r.right<=innerWidth+1;
+        })"""), (w,h)
+    print('✓ 誤聽不給錯誤分數，可重錄，三種手機大小的結果和按鈕都能看見')
+    p.set_viewport_size({'width': 390, 'height': 664})
+    start('quiz')
+    p.wait_for_timeout(450)
+    opts = p.locator('.opts button').all_inner_texts()
+    good = opts.index(p.evaluate('window.__ok'))
+    tap('.opts [data-a="%d"]' % ((good + 1) % len(opts)))
+    assert '選錯' in p.inner_text('.tag.missed') and p.locator('.nope').count()
+    assert not p.locator('.yes').count()
+    snap('選錯')
+    p.emulate_media(reduced_motion='reduce')
+    tap('.opts [data-a="%d"]' % good)
+    assert '對了' in p.inner_text('.tag.g') and p.locator('.tag.marked svg').count()
+    assert p.evaluate("getComputedStyle(document.querySelector('.tag.g svg')).animationName") == 'none'
+    snap('重選正確')
+    print('✓ 選錯有叉和文字，重選正確有勾，開啟減少動態效果時不晃動')
+
+
+def scene(a):
+    p, tap = a.p, a.tap
+    _, wait, snap = exercise(a)
+    p.set_viewport_size({'width': 402, 'height': 714})
+    p.evaluate("kk.st().set.sub=false;kk.go('sim',{no:14})")
+    wait('[data-a=start]')
+    tap('[data-a=start]')
+    wait('.lamp')
+    assert p.locator('.npc .cover').first.is_visible()
+    tap('.npc [data-line=slow]')
+    assert not p.locator('.npc .txt').first.is_visible()
+    tap('.npc .cover')
+    assert p.locator('.npc .txt').first.is_visible()
+    for s in ['um','banana telephone','banana telephone','banana telephone','banana telephone']:
+        p.evaluate("s=>{window.__text=s;window.__pts=.12}", s)
+        tap('.lamp', 500)
+        assert p.locator('.lamp[data-s=idle]').count() and not p.locator('.hintbox,.bub.me').count()
+    print('✓ 藏字時慢聽不會掀開字幕，連續判錯仍留在同一輪')
+    right, wrong = p.evaluate("""async()=>{
+        const a=kk.C().by[14].sim.turns.find(x=>x.id===__turn.id).ans, m=await import('./js/match.js');
+        return [true,false].map(r=>m.plain('en',a.find(b=>(b.k===__turn.want)===r).t));
+    }""")
+    p.evaluate("s=>{window.__text=s;window.__pts=.96}", wrong)
+    tap('.lamp')
+    wait('.sc.retry')
+    assert '意思不一樣' in p.inner_text('.sc') and '%' not in p.inner_text('.sc')
+    snap('情境答錯')
+    p.evaluate("s=>{window.__text=s;window.__pts=.8}", right)
+    tap('[data-a=again]')
+    wait('.sc.pass')
+    assert p.locator('.bub.me').count() == 1
+    assert p.evaluate("document.querySelector('.me')._line.k===__turn.want")
+    snap('情境講對')
+    tap('[data-a=next]')
+    p.wait_for_selector('.foot .cta,.opts button')
+    if p.locator('.foot .cta').count():
+        p.wait_for_timeout(400)
+        tap('.foot .cta')
+    wait('.opts button')
+    opts = p.locator('.opts button').all_inner_texts()
+    good = opts.index(p.evaluate('__info'))
+    tap('.opts [data-a="%d"]' % ((good+1) % len(opts)))
+    assert not p.locator('.opts .yes').count() and p.locator('[data-a=show]').count()
+    tap('.opts [data-a="%d"]' % good)
+    assert '答對了' in p.inner_text('.turn small') and p.locator('[data-a=go]').count()
+    print('✓ 說成另一個意思不會看高分就算對，重講後同一句更新，選錯可自行重選')
+
+
 if __name__ == '__main__':
     a = App('en', ear=EAR + FAST + RATE, state={'v': 1, 'lang': 'en', 'seen': {'hi': 1, 'how': 1, 'mic': 1, 'sc': 9}})
     try:
-        dialog(a)
+        {'dialog': dialog, 'feedback': feedback, 'scene': scene}[sys.argv[1] if len(sys.argv)>1 else 'dialog'](a)
         assert not a.err, a.err
     except BaseException:
         print(a.err[:2], a.p.locator('.pg').first.inner_text(timeout=2000)[-400:])
