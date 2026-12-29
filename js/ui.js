@@ -4,6 +4,7 @@ import { play, stop } from './voice.js';
 import { listen, canHear, warm, EAR, onEar } from './ear.js';
 import { esc, line, gloss, fitAt, words, chips, chipsHtml, bare, kkAt, beat } from './text.js';
 import { setLexicon, setWords, musing } from './match.js';
+import { jaDiff } from './ja-diff.js';
 import { phones } from './phones.js';
 import { PIC } from './pics.js';
 import { move } from './ill.js';
@@ -369,11 +370,24 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-mode]')) 
 const NOMIC = '<button class="lk in" data-a="nomic">先不用麥克風，繼續上課</button>';
 export const micErr = r => ERR[r.err] ? `${esc(ERR[r.err])}<br>${NOMIC}` : r.timeout ? '錄到 45 秒了，這次沒送出。想好再按麥克風' : r.some ? '這次沒聽清楚，想好再按麥克風' : '沒聽到聲音，想好再按麥克風';
 // 只引用辨識器的第一個逐字稿，不把照題目猜出的答案寫成他講的話。
-export function heardText(raw) {
+export function heardText(raw, x, full = false, offer = false) {
   if (!raw) return '';
-  return st().lang === 'ja' ? `手機聽成 <b lang="ja">${esc(raw)}</b>` : `辨識成 <b>${esc(raw)}</b>`;
+  if (st().lang !== 'ja') return `辨識成 <b>${esc(raw)}</b>`;
+  const v = jaDiff(x?.t, raw);
+  if (!v) return `手機聽成 <b lang="ja">${esc(raw)}</b>`;
+  const { start, end, want, where, what } = v;
+  const part = start === end ? '<i class="gap" aria-label="這裡沒聽到"></i>' : `<mark>${esc(raw.slice(start, end))}</mark>`;
+  let info = where + what;
+  if (full && want) {
+    const key = v.single && x.t.replace(/[<>]/g, '').split(/\s+/).map(w => w.replace(/[、。，．,.!?！？…・「」『』（）()]/g, '')).filter(Boolean)[v.index];
+    const a = key && C().snd[key], zh = a && C().dict[key];
+    const why = want === 'ー' && start === end ? '示範的長音多一拍' : /^[っッ]$/.test(want) && start === end ? '示範在這裡停一拍' : `示範是「${esc(want)}」`;
+    info = `${where}的${why}${zh && want === v.word ? `<span>（${esc(zh)}）</span>` : ''}`;
+    if (a) info += `<button class="lk" data-play="${reg({ a })}">${ico('play')}聽這個詞</button>`;
+  } else if (offer && !full) info += '<button class="lk" data-a="show">對照答案</button>';
+  return `手機聽成 <b lang="ja" class="asrJa">${esc(raw.slice(0, start))}${part}${esc(raw.slice(end))}</b><span class="diffJa">${info}</span>`;
 }
-export const retryText = raw => musing(st().lang, raw || '') ? '慢慢想，想好了再按麥克風' : heardText(raw) || '沒聽清楚，想好再試';
+export const retryText = (raw, x, full, offer) => musing(st().lang, raw || '') ? '慢慢想，想好了再按麥克風' : heardText(raw, x, full, offer) || '沒聽清楚，想好再試';
 let L = null, waiting = null;
 // 先停收音，再放示範、詞塊或自己的錄音。保留原題和已排好的字，不把喇叭的聲音算成作答。
 const replayed = new WeakSet();

@@ -128,11 +128,11 @@ async function lay(box, s, c, { tag, top, view, note, once, skip, help, go = s.g
 
 // 句子、手機聽成的文字、發音參考分開說。沒聽清楚不拿推測的答案打分。
 function report(box, x, cs, r, was) {
-  const heard = near(r);
+  const heard = heardText(r.raw, !r.wrong ? x : null, true);
   if (r.wrong) return quizCard({ ...r.wrong, text: (L() === 'ja' && heard ? `<span class="asr">${heard}</span>` : '') + r.wrong.text });
   if (!r.lv) {
     wipe(box);
-    const where = lost(box, cs, r);
+    const where = L() === 'ja' && heard ? '' : lost(box, cs, r);
     return card(false, '沒聽清楚', [heard && `<span class="asr">${heard}</span>`, where !== heard && where].filter(Boolean).join(''));
   }
   const bad = paint(box, r.pro, x, cs), note = advice(bad);
@@ -339,7 +339,7 @@ export const DO = {
       if (r === null) return null;
       if (r.a === 'redo') continue;
       if (r.a === 'hint') { hint = 1; msg = ''; tag = '想不起來，可以點問號'; continue; }
-      if (r.a === 'show') { hint = 2; peek = true; msg = ''; continue; }
+      if (r.a === 'show') { hint = 2; peek = true; msg = L() === 'ja' && retry ? retryText(retry.raw, s, true) : ''; continue; }
       if (r.a === 'skip') { got = 0; break; }
       if (r.lv && !full) {
         got = peek ? 0 : 1;
@@ -360,7 +360,7 @@ export const DO = {
       }
       retry = r;
       tag = '這次沒聽清楚';
-      msg = retryText(r.raw);
+      msg = retryText(r.raw, s, false, !hint);
     }
     return got ? 'ok' : 'miss';
   },
@@ -377,7 +377,7 @@ export const DO = {
         if (z === 'redo') continue;
         if (z !== 'no') return z === 'skip' ? 'miss' : z;
       } else {
-        const d = scr(box, retry ? '這次沒聽清楚' : s.tag, top, micFoot('按一下，講講看', { help: [['show', '看答案']], msg: retry ? retryText(retry.raw) : '', skip: '不會' }), 'solo');
+        const d = scr(box, retry ? '這次沒聽清楚' : s.tag, top, micFoot('按一下，講講看', { help: [['show', '看答案']], msg: retry ? retryText(retry.raw, s) : '', skip: '不會' }), 'solo');
         r = await say(d, s, cs, null, false, retry);
         if (r === null) return null;
         if (r.a === 'redo') continue;
@@ -387,7 +387,7 @@ export const DO = {
         else ok = true;
       }
       const two = q ? '<button class="cta" data-a="no">還不會</button><button class="sub" data-a="yes">我會，只是點錯了</button>' : '<button class="cta" data-a="yes">我會，只是講得不一樣</button><button class="sub" data-a="no">還不會</button>';
-      const e = scr(box, ok ? '講對了' : '這裡教的是這樣講', im + ans, ok ? next('下一句') : `${r && near(r) ? `<p class="heard">${near(r)}</p>` : ''}<div class="stack">${two}</div>`);
+      const e = scr(box, ok ? '講對了' : '這裡教的是這樣講', im + ans, ok ? next('下一句') : `${r?.raw ? `<p class="heard">${heardText(r.raw, s, true)}</p>` : ''}<div class="stack">${two}</div>`);
       if (ok) answer(e, true, q ? '排對了' : '講對了');
       speak(s, { v: 0, box: $('.hl', e) });
       const a = await choose(e);
@@ -711,11 +711,16 @@ export const DO = {
         if (r === null) return null;
         if (r.a === 'redo') continue;
         if (r.a === 're') { await again(); if (!d.isConnected) return null; continue; }
-        if (r.a === 'hint') { hint++; msg = ''; if (hint >= 2) { res = 'miss'; fresh = true; } continue; }
+        if (r.a === 'hint' || r.a === 'show') {
+          hint = r.a === 'show' ? 2 : hint + 1;
+          msg = hint >= 2 && L() === 'ja' && retry ? retryText(retry.raw, x, true) : '';
+          if (hint >= 2) { res = 'miss'; fresh = true; }
+          continue;
+        }
         if (r.a === 'skip') { res = 'miss'; break; }
         if (r.lv) { mine = r; break; }
         retry = r;
-        msg = retryText(r.raw);
+        msg = retryText(r.raw, x, full, !hint);
       }
       const b = add('me', x, cs);
       if (s.whom) b.insertAdjacentHTML('beforeend', whom(x));              // 短劇的台詞課裡沒教過：講完那一句，下面寫能對誰講
@@ -791,7 +796,7 @@ export const DO = {
         const q = await ear(d, way.map(glue), ready, false, { many: { near: way.map(slack), after: covers(left, way) }, retry, sil: 2600, max: 45000 });
         if (q === null) return null;
         if (q.a) {
-          if (q.a === 'hint') { reveal = ++hint === 2; msg = ''; }
+          if (q.a === 'hint') { reveal = ++hint === 2; msg = reveal && L() === 'ja' && retry && (ask || n === 1) ? retryText(retry.alts[0], at.x, true) : ''; }
           else if (q.a === 're') reveal = true;
           else if (q.a === 'ask') { fresh(''); ask = at; if (!await npc(at.x.q)) return null; } else if (q.a === 'skip') { done(at, 'skip'); fresh(''); speak(at.x, { v: 0, box: at.b }); } else if (q.a[0] === 'n') { if ((msg = await again(q.a)) === null) return null; }
           continue;
@@ -808,7 +813,7 @@ export const DO = {
         const help = q.v.alts.map(a => repair(L(), a)).find(Boolean);
         if (help) { msg = ''; if (!await npc(last[0], help === 'slow' ? .75 : .9)) return null; continue; }      // 他說聽不懂：對方再講一次
         retry = q.v;
-        msg = retryText(q.v.alts[0]);
+        msg = retryText(q.v.alts[0], ask || n === 1 ? at.x : null, full);
       }
       if (!await npc(s.end)) return null;
       const num = k => all.filter(o => o.st === k).length, own = num('me'), clean = own === N, not = [['ask', '點對方問了才講'], ['saw', '點看了答案'], ['skip', '點跳過']].filter(x => num(x[0])).map(([k, t]) => `${num(k)} ${t}`).join('，');

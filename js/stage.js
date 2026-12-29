@@ -100,7 +100,8 @@ view('sim', (root, { no }) => {
       if (!alive()) return { type: 'quit' };
       npcLast = false;
       showMode();
-      const task = step.want?.zh || step.t.cue || '回一句', heard = cur.heard ? heardText(cur.r?.alts?.[0]) : '';
+      const model = cur.ans || (step.want ? step.t.ans.find(x => x.k === step.want.k) : step.t.ans.length === 1 ? step.t.ans[0] : null);
+      const task = step.want?.zh || step.t.cue || '回一句', heard = cur.heard ? heardText(cur.r?.alts?.[0], model, cur.hint >= 2) : '';
       const turn = `<div class="turn${cur.heard ? ' bad' : ''}"><small>${cur.heard ? '這次沒聽清楚，想好再試' : cur.think ? '慢慢想，想好了再講' : '換你講'}</small>${para('', task)}</div>`;
       if (quiet()) {
         const z = await choice(step, '換你，選一句');
